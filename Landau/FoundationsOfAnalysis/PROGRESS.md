@@ -1,8 +1,9 @@
 # Progress - 2026-12-10
 
-**The whole-book formalization is incomplete.** The numbered mathematics of
-Chapter I and the fraction results through Theorem 55 now compile; its notation-convention records and the full-book source
-audit remain open, so no claim of complete chapter or book coverage is made.
+**The whole-book formalization is incomplete.** All numbered results in
+Chapters I-II, through Theorem 115 and Definition 27, are verified. The
+unnumbered and notation-convention audits remain open, so no claim of complete
+chapter or book coverage is made.
 
 | Accounting category | Current result |
 |---|---:|
