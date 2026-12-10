@@ -88,3 +88,15 @@ equivalence classes are introduced. Cuts must be over positive rationals.
 Signed reals and complex pairs are subsequent constructions. The whole book
 must not be collapsed into a single ambient field without constructing and
 verifying the required identifications. Their implementation remains in progress.
+
+## Fraction addition and subtraction
+
+Definition 13 adds positive-natural pairs. Theorems 56-67 retain fraction
+equivalence in their conclusions. Definition 14 is defined only with a proof
+that the first fraction is larger; its numerator is the positive difference
+of cross products and its denominator is the product of denominators.
+The helper `subtraction_numerator` proves that this is exactly Landau’s
+chosen positive-natural solution. Theorem 67 proves existence and uniqueness
+up to equivalence, without asserting false uniqueness of ordered pairs.
+Definition 14 precedes Theorem 67 in Lean to let the theorem verify that
+specific construction; original source numbering and locations are retained.

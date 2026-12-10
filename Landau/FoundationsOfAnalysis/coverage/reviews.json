@@ -876,5 +876,176 @@
     ],
     "summary": "Less than or equivalent, not necessarily identical as ordered pairs.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "definition-13": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionAddition",
+    "dependencies": [
+      "definition-7",
+      "definition-1",
+      "definition-6"
+    ],
+    "summary": "Addition is the pair whose numerator is the sum of cross products and denominator is the product.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "definition-14": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionSubtraction",
+    "dependencies": [
+      "definition-9",
+      "definition-13"
+    ],
+    "summary": "For x greater than y, select the positive cross-product difference as numerator and the product of denominators as denominator, exactly as in the construction in Theorem 67.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-56": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionRespectsEquivalence",
+    "dependencies": [
+      "definition-13",
+      "definition-8"
+    ],
+    "summary": "Replacing both summands by equivalent fractions preserves equivalence of the sum.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-57": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.AddingFractionsWithCommonDenominator",
+    "dependencies": [
+      "definition-13",
+      "definition-8"
+    ],
+    "summary": "Fractions with a common denominator add to a fraction equivalent to the sum of numerators over that denominator.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-58": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionIsCommutative",
+    "dependencies": [
+      "definition-13",
+      "definition-8"
+    ],
+    "summary": "Reversing the summands gives an equivalent fraction.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-59": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionIsAssociative",
+    "dependencies": [
+      "definition-13",
+      "definition-8"
+    ],
+    "summary": "The two associations of three summands are equivalent.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-60": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionSumExceedsFirstSummand",
+    "dependencies": [
+      "definition-13",
+      "definition-9"
+    ],
+    "summary": "The sum of two positive fractions is greater than its first summand.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-61": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionPreservesStrictOrder",
+    "dependencies": [
+      "definition-13",
+      "theorem-32"
+    ],
+    "summary": "Adding the same fraction preserves greater than.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-62": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionPreservesComparison",
+    "dependencies": [
+      "theorem-61",
+      "theorem-56",
+      "theorem-37",
+      "theorem-42",
+      "theorem-43"
+    ],
+    "summary": "Adding the same fraction preserves greater than, equivalence, and less than, respectively.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-63": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionReflectsComparison",
+    "dependencies": [
+      "theorem-62",
+      "theorem-41"
+    ],
+    "summary": "Cancel a common summand in each of the three comparisons.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-64": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionPreservesTwoStrictInequalities",
+    "dependencies": [
+      "theorem-61",
+      "theorem-44",
+      "theorem-58",
+      "theorem-50",
+      "theorem-42",
+      "theorem-43"
+    ],
+    "summary": "Adding two greater-than inequalities gives a greater-than inequality.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-65": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionPreservesMixedInequalities",
+    "dependencies": [
+      "theorem-64",
+      "theorem-44",
+      "theorem-61",
+      "theorem-58",
+      "theorem-39",
+      "theorem-56",
+      "theorem-37"
+    ],
+    "summary": "Adding a strict and a non-strict inequality gives a strict inequality in either position.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-66": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionPreservesNonStrictOrder",
+    "dependencies": [
+      "theorem-65",
+      "theorem-56"
+    ],
+    "summary": "Adding two non-strict inequalities gives a non-strict inequality.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "theorem-67": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionSubtractionExistsAndIsUniqueUpToEquivalence",
+    "dependencies": [
+      "definition-14",
+      "theorem-63",
+      "theorem-39",
+      "theorem-58",
+      "theorem-38",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.subtraction_solves_addition"
+    ],
+    "summary": "If x is greater than y, y plus u equivalent to x has a solution, and any two solutions are equivalent.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
   }
 }

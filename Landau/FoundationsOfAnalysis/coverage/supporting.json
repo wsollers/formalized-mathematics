@@ -205,5 +205,30 @@
     "kind": "theorem",
     "status": "verified",
     "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.subtraction_numerator",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.subtraction_numerator",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify that the selected numerator is exactly the positive-natural cross-product difference.",
+    "dependencies": [
+      "definition-14"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.subtraction_solves_addition",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.subtraction_solves_addition",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify the explicit fraction selected by Definition 14 solves the addition equation.",
+    "dependencies": [
+      "definition-13",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.subtraction_numerator"
+    ]
   }
 ]

@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 112,
-  "checked_constants_including_aliases": 201,
+  "checked_declarations": 131,
+  "checked_constants_including_aliases": 237,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -582,6 +582,122 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_13": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionAddition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_56": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionRespectsEquivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_57": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.AddingFractionsWithCommonDenominator": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_58": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionIsCommutative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_59": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionIsAssociative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_60": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionSumExceedsFirstSummand": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_61": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionPreservesStrictOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_62": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionPreservesComparison": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_63": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionReflectsComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_64": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionPreservesTwoStrictInequalities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_65": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionPreservesMixedInequalities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_66": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionAdditionPreservesNonStrictOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_67": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionSubtractionExistsAndIsUniqueUpToEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_14": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionSubtraction": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -660,6 +776,34 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section3.unnumbered_supporting_result_p040_l033_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section3.SumClassDependsOnlyOnSummandClasses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section3.unnumbered_supporting_result_p043_l070_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section3.NonpositiveDifferenceHasNoFractionSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section3.unnumbered_supporting_result_p044_l037_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section3.AnySubtractionSolutionIsEquivalentToDifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -723,6 +867,14 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.subtraction_numerator": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.subtraction_solves_addition": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -755,8 +907,9 @@
     "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean": "8952ce8a3ace8f60fecf6224edf0cccb282b758c2054274290ef2b3bde83f383",
     "Landau/FoundationsOfAnalysis/ChapterI/Order.lean": "f3bee773b0f6d792c2fd929b55e2176b27a361e021bc40ae1dc1d9e211def7bd",
     "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean": "674c92e770c7ec8b018949a1cc283507ff0cb1e5236d58151841f1840c3541c4",
+    "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean": "edf176140d1dac0b624fed90f49cf4ec294576e96aa398fc4663b93026eaf719",
     "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean": "6932f52682b529cb9de7faff6f88e939cf772fae5f3e5380974395640b146d52",
     "Landau/FoundationsOfAnalysis/ChapterII/Order.lean": "b38b1b20f33b74fe8bd9faa978ac4a9b8a1d20b51caa66748bca2aad469fad57",
-    "Landau.lean": "48603cac96b21995937eb0e53c6936c62a909be47d5d45c668bdabb921e1e6c6"
+    "Landau.lean": "9bb7199663dd62a769a0c519157a49e8106ce448358d3e5c2d7978fa87b1cca1"
   }
 }

@@ -1104,5 +1104,84 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
     "summary": "The preliminary remark to Theorem 45 quantifies over all representatives of the two equivalence classes."
+  },
+  {
+    "id": "II.S3.supporting-result.P040L033O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 40,
+      "printed_page": "26",
+      "line_start": 33
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section3.unnumbered_supporting_result_p040_l033_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section3.SumClassDependsOnlyOnSummandClasses",
+    "dependencies": [
+      "theorem-56",
+      "II.S1.supporting-result.P034L025O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
+    "summary": "The preliminary remark to Theorem 56: the class of a sum depends only on the summand classes."
+  },
+  {
+    "id": "II.S3.supporting-result.P043L070O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 43,
+      "printed_page": "29",
+      "line_start": 70
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section3.unnumbered_supporting_result_p043_l070_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section3.NonpositiveDifferenceHasNoFractionSolution",
+    "dependencies": [
+      "theorem-60",
+      "theorem-44",
+      "theorem-37",
+      "theorem-41"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
+    "summary": "The preliminary remark to Theorem 67: no positive-fraction solution exists if x is less than or equivalent to y."
+  },
+  {
+    "id": "II.S3.supporting-result.P044L037O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 44,
+      "printed_page": "30",
+      "line_start": 37
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section3.unnumbered_supporting_result_p044_l037_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section3.AnySubtractionSolutionIsEquivalentToDifference",
+    "dependencies": [
+      "theorem-67",
+      "definition-14",
+      "theorem-38",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.subtraction_solves_addition"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
+    "summary": "The consequence after Definition 14: any solution is equivalent to the specifically defined difference."
   }
 ]

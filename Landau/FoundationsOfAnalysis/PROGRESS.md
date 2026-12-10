@@ -10,23 +10,23 @@ audit remain open, so no claim of complete chapter or book coverage is made.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 47; exhaustive total still unknown |
-| Numbered theorems verified | 55 / 301 |
-| Numbered definitions verified | 12 / 73 |
+| Unnumbered candidates recorded | 50; exhaustive total still unknown |
+| Numbered theorems verified | 67 / 301 |
+| Numbered definitions verified | 14 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 17 |
-| Implementation helpers and instances checked separately | 23 |
+| Unnumbered mathematical definitions/results verified | 20 |
+| Implementation helpers and instances checked separately | 25 |
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
-and Chapter II sections 1-2, Theorems 37-55 and Definitions 7-12.
-There are 89 verified source records, 23 checked implementation helpers, and
-337 located source records still awaiting further work.
+and Chapter II sections 1-3, Theorems 37-67 and Definitions 7-14.
+There are 106 verified source records, 25 checked implementation helpers, and
+323 located source records still awaiting further work.
 
 Validation:
 
 - `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
-- `python scripts/test_coverage.py`: all 11 regression tests passed.
-- `python scripts/check_coverage.py --build`: checked 112 declarations plus their
+- `python scripts/test_coverage.py`: all 13 regression tests passed.
+- `python scripts/check_coverage.py --build`: checked 131 declarations plus their
   source aliases, with no proof placeholders or custom axioms.
 - The compiler axiom report and Lean-source hashes are in
   `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.
@@ -36,7 +36,7 @@ Validation:
 
 1. Continue gathering and reviewing the remaining source statements, including
    unnumbered content, before formalizing each affected dependency group.
-2. Continue with Chapter II section 3: fraction addition, then multiplication,
+2. Continue with Chapter II section 4: fraction multiplication, then
    the rational-number construction and its identifications. Fractions are already
    represented as positive-natural pairs and their equivalence classes have been
    defined, but the rational-number type and arithmetic are not yet implemented.
@@ -51,4 +51,7 @@ Librarian's read-only local operations and the authoritative PDF are accessible.
 Remaining review and proof work is unfinished work, not a source-access blocker.
 
 Commits: `a7ef1da` contains the first verified Chapter I increment; the next
-increment contains fraction equivalence and ordering through Theorem 55.
+increment `0487a0c` contains fraction equivalence and ordering through Theorem 55.
+The current increment adds addition and subtraction through Theorem 67,
+Definitions 13-14, and three unnumbered results. This is incremental coverage,
+not a completed full-book inventory or formalization.

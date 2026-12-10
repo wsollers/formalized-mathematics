@@ -20,6 +20,18 @@ class InventoryTests(unittest.TestCase):
         self.manifest["items"] = [i for i in self.manifest["items"] if i["id"] != "theorem-301"]
         self.assertTrue(any("theorem-301" in e for e in coverage.validate_manifest(self.manifest)))
 
+    def test_supporting_dependency_is_checked(self):
+        helper = self.manifest["supporting_declarations"][0]
+        self.manifest["items"][0]["dependencies"] = [helper["id"]]
+        self.assertEqual(coverage.validate_manifest(self.manifest), [])
+        helper["dependencies"] = ["support:Missing"]
+        self.assertTrue(any("unknown dependency support:Missing" in e
+                            for e in coverage.validate_manifest(self.manifest)))
+
+    def test_duplicate_supporting_identifier_is_detected(self):
+        self.manifest["supporting_declarations"][0]["id"] = self.manifest["items"][0]["id"]
+        self.assertIn("Duplicate item identifiers", coverage.validate_manifest(self.manifest))
+
     def test_missing_implementation_is_detected(self):
         row = copy.deepcopy(next(i for i in self.manifest["items"] if i["id"] == "theorem-1"))
         row["status"] = "verified"

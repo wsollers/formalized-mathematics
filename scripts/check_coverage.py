@@ -72,7 +72,8 @@ def validate_manifest(manifest):
     if manifest.get("source_id") != "SRC-000372" or manifest.get("source_sha256") != EXPECTED_SHA:
         errors.append("Source identity does not match SRC-000372")
     items = manifest["items"]
-    ids = [item["id"] for item in items]
+    helpers = manifest.get("supporting_declarations", [])
+    ids = [item["id"] for item in items + helpers]
     if len(ids) != len(set(ids)):
         errors.append("Duplicate item identifiers")
     expected = {f"{kind}-{n}" for kind, count in
@@ -109,7 +110,7 @@ def validate_manifest(manifest):
             errors.append(f"{label}: alias is not PascalCase")
     if len(names) != len(set(names)):
         errors.append("Duplicate Lean declaration or alias names")
-    for helper in manifest.get("supporting_declarations", []):
+    for helper in helpers:
         name = helper.get("lean_declaration")
         if not name or name in names:
             errors.append(f"Duplicate or absent supporting declaration: {name}")
@@ -118,6 +119,9 @@ def validate_manifest(manifest):
             errors.append(f"Supporting declaration lacks purpose or file: {name}")
         if helper.get("status") not in ("implemented", "verified"):
             errors.append(f"Invalid supporting declaration status: {name}")
+        for dep in helper.get("dependencies") or []:
+            if dep not in ids:
+                errors.append(f"{helper['id']}: unknown dependency {dep}")
     if [p["pdf_page"] for p in manifest["pages"]] != list(range(1, 151)):
         errors.append("Page accounting is incomplete")
     return errors
