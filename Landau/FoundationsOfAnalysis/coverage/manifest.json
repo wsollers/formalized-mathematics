@@ -4873,11 +4873,19 @@
         "line_start": 12
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_150",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalsBelowGivenRationalFormCut",
+      "dependencies": [
+        "III.S1.supporting-result.P058L019O01",
+        "definition-28",
+        "theorem-81",
+        "theorem-86",
+        "theorem-90",
+        "theorem-91"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalCuts.lean",
+      "summary": "For any positive rational R, the set of positive rationals less than R forms a cut."
     },
     {
       "id": "definition-37",
@@ -4893,11 +4901,15 @@
         "line_start": 28
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_37",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalCut",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-150"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalCuts.lean",
+      "summary": "R* denotes the cut of positive rationals strictly below R."
     },
     {
       "id": "theorem-151",
@@ -4913,11 +4925,25 @@
         "line_start": 32
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_151",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationByRationalOne",
+      "dependencies": [
+        "II.S5.supporting-result.P056L014O01",
+        "III.S1.supporting-result.P058L019O01",
+        "definition-26",
+        "definition-27",
+        "definition-36",
+        "definition-37",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-102",
+        "theorem-105",
+        "theorem-106",
+        "theorem-120"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalCuts.lean",
+      "summary": "Multiplication of a cut by the rational cut 1* leaves it unchanged."
     },
     {
       "id": "theorem-152",
@@ -4933,11 +4959,18 @@
         "line_start": 60
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_152",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.ReciprocalCutExists",
+      "dependencies": [
+        "definition-26",
+        "definition-37",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalCut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalCut_product"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "summary": "Every cut has a cut whose product with it is 1*."
     },
     {
       "id": "theorem-153",
@@ -4953,11 +4986,20 @@
         "line_start": 22
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_153",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutDivisionExistsAndIsUnique",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.UniqueExists",
+        "theorem-142",
+        "theorem-143",
+        "theorem-146",
+        "theorem-151",
+        "theorem-152"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "summary": "For any cuts xi and eta, eta times upsilon equals xi has exactly one cut solution."
     },
     {
       "id": "definition-38",
@@ -4973,11 +5015,15 @@
         "line_start": 44
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_38",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutDivision",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-153"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "summary": "The quotient cut is the unique solution from Theorem 153."
     },
     {
       "id": "definition-39",
@@ -10126,6 +10172,37 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
       "summary": "The positive rational differences of a lower number for the larger cut and an upper number for the smaller cut form a cut."
+    },
+    {
+      "id": "III.S4.supporting-result.P072L009O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 72,
+        "printed_page": "58",
+        "line_start": 9
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_supporting_result_p072_l009_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.ReciprocalsOfNonleastUpperNumbersFormCut",
+      "dependencies": [
+        "definition-26",
+        "definition-27",
+        "definition-28",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass_iff",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocal_class_is_cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.upper_not_least_iff"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "summary": "Reciprocals of upper numbers, excluding the least upper number if it exists, form a cut."
     }
   ],
   "supporting_declarations": [
@@ -10920,6 +10997,176 @@
       "purpose": "The set of actual products of rational lower numbers in Theorem 141.",
       "dependencies": [
         "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_product_lt_quotient",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.rational_product_lt_quotient",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Transport a positive rational product comparison to comparison with a quotient.",
+      "dependencies": [
+        "definition-27",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+        "theorem-102",
+        "theorem-105",
+        "theorem-106"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Strict-product description of the reciprocal lower class.",
+      "dependencies": [
+        "definition-26",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.upper_not_least_iff",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.upper_not_least_iff",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove that excluding the least upper number is equivalent to a strictly smaller upper witness.",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-81",
+        "theorem-82",
+        "theorem-83"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass_iff",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass_iff",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Identify the strict-product lower class with reciprocals of nonleast upper numbers.",
+      "dependencies": [
+        "definition-26",
+        "definition-27",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_product_lt_quotient",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass",
+        "theorem-102",
+        "theorem-105",
+        "theorem-119",
+        "theorem-83"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocal_class_is_cut",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.reciprocal_class_is_cut",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Verify every cut condition for the reciprocal class.",
+      "dependencies": [
+        "III.S1.supporting-result.P058L019O01",
+        "definition-26",
+        "definition-27",
+        "definition-28",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_product_lt_quotient",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass_iff",
+        "theorem-102",
+        "theorem-105",
+        "theorem-119",
+        "theorem-81",
+        "theorem-82",
+        "theorem-83",
+        "theorem-86",
+        "theorem-89",
+        "theorem-91"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalCut",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.reciprocalCut",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "The explicit reciprocal cut constructed in Theorem 152.",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocal_class_is_cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_multiplicative_gap",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.cut_multiplicative_gap",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Obtain the lower/upper multiplicative approximation from the exact additive gap.",
+      "dependencies": [
+        "II.S5.supporting-result.P056L014O01",
+        "definition-23",
+        "definition-26",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_gap_exists",
+        "theorem-102",
+        "theorem-104",
+        "theorem-105",
+        "theorem-83",
+        "theorem-92",
+        "theorem-96",
+        "theorem-97"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalCut_product",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.reciprocalCut_product",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Verify that the constructed reciprocal has product exactly the rational cut 1*.",
+      "dependencies": [
+        "II.S5.supporting-result.P056L014O01",
+        "definition-26",
+        "definition-27",
+        "definition-37",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_multiplicative_gap",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalCut",
+        "theorem-102",
+        "theorem-103",
+        "theorem-105",
+        "theorem-106",
+        "theorem-86"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Verify the quotient named in Definition 38 satisfies its equation and uniqueness.",
+      "dependencies": [
+        "definition-38",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-153"
       ]
     }
   ],

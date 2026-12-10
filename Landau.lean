@@ -1,1 +1,1 @@
-import Landau.FoundationsOfAnalysis.ChapterIII.Multiplication
+import Landau.FoundationsOfAnalysis.ChapterIII.Reciprocals

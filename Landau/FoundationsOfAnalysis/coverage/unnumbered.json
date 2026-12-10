@@ -1486,5 +1486,36 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
     "summary": "The positive rational differences of a lower number for the larger cut and an upper number for the smaller cut form a cut."
+  },
+  {
+    "id": "III.S4.supporting-result.P072L009O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 72,
+      "printed_page": "58",
+      "line_start": 9
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_supporting_result_p072_l009_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.ReciprocalsOfNonleastUpperNumbersFormCut",
+    "dependencies": [
+      "definition-26",
+      "definition-27",
+      "definition-28",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocal_class_is_cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.upper_not_least_iff"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+    "summary": "Reciprocals of upper numbers, excluding the least upper number if it exists, form a cut."
   }
 ]

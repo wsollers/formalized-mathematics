@@ -153,3 +153,13 @@ Theorem 141 proves cut validity and exclusion of upper-number products.
 Distributivity handles distinct lower factors by comparison and downward
 closure. Strict multiplicative monotonicity follows from the proved cut
 subtraction theorem, distributivity, and strict growth under addition.
+
+## Rational cuts and reciprocals
+
+Definition 37 constructs R* from the positive rationals strictly below R.
+The reciprocal lower class uses an upper U with U times D strictly below one.
+The equivalence proof identifies it with Landau’s reciprocals of upper numbers
+excepting a possible least upper number; the endpoint exclusion is explicit
+in the separately tracked source construction theorem. Theorem 152 proves
+that the product is exactly 1*. Theorem 153 establishes unique division, and
+Definition 38 names this unique cut using the standard choice principle.

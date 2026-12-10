@@ -2380,5 +2380,93 @@
     ],
     "summary": "Two non-strict cut inequalities can be multiplied.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean"
+  },
+  "theorem-150": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalsBelowGivenRationalFormCut",
+    "dependencies": [
+      "III.S1.supporting-result.P058L019O01",
+      "definition-28",
+      "theorem-81",
+      "theorem-86",
+      "theorem-90",
+      "theorem-91"
+    ],
+    "summary": "For any positive rational R, the set of positive rationals less than R forms a cut.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalCuts.lean"
+  },
+  "definition-37": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalCut",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-150"
+    ],
+    "summary": "R* denotes the cut of positive rationals strictly below R.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalCuts.lean"
+  },
+  "theorem-151": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationByRationalOne",
+    "dependencies": [
+      "II.S5.supporting-result.P056L014O01",
+      "III.S1.supporting-result.P058L019O01",
+      "definition-26",
+      "definition-27",
+      "definition-36",
+      "definition-37",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-102",
+      "theorem-105",
+      "theorem-106",
+      "theorem-120"
+    ],
+    "summary": "Multiplication of a cut by the rational cut 1* leaves it unchanged.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalCuts.lean"
+  },
+  "theorem-152": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.ReciprocalCutExists",
+    "dependencies": [
+      "definition-26",
+      "definition-37",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalCut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalCut_product"
+    ],
+    "summary": "Every cut has a cut whose product with it is 1*.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean"
+  },
+  "theorem-153": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutDivisionExistsAndIsUnique",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists",
+      "theorem-142",
+      "theorem-143",
+      "theorem-146",
+      "theorem-151",
+      "theorem-152"
+    ],
+    "summary": "For any cuts xi and eta, eta times upsilon equals xi has exactly one cut solution.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean"
+  },
+  "definition-38": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutDivision",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-153"
+    ],
+    "summary": "The quotient cut is the unique solution from Theorem 153.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean"
   }
 }
