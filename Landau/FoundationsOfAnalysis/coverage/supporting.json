@@ -961,5 +961,199 @@
       "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
       "theorem-153"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_less_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_less_iff",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove that strict less-than of rational cuts is equivalent to rational less-than.",
+    "dependencies": [
+      "definition-31",
+      "definition-37",
+      "theorem-81",
+      "theorem-82",
+      "theorem-86"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_add",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_add",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove the addition component of Theorem 155 by lower-class equality.",
+    "dependencies": [
+      "II.S5.supporting-result.P056L014O01",
+      "definition-26",
+      "definition-27",
+      "definition-37",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+      "theorem-102",
+      "theorem-104",
+      "theorem-105",
+      "theorem-106",
+      "theorem-82",
+      "theorem-83",
+      "theorem-98"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_mul",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_mul",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove the multiplication component of Theorem 155 by lower-class equality.",
+    "dependencies": [
+      "definition-27",
+      "definition-37",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+      "theorem-102",
+      "theorem-105",
+      "theorem-106",
+      "theorem-107",
+      "theorem-82",
+      "theorem-83",
+      "theorem-91"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "The subtype of cuts satisfying Definition 40.",
+    "dependencies": [
+      "definition-40",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Map positive naturals into the actual integral-cut subtype.",
+    "dependencies": [
+      "definition-26",
+      "definition-37",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCut_cases",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.integralCut_cases",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Every integral cut arises from a positive natural.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural_injective",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural_injective",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove injectivity of the natural-to-integral-cut map.",
+    "dependencies": [
+      "definition-26",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
+      "theorem-111",
+      "theorem-154"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Choose the unique natural represented by an integral cut.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCut_cases"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_spec",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_spec",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Reconstruct the integral cut from its natural representative.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCut_cases"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_ofNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_ofNatural",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify the inverse recovers the original natural.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural_injective",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_spec"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Define the source successor on the integral-cut subtype.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor_ofNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor_ofNatural",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify successor corresponds to positive-natural successor.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_ofNatural"
+    ]
   }
 ]

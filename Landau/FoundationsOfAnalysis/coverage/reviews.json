@@ -2468,5 +2468,100 @@
     ],
     "summary": "The quotient cut is the unique solution from Theorem 153.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean"
+  },
+  "definition-39": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.IsRationalCut",
+    "dependencies": [
+      "definition-37",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "summary": "A rational cut is a cut of the form X* for a positive rational X.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean"
+  },
+  "definition-40": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.IsIntegralCut",
+    "dependencies": [
+      "definition-26",
+      "definition-37",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "summary": "An integral cut is a cut of the form x* for a positive integer x.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean"
+  },
+  "theorem-154": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalCutPreservesAndReflectsComparison",
+    "dependencies": [
+      "definition-30",
+      "definition-31",
+      "definition-37",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_less_iff",
+      "theorem-121",
+      "theorem-122",
+      "theorem-123",
+      "theorem-81",
+      "theorem-82",
+      "theorem-83"
+    ],
+    "summary": "The rational-to-cut map preserves and reflects greater than, equality, and less than, respectively.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean"
+  },
+  "theorem-155": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalCutPreservesArithmetic",
+    "dependencies": [
+      "definition-23",
+      "definition-27",
+      "definition-35",
+      "definition-37",
+      "definition-38",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_add",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_mul",
+      "theorem-154"
+    ],
+    "summary": "The rational-to-cut map preserves addition, subtraction when the first rational is greater, multiplication, and division.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean"
+  },
+  "theorem-156": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.IntegralCutsSatisfyThePeanoAxioms",
+    "dependencies": [
+      "axiom-3",
+      "axiom-4",
+      "axiom-5",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural_injective",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor_ofNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_spec",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists"
+    ],
+    "summary": "Integral cuts satisfy all five natural-number axioms with the specified one and successor.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean"
+  },
+  "definition-41": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalNumberAsCut",
+    "dependencies": [
+      "definition-37",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "summary": "The former rational symbol X now denotes its corresponding rational cut, and integers are likewise identified with integral cuts.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean"
   }
 }

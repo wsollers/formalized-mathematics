@@ -163,3 +163,12 @@ excepting a possible least upper number; the endpoint exclusion is explicit
 in the separately tracked source construction theorem. Theorem 152 proves
 that the product is exactly 1*. Theorem 153 establishes unique division, and
 Definition 38 names this unique cut using the standard choice principle.
+
+## Rational and integral identification inside cuts
+
+Theorem 154 proves both directions of all three comparisons under R to R*.
+Theorem 155 contains all four arithmetic correspondences, with the positive
+domain proof for subtraction. IntegralCut is the actual subtype of integral
+cuts, and Theorem 156 proves all five Peano properties for it. Definition 41
+keeps the source’s identification explicit as a map; internal rational classes
+and cuts are not silently conflated.

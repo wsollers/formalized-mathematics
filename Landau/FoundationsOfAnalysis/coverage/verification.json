@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 304,
-  "checked_constants_including_aliases": 537,
+  "checked_declarations": 322,
+  "checked_constants_including_aliases": 561,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -1650,6 +1650,66 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_39": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.IsRationalCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_40": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.IsIntegralCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_154": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.RationalCutPreservesAndReflectsComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_155": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.RationalCutPreservesArithmetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_156": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.IntegralCutsSatisfyThePeanoAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_41": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.RationalNumberAsCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -2177,6 +2237,66 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_less_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.integralCut_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_ofNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor_ofNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -2221,8 +2341,9 @@
     "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean": "cd722a36f7b9b86cce8822d2c85461471417afa359e454c58b2ea878761a49c1",
     "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean": "ee58a0ef446f1d2da84d5fd7ae19d97a5d0440a41b6c0feba5705d53a2d68a6d",
     "Landau/FoundationsOfAnalysis/ChapterIII/RationalCuts.lean": "8659405ff335127f985a9a218a132205222c5b14516f2c871564e4f915235506",
+    "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean": "9dcc566540f812b6d51a6e82632dc939ec10736fce0faab1387d583fb071c781",
     "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean": "0f3b30420fe6c1b46faa8f1ea4b2ad3415675d0b1b2c6d782414531021948dc5",
     "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean": "57d14935bda351dd3a2b70cb877cc6a1e9e4d4892e035912bd8c946ec038193f",
-    "Landau.lean": "acbd2d4e1817ee0112ac60a127c1aabb4626a247c43a4773d3f4b9e966dfdfba"
+    "Landau.lean": "cc0d14f6400ec8eea1063e8327af088f5986700400faf81622e9f481e88c4383"
   }
 }
