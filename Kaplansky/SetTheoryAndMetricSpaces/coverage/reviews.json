@@ -1,0 +1,252 @@
+{
+  "1.1.definition.P016L009O01": {
+    "kind": "definition",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "The empty set has no members.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P016L009_EmptySet",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet",
+    "lean_file": null
+  },
+  "1.1.definition.P016L024O01": {
+    "kind": "definition",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "The singleton of x has exactly x as its member.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P016L024_Singleton",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Singleton",
+    "lean_file": null
+  },
+  "1.1.prose-candidate.P016L032": {
+    "kind": "definition",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Every member of A belongs to B; equality is allowed.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P016L032_SetInclusion",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.SetInclusion",
+    "lean_file": null
+  },
+  "1.1.definition.P016L037O01": {
+    "kind": "definition",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Inclusion together with inequality of the two sets.",
+    "dependencies": [
+      "1.1.prose-candidate.P016L032"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P016L037_ProperSetInclusion",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.ProperSetInclusion",
+    "lean_file": null
+  },
+  "1.1.theorem.P016L040O01": {
+    "kind": "theorem",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Two sets are equal if and only if they have the same members.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.theorem_P016L040_SetExtensionality",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.SetExtensionality",
+    "lean_file": null
+  },
+  "1.1.theorem.P016L042O01": {
+    "kind": "theorem",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Mutual inclusion implies equality.",
+    "dependencies": [
+      "1.1.prose-candidate.P016L032",
+      "1.1.theorem.P016L040O01"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.theorem_P016L042_InclusionAntisymmetry",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.InclusionAntisymmetry",
+    "lean_file": null
+  },
+  "1.1.theorem.P017L009O01": {
+    "kind": "theorem",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Inclusion of A in B and B in C implies inclusion of A in C.",
+    "dependencies": [
+      "1.1.prose-candidate.P016L032"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.theorem_P017L009_InclusionTransitivity",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.InclusionTransitivity",
+    "lean_file": null
+  },
+  "1.1.prose-candidate.P017L012": {
+    "kind": "definition",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "The power set of A consists of all subsets of A.",
+    "dependencies": [
+      "1.1.prose-candidate.P016L032"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P017L012_PowerSet",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.PowerSet",
+    "lean_file": null
+  },
+  "1.1.theorem.P017L012O01": {
+    "kind": "theorem",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "The empty set is included in every set.",
+    "dependencies": [
+      "1.1.definition.P016L009O01",
+      "1.1.prose-candidate.P016L032"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.theorem_P017L012_EmptySetIsSubset",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySetIsSubset",
+    "lean_file": null
+  },
+  "1.1.theorem.P017L012O02": {
+    "kind": "theorem",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Every set is included in itself.",
+    "dependencies": [
+      "1.1.prose-candidate.P016L032"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.theorem_P017L012_InclusionReflexivity",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.InclusionReflexivity",
+    "lean_file": null
+  },
+  "1.2.definition.P018L006O01": {
+    "kind": "definition",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Intersection consists of the elements common to both sets.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.definition_P018L006_Intersection",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.Intersection",
+    "lean_file": null
+  },
+  "1.2.definition.P018L030O01": {
+    "kind": "definition",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Union consists of elements in at least one of the two sets.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.definition_P018L030_Union",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.Union",
+    "lean_file": null
+  },
+  "1.2.equation.P018L020O01": {
+    "kind": "equation",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Interchanging the two sets preserves intersection.",
+    "dependencies": [
+      "1.2.definition.P018L006O01",
+      "1.1.theorem.P016L040O01"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_1",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionIsCommutative",
+    "lean_file": null,
+    "original_identifier": "Equation (1)"
+  },
+  "1.2.equation.P018L021O01": {
+    "kind": "equation",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "The two bracketings of a triple intersection coincide.",
+    "dependencies": [
+      "1.2.definition.P018L006O01",
+      "1.1.theorem.P016L040O01"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_2",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionIsAssociative",
+    "lean_file": null,
+    "original_identifier": "Equation (2)"
+  },
+  "1.2.prose-candidate.P018L027": {
+    "kind": "equation",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "The intersection equals A exactly when A is included in B.",
+    "dependencies": [
+      "1.2.definition.P018L006O01",
+      "1.1.prose-candidate.P016L032",
+      "1.1.theorem.P016L040O01"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_3",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionEqualsLeftIffIncluded",
+    "lean_file": null,
+    "original_identifier": "Equation (3)"
+  },
+  "1.2.equation.P018L028O01": {
+    "kind": "equation",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Intersecting any set with the empty set yields the empty set.",
+    "dependencies": [
+      "1.2.definition.P018L006O01",
+      "1.1.definition.P016L009O01",
+      "1.1.theorem.P016L040O01"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_4",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionWithEmptySet",
+    "lean_file": null,
+    "original_identifier": "Equation (4)"
+  },
+  "1.2.equation.P018L040O01": {
+    "kind": "equation",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "Interchanging the two sets preserves union.",
+    "dependencies": [
+      "1.2.definition.P018L030O01",
+      "1.1.theorem.P016L040O01"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_1_prime",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.UnionIsCommutative",
+    "lean_file": null,
+    "original_identifier": "Equation (1')"
+  },
+  "1.2.equation.P018L041O01": {
+    "kind": "equation",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "The two bracketings of a triple union coincide.",
+    "dependencies": [
+      "1.2.definition.P018L030O01",
+      "1.1.theorem.P016L040O01"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_2_prime",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.UnionIsAssociative",
+    "lean_file": null,
+    "original_identifier": "Equation (2')"
+  },
+  "1.2.prose-candidate.P018L042": {
+    "kind": "equation",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "The union equals A exactly when B is included in A.",
+    "dependencies": [
+      "1.2.definition.P018L030O01",
+      "1.1.prose-candidate.P016L032",
+      "1.1.theorem.P016L040O01"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_3_prime",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.UnionEqualsLeftIffRightIncluded",
+    "lean_file": null,
+    "original_identifier": "Equation (3')"
+  },
+  "1.2.equation.P018L043O01": {
+    "kind": "equation",
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "summary": "The union of a set and the empty set equals the original set.",
+    "dependencies": [
+      "1.2.definition.P018L030O01",
+      "1.1.definition.P016L009O01",
+      "1.1.theorem.P016L040O01"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_4_prime",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.UnionWithEmptySet",
+    "lean_file": null,
+    "original_identifier": "Equation (4')"
+  }
+}

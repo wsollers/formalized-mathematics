@@ -127,7 +127,7 @@ def validate_manifest(manifest):
     return errors
 
 
-def check_sources(root, items):
+def check_sources(root, items, include=None):
     errors = []
     source_code = {}
     registered = {item[key] for item in items if item["status"] in ("implemented", "verified")
@@ -135,6 +135,8 @@ def check_sources(root, items):
     banned = re.compile(r"\b(sorry|admit|sorryAx|axiom|unsafe|implemented_by)\b")
     for path in root.rglob("*.lean"):
         if ".lake" in path.relative_to(root).parts:
+            continue
+        if include is not None and path.relative_to(root).parts[0] not in include:
             continue
         try:
             code = lean_code(path.read_text(encoding="utf-8"))
@@ -189,10 +191,10 @@ def run(command):
     return result.stdout + result.stderr
 
 
-def verify(items):
+def verify(items, module="Landau", directory="coverage"):
     output = run(["lake", "build"])
     claimed = [item for item in items if item["status"] in ("implemented", "verified")]
-    lines = ["import Landau", "set_option autoImplicit false"]
+    lines = [f"import {module}", "set_option autoImplicit false"]
     audit_count = 0
     for item in claimed:
         declaration, alias = item["lean_declaration"], item["readable_alias"]
@@ -202,7 +204,7 @@ def verify(items):
             lines.extend([f"#check {alias}", f"example : @{alias} = @{declaration} := rfl",
                           f"#print axioms {alias}"])
             audit_count += 1
-    path = ROOT / ".lake/coverage/Check.lean"
+    path = ROOT / ".lake" / directory / "Check.lean"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     output += run(["lake", "env", "lean", str(path)])
@@ -241,7 +243,7 @@ def main():
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     all_declarations = manifest["items"] + manifest.get("supporting_declarations", [])
-    errors = validate_manifest(manifest) + check_sources(ROOT, all_declarations)
+    errors = validate_manifest(manifest) + check_sources(ROOT, all_declarations, {"Landau", "Landau.lean"})
     if (ROOT / "README.md").read_bytes():
         errors.append("Root README.md must remain empty")
     if (ROOT / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.32.1":

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "metric-nonempty",
+    "status": "open",
+    "affected_items": [
+      "theorem-68",
+      "theorem-69",
+      "theorem-76",
+      "theorem-77",
+      "theorem-79"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 82,
+        "printed_page": "68",
+        "line_start": 8
+      },
+      {
+        "pdf_page": 122,
+        "printed_page": "108",
+        "line_start": 19
+      },
+      {
+        "pdf_page": 126,
+        "printed_page": "112",
+        "line_start": 15
+      }
+    ],
+    "review": "PDF images 82, 122 and 126 checked. Related statements 68, 69 and 76 inspected in Librarian text only.",
+    "problem": "The metric-space definition does not exclude the empty set. The empty complete metric space has no fixed point and is a countable union of nowhere dense sets. Thus the literal unrestricted statements of Theorems 77 and 79 fail. Attained extrema and product converses also need domain review.",
+    "next_step": "Audit surrounding conventions. Record any necessary nonemptiness correction explicitly beside the source statement before formalizing affected results; do not silently change the domain."
+  }
+]

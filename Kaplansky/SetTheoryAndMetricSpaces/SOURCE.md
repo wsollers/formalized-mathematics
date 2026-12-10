@@ -1,0 +1,80 @@
+# Source and inventory policy
+
+The authoritative local source is **SRC-000402**, Irving Kaplansky,
+*Set Theory and Metric Spaces*, Allyn and Bacon, 1972. Title and copyright
+information occur on PDF pages 3 and 4. This is a standalone formalization
+project; using Librarian does not import LRA governance.
+
+- PDF: `D:\Readings\Sources\Analysis\Metric Spaces\Set Theory and Metric Spaces - Kaplansky.pdf`
+- SHA-256: `ed6b85f0e33430dd1d68644a4020fff532a00290f6efd4f7d033499851155bd1`
+- 154 PDF pages. Main text: printed 1-114, PDF 15-128; appendices: printed
+  117-132, PDF 131-146; bibliography and index follow.
+
+The PDF hash matches the source catalog. All 154 pages were retrieved through
+Librarian's local `list_books`, `contents`, and `read_page` operations with a
+read-only SQLite connection. No library ingestion or reindexing was performed.
+
+The external cache used on 2026-12-10 is
+`C:\Users\wsoll\.codex\visualizations\2026\12\10\01a26260-375c-7c71-b135-00269021a5f5\source-cache\SRC-000402.json`.
+PDFs, page renders, and extracted book text stay outside Git.
+
+## Reproduction
+
+```powershell
+& F:\repos\librarian\.venv\Scripts\python.exe scripts/read_kaplansky.py `
+  --librarian F:\repos\librarian --output C:\external-cache\SRC-000402.json
+& F:\repos\librarian\.venv\Scripts\python.exe scripts/inventory_kaplansky.py `
+  C:\external-cache\SRC-000402.json
+```
+
+Retrieval does not constitute review. The manifest retains each page's extraction
+fingerprint and audit status. Source locations are one-based PDF pages and
+Librarian line numbers. Main-text printed page numbers are PDF page minus 14.
+Librarian's original page labels are retained separately: PDF 7-12 are printed
+vii-xii, despite being returned as 1-6. Its section-offset table also places 1.1
+and 1.2 on contents pages and several other headings on the following page.
+The inventory uses actual body headings, with line precision where a section
+begins below exercises from the preceding section.
+
+## Numbering and status
+
+The numbered-heading pass locates Theorems 1-79 and Lemmas 1-2. The appendix
+theorem at PDF 132 is unnumbered; it is **not** Theorem 80. Definitions headed
+DEFINITION are unnumbered. Local equation and exercise labels are retained
+with their section context and must never be promoted into global theorem
+numbers. Proposed Lean namespaces include `Section2_1.theorem_1`; every
+numbered result must have a direct PascalCase `abbrev` alias.
+
+Synthetic identifiers use section, kind, PDF page, and line; manually split
+items also have an order suffix. These are project identifiers, not Kaplansky's
+numbering. A candidate's identifier remains stable after classification.
+
+`reviews.json` holds curated overlays, `additions.json` holds manually located
+items, `page_reviews.json` holds page audit states, and `supporting.json` will
+register implementation helpers. Regeneration preserves these files. Prose
+keyword matches are candidates only: false positives, duplicates, omitted
+definitions, and multiple notions in one paragraph still require review.
+The exercise pass locates top-level labels; subparts and definitions embedded
+in exercises must also be audited before completion.
+
+Statuses:
+
+- `located`: passage found; not a reviewed mathematical inventory entry.
+- `inventoried`: statement, source location, names, and dependencies reviewed.
+- `implemented`: declaration and alias written, awaiting current verification.
+- `verified`: compiler and axiom audit succeeded for the implementation.
+
+The 20 opening reviewed items were checked against PDF images 16-18. The
+remaining candidate inventory is open. No page is yet certified exhaustively
+reviewed. Full source inventory must precede book formalization.
+
+## Domain issues
+
+`coverage/issues.json` records unresolved questions. PDF images 82, 122, and
+126 confirm that the metric-space definition permits the empty set while
+Theorems 77 and 79 do not explicitly require nonemptiness. The empty complete
+space has no fixed point and is of first category. Therefore their unrestricted
+literal formulations cannot be proved. Nonempty-space corrections must be
+recorded explicitly, with the original formulation retained; further convention
+review remains necessary. Related extrema and product statements also need
+domain review. This affects those statements, not independent inventory work.
