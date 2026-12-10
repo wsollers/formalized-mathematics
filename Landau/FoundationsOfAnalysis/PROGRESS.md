@@ -10,23 +10,23 @@ audit remain open, so no claim of complete chapter or book coverage is made.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 52; exhaustive total still unknown |
-| Numbered theorems verified | 110 / 301 |
-| Numbered definitions verified | 24 / 73 |
+| Unnumbered candidates recorded | 58; exhaustive total still unknown |
+| Numbered theorems verified | 115 / 301 |
+| Numbered definitions verified | 27 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 22 |
-| Implementation helpers and instances checked separately | 37 |
+| Unnumbered mathematical definitions/results verified | 28 |
+| Implementation helpers and instances checked separately | 48 |
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
-and Chapter II sections 1-4 and part of section 5, Theorems 37-110 and Definitions 7-24.
-There are 161 verified source records, 37 checked implementation helpers, and
-270 located source records still awaiting further work.
+and Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27.
+There are 175 verified source records, 48 checked implementation helpers, and
+262 located source records still awaiting further work.
 
 Validation:
 
 - `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
 - `python scripts/test_coverage.py`: all 13 regression tests passed.
-- `python scripts/check_coverage.py --build`: checked 198 declarations plus their
+- `python scripts/check_coverage.py --build`: checked 223 declarations plus their
   source aliases, with no proof placeholders or custom axioms.
 - The compiler axiom report and Lean-source hashes are in
   `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.
@@ -36,10 +36,10 @@ Validation:
 
 1. Continue gathering and reviewing the remaining source statements, including
    unnumbered content, before formalizing each affected dependency group.
-2. Continue with Chapter II section 5:
-   the identification of positive integers with natural numbers. The rational-number
-   type, order and arithmetic have been implemented as fraction classes.
-   Positive rational cuts, signed reals and complex pairs remain thereafter.
+2. Continue with Chapter III: positive rational cuts, then signed reals and
+   complex pairs. Chapters I-II have all their numbered results verified,
+   including the positive-integer identification, but the unnumbered audit
+   is still open. This is not complete chapter coverage.
 3. Complete the notation-convention audit without assigning vacuous propositions
    to typographic rules. Continue filling unresolved aliases and dependencies.
 4. Compile and commit coherent verified increments; run strict full-book
@@ -60,4 +60,6 @@ the unnumbered product-class remark. No complete-chapter claim is made.
 
 Commit `52c255b` contains fraction multiplication. The rational-class increment
 verifies Theorems 78-110, Definitions 16-24 and the no-subtraction-solution
-remark. Subsequent positive-integer identifications remain unfinished.
+remark. Commit `1c84b44` contains this rational construction. The next increment
+verifies the positive-integer identification through Theorem 115, Definitions
+25-27, and six accompanying unnumbered results.

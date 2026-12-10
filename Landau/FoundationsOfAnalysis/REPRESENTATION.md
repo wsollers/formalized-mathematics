@@ -113,3 +113,14 @@ Definition 23 uses classical choice only to name the unique class whose
 existence Theorem 101 proves; its domain requires a strictly positive difference.
 The compiler records this use of the standard Classical.choice principle.
 These rational numbers contain neither zero nor negative numbers.
+
+## Positive integers within the rationals
+
+Definition 25 selects rational classes containing a denominator-one fraction.
+`Integer` is the corresponding subtype, still positive. The natural-to-integer
+map and its inverse are proved inverse and injective; Theorem 113 proves all
+five Peano properties on this actual subtype. Definition 26 explicitly embeds
+the former natural numbers into rational classes, avoiding an implicit change
+of domains. Definition 27 names the unique quotient class proved by Theorem
+110. The quotient agrees with the original fraction class for integer operands.
+Theorem 115 retains the integer quantifier in its Archimedean bound.

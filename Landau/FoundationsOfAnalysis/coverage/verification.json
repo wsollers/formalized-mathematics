@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 198,
-  "checked_constants_including_aliases": 359,
+  "checked_declarations": 223,
+  "checked_constants_including_aliases": 398,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -1122,6 +1122,70 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_111": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.DenominatorOnePreservesAndReflectsComparison": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_25": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.IsPositiveInteger": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_112": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.DenominatorOnePreservesAdditionAndMultiplication": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_113": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.PositiveIntegersSatisfyThePeanoAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_26": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.NaturalNumberAsRationalInteger": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_114": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionClassSolvesIntegerMultiplication": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_27": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalDivision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_115": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalArchimedeanProperty": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -1246,6 +1310,58 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p054_l022_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.IntegerHasUniqueNaturalRepresentative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p054_l022_o02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.NaturalDeterminesUniqueInteger": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p054_l031_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.IntegerAdditionAndMultiplicationAreClosed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p056_l014_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.RationalMultiplicationByOne": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p056_l041_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.IntegerQuotientAgreesWithFractionClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p056_l047_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.EveryRationalIsAnIntegerQuotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -1363,6 +1479,54 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Integer": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_member_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.integerOfNatural": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.integer_cases": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.integerOfNatural_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.integerToNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.integerToNatural_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.integerToNatural_ofNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.integerSuccessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.integerSuccessor_ofNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -1397,10 +1561,11 @@
     "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean": "674c92e770c7ec8b018949a1cc283507ff0cb1e5236d58151841f1840c3541c4",
     "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean": "edf176140d1dac0b624fed90f49cf4ec294576e96aa398fc4663b93026eaf719",
     "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean": "6932f52682b529cb9de7faff6f88e939cf772fae5f3e5380974395640b146d52",
+    "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean": "bf0b4591e9f0f49a5b8d9f1e6d471ee493ae2429fe3a47bbe051ddcc8b52fbcf",
     "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean": "37fda52f16e1def8cdf648982c24149f1c4ac8afafdaca732f260f97d263fa19",
     "Landau/FoundationsOfAnalysis/ChapterII/Order.lean": "b38b1b20f33b74fe8bd9faa978ac4a9b8a1d20b51caa66748bca2aad469fad57",
     "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean": "d93cbcd6d9a0bef7ab7fff48928a39f479cba934259007cd9e9e669d6674bf53",
     "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean": "e7cbd418fe09786a223932680d6ca71782d69594888dd2ac5144c068777c580b",
-    "Landau.lean": "b40b8e33dc5b53bbf1342395476e8dd6cae520553cadec46b29fdefe072dc3f4"
+    "Landau.lean": "6ffdb4de854a424636a88c1dec3d744000b4605e9ba15e527b2e7c4057a4f43b"
   }
 }

@@ -1701,5 +1701,128 @@
     ],
     "summary": "For any positive rationals X and Y, Y times U equal to X has exactly one rational solution.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean"
+  },
+  "theorem-111": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.DenominatorOnePreservesAndReflectsComparison",
+    "dependencies": [
+      "definition-10",
+      "definition-8",
+      "definition-9",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.lt_iff_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.mul_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.natural_eq_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.one_val"
+    ],
+    "summary": "Fractions x/1 and y/1 have each of the three comparisons exactly when their positive natural numerators do, in both directions.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean"
+  },
+  "definition-25": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.IsPositiveInteger",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural"
+    ],
+    "summary": "An integer is a rational class containing a fraction x/1; these integers are positive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean"
+  },
+  "theorem-112": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.DenominatorOnePreservesAdditionAndMultiplication",
+    "dependencies": [
+      "definition-13",
+      "definition-15",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.mul_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.one_val",
+      "theorem-57"
+    ],
+    "summary": "Both addition and multiplication of denominator-one fractions agree up to equivalence with the respective operations on numerators.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean"
+  },
+  "theorem-113": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.PositiveIntegersSatisfyThePeanoAxioms",
+    "dependencies": [
+      "axiom-3",
+      "axiom-4",
+      "axiom-5",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.Integer",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerOfNatural_injective",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerSuccessor",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerSuccessor_ofNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerToNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerToNatural_spec",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists"
+    ],
+    "summary": "The positive integer subtype satisfies all five natural-number axioms, with the specified one class and successor class.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean"
+  },
+  "definition-26": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.NaturalNumberAsRationalInteger",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction"
+    ],
+    "summary": "The former natural number x now denotes the rational integer class of x/1.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean"
+  },
+  "theorem-114": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionClassSolvesIntegerMultiplication",
+    "dependencies": [
+      "definition-15",
+      "definition-24",
+      "definition-26",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.mul_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.one_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction"
+    ],
+    "summary": "If Z is the rational corresponding to x/y, the rational integer y times Z equals the rational integer x.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean"
+  },
+  "definition-27": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.RationalDivision",
+    "dependencies": [
+      "theorem-110"
+    ],
+    "summary": "The quotient of X by Y is the unique rational U from Theorem 110.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean"
+  },
+  "theorem-115": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.RationalArchimedeanProperty",
+    "dependencies": [
+      "definition-18",
+      "definition-24",
+      "definition-26",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.lt_iff_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.mul_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.one_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_cases",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_greater_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction"
+    ],
+    "summary": "For any positive rationals X and Y, a positive integer multiple of X exceeds Y.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean"
   }
 }

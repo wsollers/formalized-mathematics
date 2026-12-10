@@ -1234,5 +1234,184 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
     "summary": "Preliminary remark to Theorem 101: if X is less than or equal to Y, Y plus U equal to X has no positive rational solution."
+  },
+  {
+    "id": "II.S5.supporting-result.P054L022O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 54,
+      "printed_page": "40",
+      "line_start": 22
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p054_l022_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.IntegerHasUniqueNaturalRepresentative",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterII.Integer",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerOfNatural_injective",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integer_cases",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+    "summary": "Each integer has exactly one natural representative."
+  },
+  {
+    "id": "II.S5.supporting-result.P054L022O02",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 54,
+      "printed_page": "40",
+      "line_start": 22
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p054_l022_o02",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.NaturalDeterminesUniqueInteger",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.Integer",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_member_iff",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists",
+      "theorem-37"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+    "summary": "Conversely, each natural determines exactly one integer class."
+  },
+  {
+    "id": "II.S5.supporting-result.P054L031O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 54,
+      "printed_page": "40",
+      "line_start": 31
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p054_l031_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.IntegerAdditionAndMultiplicationAreClosed",
+    "dependencies": [
+      "definition-22",
+      "definition-24",
+      "definition-25",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.Integer",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integer_cases",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_add_ofFraction",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction",
+      "theorem-112",
+      "theorem-38"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+    "summary": "The sum and product of two integers are integers."
+  },
+  {
+    "id": "II.S5.supporting-result.P056L014O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 56,
+      "printed_page": "42",
+      "line_start": 14
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p056_l014_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.RationalMultiplicationByOne",
+    "dependencies": [
+      "definition-15",
+      "definition-24",
+      "definition-26",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.mul_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.one_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_cases",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+    "summary": "Multiplication of a rational by the integer one leaves it unchanged."
+  },
+  {
+    "id": "II.S5.supporting-result.P056L041O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 56,
+      "printed_page": "42",
+      "line_start": 41
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p056_l041_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.IntegerQuotientAgreesWithFractionClass",
+    "dependencies": [
+      "definition-26",
+      "definition-27",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+      "theorem-114"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+    "summary": "The rational quotient of integers x and y is the class of the original fraction x/y."
+  },
+  {
+    "id": "II.S5.supporting-result.P056L047O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 56,
+      "printed_page": "42",
+      "line_start": 47
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p056_l047_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.EveryRationalIsAnIntegerQuotient",
+    "dependencies": [
+      "II.S5.supporting-result.P056L041O01",
+      "definition-26",
+      "definition-27",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_cases"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+    "summary": "Every rational can be expressed as a quotient of positive integers."
   }
 ]
