@@ -2208,5 +2208,33 @@
     ],
     "summary": "Two non-strict cut inequalities can be added.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean"
+  },
+  "theorem-140": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutSubtractionExistsAndIsUnique",
+    "dependencies": [
+      "definition-30",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut_solves_addition",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists",
+      "theorem-130",
+      "theorem-136"
+    ],
+    "summary": "If the first cut exceeds the second, adding a cut to the second to obtain the first has exactly one solution.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean"
+  },
+  "definition-35": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutSubtraction",
+    "dependencies": [
+      "definition-30",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut"
+    ],
+    "summary": "The difference of two strictly ordered cuts is the unique cut from Theorem 140.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean"
   }
 }

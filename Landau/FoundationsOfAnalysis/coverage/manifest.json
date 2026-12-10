@@ -4545,11 +4545,20 @@
         "line_start": 63
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_140",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutSubtractionExistsAndIsUnique",
+      "dependencies": [
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut_solves_addition",
+        "support:Landau.FoundationsOfAnalysis.UniqueExists",
+        "theorem-130",
+        "theorem-136"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+      "summary": "If the first cut exceeds the second, adding a cut to the second to obtain the first has exactly one solution."
     },
     {
       "id": "definition-35",
@@ -4565,11 +4574,16 @@
         "line_start": 55
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_35",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutSubtraction",
+      "dependencies": [
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+      "summary": "The difference of two strictly ordered cuts is the unique cut from Theorem 140."
     },
     {
       "id": "theorem-141",
@@ -9981,6 +9995,63 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
       "summary": "Every rational can be expressed as a quotient of positive integers."
+    },
+    {
+      "id": "III.S3.supporting-result.P066L010O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 66,
+        "printed_page": "52",
+        "line_start": 10
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_supporting_result_p066_l010_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.NonpositiveCutDifferenceHasNoSolution",
+      "dependencies": [
+        "definition-33",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-123",
+        "theorem-133"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+      "summary": "No positive-cut solution to subtraction exists when the first cut is less than or equal to the second."
+    },
+    {
+      "id": "III.S3.supporting-result.P066L022O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 66,
+        "printed_page": "52",
+        "line_start": 22
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_supporting_result_p066_l022_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.PositiveDifferencesFormCut",
+      "dependencies": [
+        "definition-23",
+        "definition-28",
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass_iff",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.difference_class_is_cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+      "summary": "The positive rational differences of a lower number for the larger cut and an upper number for the smaller cut form a cut."
     }
   ],
   "supporting_declarations": [
@@ -10653,6 +10724,116 @@
         "theorem-92",
         "theorem-93",
         "theorem-94"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Additive description of Landau\u2019s set of positive differences.",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass_iff",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass_iff",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove the additive description is precisely the set of positive rational differences in the source.",
+      "dependencies": [
+        "definition-23",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+        "theorem-94"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.difference_class_is_cut",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.difference_class_is_cut",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Verify all cut conditions for the difference lower class.",
+      "dependencies": [
+        "III.S1.supporting-result.P058L019O01",
+        "definition-23",
+        "definition-28",
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass_iff",
+        "theorem-120",
+        "theorem-82",
+        "theorem-83",
+        "theorem-86",
+        "theorem-92",
+        "theorem-94",
+        "theorem-96",
+        "theorem-97"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.differenceCut",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "The explicit cut used to prove existence in Theorem 140.",
+      "dependencies": [
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.difference_class_is_cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut_solves_addition",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.differenceCut_solves_addition",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove the explicitly constructed difference cut solves the required addition equation.",
+      "dependencies": [
+        "III.S1.supporting-result.P058L019O01",
+        "definition-23",
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_gap_exists",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut",
+        "theorem-120",
+        "theorem-83",
+        "theorem-92",
+        "theorem-93",
+        "theorem-96"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Verify the named difference is the unique solution.",
+      "dependencies": [
+        "definition-30",
+        "definition-35",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut_solves_addition",
+        "theorem-130",
+        "theorem-136"
       ]
     }
   ],

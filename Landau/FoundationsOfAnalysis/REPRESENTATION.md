@@ -141,3 +141,9 @@ uses induction and the rational Archimedean property to prove an exact gap;
 this replaces Landau’s least-crossing-index argument without changing its
 statement. Its subtraction expression explicitly carries the required proof
 that the upper rational exceeds the lower rational.
+
+Cut subtraction uses the set of D for which some upper number Y of the
+subtrahend has Y + D lower for the minuend. `differenceLowerClass_iff` proves
+this is exactly Landau’s set of positive differences X - Y. Theorem 140
+constructs this cut and proves both the addition equation and uniqueness.
+Definition 35 keeps the explicit construction and requires strict cut order.

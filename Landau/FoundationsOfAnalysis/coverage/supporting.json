@@ -669,5 +669,115 @@
       "theorem-93",
       "theorem-94"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Additive description of Landau\u2019s set of positive differences.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass_iff",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove the additive description is precisely the set of positive rational differences in the source.",
+    "dependencies": [
+      "definition-23",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+      "theorem-94"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.difference_class_is_cut",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.difference_class_is_cut",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify all cut conditions for the difference lower class.",
+    "dependencies": [
+      "III.S1.supporting-result.P058L019O01",
+      "definition-23",
+      "definition-28",
+      "definition-30",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass_iff",
+      "theorem-120",
+      "theorem-82",
+      "theorem-83",
+      "theorem-86",
+      "theorem-92",
+      "theorem-94",
+      "theorem-96",
+      "theorem-97"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.differenceCut",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "The explicit cut used to prove existence in Theorem 140.",
+    "dependencies": [
+      "definition-30",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.difference_class_is_cut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut_solves_addition",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.differenceCut_solves_addition",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove the explicitly constructed difference cut solves the required addition equation.",
+    "dependencies": [
+      "III.S1.supporting-result.P058L019O01",
+      "definition-23",
+      "definition-30",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_gap_exists",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut",
+      "theorem-120",
+      "theorem-83",
+      "theorem-92",
+      "theorem-93",
+      "theorem-96"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify the named difference is the unique solution.",
+    "dependencies": [
+      "definition-30",
+      "definition-35",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut_solves_addition",
+      "theorem-130",
+      "theorem-136"
+    ]
   }
 ]

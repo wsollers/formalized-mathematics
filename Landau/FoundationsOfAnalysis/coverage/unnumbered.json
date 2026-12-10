@@ -1429,5 +1429,62 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
     "summary": "Every rational can be expressed as a quotient of positive integers."
+  },
+  {
+    "id": "III.S3.supporting-result.P066L010O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 66,
+      "printed_page": "52",
+      "line_start": 10
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_supporting_result_p066_l010_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.NonpositiveCutDifferenceHasNoSolution",
+    "dependencies": [
+      "definition-33",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-123",
+      "theorem-133"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+    "summary": "No positive-cut solution to subtraction exists when the first cut is less than or equal to the second."
+  },
+  {
+    "id": "III.S3.supporting-result.P066L022O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 66,
+      "printed_page": "52",
+      "line_start": 22
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_supporting_result_p066_l022_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.PositiveDifferencesFormCut",
+    "dependencies": [
+      "definition-23",
+      "definition-28",
+      "definition-30",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.difference_class_is_cut"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+    "summary": "The positive rational differences of a lower number for the larger cut and an upper number for the smaller cut form a cut."
   }
 ]
