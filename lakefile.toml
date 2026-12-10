@@ -1,0 +1,6 @@
+name = "formalized-mathematics"
+version = "0.1.0"
+defaultTargets = ["Landau"]
+
+[[lean_lib]]
+name = "Landau"

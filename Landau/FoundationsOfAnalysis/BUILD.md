@@ -1,0 +1,53 @@
+# Build and coverage verification
+
+The pin `leanprover/lean4:v4.32.1` was read directly from
+`F:\repos\AdventuresInMathematics\lean-toolchain` on 2026-12-10. The installed
+compiler reports commit `f054605aea4b840552cca2e725580bffd1e1b704`.
+
+No mathlib dependency is currently used. If introduced, it must be tested with
+this toolchain and pinned by commit in the Lake configuration and manifest.
+Do not change the Lean pin merely to accommodate a newer mathlib revision.
+
+Run from the repository root, with Python 3.10 or newer and the pinned Lean
+toolchain installed:
+
+```powershell
+lake build
+python scripts/test_coverage.py
+python scripts/check_coverage.py --build
+```
+
+The combined command is `scripts/check.ps1`; `-Python` accepts an explicit
+interpreter path. The locally tested interpreter is
+`F:\repos\librarian\.venv\Scripts\python.exe`.
+
+For full-book acceptance:
+
+```powershell
+python scripts/check_coverage.py --build --require-complete
+```
+
+This command **must fail in the current repository**. A successful incremental
+check reports the number of declarations actually checked and explicitly reports
+that the book is incomplete. Building the empty entry point verifies setup only.
+
+The checks validate numbered-heading coverage, unique identifiers and names,
+source locations, review metadata, dependency references, the empty root README,
+and the exact toolchain pin. They reject proof placeholders and custom `axiom`
+commands in Lean code, ignoring nested comments and ordinary strings. Each
+claimed implementation must have its numbered declaration and a direct `abbrev`
+alias in its recorded source file. A generated Lean module imports the entry
+point and checks both names, alias equality, and transitive axioms. Only Lean's
+standard `propext`, `Classical.choice`, and `Quot.sound` are allowed; use of any
+must be explained in the formalization's representation notes. Imported custom
+axioms and `sorryAx` fail the audit.
+
+Generated compiler logs and check modules live under `.lake/coverage` and are
+not versioned. Regression tests use temporary Lake projects under
+`.lake/coverage-tests` to ensure genuine compiler failures for missing names,
+placeholders, and invented axioms. These fixtures are not book formalizations.
+
+The checks cannot determine whether a Lean proposition faithfully expresses the
+source. That requires source review. They also cannot certify that the open
+unnumbered inventory is exhaustive. Never promote status solely because a
+heading detector found a number or a trivial proposition compiled.

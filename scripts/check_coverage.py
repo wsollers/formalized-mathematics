@@ -1,0 +1,221 @@
+"""Validate source accounting; optionally compile every claimed implementation.
+
+A passing incremental check is NOT evidence of complete book coverage.
+Use --require-complete for the final acceptance gate.
+"""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "Landau/FoundationsOfAnalysis/coverage/manifest.json"
+EXPECTED_SHA = "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738"
+STATES = {"located", "inventoried", "implemented", "verified"}
+
+
+def lean_code(text):
+    """Mask nested Lean comments and ordinary strings, retaining line positions.
+
+    Raw strings are deliberately unsupported: reject them instead of potentially
+    overlooking a proof token. Character literals do not hide banned keywords.
+    """
+    if re.search(r'\br#+"', text):
+        raise ValueError("Raw strings require a scanner extension before use")
+    output = []
+    pos, depth = 0, 0
+    while pos < len(text):
+        if text.startswith("/-", pos):
+            depth += 1
+            output.extend("  ")
+            pos += 2
+        elif depth and text.startswith("-/", pos):
+            depth -= 1
+            output.extend("  ")
+            pos += 2
+        elif depth:
+            output.append("\n" if text[pos] == "\n" else " ")
+            pos += 1
+        elif text.startswith("--", pos):
+            end = text.find("\n", pos)
+            end = len(text) if end < 0 else end
+            output.extend(" " * (end - pos))
+            pos = end
+        elif text[pos] == '"':
+            output.append(" ")
+            pos += 1
+            while pos < len(text):
+                char = text[pos]
+                output.append("\n" if char == "\n" else " ")
+                pos += 1
+                if char == "\\" and pos < len(text):
+                    output.append(" ")
+                    pos += 1
+                elif char == '"':
+                    break
+            else:
+                raise ValueError("Unterminated Lean string")
+        else:
+            output.append(text[pos])
+            pos += 1
+    if depth:
+        raise ValueError("Unterminated Lean comment")
+    return "".join(output)
+
+
+def validate_manifest(manifest):
+    errors = []
+    if manifest.get("source_id") != "SRC-000372" or manifest.get("source_sha256") != EXPECTED_SHA:
+        errors.append("Source identity does not match SRC-000372")
+    items = manifest["items"]
+    ids = [item["id"] for item in items]
+    if len(ids) != len(set(ids)):
+        errors.append("Duplicate item identifiers")
+    expected = {f"{kind}-{n}" for kind, count in
+                [("theorem", 301), ("definition", 73), ("axiom", 5)]
+                for n in range(1, count + 1)}
+    numbered = {item["id"] for item in items if item.get("original_number") is not None}
+    if numbered != expected:
+        errors.append(f"Numbered heading mismatch: missing {sorted(expected-numbered)}, extra {sorted(numbered-expected)}")
+    names = []
+    for item in items:
+        label = item["id"]
+        if item["status"] not in STATES:
+            errors.append(f"{label}: invalid status")
+        src = item["source"]
+        if src.get("source_id") != "SRC-000372" or not 1 <= src.get("pdf_page", 0) <= 150:
+            errors.append(f"{label}: missing source identity or PDF page")
+        if not src.get("printed_page") or src.get("line_start", 0) < 1:
+            errors.append(f"{label}: missing printed page or line")
+        for key in ("lean_declaration", "readable_alias"):
+            if item.get(key):
+                names.append(item[key])
+        if item["status"] != "located":
+            if item.get("source_review") not in ("image-reviewed", "text-reviewed"):
+                errors.append(f"{label}: inventoried item lacks source review")
+            if not item.get("summary") or item.get("dependencies") is None:
+                errors.append(f"{label}: inventoried item lacks summary or dependency audit")
+            if not item.get("lean_declaration") or not item.get("readable_alias"):
+                errors.append(f"{label}: inventoried item lacks names")
+        for dep in item.get("dependencies") or []:
+            if dep not in ids:
+                errors.append(f"{label}: unknown dependency {dep}")
+        alias = item.get("readable_alias")
+        if alias and not re.fullmatch(r"[A-Z][A-Za-z0-9]*", alias.rsplit(".", 1)[-1]):
+            errors.append(f"{label}: alias is not PascalCase")
+    if len(names) != len(set(names)):
+        errors.append("Duplicate Lean declaration or alias names")
+    if [p["pdf_page"] for p in manifest["pages"]] != list(range(1, 151)):
+        errors.append("Page accounting is incomplete")
+    return errors
+
+
+def check_sources(root, items):
+    errors = []
+    source_code = {}
+    banned = re.compile(r"\b(sorry|admit|sorryAx|axiom|unsafe|implemented_by)\b")
+    for path in root.rglob("*.lean"):
+        if ".lake" in path.relative_to(root).parts:
+            continue
+        try:
+            code = lean_code(path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            errors.append(f"{path}: {exc}")
+            continue
+        source_code[path.relative_to(root).as_posix()] = code
+        for match in banned.finditer(code):
+            line = code[:match.start()].count("\n") + 1
+            errors.append(f"{path}:{line}: forbidden token {match[0]}")
+    for item in items:
+        if item["status"] not in ("implemented", "verified"):
+            continue
+        code = source_code.get(item.get("lean_file"))
+        if code is None:
+            errors.append(f"{item['id']}: implementation file missing")
+            continue
+        declaration = item["lean_declaration"].rsplit(".", 1)[-1]
+        if not re.search(r"\b(?:theorem|def|abbrev|inductive|structure)\s+" + re.escape(declaration) + r"\b", code):
+            errors.append(f"{item['id']}: declaration missing from implementation file")
+        alias = item["readable_alias"].rsplit(".", 1)[-1]
+        # Prescribed transparent alias form: abbrev Alias := @numbered_decl.
+        target = "(?:" + re.escape(item["lean_declaration"]) + "|" + re.escape(declaration) + ")"
+        if not re.search(r"\babbrev\s+" + re.escape(alias) + r"\s*:=\s*@?" + target + r"\b", code):
+            errors.append(f"{item['id']}: direct abbrev alias missing")
+    return errors
+
+
+def run(command):
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
+                            encoding="utf-8", errors="replace")
+    if result.returncode:
+        raise RuntimeError(result.stdout + result.stderr)
+    return result.stdout + result.stderr
+
+
+def verify(items):
+    output = run(["lake", "build"])
+    claimed = [item for item in items if item["status"] in ("implemented", "verified")]
+    lines = ["import Landau", "set_option autoImplicit false"]
+    for item in claimed:
+        declaration, alias = item["lean_declaration"], item["readable_alias"]
+        lines.extend([f"#check {declaration}", f"#check {alias}",
+                      f"example : @{alias} = @{declaration} := rfl",
+                      f"#print axioms {declaration}", f"#print axioms {alias}"])
+    path = ROOT / ".lake/coverage/Check.lean"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    output += run(["lake", "env", "lean", str(path)])
+    if re.search(r"\bsorry\b|\bsorryAx\b", output):
+        raise RuntimeError("Compiler reported a proof placeholder:\n" + output)
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    audits = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", output)
+    no_axioms = re.findall(r"does not depend on any axioms", output)
+    if len(audits) + len(no_axioms) != 2 * len(claimed):
+        raise RuntimeError("Missing compiler axiom audit output")
+    for audit in audits:
+        axioms = {s.strip() for s in audit.split(",") if s.strip()}
+        if axioms - allowed:
+            raise RuntimeError(f"Unapproved axioms: {sorted(axioms-allowed)}")
+    (path.parent / "build.log").write_text(output, encoding="utf-8")
+    return len(claimed)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build", action="store_true")
+    parser.add_argument("--require-complete", action="store_true")
+    args = parser.parse_args()
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    errors = validate_manifest(manifest) + check_sources(ROOT, manifest["items"])
+    if (ROOT / "README.md").read_bytes():
+        errors.append("Root README.md must remain empty")
+    if (ROOT / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.32.1":
+        errors.append("Toolchain no longer matches the inspected AIM pin")
+    if args.require_complete:
+        if not manifest["full_source_inventory_complete"]:
+            errors.append("Full source inventory is incomplete")
+        if any(p["unnumbered_review"] != "complete" for p in manifest["pages"]):
+            errors.append("Unnumbered page audit is incomplete")
+        remaining = sum(i["status"] != "verified" for i in manifest["items"])
+        if remaining:
+            errors.append(f"{remaining} source items are not verified")
+        if not args.build:
+            errors.append("Complete acceptance requires --build")
+    counts = Counter(i["status"] for i in manifest["items"])
+    print("Recorded status:", json.dumps(dict(counts), sort_keys=True))
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 1
+    checked = verify(manifest["items"]) if args.build else None
+    print(f"Declarations verified in this invocation: {checked if checked is not None else 'not checked'}")
+    print("Full book complete: NO" if not manifest["full_source_inventory_complete"]
+          or any(i["status"] != "verified" for i in manifest["items"])
+          else "Full book complete: YES" if args.build else "Full book complete: not checked")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

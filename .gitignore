@@ -34,3 +34,8 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Source books and page extracts must remain outside Git.
+*.pdf
+*.pdf.txt
+source-cache/

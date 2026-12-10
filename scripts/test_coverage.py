@@ -1,0 +1,85 @@
+"""Regression tests for false-positive coverage and proof verification."""
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import check_coverage as coverage
+
+
+class InventoryTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = json.loads(coverage.MANIFEST.read_text(encoding="utf-8"))
+
+    def test_current_inventory_is_consistent(self):
+        self.assertEqual(coverage.validate_manifest(self.manifest), [])
+
+    def test_deleted_numbered_item_is_detected(self):
+        self.manifest["items"] = [i for i in self.manifest["items"] if i["id"] != "theorem-301"]
+        self.assertTrue(any("theorem-301" in e for e in coverage.validate_manifest(self.manifest)))
+
+    def test_missing_implementation_is_detected(self):
+        row = copy.deepcopy(next(i for i in self.manifest["items"] if i["id"] == "theorem-1"))
+        row["status"] = "verified"
+        self.assertTrue(any("file missing" in e for e in coverage.check_sources(coverage.ROOT, [row])))
+
+    def test_nested_comments_do_not_hide_following_placeholder(self):
+        code = coverage.lean_code('/- sorry /- admit -/ -/ theorem x : True := by sorry')
+        self.assertEqual(code.count("sorry"), 1)
+
+    def test_comment_and_string_examples_are_not_proof_tokens(self):
+        code = coverage.lean_code('-- sorry\ndef exampleText := "admit"\n/- axiom -/')
+        self.assertNotIn("sorry", code)
+        self.assertNotIn("admit", code)
+        self.assertNotIn("axiom", code)
+
+
+class CompilerTests(unittest.TestCase):
+    """Actual Lean runs: missing names and imported axioms must fail closed."""
+    def setUp(self):
+        base = coverage.ROOT / ".lake/coverage-tests"
+        base.mkdir(parents=True, exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(dir=base)
+        self.root = Path(self.temporary.name)
+        (self.root / "lean-toolchain").write_text("leanprover/lean4:v4.32.1\n")
+        (self.root / "lakefile.toml").write_text(
+            'name = "coverage-test"\ndefaultTargets = ["Landau"]\n[[lean_lib]]\nname = "Landau"\n')
+        self.row = {"id": "test", "status": "implemented", "lean_declaration": "testTheorem",
+                    "readable_alias": "TestTheorem", "lean_file": "Landau.lean"}
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def verify_source(self, source):
+        (self.root / "Landau.lean").write_text(source, encoding="utf-8")
+        with patch.object(coverage, "ROOT", self.root):
+            return coverage.verify([self.row])
+
+    def test_proved_declaration_and_alias_pass(self):
+        self.assertEqual(self.verify_source(
+            'theorem testTheorem : True := True.intro\nabbrev TestTheorem := testTheorem\n'), 1)
+
+    def test_missing_declaration_fails(self):
+        with self.assertRaises(RuntimeError):
+            self.verify_source('-- No declarations\n')
+
+    def test_placeholder_fails(self):
+        with self.assertRaises(RuntimeError):
+            self.verify_source('theorem testTheorem : True := by sorry\nabbrev TestTheorem := testTheorem\n')
+
+    def test_invented_axiom_fails(self):
+        with self.assertRaises(RuntimeError):
+            self.verify_source('axiom invented : False\ntheorem testTheorem : False := invented\n'
+                               'abbrev TestTheorem := testTheorem\n')
+
+    def test_alias_to_other_declaration_fails_static_check(self):
+        (self.root / "Landau.lean").write_text(
+            'theorem testTheorem : True := True.intro\n'
+            'theorem other : True := True.intro\nabbrev TestTheorem := other\n')
+        self.assertTrue(any("alias missing" in e for e in coverage.check_sources(self.root, [self.row])))
+
+
+if __name__ == "__main__":
+    unittest.main()

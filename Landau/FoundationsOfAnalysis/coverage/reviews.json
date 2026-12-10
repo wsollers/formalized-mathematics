@@ -1,0 +1,102 @@
+{
+  "axiom-1": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber",
+    "dependencies": [],
+    "summary": "The natural-number domain contains the distinguished number one."
+  },
+  "axiom-2": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorExistsUniquely",
+    "dependencies": [],
+    "summary": "Every natural number has exactly one successor in the domain."
+  },
+  "axiom-3": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorIsNotOne",
+    "dependencies": [],
+    "summary": "No natural number has one as its successor."
+  },
+  "axiom-4": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorIsInjective",
+    "dependencies": [],
+    "summary": "Equal successors have equal predecessors."
+  },
+  "axiom-5": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.InductionFromOne",
+    "dependencies": [],
+    "summary": "A set containing one and closed under successor contains every natural number."
+  },
+  "theorem-1": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorPreservesInequality",
+    "dependencies": ["axiom-4"],
+    "summary": "Distinct natural numbers have distinct successors."
+  },
+  "theorem-2": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorHasNoFixedPoint",
+    "dependencies": ["axiom-1", "axiom-3", "axiom-5", "theorem-1"],
+    "summary": "The successor of a natural number is different from that number."
+  },
+  "theorem-3": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.NonOneHasUniquePredecessor",
+    "dependencies": ["axiom-3", "axiom-4", "axiom-5"],
+    "summary": "Every natural number other than one is the successor of exactly one natural number."
+  },
+  "theorem-4": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionExistsUniquely",
+    "dependencies": ["axiom-2", "axiom-5"],
+    "summary": "There exists a unique binary operation on positive natural numbers satisfying x + 1 = successor x and x + successor y = successor (x + y).",
+    "review_note": "Uniqueness is uniqueness of the entire operation, not merely equality to an already chosen sum. Joint heading with Definition 1. Proof continues on PDF 19, printed 5."
+  },
+  "definition-1": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Addition",
+    "dependencies": ["theorem-4"],
+    "summary": "Addition is the unique operation constructed in Theorem 4; its output is called the sum."
+  },
+  "theorem-5": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsAssociative",
+    "dependencies": ["axiom-5", "theorem-4", "definition-1"],
+    "summary": "Addition of positive natural numbers is associative."
+  },
+  "theorem-6": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsCommutative",
+    "dependencies": ["axiom-5", "theorem-4", "definition-1"],
+    "summary": "Addition of positive natural numbers is commutative."
+  },
+  "theorem-7": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AddingPositiveNumberChangesRightOperand",
+    "dependencies": ["axiom-3", "axiom-5", "theorem-1", "definition-1"],
+    "summary": "For positive natural numbers x and y, y is not equal to x + y."
+  },
+  "theorem-8": {
+    "source_review": "image-reviewed",
+    "status": "inventoried",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionPreservesRightInequality",
+    "dependencies": ["axiom-5", "theorem-1", "theorem-4", "definition-1"],
+    "summary": "If y and z are different positive natural numbers, then x + y and x + z are different.",
+    "review_note": "Statement image-reviewed; printed proof continues on PDF 21. Dependencies include the recursive construction used there."
+  }
+}
