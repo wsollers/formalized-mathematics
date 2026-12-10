@@ -4214,11 +4214,30 @@
         "line_start": 9
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_129",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.SumOfLowerNumbersFormsCutAndExcludesUpperSums",
+      "dependencies": [
+        "II.S5.supporting-result.P056L014O01",
+        "III.S1.supporting-result.P058L019O01",
+        "definition-26",
+        "definition-27",
+        "definition-28",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.sumLowerClass",
+        "theorem-102",
+        "theorem-104",
+        "theorem-105",
+        "theorem-106",
+        "theorem-120",
+        "theorem-81",
+        "theorem-83",
+        "theorem-96",
+        "theorem-98"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "I: The rational sums of a lower number for each cut form a cut. II: None is a sum of two upper numbers for those cuts."
     },
     {
       "id": "definition-34",
@@ -4234,11 +4253,19 @@
         "line_start": 29
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_34",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutAddition",
+      "dependencies": [
+        "definition-30",
+        "definition-31",
+        "definition-32",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.sumLowerClass",
+        "theorem-129"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "The sum of two cuts is exactly the cut constructed in Theorem 129."
     },
     {
       "id": "theorem-130",
@@ -4254,11 +4281,15 @@
         "line_start": 33
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_130",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutAdditionIsCommutative",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-92"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "Cut addition is commutative."
     },
     {
       "id": "theorem-131",
@@ -4274,11 +4305,16 @@
         "line_start": 37
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_131",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutAdditionIsAssociative",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-93"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "Cut addition is associative."
     },
     {
       "id": "theorem-132",
@@ -4294,11 +4330,19 @@
         "line_start": 41
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_132",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutHasExactRationalGap",
+      "dependencies": [
+        "definition-18",
+        "definition-23",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_gap_exists",
+        "theorem-94"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "For any positive rational A and cut, there are a lower X and upper U with U minus X equal to A."
     },
     {
       "id": "theorem-133",
@@ -4314,11 +4358,17 @@
         "line_start": 23
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_133",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutSumExceedsFirstSummand",
+      "dependencies": [
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-132"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "The sum of two positive cuts exceeds its first summand."
     },
     {
       "id": "theorem-134",
@@ -4334,11 +4384,23 @@
         "line_start": 37
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_134",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutAdditionPreservesStrictOrder",
+      "dependencies": [
+        "III.S1.supporting-result.P058L019O01",
+        "definition-23",
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-129",
+        "theorem-132",
+        "theorem-83",
+        "theorem-92",
+        "theorem-93"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "Adding the same cut preserves strict greater than."
     },
     {
       "id": "theorem-135",
@@ -4354,11 +4416,17 @@
         "line_start": 59
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_135",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutAdditionPreservesComparison",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-121",
+        "theorem-122",
+        "theorem-134"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "Adding the same cut preserves greater than, equality, and less than, respectively."
     },
     {
       "id": "theorem-136",
@@ -4374,11 +4442,16 @@
         "line_start": 19
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_136",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutAdditionReflectsComparison",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-123",
+        "theorem-135"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "Cancel a common cut summand in each of the three comparisons."
     },
     {
       "id": "theorem-137",
@@ -4394,11 +4467,19 @@
         "line_start": 28
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_137",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutAdditionPreservesTwoStrictInequalities",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-121",
+        "theorem-122",
+        "theorem-126",
+        "theorem-130",
+        "theorem-134"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "Two strict cut inequalities can be added."
     },
     {
       "id": "theorem-138",
@@ -4414,11 +4495,17 @@
         "line_start": 45
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_138",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutAdditionPreservesMixedInequalities",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-130",
+        "theorem-134",
+        "theorem-137"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "Adding a strict and non-strict cut inequality gives a strict inequality."
     },
     {
       "id": "theorem-139",
@@ -4434,11 +4521,15 @@
         "line_start": 55
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_139",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutAdditionPreservesNonStrictOrder",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-138"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "summary": "Two non-strict cut inequalities can be added."
     },
     {
       "id": "theorem-140",
@@ -10487,6 +10578,81 @@
         "III.S1.definition.P057L025O01",
         "definition-29",
         "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.sumLowerClass",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.sumLowerClass",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "The set of actual rational sums used in Theorem 129.",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_integer_successor",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.rational_integer_successor",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Transport positive-natural successor to addition of rational integer one.",
+      "dependencies": [
+        "definition-26",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_add_ofFraction",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff",
+        "theorem-112",
+        "theorem-38"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.integer_multiple_successor",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.integer_multiple_successor",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Recurrence for positive integer multiples of a positive rational.",
+      "dependencies": [
+        "II.S5.supporting-result.P056L014O01",
+        "definition-26",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_integer_successor",
+        "theorem-102",
+        "theorem-104"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_gap_exists",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.cut_gap_exists",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove an exact crossing gap by induction and the Archimedean property, without choosing a least index.",
+      "dependencies": [
+        "II.S5.supporting-result.P056L014O01",
+        "axiom-5",
+        "definition-26",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.integer_multiple_successor",
+        "theorem-102",
+        "theorem-115",
+        "theorem-119",
+        "theorem-82",
+        "theorem-83",
+        "theorem-86",
+        "theorem-92",
+        "theorem-93",
+        "theorem-94"
       ]
     }
   ],

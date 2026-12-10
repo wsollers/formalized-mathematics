@@ -594,5 +594,80 @@
       "definition-29",
       "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.sumLowerClass",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.sumLowerClass",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "The set of actual rational sums used in Theorem 129.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_integer_successor",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.rational_integer_successor",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Transport positive-natural successor to addition of rational integer one.",
+    "dependencies": [
+      "definition-26",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_add_ofFraction",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff",
+      "theorem-112",
+      "theorem-38"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.integer_multiple_successor",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.integer_multiple_successor",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Recurrence for positive integer multiples of a positive rational.",
+    "dependencies": [
+      "II.S5.supporting-result.P056L014O01",
+      "definition-26",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_integer_successor",
+      "theorem-102",
+      "theorem-104"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_gap_exists",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.cut_gap_exists",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove an exact crossing gap by induction and the Archimedean property, without choosing a least index.",
+    "dependencies": [
+      "II.S5.supporting-result.P056L014O01",
+      "axiom-5",
+      "definition-26",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integer_multiple_successor",
+      "theorem-102",
+      "theorem-115",
+      "theorem-119",
+      "theorem-82",
+      "theorem-83",
+      "theorem-86",
+      "theorem-92",
+      "theorem-93",
+      "theorem-94"
+    ]
   }
 ]

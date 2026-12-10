@@ -134,3 +134,10 @@ unnumbered CutCharacterization theorem proves equivalence with downward closure
 and existence of a larger member. Definition 29 uses subtype equality with an
 explicit extensionality theorem. Definitions 30-31 use Landau’s existential
 lower/upper witnesses rather than importing a real-number order.
+
+Cut addition retains the exact set of sums of lower numbers. Theorem 129
+proves both cut validity and exclusion of upper-number sums. Theorem 132
+uses induction and the rational Archimedean property to prove an exact gap;
+this replaces Landau’s least-crossing-index argument without changing its
+statement. Its subtraction expression explicitly carries the required proof
+that the upper rational exceeds the lower rational.
