@@ -1,0 +1,209 @@
+[
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.instAdd",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.instAdd",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+    "kind": "instance",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.add_val",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.add_val",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.AdditionRecursion",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.AdditionRecursion",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.addition_recursion",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.addition_recursion",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.unique_difference_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.unique_difference_iff",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.UniqueExists",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.UniqueExists",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ExactlyOneOfThree",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ExactlyOneOfThree",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Natural",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+    "kind": "structure",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.natural_eq_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.natural_eq_iff",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.instOfNatOne",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.instOfNatOne",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+    "kind": "instance",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.one_val",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.one_val",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.successor",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.successor_val",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.successor_val",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.instMul",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.instMul",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+    "kind": "instance",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.mul_val",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.mul_val",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.MultiplicationRecursion",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationRecursion",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.multiplication_recursion",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.multiplication_recursion",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.instLT",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.instLT",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+    "kind": "instance",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.lt_iff_val",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.lt_iff_val",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.instLE",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.instLE",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+    "kind": "instance",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.le_iff_val",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.le_iff_val",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterI.ge_iff_definition_4",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.ge_iff_definition_4",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+  }
+]

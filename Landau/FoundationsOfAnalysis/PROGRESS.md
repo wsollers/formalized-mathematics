@@ -1,6 +1,8 @@
-# Progress — 2026-12-10
+# Progress - 2026-12-10
 
-**The requested formalization is not complete. No chapter is complete.**
+**The whole-book formalization is incomplete.** The numbered mathematics of
+Chapter I now compiles; its notation-convention records and the full-book source
+audit remain open, so no claim of complete chapter or book coverage is made.
 
 | Accounting category | Current result |
 |---|---:|
@@ -8,46 +10,39 @@
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 42; total still unknown |
-| Numbered items inventoried with reviewed statement, names and dependencies | 14 |
-| Book theorems implemented / verified | 0 / 0 |
-| Book definitions implemented / verified | 0 / 0 |
-| Book axioms represented / verified | 0 / 0 |
+| Unnumbered candidates recorded | 44; exhaustive total still unknown |
+| Numbered theorems verified | 36 / 301 |
+| Numbered definitions verified | 6 / 73 |
+| Peano axioms represented and checked | 5 / 5 |
+| Unnumbered mathematical definitions/results verified | 12 |
+| Implementation helpers and instances checked separately | 23 |
 
-The 14 inventoried items are Axioms 1–5, Theorems 1–8, and Definition 1.
-The other 407 records remain `located`. Some unnumbered prose has been read,
-but its dependency and representation audit has not been completed.
+Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5.
+There are 59 verified source records, 23 checked implementation helpers, and
+364 located source records still awaiting further work.
 
-Validation performed:
+Validation:
 
-- `lake build`: passed on Lean 4.32.1; setup-only build, no mathematical coverage.
-- `python scripts/test_coverage.py`: 10 tests passed, including real Lean runs
-  rejecting a missing declaration, a placeholder proof, and an invented axiom.
-- `python scripts/check_coverage.py --build`: passed incremental accounting;
-  zero source declarations verified.
-- Full-book acceptance is expected to fail until inventory and implementation
-  are complete.
+- `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
+- `python scripts/test_coverage.py`: all 10 regression tests passed.
+- `python scripts/check_coverage.py --build`: checked 82 declarations plus their
+  source aliases, with no proof placeholders or custom axioms.
+- The compiler axiom report and Lean-source hashes are in
+  `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.
+- Full-book acceptance remains intentionally failing.
 
 ## Remaining work
 
-1. Finish the page-by-page source inventory before starting formalization.
-   Resolve the remaining formulas from PDF images, fill descriptive aliases and
-   dependency lists, and audit unnumbered definitions and supporting statements.
-   Page retrieval and heading coverage do not satisfy this step.
-2. Establish the positive-natural representation and demonstrate its relation to
-   Landau's five axioms. Do not silently replace this domain with naturals
-   including zero. Prove the existence and uniqueness assertion in Theorem 4;
-   a recursive definition alone does not establish that theorem.
-3. Implement in dependency order, preserving the distinction between pairs of
-   positive naturals (fractions), their equivalence classes (positive rationals),
-   positive rational cuts, signed real numbers, and complex pairs. Prove each
-   required embedding or equivalence before transporting results through it.
-4. Track helper declarations and logical axioms separately from the book's
-   statements. Compile coherent increments and audit all aliases.
-5. Finish and run the strict acceptance gate. Only then report the entire book
-   covered and verified.
+1. Continue gathering and reviewing the remaining source statements, including
+   unnumbered content, before formalizing each affected dependency group.
+2. Formalize fractions as positive-natural pairs, then their equivalence classes,
+   positive rational cuts, signed reals, and complex pairs. Preserve the source
+   domains and construct the required identifications.
+3. Complete the notation-convention audit without assigning vacuous propositions
+   to typographic rules. Continue filling unresolved aliases and dependencies.
+4. Compile and commit coherent verified increments; run strict full-book
+   acceptance only when every source item is accounted for.
 
-No genuine external blocker is currently established. The HTTP service failure
-was bypassed through Librarian's read-only local operations. The outstanding
-source review and proof work is substantial unfinished work, not an excuse to
-claim completion or a source-access block.
+No external blocker is established. The REST service was unreachable, but
+Librarian's read-only local operations and the authoritative PDF are accessible.
+Remaining review and proof work is unfinished work, not a source-access blocker.

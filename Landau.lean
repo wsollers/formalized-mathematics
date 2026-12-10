@@ -1,7 +1,3 @@
-/-!
-Entry point for the Landau formalization.
+import Landau.FoundationsOfAnalysis.ChapterI.Unnumbered
 
-The source inventory is under `Landau/FoundationsOfAnalysis/coverage`.
-There are currently no formalized source statements. A successful build of
-this entry point checks project setup only, not coverage of the book.
--/
+/-! Entry point. See the coverage manifest for the exact verified scope. -/

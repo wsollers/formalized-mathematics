@@ -1,102 +1,590 @@
 {
   "axiom-1": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber",
     "dependencies": [],
-    "summary": "The natural-number domain contains the distinguished number one."
+    "summary": "The natural-number domain contains the distinguished number one.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean"
   },
   "axiom-2": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorExistsUniquely",
     "dependencies": [],
-    "summary": "Every natural number has exactly one successor in the domain."
+    "summary": "Every natural number has exactly one successor in the domain.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean"
   },
   "axiom-3": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorIsNotOne",
     "dependencies": [],
-    "summary": "No natural number has one as its successor."
+    "summary": "No natural number has one as its successor.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean"
   },
   "axiom-4": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorIsInjective",
     "dependencies": [],
-    "summary": "Equal successors have equal predecessors."
+    "summary": "Equal successors have equal predecessors.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean"
   },
   "axiom-5": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.InductionFromOne",
     "dependencies": [],
-    "summary": "A set containing one and closed under successor contains every natural number."
+    "summary": "A set containing one and closed under successor contains every natural number.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean"
   },
   "theorem-1": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorPreservesInequality",
-    "dependencies": ["axiom-4"],
-    "summary": "Distinct natural numbers have distinct successors."
+    "dependencies": [
+      "axiom-4"
+    ],
+    "summary": "Distinct natural numbers have distinct successors.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean"
   },
   "theorem-2": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorHasNoFixedPoint",
-    "dependencies": ["axiom-1", "axiom-3", "axiom-5", "theorem-1"],
-    "summary": "The successor of a natural number is different from that number."
+    "dependencies": [
+      "axiom-1",
+      "axiom-3",
+      "axiom-5",
+      "theorem-1"
+    ],
+    "summary": "The successor of a natural number is different from that number.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean"
   },
   "theorem-3": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.NonOneHasUniquePredecessor",
-    "dependencies": ["axiom-3", "axiom-4", "axiom-5"],
-    "summary": "Every natural number other than one is the successor of exactly one natural number."
+    "dependencies": [
+      "axiom-3",
+      "axiom-4",
+      "axiom-5"
+    ],
+    "summary": "Every natural number other than one is the successor of exactly one natural number.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean"
   },
   "theorem-4": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionExistsUniquely",
-    "dependencies": ["axiom-2", "axiom-5"],
+    "dependencies": [
+      "axiom-2",
+      "axiom-5"
+    ],
     "summary": "There exists a unique binary operation on positive natural numbers satisfying x + 1 = successor x and x + successor y = successor (x + y).",
-    "review_note": "Uniqueness is uniqueness of the entire operation, not merely equality to an already chosen sum. Joint heading with Definition 1. Proof continues on PDF 19, printed 5."
+    "review_note": "Uniqueness is uniqueness of the entire operation, not merely equality to an already chosen sum. Joint heading with Definition 1. Proof continues on PDF 19, printed 5.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean"
   },
   "definition-1": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Addition",
-    "dependencies": ["theorem-4"],
-    "summary": "Addition is the unique operation constructed in Theorem 4; its output is called the sum."
+    "dependencies": [
+      "theorem-4"
+    ],
+    "summary": "Addition is the unique operation constructed in Theorem 4; its output is called the sum.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean"
   },
   "theorem-5": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsAssociative",
-    "dependencies": ["axiom-5", "theorem-4", "definition-1"],
-    "summary": "Addition of positive natural numbers is associative."
+    "dependencies": [
+      "axiom-5",
+      "theorem-4",
+      "definition-1"
+    ],
+    "summary": "Addition of positive natural numbers is associative.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean"
   },
   "theorem-6": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsCommutative",
-    "dependencies": ["axiom-5", "theorem-4", "definition-1"],
-    "summary": "Addition of positive natural numbers is commutative."
+    "dependencies": [
+      "axiom-5",
+      "theorem-4",
+      "definition-1"
+    ],
+    "summary": "Addition of positive natural numbers is commutative.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean"
   },
   "theorem-7": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AddingPositiveNumberChangesRightOperand",
-    "dependencies": ["axiom-3", "axiom-5", "theorem-1", "definition-1"],
-    "summary": "For positive natural numbers x and y, y is not equal to x + y."
+    "dependencies": [
+      "axiom-3",
+      "axiom-5",
+      "theorem-1",
+      "definition-1"
+    ],
+    "summary": "For positive natural numbers x and y, y is not equal to x + y.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean"
   },
   "theorem-8": {
     "source_review": "image-reviewed",
-    "status": "inventoried",
+    "status": "verified",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionPreservesRightInequality",
-    "dependencies": ["axiom-5", "theorem-1", "theorem-4", "definition-1"],
+    "dependencies": [
+      "axiom-5",
+      "theorem-1",
+      "theorem-4",
+      "definition-1"
+    ],
     "summary": "If y and z are different positive natural numbers, then x + y and x + z are different.",
-    "review_note": "Statement image-reviewed; printed proof continues on PDF 21. Dependencies include the recursive construction used there."
+    "review_note": "Statement image-reviewed; printed proof continues on PDF 21. Dependencies include the recursive construction used there.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean"
+  },
+  "theorem-9": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditiveTrichotomy",
+    "dependencies": [
+      "theorem-3",
+      "theorem-5",
+      "theorem-6",
+      "theorem-7",
+      "theorem-8",
+      "axiom-5"
+    ],
+    "summary": "Exactly one of equality, a unique positive difference x = y + u, or a unique positive difference y = x + v holds.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean"
+  },
+  "theorem-10": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.OrderTrichotomy",
+    "dependencies": [
+      "theorem-9",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "Exactly one of x = y, x > y, and x < y holds.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-11": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.GreaterThanReversesToLessThan",
+    "dependencies": [
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "x > y implies y < x.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-12": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.LessThanReversesToGreaterThan",
+    "dependencies": [
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "x < y implies y > x.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-13": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.GreaterOrEqualReversesToLessOrEqual",
+    "dependencies": [
+      "theorem-11",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "x >= y implies y <= x.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-14": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.LessOrEqualReversesToGreaterOrEqual",
+    "dependencies": [
+      "theorem-12",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "x <= y implies y >= x.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-15": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.StrictOrderIsTransitive",
+    "dependencies": [
+      "theorem-5",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "x < y and y < z imply x < z.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-16": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MixedOrderIsTransitive",
+    "dependencies": [
+      "theorem-15",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "Either x <= y and y < z, or x < y and y <= z, implies x < z.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-17": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.NonStrictOrderIsTransitive",
+    "dependencies": [
+      "theorem-16",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "x <= y and y <= z imply x <= z.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-18": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SumExceedsLeftOperand",
+    "dependencies": [
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "x + y > x.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-19": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionPreservesComparison",
+    "dependencies": [
+      "theorem-5",
+      "theorem-6",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "Adding the same positive natural number on the right preserves each of >, =, < separately.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-20": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionReflectsComparison",
+    "dependencies": [
+      "theorem-10",
+      "theorem-19",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "Adding the same positive natural number on the right reflects each of >, =, < separately.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-21": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsStrictlyMonotoneInBothArguments",
+    "dependencies": [
+      "theorem-6",
+      "theorem-15",
+      "theorem-19",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "x > y and z > u imply x + z > y + u.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-22": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsStrictlyMonotoneWithOneStrictArgument",
+    "dependencies": [
+      "theorem-19",
+      "theorem-21",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "Either x >= y and z > u, or x > y and z >= u, implies x + z > y + u.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-23": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsMonotone",
+    "dependencies": [
+      "theorem-22",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "x >= y and z >= u imply x + z >= y + u.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-24": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.OneIsLeast",
+    "dependencies": [
+      "theorem-3",
+      "theorem-6",
+      "theorem-18",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "Every positive natural number is at least one.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-25": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.StrictlyGreaterIsAtLeastSuccessor",
+    "dependencies": [
+      "theorem-23",
+      "theorem-24",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "y > x implies y >= x + 1.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-26": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.BelowSuccessorIsAtMost",
+    "dependencies": [
+      "theorem-10",
+      "theorem-25",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5"
+    ],
+    "summary": "y < x + 1 implies y <= x.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-27": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.NonemptySetHasLeastElement",
+    "dependencies": [
+      "theorem-24",
+      "theorem-25",
+      "definition-2",
+      "definition-3",
+      "definition-4",
+      "definition-5",
+      "axiom-5"
+    ],
+    "summary": "Every nonempty set of positive natural numbers contains an element strictly smaller than each different member.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "theorem-28": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationExistsUniquely",
+    "dependencies": [
+      "theorem-4",
+      "theorem-5",
+      "theorem-6",
+      "axiom-5"
+    ],
+    "summary": "There is exactly one binary operation satisfying x * 1 = x and x * successor y = x * y + x.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
+  },
+  "theorem-29": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsCommutative",
+    "dependencies": [
+      "theorem-28",
+      "axiom-5",
+      "definition-6"
+    ],
+    "summary": "x * y = y * x.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
+  },
+  "theorem-30": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationDistributesOverAddition",
+    "dependencies": [
+      "theorem-4",
+      "theorem-5",
+      "theorem-28",
+      "axiom-5",
+      "definition-6"
+    ],
+    "summary": "x * (y + z) = x * y + x * z.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
+  },
+  "theorem-31": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsAssociative",
+    "dependencies": [
+      "theorem-28",
+      "theorem-30",
+      "axiom-5",
+      "definition-6"
+    ],
+    "summary": "(x * y) * z = x * (y * z).",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
+  },
+  "theorem-32": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationPreservesComparison",
+    "dependencies": [
+      "theorem-18",
+      "theorem-29",
+      "theorem-30",
+      "definition-6"
+    ],
+    "summary": "Multiplication on the right by a positive natural number preserves each of >, =, < separately.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
+  },
+  "theorem-33": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationReflectsComparison",
+    "dependencies": [
+      "theorem-10",
+      "theorem-32",
+      "definition-6"
+    ],
+    "summary": "Multiplication on the right by a positive natural number reflects each of >, =, < separately.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
+  },
+  "theorem-34": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsStrictlyMonotoneInBothArguments",
+    "dependencies": [
+      "theorem-15",
+      "theorem-29",
+      "theorem-32",
+      "definition-6"
+    ],
+    "summary": "x > y and z > u imply x * z > y * u.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
+  },
+  "theorem-35": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsStrictlyMonotoneWithOneStrictArgument",
+    "dependencies": [
+      "theorem-32",
+      "theorem-34",
+      "definition-6"
+    ],
+    "summary": "Either x >= y and z > u, or x > y and z >= u, implies x * z > y * u.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
+  },
+  "theorem-36": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsMonotone",
+    "dependencies": [
+      "theorem-35",
+      "definition-6"
+    ],
+    "summary": "x >= y and z >= u imply x * z >= y * u.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
+  },
+  "definition-2": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.GreaterThan",
+    "dependencies": [
+      "definition-1",
+      "theorem-9"
+    ],
+    "summary": "x is greater than y when x = y + u for a positive natural number u.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "definition-3": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.LessThan",
+    "dependencies": [
+      "definition-1",
+      "theorem-9"
+    ],
+    "summary": "x is less than y when y = x + v for a positive natural number v.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "definition-4": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.GreaterOrEqual",
+    "dependencies": [
+      "definition-2"
+    ],
+    "summary": "Greater than or equal to.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "definition-5": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.LessOrEqual",
+    "dependencies": [
+      "definition-3"
+    ],
+    "summary": "Less than or equal to.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean"
+  },
+  "definition-6": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Multiplication",
+    "dependencies": [
+      "theorem-28"
+    ],
+    "summary": "The unique multiplication operation characterized in Theorem 28.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
   }
 }

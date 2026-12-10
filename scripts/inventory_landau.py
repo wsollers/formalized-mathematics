@@ -86,6 +86,8 @@ def main():
     unnumbered_path = DEST / "unnumbered.json"
     if unnumbered_path.exists():
         rows.extend(json.loads(unnumbered_path.read_text(encoding="utf-8")))
+    supporting_path = DEST / "supporting.json"
+    supporting = json.loads(supporting_path.read_text(encoding="utf-8")) if supporting_path.exists() else []
     manifest = {
         "schema_version": 1, "source_id": "SRC-000372",
         "source_sha256": source["book"]["sha256"], "pdf_pages": 150,
@@ -93,6 +95,7 @@ def main():
         "full_source_inventory_complete": False,
         "note": "Heading locations are not mathematical review or proof verification. Unnumbered inventory remains open.",
         "items": rows,
+        "supporting_declarations": supporting,
         "pages": [{"pdf_page": p["pdf_page"], "printed_page": p["printed_page"],
                    "librarian_text_sha256": hashlib.sha256(p["text"].encode()).hexdigest(),
                    "unnumbered_review": "pending"} for p in pages],

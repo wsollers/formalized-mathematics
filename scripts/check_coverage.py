@@ -5,6 +5,7 @@ Use --require-complete for the final acceptance gate.
 """
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -108,6 +109,15 @@ def validate_manifest(manifest):
             errors.append(f"{label}: alias is not PascalCase")
     if len(names) != len(set(names)):
         errors.append("Duplicate Lean declaration or alias names")
+    for helper in manifest.get("supporting_declarations", []):
+        name = helper.get("lean_declaration")
+        if not name or name in names:
+            errors.append(f"Duplicate or absent supporting declaration: {name}")
+        names.append(name)
+        if not helper.get("purpose") or not helper.get("lean_file"):
+            errors.append(f"Supporting declaration lacks purpose or file: {name}")
+        if helper.get("status") not in ("implemented", "verified"):
+            errors.append(f"Invalid supporting declaration status: {name}")
     if [p["pdf_page"] for p in manifest["pages"]] != list(range(1, 151)):
         errors.append("Page accounting is incomplete")
     return errors
@@ -137,8 +147,10 @@ def check_sources(root, items):
             errors.append(f"{item['id']}: implementation file missing")
             continue
         declaration = item["lean_declaration"].rsplit(".", 1)[-1]
-        if not re.search(r"\b(?:theorem|def|abbrev|inductive|structure)\s+" + re.escape(declaration) + r"\b", code):
+        if not re.search(r"\b(?:theorem|def|abbrev|inductive|structure|instance)\s+" + re.escape(declaration) + r"\b", code):
             errors.append(f"{item['id']}: declaration missing from implementation file")
+        if item.get("readable_alias") is None:
+            continue
         alias = item["readable_alias"].rsplit(".", 1)[-1]
         # Prescribed transparent alias form: abbrev Alias := @numbered_decl.
         target = "(?:" + re.escape(item["lean_declaration"]) + "|" + re.escape(declaration) + ")"
@@ -159,11 +171,15 @@ def verify(items):
     output = run(["lake", "build"])
     claimed = [item for item in items if item["status"] in ("implemented", "verified")]
     lines = ["import Landau", "set_option autoImplicit false"]
+    audit_count = 0
     for item in claimed:
         declaration, alias = item["lean_declaration"], item["readable_alias"]
-        lines.extend([f"#check {declaration}", f"#check {alias}",
-                      f"example : @{alias} = @{declaration} := rfl",
-                      f"#print axioms {declaration}", f"#print axioms {alias}"])
+        lines.extend([f"#check {declaration}", f"#print axioms {declaration}"])
+        audit_count += 1
+        if alias is not None:
+            lines.extend([f"#check {alias}", f"example : @{alias} = @{declaration} := rfl",
+                          f"#print axioms {alias}"])
+            audit_count += 1
     path = ROOT / ".lake/coverage/Check.lean"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -173,13 +189,26 @@ def verify(items):
     allowed = {"propext", "Classical.choice", "Quot.sound"}
     audits = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", output)
     no_axioms = re.findall(r"does not depend on any axioms", output)
-    if len(audits) + len(no_axioms) != 2 * len(claimed):
+    if len(audits) + len(no_axioms) != audit_count:
         raise RuntimeError("Missing compiler axiom audit output")
     for audit in audits:
         axioms = {s.strip() for s in audit.split(",") if s.strip()}
         if axioms - allowed:
             raise RuntimeError(f"Unapproved axioms: {sorted(axioms-allowed)}")
     (path.parent / "build.log").write_text(output, encoding="utf-8")
+    axiom_dependencies = {}
+    for name, dependencies in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output):
+        axiom_dependencies[name] = [s.strip() for s in dependencies.split(",") if s.strip()]
+    for name in re.findall(r"'([^']+)' does not depend on any axioms", output):
+        axiom_dependencies[name] = []
+    report = {"toolchain": (ROOT / "lean-toolchain").read_text().strip(),
+              "compiler": run(["lean", "--version"]).strip(),
+              "checked_declarations": len(claimed), "checked_constants_including_aliases": audit_count,
+              "axiom_dependencies": axiom_dependencies,
+              "lean_source_sha256": {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                                     for p in sorted(ROOT.rglob("*.lean"))
+                                     if ".lake" not in p.relative_to(ROOT).parts}}
+    (path.parent / "verification.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
     return len(claimed)
 
 
@@ -189,7 +218,8 @@ def main():
     parser.add_argument("--require-complete", action="store_true")
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    errors = validate_manifest(manifest) + check_sources(ROOT, manifest["items"])
+    all_declarations = manifest["items"] + manifest.get("supporting_declarations", [])
+    errors = validate_manifest(manifest) + check_sources(ROOT, all_declarations)
     if (ROOT / "README.md").read_bytes():
         errors.append("Root README.md must remain empty")
     if (ROOT / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.32.1":
@@ -199,7 +229,7 @@ def main():
             errors.append("Full source inventory is incomplete")
         if any(p["unnumbered_review"] != "complete" for p in manifest["pages"]):
             errors.append("Unnumbered page audit is incomplete")
-        remaining = sum(i["status"] != "verified" for i in manifest["items"])
+        remaining = sum(i["status"] != "verified" for i in all_declarations)
         if remaining:
             errors.append(f"{remaining} source items are not verified")
         if not args.build:
@@ -209,7 +239,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    checked = verify(manifest["items"]) if args.build else None
+    checked = verify(all_declarations) if args.build else None
     print(f"Declarations verified in this invocation: {checked if checked is not None else 'not checked'}")
     print("Full book complete: NO" if not manifest["full_source_inventory_complete"]
           or any(i["status"] != "verified" for i in manifest["items"])

@@ -62,7 +62,7 @@ printed page 1 are retained separately and are not promoted to numbered theorems
 
 `coverage/unnumbered.json` is an **open candidate inventory**, including
 definitions embedded in prose, notation conventions, terminology, and supporting
-claims. Its 42 current entries do not establish exhaustive unnumbered coverage.
+claims. Its current entries do not establish exhaustive unnumbered coverage.
 Definitions embedded inside a numbered definition may require subentries where
 they introduce separately used concepts. Preface exercises and mathematical
 claims mentioned in the teacher's preface still require a scope audit: a mention

@@ -1,0 +1,534 @@
+{
+  "toolchain": "leanprover/lean4:v4.32.1",
+  "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
+  "checked_declarations": 82,
+  "checked_constants_including_aliases": 141,
+  "axiom_dependencies": {
+    "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.SuccessorExistsUniquely": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.axiom_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.SuccessorIsNotOne": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.axiom_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.SuccessorIsInjective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.axiom_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.InductionFromOne": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.SuccessorPreservesInequality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.SuccessorHasNoFixedPoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.NonOneHasUniquePredecessor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditionExistsUniquely": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.definition_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Addition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsAssociative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_6": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsCommutative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_7": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AddingPositiveNumberChangesRightOperand": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_8": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditionPreservesRightInequality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditiveTrichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.definition_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.GreaterThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.definition_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.LessThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.OrderTrichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_11": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.GreaterThanReversesToLessThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_12": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.LessThanReversesToGreaterThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.definition_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.GreaterOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.definition_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.LessOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_13": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.GreaterOrEqualReversesToLessOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_14": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.LessOrEqualReversesToGreaterOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_15": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.StrictOrderIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MixedOrderIsTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.NonStrictOrderIsTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_18": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.SumExceedsLeftOperand": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditionPreservesComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditionReflectsComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_21": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsStrictlyMonotoneInBothArguments": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsStrictlyMonotoneWithOneStrictArgument": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_24": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.OneIsLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.StrictlyGreaterIsAtLeastSuccessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_26": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.BelowSuccessorIsAtMost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_27": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.NonemptySetHasLeastElement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_28": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationExistsUniquely": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.definition_6": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Multiplication": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_29": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsCommutative": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_30": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationDistributesOverAddition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_31": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsAssociative": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_32": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationPreservesComparison": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_33": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationReflectsComparison": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_34": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsStrictlyMonotoneInBothArguments": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_35": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsStrictlyMonotoneWithOneStrictArgument": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.theorem_36": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.SuccessorRespectsEquality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p025_l017_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.ChainedInequalityConsequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_definition_p027_l020_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.LeastElement": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p024_l028_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.GreaterThanIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p030_l016_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.AdditionMultipliedOnRight": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.add_val": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.AdditionRecursion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.addition_recursion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.unique_difference_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.successor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.successor_val": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.instMul": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.mul_val": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationRecursion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.multiplication_recursion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.instLT": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.lt_iff_val": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.instLE": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.le_iff_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.ge_iff_definition_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l007_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalNumberDomain": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l015_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalNumberEquality": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l021_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalNumberInequality": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l026_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.EqualityIsReflexive": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l031_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.EqualityIsSymmetric": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l037_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.EqualityIsTransitive": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l010_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.ChainedEqualityConsequences": [],
+    "Landau.FoundationsOfAnalysis.UniqueExists": [],
+    "Landau.FoundationsOfAnalysis.ExactlyOneOfThree": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Natural": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.natural_ext": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.natural_eq_iff": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.instOfNatOne": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.one_val": []
+  },
+  "lean_source_sha256": {
+    "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean": "619f3727896ba7a6cc02ca47fd5fd001493b8773495d5304cbe97d1f6f0cc31f",
+    "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean": "6351b02fd4b6ffe72f0c707a82ce5878901b5ad7f9d718793bb4fd1a61eed8fd",
+    "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean": "8952ce8a3ace8f60fecf6224edf0cccb282b758c2054274290ef2b3bde83f383",
+    "Landau/FoundationsOfAnalysis/ChapterI/Order.lean": "f3bee773b0f6d792c2fd929b55e2176b27a361e021bc40ae1dc1d9e211def7bd",
+    "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean": "674c92e770c7ec8b018949a1cc283507ff0cb1e5236d58151841f1840c3541c4",
+    "Landau.lean": "c48498f99d3a6c4e4269c7ce3a6f0d4d6db8b3d72953362ff75830eb7a0d7476"
+  }
+}

@@ -28,8 +28,9 @@ python scripts/check_coverage.py --build --require-complete
 ```
 
 This command **must fail in the current repository**. A successful incremental
-check reports the number of declarations actually checked and explicitly reports
-that the book is incomplete. Building the empty entry point verifies setup only.
+check reports the number of source and supporting declarations actually checked
+and explicitly reports that the book is incomplete. A successful build alone
+does not establish complete source coverage.
 
 The checks validate numbered-heading coverage, unique identifiers and names,
 source locations, review metadata, dependency references, the empty root README,
@@ -43,7 +44,10 @@ must be explained in the formalization's representation notes. Imported custom
 axioms and `sorryAx` fail the audit.
 
 Generated compiler logs and check modules live under `.lake/coverage` and are
-not versioned. Regression tests use temporary Lake projects under
+not versioned. Its `verification.json` records per-constant transitive axioms and
+Lean file hashes; a checked snapshot is kept in `coverage/verification.json`.
+Supporting declarations are included in the compiler audit.
+Regression tests use temporary Lake projects under
 `.lake/coverage-tests` to ensure genuine compiler failures for missing names,
 placeholders, and invented axioms. These fixtures are not book formalizations.
 

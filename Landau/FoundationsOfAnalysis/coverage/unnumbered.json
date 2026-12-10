@@ -85,10 +85,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l007_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalNumberDomain",
-    "dependencies": null,
-    "status": "located",
+    "dependencies": [],
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "The domain of natural numbers, constrained by the five axioms."
   },
   {
@@ -108,10 +108,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l015_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalNumberEquality",
-    "dependencies": null,
-    "status": "located",
+    "dependencies": [],
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "Equality denotes identity of natural numbers."
   },
   {
@@ -131,10 +131,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l021_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalNumberInequality",
-    "dependencies": null,
-    "status": "located",
+    "dependencies": [],
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "Inequality denotes nonidentity of natural numbers."
   },
   {
@@ -154,10 +154,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l026_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.EqualityIsReflexive",
-    "dependencies": null,
-    "status": "located",
+    "dependencies": [],
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "Reflexivity of natural-number equality."
   },
   {
@@ -177,10 +177,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l031_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.EqualityIsSymmetric",
-    "dependencies": null,
-    "status": "located",
+    "dependencies": [],
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "Symmetry of natural-number equality."
   },
   {
@@ -200,10 +200,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l037_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.EqualityIsTransitive",
-    "dependencies": null,
-    "status": "located",
+    "dependencies": [],
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "Transitivity of natural-number equality."
   },
   {
@@ -246,10 +246,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l010_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.ChainedEqualityConsequences",
-    "dependencies": null,
-    "status": "located",
+    "dependencies": [],
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "Consequences of a chain of four equalities."
   },
   {
@@ -292,10 +292,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.SuccessorRespectsEquality",
-    "dependencies": null,
-    "status": "located",
+    "dependencies": [],
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "Successor respects equality."
   },
   {
@@ -338,10 +338,14 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p025_l017_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.ChainedInequalityConsequences",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "pending",
-    "lean_file": null,
+    "dependencies": [
+      "theorem-15",
+      "theorem-16",
+      "theorem-17"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "Consequences of a chain of mixed inequalities."
   },
   {
@@ -361,10 +365,12 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_definition_p027_l020_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.LeastElement",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "definition-3"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "Least element means an element smaller than every other element of the set."
   },
   {
@@ -964,5 +970,56 @@
     "source_review": "pending",
     "lean_file": null,
     "summary": "Division formula for canonical complex representations with nonzero denominator."
+  },
+  {
+    "id": "I.S3.supporting-result.P024L028O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 24,
+      "printed_page": "10",
+      "line_start": 28
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p024_l028_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.GreaterThanIsTransitive",
+    "dependencies": [
+      "theorem-11",
+      "theorem-12",
+      "theorem-15"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
+    "summary": "The preliminary remark to Theorem 15 gives transitivity of greater than."
+  },
+  {
+    "id": "I.S4.supporting-result.P030L016O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 30,
+      "printed_page": "16",
+      "line_start": 16
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p030_l016_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.AdditionMultipliedOnRight",
+    "dependencies": [
+      "theorem-29",
+      "theorem-30"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
+    "summary": "The preliminary remark to Theorem 30 gives right distributivity."
   }
 ]

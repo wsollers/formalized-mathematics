@@ -23,9 +23,9 @@
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.axiom_1",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
       "summary": "The natural-number domain contains the distinguished number one."
     },
     {
@@ -44,9 +44,9 @@
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.axiom_2",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorExistsUniquely",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
       "summary": "Every natural number has exactly one successor in the domain."
     },
     {
@@ -65,9 +65,9 @@
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.axiom_3",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorIsNotOne",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
       "summary": "No natural number has one as its successor."
     },
     {
@@ -86,9 +86,9 @@
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.axiom_4",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SuccessorIsInjective",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
       "summary": "Equal successors have equal predecessors."
     },
     {
@@ -107,9 +107,9 @@
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.axiom_5",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.InductionFromOne",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
       "summary": "A set containing one and closed under successor contains every natural number."
     },
     {
@@ -130,9 +130,9 @@
       "dependencies": [
         "axiom-4"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
       "summary": "Distinct natural numbers have distinct successors."
     },
     {
@@ -156,9 +156,9 @@
         "axiom-5",
         "theorem-1"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
       "summary": "The successor of a natural number is different from that number."
     },
     {
@@ -181,9 +181,9 @@
         "axiom-4",
         "axiom-5"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
       "summary": "Every natural number other than one is the successor of exactly one natural number."
     },
     {
@@ -205,9 +205,9 @@
         "axiom-2",
         "axiom-5"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
       "summary": "There exists a unique binary operation on positive natural numbers satisfying x + 1 = successor x and x + successor y = successor (x + y).",
       "review_note": "Uniqueness is uniqueness of the entire operation, not merely equality to an already chosen sum. Joint heading with Definition 1. Proof continues on PDF 19, printed 5."
     },
@@ -229,9 +229,9 @@
       "dependencies": [
         "theorem-4"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
       "summary": "Addition is the unique operation constructed in Theorem 4; its output is called the sum."
     },
     {
@@ -254,9 +254,9 @@
         "theorem-4",
         "definition-1"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
       "summary": "Addition of positive natural numbers is associative."
     },
     {
@@ -279,9 +279,9 @@
         "theorem-4",
         "definition-1"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
       "summary": "Addition of positive natural numbers is commutative."
     },
     {
@@ -305,9 +305,9 @@
         "theorem-1",
         "definition-1"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
       "summary": "For positive natural numbers x and y, y is not equal to x + y."
     },
     {
@@ -331,9 +331,9 @@
         "theorem-4",
         "definition-1"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
       "summary": "If y and z are different positive natural numbers, then x + y and x + z are different.",
       "review_note": "Statement image-reviewed; printed proof continues on PDF 21. Dependencies include the recursive construction used there."
     },
@@ -351,11 +351,19 @@
         "line_start": 27
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditiveTrichotomy",
+      "dependencies": [
+        "theorem-3",
+        "theorem-5",
+        "theorem-6",
+        "theorem-7",
+        "theorem-8",
+        "axiom-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+      "summary": "Exactly one of equality, a unique positive difference x = y + u, or a unique positive difference y = x + v holds."
     },
     {
       "id": "definition-2",
@@ -371,11 +379,15 @@
         "line_start": 9
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.definition_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.GreaterThan",
+      "dependencies": [
+        "definition-1",
+        "theorem-9"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x is greater than y when x = y + u for a positive natural number u."
     },
     {
       "id": "definition-3",
@@ -391,11 +403,15 @@
         "line_start": 16
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.definition_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.LessThan",
+      "dependencies": [
+        "definition-1",
+        "theorem-9"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x is less than y when y = x + v for a positive natural number v."
     },
     {
       "id": "theorem-10",
@@ -411,11 +427,18 @@
         "line_start": 24
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.OrderTrichotomy",
+      "dependencies": [
+        "theorem-9",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "Exactly one of x = y, x > y, and x < y holds."
     },
     {
       "id": "theorem-11",
@@ -431,11 +454,17 @@
         "line_start": 29
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_11",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.GreaterThanReversesToLessThan",
+      "dependencies": [
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x > y implies y < x."
     },
     {
       "id": "theorem-12",
@@ -451,11 +480,17 @@
         "line_start": 39
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_12",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.LessThanReversesToGreaterThan",
+      "dependencies": [
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x < y implies y > x."
     },
     {
       "id": "definition-4",
@@ -471,11 +506,14 @@
         "line_start": 49
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.definition_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.GreaterOrEqual",
+      "dependencies": [
+        "definition-2"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "Greater than or equal to."
     },
     {
       "id": "definition-5",
@@ -491,11 +529,14 @@
         "line_start": 58
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.definition_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.LessOrEqual",
+      "dependencies": [
+        "definition-3"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "Less than or equal to."
     },
     {
       "id": "theorem-13",
@@ -511,11 +552,18 @@
         "line_start": 8
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_13",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.GreaterOrEqualReversesToLessOrEqual",
+      "dependencies": [
+        "theorem-11",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x >= y implies y <= x."
     },
     {
       "id": "theorem-14",
@@ -531,11 +579,18 @@
         "line_start": 15
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_14",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.LessOrEqualReversesToGreaterOrEqual",
+      "dependencies": [
+        "theorem-12",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x <= y implies y >= x."
     },
     {
       "id": "theorem-15",
@@ -551,11 +606,18 @@
         "line_start": 22
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_15",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.StrictOrderIsTransitive",
+      "dependencies": [
+        "theorem-5",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x < y and y < z imply x < z."
     },
     {
       "id": "theorem-16",
@@ -571,11 +633,18 @@
         "line_start": 49
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_16",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MixedOrderIsTransitive",
+      "dependencies": [
+        "theorem-15",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "Either x <= y and y < z, or x < y and y <= z, implies x < z."
     },
     {
       "id": "theorem-17",
@@ -591,11 +660,18 @@
         "line_start": 57
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_17",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.NonStrictOrderIsTransitive",
+      "dependencies": [
+        "theorem-16",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x <= y and y <= z imply x <= z."
     },
     {
       "id": "theorem-18",
@@ -611,11 +687,17 @@
         "line_start": 21
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_18",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.SumExceedsLeftOperand",
+      "dependencies": [
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x + y > x."
     },
     {
       "id": "theorem-19",
@@ -631,11 +713,19 @@
         "line_start": 29
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_19",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionPreservesComparison",
+      "dependencies": [
+        "theorem-5",
+        "theorem-6",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "Adding the same positive natural number on the right preserves each of >, =, < separately."
     },
     {
       "id": "theorem-20",
@@ -651,11 +741,19 @@
         "line_start": 63
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_20",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionReflectsComparison",
+      "dependencies": [
+        "theorem-10",
+        "theorem-19",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "Adding the same positive natural number on the right reflects each of >, =, < separately."
     },
     {
       "id": "theorem-21",
@@ -671,11 +769,20 @@
         "line_start": 12
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_21",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsStrictlyMonotoneInBothArguments",
+      "dependencies": [
+        "theorem-6",
+        "theorem-15",
+        "theorem-19",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x > y and z > u imply x + z > y + u."
     },
     {
       "id": "theorem-22",
@@ -691,11 +798,19 @@
         "line_start": 26
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_22",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsStrictlyMonotoneWithOneStrictArgument",
+      "dependencies": [
+        "theorem-19",
+        "theorem-21",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "Either x >= y and z > u, or x > y and z >= u, implies x + z > y + u."
     },
     {
       "id": "theorem-23",
@@ -711,11 +826,18 @@
         "line_start": 35
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_23",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.AdditionIsMonotone",
+      "dependencies": [
+        "theorem-22",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "x >= y and z >= u imply x + z >= y + u."
     },
     {
       "id": "theorem-24",
@@ -731,11 +853,20 @@
         "line_start": 43
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_24",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.OneIsLeast",
+      "dependencies": [
+        "theorem-3",
+        "theorem-6",
+        "theorem-18",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "Every positive natural number is at least one."
     },
     {
       "id": "theorem-25",
@@ -751,11 +882,19 @@
         "line_start": 51
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_25",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.StrictlyGreaterIsAtLeastSuccessor",
+      "dependencies": [
+        "theorem-23",
+        "theorem-24",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "y > x implies y >= x + 1."
     },
     {
       "id": "theorem-26",
@@ -771,11 +910,19 @@
         "line_start": 6
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_26",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.BelowSuccessorIsAtMost",
+      "dependencies": [
+        "theorem-10",
+        "theorem-25",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "y < x + 1 implies y <= x."
     },
     {
       "id": "theorem-27",
@@ -791,11 +938,20 @@
         "line_start": 18
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_27",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.NonemptySetHasLeastElement",
+      "dependencies": [
+        "theorem-24",
+        "theorem-25",
+        "definition-2",
+        "definition-3",
+        "definition-4",
+        "definition-5",
+        "axiom-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "summary": "Every nonempty set of positive natural numbers contains an element strictly smaller than each different member."
     },
     {
       "id": "theorem-28",
@@ -811,11 +967,17 @@
         "line_start": 7
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_28",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationExistsUniquely",
+      "dependencies": [
+        "theorem-4",
+        "theorem-5",
+        "theorem-6",
+        "axiom-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "summary": "There is exactly one binary operation satisfying x * 1 = x and x * successor y = x * y + x."
     },
     {
       "id": "definition-6",
@@ -831,11 +993,14 @@
         "line_start": 7
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.definition_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Multiplication",
+      "dependencies": [
+        "theorem-28"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "summary": "The unique multiplication operation characterized in Theorem 28."
     },
     {
       "id": "theorem-29",
@@ -851,11 +1016,16 @@
         "line_start": 37
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_29",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsCommutative",
+      "dependencies": [
+        "theorem-28",
+        "axiom-5",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "summary": "x * y = y * x."
     },
     {
       "id": "theorem-30",
@@ -871,11 +1041,18 @@
         "line_start": 14
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_30",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationDistributesOverAddition",
+      "dependencies": [
+        "theorem-4",
+        "theorem-5",
+        "theorem-28",
+        "axiom-5",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "summary": "x * (y + z) = x * y + x * z."
     },
     {
       "id": "theorem-31",
@@ -891,11 +1068,17 @@
         "line_start": 40
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_31",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsAssociative",
+      "dependencies": [
+        "theorem-28",
+        "theorem-30",
+        "axiom-5",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "summary": "(x * y) * z = x * (y * z)."
     },
     {
       "id": "theorem-32",
@@ -911,11 +1094,17 @@
         "line_start": 5
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_32",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationPreservesComparison",
+      "dependencies": [
+        "theorem-18",
+        "theorem-29",
+        "theorem-30",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "summary": "Multiplication on the right by a positive natural number preserves each of >, =, < separately."
     },
     {
       "id": "theorem-33",
@@ -931,11 +1120,16 @@
         "line_start": 36
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_33",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationReflectsComparison",
+      "dependencies": [
+        "theorem-10",
+        "theorem-32",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "summary": "Multiplication on the right by a positive natural number reflects each of >, =, < separately."
     },
     {
       "id": "theorem-34",
@@ -951,11 +1145,17 @@
         "line_start": 44
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_34",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsStrictlyMonotoneInBothArguments",
+      "dependencies": [
+        "theorem-15",
+        "theorem-29",
+        "theorem-32",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "summary": "x > y and z > u imply x * z > y * u."
     },
     {
       "id": "theorem-35",
@@ -971,11 +1171,16 @@
         "line_start": 5
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_35",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsStrictlyMonotoneWithOneStrictArgument",
+      "dependencies": [
+        "theorem-32",
+        "theorem-34",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "summary": "Either x >= y and z > u, or x > y and z >= u, implies x * z > y * u."
     },
     {
       "id": "theorem-36",
@@ -991,11 +1196,15 @@
         "line_start": 13
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.theorem_36",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationIsMonotone",
+      "dependencies": [
+        "theorem-35",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "summary": "x >= y and z >= u imply x * z >= y * u."
     },
     {
       "id": "definition-7",
@@ -7723,10 +7932,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l007_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalNumberDomain",
-      "dependencies": null,
-      "status": "located",
+      "dependencies": [],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "The domain of natural numbers, constrained by the five axioms."
     },
     {
@@ -7746,10 +7955,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l015_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalNumberEquality",
-      "dependencies": null,
-      "status": "located",
+      "dependencies": [],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "Equality denotes identity of natural numbers."
     },
     {
@@ -7769,10 +7978,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l021_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalNumberInequality",
-      "dependencies": null,
-      "status": "located",
+      "dependencies": [],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "Inequality denotes nonidentity of natural numbers."
     },
     {
@@ -7792,10 +8001,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l026_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.EqualityIsReflexive",
-      "dependencies": null,
-      "status": "located",
+      "dependencies": [],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "Reflexivity of natural-number equality."
     },
     {
@@ -7815,10 +8024,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l031_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.EqualityIsSymmetric",
-      "dependencies": null,
-      "status": "located",
+      "dependencies": [],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "Symmetry of natural-number equality."
     },
     {
@@ -7838,10 +8047,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l037_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.EqualityIsTransitive",
-      "dependencies": null,
-      "status": "located",
+      "dependencies": [],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "Transitivity of natural-number equality."
     },
     {
@@ -7884,10 +8093,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l010_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.ChainedEqualityConsequences",
-      "dependencies": null,
-      "status": "located",
+      "dependencies": [],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "Consequences of a chain of four equalities."
     },
     {
@@ -7930,10 +8139,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.SuccessorRespectsEquality",
-      "dependencies": null,
-      "status": "located",
+      "dependencies": [],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "Successor respects equality."
     },
     {
@@ -7976,10 +8185,14 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p025_l017_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.ChainedInequalityConsequences",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
+      "dependencies": [
+        "theorem-15",
+        "theorem-16",
+        "theorem-17"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "Consequences of a chain of mixed inequalities."
     },
     {
@@ -7999,10 +8212,12 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_definition_p027_l020_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.LeastElement",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "definition-3"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "Least element means an element smaller than every other element of the set."
     },
     {
@@ -8602,6 +8817,266 @@
       "source_review": "pending",
       "lean_file": null,
       "summary": "Division formula for canonical complex representations with nonzero denominator."
+    },
+    {
+      "id": "I.S3.supporting-result.P024L028O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 28
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p024_l028_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.GreaterThanIsTransitive",
+      "dependencies": [
+        "theorem-11",
+        "theorem-12",
+        "theorem-15"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
+      "summary": "The preliminary remark to Theorem 15 gives transitivity of greater than."
+    },
+    {
+      "id": "I.S4.supporting-result.P030L016O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 30,
+        "printed_page": "16",
+        "line_start": 16
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p030_l016_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.AdditionMultipliedOnRight",
+      "dependencies": [
+        "theorem-29",
+        "theorem-30"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
+      "summary": "The preliminary remark to Theorem 30 gives right distributivity."
+    }
+  ],
+  "supporting_declarations": [
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.instAdd",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.instAdd",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+      "kind": "instance",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.add_val",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.add_val",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.AdditionRecursion",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.AdditionRecursion",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.addition_recursion",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.addition_recursion",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.unique_difference_iff",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.unique_difference_iff",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.UniqueExists",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.UniqueExists",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ExactlyOneOfThree",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ExactlyOneOfThree",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+      "kind": "structure",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.natural_eq_iff",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.natural_eq_iff",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.instOfNatOne",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.instOfNatOne",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+      "kind": "instance",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.one_val",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.one_val",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.successor_val",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.successor_val",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.instMul",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.instMul",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "kind": "instance",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.mul_val",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.mul_val",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.MultiplicationRecursion",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.MultiplicationRecursion",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.multiplication_recursion",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.multiplication_recursion",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.instLT",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.instLT",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "kind": "instance",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.lt_iff_val",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.lt_iff_val",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.instLE",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.instLE",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "kind": "instance",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.le_iff_val",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.le_iff_val",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterI.ge_iff_definition_4",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.ge_iff_definition_4",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Order.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Representation, operation specification, notation instance, or transfer lemma; not a separately numbered source item."
     }
   ],
   "pages": [

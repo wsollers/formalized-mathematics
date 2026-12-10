@@ -23,6 +23,7 @@ class InventoryTests(unittest.TestCase):
     def test_missing_implementation_is_detected(self):
         row = copy.deepcopy(next(i for i in self.manifest["items"] if i["id"] == "theorem-1"))
         row["status"] = "verified"
+        row["lean_file"] = "MissingImplementation.lean"
         self.assertTrue(any("file missing" in e for e in coverage.check_sources(coverage.ROOT, [row])))
 
     def test_nested_comments_do_not_hide_following_placeholder(self):

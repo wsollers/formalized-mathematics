@@ -1,0 +1,72 @@
+# Representation and proof choices
+
+## Chapter I
+
+`ChapterI.Natural` consists of a Lean natural value together with a proof that
+it is strictly positive. Thus there is no inhabitant with value zero. Equality
+is identity, and `natural_ext`/`natural_eq_iff` establish that equality is
+determined by the value. Every positive Lean natural is represented by the
+constructor. This is a concrete model of Landau's positive natural numbers;
+no theorem quantifies over all of Lean's naturals in place of Landau's domain.
+
+Axiom 1 is represented by a typed term for one. Axiom 2 is realized by the total
+successor function and a proof of single-valuedness. Axioms 3 and 4 are proved
+properties of that function. Axiom 5 is derived from Lean's natural induction,
+starting at one. Predicates `Natural → Prop` represent arbitrary sets; no
+decidability assumption is imposed on them. These are model realizations, not
+new logical axioms and not a claim of an internal consistency proof for Lean.
+
+Addition and multiplication are restricted from Lean's operations, with proofs
+of closure in the positive domain. Theorems 4 and 28 separately prove existence
+and uniqueness among **all binary operations** satisfying the source recursion
+equations. Definition 1/6 may precede its joint theorem in Lean to provide the
+candidate operation, but uniqueness is not assumed. The aliases point directly
+to the original numbered declarations.
+
+Definitions 2 and 3 use existence of a positive additive difference, exactly as
+in the book. Definitions 4 and 5 use a disjunction with equality. The lemmas
+`lt_iff_val` and `le_iff_val` justify transport to the native order. Lean's `≥`
+notation reverses `≤`; `ge_iff_definition_4` records agreement with Landau's
+separately stated greater-or-equal definition.
+
+Theorems 9 and 10 include pairwise exclusion of the three alternatives, as well
+as exhaustiveness. Theorem 9 also includes uniqueness of the positive
+differences. Theorems 19, 20, 32 and 33 are conjunctions of three separate
+implications, preserving the source's word “respectively.” Mixed-order theorems
+include both cases. Theorem 27 includes membership of the least element and
+strict comparison with every different member of the arbitrary nonempty set.
+
+Arithmetic proofs use core `Nat` lemmas and Lean's `omega` proof-producing
+tactic. There is no mathlib dependency. Some proofs use standard Lean logical
+axioms `propext`, `Quot.sound` (including function extensionality), and
+`Classical.choice` (including classical logical reasoning over arbitrary sets
+and some tactic-generated proofs). The per-declaration transitive axiom lists
+are recorded in `coverage/verification.json`; no additional axiom is accepted
+by the checker. This is distinct from the five *mathematical* Peano axioms,
+which have all been realized and checked.
+
+`coverage/supporting.json` lists explicitly authored helpers and notation
+instances separately from source statements. Compiler-generated constructors,
+recursors, and derived instance internals are audited transitively when used.
+
+## Unnumbered material
+
+Chapter I's unnumbered mathematical definitions and standalone supporting claims
+are in `ChapterI/Unnumbered.lean`, including equality laws, least-element
+terminology, the two preliminary remarks on reversed order and distributivity,
+and the consequences of chained equalities/inequalities.
+
+The remaining convention records describe book typography: chained equality,
+parenthesized arguments, and chained inequalities. Lean expresses their
+mathematical content with separate hypotheses and explicit parentheses. These
+records have not been counted as proved theorems or implemented definitions.
+The full page audit remains open rather than marking these records verified
+with unrelated or vacuous declarations.
+
+## Later constructions
+
+Fractions must remain ordered pairs of positive natural numbers until their
+equivalence classes are introduced. Cuts must be over positive rationals.
+Signed reals and complex pairs are subsequent constructions. The whole book
+must not be collapsed into a single ambient field without constructing and
+verifying the required identifications. Their implementation remains in progress.
