@@ -1517,5 +1517,33 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
     "summary": "Reciprocals of upper numbers, excluding the least upper number if it exists, form a cut."
+  },
+  {
+    "id": "III.S5.supporting-result.P078L013O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 78,
+      "printed_page": "64",
+      "line_start": 13
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_supporting_result_p078_l013_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.CutTimesReciprocalEqualsOne",
+    "dependencies": [
+      "definition-26",
+      "definition-38",
+      "definition-41",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
+    "summary": "The reciprocal identity in the transferred rational-cut notation after Definition 41."
   }
 ]

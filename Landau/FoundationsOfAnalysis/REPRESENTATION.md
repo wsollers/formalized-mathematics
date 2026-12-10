@@ -172,3 +172,10 @@ domain proof for subtraction. IntegralCut is the actual subtype of integral
 cuts, and Theorem 156 proves all five Peano properties for it. Definition 41
 keeps the source’s identification explicit as a map; internal rational classes
 and cuts are not silently conflated.
+
+Theorem 157 includes both existence of a least upper rational and the
+identification with its rational cut. Theorem 158 distinguishes membership
+of old rational numbers from comparison of their images as cuts. Theorem
+160 uses division and rational-cut density to find strict upper rational
+factors, which imply the source’s required non-strict comparisons. This
+replaces the source’s product-error estimate without changing its statement.

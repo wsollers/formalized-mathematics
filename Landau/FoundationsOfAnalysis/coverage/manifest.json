@@ -5212,11 +5212,18 @@
         "line_start": 26
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_157",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalCutsAreExactlyCutsWithLeastUpperNumber",
+      "dependencies": [
+        "definition-39",
+        "definition-41",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber_iff"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
+      "summary": "A cut is rational exactly when it has a least upper rational; that rational represents the cut."
     },
     {
       "id": "theorem-158",
@@ -5232,11 +5239,19 @@
         "line_start": 33
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_158",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalMembershipCorrespondsToCutOrder",
+      "dependencies": [
+        "definition-41",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-120",
+        "theorem-123",
+        "theorem-81",
+        "theorem-82"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
+      "summary": "A rational is lower for a cut exactly when its rational cut is strictly less; it is upper exactly when its rational cut is greater than or equal."
     },
     {
       "id": "theorem-159",
@@ -5252,11 +5267,17 @@
         "line_start": 51
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_159",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalCutsAreOrderDense",
+      "dependencies": [
+        "III.S1.supporting-result.P058L019O01",
+        "definition-41",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-158"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
+      "summary": "Between any two strictly ordered cuts there is a rational cut."
     },
     {
       "id": "theorem-160",
@@ -5272,11 +5293,27 @@
         "line_start": 11
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_160",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalAboveProductHasUpperRationalFactors",
+      "dependencies": [
+        "definition-27",
+        "definition-37",
+        "definition-38",
+        "definition-41",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_mul",
+        "theorem-121",
+        "theorem-122",
+        "theorem-142",
+        "theorem-145",
+        "theorem-146",
+        "theorem-159"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
+      "summary": "Any rational Z strictly above a product of cuts can be expressed as a product XY of rationals whose rational cuts are at least the respective factors."
     },
     {
       "id": "theorem-161",
@@ -10256,6 +10293,34 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
       "summary": "Reciprocals of upper numbers, excluding the least upper number if it exists, form a cut."
+    },
+    {
+      "id": "III.S5.supporting-result.P078L013O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 78,
+        "printed_page": "64",
+        "line_start": 13
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_supporting_result_p078_l013_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.CutTimesReciprocalEqualsOne",
+      "dependencies": [
+        "definition-26",
+        "definition-38",
+        "definition-41",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
+      "summary": "The reciprocal identity in the transferred rational-cut notation after Definition 41."
     }
   ],
   "supporting_declarations": [
@@ -11414,6 +11479,35 @@
         "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
         "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor",
         "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_ofNatural"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Encode the least-upper-rational condition in Theorem 157.",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber_iff",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber_iff",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove that a specific rational is least upper exactly when it represents the cut.",
+      "dependencies": [
+        "definition-41",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber",
+        "theorem-81",
+        "theorem-82",
+        "theorem-83"
       ]
     }
   ],

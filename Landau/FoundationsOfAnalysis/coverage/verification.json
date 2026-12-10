@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 322,
-  "checked_constants_including_aliases": 561,
+  "checked_declarations": 329,
+  "checked_constants_including_aliases": 573,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -1710,6 +1710,46 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_157": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.RationalCutsAreExactlyCutsWithLeastUpperNumber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_158": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.RationalMembershipCorrespondsToCutOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_159": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.RationalCutsAreOrderDense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_160": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.RationalAboveProductHasUpperRationalFactors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -1962,6 +2002,16 @@
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterIII.Section4.ReciprocalsOfNonleastUpperNumbersFormCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_supporting_result_p078_l013_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section5.CutTimesReciprocalEqualsOne": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -2297,6 +2347,15 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -2338,12 +2397,13 @@
     "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean": "e7cbd418fe09786a223932680d6ca71782d69594888dd2ac5144c068777c580b",
     "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean": "e3bf6a02519eb56d5bc5731979c6b62d363c4cb694b9a66e701acfcc80643f8d",
     "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean": "4f887eac16a6e064c7f243a3940d41c45ea9ba73a424d8a71229f1b76c5f4699",
+    "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean": "2bd0949309dee8bd489b904bf4df40f93e86d0335d7fd2ee5948f3dbea637389",
     "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean": "cd722a36f7b9b86cce8822d2c85461471417afa359e454c58b2ea878761a49c1",
     "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean": "ee58a0ef446f1d2da84d5fd7ae19d97a5d0440a41b6c0feba5705d53a2d68a6d",
     "Landau/FoundationsOfAnalysis/ChapterIII/RationalCuts.lean": "8659405ff335127f985a9a218a132205222c5b14516f2c871564e4f915235506",
     "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean": "9dcc566540f812b6d51a6e82632dc939ec10736fce0faab1387d583fb071c781",
     "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean": "0f3b30420fe6c1b46faa8f1ea4b2ad3415675d0b1b2c6d782414531021948dc5",
     "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean": "57d14935bda351dd3a2b70cb877cc6a1e9e4d4892e035912bd8c946ec038193f",
-    "Landau.lean": "cc0d14f6400ec8eea1063e8327af088f5986700400faf81622e9f481e88c4383"
+    "Landau.lean": "09510ae86341b68f3af74f9c4e6114e670bb6180a90db014a9211b39d1b2fecc"
   }
 }

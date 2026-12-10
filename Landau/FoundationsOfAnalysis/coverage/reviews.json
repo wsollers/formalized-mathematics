@@ -2563,5 +2563,70 @@
     ],
     "summary": "The former rational symbol X now denotes its corresponding rational cut, and integers are likewise identified with integral cuts.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean"
+  },
+  "theorem-157": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalCutsAreExactlyCutsWithLeastUpperNumber",
+    "dependencies": [
+      "definition-39",
+      "definition-41",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber_iff"
+    ],
+    "summary": "A cut is rational exactly when it has a least upper rational; that rational represents the cut.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean"
+  },
+  "theorem-158": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalMembershipCorrespondsToCutOrder",
+    "dependencies": [
+      "definition-41",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-120",
+      "theorem-123",
+      "theorem-81",
+      "theorem-82"
+    ],
+    "summary": "A rational is lower for a cut exactly when its rational cut is strictly less; it is upper exactly when its rational cut is greater than or equal.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean"
+  },
+  "theorem-159": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalCutsAreOrderDense",
+    "dependencies": [
+      "III.S1.supporting-result.P058L019O01",
+      "definition-41",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-158"
+    ],
+    "summary": "Between any two strictly ordered cuts there is a rational cut.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean"
+  },
+  "theorem-160": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.RationalAboveProductHasUpperRationalFactors",
+    "dependencies": [
+      "definition-27",
+      "definition-37",
+      "definition-38",
+      "definition-41",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_mul",
+      "theorem-121",
+      "theorem-122",
+      "theorem-142",
+      "theorem-145",
+      "theorem-146",
+      "theorem-159"
+    ],
+    "summary": "Any rational Z strictly above a product of cuts can be expressed as a product XY of rationals whose rational cuts are at least the respective factors.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean"
   }
 }

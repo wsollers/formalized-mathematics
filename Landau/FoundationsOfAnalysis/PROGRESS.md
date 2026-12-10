@@ -2,7 +2,7 @@
 
 **The whole-book formalization is incomplete.** All numbered results in
 Chapters I-II, through Theorem 115 and Definition 27, are verified. Chapter III now has
-Theorems 116-156 and Definitions 28-41 verified. The
+Theorems 116-160 and Definitions 28-41 verified. The
 unnumbered and notation-convention audits remain open, so no claim of complete
 chapter or book coverage is made.
 
@@ -12,24 +12,24 @@ chapter or book coverage is made.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 61; exhaustive total still unknown |
-| Numbered theorems verified | 156 / 301 |
+| Unnumbered candidates recorded | 62; exhaustive total still unknown |
+| Numbered theorems verified | 160 / 301 |
 | Numbered definitions verified | 41 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 37 |
-| Implementation helpers and instances checked separately | 83 |
+| Unnumbered mathematical definitions/results verified | 38 |
+| Implementation helpers and instances checked separately | 85 |
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
 Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and
-Chapter III sections 1-4 and part of section 5, Theorems 116-156 and Definitions 28-41.
-There are 239 verified source records, 83 checked implementation helpers, and
-201 located source records still awaiting further work.
+Chapter III sections 1-4 and part of section 5, Theorems 116-160 and Definitions 28-41.
+There are 244 verified source records, 85 checked implementation helpers, and
+197 located source records still awaiting further work.
 
 Validation:
 
 - `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
 - `python scripts/test_coverage.py`: all 13 regression tests passed.
-- `python scripts/check_coverage.py --build`: checked 322 declarations plus their
+- `python scripts/check_coverage.py --build`: checked 329 declarations plus their
   source aliases, with no proof placeholders or custom axioms.
 - The compiler axiom report and Lean-source hashes are in
   `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.
@@ -39,7 +39,7 @@ Validation:
 
 1. Continue gathering and reviewing the remaining source statements, including
    unnumbered content, before formalizing each affected dependency group.
-2. Continue with Chapter III section 5: the least-upper-number characterization, then the remaining
+2. Continue with Chapter III section 5: square-root existence and irrationality, then the remaining
    cut constructions, signed reals and
    complex pairs. Chapters I-II have all their numbered results verified,
    including the positive-integer identification, but the unnumbered audit
@@ -77,8 +77,13 @@ Commit `31e6591` verifies cut subtraction. The multiplication increment
 verifies Theorems 141-149 and Definition 36, including both parts of the
 product construction and distributivity. The rational-cut and reciprocal construction through Theorem 153 and
 Definitions 37-38 is now verified. The rational and integral identifications through Theorem 156 and
-Definition 41 are now verified. Theorem 157 onward remains unimplemented.
+Definition 41 are now verified. Theorems 157-160 are now verified; Theorem 161 onward remains unimplemented.
 
 Commit `6410774` contains rational cuts, reciprocal cuts and unique division.
 The identification increment proves all four arithmetic correspondences in
 Theorem 155 and all five Peano properties for integral cuts in Theorem 156.
+
+The membership increment verifies Theorems 157-160, including both directions
+of the lower/upper membership characterization, rational-cut density, and
+the rational factorization above a cut product. It also records the
+reciprocal identity following Definition 41.

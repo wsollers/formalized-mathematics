@@ -1155,5 +1155,34 @@
       "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor",
       "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutToNatural_ofNatural"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Encode the least-upper-rational condition in Theorem 157.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber_iff",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove that a specific rational is least upper exactly when it represents the cut.",
+    "dependencies": [
+      "definition-41",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.leastUpperNumber",
+      "theorem-81",
+      "theorem-82",
+      "theorem-83"
+    ]
   }
 ]
