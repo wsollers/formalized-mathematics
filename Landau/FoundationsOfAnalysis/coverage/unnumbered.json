@@ -1183,5 +1183,30 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
     "summary": "The consequence after Definition 14: any solution is equivalent to the specifically defined difference."
+  },
+  {
+    "id": "II.S4.supporting-result.P045L039O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 45,
+      "printed_page": "31",
+      "line_start": 39
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section4.unnumbered_supporting_result_p045_l039_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section4.ProductClassDependsOnlyOnFactorClasses",
+    "dependencies": [
+      "theorem-68",
+      "II.S1.supporting-result.P034L025O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+    "summary": "Preliminary remark to Theorem 68: the product class depends only on the factor classes."
   }
 ]

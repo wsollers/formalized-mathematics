@@ -2188,11 +2188,15 @@
         "line_start": 8
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.definition_15",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplication",
+      "dependencies": [
+        "definition-7",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "The product is the pair of numerator products and denominator products."
     },
     {
       "id": "theorem-68",
@@ -2208,11 +2212,15 @@
         "line_start": 27
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_68",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationRespectsEquivalence",
+      "dependencies": [
+        "definition-15",
+        "definition-8"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Replacing both factors by equivalent fractions preserves equivalence of the product."
     },
     {
       "id": "theorem-69",
@@ -2228,11 +2236,15 @@
         "line_start": 55
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_69",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationIsCommutative",
+      "dependencies": [
+        "definition-15",
+        "definition-8"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Reversing factors gives an equivalent fraction."
     },
     {
       "id": "theorem-70",
@@ -2248,11 +2260,15 @@
         "line_start": 66
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_70",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationIsAssociative",
+      "dependencies": [
+        "definition-15",
+        "definition-8"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "The two associations of three factors are equivalent."
     },
     {
       "id": "theorem-71",
@@ -2268,11 +2284,16 @@
         "line_start": 10
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_71",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationDistributesOverAddition",
+      "dependencies": [
+        "definition-15",
+        "definition-13",
+        "definition-8"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Multiplication distributes over fraction addition up to equivalence."
     },
     {
       "id": "theorem-72",
@@ -2288,11 +2309,18 @@
         "line_start": 31
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_72",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesComparison",
+      "dependencies": [
+        "theorem-32",
+        "theorem-68",
+        "theorem-37",
+        "theorem-42",
+        "theorem-43"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Multiplying by the same positive fraction preserves greater than, equivalence, and less than, respectively."
     },
     {
       "id": "theorem-73",
@@ -2308,11 +2336,15 @@
         "line_start": 18
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_73",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationReflectsComparison",
+      "dependencies": [
+        "theorem-72",
+        "theorem-41"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Cancel a common positive fraction factor in each of the three comparisons."
     },
     {
       "id": "theorem-74",
@@ -2328,11 +2360,19 @@
         "line_start": 42
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_74",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesTwoStrictInequalities",
+      "dependencies": [
+        "theorem-72",
+        "theorem-44",
+        "theorem-69",
+        "theorem-50",
+        "theorem-42",
+        "theorem-43"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Multiplying two greater-than inequalities gives a greater-than inequality."
     },
     {
       "id": "theorem-75",
@@ -2348,11 +2388,20 @@
         "line_start": 67
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_75",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesMixedInequalities",
+      "dependencies": [
+        "theorem-74",
+        "theorem-44",
+        "theorem-72",
+        "theorem-69",
+        "theorem-39",
+        "theorem-68",
+        "theorem-37"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Multiplying a strict and a non-strict inequality gives a strict inequality in either position."
     },
     {
       "id": "theorem-76",
@@ -2368,11 +2417,15 @@
         "line_start": 5
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_76",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesNonStrictOrder",
+      "dependencies": [
+        "theorem-75",
+        "theorem-68"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Multiplying two non-strict inequalities gives a non-strict inequality."
     },
     {
       "id": "theorem-77",
@@ -2388,11 +2441,18 @@
         "line_start": 18
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_77",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionDivisionExistsAndIsUniqueUpToEquivalence",
+      "dependencies": [
+        "definition-15",
+        "theorem-73",
+        "theorem-39",
+        "theorem-69",
+        "theorem-38"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "For any x and y, y times u equivalent to x has a solution; any two solutions are equivalent. The explicit solution is (x numerator times y denominator, x denominator times y numerator)."
     },
     {
       "id": "definition-16",
@@ -9218,6 +9278,31 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
       "summary": "The consequence after Definition 14: any solution is equivalent to the specifically defined difference."
+    },
+    {
+      "id": "II.S4.supporting-result.P045L039O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 45,
+        "printed_page": "31",
+        "line_start": 39
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section4.unnumbered_supporting_result_p045_l039_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section4.ProductClassDependsOnlyOnFactorClasses",
+      "dependencies": [
+        "theorem-68",
+        "II.S1.supporting-result.P034L025O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Preliminary remark to Theorem 68: the product class depends only on the factor classes."
     }
   ],
   "supporting_declarations": [

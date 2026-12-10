@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 131,
-  "checked_constants_including_aliases": 237,
+  "checked_declarations": 143,
+  "checked_constants_including_aliases": 261,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -698,6 +698,90 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_15": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplication": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_68": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationRespectsEquivalence": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_69": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationIsCommutative": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_70": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationIsAssociative": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_71": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationDistributesOverAddition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_72": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesComparison": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_73": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationReflectsComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_74": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesTwoStrictInequalities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_75": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesMixedInequalities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_76": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesNonStrictOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_77": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionDivisionExistsAndIsUniqueUpToEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -802,6 +886,14 @@
     "Landau.FoundationsOfAnalysis.ChapterII.Section3.AnySubtractionSolutionIsEquivalentToDifference": [
       "propext",
       "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section4.unnumbered_supporting_result_p045_l039_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section4.ProductClassDependsOnlyOnFactorClasses": [
+      "propext",
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
@@ -909,7 +1001,8 @@
     "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean": "674c92e770c7ec8b018949a1cc283507ff0cb1e5236d58151841f1840c3541c4",
     "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean": "edf176140d1dac0b624fed90f49cf4ec294576e96aa398fc4663b93026eaf719",
     "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean": "6932f52682b529cb9de7faff6f88e939cf772fae5f3e5380974395640b146d52",
+    "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean": "37fda52f16e1def8cdf648982c24149f1c4ac8afafdaca732f260f97d263fa19",
     "Landau/FoundationsOfAnalysis/ChapterII/Order.lean": "b38b1b20f33b74fe8bd9faa978ac4a9b8a1d20b51caa66748bca2aad469fad57",
-    "Landau.lean": "9bb7199663dd62a769a0c519157a49e8106ce448358d3e5c2d7978fa87b1cca1"
+    "Landau.lean": "c35cff688338ca015b74e59db6d71cc569673a206cf531deba035e542050e377"
   }
 }

@@ -1,3 +1,3 @@
-import Landau.FoundationsOfAnalysis.ChapterII.Addition
+import Landau.FoundationsOfAnalysis.ChapterII.Multiplication
 
 /-! Entry point. See the coverage manifest for the exact verified scope. -/

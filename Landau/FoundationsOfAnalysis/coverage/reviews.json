@@ -1047,5 +1047,142 @@
     ],
     "summary": "If x is greater than y, y plus u equivalent to x has a solution, and any two solutions are equivalent.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+  },
+  "definition-15": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplication",
+    "dependencies": [
+      "definition-7",
+      "definition-6"
+    ],
+    "summary": "The product is the pair of numerator products and denominator products.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
+  },
+  "theorem-68": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationRespectsEquivalence",
+    "dependencies": [
+      "definition-15",
+      "definition-8"
+    ],
+    "summary": "Replacing both factors by equivalent fractions preserves equivalence of the product.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
+  },
+  "theorem-69": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationIsCommutative",
+    "dependencies": [
+      "definition-15",
+      "definition-8"
+    ],
+    "summary": "Reversing factors gives an equivalent fraction.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
+  },
+  "theorem-70": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationIsAssociative",
+    "dependencies": [
+      "definition-15",
+      "definition-8"
+    ],
+    "summary": "The two associations of three factors are equivalent.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
+  },
+  "theorem-71": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationDistributesOverAddition",
+    "dependencies": [
+      "definition-15",
+      "definition-13",
+      "definition-8"
+    ],
+    "summary": "Multiplication distributes over fraction addition up to equivalence.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
+  },
+  "theorem-72": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesComparison",
+    "dependencies": [
+      "theorem-32",
+      "theorem-68",
+      "theorem-37",
+      "theorem-42",
+      "theorem-43"
+    ],
+    "summary": "Multiplying by the same positive fraction preserves greater than, equivalence, and less than, respectively.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
+  },
+  "theorem-73": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationReflectsComparison",
+    "dependencies": [
+      "theorem-72",
+      "theorem-41"
+    ],
+    "summary": "Cancel a common positive fraction factor in each of the three comparisons.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
+  },
+  "theorem-74": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesTwoStrictInequalities",
+    "dependencies": [
+      "theorem-72",
+      "theorem-44",
+      "theorem-69",
+      "theorem-50",
+      "theorem-42",
+      "theorem-43"
+    ],
+    "summary": "Multiplying two greater-than inequalities gives a greater-than inequality.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
+  },
+  "theorem-75": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesMixedInequalities",
+    "dependencies": [
+      "theorem-74",
+      "theorem-44",
+      "theorem-72",
+      "theorem-69",
+      "theorem-39",
+      "theorem-68",
+      "theorem-37"
+    ],
+    "summary": "Multiplying a strict and a non-strict inequality gives a strict inequality in either position.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
+  },
+  "theorem-76": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMultiplicationPreservesNonStrictOrder",
+    "dependencies": [
+      "theorem-75",
+      "theorem-68"
+    ],
+    "summary": "Multiplying two non-strict inequalities gives a non-strict inequality.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
+  },
+  "theorem-77": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionDivisionExistsAndIsUniqueUpToEquivalence",
+    "dependencies": [
+      "definition-15",
+      "theorem-73",
+      "theorem-39",
+      "theorem-69",
+      "theorem-38"
+    ],
+    "summary": "For any x and y, y times u equivalent to x has a solution; any two solutions are equivalent. The explicit solution is (x numerator times y denominator, x denominator times y numerator).",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
   }
 }
