@@ -124,3 +124,13 @@ the former natural numbers into rational classes, avoiding an implicit change
 of domains. Definition 27 names the unique quotient class proved by Theorem
 110. The quotient agrees with the original fraction class for integer operands.
 Theorem 115 retains the integer quantifier in its Archimedean bound.
+
+## Cuts of positive rationals
+
+Definition 28 retains Landau’s original nonempty/proper, separation, and
+no-greatest-member conditions on predicates over the positive rational classes.
+The parenthetical greatest-member definition is recorded separately. The
+unnumbered CutCharacterization theorem proves equivalence with downward closure
+and existence of a larger member. Definition 29 uses subtype equality with an
+explicit extensionality theorem. Definitions 30-31 use Landau’s existential
+lower/upper witnesses rather than importing a real-number order.

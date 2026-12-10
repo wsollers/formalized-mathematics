@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 223,
-  "checked_constants_including_aliases": 398,
+  "checked_declarations": 251,
+  "checked_constants_including_aliases": 451,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -1186,6 +1186,170 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_28": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.IsCut": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_29": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutEquality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_116": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutEqualityIsReflexive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_117": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutEqualityIsSymmetric": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_118": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutEqualityIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_119": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.UpperNumbersAreUpwardClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_120": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.LowerNumbersAreDownwardClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_30": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutGreaterThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_31": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutLessThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_121": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutGreaterThanReversesToLessThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_122": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutLessThanReversesToGreaterThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_123": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutComparisonTrichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_32": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutGreaterOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_33": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutLessOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_124": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutGreaterOrEqualReversesToLessOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_125": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutLessOrEqualReversesToGreaterOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_126": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutStrictOrderIsTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_127": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutMixedOrderIsTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutNonStrictOrderIsTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -1224,6 +1388,56 @@
     ],
     "Landau.FoundationsOfAnalysis.ChapterII.Section1.EquivalenceIffSameClass": [
       "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l019_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.GreatestElement": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l022_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.LowerClass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l023_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.UpperClass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l025_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.LowerNumber": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l025_o02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.UpperNumber": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_supporting_result_p058_l019_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.CutCharacterization": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p024_l028_o01": [
@@ -1527,6 +1741,18 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Cut": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.cut_inequality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.cut_equality_is_extensional": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -1566,6 +1792,8 @@
     "Landau/FoundationsOfAnalysis/ChapterII/Order.lean": "b38b1b20f33b74fe8bd9faa978ac4a9b8a1d20b51caa66748bca2aad469fad57",
     "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean": "d93cbcd6d9a0bef7ab7fff48928a39f479cba934259007cd9e9e669d6674bf53",
     "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean": "e7cbd418fe09786a223932680d6ca71782d69594888dd2ac5144c068777c580b",
-    "Landau.lean": "6ffdb4de854a424636a88c1dec3d744000b4605e9ba15e527b2e7c4057a4f43b"
+    "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean": "4f887eac16a6e064c7f243a3940d41c45ea9ba73a424d8a71229f1b76c5f4699",
+    "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean": "ee58a0ef446f1d2da84d5fd7ae19d97a5d0440a41b6c0feba5705d53a2d68a6d",
+    "Landau.lean": "4a0b9cdadd4002fc1ba7be624f8d07657254d3f94bc0c8b149a4a68ddb77bb08"
   }
 }

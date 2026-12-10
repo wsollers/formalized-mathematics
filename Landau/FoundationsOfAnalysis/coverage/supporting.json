@@ -555,5 +555,44 @@
       "definition-27",
       "theorem-110"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Subtype of positive rational predicates satisfying Definition 28.",
+    "dependencies": [
+      "definition-28"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_inequality",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.cut_inequality",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Negation notation in the second part of Definition 29.",
+    "dependencies": [
+      "definition-29",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_equality_is_extensional",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.cut_equality_is_extensional",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify cut equality is exactly equality of lower-number membership.",
+    "dependencies": [
+      "III.S1.definition.P057L025O01",
+      "definition-29",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ]
   }
 ]

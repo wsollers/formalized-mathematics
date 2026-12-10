@@ -490,10 +490,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l019_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.GreatestElement",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
     "summary": "Greatest member of a set, used in Definition 28."
   },
   {
@@ -513,10 +513,12 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l022_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.LowerClass",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
     "summary": "The set defining a cut is its lower class."
   },
   {
@@ -536,10 +538,12 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l023_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.UpperClass",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
     "summary": "The complement among positive rational numbers is the upper class."
   },
   {
@@ -559,10 +563,13 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l025_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.LowerNumber",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "III.S1.definition.P057L022O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
     "summary": "Members of the lower class are lower numbers."
   },
   {
@@ -582,10 +589,13 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l025_o02",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.UpperNumber",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "III.S1.definition.P057L023O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
     "summary": "Members of the upper class are upper numbers."
   },
   {
@@ -605,11 +615,17 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_supporting_result_p058_l019_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.CutCharacterization",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
-    "summary": "Equivalent cut characterization by downward closure and absence of a greatest element."
+    "dependencies": [
+      "definition-28",
+      "theorem-120",
+      "theorem-81",
+      "theorem-82",
+      "theorem-83"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+    "summary": "Equivalent cut criterion: nonempty and proper, downward closed, and every member has a larger member."
   },
   {
     "id": "V.S8.definition.P126L014O01",

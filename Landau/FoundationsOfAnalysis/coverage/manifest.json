@@ -3758,11 +3758,14 @@
         "line_start": 13
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_28",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.IsCut",
+      "dependencies": [
+        "III.S1.definition.P057L019O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "summary": "A nonempty proper set of positive rationals with every member less than every nonmember and no greatest member."
     },
     {
       "id": "definition-29",
@@ -3778,11 +3781,14 @@
         "line_start": 29
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_29",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutEquality",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "summary": "Equality of cuts is equality of their lower classes; inequality is its negation."
     },
     {
       "id": "theorem-116",
@@ -3798,11 +3804,15 @@
         "line_start": 46
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_116",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutEqualityIsReflexive",
+      "dependencies": [
+        "definition-29",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "summary": "Cut equality is reflexive."
     },
     {
       "id": "theorem-117",
@@ -3818,11 +3828,15 @@
         "line_start": 50
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_117",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutEqualityIsSymmetric",
+      "dependencies": [
+        "definition-29",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "summary": "Cut equality is symmetric."
     },
     {
       "id": "theorem-118",
@@ -3838,11 +3852,15 @@
         "line_start": 57
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_118",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutEqualityIsTransitive",
+      "dependencies": [
+        "definition-29",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "summary": "Cut equality is transitive."
     },
     {
       "id": "theorem-119",
@@ -3858,11 +3876,17 @@
         "line_start": 7
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_119",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.UpperNumbersAreUpwardClosed",
+      "dependencies": [
+        "III.S1.definition.P057L025O02",
+        "definition-18",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-81"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "summary": "A rational greater than an upper number is an upper number."
     },
     {
       "id": "theorem-120",
@@ -3878,11 +3902,17 @@
         "line_start": 13
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_120",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.LowerNumbersAreDownwardClosed",
+      "dependencies": [
+        "III.S1.definition.P057L025O01",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-81",
+        "theorem-83"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "summary": "A rational less than a lower number is a lower number."
     },
     {
       "id": "definition-30",
@@ -3898,11 +3928,14 @@
         "line_start": 9
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_30",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutGreaterThan",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "There is a lower number of the first cut that is upper for the second."
     },
     {
       "id": "definition-31",
@@ -3918,11 +3951,15 @@
         "line_start": 15
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_31",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutLessThan",
+      "dependencies": [
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "There is an upper number of the first cut that is lower for the second."
     },
     {
       "id": "theorem-121",
@@ -3938,11 +3975,14 @@
         "line_start": 20
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_121",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutGreaterThanReversesToLessThan",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "Greater than reverses to less than."
     },
     {
       "id": "theorem-122",
@@ -3958,11 +3998,14 @@
         "line_start": 28
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_122",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutLessThanReversesToGreaterThan",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "Less than reverses to greater than."
     },
     {
       "id": "theorem-123",
@@ -3978,11 +4021,16 @@
         "line_start": 37
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_123",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutComparisonTrichotomy",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-81",
+        "theorem-83"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "Exactly one of equality, greater than, and less than holds for two cuts."
     },
     {
       "id": "definition-32",
@@ -3998,11 +4046,14 @@
         "line_start": 28
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_32",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutGreaterOrEqual",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "Greater than or equal for cuts."
     },
     {
       "id": "definition-33",
@@ -4018,11 +4069,15 @@
         "line_start": 36
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_33",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutLessOrEqual",
+      "dependencies": [
+        "definition-32",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "Less than or equal for cuts."
     },
     {
       "id": "theorem-124",
@@ -4038,11 +4093,15 @@
         "line_start": 44
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_124",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutGreaterOrEqualReversesToLessOrEqual",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-121"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "Greater than or equal reverses to less than or equal."
     },
     {
       "id": "theorem-125",
@@ -4058,11 +4117,15 @@
         "line_start": 51
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_125",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutLessOrEqualReversesToGreaterOrEqual",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-122"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "Less than or equal reverses to greater than or equal."
     },
     {
       "id": "theorem-126",
@@ -4078,11 +4141,16 @@
         "line_start": 59
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_126",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutStrictOrderIsTransitive",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-119",
+        "theorem-83"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "Strict cut ordering is transitive."
     },
     {
       "id": "theorem-127",
@@ -4098,11 +4166,15 @@
         "line_start": 17
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_127",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMixedOrderIsTransitive",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-126"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "Mixed strict and non-strict cut comparisons compose to a strict comparison."
     },
     {
       "id": "theorem-128",
@@ -4118,11 +4190,15 @@
         "line_start": 25
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_128",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutNonStrictOrderIsTransitive",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-127"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean",
+      "summary": "Non-strict cut ordering is transitive."
     },
     {
       "id": "theorem-129",
@@ -8875,10 +8951,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l019_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.GreatestElement",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
       "summary": "Greatest member of a set, used in Definition 28."
     },
     {
@@ -8898,10 +8974,12 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l022_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.LowerClass",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
       "summary": "The set defining a cut is its lower class."
     },
     {
@@ -8921,10 +8999,12 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l023_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.UpperClass",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
       "summary": "The complement among positive rational numbers is the upper class."
     },
     {
@@ -8944,10 +9024,13 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l025_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.LowerNumber",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "III.S1.definition.P057L022O01",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
       "summary": "Members of the lower class are lower numbers."
     },
     {
@@ -8967,10 +9050,13 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_definition_p057_l025_o02",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.UpperNumber",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "III.S1.definition.P057L023O01",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
       "summary": "Members of the upper class are upper numbers."
     },
     {
@@ -8990,11 +9076,17 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_supporting_result_p058_l019_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.CutCharacterization",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
-      "summary": "Equivalent cut characterization by downward closure and absence of a greatest element."
+      "dependencies": [
+        "definition-28",
+        "theorem-120",
+        "theorem-81",
+        "theorem-82",
+        "theorem-83"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "summary": "Equivalent cut criterion: nonempty and proper, downward closed, and every member has a larger member."
     },
     {
       "id": "V.S8.definition.P126L014O01",
@@ -10356,6 +10448,45 @@
         "definition-24",
         "definition-27",
         "theorem-110"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Subtype of positive rational predicates satisfying Definition 28.",
+      "dependencies": [
+        "definition-28"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_inequality",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.cut_inequality",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Negation notation in the second part of Definition 29.",
+      "dependencies": [
+        "definition-29",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_equality_is_extensional",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.cut_equality_is_extensional",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Verify cut equality is exactly equality of lower-number membership.",
+      "dependencies": [
+        "III.S1.definition.P057L025O01",
+        "definition-29",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
       ]
     }
   ],
