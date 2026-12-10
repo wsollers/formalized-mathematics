@@ -390,10 +390,14 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section1.unnumbered_definition_p034_l025_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section1.FractionEquivalenceClass",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "theorem-37",
+      "theorem-38",
+      "theorem-39"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
     "summary": "Classes of equivalent fractions."
   },
   {
@@ -413,10 +417,14 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section1.unnumbered_supporting_result_p034_l025_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section1.EquivalenceIffSameClass",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "theorem-37",
+      "theorem-38",
+      "theorem-39"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
     "summary": "Two fractions are equivalent exactly when they belong to the same class."
   },
   {
@@ -1021,5 +1029,80 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
     "summary": "The preliminary remark to Theorem 30 gives right distributivity."
+  },
+  {
+    "id": "II.S1.supporting-result.P034L007O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 34,
+      "printed_page": "20",
+      "line_start": 7
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section1.unnumbered_supporting_result_p034_l007_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section1.FourFactorRearrangement",
+    "dependencies": [
+      "theorem-29",
+      "theorem-31"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
+    "summary": "The four-factor multiplication rearrangement in the proof of Theorem 39."
+  },
+  {
+    "id": "II.S2.supporting-result.P036L023O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 36,
+      "printed_page": "22",
+      "line_start": 23
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section2.unnumbered_supporting_result_p036_l023_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section2.GreaterThanIsIndependentOfRepresentatives",
+    "dependencies": [
+      "theorem-38",
+      "theorem-44"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+    "summary": "The preliminary remark to Theorem 44 quantifies over all representatives of the two equivalence classes."
+  },
+  {
+    "id": "II.S2.supporting-result.P036L058O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 36,
+      "printed_page": "22",
+      "line_start": 58
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section2.unnumbered_supporting_result_p036_l058_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section2.LessThanIsIndependentOfRepresentatives",
+    "dependencies": [
+      "theorem-38",
+      "theorem-45"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+    "summary": "The preliminary remark to Theorem 45 quantifies over all representatives of the two equivalence classes."
   }
 ]

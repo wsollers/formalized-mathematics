@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 82,
-  "checked_constants_including_aliases": 141,
+  "checked_declarations": 112,
+  "checked_constants_including_aliases": 201,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -394,6 +394,194 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_8": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalence": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_37": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalenceIsReflexive": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_38": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalenceIsSymmetric": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_39": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalenceIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_40": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.ScalingNumeratorAndDenominatorPreservesEquivalence": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_9": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_10": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionLessThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_41": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionOrderTrichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_42": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterThanReverses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_43": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionLessThanReverses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_44": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterThanRespectsEquivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_45": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionLessThanRespectsEquivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_11": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterOrEquivalent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_12": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionLessOrEquivalent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_46": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterOrEquivalentRespectsEquivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_47": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionLessOrEquivalentRespectsEquivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_48": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterOrEquivalentReverses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_49": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionLessOrEquivalentReverses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_50": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionStrictOrderIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_51": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionMixedOrderIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_52": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionNonStrictOrderIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_53": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.LargerFractionExists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_54": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.SmallerFractionExists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_55": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.FractionOrderIsDense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -420,6 +608,20 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section1.unnumbered_definition_p034_l025_o01": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section1.FractionEquivalenceClass": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section1.unnumbered_supporting_result_p034_l025_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section1.EquivalenceIffSameClass": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p024_l028_o01": [
       "propext",
       "Quot.sound"
@@ -433,6 +635,28 @@
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section4.AdditionMultipliedOnRight": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section1.unnumbered_supporting_result_p034_l007_o01": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section1.FourFactorRearrangement": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section2.unnumbered_supporting_result_p036_l023_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section2.GreaterThanIsIndependentOfRepresentatives": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section2.unnumbered_supporting_result_p036_l058_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section2.LessThanIsIndependentOfRepresentatives": [
       "propext",
       "Quot.sound"
     ],
@@ -501,6 +725,8 @@
     ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
+    "Landau.FoundationsOfAnalysis.ChapterII.Fraction": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l007_o01": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalNumberDomain": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_definition_p015_l015_o01": [],
@@ -529,6 +755,8 @@
     "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean": "8952ce8a3ace8f60fecf6224edf0cccb282b758c2054274290ef2b3bde83f383",
     "Landau/FoundationsOfAnalysis/ChapterI/Order.lean": "f3bee773b0f6d792c2fd929b55e2176b27a361e021bc40ae1dc1d9e211def7bd",
     "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean": "674c92e770c7ec8b018949a1cc283507ff0cb1e5236d58151841f1840c3541c4",
-    "Landau.lean": "c48498f99d3a6c4e4269c7ce3a6f0d4d6db8b3d72953362ff75830eb7a0d7476"
+    "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean": "6932f52682b529cb9de7faff6f88e939cf772fae5f3e5380974395640b146d52",
+    "Landau/FoundationsOfAnalysis/ChapterII/Order.lean": "b38b1b20f33b74fe8bd9faa978ac4a9b8a1d20b51caa66748bca2aad469fad57",
+    "Landau.lean": "48603cac96b21995937eb0e53c6936c62a909be47d5d45c668bdabb921e1e6c6"
   }
 }

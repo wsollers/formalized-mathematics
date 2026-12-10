@@ -63,6 +63,24 @@ records have not been counted as proved theorems or implemented definitions.
 The full page audit remains open rather than marking these records verified
 with unrelated or vacuous declarations.
 
+## Chapter II: fractions and ordering
+
+Definition 7 is the ordered product `Natural × Natural`; both entries are
+positive. Definition 8 compares cross products. It is deliberately separate
+from pair equality: equivalent fractions can have different entries. Theorems
+37–39 prove reflexivity, symmetry and transitivity before equivalence classes
+are introduced as predicates containing precisely the equivalent fractions.
+The unnumbered class-characterization theorem proves that equivalent fractions
+have identical classes, and conversely.
+
+Definitions 9–12 and Theorems 41–55 use cross-product order. The local symbols
+`<ₑ`, `>ₑ`, `≤ₑ`, `≥ₑ` avoid the lexicographic order on pairs. The non-strict
+symbols use equivalence, not identity. Theorems 44–47 and the two preliminary
+remarks establish independence of representatives. Theorem 55 constructs the
+mediant `(x₁ + y₁, x₂ + y₂)`, with both entries positive, and proves both strict
+inequalities. This part uses the preceding natural-number results and core
+arithmetic; it does not identify fractions with Lean rationals.
+
 ## Later constructions
 
 Fractions must remain ordered pairs of positive natural numbers until their

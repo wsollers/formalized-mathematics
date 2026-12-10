@@ -126,6 +126,8 @@ def validate_manifest(manifest):
 def check_sources(root, items):
     errors = []
     source_code = {}
+    registered = {item[key] for item in items if item["status"] in ("implemented", "verified")
+                  for key in ("lean_declaration", "readable_alias") if item.get(key)}
     banned = re.compile(r"\b(sorry|admit|sorryAx|axiom|unsafe|implemented_by)\b")
     for path in root.rglob("*.lean"):
         if ".lake" in path.relative_to(root).parts:
@@ -136,6 +138,22 @@ def check_sources(root, items):
             errors.append(f"{path}: {exc}")
             continue
         source_code[path.relative_to(root).as_posix()] = code
+        # This repository uses explicit namespace/section blocks and named
+        # declarations. Require helpers as well as source declarations to be
+        # registered, so an unused proof cannot silently escape the axiom audit.
+        frames = []
+        for line in code.splitlines():
+            block = re.match(r"\s*(namespace|section)\b(?:\s+([\w.]+))?", line)
+            if block:
+                frames.append(block[2] if block[1] == "namespace" else None)
+            if re.match(r"\s*end\b", line) and frames:
+                frames.pop()
+            declaration = re.search(
+                r"\b(?:theorem|lemma|def|abbrev|inductive|structure|class|instance|opaque)\s+([\w.']+)", line)
+            if declaration:
+                name = ".".join([f for f in frames if f] + [declaration[1]])
+                if name not in registered:
+                    errors.append(f"{path}: declaration is not registered for verification: {name}")
         for match in banned.finditer(code):
             line = code[:match.start()].count("\n") + 1
             errors.append(f"{path}:{line}: forbidden token {match[0]}")

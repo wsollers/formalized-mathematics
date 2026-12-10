@@ -1220,11 +1220,12 @@
         "line_start": 16
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.definition_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Fraction",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
+      "summary": "A fraction is an ordered pair of positive natural numbers."
     },
     {
       "id": "definition-8",
@@ -1240,11 +1241,15 @@
         "line_start": 18
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.definition_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalence",
+      "dependencies": [
+        "definition-6",
+        "definition-7"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
+      "summary": "Two fractions are equivalent when their cross products are equal."
     },
     {
       "id": "theorem-37",
@@ -1260,11 +1265,14 @@
         "line_start": 26
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_37",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalenceIsReflexive",
+      "dependencies": [
+        "definition-8"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
+      "summary": "Every fraction is equivalent to itself."
     },
     {
       "id": "theorem-38",
@@ -1280,11 +1288,14 @@
         "line_start": 32
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_38",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalenceIsSymmetric",
+      "dependencies": [
+        "definition-8"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
+      "summary": "Fraction equivalence is symmetric."
     },
     {
       "id": "theorem-39",
@@ -1300,11 +1311,17 @@
         "line_start": 54
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_39",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalenceIsTransitive",
+      "dependencies": [
+        "definition-8",
+        "theorem-29",
+        "theorem-31",
+        "theorem-33"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
+      "summary": "Fraction equivalence is transitive."
     },
     {
       "id": "theorem-40",
@@ -1320,11 +1337,16 @@
         "line_start": 35
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_40",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.ScalingNumeratorAndDenominatorPreservesEquivalence",
+      "dependencies": [
+        "definition-8",
+        "theorem-29",
+        "theorem-31"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
+      "summary": "A fraction is equivalent to the fraction formed by multiplying both entries by any positive natural number."
     },
     {
       "id": "definition-9",
@@ -1340,11 +1362,15 @@
         "line_start": 12
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.definition_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterThan",
+      "dependencies": [
+        "definition-7",
+        "definition-2"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Compare cross products using positive-natural greater than."
     },
     {
       "id": "definition-10",
@@ -1360,11 +1386,15 @@
         "line_start": 19
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.definition_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessThan",
+      "dependencies": [
+        "definition-7",
+        "definition-3"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Compare cross products using positive-natural less than."
     },
     {
       "id": "theorem-41",
@@ -1380,11 +1410,17 @@
         "line_start": 27
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_41",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionOrderTrichotomy",
+      "dependencies": [
+        "theorem-10",
+        "definition-8",
+        "definition-9",
+        "definition-10"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Exactly one of equivalence, greater than, and less than holds."
     },
     {
       "id": "theorem-42",
@@ -1400,11 +1436,15 @@
         "line_start": 40
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_42",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterThanReverses",
+      "dependencies": [
+        "definition-9",
+        "definition-10"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Greater than reverses to less than."
     },
     {
       "id": "theorem-43",
@@ -1420,11 +1460,15 @@
         "line_start": 57
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_43",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessThanReverses",
+      "dependencies": [
+        "definition-9",
+        "definition-10"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Less than reverses to greater than."
     },
     {
       "id": "theorem-44",
@@ -1440,11 +1484,17 @@
         "line_start": 11
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_44",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterThanRespectsEquivalence",
+      "dependencies": [
+        "theorem-32",
+        "theorem-33",
+        "definition-8",
+        "definition-9"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Replacing either fraction by an equivalent fraction preserves greater than."
     },
     {
       "id": "theorem-45",
@@ -1460,11 +1510,16 @@
         "line_start": 36
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_45",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessThanRespectsEquivalence",
+      "dependencies": [
+        "theorem-42",
+        "theorem-43",
+        "theorem-44"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Replacing either fraction by an equivalent fraction preserves less than."
     },
     {
       "id": "definition-11",
@@ -1480,11 +1535,15 @@
         "line_start": 12
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.definition_11",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterOrEquivalent",
+      "dependencies": [
+        "definition-8",
+        "definition-9"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Greater than or equivalent, not necessarily identical as ordered pairs."
     },
     {
       "id": "definition-12",
@@ -1500,11 +1559,15 @@
         "line_start": 33
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.definition_12",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessOrEquivalent",
+      "dependencies": [
+        "definition-8",
+        "definition-10"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Less than or equivalent, not necessarily identical as ordered pairs."
     },
     {
       "id": "theorem-46",
@@ -1520,11 +1583,16 @@
         "line_start": 46
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_46",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterOrEquivalentRespectsEquivalence",
+      "dependencies": [
+        "theorem-39",
+        "theorem-44",
+        "definition-11"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Replacing representatives preserves greater-than-or-equivalent."
     },
     {
       "id": "theorem-47",
@@ -1540,11 +1608,16 @@
         "line_start": 65
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_47",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessOrEquivalentRespectsEquivalence",
+      "dependencies": [
+        "theorem-39",
+        "theorem-45",
+        "definition-12"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Replacing representatives preserves less-than-or-equivalent."
     },
     {
       "id": "theorem-48",
@@ -1560,11 +1633,17 @@
         "line_start": 84
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_48",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterOrEquivalentReverses",
+      "dependencies": [
+        "theorem-38",
+        "theorem-42",
+        "definition-11",
+        "definition-12"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Greater-than-or-equivalent reverses to less-than-or-equivalent."
     },
     {
       "id": "theorem-49",
@@ -1580,11 +1659,17 @@
         "line_start": 11
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_49",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessOrEquivalentReverses",
+      "dependencies": [
+        "theorem-38",
+        "theorem-43",
+        "definition-11",
+        "definition-12"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Less-than-or-equivalent reverses to greater-than-or-equivalent."
     },
     {
       "id": "theorem-50",
@@ -1600,11 +1685,16 @@
         "line_start": 17
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_50",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionStrictOrderIsTransitive",
+      "dependencies": [
+        "theorem-33",
+        "theorem-34",
+        "definition-10"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Strict fraction ordering is transitive."
     },
     {
       "id": "theorem-51",
@@ -1620,11 +1710,16 @@
         "line_start": 36
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_51",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMixedOrderIsTransitive",
+      "dependencies": [
+        "theorem-45",
+        "theorem-50",
+        "definition-12"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Both mixed strict and less-or-equivalent chains imply strict ordering."
     },
     {
       "id": "theorem-52",
@@ -1640,11 +1735,16 @@
         "line_start": 63
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_52",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionNonStrictOrderIsTransitive",
+      "dependencies": [
+        "theorem-39",
+        "theorem-51",
+        "definition-12"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Less-than-or-equivalent is transitive."
     },
     {
       "id": "theorem-53",
@@ -1660,11 +1760,16 @@
         "line_start": 3
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_53",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.LargerFractionExists",
+      "dependencies": [
+        "theorem-18",
+        "theorem-30",
+        "definition-9"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Every positive fraction has a strictly larger fraction."
     },
     {
       "id": "theorem-54",
@@ -1680,11 +1785,16 @@
         "line_start": 15
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_54",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.SmallerFractionExists",
+      "dependencies": [
+        "theorem-18",
+        "theorem-30",
+        "definition-10"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Every positive fraction has a strictly smaller positive fraction."
     },
     {
       "id": "theorem-55",
@@ -1700,11 +1810,16 @@
         "line_start": 24
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.theorem_55",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionOrderIsDense",
+      "dependencies": [
+        "theorem-19",
+        "theorem-30",
+        "definition-10"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "Strictly between two strictly ordered positive fractions there exists a positive fraction."
     },
     {
       "id": "definition-13",
@@ -8237,10 +8352,14 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section1.unnumbered_definition_p034_l025_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section1.FractionEquivalenceClass",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "theorem-37",
+        "theorem-38",
+        "theorem-39"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
       "summary": "Classes of equivalent fractions."
     },
     {
@@ -8260,10 +8379,14 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section1.unnumbered_supporting_result_p034_l025_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section1.EquivalenceIffSameClass",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "theorem-37",
+        "theorem-38",
+        "theorem-39"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
       "summary": "Two fractions are equivalent exactly when they belong to the same class."
     },
     {
@@ -8868,6 +8991,81 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean",
       "summary": "The preliminary remark to Theorem 30 gives right distributivity."
+    },
+    {
+      "id": "II.S1.supporting-result.P034L007O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 1,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 34,
+        "printed_page": "20",
+        "line_start": 7
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section1.unnumbered_supporting_result_p034_l007_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section1.FourFactorRearrangement",
+      "dependencies": [
+        "theorem-29",
+        "theorem-31"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean",
+      "summary": "The four-factor multiplication rearrangement in the proof of Theorem 39."
+    },
+    {
+      "id": "II.S2.supporting-result.P036L023O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 2,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 36,
+        "printed_page": "22",
+        "line_start": 23
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section2.unnumbered_supporting_result_p036_l023_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section2.GreaterThanIsIndependentOfRepresentatives",
+      "dependencies": [
+        "theorem-38",
+        "theorem-44"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "The preliminary remark to Theorem 44 quantifies over all representatives of the two equivalence classes."
+    },
+    {
+      "id": "II.S2.supporting-result.P036L058O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 2,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 36,
+        "printed_page": "22",
+        "line_start": 58
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section2.unnumbered_supporting_result_p036_l058_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section2.LessThanIsIndependentOfRepresentatives",
+      "dependencies": [
+        "theorem-38",
+        "theorem-45"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean",
+      "summary": "The preliminary remark to Theorem 45 quantifies over all representatives of the two equivalence classes."
     }
   ],
   "supporting_declarations": [

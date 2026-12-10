@@ -46,7 +46,9 @@ axioms and `sorryAx` fail the audit.
 Generated compiler logs and check modules live under `.lake/coverage` and are
 not versioned. Its `verification.json` records per-constant transitive axioms and
 Lean file hashes; a checked snapshot is kept in `coverage/verification.json`.
-Supporting declarations are included in the compiler audit.
+Supporting declarations are included in the compiler audit. Every explicitly
+authored declaration must be registered, preventing an unused helper from
+escaping verification.
 Regression tests use temporary Lake projects under
 `.lake/coverage-tests` to ensure genuine compiler failures for missing names,
 placeholders, and invented axioms. These fixtures are not book formalizations.

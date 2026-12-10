@@ -81,6 +81,13 @@ class CompilerTests(unittest.TestCase):
             'theorem other : True := True.intro\nabbrev TestTheorem := other\n')
         self.assertTrue(any("alias missing" in e for e in coverage.check_sources(self.root, [self.row])))
 
+    def test_unregistered_helper_cannot_escape_audit(self):
+        (self.root / "Landau.lean").write_text(
+            'theorem testTheorem : True := True.intro\nabbrev TestTheorem := testTheorem\n'
+            'theorem unregisteredHelper : True := True.intro\n')
+        self.assertTrue(any("not registered" in e and "unregisteredHelper" in e
+                            for e in coverage.check_sources(self.root, [self.row])))
+
 
 if __name__ == "__main__":
     unittest.main()

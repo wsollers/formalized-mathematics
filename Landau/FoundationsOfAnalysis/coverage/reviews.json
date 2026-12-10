@@ -586,5 +586,295 @@
     ],
     "summary": "The unique multiplication operation characterized in Theorem 28.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean"
+  },
+  "definition-7": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Fraction",
+    "dependencies": [],
+    "summary": "A fraction is an ordered pair of positive natural numbers.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean"
+  },
+  "definition-8": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalence",
+    "dependencies": [
+      "definition-6",
+      "definition-7"
+    ],
+    "summary": "Two fractions are equivalent when their cross products are equal.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean"
+  },
+  "theorem-37": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalenceIsReflexive",
+    "dependencies": [
+      "definition-8"
+    ],
+    "summary": "Every fraction is equivalent to itself.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean"
+  },
+  "theorem-38": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalenceIsSymmetric",
+    "dependencies": [
+      "definition-8"
+    ],
+    "summary": "Fraction equivalence is symmetric.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean"
+  },
+  "theorem-39": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionEquivalenceIsTransitive",
+    "dependencies": [
+      "definition-8",
+      "theorem-29",
+      "theorem-31",
+      "theorem-33"
+    ],
+    "summary": "Fraction equivalence is transitive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean"
+  },
+  "theorem-40": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.ScalingNumeratorAndDenominatorPreservesEquivalence",
+    "dependencies": [
+      "definition-8",
+      "theorem-29",
+      "theorem-31"
+    ],
+    "summary": "A fraction is equivalent to the fraction formed by multiplying both entries by any positive natural number.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean"
+  },
+  "theorem-41": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionOrderTrichotomy",
+    "dependencies": [
+      "theorem-10",
+      "definition-8",
+      "definition-9",
+      "definition-10"
+    ],
+    "summary": "Exactly one of equivalence, greater than, and less than holds.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-42": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterThanReverses",
+    "dependencies": [
+      "definition-9",
+      "definition-10"
+    ],
+    "summary": "Greater than reverses to less than.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-43": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessThanReverses",
+    "dependencies": [
+      "definition-9",
+      "definition-10"
+    ],
+    "summary": "Less than reverses to greater than.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-44": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterThanRespectsEquivalence",
+    "dependencies": [
+      "theorem-32",
+      "theorem-33",
+      "definition-8",
+      "definition-9"
+    ],
+    "summary": "Replacing either fraction by an equivalent fraction preserves greater than.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-45": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessThanRespectsEquivalence",
+    "dependencies": [
+      "theorem-42",
+      "theorem-43",
+      "theorem-44"
+    ],
+    "summary": "Replacing either fraction by an equivalent fraction preserves less than.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-46": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterOrEquivalentRespectsEquivalence",
+    "dependencies": [
+      "theorem-39",
+      "theorem-44",
+      "definition-11"
+    ],
+    "summary": "Replacing representatives preserves greater-than-or-equivalent.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-47": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessOrEquivalentRespectsEquivalence",
+    "dependencies": [
+      "theorem-39",
+      "theorem-45",
+      "definition-12"
+    ],
+    "summary": "Replacing representatives preserves less-than-or-equivalent.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-48": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterOrEquivalentReverses",
+    "dependencies": [
+      "theorem-38",
+      "theorem-42",
+      "definition-11",
+      "definition-12"
+    ],
+    "summary": "Greater-than-or-equivalent reverses to less-than-or-equivalent.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-49": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessOrEquivalentReverses",
+    "dependencies": [
+      "theorem-38",
+      "theorem-43",
+      "definition-11",
+      "definition-12"
+    ],
+    "summary": "Less-than-or-equivalent reverses to greater-than-or-equivalent.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-50": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionStrictOrderIsTransitive",
+    "dependencies": [
+      "theorem-33",
+      "theorem-34",
+      "definition-10"
+    ],
+    "summary": "Strict fraction ordering is transitive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-51": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionMixedOrderIsTransitive",
+    "dependencies": [
+      "theorem-45",
+      "theorem-50",
+      "definition-12"
+    ],
+    "summary": "Both mixed strict and less-or-equivalent chains imply strict ordering.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-52": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionNonStrictOrderIsTransitive",
+    "dependencies": [
+      "theorem-39",
+      "theorem-51",
+      "definition-12"
+    ],
+    "summary": "Less-than-or-equivalent is transitive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-53": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.LargerFractionExists",
+    "dependencies": [
+      "theorem-18",
+      "theorem-30",
+      "definition-9"
+    ],
+    "summary": "Every positive fraction has a strictly larger fraction.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-54": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.SmallerFractionExists",
+    "dependencies": [
+      "theorem-18",
+      "theorem-30",
+      "definition-10"
+    ],
+    "summary": "Every positive fraction has a strictly smaller positive fraction.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "theorem-55": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionOrderIsDense",
+    "dependencies": [
+      "theorem-19",
+      "theorem-30",
+      "definition-10"
+    ],
+    "summary": "Strictly between two strictly ordered positive fractions there exists a positive fraction.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "definition-9": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterThan",
+    "dependencies": [
+      "definition-7",
+      "definition-2"
+    ],
+    "summary": "Compare cross products using positive-natural greater than.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "definition-10": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessThan",
+    "dependencies": [
+      "definition-7",
+      "definition-3"
+    ],
+    "summary": "Compare cross products using positive-natural less than.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "definition-11": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionGreaterOrEquivalent",
+    "dependencies": [
+      "definition-8",
+      "definition-9"
+    ],
+    "summary": "Greater than or equivalent, not necessarily identical as ordered pairs.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
+  },
+  "definition-12": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.FractionLessOrEquivalent",
+    "dependencies": [
+      "definition-8",
+      "definition-10"
+    ],
+    "summary": "Less than or equivalent, not necessarily identical as ordered pairs.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Order.lean"
   }
 }
