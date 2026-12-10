@@ -147,3 +147,9 @@ subtrahend has Y + D lower for the minuend. `differenceLowerClass_iff` proves
 this is exactly Landau’s set of positive differences X - Y. Theorem 140
 constructs this cut and proves both the addition equation and uniqueness.
 Definition 35 keeps the explicit construction and requires strict cut order.
+
+Cut multiplication retains the set of products of rational lower numbers.
+Theorem 141 proves cut validity and exclusion of upper-number products.
+Distributivity handles distinct lower factors by comparison and downward
+closure. Strict multiplicative monotonicity follows from the proved cut
+subtraction theorem, distributivity, and strict growth under addition.

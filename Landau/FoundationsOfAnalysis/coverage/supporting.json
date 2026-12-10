@@ -779,5 +779,17 @@
       "theorem-130",
       "theorem-136"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.productLowerClass",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.productLowerClass",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "The set of actual products of rational lower numbers in Theorem 141.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ]
   }
 ]

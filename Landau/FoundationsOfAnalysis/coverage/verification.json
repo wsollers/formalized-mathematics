@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 277,
-  "checked_constants_including_aliases": 493,
+  "checked_declarations": 288,
+  "checked_constants_including_aliases": 514,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -1490,6 +1490,106 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_141": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.ProductOfLowerNumbersFormsCutAndExcludesUpperProducts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_36": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplication": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_142": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationIsCommutative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_143": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationIsAssociative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_144": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationDistributesOverAddition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_145": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationPreservesComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_146": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationReflectsComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_147": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationPreservesTwoStrictInequalities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_148": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationPreservesMixedInequalities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_149": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationPreservesNonStrictOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -1959,6 +2059,10 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.productLowerClass": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -2000,8 +2104,9 @@
     "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean": "e7cbd418fe09786a223932680d6ca71782d69594888dd2ac5144c068777c580b",
     "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean": "e3bf6a02519eb56d5bc5731979c6b62d363c4cb694b9a66e701acfcc80643f8d",
     "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean": "4f887eac16a6e064c7f243a3940d41c45ea9ba73a424d8a71229f1b76c5f4699",
+    "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean": "cd722a36f7b9b86cce8822d2c85461471417afa359e454c58b2ea878761a49c1",
     "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean": "ee58a0ef446f1d2da84d5fd7ae19d97a5d0440a41b6c0feba5705d53a2d68a6d",
     "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean": "57d14935bda351dd3a2b70cb877cc6a1e9e4d4892e035912bd8c946ec038193f",
-    "Landau.lean": "0313eb7b21eb9a121ef4f1731e8f023ba6366015f5e492b0285b6738e29cf820"
+    "Landau.lean": "cfe0268495b47ee0d8f3cfe1d1a1d89e7cf37fb23150d9275349d9ddb759ae9e"
   }
 }

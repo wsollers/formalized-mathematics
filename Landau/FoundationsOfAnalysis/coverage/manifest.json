@@ -4599,11 +4599,26 @@
         "line_start": 9
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_141",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.ProductOfLowerNumbersFormsCutAndExcludesUpperProducts",
+      "dependencies": [
+        "III.S1.supporting-result.P058L019O01",
+        "definition-27",
+        "definition-28",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.productLowerClass",
+        "theorem-102",
+        "theorem-105",
+        "theorem-106",
+        "theorem-107",
+        "theorem-120",
+        "theorem-81",
+        "theorem-83"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "summary": "I: Rational products of a lower number for each cut form a cut. II: No member is a product of two upper numbers for those cuts."
     },
     {
       "id": "definition-36",
@@ -4619,11 +4634,20 @@
         "line_start": 9
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_36",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplication",
+      "dependencies": [
+        "definition-30",
+        "definition-31",
+        "definition-32",
+        "definition-34",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.productLowerClass",
+        "theorem-141"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "summary": "The product of two cuts is exactly the cut constructed in Theorem 141."
     },
     {
       "id": "theorem-142",
@@ -4639,11 +4663,15 @@
         "line_start": 13
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_142",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationIsCommutative",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-102"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "summary": "Cut multiplication is commutative."
     },
     {
       "id": "theorem-143",
@@ -4659,11 +4687,15 @@
         "line_start": 17
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_143",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationIsAssociative",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-103"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "summary": "Cut multiplication is associative."
     },
     {
       "id": "theorem-144",
@@ -4679,11 +4711,21 @@
         "line_start": 21
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_144",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationDistributesOverAddition",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-104",
+        "theorem-105",
+        "theorem-120",
+        "theorem-81",
+        "theorem-82",
+        "theorem-92",
+        "theorem-96"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "summary": "Cut multiplication distributes over cut addition."
     },
     {
       "id": "theorem-145",
@@ -4699,11 +4741,20 @@
         "line_start": 43
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_145",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationPreservesComparison",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-121",
+        "theorem-122",
+        "theorem-133",
+        "theorem-140",
+        "theorem-142",
+        "theorem-144"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "summary": "Multiplication by the same positive cut preserves greater than, equality, and less than, respectively."
     },
     {
       "id": "theorem-146",
@@ -4719,11 +4770,16 @@
         "line_start": 37
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_146",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationReflectsComparison",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-123",
+        "theorem-145"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "summary": "Cancel a common positive cut factor in each of the three comparisons."
     },
     {
       "id": "theorem-147",
@@ -4739,11 +4795,19 @@
         "line_start": 45
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_147",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationPreservesTwoStrictInequalities",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-121",
+        "theorem-122",
+        "theorem-126",
+        "theorem-142",
+        "theorem-145"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "summary": "Two strict cut inequalities can be multiplied."
     },
     {
       "id": "theorem-148",
@@ -4759,11 +4823,17 @@
         "line_start": 62
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_148",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationPreservesMixedInequalities",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-142",
+        "theorem-145",
+        "theorem-147"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "summary": "Multiplying a strict and non-strict cut inequality gives a strict inequality."
     },
     {
       "id": "theorem-149",
@@ -4779,11 +4849,15 @@
         "line_start": 70
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_149",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.CutMultiplicationPreservesNonStrictOrder",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-148"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "summary": "Two non-strict cut inequalities can be multiplied."
     },
     {
       "id": "theorem-150",
@@ -10834,6 +10908,18 @@
         "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut_solves_addition",
         "theorem-130",
         "theorem-136"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.productLowerClass",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.productLowerClass",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "The set of actual products of rational lower numbers in Theorem 141.",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
       ]
     }
   ],
