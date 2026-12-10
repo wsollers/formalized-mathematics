@@ -230,5 +230,169 @@
       "definition-13",
       "support:Landau.FoundationsOfAnalysis.ChapterII.subtraction_numerator"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Construct the class of a fraction as an element of Definition 16.",
+    "dependencies": [
+      "II.S1.definition.P034L025O01"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rational_cases",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rational_cases",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Every rational class has a generating fraction.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Transport equality of rational classes to fraction equivalence.",
+    "dependencies": [
+      "II.S1.supporting-result.P034L025O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_equality_is_extensional"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rational_inequality",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rational_inequality",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "The negation notation introduced in the second part of Definition 17.",
+    "dependencies": [
+      "definition-17"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rational_equality_is_extensional",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rational_equality_is_extensional",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify Definition 17 means equality of the member sets.",
+    "dependencies": [
+      "definition-17"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rational_greater_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rational_greater_iff",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify the existential member comparison is independent of the chosen generators.",
+    "dependencies": [
+      "definition-9",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+      "theorem-37",
+      "theorem-44"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rational_less_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rational_less_iff",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify the existential member comparison is independent of the chosen generators.",
+    "dependencies": [
+      "definition-10",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+      "theorem-37",
+      "theorem-45"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Construct a binary operation on classes from an operation respecting equivalence.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_cases",
+      "theorem-37",
+      "theorem-39"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary_ofFraction",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary_ofFraction",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify the lifted operation agrees with the original fraction operation on generators.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+      "theorem-37",
+      "theorem-39"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rational_add_ofFraction",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rational_add_ofFraction",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Transport rational addition to fraction addition.",
+    "dependencies": [
+      "definition-13",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary_ofFraction",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+      "theorem-56"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify Definition 23 denotes exactly the unique solution from Theorem 101.",
+    "dependencies": [
+      "definition-23",
+      "theorem-101"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Transport rational multiplication to fraction multiplication.",
+    "dependencies": [
+      "definition-15",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary_ofFraction",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+      "theorem-68"
+    ]
   }
 ]

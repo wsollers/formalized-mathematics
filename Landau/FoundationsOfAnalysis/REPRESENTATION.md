@@ -100,3 +100,16 @@ chosen positive-natural solution. Theorem 67 proves existence and uniqueness
 up to equivalence, without asserting false uniqueness of ordered pairs.
 Definition 14 precedes Theorem 67 in Lean to let the theorem verify that
 specific construction; original source numbering and locations are retained.
+
+## Positive rational classes
+
+Definition 16 is a subtype of fraction membership predicates: its elements
+are exactly the equivalence classes defined in section 1. Definition 17 uses
+Lean equality, with a proof that this is equivalent to having the same members.
+Definitions 18-19 quantify over member fractions; transport lemmas prove
+independence of representatives. Addition and multiplication form the class
+of results from any members, using the already verified congruence laws.
+Definition 23 uses classical choice only to name the unique class whose
+existence Theorem 101 proves; its domain requires a strictly positive difference.
+The compiler records this use of the standard Classical.choice principle.
+These rational numbers contain neither zero nor negative numbers.

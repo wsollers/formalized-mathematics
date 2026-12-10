@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 143,
-  "checked_constants_including_aliases": 261,
+  "checked_declarations": 198,
+  "checked_constants_including_aliases": 359,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -782,6 +782,346 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_16": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Rational": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_17": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalEquality": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_78": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalEqualityIsReflexive": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_79": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalEqualityIsSymmetric": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_80": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalEqualityIsTransitive": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_18": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalGreaterThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_19": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalLessThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_81": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalComparisonTrichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_82": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalGreaterThanReversesToLessThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_83": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalLessThanReversesToGreaterThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_20": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalGreaterOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_21": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalLessOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_84": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalGreaterOrEqualReversesToLessOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_85": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalLessOrEqualReversesToGreaterOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_86": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalStrictOrderIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_87": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalMixedOrderIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_88": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalNonStrictOrderIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_89": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.LargerRationalExists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_90": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.SmallerRationalExists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_91": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalOrderIsDense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_22": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalAddition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_92": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalAdditionIsCommutative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_93": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalAdditionIsAssociative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_94": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalSumExceedsFirstSummand": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_95": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalAdditionPreservesStrictOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_96": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalAdditionPreservesComparison": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_97": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalAdditionReflectsComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_98": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalAdditionPreservesTwoStrictInequalities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_99": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalAdditionPreservesMixedInequalities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_100": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalAdditionPreservesNonStrictOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_101": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalSubtractionExistsAndIsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalSubtraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.definition_24": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalMultiplication": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_102": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalMultiplicationIsCommutative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_103": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalMultiplicationIsAssociative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_104": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalMultiplicationDistributesOverAddition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_105": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalMultiplicationPreservesComparison": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_106": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalMultiplicationReflectsComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_107": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalMultiplicationPreservesTwoStrictInequalities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_108": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalMultiplicationPreservesMixedInequalities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_109": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalMultiplicationPreservesNonStrictOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.theorem_110": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.RationalDivisionExistsAndIsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -896,6 +1236,16 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p052_l044_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.NonpositiveRationalDifferenceHasNoSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -967,6 +1317,52 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_cases": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_inequality": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_equality_is_extensional": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_greater_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_less_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary_ofFraction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_add_ofFraction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -1003,6 +1399,8 @@
     "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean": "6932f52682b529cb9de7faff6f88e939cf772fae5f3e5380974395640b146d52",
     "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean": "37fda52f16e1def8cdf648982c24149f1c4ac8afafdaca732f260f97d263fa19",
     "Landau/FoundationsOfAnalysis/ChapterII/Order.lean": "b38b1b20f33b74fe8bd9faa978ac4a9b8a1d20b51caa66748bca2aad469fad57",
-    "Landau.lean": "c35cff688338ca015b74e59db6d71cc569673a206cf531deba035e542050e377"
+    "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean": "d93cbcd6d9a0bef7ab7fff48928a39f479cba934259007cd9e9e669d6674bf53",
+    "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean": "e7cbd418fe09786a223932680d6ca71782d69594888dd2ac5144c068777c580b",
+    "Landau.lean": "b40b8e33dc5b53bbf1342395476e8dd6cae520553cadec46b29fdefe072dc3f4"
   }
 }

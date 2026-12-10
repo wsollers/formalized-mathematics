@@ -1208,5 +1208,31 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
     "summary": "Preliminary remark to Theorem 68: the product class depends only on the factor classes."
+  },
+  {
+    "id": "II.S5.supporting-result.P052L044O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 52,
+      "printed_page": "38",
+      "line_start": 44
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p052_l044_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.NonpositiveRationalDifferenceHasNoSolution",
+    "dependencies": [
+      "definition-21",
+      "theorem-94",
+      "theorem-81"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
+    "summary": "Preliminary remark to Theorem 101: if X is less than or equal to Y, Y plus U equal to X has no positive rational solution."
   }
 ]
