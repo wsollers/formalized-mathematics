@@ -8,7 +8,7 @@ following the user-authorized incremental workflow.
 
 All **70 source entries** are inventoried, including 16 exercises, defining
 order properties, examples, representation claims and explicit domain corrections.
-**49 are verified; 21 remain inventoried but unproved.**
+**50 are verified; 20 remain inventoried but unproved.**
 
 Verified work includes:
 
@@ -21,18 +21,21 @@ Verified work includes:
   powerset as a complete complemented distributive lattice.
 - Bounds for nonempty finite subsets and a smallest member of a finite
   nonempty chain; the exact four-point counterexample from Figure 6.
+- Every finite chain is order-isomorphic to the natural order on `Fin n`,
+  proved by sorting an exhaustive duplicate-free enumeration, including n=0.
 - Exercises **1, 5, 6, 9, 10, 11, 12 and 13**: strict-order construction,
   powerset-chain characterization, chain distributivity, unique complements,
   completeness from suprema, conditional infima, the lower-segment criterion,
   and decomposition of convex sets into lower and upper segments.
 
 The first coherent increment was committed as `694c448` (audit and partial
-orders); the next increment contains the lattice constructions and further proofs.
+orders); `5ab8389` adds lattice constructions and further proofs. The current
+increment proves the order type of every finite chain.
 
 ## Overall coverage
 
-- **108 verified source entries, 31 helpers; 247 constants checked with aliases.**
-- Manifest: 669 entries, of which 108 are verified, 46 inventoried and 515 located.
+- **109 verified source entries, 33 helpers; 251 constants checked with aliases.**
+- Manifest: 669 entries, of which 109 are verified, 45 inventoried and 515 located.
 - Thirteen pages (PDF 15-27) completely audited; PDF 28 through line 36 audited.
 - Numbered book theorem coverage remains **0/79**. The opening material uses
   unnumbered claims, local equation labels and exercises.
@@ -40,8 +43,7 @@ orders); the next increment contains the lattice constructions and further proof
 
 ## Remaining work
 
-Section 1.3 still needs Exercises 2-4, 7-8 and 14-16; finite order-type and small
-poset classifications; real, extended-real and rational examples; Boolean
+Section 1.3 still needs Exercises 2-4, 7-8 and 14-16; small poset classifications; real, extended-real and rational examples; Boolean
 representation theorems and the infinite finite-width extension. These entries
 are tracked explicitly and are not counted as verified.
 
@@ -53,12 +55,12 @@ issues; statement resolution does not count as a proof.
 ## Validation
 
 - Kaplansky target build and declaration/alias/transitive-axiom audit passed
-  for all 139 source and supporting declarations (247 constants with aliases).
+  for all 142 source and supporting declarations (251 constants with aliases).
 - All nine Kaplansky and 13 shared/Landau checker regression tests passed.
 - Source dependency graph has no cycles.
 - No proof placeholders or custom axioms. Only standard propext, Quot.sound
   and Classical.choice occur, as explained in REPRESENTATION.md.
-- Full-book acceptance must fail: 561 source entries are not verified, the
+- Full-book acceptance must fail: 560 source entries are not verified, the
   whole-book page audit is unfinished, and prose candidates remain unclassified.
 - Concurrent edits to other books are excluded from these commits and from
   the Kaplansky audit; no whole-repository verification is claimed.

@@ -1,1 +1,1 @@
-import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteExamples
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteOrderType

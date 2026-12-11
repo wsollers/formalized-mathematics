@@ -1306,7 +1306,7 @@
   },
   "1.3.theorem.P024L019O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A chain with n elements is order-isomorphic to the naturally ordered n-element chain, including n=0.",
     "dependencies": [
@@ -1314,7 +1314,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainOrderType",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteChainOrderType",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteOrderType.lean"
   },
   "1.3.example.P024L023O01": {
     "kind": "example",

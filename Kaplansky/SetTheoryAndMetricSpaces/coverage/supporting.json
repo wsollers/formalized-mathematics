@@ -282,5 +282,23 @@
     "status": "verified",
     "purpose": "The exact four-point partial order in Figure 6, with two incomparable lower points and two incomparable upper points.",
     "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.OrderIsomorphism",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.OrderIsomorphism",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteOrderType.lean",
+    "status": "verified",
+    "purpose": "Bijection preserving and reflecting the partial order, for the finite-chain order-type theorem.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.naturalFiniteOrder",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.naturalFiniteOrder",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteOrderType.lean",
+    "status": "verified",
+    "purpose": "Natural order on Fin n, including n = 0; shifting labels by one yields the book indexing.",
+    "dependencies": []
   }
 ]
