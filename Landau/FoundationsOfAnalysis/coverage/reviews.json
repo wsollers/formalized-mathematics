@@ -3441,5 +3441,240 @@
     ],
     "summary": "Every division of all reals into two nonempty separated classes has exactly one real boundary, below which all numbers lie in the first class and above which all lie in the second.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean"
+  },
+  "definition-57": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexNumber",
+    "dependencies": [
+      "definition-43"
+    ],
+    "summary": "A complex number is an ordered pair of constructed real numbers, with componentwise equality.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean"
+  },
+  "theorem-206": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexEqualityIsReflexive",
+    "dependencies": [
+      "definition-57"
+    ],
+    "summary": "Complex equality is reflexive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean"
+  },
+  "theorem-207": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexEqualityIsSymmetric",
+    "dependencies": [
+      "definition-57"
+    ],
+    "summary": "Complex equality is symmetric.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean"
+  },
+  "theorem-208": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexEqualityIsTransitive",
+    "dependencies": [
+      "definition-57"
+    ],
+    "summary": "Complex equality is transitive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean"
+  },
+  "definition-58": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexZero",
+    "dependencies": [
+      "definition-57"
+    ],
+    "summary": "The distinguished complex number n is the pair of real zeros.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean"
+  },
+  "definition-59": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexOne",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne"
+    ],
+    "summary": "The distinguished complex number e is the pair of real one and zero.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean"
+  },
+  "definition-60": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAddition",
+    "dependencies": [
+      "definition-52",
+      "definition-57"
+    ],
+    "summary": "Complex addition adds corresponding real coordinates.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-209": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAdditionIsCommutative",
+    "dependencies": [
+      "definition-57",
+      "definition-60",
+      "theorem-175"
+    ],
+    "summary": "Complex addition is commutative.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-210": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAdditionByZero",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-60",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero"
+    ],
+    "summary": "Adding complex zero preserves a complex number.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-211": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAdditionIsAssociative",
+    "dependencies": [
+      "definition-57",
+      "definition-60",
+      "theorem-186"
+    ],
+    "summary": "Complex addition is associative.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-212": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAdditionHasUniqueDifferenceSolution",
+    "dependencies": [
+      "definition-54",
+      "definition-57",
+      "definition-60",
+      "theorem-187"
+    ],
+    "summary": "The complex addition equation has a unique solution given by the two coordinate differences.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "definition-61": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSubtraction",
+    "dependencies": [
+      "definition-54",
+      "definition-57"
+    ],
+    "summary": "Complex subtraction is the unique addition solution given by the coordinate differences.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-213": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexDifferenceIsZeroExactlyWhenEqual",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-61",
+      "theorem-182"
+    ],
+    "summary": "A complex difference is zero exactly when its operands are equal.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "definition-62": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexNegation",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-61"
+    ],
+    "summary": "The negative of a complex number is its difference from complex zero.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-214": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexNegationIsComponentwise",
+    "dependencies": [
+      "definition-43",
+      "definition-53",
+      "definition-62"
+    ],
+    "summary": "Complex negation negates both real coordinates.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-215": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexNegationIsInvolutive",
+    "dependencies": [
+      "definition-57",
+      "definition-62",
+      "theorem-177"
+    ],
+    "summary": "Negating a complex number twice recovers it.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-216": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexPlusItsNegativeIsZero",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-60",
+      "definition-62",
+      "theorem-179"
+    ],
+    "summary": "A complex number plus its negative is zero.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-217": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexNegationDistributesOverAddition",
+    "dependencies": [
+      "definition-57",
+      "definition-60",
+      "definition-62",
+      "theorem-180"
+    ],
+    "summary": "Complex negation distributes over addition.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-218": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSubtractionIsAdditionOfNegative",
+    "dependencies": [
+      "definition-57",
+      "definition-60",
+      "definition-61",
+      "definition-62"
+    ],
+    "summary": "Complex subtraction is addition of the negative.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "theorem-219": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.NegatingComplexDifferenceReversesOperands",
+    "dependencies": [
+      "definition-57",
+      "definition-61",
+      "definition-62",
+      "theorem-181"
+    ],
+    "summary": "Negating a complex difference reverses its operands.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
   }
 }

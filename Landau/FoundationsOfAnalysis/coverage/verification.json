@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 460,
-  "checked_constants_including_aliases": 776,
+  "checked_declarations": 481,
+  "checked_constants_including_aliases": 818,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -2316,6 +2316,196 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_57": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexNumber": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_206": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexEqualityIsReflexive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_207": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexEqualityIsSymmetric": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_208": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexEqualityIsTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_58": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_59": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_60": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexAddition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_209": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexAdditionIsCommutative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_210": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexAdditionByZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_211": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexAdditionIsAssociative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_212": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexAdditionHasUniqueDifferenceSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_61": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexSubtraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_213": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexDifferenceIsZeroExactlyWhenEqual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_62": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexNegation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_214": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexNegationIsComponentwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_215": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexNegationIsInvolutive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_216": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexPlusItsNegativeIsZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_217": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexNegationDistributesOverAddition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_218": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexSubtractionIsAdditionOfNegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_219": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.NegatingComplexDifferenceReversesOperands": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -2696,6 +2886,16 @@
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindPositiveRationalLowerClassFormsCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section1.unnumbered_supporting_result_p106_l028_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section1.ComplexEqualityDichotomy": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -3383,6 +3583,8 @@
     "Landau/FoundationsOfAnalysis/ChapterIV/NumberClasses.lean": "cac6a9e2ba0442870c8f19d30ae29b8d707f1b7c0b609b79f3554106bf13dca4",
     "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean": "df224d607d2162998b5a04d7ae6f88412b1537d059392df639a57912f8d61280",
     "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean": "7f2ebb7d419355bfd677636e75f181aed200d39e3d1334c73a3697a66fd1a914",
-    "Landau.lean": "29174ab7819013f6ba5e25b88599224014782c7c1b7656090ad61d64550cd659"
+    "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean": "9f11ffb8aaf738bb0ecdef0b12c1f120457631af06d75a657fb6793691de23a9",
+    "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean": "c96b2d11b39fa9dfe7b64abdcf29d72fc44a42c7fb6a1c4faa5fccea8ea62a28",
+    "Landau.lean": "f5afdac52263b08c45867bb415f275bcac977d1c6c33d15ec613fd096ac2dc05"
   }
 }

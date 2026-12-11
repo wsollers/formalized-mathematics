@@ -1889,5 +1889,29 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
     "summary": "Positive rationals in the first class, with any greatest member removed, form a cut if the first class contains a positive real."
+  },
+  {
+    "id": "V.S1.supporting-result.P106L028O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 106,
+      "printed_page": "92",
+      "line_start": 28
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section1.unnumbered_supporting_result_p106_l028_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section1.ComplexEqualityDichotomy",
+    "dependencies": [
+      "definition-57"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean",
+    "summary": "Complex equality and inequality are exhaustive and mutually exclusive."
   }
 ]

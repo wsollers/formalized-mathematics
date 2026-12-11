@@ -255,3 +255,12 @@ Theorem 205 therefore establishes completeness without importing an ambient
 real-number completeness axiom. The preliminary remark proves that the strict
 and non-strict lower classes are distinct valid partitions and exhaust all
 partitions with a given boundary.
+
+## Complex pairs and addition
+
+Definition 57 is the native product of two constructed signed reals. Product
+equality is componentwise equality. Definitions 58 and 59 retain the source
+constants n and e through numbered declarations and descriptive aliases.
+Theorem 212 states both the coordinate-difference solution and its uniqueness;
+Definition 61 uses that explicit pair. Definition 62 remains zero minus the
+input, with componentwise negation proved in Theorem 214.
