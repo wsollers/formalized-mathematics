@@ -30,5 +30,257 @@
     "dependencies": [
       "1.1.prose-candidate.P016L032"
     ]
+  },
+  {
+    "id": "support:Section1_3.chainLatticeOperations",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chainLatticeOperations",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Chains.lean",
+    "status": "verified",
+    "purpose": "Choose larger and smaller arguments using chain comparability.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.chainOperationsDistributive",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chainOperationsDistributive",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Chains.lean",
+    "status": "verified",
+    "purpose": "Prove distributivity in any lattice operations over a total order.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.nonemptyListSupremum",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.nonemptyListSupremum",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Chains.lean",
+    "status": "verified",
+    "purpose": "Construct a supremum for a finite enumeration with an explicit first member.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.pairSet",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.pairSet",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Two-element predicate used in the source lattice definition.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.LatticeOperations",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LatticeOperations",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Chosen binary bounds with their order universal properties.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.operationsGiveLattice",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.operationsGiveLattice",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Chosen operations satisfy the source existential lattice definition.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.chooseLatticeOperations",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chooseLatticeOperations",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Choose joins and meets from source pair-bound existence.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.latticeIffOperations",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.latticeIffOperations",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Equivalence of the existential source definition and chosen-operation representation.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.meetComm",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.meetComm",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Commutativity from the meet universal property.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.joinComm",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.joinComm",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Commutativity from the join universal property.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.meetEqLeft",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.meetEqLeft",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Comparable arguments simplify their meet.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.joinEqRight",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.joinEqRight",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Comparable arguments simplify their join.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.dualOrder",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.dualOrder",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Reverse an order to transfer a proved result to its dual.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.dualOperations",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.dualOperations",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Interchange joins and meets when reversing the order.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.joinDistributesOfMeet",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.joinDistributesOfMeet",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "One implication of equivalence of the distributive laws.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.complementLe",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.complementLe",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Each complement is below any other in a distributive lattice.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.supremumOfLowerBounds",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.supremumOfLowerBounds",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
+    "status": "verified",
+    "purpose": "Construct an infimum as the supremum of the lower bounds.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subsetJoin",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetJoin",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PowerSet.lean",
+    "status": "verified",
+    "purpose": "Binary union as a subtype-valued subset of A.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subsetMeet",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetMeet",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PowerSet.lean",
+    "status": "verified",
+    "purpose": "Binary intersection as a subtype-valued subset of A.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.powerSetOperations",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.powerSetOperations",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PowerSet.lean",
+    "status": "verified",
+    "purpose": "Concrete join and meet universal properties on the powerset.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subsetSupremum",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetSupremum",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PowerSet.lean",
+    "status": "verified",
+    "purpose": "Arbitrary union in the powerset, retaining inclusion in A.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subsetInfimum",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetInfimum",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PowerSet.lean",
+    "status": "verified",
+    "purpose": "Arbitrary intersection bounded by A, including the empty family.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subsetSupremumSpec",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetSupremumSpec",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PowerSet.lean",
+    "status": "verified",
+    "purpose": "Arbitrary union has the least-upper-bound universal property.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subsetInfimumSpec",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetInfimumSpec",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PowerSet.lean",
+    "status": "verified",
+    "purpose": "Bounded arbitrary intersection has the greatest-lower-bound universal property.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.segmentEndpointProperty",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.segmentEndpointProperty",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Segments.lean",
+    "status": "verified",
+    "purpose": "The explicit proper-nonempty-lower-segment side of Exercise 12.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.outsideLowerSegmentBounds",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.outsideLowerSegmentBounds",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Segments.lean",
+    "status": "verified",
+    "purpose": "An element outside a lower segment in a chain bounds that segment above.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.nonemptyChainListMinimum",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.nonemptyChainListMinimum",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteExamples.lean",
+    "status": "verified",
+    "purpose": "A finite nonempty enumeration in a chain has a member below every enumerated member.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fourPointOrder",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourPointOrder",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteExamples.lean",
+    "status": "verified",
+    "purpose": "The exact four-point partial order in Figure 6, with two incomparable lower points and two incomparable upper points.",
+    "dependencies": []
   }
 ]

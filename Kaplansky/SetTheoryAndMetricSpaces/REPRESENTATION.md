@@ -54,3 +54,30 @@ predicate extensionality, `Quot.sound` through Lean's derivation of function
 extensionality, and `Classical.choice` through classical propositional case
 analysis and double-negation elimination. No custom axioms or proof placeholders
 are permitted. Elementary constructive laws use direct logical proofs.
+
+## Partial orders and lattices
+
+`PartialOrderData` carries a relation and its three defining properties. These
+are structure fields, not globally assumed axioms. `lattice` follows the source
+existential definition: every pair has both bounds. `LatticeOperations` records
+chosen joins and meets with their universal properties. `latticeIffOperations`
+proves equivalence, using classical choice in one direction. Distributive,
+complemented, Boolean and complete lattices preserve the book's meaning,
+including the one-element Boolean algebra.
+
+The powerset order is on the actual subtype of predicates included in A.
+Its arbitrary supremum is union; its arbitrary infimum is intersection inside
+A. Both are constructed with proofs of their universal properties. No
+completeness, distributivity or complement result is assumed as an extra field
+of the powerset example.
+
+Finite nonempty sets are represented by a head and a finite list enumerating
+the remaining members, with repetitions allowed. This is an explicit finite
+enumeration, not an assumption of a bound or minimum. A finite nonempty carrier
+uses an exhaustive enumeration of all elements. The bound and minimum
+theorems are proved by induction on these lists. Classification and cardinality
+results requiring further finite-set infrastructure remain unimplemented.
+
+Figure 6 is represented on `Fin 4`: 0 and 1 are the lower points, 2 and 3 the
+upper points. Its order axioms and lack of a least upper bound are proved with
+kernel-checked `decide`; no native evaluation axiom is used.

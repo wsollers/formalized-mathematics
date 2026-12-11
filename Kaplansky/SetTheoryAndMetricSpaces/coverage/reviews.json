@@ -1291,7 +1291,7 @@
   },
   "1.3.theorem.P024L018O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A nonempty finite chain has a smallest element; the nonempty hypothesis is an explicit correction.",
     "dependencies": [
@@ -1299,7 +1299,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainHasSmallestElement",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteChainHasSmallestElement",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteExamples.lean",
     "domain_issue": "order-empty-subsets",
     "domain_audit": "DOMAIN_AUDIT.md",
     "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
@@ -1538,7 +1538,7 @@
   },
   "1.3.example.P026L006O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "In Figure 6, both upper points bound the pair of lower points, but no least upper bound exists.",
     "dependencies": [
@@ -1547,11 +1547,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourPointSetWithoutLeastUpperBound",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourPointSetWithoutLeastUpperBound",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteExamples.lean"
   },
   "1.3.definition.P026L029": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every pair in the partial order has a least upper bound and a greatest lower bound.",
     "dependencies": [
@@ -1560,11 +1560,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lattice",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Lattice",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.definition.P026L031O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The join of a and b is their pair least upper bound.",
     "dependencies": [
@@ -1573,11 +1573,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.join",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Join",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.definition.P026L031O02": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The meet of a and b is their pair greatest lower bound.",
     "dependencies": [
@@ -1586,11 +1586,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.meet",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Meet",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.theorem.P026L034O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every nonempty finite subset of a lattice has a least upper and greatest lower bound; the empty case requires endpoints.",
     "dependencies": [
@@ -1598,14 +1598,14 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.nonemptyFiniteSubsetHasBounds",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.NonemptyFiniteSubsetHasBounds",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Chains.lean",
     "domain_issue": "order-empty-subsets",
     "domain_audit": "DOMAIN_AUDIT.md",
     "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
   },
   "1.3.definition.P026L036O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A lattice in which every subset, including the empty subset, has both bounds.",
     "dependencies": [
@@ -1615,11 +1615,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.completeLattice",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.CompleteLattice",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.prose-candidate.P026L039": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A lattice satisfying both meet-over-join and join-over-meet distributivity.",
     "dependencies": [
@@ -1628,11 +1628,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.distributiveLattice",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.DistributiveLattice",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.theorem.P026L040O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "In any lattice either distributive identity implies the other.",
     "dependencies": [
@@ -1641,11 +1641,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.distributiveLawsEquivalent",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.DistributiveLawsEquivalent",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.prose-candidate.P026L044": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Relative to a chosen bottom and top, b complements a when their meet is bottom and their join is top.",
     "dependencies": [
@@ -1656,11 +1656,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.complementOfElement",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ComplementOfElement",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.definition.P026L044O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A lattice has a bottom and top and every element has a complement; uniqueness is not part of the definition.",
     "dependencies": [
@@ -1668,11 +1668,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.complementedLattice",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ComplementedLattice",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.theorem.P026L049O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The powerset of any set, ordered by inclusion, is a complete complemented distributive lattice.",
     "dependencies": [
@@ -1686,11 +1686,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.powerSetCompleteComplementedDistributive",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PowerSetCompleteComplementedDistributive",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PowerSet.lean"
   },
   "1.3.definition.P027L006": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A complemented distributive lattice, allowing the one-element case.",
     "dependencies": [
@@ -1699,7 +1699,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.booleanAlgebra",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BooleanAlgebra",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.theorem.P027L012O01": {
     "kind": "theorem",
@@ -1740,7 +1740,7 @@
   },
   "1.3.definition.P028L010O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A lattice where every nonempty bounded-above subset has a least upper bound and every nonempty bounded-below subset has a greatest lower bound.",
     "dependencies": [
@@ -1750,14 +1750,14 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.conditionallyCompleteLattice",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConditionallyCompleteLattice",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
     "domain_issue": "order-empty-subsets",
     "domain_audit": "DOMAIN_AUDIT.md",
     "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
   },
   "1.3.exercise-12": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A chain is conditionally complete iff every proper nonempty lower segment is an open or closed initial interval with an endpoint in the chain.",
     "dependencies": [
@@ -1766,14 +1766,14 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_12",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConditionalCompletenessIffSegmentEndpoints",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Segments.lean",
     "domain_issue": "order-empty-subsets",
     "domain_audit": "DOMAIN_AUDIT.md",
     "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
   },
   "1.3.exercise-13": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A convex subset of a chain is the intersection of a lower and an upper segment, including the empty subset.",
     "dependencies": [
@@ -1783,7 +1783,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_13",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConvexSubsetIsIntersectionOfSegments",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Chains.lean"
   },
   "1.3.prose-candidate.P028L022": {
     "kind": "definition",
@@ -1907,7 +1907,7 @@
   },
   "1.3.exercise-6": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every chain has pair joins and meets and satisfies both distributive identities, even when its carrier is empty.",
     "dependencies": [
@@ -1917,7 +1917,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_6",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ChainIsDistributiveLattice",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Chains.lean"
   },
   "1.3.exercise-7": {
     "kind": "exercise",
@@ -1947,7 +1947,7 @@
   },
   "1.3.exercise-9": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "In a distributive lattice with endpoints, any two complements of an element are equal.",
     "dependencies": [
@@ -1956,11 +1956,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_9",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ComplementIsUniqueInDistributiveLattice",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.exercise-10": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A partial order with a bottom and a supremum for every subset has an infimum for every subset, hence is complete.",
     "dependencies": [
@@ -1971,11 +1971,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_10",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.AllSupremaGiveCompleteness",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean"
   },
   "1.3.exercise-11": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "If all nonempty bounded-above subsets have suprema, all nonempty bounded-below subsets have infima.",
     "dependencies": [
@@ -1983,7 +1983,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_11",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConditionalSupremaGiveInfima",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean",
     "domain_issue": "order-empty-subsets",
     "domain_audit": "DOMAIN_AUDIT.md",
     "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."

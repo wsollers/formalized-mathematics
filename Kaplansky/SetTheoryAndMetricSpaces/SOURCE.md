@@ -64,11 +64,12 @@ Statuses:
 - `implemented`: declaration and alias written, awaiting current verification.
 - `verified`: compiler and axiom audit succeeded for the implementation.
 
-Sections 1.1 and 1.2 have been reviewed against PDF images 15-23. The eight
-pages PDF 15-22 are fully audited; PDF 23 is audited only through line 18.
-`opening_audit.json` records paragraph accounting and scope decisions. All
-opening definitions, displayed laws, exercise labels and subparts have source
-records. Proofs and cardinality exercises still have separate completion states.
+Sections 1.1-1.3 have been reviewed against PDF images 15-28. The thirteen
+pages PDF 15-27 are fully audited; PDF 28 is audited through line 36.
+`opening_audit.json` and `section1_3_audit.json` record paragraph accounting and
+scope decisions. Definitions, defining properties, laws, examples, exercises
+and representation claims have source records. Inventory completion is distinct
+from proof completion: Section 1.3 has 49 verified entries among 70 inventoried.
 `exclusions.json` records reviewed duplicate candidates and nonmathematical
 prose, with reasons; excluded items cannot also have review overlays.
 
@@ -78,10 +79,12 @@ inventory prerequisite. The remaining book inventory is still open.
 
 ## Domain issues
 
-The recorded metric nonemptiness issue is resolved at the statement level in
+The recorded metric and order nonemptiness issues are resolved at the statement level in
 `DOMAIN_AUDIT.md`, after checking the relevant page images and surrounding
 definitions. Empty metric spaces remain allowed. Attainment, product converses,
 fixed points, and second-category conclusions have explicit corrections attached
-to their source entries. Those metric theorems are not yet implemented. A resolved
+to their source entries. Conditional completeness uses nonempty bounded subsets;
+complete lattices include bounds of the empty subset. Those metric theorems
+are not yet implemented. A resolved
 issue is not proof verification, nor a claim that the rest of the book has no
 undiscovered domain issues.
