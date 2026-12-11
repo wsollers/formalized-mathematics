@@ -93,3 +93,9 @@ The fraction-bar notation now denotes rational division. `definition_27` is rati
 SRC-000372, printed p. 43, PDF 57, Librarian line 27.
 
 Small Greek letters denote cuts unless otherwise specified. Lean binds these variables with type `Cut`; later changes of domain use their corresponding explicit types.
+
+## III.S4.convention.P071L030O01
+
+SRC-000372, printed p. 57, PDF 71, Librarian line 30.
+
+A capital italic letter with an asterisk denotes the cut of positive rational numbers below that rational. Lean uses `definition_37 R : Cut`, so this notation changes the type from `Rational` to `Cut`.

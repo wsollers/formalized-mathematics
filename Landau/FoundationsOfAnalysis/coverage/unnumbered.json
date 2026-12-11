@@ -163,7 +163,7 @@
     "summary": "Chained equality denotes conjunction of adjacent equalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
       "representation": "Consecutive equalities are a conjunction of adjacent equalities. Lean represents the premises separately or with `And`; `calc` expresses an equality chain. The mathematical transitivity consequences are separately proved in `ChainedEqualityConsequences`."
     }
   },
@@ -216,7 +216,7 @@
     "summary": "Parentheses delimit the argument of successor and later operations.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
       "representation": "Parentheses delimit arguments and subexpressions in Lean syntax. Successor is a function application, with parentheses around compound arguments when needed. The associated mathematical congruence assertion is separately proved as `SuccessorRespectsEquality`."
     }
   },
@@ -269,7 +269,7 @@
     "summary": "Meaning of chained mixed strict and non-strict inequalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
       "representation": "Mixed comparison chains mean the conjunction of their adjacent comparisons. The Lean statements use separate hypotheses or conjunctions. The additional nonadjacent comparisons are proved in `ChainedInequalityConsequences`."
     }
   },
@@ -406,7 +406,7 @@
     "summary": "Operands of fraction addition are summands.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
       "representation": "Summands names the two operands of fraction addition (Definition 13). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -437,7 +437,7 @@
     "summary": "Operands of fraction multiplication are factors.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
       "representation": "Factors names the operands of fraction multiplication (Definition 15). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -723,7 +723,7 @@
     "summary": "The bound index in sums and products may be renamed.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
       "representation": "The bound index of a finite fold may be renamed. Lean functions bind their index explicitly, and alpha-renaming a bound variable does not change the function. This does not assert a permutation theorem; the actual reindexing theorem is Theorem 283."
     }
   },
@@ -831,7 +831,7 @@
     "summary": "Ellipsis notation for finite sums and products.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
       "representation": "The source ellipsis is an informal spelling of the finite sum or product over the specified interval. Lean uses Definitions 69 and 70, including their finite domains and nonempty-interval hypotheses, instead of introducing a parser for ellipses."
     }
   },
@@ -863,7 +863,7 @@
     "summary": "A string of additions is interpreted by left association.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
       "representation": "An unparenthesized string of additions is grouped to the left. The Lean fold recursion explicitly adds each next term to the previous partial sum. Associativity and index independence are mathematical results, already proved separately."
     }
   },
@@ -895,7 +895,7 @@
     "summary": "A string of multiplications is interpreted by repeated multiplication.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
       "representation": "A string of factors is evaluated by repeated multiplication, with grouping supplied by the finite-fold recursion. The source letters in the displayed long product are dummy operands, not new constants."
     }
   },
@@ -927,7 +927,7 @@
     "summary": "Mixed addition and subtraction notation.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
       "representation": "Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention."
     }
   },
@@ -2846,7 +2846,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a"
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
     }
   },
   {
@@ -3443,7 +3443,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a"
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
     }
   },
   {
@@ -3473,7 +3473,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a"
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
     }
   },
   {
@@ -3504,7 +3504,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a"
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
     }
   },
   {
@@ -3810,7 +3810,215 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Small Greek letters denote cuts unless otherwise specified. Lean binds these variables with type `Cut`; later changes of domain use their corresponding explicit types.",
-      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a"
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
+    }
+  },
+  {
+    "id": "III.S4.definition.P069L032O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 69,
+      "printed_page": "55",
+      "line_start": 32
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_definition_p069_l032_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.DistributivityCommonLowerNumber",
+    "dependencies": [
+      "definition-20"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/MultiplicativeProofObjects.lean",
+    "summary": "Distributivity Common Lower Number."
+  },
+  {
+    "id": "III.S4.supporting-result.P069L033O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 69,
+      "printed_page": "55",
+      "line_start": 33
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_supporting_result_p069_l033_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.CommonLowerNumberBoundsBothFactors",
+    "dependencies": [
+      "III.S4.definition.P069L032O01",
+      "theorem-81"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/MultiplicativeProofObjects.lean",
+    "summary": "Common Lower Number Bounds Both Factors."
+  },
+  {
+    "id": "III.S4.definition.P071L050O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 50
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_definition_p071_l050_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.CutUnitProductFactor",
+    "dependencies": [
+      "definition-24",
+      "definition-26",
+      "definition-27"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/MultiplicativeProofObjects.lean",
+    "summary": "Cut Unit Product Factor."
+  },
+  {
+    "id": "III.S4.supporting-result.P071L052O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 52
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_supporting_result_p071_l052_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.CutUnitProductFactorIsBelowOne",
+    "dependencies": [
+      "III.S4.definition.P071L050O01",
+      "theorem-103",
+      "theorem-106",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/MultiplicativeProofObjects.lean",
+    "summary": "Cut Unit Product Factor Is Below One."
+  },
+  {
+    "id": "III.S4.definition.P072L009O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 72,
+      "printed_page": "58",
+      "line_start": 9
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_definition_p072_l009_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.ReciprocalsOfNonleastUpperNumbers",
+    "dependencies": [
+      "definition-27",
+      "definition-28"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/MultiplicativeProofObjects.lean",
+    "summary": "Reciprocals Of Nonleast Upper Numbers."
+  },
+  {
+    "id": "III.S4.definition.P073L025O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 73,
+      "printed_page": "59",
+      "line_start": 25
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_definition_p073_l025_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.ConstructedReciprocalCut",
+    "dependencies": [
+      "III.S4.definition.P072L009O01",
+      "III.S4.supporting-result.P072L009O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/MultiplicativeProofObjects.lean",
+    "summary": "Constructed Reciprocal Cut."
+  },
+  {
+    "id": "III.S4.supporting-result.P073L027O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 73,
+      "printed_page": "59",
+      "line_start": 27
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_supporting_result_p073_l027_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section4.ConstructedReciprocalMultipliesToOne",
+    "dependencies": [
+      "III.S4.definition.P073L025O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalLowerClass_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.upper_not_least_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.reciprocalCut_product"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/MultiplicativeProofObjects.lean",
+    "summary": "Constructed Reciprocal Multiplies To One."
+  },
+  {
+    "id": "III.S4.convention.P071L030O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 30
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [
+      "definition-37"
+    ],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "A capital italic letter with an asterisk denotes the cut of positive rational numbers below that rational. Lean uses `definition_37 R : Cut`, so this notation changes the type from `Rational` to `Cut`.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "A capital italic letter with an asterisk denotes the cut of positive rational numbers below that rational. Lean uses `definition_37 R : Cut`, so this notation changes the type from `Rational` to `Cut`.",
+      "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
     }
   }
 ]

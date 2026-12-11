@@ -14,27 +14,25 @@ Chapters I–II have completed page audits; the whole book remains incomplete.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 144; exhaustive total still unknown |
+| Unnumbered candidates recorded | 152; exhaustive total still unknown |
 | Numbered theorems verified | 301 / 301 |
 | Numbered definitions verified | 73 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 129 |
-| Notation/terminology items documented separately | 15 |
+| Unnumbered mathematical definitions/results verified | 136 |
+| Notation/terminology items documented separately | 16 |
 | Implementation helpers and instances checked separately | 284 |
-| Exhaustive main-text page audits recorded | 53 / 134 |
+| Exhaustive main-text page audits recorded | 60 / 134 |
 
-Latest increment: printed pages 43–53 (PDF 57–67), Chapter III sections 1–3,
-audited against page images and Librarian text. Added eleven mathematical
-records: separation versus downward closure, the progression and least-crossing
-construction for Theorem 132, its endpoint verification, and proof-local objects
-in subtraction. Added the Greek-letter domain convention and explicit component
-links for cut equality, addition, and subtraction. The numbered theorem's earlier
-induction proof is retained; Landau's specific least-index construction is now
-also formally verified.
-`lake build Landau` passed (56 jobs); the coverage build checked 792 declarations
-and their aliases. The unchanged checker suite last passed all 24 tests. There
-are 81 main-text pages still awaiting exhaustive audit, starting with Chapter III
-section 4. Chapter III and whole-book completion are not claimed.
+Latest increment: printed pages 54–60 (PDF 68–74), Chapter III section 4,
+audited against page images and Librarian text. Added seven mathematical records
+for the distributivity proof's common lower number, the factor used in the unit
+product, and the literal reciprocal class and constructed cut. The reciprocal
+construction explicitly excludes a possible least upper number; its product
+identity is proved for that exact class. Added the asterisk notation convention.
+`lake build Landau` passed (57 jobs); the coverage build checked 799 declarations
+and their aliases. All 24 checker regression tests passed. There are 74 main-text
+pages still awaiting exhaustive audit, starting with Chapter III section 5.
+Chapter III and whole-book completion are not claimed.
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
 Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and

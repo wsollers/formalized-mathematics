@@ -2311,7 +2311,10 @@
       "theorem-141"
     ],
     "summary": "The product of two cuts is exactly the cut constructed in Theorem 141.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterIII.productLowerClass"
+    ]
   },
   "theorem-142": {
     "source_review": "image-reviewed",
@@ -2505,7 +2508,10 @@
       "theorem-153"
     ],
     "summary": "The quotient cut is the unique solution from Theorem 153.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec"
+    ]
   },
   "definition-39": {
     "source_review": "image-reviewed",

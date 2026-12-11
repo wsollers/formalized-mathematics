@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 792,
-  "checked_constants_including_aliases": 1300,
+  "checked_declarations": 799,
+  "checked_constants_including_aliases": 1314,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -4424,6 +4424,76 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_definition_p069_l032_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.DistributivityCommonLowerNumber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_supporting_result_p069_l033_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.CommonLowerNumberBoundsBothFactors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_definition_p071_l050_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.CutUnitProductFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_supporting_result_p071_l052_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.CutUnitProductFactorIsBelowOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_definition_p072_l009_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.ReciprocalsOfNonleastUpperNumbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_definition_p073_l025_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.ConstructedReciprocalCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.unnumbered_supporting_result_p073_l027_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section4.ConstructedReciprocalMultipliesToOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -5774,6 +5844,7 @@
     "Landau/FoundationsOfAnalysis/ChapterIII/Irrationality.lean": "dbe2c466f655759fbea73b4f10f066370ff63f14c2e2b19e3de7c7c7d51d5907",
     "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean": "2bd0949309dee8bd489b904bf4df40f93e86d0335d7fd2ee5948f3dbea637389",
     "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean": "cd722a36f7b9b86cce8822d2c85461471417afa359e454c58b2ea878761a49c1",
+    "Landau/FoundationsOfAnalysis/ChapterIII/MultiplicativeProofObjects.lean": "5128b3f0842143ed6d5b82d3eb3f3785fe7391165b61dfc86d29f017e4897118",
     "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean": "ee58a0ef446f1d2da84d5fd7ae19d97a5d0440a41b6c0feba5705d53a2d68a6d",
     "Landau/FoundationsOfAnalysis/ChapterIII/RationalCuts.lean": "8659405ff335127f985a9a218a132205222c5b14516f2c871564e4f915235506",
     "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean": "9dcc566540f812b6d51a6e82632dc939ec10736fce0faab1387d583fb071c781",
@@ -5807,6 +5878,6 @@
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean": "085ff251f3ea1c92a2f215fd106f247b11a651bf10a23c5d709bb8db84ebfd96",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "a106c94776eb5e4bd3088778367f5dec3a98bfb14ac609fe2603c11543f9f9bb"
+    "Landau.lean": "f7e6943b1aa7953140fa3c546e7b0fb497abba528e15c2713326dc1d52d0d253"
   }
 }

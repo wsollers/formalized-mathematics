@@ -797,5 +797,101 @@
       "theorem-140"
     ],
     "coverage_notes": "Theorem 140 proof and Definition 35 reviewed. Both set inclusions and the lower/upper case split are represented by differenceCut_solves_addition. Other chosen lower/upper numbers are bound witnesses. The named difference cut is linked to its construction and representation equivalence."
+  },
+  {
+    "pdf_page": 68,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "d0bbe42d05eb7598a1265ed680c29970ed82795bc19cae29bcf4309972b417f5",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-36",
+      "theorem-141"
+    ],
+    "coverage_notes": "Both parts of Theorem 141 reviewed. The product lower class is linked to Definition 36 as a checked component. The smaller-product witness Z/X is retained in the numbered proof. Proof continues on PDF 69."
+  },
+  {
+    "pdf_page": 69,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "bfd02f4a25b54d5406237152a28b87d8c7b81d632c19d9b532ee379a41038cbd",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "III.S4.definition.P069L032O01",
+      "III.S4.supporting-result.P069L033O01",
+      "definition-36",
+      "theorem-141",
+      "theorem-142",
+      "theorem-143",
+      "theorem-144",
+      "theorem-145"
+    ],
+    "coverage_notes": "Theorem 141 continuation, Definition 36 and Theorems 142-145 reviewed. The explicit selection of the larger of X and X1 in the distributivity proof has its own definition and verified lower-membership/bounding properties. Theorem 145 continues on PDF 70."
+  },
+  {
+    "pdf_page": 70,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "f55a793c5bc8abd416f1be97ee616ac847056857926f3f5505f5d4a32b066b87",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-145",
+      "theorem-146",
+      "theorem-147",
+      "theorem-148",
+      "theorem-149"
+    ],
+    "coverage_notes": "Theorem 145 continuation and Theorems 146-149 reviewed. All three comparison cases and both mixed alternatives are retained. Theorem 149 continues on PDF 71."
+  },
+  {
+    "pdf_page": 71,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "cd8236abddf5d3f2dc9967065ab1676d35038664fb7c053714d3d442c34087b0",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "III.S4.convention.P071L030O01",
+      "III.S4.definition.P071L050O01",
+      "III.S4.supporting-result.P071L052O01",
+      "definition-37",
+      "theorem-149",
+      "theorem-150",
+      "theorem-151",
+      "theorem-152"
+    ],
+    "coverage_notes": "Theorem 149 continuation, Theorems 150-152 and Definition 37 reviewed. Asterisk convention is documented. The explicitly defined factor (1/X1)*X in Theorem 151 has its own definition and verified strict bound and product identity. Theorem 152 proof begins on PDF 72."
+  },
+  {
+    "pdf_page": 72,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "2070efe0374d83b30ad60c0a512cb58b0f6f63fa6bbdfe14e3869df6fbb2f379",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "III.S4.definition.P072L009O01",
+      "III.S4.supporting-result.P072L009O01",
+      "theorem-152"
+    ],
+    "coverage_notes": "Theorem 152 reciprocal class reviewed with the possible least upper number explicitly excluded. The class now has a separate literal definition, in addition to the existing cut assertion and equivalence with reciprocalLowerClass. The density witnesses are arbitrary chosen rationals. Proof continues on PDF 73."
+  },
+  {
+    "pdf_page": 73,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "58f05cd1c157c4121807f45700b797499b356f8039a87c79ea1324617d7e3559",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "III.S4.definition.P072L009O01",
+      "III.S4.definition.P073L025O01",
+      "III.S4.supporting-result.P073L027O01",
+      "theorem-152"
+    ],
+    "coverage_notes": "Theorem 152 continuation: the constructed cut nu and the product-with-xi assertion are separately recorded. Equality with the existing reciprocal implementation is proved through its class equivalence, including exclusion of a least upper number. The lower/upper gap argument is covered by the checked multiplicative-gap helper and product proof. Proof continues on PDF 74."
+  },
+  {
+    "pdf_page": 74,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "efe0a043d2e0fdfd9cfcaca65bff502e45eed7b3c7e2127d7845d1dba4caa02c",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-38",
+      "theorem-152",
+      "theorem-153"
+    ],
+    "coverage_notes": "Theorem 152 conclusion, Theorem 153 and Definition 38 reviewed. The quotient witness tau*xi is preserved literally in Theorem 153; tau is an arbitrary inverse witness from Theorem 152. This quotient is the unique cut subsequently named by Definition 38, whose solution specification is linked as a checked component."
   }
 ]
