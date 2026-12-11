@@ -239,9 +239,10 @@
     "readable_alias": "Halmos.NaiveSetTheory.Section03.ThereExistsASet",
     "summary": "Temporary existence assumption: at least one set exists; infinity later supplies this.",
     "dependencies": [],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "proved_here"
   },
   "S03.prose-candidate.P016L008": {
     "kind": "theorem",
@@ -252,9 +253,11 @@
       "S02.axiom.P014L013",
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.notMem_empty"
   },
   "S03.prose-candidate.P016L012": {
     "kind": "theorem",
@@ -263,9 +266,11 @@
     "dependencies": [
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.eq_empty_iff_forall_notMem"
   },
   "S03.prose-candidate.P016L018": {
     "kind": "definition",
@@ -275,9 +280,11 @@
       "S03.prose-candidate.P016L008",
       "S03.prose-candidate.P016L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.empty"
   },
   "S03.theorem.P016L019": {
     "kind": "theorem",
@@ -287,9 +294,11 @@
       "S03.prose-candidate.P016L018",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.empty_subset"
   },
   "S03.axiom.P017L013": {
     "kind": "axiom",
@@ -298,9 +307,11 @@
     "dependencies": [
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.mem_pair"
   },
   "S03.theorem.P017L022": {
     "kind": "theorem",
@@ -311,9 +322,10 @@
       "S02.axiom.P014L013",
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "proved_here"
   },
   "S03.prose-candidate.P017L029": {
     "kind": "theorem",
@@ -323,9 +335,11 @@
       "S03.theorem.P017L022",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.ext"
   },
   "S03.prose-candidate.P017L032": {
     "kind": "definition",
@@ -335,9 +349,11 @@
       "S03.theorem.P017L022",
       "S03.prose-candidate.P017L029"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.insert, Set.singleton"
   },
   "S03.definition.P018L013": {
     "kind": "definition",
@@ -346,9 +362,11 @@
     "dependencies": [
       "S03.prose-candidate.P017L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.singleton"
   },
   "S03.prose-candidate.P018L016": {
     "kind": "theorem",
@@ -358,9 +376,11 @@
       "S03.prose-candidate.P016L018",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.singleton_ne_empty"
   },
   "S03.theorem.P018L018": {
     "kind": "theorem",
@@ -370,9 +390,11 @@
       "S03.definition.P018L013",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.singleton_subset_iff"
   },
   "S03.theorem.P018L020": {
     "kind": "theorem",
@@ -381,9 +403,11 @@
     "dependencies": [
       "S03.axiom.P017L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.mem_singleton"
   },
   "S01.prose-candidate.P009L012": {
     "kind": "primitive",
@@ -510,9 +534,11 @@
       "S03.prose-candidate.P017L032",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "proved_here",
+    "representation_note": "The nested singleton chain requires ZFSet because its elements occur at arbitrarily many membership levels."
   },
   "S03.prose-candidate.P018L034": {
     "kind": "notation",
@@ -522,9 +548,12 @@
       "S02.prose-candidate.P013L010",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "setOf",
+    "representation_note": "Uses the predicate extension in Lean, not finite sentence syntax. A typed Set ZFSet is a class extension; it need not be the members of any ZFSet. No class theory or untyped comprehension axiom is added."
   },
   "S03.theorem.P018L036": {
     "kind": "theorem",
@@ -534,9 +563,10 @@
       "S03.prose-candidate.P018L034",
       "S03.prose-candidate.P017L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "proved_here"
   },
   "S03.theorem.P018L044": {
     "kind": "theorem",
@@ -546,9 +576,11 @@
       "S03.prose-candidate.P018L034",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.setOf_mem_eq"
   },
   "S03.theorem.P019L009": {
     "kind": "theorem",
@@ -558,9 +590,10 @@
       "S03.prose-candidate.P018L034",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "proved_here"
   },
   "S03.theorem.P019L011": {
     "kind": "theorem",
@@ -570,9 +603,10 @@
       "S03.prose-candidate.P018L034",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "proved_here"
   },
   "S03.theorem.P019L014": {
     "kind": "theorem",
@@ -582,9 +616,11 @@
       "S03.prose-candidate.P018L034",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.setOf_eq_eq_singleton"
   },
   "S03.theorem.P019L015": {
     "kind": "theorem",
@@ -594,9 +630,10 @@
       "S01.primitive.P010L010",
       "S02.notation.P014L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "proved_here"
   },
   "S03.theorem.P019L015O02": {
     "kind": "theorem",
@@ -606,9 +643,10 @@
       "S02.prose-candidate.P014L038",
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "proved_here"
   },
   "S03.definition.P019L022": {
     "kind": "definition",
@@ -618,9 +656,12 @@
       "S02.prose-candidate.P013L010",
       "S03.prose-candidate.P018L034"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set",
+    "representation_note": "Uses the predicate extension in Lean, not finite sentence syntax. A typed Set ZFSet is a class extension; it need not be the members of any ZFSet. No class theory or untyped comprehension axiom is added."
   },
   "S04.theorem.P020L015": {
     "kind": "theorem",

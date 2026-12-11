@@ -7,5 +7,14 @@
     "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.Singleton",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section03.SingletonBridge",
+    "readable_alias": null,
+    "purpose": "The source pair of an element with itself equals Mathlib singleton.",
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

@@ -483,10 +483,12 @@
         "S02.axiom.P014L013",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Specify an always false equality condition within an existing set to obtain a set with no members."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "Specify an always false equality condition within an existing set to obtain a set with no members.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.notMem_empty"
     },
     {
       "id": "S03.prose-candidate.P016L012",
@@ -506,10 +508,12 @@
       "dependencies": [
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Any two sets with no members are equal."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "Any two sets with no members are equal.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.eq_empty_iff_forall_notMem"
     },
     {
       "id": "S03.prose-candidate.P016L018",
@@ -530,10 +534,12 @@
         "S03.prose-candidate.P016L008",
         "S03.prose-candidate.P016L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The empty set is the unique set with no members."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The empty set is the unique set with no members.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.empty"
     },
     {
       "id": "S03.axiom.P017L013",
@@ -553,10 +559,12 @@
       "dependencies": [
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every two sets a containing set exists; exact membership is a later consequence."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "For every two sets a containing set exists; exact membership is a later consequence.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.mem_pair"
     },
     {
       "id": "S03.prose-candidate.P017L029",
@@ -577,10 +585,12 @@
         "S03.theorem.P017L022",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Extensionality makes the exact pair unique."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "Extensionality makes the exact pair unique.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.ext"
     },
     {
       "id": "S03.prose-candidate.P017L032",
@@ -601,10 +611,12 @@
         "S03.theorem.P017L022",
         "S03.prose-candidate.P017L029"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The unordered pair is the unique set whose members are the two given sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The unordered pair is the unique set whose members are the two given sets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.insert, Set.singleton"
     },
     {
       "id": "S03.prose-candidate.P018L016",
@@ -625,10 +637,12 @@
         "S03.prose-candidate.P016L018",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The empty set and the singleton of the empty set are distinct."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The empty set and the singleton of the empty set are distinct.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.singleton_ne_empty"
     },
     {
       "id": "S03.exercise.P018L028",
@@ -650,10 +664,12 @@
         "S03.prose-candidate.P017L032",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The nested singleton chain from the empty set gives distinct sets, but the full family of pair constructions can repeat: the pair of the empty set with itself is its singleton. Record both aspects of the question."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The nested singleton chain from the empty set gives distinct sets, but the full family of pair constructions can repeat: the pair of the empty set with itself is its singleton. Record both aspects of the question.",
+      "proof_method": "proved_here",
+      "representation_note": "The nested singleton chain requires ZFSet because its elements occur at arbitrarily many membership levels."
     },
     {
       "id": "S03.prose-candidate.P018L034",
@@ -674,10 +690,13 @@
         "S02.prose-candidate.P013L010",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The notation for all x satisfying a condition is permitted only after its extension has been shown to be a set."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The notation for all x satisfying a condition is permitted only after its extension has been shown to be a set.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "setOf",
+      "representation_note": "Uses the predicate extension in Lean, not finite sentence syntax. A typed Set ZFSet is a class extension; it need not be the members of any ZFSet. No class theory or untyped comprehension axiom is added."
     },
     {
       "id": "S04.axiom.P020L008",
@@ -6416,10 +6435,11 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section03.axiom_P016L004",
       "readable_alias": "Halmos.NaiveSetTheory.Section03.ThereExistsASet",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Temporary existence assumption: at least one set exists; infinity later supplies this."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "Temporary existence assumption: at least one set exists; infinity later supplies this.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S03.theorem.P016L019",
@@ -6440,10 +6460,12 @@
         "S03.prose-candidate.P016L018",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The empty set is included in every set."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The empty set is included in every set.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.empty_subset"
     },
     {
       "id": "S03.theorem.P017L022",
@@ -6465,10 +6487,11 @@
         "S02.axiom.P014L013",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Pairing and specification give a set containing exactly two given sets; conversely, exact-pair existence implies the containing-set pairing principle."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "Pairing and specification give a set containing exactly two given sets; conversely, exact-pair existence implies the containing-set pairing principle.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S03.definition.P018L013",
@@ -6488,10 +6511,12 @@
       "dependencies": [
         "S03.prose-candidate.P017L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The singleton of a is the pair of a with itself, with a as its sole member."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The singleton of a is the pair of a with itself, with a as its sole member.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.singleton"
     },
     {
       "id": "S03.theorem.P018L018",
@@ -6512,10 +6537,12 @@
         "S03.definition.P018L013",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Membership of a in A is equivalent to inclusion of the singleton of a in A."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "Membership of a in A is equivalent to inclusion of the singleton of a in A.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.singleton_subset_iff"
     },
     {
       "id": "S03.theorem.P018L020",
@@ -6535,10 +6562,12 @@
       "dependencies": [
         "S03.axiom.P017L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Pairing guarantees that every set is a member of some set."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "Pairing guarantees that every set is a member of some set.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.mem_singleton"
     },
     {
       "id": "S01.theorem.P011L043",
@@ -6634,10 +6663,11 @@
         "S03.prose-candidate.P018L034",
         "S03.prose-candidate.P017L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The sets equal to a or b form exactly the unordered pair of a and b."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The sets equal to a or b form exactly the unordered pair of a and b.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S03.theorem.P018L044",
@@ -6658,10 +6688,12 @@
         "S03.prose-candidate.P018L034",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The sets belonging to A form exactly A."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The sets belonging to A form exactly A.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.setOf_mem_eq"
     },
     {
       "id": "S03.theorem.P019L009",
@@ -6682,10 +6714,11 @@
         "S03.prose-candidate.P018L034",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Unbounded notation with the condition x in A and S(x) denotes the same set as specification inside A."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "Unbounded notation with the condition x in A and S(x) denotes the same set as specification inside A.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S03.theorem.P019L011",
@@ -6706,10 +6739,11 @@
         "S03.prose-candidate.P018L034",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The extension of x unequal to itself is the empty set."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The extension of x unequal to itself is the empty set.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S03.theorem.P019L014",
@@ -6730,10 +6764,12 @@
         "S03.prose-candidate.P018L034",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The extension of x equal to a is the singleton of a."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The extension of x equal to a is the singleton of a.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.setOf_eq_eq_singleton"
     },
     {
       "id": "S03.theorem.P019L015",
@@ -6754,10 +6790,11 @@
         "S01.primitive.P010L010",
         "S02.notation.P014L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "No set has precisely the sets not belonging to themselves as its members."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "No set has precisely the sets not belonging to themselves as its members.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S03.theorem.P019L015O02",
@@ -6778,10 +6815,11 @@
         "S02.prose-candidate.P014L038",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The extension of x equal to itself cannot be a set."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "The extension of x equal to itself cannot be a set.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S03.definition.P019L022",
@@ -6802,10 +6840,13 @@
         "S02.prose-candidate.P013L010",
         "S03.prose-candidate.P018L034"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A class here is an informal extension of a sentence, not necessarily represented by a set; no additional class theory is assumed."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "summary": "A class here is an informal extension of a sentence, not necessarily represented by a set; no additional class theory is assumed.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set",
+      "representation_note": "Uses the predicate extension in Lean, not finite sentence syntax. A typed Set ZFSet is a class extension; it need not be the members of any ZFSet. No class theory or untyped comprehension axiom is added."
     },
     {
       "id": "S04.theorem.P020L015",
@@ -21712,6 +21753,15 @@
       "readable_alias": null,
       "purpose": "The source strict inclusion condition is equivalent to Mathlib strict subset.",
       "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.Singleton",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.SingletonBridge",
+      "readable_alias": null,
+      "purpose": "The source pair of an element with itself equals Mathlib singleton.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
       "status": "verified",
       "dependencies": []
     }

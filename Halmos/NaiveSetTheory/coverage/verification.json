@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 24,
-  "checked_constants_including_aliases": 47,
+  "checked_declarations": 48,
+  "checked_constants_including_aliases": 94,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -41,6 +41,56 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section02.NoUniversalSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.prose_candidate_P016L008": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.EmptySetExists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.prose_candidate_P016L012": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.EmptySetIsUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.axiom_P017L013": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.Pairing": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.prose_candidate_P017L029": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.ExactPairIsUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.prose_candidate_P018L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.EmptySetDiffersFromItsSingleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.exercise_P018L028": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.PairConstructionsCanRepeat": [
       "propext",
       "Quot.sound"
     ],
@@ -106,6 +156,22 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section03.theorem_P017L022": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.ExactPairExists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.theorem_P018L020": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.EverySetBelongsToASet": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L043": [
       "propext",
       "Quot.sound"
@@ -122,9 +188,45 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section03.theorem_P018L036": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.PairByComprehension": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.theorem_P019L011": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.FalseComprehension": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.theorem_P019L015": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.RussellClassIsNotASet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.theorem_P019L015O02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.UniversalClassIsNotASet": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.SingletonBridge": [
+      "propext",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
@@ -137,6 +239,12 @@
     "Halmos.NaiveSetTheory.Section02.UnusedExistentialVariable": [],
     "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L008": [],
     "Halmos.NaiveSetTheory.Section02.BoundVariableRenaming": [],
+    "Halmos.NaiveSetTheory.Section03.prose_candidate_P016L018": [],
+    "Halmos.NaiveSetTheory.Section03.EmptySet": [],
+    "Halmos.NaiveSetTheory.Section03.prose_candidate_P017L032": [],
+    "Halmos.NaiveSetTheory.Section03.UnorderedPair": [],
+    "Halmos.NaiveSetTheory.Section03.prose_candidate_P018L034": [],
+    "Halmos.NaiveSetTheory.Section03.SetBuilder": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -144,14 +252,31 @@
     "Halmos.NaiveSetTheory.Section01.theorem_P011L027": [],
     "Halmos.NaiveSetTheory.Section01.EqualityIsTransitive": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L031": [],
-    "Halmos.NaiveSetTheory.Section01.EqualityIsSymmetric": []
+    "Halmos.NaiveSetTheory.Section01.EqualityIsSymmetric": [],
+    "Halmos.NaiveSetTheory.Section03.axiom_P016L004": [],
+    "Halmos.NaiveSetTheory.Section03.ThereExistsASet": [],
+    "Halmos.NaiveSetTheory.Section03.theorem_P016L019": [],
+    "Halmos.NaiveSetTheory.Section03.EmptySetIsSubset": [],
+    "Halmos.NaiveSetTheory.Section03.definition_P018L013": [],
+    "Halmos.NaiveSetTheory.Section03.Singleton": [],
+    "Halmos.NaiveSetTheory.Section03.theorem_P018L018": [],
+    "Halmos.NaiveSetTheory.Section03.MembershipIffSingletonSubset": [],
+    "Halmos.NaiveSetTheory.Section03.theorem_P018L044": [],
+    "Halmos.NaiveSetTheory.Section03.MembershipComprehension": [],
+    "Halmos.NaiveSetTheory.Section03.theorem_P019L009": [],
+    "Halmos.NaiveSetTheory.Section03.BoundedComprehension": [],
+    "Halmos.NaiveSetTheory.Section03.theorem_P019L014": [],
+    "Halmos.NaiveSetTheory.Section03.EqualityComprehension": [],
+    "Halmos.NaiveSetTheory.Section03.definition_P019L022": [],
+    "Halmos.NaiveSetTheory.Section03.DefinableClass": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
     "Halmos/NaiveSetTheory/Section02/Specification.lean": "d78dd7e487d59bdd7a48cc14a1c43732be0ce82e03c82a2e5bc0664159e45b37",
-    "Halmos/NaiveSetTheory.lean": "56a2324be73638af9b759f214ac6015e57b2fedc72292e051e35d01b46923205",
+    "Halmos/NaiveSetTheory/Section03/Pairs.lean": "9041db3d7195f5e8965cac6c398389d81605e7760ba2ac2bf08b68156ff3de27",
+    "Halmos/NaiveSetTheory.lean": "c6582bb5265f583a966f3ea54ba596856e764c0caf2a05e06699c695192b904d",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "1974b79e9af05df8adc2cae6fb0b6659133f75f657655b841244c0a8c82aee18"
+  "manifest_sha256": "0df796ea68db70886d394f10f51f286b3a3e35a6015bfe89fcc4b37ab3717e25"
 }
