@@ -35,7 +35,9 @@ scans, build targets, and source fingerprints are scoped so each manifest
 accounts for its own declarations without depending on unrelated work in
 another book. Generated
 audit files live in `.lake/kaplansky-coverage`; Landau retains `.lake/coverage`.
-Every authored helper must be registered. Source fidelity and exhaustive
+The Kaplansky checker also rejects `native_decide`, retained search tactics,
+Landau imports, umbrella Mathlib imports and dependency cycles. It checks
+that Landau remains free of Mathlib imports. Every authored helper must be registered. Source fidelity and exhaustive
 inventory remain human/source-review obligations, not compiler conclusions.
 
 Landau regression checks remain:

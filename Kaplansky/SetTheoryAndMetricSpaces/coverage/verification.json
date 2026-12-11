@@ -1,11 +1,187 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 0,
-  "checked_constants_including_aliases": 0,
-  "axiom_dependencies": {},
+  "checked_declarations": 27,
+  "checked_constants_including_aliases": 54,
+  "axiom_dependencies": {
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EnumeratedSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.SubsetOfEverySetIsEmpty": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.CyclicInclusionGivesEquality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.NestedEmptySetEnumerationSizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EvenIntegerInclusionTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.QuadraticIntegerInclusionTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.TwoElementPowerSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.ThreeElementPowerSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.FinitePowerSetCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.ProperSetInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.setExtensionality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.SetExtensionality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusionAntisymmetry": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.InclusionAntisymmetry": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.example_P015L018_FiveElementEnumeration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.FiveElementEnumeration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.example_P016L005_QuadraticMembershipExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.QuadraticMembershipExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.disjointSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.DisjointSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.example_P016L027_NestedEmptySingletonSizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.NestedEmptySingletonSizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Membership": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusion": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.SetInclusion": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.powerSet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.PowerSet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Singleton": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusionTransitivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.InclusionTransitivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySetIsSubset": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySetIsSubset": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusionReflexivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.InclusionReflexivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L024_PositiveIntegers": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.PositiveIntegers": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P016L004_SetByMembershipCriterion": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.SetByMembershipCriterion": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.reverseInclusion": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.ReverseInclusion": []
+  },
   "lean_source_sha256": {
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "cdb7cfe46364ed41462fc40137d417829f26a1b296dd10f6c1961a22712a486c",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "55bbd41d6cd3ceab658fca0e857368fa3088e9720652dc084451dbbb277a580f",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

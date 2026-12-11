@@ -1,37 +1,43 @@
 {
   "1.1.definition.P016L009O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The empty set has no members.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.empty_def",
+    "proof_origin": "mathlib"
   },
   "1.1.definition.P016L024O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The singleton of x has exactly x as its member.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Singleton",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.singleton",
+    "proof_origin": "mathlib"
   },
   "1.1.prose-candidate.P016L032": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every member of A belongs to B; equality is allowed.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusion",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.SetInclusion",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.Subset",
+    "proof_origin": "mathlib"
   },
   "1.1.definition.P016L037O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Inclusion together with inequality of the two sets.",
     "dependencies": [
@@ -39,21 +45,25 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.ProperSetInclusion",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.ssubset_def",
+    "proof_origin": "mathlib"
   },
   "1.1.theorem.P016L040O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Two sets are equal if and only if they have the same members.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.setExtensionality",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.SetExtensionality",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.ext_iff",
+    "proof_origin": "mathlib"
   },
   "1.1.theorem.P016L042O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Mutual inclusion implies equality.",
     "dependencies": [
@@ -62,11 +72,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusionAntisymmetry",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.InclusionAntisymmetry",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.Subset.antisymm",
+    "proof_origin": "mathlib"
   },
   "1.1.theorem.P017L009O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Inclusion of A in B and B in C implies inclusion of A in C.",
     "dependencies": [
@@ -74,11 +86,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusionTransitivity",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.InclusionTransitivity",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.Subset.trans",
+    "proof_origin": "mathlib"
   },
   "1.1.prose-candidate.P017L012": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The power set of A consists of all subsets of A.",
     "dependencies": [
@@ -86,11 +100,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.powerSet",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.PowerSet",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.powerset",
+    "proof_origin": "mathlib"
   },
   "1.1.theorem.P017L012O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The empty set is included in every set.",
     "dependencies": [
@@ -99,11 +115,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySetIsSubset",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySetIsSubset",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.empty_subset",
+    "proof_origin": "mathlib"
   },
   "1.1.theorem.P017L012O02": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every set is included in itself.",
     "dependencies": [
@@ -111,7 +129,9 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusionReflexivity",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.InclusionReflexivity",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.Subset.refl",
+    "proof_origin": "mathlib"
   },
   "1.2.definition.P018L006O01": {
     "kind": "definition",
@@ -281,27 +301,31 @@
   },
   "1.1.prose-candidate.P015L012": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Membership records that an element belongs to a set.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Membership",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.Mem",
+    "proof_origin": "mathlib"
   },
   "1.1.prose-candidate.P015L016": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A set given by a finite enumeration consists of exactly the listed elements; repetition and order do not change membership.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EnumeratedSet",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Finset.coeEmb",
+    "proof_origin": "mathlib"
   },
   "1.1.example.P015L018O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The enumeration of integers 1 through 5 has five distinct members.",
     "dependencies": [
@@ -309,21 +333,25 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.example_P015L018_FiveElementEnumeration",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.FiveElementEnumeration",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.ncard_insert_of_notMem",
+    "proof_origin": "local"
   },
   "1.1.definition.P015L024O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The infinite integer enumeration beginning at 1 denotes the positive integers.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L024_PositiveIntegers",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.PositiveIntegers",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "PNat",
+    "proof_origin": "mathlib"
   },
   "1.1.definition.P016L004O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A predicate on an ambient set specifies the elements satisfying that criterion.",
     "dependencies": [
@@ -331,11 +359,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P016L004_SetByMembershipCriterion",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.SetByMembershipCriterion",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "setOf",
+    "proof_origin": "mathlib"
   },
   "1.1.example.P016L005O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Among integers 1 through 9, the equation x squared minus 5x equals 14 selects exactly 7.",
     "dependencies": [
@@ -343,11 +373,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.example_P016L005_QuadraticMembershipExample",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.QuadraticMembershipExample",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
   },
   "1.1.definition.P016L016O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Two sets are disjoint when they have no common member.",
     "dependencies": [
@@ -355,11 +387,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.disjointSets",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.DisjointSets",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Disjoint",
+    "proof_origin": "mathlib"
   },
   "1.1.example.P016L027O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The empty set has size zero; its singleton and the singleton of that singleton each have size one.",
     "dependencies": [
@@ -368,11 +402,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.example_P016L027_NestedEmptySingletonSizes",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.NestedEmptySingletonSizes",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.ncard_singleton",
+    "proof_origin": "local"
   },
   "1.1.definition.P017L014O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A includes B means that B is included in A.",
     "dependencies": [
@@ -380,11 +416,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.reverseInclusion",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.ReverseInclusion",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.Subset",
+    "proof_origin": "mathlib"
   },
   "1.1.exercise-1": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A set included in every set is empty.",
     "dependencies": [
@@ -394,11 +432,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_1",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.SubsetOfEverySetIsEmpty",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.subset_empty_iff",
+    "proof_origin": "mathlib"
   },
   "1.1.exercise-2": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "If A is included in B, B in C, and C in A, then A equals B and B equals C.",
     "dependencies": [
@@ -407,11 +447,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_2",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.CyclicInclusionGivesEquality",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.Subset.antisymm",
+    "proof_origin": "local"
   },
   "1.1.exercise-3": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The five displayed nested empty-set enumerations have sizes 0, 1, 1, 2, and 1.",
     "dependencies": [
@@ -421,11 +463,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_3",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.NestedEmptySetEnumerationSizes",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.ncard_pair",
+    "proof_origin": "local"
   },
   "1.1.exercise-4": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Determine all inclusions among {2,4,6}, {2,4,6,8}, the empty set, and the even integers from 1 through 9; the last equals the second.",
     "dependencies": [
@@ -434,11 +478,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_4",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EvenIntegerInclusionTable",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
   },
   "1.1.exercise-5": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Determine all inclusions among the quadratic-example set, {2,7}, {-2,7}, and {7}; the first equals the last.",
     "dependencies": [
@@ -447,11 +493,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_5",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.QuadraticIntegerInclusionTable",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
   },
   "1.1.exercise-6": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The subsets of {1,2} are the empty set, its two singletons, and the full set, giving four.",
     "dependencies": [
@@ -461,11 +509,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_6",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.TwoElementPowerSet",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.powerset_insert",
+    "proof_origin": "local"
   },
   "1.1.exercise-7": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The subsets of {1,2,3} are the empty set, three singletons, three pairs, and the full set, giving eight.",
     "dependencies": [
@@ -474,11 +524,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_7",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.ThreeElementPowerSet",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.powerset_insert",
+    "proof_origin": "local"
   },
   "1.1.exercise-8": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A set of n elements has exactly 2 to the n subsets, including n equals zero.",
     "dependencies": [
@@ -486,7 +538,9 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_8",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.FinitePowerSetCardinality",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "mathlib_reference": "Set.ncard_powerset",
+    "proof_origin": "mathlib"
   },
   "1.2.prose-candidate.P018L009": {
     "kind": "theorem",

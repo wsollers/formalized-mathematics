@@ -51,6 +51,30 @@ class KaplanskyCoverageTests(unittest.TestCase):
             self.assertTrue(any("forbidden token sorry" in e for e in errors))
             self.assertFalse(any("foreign" in e for e in errors))
 
+    def test_dependency_cycle_is_rejected(self):
+        first, second = self.manifest["items"][:2]
+        first["dependencies"] = [second["id"]]
+        second["dependencies"] = [first["id"]]
+        self.assertTrue(any("Dependency cycle" in error
+                            for error in coverage.validate_manifest(self.manifest)))
+
+    def test_mathlib_restart_policy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "Kaplansky").mkdir()
+            (root / "Landau").mkdir()
+            (root / "Kaplansky.lean").write_text(
+                "import Landau\nimport Mathlib\ntheorem bad : True := by native_decide\n"
+                "theorem search : True := by exact?\n")
+            (root / "Landau" / "Bad.lean").write_text("import Mathlib.Data.Set.Basic\n")
+            errors = coverage.check_mathlib_policy(root)
+            for expected in ["Landau import", "specific Mathlib", "native_decide", "exact?", "free of Mathlib"]:
+                self.assertTrue(any(expected in error for error in errors), expected)
+            (root / "Kaplansky.lean").write_text(
+                "import Mathlib.Data.Set.Basic\n/- native_decide exact? import Landau -/\n")
+            (root / "Landau" / "Bad.lean").write_text("import Init\n")
+            self.assertEqual(coverage.check_mathlib_policy(root), [])
+
     def test_alias_cannot_use_other_books_namespace(self):
         self.manifest["items"][0]["readable_alias"] = "Landau.WrongBook"
         self.assertTrue(any("wrong namespace" in e for e in coverage.validate_manifest(self.manifest)))

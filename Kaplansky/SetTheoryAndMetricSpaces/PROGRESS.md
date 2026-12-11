@@ -1,15 +1,25 @@
 # Kaplansky formalization progress
 
-On 2026-12-10 the owner ordered the previous hand-built implementation withdrawn.
-The purge removes all previous section Lean files and supporting declarations.
-Zero items are implemented or verified. All source inventory and completed
-audits are retained. Sections 1.1-1.3 are audited and will not be re-audited.
-Formalization restarts at Section 1.1 using Mathlib; later sections are audited
-immediately before formalization. The diagrams are retained under figures/.
+The owner-directed purge was committed on 2026-12-10 as `3d69862`.
+It removed 29 old Lean files and all supporting declarations, retaining all
+669 source records, completed audits and the two diagrams under figures/.
+`d60d50b` pins Mathlib v4.32.1 at
+`520045ab14e26149ee970e2e617ca04b09bde5d6`. Lean remains v4.32.1.
+
+Section 1.1 has been restarted and completed using Mathlib definitions:
+11 definition aliases, five general claims, three examples and eight exercises.
+The mixed-depth enumeration uses Mathlib's existing ZFSet, not a new set theory.
+The inclusion tables state every inclusion, and both small powerset exercises
+list all subsets as well as their counts. No section was re-audited.
+
+“Cited from Mathlib” counts direct definition aliases and direct theorem
+citations. “Proved here” counts local arguments composed with Mathlib lemmas
+or tactics, including the concrete examples. Every cited name is recorded in
+`mathlib_reference`; all recorded names were checked by Lean.
 
 | Section | Items | Verified | Cited from Mathlib | Proved here | Open |
 |---|---:|---:|---:|---:|---:|
-| 1.1 | 27 | 0 | 0 | 0 | 27 |
+| 1.1 | 27 | 27 | 18 | 9 | 0 |
 | 1.2 | 57 | 0 | 0 | 0 | 57 |
 | 1.3 | 70 | 0 | 0 | 0 | 70 |
 | 1.4 | 39 | 0 | 0 | 0 | 39 |
@@ -40,5 +50,12 @@ immediately before formalization. The diagrams are retained under figures/.
 
 Numbered theorems verified: **0/79**.
 
-Validation: `lake build` and the Kaplansky checker pass with zero declarations.
-This validates the purge scaffold, not any mathematical statement.
+Validation: the full `lake build` and Kaplansky checker pass. All 27 source
+declarations and 27 direct aliases pass the transitive axiom audit. The
+11 Kaplansky checker tests pass, including the new import/search-tactic
+restrictions and dependency-cycle check. No forbidden proof construct or
+Landau import occurs in Kaplansky; Landau has no Mathlib imports.
+
+Next: Section 1.2, using its existing reviewed summaries and corrections.
+Sections 1.4 onward will be audited individually just before formalization.
+The rest of the book remains open; a successful build is not full coverage.

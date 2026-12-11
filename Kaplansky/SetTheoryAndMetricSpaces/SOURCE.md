@@ -89,3 +89,12 @@ complete lattices include bounds of the empty subset. Those metric theorems
 are not yet implemented. A resolved
 issue is not proof verification, nor a claim that the rest of the book has no
 undiscovered domain issues.
+
+## Mathlib restart
+
+The owner-directed purge and pinned dependency are recorded in PROGRESS.md.
+The reviewed Section 1.1 items now use Mathlib notions and proofs, with
+`mathlib_reference` recording the relevant existing declaration when used.
+`proof_origin` distinguishes direct citations/aliases from local arguments.
+Source identifiers, summaries, dependencies and completed audit decisions
+remain unchanged. The mixed-depth empty-set example uses Mathlib ZFSet.

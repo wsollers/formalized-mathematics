@@ -210,6 +210,7 @@ def generate(source, reviews=None, additions=None, page_reviews=None, exclusions
         raise ValueError(f"Orphaned reviews: {reviews.keys()-counts.keys()}")
     for row in rows:
         row.update(reviews.get(row["id"], {}))
+        row.setdefault("mathlib_reference", None)
     roman = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv"]
     return {"schema_version": 1, "source_id": SOURCE_ID, "source_sha256": SOURCE_SHA,
             "pdf_pages": 154, "numbered_heading_inventory_complete": True,

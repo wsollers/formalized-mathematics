@@ -61,6 +61,23 @@ def validate_manifest(manifest):
                 errors.append(f"{label}: missing summary or dependency audit")
             if not row.get("lean_declaration") or not alias:
                 errors.append(f"{label}: missing declaration or alias")
+    graph = {row["id"]: row.get("dependencies") or [] for row in items + helpers}
+    active, visited = set(), set()
+
+    def visit(identifier):
+        if identifier in active:
+            errors.append(f"Dependency cycle at {identifier}")
+            return
+        if identifier in visited or identifier not in graph:
+            return
+        active.add(identifier)
+        for dependency in graph[identifier]:
+            visit(dependency)
+        active.remove(identifier)
+        visited.add(identifier)
+
+    for identifier in graph:
+        visit(identifier)
     if len(names) != len(set(names)):
         errors.append("Duplicate declaration names")
     for page in pages:
@@ -68,6 +85,33 @@ def validate_manifest(manifest):
             errors.append(f"Page {page['pdf_page']}: missing source fingerprint")
         if page.get("unnumbered_review") not in ("pending", "in-progress", "complete"):
             errors.append(f"Page {page['pdf_page']}: invalid review status")
+    return errors
+
+
+def check_mathlib_policy(root):
+    """Enforce the owner's Mathlib restart restrictions without changing shared tooling."""
+    errors = []
+    paths = list((root / "Kaplansky").rglob("*.lean")) + [root / "Kaplansky.lean"]
+    banned = re.compile(r"\bnative_decide\b|\b(?:exact|apply|simp|aesop)\?")
+    for path in paths:
+        if not path.exists():
+            continue
+        code = shared.lean_code(path.read_text(encoding="utf-8"))
+        for match in banned.finditer(code):
+            errors.append(f"{path}: forbidden token {match[0]}")
+        for line in code.splitlines():
+            if re.match(r"\s*(?:public\s+)?import\s+", line):
+                imports = line.split()[1:]
+                if any(n == "Landau" or n.startswith("Landau.") for n in imports):
+                    errors.append(f"{path}: forbidden Landau import")
+                if "Mathlib" in imports:
+                    errors.append(f"{path}: import specific Mathlib modules")
+    for path in list((root / "Landau").rglob("*.lean")) + [root / "Landau.lean"]:
+        if not path.exists():
+            continue
+        code = shared.lean_code(path.read_text(encoding="utf-8"))
+        if re.search(r"^\s*(?:public\s+)?import\s+Mathlib(?:\.|\s|$)", code, re.M):
+            errors.append(f"{path}: Landau must remain free of Mathlib imports")
     return errors
 
 
@@ -96,6 +140,7 @@ def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     items = manifest["items"] + manifest.get("supporting_declarations", [])
     errors = validate_manifest(manifest) + shared.check_sources(shared.ROOT, items, {"Kaplansky", "Kaplansky.lean"})
+    errors.extend(check_mathlib_policy(shared.ROOT))
     if (shared.ROOT / "README.md").read_bytes():
         errors.append("Root README.md must remain empty")
     if (shared.ROOT / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.32.1":
