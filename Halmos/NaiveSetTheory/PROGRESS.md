@@ -30,9 +30,9 @@ section 2 entries remain inventoried under section 9 of the owner prompt.
 | 21 | 53 | 53 | 36 | 17 | 0 | 0 |
 | 22 | 27 | 27 | 10 | 17 | 0 | 0 |
 | 23 | 41 | 41 | 20 | 21 | 0 | 0 |
-| 24 | 39 | 0 | 0 | 0 | 0 | 39 |
+| 24 | 39 | 27 | 27 | 0 | 0 | 12 |
 | 25 | 46 | 0 | 0 | 0 | 0 | 46 |
 
 Validation: lake build Halmos, Halmos coverage/axiom audit, and 25 checker tests.
-Current total: 767 verified, 2 documented, 89 open. Next: section 24.
+Current total: 794 verified, 2 documented, 62 open. Next: section 24 maximal partial bijections.
 The book remains incomplete.

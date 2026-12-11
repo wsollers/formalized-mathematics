@@ -5965,10 +5965,13 @@
         "S24.theorem.P102L022",
         "S04.theorem.P021L047"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a+b=b+a for all cardinals."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "a+b=b+a for all cardinals.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "add_comm",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.exercise.P103L011",
@@ -5989,10 +5992,13 @@
         "S24.definition.P102L020",
         "S25.theorem.P108L035O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If a<=b and c<=d then a+c<=b+d; combine injections between disjoint tagged representatives. Exercise text is at lines 7-9, with extracted heading at 11."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "If a<=b and c<=d then a+c<=b+d; combine injections between disjoint tagged representatives. Exercise text is at lines 7-9, with extracted heading at 11.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "add_le_add",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.prose-candidate.P103L021",
@@ -6014,10 +6020,13 @@
         "S15.axiom.P067L020",
         "S25.theorem.P108L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Arbitrary equinumerous representative families give the same sum. Retain Choice to select simultaneous component bijections; use canonical cardinal representatives to avoid an unbounded choice of sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "Arbitrary equinumerous representative families give the same sum. Retain Choice to select simultaneous component bijections; use canonical cardinal representatives to avoid an unbounded choice of sets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.mk_congr",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.prose-candidate.P103L022",
@@ -6038,10 +6047,13 @@
         "S25.prose-candidate.P108L012",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "ab=card(A times B) for representatives of a,b."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "ab=card(A times B) for representatives of a,b.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "HMul.hMul",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.prose-candidate.P103L025",
@@ -6062,10 +6074,13 @@
         "S24.theorem.P103L024",
         "S24.prose-candidate.P103L021"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For card I=b and every a_i=a, sum over I of a_i equals ab, including empty I or zero a."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "For card I=b and every a_i=a, sum over I of a_i equals ab, including empty I or zero a.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.sum_const",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.exercise.P103L033",
@@ -6086,10 +6101,13 @@
         "S24.prose-candidate.P103L022",
         "S25.theorem.P108L035O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If a<=b and c<=d then ac<=bd, including zero factors."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "If a<=b and c<=d then ac<=bd, including zero factors.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "mul_le_mul'",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.prose-candidate.P103L040",
@@ -6111,10 +6129,13 @@
         "S15.axiom.P067L020",
         "S25.theorem.P108L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A selected family of coordinate bijections induces a product bijection, including empty factors and index set. Retain Choice for selection from arbitrary representative families."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "A selected family of coordinate bijections induces a product bijection, including empty factors and index set. Retain Choice for selection from arbitrary representative families.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.mk_congr",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.exercise.P103L043",
@@ -6137,10 +6158,13 @@
         "S15.axiom.P067L020",
         "S25.theorem.P108L035O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If a_i<b_i for every i in a set I, then sum a_i < product b_i. Includes empty I: 0<1. Diagonalize against any map from the disjoint union onto the product, selecting outside each component image using Choice; use cardinal comparability for strict order. Body at line 41, displaced heading 43."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "If a_i<b_i for every i in a set I, then sum a_i < product b_i. Includes empty I: 0<1. Diagonalize against any map from the disjoint union onto the product, selecting outside each component image using Choice; use cardinal comparability for strict order. Body at line 41, displaced heading 43.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.sum_lt_prod",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.prose-candidate.P103L046",
@@ -6163,10 +6187,13 @@
         "S08.exercise.P041L022",
         "S08.exercise.P041L023"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a^b=card(A^B), the set of functions B to A, with card A=a,card B=b. Keep 0^0=1 and 0^b=0 for b>0."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "a^b=card(A^B), the set of functions B to A, with card A=a,card B=b. Keep 0^0=1 and 0^b=0 for b>0.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "HPow.hPow",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.prose-candidate.P103L049",
@@ -6188,10 +6215,13 @@
         "S24.prose-candidate.P103L040",
         "S09.theorem.P044L027"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If card I=b and all a_i=a, product a_i=a^b, including I empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "If card I=b and all a_i=a, product a_i=a^b, including I empty.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.prod_const",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.prose-candidate.P104L014",
@@ -6238,10 +6268,13 @@
         "S24.prose-candidate.P103L046",
         "S25.theorem.P108L035O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If a<=b then a^c<=b^c for every cardinal c, by postcomposing with an injection. Body lines 13-14, heading 17."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "If a<=b then a^c<=b^c for every cardinal c, by postcomposing with an injection. Body lines 13-14, heading 17.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.power_le_power_right",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.prose-candidate.P105L007",
@@ -22147,10 +22180,13 @@
         "S21.definition.P089L026",
         "S21.theorem.P089L030"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For cardinals a,b, choose disjoint representatives A,B and set a+b=card(A union B). Tagged copies guarantee disjoint representatives; no arithmetic assumptions enter Cardinality."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "For cardinals a,b, choose disjoint representatives A,B and set a+b=card(A union B). Tagged copies guarantee disjoint representatives; no arithmetic assumptions enter Cardinality.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "HAdd.hAdd",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P102L022",
@@ -22171,10 +22207,13 @@
         "S24.definition.P102L020",
         "S25.theorem.P108L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Bijections on disjoint pairs combine to a bijection on unions, so the definition is independent of representatives."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "Bijections on disjoint pairs combine to a bijection on unions, so the definition is independent of representatives.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.mk_union_of_disjoint",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P102L025",
@@ -22196,10 +22235,13 @@
         "S21.theorem.P090L019",
         "S04.theorem.P021L048"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a+(b+c)=(a+b)+c, using three pairwise disjoint representatives."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "a+(b+c)=(a+b)+c, using three pairwise disjoint representatives.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "add_assoc",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.definition.P103L017",
@@ -22222,10 +22264,13 @@
         "S21.theorem.P090L019",
         "S19.axiom.P083L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a set-indexed cardinal family, sum a_i is the cardinality of the union of pairwise disjoint representatives. Canonical tagged initial ordinals give a set family by Substitution; empty sum is zero."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "For a set-indexed cardinal family, sum a_i is the cardinality of the union of pairwise disjoint representatives. Canonical tagged initial ordinals give a set family by Substitution; empty sum is zero.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.sum",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P103L024",
@@ -22246,10 +22291,13 @@
         "S24.prose-candidate.P103L022",
         "S25.theorem.P108L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Coordinate bijections induce a product bijection, so ab is well defined."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "Coordinate bijections induce a product bijection, so ab is well defined.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Equiv.prodCongr",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P103L030",
@@ -22269,10 +22317,13 @@
       "dependencies": [
         "S24.theorem.P103L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "ab=ba by swapping coordinates."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "ab=ba by swapping coordinates.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "mul_comm",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P103L030O02",
@@ -22292,10 +22343,13 @@
       "dependencies": [
         "S24.theorem.P103L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a(bc)=(ab)c by reassociating ordered triples."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "a(bc)=(ab)c by reassociating ordered triples.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "mul_assoc",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P103L031",
@@ -22317,10 +22371,13 @@
         "S24.theorem.P102L022",
         "S06.exercise.P033L031"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a(b+c)=ab+ac using disjoint representatives for b,c."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "a(b+c)=ab+ac using disjoint representatives for b,c.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "mul_add",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.definition.P103L037",
@@ -22343,10 +22400,13 @@
         "S15.theorem.P067L017",
         "S19.axiom.P083L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Product a_i=card(product A_i) for a set-indexed cardinal family; canonical initial ordinals provide representatives. Empty product has cardinal one; a zero factor gives zero."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "Product a_i=card(product A_i) for a set-indexed cardinal family; canonical initial ordinals provide representatives. Empty product has cardinal one; a zero factor gives zero.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.prod",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P103L048",
@@ -22367,10 +22427,13 @@
         "S24.prose-candidate.P103L046",
         "S25.theorem.P108L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Precompose and postcompose with fixed representative bijections to obtain a function-set bijection."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "Precompose and postcompose with fixed representative bijections to obtain a function-set bijection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Equiv.arrowCongr",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P104L009",
@@ -22392,10 +22455,13 @@
         "S24.definition.P102L020",
         "S24.prose-candidate.P103L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a^(b+c)=a^b times a^c for all cardinals. The first displayed formula is missing from extracted text and was read from the image."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "a^(b+c)=a^b times a^c for all cardinals. The first displayed formula is missing from extracted text and was read from the image.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.power_add",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P104L010",
@@ -22416,10 +22482,13 @@
         "S24.theorem.P103L048",
         "S24.prose-candidate.P103L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": " (ab)^c=a^c b^c, including all zero cases, by coordinate functions."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": " (ab)^c=a^c b^c, including all zero cases, by coordinate functions.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.mul_power",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P104L012",
@@ -22440,10 +22509,13 @@
         "S24.theorem.P103L048",
         "S24.prose-candidate.P103L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a^(bc)=(a^b)^c by currying, with b,c both cardinal products and exponents."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "a^(bc)=(a^b)^c by currying, with b,c both cardinal products and exponents.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.power_mul",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.definition.P104L023",
@@ -22464,10 +22536,13 @@
         "S25.prose-candidate.P108L012",
         "S13.prose-candidate.P061L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A cardinal is finite iff it is the cardinality of a finite set; infinite means not finite."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "A cardinal is finite iff it is the cardinality of a finite set; infinite means not finite.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "LT.lt; Cardinal.aleph0",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P104L020",
@@ -22493,10 +22568,13 @@
         "S24.prose-candidate.P103L022",
         "S24.prose-candidate.P103L046"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Cardinal addition, multiplication and power on natural cardinals agree with earlier natural operations, including zero exponents."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "Cardinal addition, multiplication and power on natural cardinals agree with earlier natural operations, including zero exponents.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.cast_add; Nat.cast_mul; Nat.cast_pow",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.theorem.P104L025",
@@ -22519,10 +22597,13 @@
         "S15.theorem.P068L037",
         "S15.definition.P069L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If a is finite and b infinite then a+b=b. Shift along an embedded Omega in a representative of b and map the finite extra set onto the initial k points."
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "summary": "If a is finite and b infinite then a+b=b. Shift along an embedded Omega in a representative of b and map the finite extra set onto the initial k points.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.add_eq_right",
+      "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
     },
     {
       "id": "S24.definition.P104L048",
@@ -25026,6 +25107,96 @@
       "readable_alias": null,
       "purpose": "Section 23 supporting construction or bridge: DyadicPartitionRecurrence.",
       "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CardinalAdditionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalAdditionBridge",
+      "readable_alias": null,
+      "purpose": "Section 24 representative or boundary-case bridge: CardinalAdditionBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CardinalIndexedSumBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalIndexedSumBridge",
+      "readable_alias": null,
+      "purpose": "Section 24 representative or boundary-case bridge: CardinalIndexedSumBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.EmptyCardinalSum",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.EmptyCardinalSum",
+      "readable_alias": null,
+      "purpose": "Section 24 representative or boundary-case bridge: EmptyCardinalSum.",
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CardinalMultiplicationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalMultiplicationBridge",
+      "readable_alias": null,
+      "purpose": "Section 24 representative or boundary-case bridge: CardinalMultiplicationBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CardinalIndexedProductBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalIndexedProductBridge",
+      "readable_alias": null,
+      "purpose": "Section 24 representative or boundary-case bridge: CardinalIndexedProductBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.EmptyCardinalProduct",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.EmptyCardinalProduct",
+      "readable_alias": null,
+      "purpose": "Section 24 representative or boundary-case bridge: EmptyCardinalProduct.",
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CardinalProductZeroBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalProductZeroBridge",
+      "readable_alias": null,
+      "purpose": "Section 24 representative or boundary-case bridge: CardinalProductZeroBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CardinalExponentiationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalExponentiationBridge",
+      "readable_alias": null,
+      "purpose": "Section 24 representative or boundary-case bridge: CardinalExponentiationBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CardinalZeroPowerBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalZeroPowerBridge",
+      "readable_alias": null,
+      "purpose": "Section 24 representative or boundary-case bridge: CardinalZeroPowerBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FiniteCardinalBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.FiniteCardinalBridge",
+      "readable_alias": null,
+      "purpose": "Section 24 representative or boundary-case bridge: FiniteCardinalBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
       "status": "verified",
       "dependencies": []
     }

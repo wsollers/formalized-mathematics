@@ -1609,5 +1609,95 @@
     "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.CardinalAdditionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalAdditionBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 representative or boundary-case bridge: CardinalAdditionBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CardinalIndexedSumBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalIndexedSumBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 representative or boundary-case bridge: CardinalIndexedSumBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EmptyCardinalSum",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.EmptyCardinalSum",
+    "readable_alias": null,
+    "purpose": "Section 24 representative or boundary-case bridge: EmptyCardinalSum.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CardinalMultiplicationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalMultiplicationBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 representative or boundary-case bridge: CardinalMultiplicationBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CardinalIndexedProductBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalIndexedProductBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 representative or boundary-case bridge: CardinalIndexedProductBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EmptyCardinalProduct",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.EmptyCardinalProduct",
+    "readable_alias": null,
+    "purpose": "Section 24 representative or boundary-case bridge: EmptyCardinalProduct.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CardinalProductZeroBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalProductZeroBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 representative or boundary-case bridge: CardinalProductZeroBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CardinalExponentiationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalExponentiationBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 representative or boundary-case bridge: CardinalExponentiationBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CardinalZeroPowerBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.CardinalZeroPowerBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 representative or boundary-case bridge: CardinalZeroPowerBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FiniteCardinalBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.FiniteCardinalBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 representative or boundary-case bridge: FiniteCardinalBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

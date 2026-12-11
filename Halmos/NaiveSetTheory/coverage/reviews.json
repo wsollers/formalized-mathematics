@@ -12057,9 +12057,12 @@
       "S21.definition.P089L026",
       "S21.theorem.P089L030"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "HAdd.hAdd",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P102L022": {
     "kind": "theorem",
@@ -12069,9 +12072,12 @@
       "S24.definition.P102L020",
       "S25.theorem.P108L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.mk_union_of_disjoint",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.prose-candidate.P102L024": {
     "kind": "theorem",
@@ -12081,9 +12087,12 @@
       "S24.theorem.P102L022",
       "S04.theorem.P021L047"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "add_comm",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P102L025": {
     "kind": "theorem",
@@ -12094,9 +12103,12 @@
       "S21.theorem.P090L019",
       "S04.theorem.P021L048"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "add_assoc",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.exercise.P103L011": {
     "kind": "exercise",
@@ -12106,9 +12118,12 @@
       "S24.definition.P102L020",
       "S25.theorem.P108L035O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "add_le_add",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.definition.P103L017": {
     "kind": "definition",
@@ -12120,9 +12135,12 @@
       "S21.theorem.P090L019",
       "S19.axiom.P083L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.sum",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.prose-candidate.P103L021": {
     "kind": "theorem",
@@ -12133,9 +12151,12 @@
       "S15.axiom.P067L020",
       "S25.theorem.P108L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.mk_congr",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.prose-candidate.P103L022": {
     "kind": "definition",
@@ -12145,9 +12166,12 @@
       "S25.prose-candidate.P108L012",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "HMul.hMul",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P103L024": {
     "kind": "theorem",
@@ -12157,9 +12181,12 @@
       "S24.prose-candidate.P103L022",
       "S25.theorem.P108L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Equiv.prodCongr",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.prose-candidate.P103L025": {
     "kind": "theorem",
@@ -12169,9 +12196,12 @@
       "S24.theorem.P103L024",
       "S24.prose-candidate.P103L021"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.sum_const",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P103L030": {
     "kind": "theorem",
@@ -12180,9 +12210,12 @@
     "dependencies": [
       "S24.theorem.P103L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "mul_comm",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P103L030O02": {
     "kind": "theorem",
@@ -12191,9 +12224,12 @@
     "dependencies": [
       "S24.theorem.P103L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "mul_assoc",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P103L031": {
     "kind": "theorem",
@@ -12204,9 +12240,12 @@
       "S24.theorem.P102L022",
       "S06.exercise.P033L031"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "mul_add",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.exercise.P103L033": {
     "kind": "exercise",
@@ -12216,9 +12255,12 @@
       "S24.prose-candidate.P103L022",
       "S25.theorem.P108L035O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "mul_le_mul'",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.definition.P103L037": {
     "kind": "definition",
@@ -12230,9 +12272,12 @@
       "S15.theorem.P067L017",
       "S19.axiom.P083L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.prod",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.prose-candidate.P103L040": {
     "kind": "theorem",
@@ -12243,9 +12288,12 @@
       "S15.axiom.P067L020",
       "S25.theorem.P108L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.mk_congr",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.exercise.P103L043": {
     "kind": "exercise",
@@ -12257,9 +12305,12 @@
       "S15.axiom.P067L020",
       "S25.theorem.P108L035O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.sum_lt_prod",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.prose-candidate.P103L046": {
     "kind": "definition",
@@ -12271,9 +12322,12 @@
       "S08.exercise.P041L022",
       "S08.exercise.P041L023"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "HPow.hPow",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P103L048": {
     "kind": "theorem",
@@ -12283,9 +12337,12 @@
       "S24.prose-candidate.P103L046",
       "S25.theorem.P108L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Equiv.arrowCongr",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.prose-candidate.P103L049": {
     "kind": "theorem",
@@ -12296,9 +12353,12 @@
       "S24.prose-candidate.P103L040",
       "S09.theorem.P044L027"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.prod_const",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P104L009": {
     "kind": "theorem",
@@ -12309,9 +12369,12 @@
       "S24.definition.P102L020",
       "S24.prose-candidate.P103L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.power_add",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P104L010": {
     "kind": "theorem",
@@ -12321,9 +12384,12 @@
       "S24.theorem.P103L048",
       "S24.prose-candidate.P103L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.mul_power",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P104L012": {
     "kind": "theorem",
@@ -12333,9 +12399,12 @@
       "S24.theorem.P103L048",
       "S24.prose-candidate.P103L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.power_mul",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.exercise.P104L017": {
     "kind": "exercise",
@@ -12345,9 +12414,12 @@
       "S24.prose-candidate.P103L046",
       "S25.theorem.P108L035O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.power_le_power_right",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.definition.P104L023": {
     "kind": "definition",
@@ -12357,9 +12429,12 @@
       "S25.prose-candidate.P108L012",
       "S13.prose-candidate.P061L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "LT.lt; Cardinal.aleph0",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P104L020": {
     "kind": "theorem",
@@ -12374,9 +12449,12 @@
       "S24.prose-candidate.P103L022",
       "S24.prose-candidate.P103L046"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.cast_add; Nat.cast_mul; Nat.cast_pow",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.theorem.P104L025": {
     "kind": "theorem",
@@ -12388,9 +12466,12 @@
       "S15.theorem.P068L037",
       "S15.definition.P069L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.add_eq_right",
+    "representation_note": "Uses Mathlib Cardinal operations with bridges to disjoint unions, dependent sums/products and function types; empty and zero cases are retained."
   },
   "S24.definition.P104L048": {
     "kind": "definition",
