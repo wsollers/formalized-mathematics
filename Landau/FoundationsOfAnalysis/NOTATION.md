@@ -63,3 +63,9 @@ A string of factors is evaluated by repeated multiplication, with grouping suppl
 SRC-000372, printed p. 123, PDF 137, Librarian line 5.
 
 Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention.
+
+## I.S1.convention.P015L013O01
+
+SRC-000372, printed p. 1, PDF 15, Librarian line 13.
+
+Small italic letters denote positive natural numbers unless another domain is specified. Lean binds variables with explicit types; `Natural` excludes zero. Later chapters explicitly change the types of letters as Landau constructs further number systems.

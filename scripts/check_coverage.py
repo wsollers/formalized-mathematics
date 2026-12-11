@@ -67,8 +67,56 @@ def lean_code(text):
     return "".join(output)
 
 
-def validate_manifest(manifest):
+def page_review_errors(manifest):
+    """Require hash-bound review evidence, not just a manually flipped status.
+
+    This checks the integrity of a human/source audit; it cannot mechanically
+    establish that a reviewer has understood every mathematical sentence.
+    """
     errors = []
+    pages = manifest.get("pages", [])
+    if [p.get("pdf_page") for p in pages] != list(range(1, 151)):
+        errors.append("Page inventory must contain PDF pages 1 through 150 exactly once")
+    known = {i["id"] for i in manifest["items"]}
+    excluded = manifest.get("scope", {}).get("excluded_pdf_pages", [])
+    for page in pages:
+        pdf, status = page["pdf_page"], page.get("unnumbered_review")
+        if status not in {"pending", "complete", "out-of-scope"}:
+            errors.append(f"PDF {pdf}: invalid page review status")
+        if status == "out-of-scope" and pdf not in excluded:
+            errors.append(f"PDF {pdf}: exclusion lacks scope authority")
+        audit = page.get("audit")
+        if status != "complete":
+            if audit is not None:
+                errors.append(f"PDF {pdf}: audit attached to an unreviewed page")
+            continue
+        if pdf in excluded:
+            errors.append(f"PDF {pdf}: excluded page cannot count as main-text review")
+        if not isinstance(audit, dict):
+            errors.append(f"PDF {pdf}: complete page lacks audit evidence")
+            continue
+        if audit.get("pdf_page") != pdf or audit.get("source_sha256") != manifest["source_sha256"]:
+            errors.append(f"PDF {pdf}: page audit source mismatch")
+        if audit.get("librarian_text_sha256") != page.get("librarian_text_sha256"):
+            errors.append(f"PDF {pdf}: page audit text hash mismatch")
+        if audit.get("review_method") != "image-and-text" or not audit.get("coverage_notes"):
+            errors.append(f"PDF {pdf}: page audit lacks review method or coverage notes")
+        refs = audit.get("source_item_ids", [])
+        if not refs or len(refs) != len(set(refs)) or set(refs) - known:
+            errors.append(f"PDF {pdf}: page audit has missing, duplicate, or unknown item references")
+        local = {i["id"] for i in manifest["items"] if i["source"]["pdf_page"] == pdf}
+        if local - set(refs):
+            errors.append(f"PDF {pdf}: page audit omits source items {sorted(local-set(refs))}")
+    if manifest.get("full_source_inventory_complete") and any(
+            p.get("unnumbered_review") != "complete" and
+            not (p.get("unnumbered_review") == "out-of-scope" and p["pdf_page"] in excluded)
+            for p in pages):
+        errors.append("Full inventory claim conflicts with pending page audits")
+    return errors
+
+
+def validate_manifest(manifest):
+    errors = page_review_errors(manifest)
     if manifest.get("source_id") != "SRC-000372" or manifest.get("source_sha256") != EXPECTED_SHA:
         errors.append("Source identity does not match SRC-000372")
     items = manifest["items"]
@@ -259,7 +307,7 @@ def verify(items, module="Landau", directory="coverage"):
 
 def completion_errors(manifest, build):
     """Fail closed on incomplete source review, even if every declaration compiles."""
-    errors = []
+    errors = page_review_errors(manifest)
     if not manifest["full_source_inventory_complete"]:
         errors.append("Full source inventory is incomplete")
     excluded = manifest.get("scope", {}).get("excluded_pdf_pages", [])

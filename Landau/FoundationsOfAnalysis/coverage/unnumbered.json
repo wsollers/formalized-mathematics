@@ -163,7 +163,7 @@
     "summary": "Chained equality denotes conjunction of adjacent equalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
       "representation": "Consecutive equalities are a conjunction of adjacent equalities. Lean represents the premises separately or with `And`; `calc` expresses an equality chain. The mathematical transitivity consequences are separately proved in `ChainedEqualityConsequences`."
     }
   },
@@ -216,7 +216,7 @@
     "summary": "Parentheses delimit the argument of successor and later operations.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
       "representation": "Parentheses delimit arguments and subexpressions in Lean syntax. Successor is a function application, with parentheses around compound arguments when needed. The associated mathematical congruence assertion is separately proved as `SuccessorRespectsEquality`."
     }
   },
@@ -269,7 +269,7 @@
     "summary": "Meaning of chained mixed strict and non-strict inequalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
       "representation": "Mixed comparison chains mean the conjunction of their adjacent comparisons. The Lean statements use separate hypotheses or conjunctions. The additional nonadjacent comparisons are proved in `ChainedInequalityConsequences`."
     }
   },
@@ -406,7 +406,7 @@
     "summary": "Operands of fraction addition are summands.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
       "representation": "Summands names the two operands of fraction addition (Definition 13). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -437,7 +437,7 @@
     "summary": "Operands of fraction multiplication are factors.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
       "representation": "Factors names the operands of fraction multiplication (Definition 15). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -723,7 +723,7 @@
     "summary": "The bound index in sums and products may be renamed.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
       "representation": "The bound index of a finite fold may be renamed. Lean functions bind their index explicitly, and alpha-renaming a bound variable does not change the function. This does not assert a permutation theorem; the actual reindexing theorem is Theorem 283."
     }
   },
@@ -831,7 +831,7 @@
     "summary": "Ellipsis notation for finite sums and products.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
       "representation": "The source ellipsis is an informal spelling of the finite sum or product over the specified interval. Lean uses Definitions 69 and 70, including their finite domains and nonempty-interval hypotheses, instead of introducing a parser for ellipses."
     }
   },
@@ -863,7 +863,7 @@
     "summary": "A string of additions is interpreted by left association.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
       "representation": "An unparenthesized string of additions is grouped to the left. The Lean fold recursion explicitly adds each next term to the previous partial sum. Associativity and index independence are mathematical results, already proved separately."
     }
   },
@@ -895,7 +895,7 @@
     "summary": "A string of multiplications is interpreted by repeated multiplication.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
       "representation": "A string of factors is evaluated by repeated multiplication, with grouping supplied by the finite-fold recursion. The source letters in the displayed long product are dummy operands, not new constants."
     }
   },
@@ -927,7 +927,7 @@
     "summary": "Mixed addition and subtraction notation.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
       "representation": "Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention."
     }
   },
@@ -2357,5 +2357,496 @@
       "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_eq_pair"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
+  },
+  {
+    "id": "I.S1.supporting-result.P015L017O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 15,
+      "printed_page": "1",
+      "line_start": 17
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l017_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalEqualityDichotomy",
+    "dependencies": [
+      "I.S1.definition.P015L015O01",
+      "I.S1.definition.P015L021O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Natural Equality Dichotomy."
+  },
+  {
+    "id": "I.S1.supporting-result.P016L050O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 16,
+      "printed_page": "2",
+      "line_start": 50
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l050_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.PredecessorIsAbsentOrUnique",
+    "dependencies": [
+      "axiom-4"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Predecessor Is Absent Or Unique."
+  },
+  {
+    "id": "I.S2.definition.P017L024O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 17,
+      "printed_page": "3",
+      "line_start": 24
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p017_l024_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.SuccessorNonfixedPointInductionSet",
+    "dependencies": [
+      "axiom-2"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Successor Nonfixed Point Induction Set."
+  },
+  {
+    "id": "I.S2.definition.P017L049O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 17,
+      "printed_page": "3",
+      "line_start": 49
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p017_l049_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.OneOrSuccessorInductionSet",
+    "dependencies": [
+      "axiom-1",
+      "axiom-2"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "One Or Successor Induction Set."
+  },
+  {
+    "id": "I.S2.definition.P018L042O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 18,
+      "printed_page": "4",
+      "line_start": 42
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p018_l042_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionCandidateAgreementSet",
+    "dependencies": [],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Candidate Agreement Set."
+  },
+  {
+    "id": "I.S2.supporting-result.P018L025O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 18,
+      "printed_page": "4",
+      "line_start": 25
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p018_l025_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.FixedFirstArgumentAdditionIsUnique",
+    "dependencies": [
+      "axiom-5",
+      "I.S2.definition.P018L042O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Fixed First Argument Addition Is Unique."
+  },
+  {
+    "id": "I.S2.definition.P019L017O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 19,
+      "printed_page": "5",
+      "line_start": 17
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p019_l017_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionExistenceInductionSet",
+    "dependencies": [
+      "axiom-2"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Existence Induction Set."
+  },
+  {
+    "id": "I.S2.definition.P019L024O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 19,
+      "printed_page": "5",
+      "line_start": 24
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p019_l024_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionBaseCandidate",
+    "dependencies": [
+      "axiom-2"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Base Candidate."
+  },
+  {
+    "id": "I.S2.definition.P019L034O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 19,
+      "printed_page": "5",
+      "line_start": 34
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p019_l034_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionSuccessorCandidate",
+    "dependencies": [
+      "axiom-2"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Successor Candidate."
+  },
+  {
+    "id": "I.S2.supporting-result.P019L026O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 19,
+      "printed_page": "5",
+      "line_start": 26
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p019_l026_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionBaseCandidateSatisfiesRecursion",
+    "dependencies": [
+      "I.S2.definition.P019L024O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Base Candidate Satisfies Recursion."
+  },
+  {
+    "id": "I.S2.supporting-result.P019L035O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 19,
+      "printed_page": "5",
+      "line_start": 35
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p019_l035_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionSuccessorCandidateSatisfiesRecursion",
+    "dependencies": [
+      "I.S2.definition.P019L034O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Successor Candidate Satisfies Recursion."
+  },
+  {
+    "id": "I.S2.supporting-result.P019L043O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 19,
+      "printed_page": "5",
+      "line_start": 43
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p019_l043_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionExistsForEachFirstArgument",
+    "dependencies": [
+      "axiom-5",
+      "I.S2.definition.P019L017O01",
+      "I.S2.supporting-result.P019L026O01",
+      "I.S2.supporting-result.P019L035O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Exists For Each First Argument."
+  },
+  {
+    "id": "I.S2.definition.P019L047O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 19,
+      "printed_page": "5",
+      "line_start": 47
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p019_l047_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionAssociativityInductionSet",
+    "dependencies": [
+      "definition-1"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Associativity Induction Set."
+  },
+  {
+    "id": "I.S2.definition.P020L008O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 20,
+      "printed_page": "6",
+      "line_start": 8
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p020_l008_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionCommutativityInductionSet",
+    "dependencies": [
+      "definition-1"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Commutativity Induction Set."
+  },
+  {
+    "id": "I.S2.supporting-result.P020L014O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 20,
+      "printed_page": "6",
+      "line_start": 14
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p020_l014_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.OnePlusIsSuccessor",
+    "dependencies": [
+      "theorem-6",
+      "theorem-4"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "One Plus Is Successor."
+  },
+  {
+    "id": "I.S2.supporting-result.P020L028O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 20,
+      "printed_page": "6",
+      "line_start": 28
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p020_l028_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.SuccessorPlusIsSuccessorOfSum",
+    "dependencies": [
+      "definition-1",
+      "axiom-2"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Successor Plus Is Successor Of Sum."
+  },
+  {
+    "id": "I.S2.definition.P020L038O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 20,
+      "printed_page": "6",
+      "line_start": 38
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p020_l038_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionChangesOperandInductionSet",
+    "dependencies": [
+      "definition-1"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Changes Operand Induction Set."
+  },
+  {
+    "id": "I.S2.definition.P021L007O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 21,
+      "printed_page": "7",
+      "line_start": 7
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p021_l007_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionCancellationInductionSet",
+    "dependencies": [
+      "definition-1"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Addition Cancellation Induction Set."
+  },
+  {
+    "id": "I.S2.definition.P021L048O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 21,
+      "printed_page": "7",
+      "line_start": 48
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p021_l048_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditiveTrichotomyInductionSet",
+    "dependencies": [
+      "definition-1"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean",
+    "summary": "Additive Trichotomy Induction Set."
+  },
+  {
+    "id": "I.S1.convention.P015L013O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 15,
+      "printed_page": "1",
+      "line_start": 13
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [
+      "I.S1.definition.P015L007O01"
+    ],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "Default domain convention for small italic letters.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
+      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b"
+    }
   }
 ]

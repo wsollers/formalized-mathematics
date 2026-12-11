@@ -14,13 +14,24 @@ chapter or book coverage is made.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 86; exhaustive total still unknown |
+| Unnumbered candidates recorded | 106; exhaustive total still unknown |
 | Numbered theorems verified | 301 / 301 |
 | Numbered definitions verified | 73 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 76 |
-| Notation/terminology items documented separately | 10 |
+| Unnumbered mathematical definitions/results verified | 95 |
+| Notation/terminology items documented separately | 11 |
 | Implementation helpers and instances checked separately | 284 |
+| Exhaustive main-text page audits recorded | 8 / 134 |
+
+Latest increment: printed pages 1–8 (PDF 15–22) audited against page images and
+Librarian text. Added 19 mathematical records, including the explicitly named
+proof-local induction sets, addition candidate functions, and supporting
+uniqueness/existence arguments; added the default letter-domain convention.
+`lake build Landau` passed (54 jobs), the coverage build checked 758 declarations
+and their aliases, and all 23 regression tests passed. The remaining 126 pages
+still need this exhaustive audit; previous numbered-statement image reviews are
+not treated as completed page audits. Full-book acceptance remains blocked by
+the incomplete source inventory and page review, not by a compiler failure.
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
 Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and

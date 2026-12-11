@@ -93,6 +93,24 @@ The full-source completion flag stays false until every in-scope page has been a
 for unnumbered material and all statement ambiguities are resolved. The current
 numbered-heading completion flag does not assert this stronger property.
 
+### Page audit evidence
+
+`coverage/page_reviews.json` records completed image-and-text audits. Each entry
+binds the PDF identity and Librarian page-text hash to the inventory IDs reviewed
+on that page, including statements or proofs continued from earlier pages.
+The generator rejects stale hashes and omitted local items. The completion flag
+is derived from all 134 main-text page reviews and resolution of source issues.
+These integrity checks do not replace mathematical judgment.
+
+Explicit proof-local definitions, including Landau's induction sets and functions
+constructed in existence arguments, receive synthetic source identifiers too.
+Fixed parameters become Lean arguments; sets are predicates. A bound witness or
+an arbitrary candidate function introduced under hypotheses is a quantified
+variable, not a separate defined object. Individual algebraic proof steps are
+accounted for by the proved statement and page notes, rather than being given
+invented theorem numbers. Separately stated supporting assertions are recorded
+as supporting results. Naming a predicate does not assert universal membership.
+
 ## Confirmed extraction problems
 
 The PDF images remain authoritative. Librarian's text layer frequently loses

@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 739,
-  "checked_constants_including_aliases": 1194,
+  "checked_declarations": 758,
+  "checked_constants_including_aliases": 1232,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -4024,6 +4024,144 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l050_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.PredecessorIsAbsentOrUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p017_l024_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.SuccessorNonfixedPointInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p017_l049_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.OneOrSuccessorInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p018_l025_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.FixedFirstArgumentAdditionIsUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p019_l017_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionExistenceInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p019_l024_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionBaseCandidate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p019_l034_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionSuccessorCandidate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p019_l026_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionBaseCandidateSatisfiesRecursion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p019_l035_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionSuccessorCandidateSatisfiesRecursion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p019_l043_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionExistsForEachFirstArgument": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p019_l047_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionAssociativityInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p020_l008_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionCommutativityInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p020_l014_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.OnePlusIsSuccessor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_supporting_result_p020_l028_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.SuccessorPlusIsSuccessorOfSum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p020_l038_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionChangesOperandInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p021_l007_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionCancellationInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p021_l048_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditiveTrichotomyInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -5335,6 +5473,10 @@
     "Landau.FoundationsOfAnalysis.ChapterV.Section8.SignedIntegerEndpoints": [],
     "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_convention_p140_l007_o01": [],
     "Landau.FoundationsOfAnalysis.ChapterV.Section9.SignedIntegerExponents": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p015_l017_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalEqualityDichotomy": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p018_l042_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionCandidateAgreementSet": [],
     "Landau.FoundationsOfAnalysis.UniqueExists": [],
     "Landau.FoundationsOfAnalysis.ExactlyOneOfThree": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Natural": [],
@@ -5347,6 +5489,7 @@
   },
   "lean_source_sha256": {
     "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean": "619f3727896ba7a6cc02ca47fd5fd001493b8773495d5304cbe97d1f6f0cc31f",
+    "Landau/FoundationsOfAnalysis/ChapterI/AdditionProofObjects.lean": "2c89dfa8c32154649bbd7d3b2c7e75120619eec7a327dcc2f4f3ba472607fa01",
     "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean": "6351b02fd4b6ffe72f0c707a82ce5878901b5ad7f9d718793bb4fd1a61eed8fd",
     "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean": "8952ce8a3ace8f60fecf6224edf0cccb282b758c2054274290ef2b3bde83f383",
     "Landau/FoundationsOfAnalysis/ChapterI/Order.lean": "f3bee773b0f6d792c2fd929b55e2176b27a361e021bc40ae1dc1d9e211def7bd",
@@ -5396,6 +5539,6 @@
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean": "085ff251f3ea1c92a2f215fd106f247b11a651bf10a23c5d709bb8db84ebfd96",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "2fbabd896ae62569382badef185a3cf3191b0baecce4abd880ed1bf61ffc887a"
+    "Landau.lean": "024576cef22fc06f193b82eba3ab7012b902d42bb921dabc33a73a5bbebe152b"
   }
 }

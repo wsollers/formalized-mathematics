@@ -66,3 +66,9 @@ from proved declarations. Complete acceptance also rejects unresolved source
 issues and requires review of every in-scope page. The explicit user scope
 starts at printed page 1; front matter and index exclusions are recorded in
 `coverage/scope.json`.
+
+Page-audit evidence is stored in `coverage/page_reviews.json`; regenerating the
+manifest checks its PDF identity, text hash, and source-item references. New items
+on a reviewed page require updating its audit. The checker rejects a bare
+`complete` page status without evidence, missing pages, and stale page hashes.
+The regression suite currently has 23 tests.

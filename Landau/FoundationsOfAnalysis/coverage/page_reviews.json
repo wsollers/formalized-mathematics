@@ -1,0 +1,129 @@
+[
+  {
+    "pdf_page": 15,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "d2ccb6d8bf3ad584ad6dc558b2c644a5595f1df93bbd16a2df564a3f83e3491c",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "I.S1.convention.P015L013O01",
+      "I.S1.definition.P015L007O01",
+      "I.S1.definition.P015L015O01",
+      "I.S1.definition.P015L021O01",
+      "I.S1.supporting-result.P015L017O01",
+      "I.S1.supporting-result.P015L026O01",
+      "I.S1.supporting-result.P015L031O01",
+      "I.S1.supporting-result.P015L037O01"
+    ],
+    "coverage_notes": "Domain, default letter convention, identity/nonidentity alternatives and logical equality laws all accounted for. The transitivity statement continues on PDF 16."
+  },
+  {
+    "pdf_page": 16,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "e7e3089ae882ef46e2d22a1682142a3abc283574e012ea3417b8a491b36d83cc",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "I.S1.convention.P016L005O01",
+      "I.S1.convention.P016L023O01",
+      "I.S1.supporting-result.P015L037O01",
+      "I.S1.supporting-result.P016L010O01",
+      "I.S1.supporting-result.P016L029O01",
+      "I.S1.supporting-result.P016L050O01",
+      "axiom-1",
+      "axiom-2",
+      "axiom-3",
+      "axiom-4",
+      "axiom-5"
+    ],
+    "coverage_notes": "Five Peano axioms, equality-chain consequences, parentheses convention, successor congruence and absent-or-unique predecessor assertion accounted for. The induction axiom binds an arbitrary set; it does not define a further particular set. Nonemptiness is witnessed by axiom_1."
+  },
+  {
+    "pdf_page": 17,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "b34f59ddddb4789b2f61182da81116a6c6496a9fe40d9cdc51b9539285e33314",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "I.S2.definition.P017L024O01",
+      "I.S2.definition.P017L049O01",
+      "axiom-3",
+      "theorem-1",
+      "theorem-2",
+      "theorem-3"
+    ],
+    "coverage_notes": "Theorems 1-3 and both explicitly defined induction sets inventoried. The parenthetical assertion that a successor differs from one is axiom_3. The proof of Theorem 3 continues on PDF 18."
+  },
+  {
+    "pdf_page": 18,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "df6acf0c87ed3ccf49c803a8c080b7f28a5658905339cbc31ca289b6a9c0d18b",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "I.S2.definition.P017L049O01",
+      "I.S2.definition.P018L042O01",
+      "I.S2.supporting-result.P018L025O01",
+      "definition-1",
+      "theorem-3",
+      "theorem-4"
+    ],
+    "coverage_notes": "Continuation of Theorem 3 and joint Theorem 4/Definition 1 reviewed. Sum/addition terminology is part of Definition 1. Part A candidate functions are arbitrary quantified functions satisfying the recursion premises; its defined agreement set and fixed-argument uniqueness assertion have separate records."
+  },
+  {
+    "pdf_page": 19,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "7331a7d7286bca77c757da5d2e8e4e5382d9d80b5d0b8d4cdfac935cc0382203",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "I.S2.definition.P019L017O01",
+      "I.S2.definition.P019L024O01",
+      "I.S2.definition.P019L034O01",
+      "I.S2.definition.P019L047O01",
+      "I.S2.supporting-result.P019L026O01",
+      "I.S2.supporting-result.P019L035O01",
+      "I.S2.supporting-result.P019L043O01",
+      "definition-1",
+      "theorem-4",
+      "theorem-5"
+    ],
+    "coverage_notes": "Part B existence set, base and successor candidate functions, their recursion verifications, and existence conclusion separately inventoried. Theorem 5 and its induction set accounted for. Proof equations are derivation steps of these results, not additional unnumbered definitions."
+  },
+  {
+    "pdf_page": 20,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "37d63132f0f2ec40d11aa152c3937087dab9d02239f528ae576e786c78859919",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "I.S2.definition.P020L008O01",
+      "I.S2.definition.P020L038O01",
+      "I.S2.supporting-result.P020L014O01",
+      "I.S2.supporting-result.P020L028O01",
+      "theorem-6",
+      "theorem-7",
+      "theorem-8"
+    ],
+    "coverage_notes": "Theorems 6-8 reviewed, including induction sets in Theorems 6 and 7 and the two left-recursion equations used in Theorem 6. Theorem 8 proof begins on the following page."
+  },
+  {
+    "pdf_page": 21,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "8b8ad831ef37ad1192ba894e6aea7cc6e49bab3a2cafd2cc4fd849fede1348d5",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "I.S2.definition.P021L007O01",
+      "I.S2.definition.P021L048O01",
+      "theorem-8",
+      "theorem-9"
+    ],
+    "coverage_notes": "Theorem 8 induction set and Theorem 9 trichotomy induction set inventoried. The numbered theorem includes uniqueness of differences and mutual exclusion of all three cases. Bound witnesses u and v denote arbitrary witnesses in the cases, not extra operations."
+  },
+  {
+    "pdf_page": 22,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "ce05c1f939b6c3bcf60efa543bc2e612d7c20ff975a6a3de5861dec2072b9543",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "I.S2.definition.P021L048O01",
+      "theorem-3",
+      "theorem-9"
+    ],
+    "coverage_notes": "Continuation of the three-case induction proof of Theorem 9. The case split on u=1 and its predecessor witness uses Theorem 3; no additional definitions or standalone assertions occur. Source conclusion is covered by the full exclusive trichotomy statement."
+  }
+]

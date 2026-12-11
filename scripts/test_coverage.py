@@ -68,6 +68,27 @@ class InventoryTests(unittest.TestCase):
         row["lean_file"] = "MissingImplementation.lean"
         self.assertTrue(any("file missing" in e for e in coverage.check_sources(coverage.ROOT, [row])))
 
+    def test_complete_page_requires_evidence(self):
+        page = self.manifest["pages"][14]
+        page["unnumbered_review"] = "complete"
+        page.pop("audit", None)
+        self.assertTrue(any("lacks audit evidence" in e for e in coverage.completion_errors(self.manifest, True)))
+
+    def test_stale_page_text_invalidates_review(self):
+        self.manifest["pages"][14]["librarian_text_sha256"] = "0" * 64
+        self.assertTrue(any("text hash mismatch" in e for e in coverage.validate_manifest(self.manifest)))
+
+    def test_new_source_item_invalidates_old_page_review(self):
+        row = copy.deepcopy(self.manifest["items"][0])
+        row["id"] = "NewUnreviewedItem"
+        row["source"]["pdf_page"] = 15
+        self.manifest["items"].append(row)
+        self.assertTrue(any("page audit omits source items" in e for e in coverage.validate_manifest(self.manifest)))
+
+    def test_deleted_page_cannot_pass_completion(self):
+        del self.manifest["pages"][14]
+        self.assertTrue(any("PDF pages 1 through 150" in e for e in coverage.completion_errors(self.manifest, True)))
+
     def test_nested_comments_do_not_hide_following_placeholder(self):
         code = coverage.lean_code('/- sorry /- admit -/ -/ theorem x : True := by sorry')
         self.assertEqual(code.count("sorry"), 1)

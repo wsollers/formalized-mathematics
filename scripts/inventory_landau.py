@@ -92,24 +92,43 @@ def main():
     scope = json.loads(scope_path.read_text(encoding="utf-8")) if scope_path.exists() else {}
     issues_path = DEST / "source_issues.json"
     issues = json.loads(issues_path.read_text(encoding="utf-8")) if issues_path.exists() else []
+    page_reviews_path = DEST / "page_reviews.json"
+    page_reviews = json.loads(page_reviews_path.read_text(encoding="utf-8")) if page_reviews_path.exists() else []
+    by_page = {r["pdf_page"]: r for r in page_reviews}
+    if len(by_page) != len(page_reviews):
+        raise ValueError("Duplicate page reviews")
+    page_records = []
+    for p in pages:
+        pdf = p["pdf_page"]
+        record = {"pdf_page": pdf, "printed_page": p["printed_page"],
+                  "librarian_text_sha256": hashlib.sha256(p["text"].encode()).hexdigest(),
+                  "unnumbered_review": "out-of-scope" if pdf in scope.get("excluded_pdf_pages", [])
+                      else "pending"}
+        if pdf in by_page:
+            record["audit"] = by_page[pdf]
+            record["unnumbered_review"] = "complete"
+        page_records.append(record)
     manifest = {
         "schema_version": 1, "source_id": "SRC-000372",
         "source_sha256": source["book"]["sha256"], "pdf_pages": 150,
         "numbered_heading_inventory_complete": True,
-        "full_source_inventory_complete": False,
-        "note": "Heading locations are not mathematical review or proof verification. Unnumbered inventory remains open.",
+        "full_source_inventory_complete": all(p["unnumbered_review"] != "pending" for p in page_records)
+            and all(i.get("status") == "resolved" for i in issues),
+        "note": "Heading locations are not mathematical review or proof verification. Page audits record explicit review of unnumbered material, including proof-local definitions.",
         "items": rows,
         "supporting_declarations": supporting,
         "scope": scope,
         "source_issues": issues,
-        "pages": [{"pdf_page": p["pdf_page"], "printed_page": p["printed_page"],
-                   "librarian_text_sha256": hashlib.sha256(p["text"].encode()).hexdigest(),
-                   "unnumbered_review": "out-of-scope" if p["pdf_page"] in scope.get("excluded_pdf_pages", [])
-                       else "pending"} for p in pages],
+        "pages": page_records,
     }
+    from check_coverage import page_review_errors
+    errors = page_review_errors(manifest)
+    if errors:
+        raise ValueError(errors)
     DEST.mkdir(parents=True, exist_ok=True)
     (DEST / "manifest.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
-    print(f"Located {len(counts)} numbered headings; full source inventory remains incomplete.")
+    reviewed = sum(p["unnumbered_review"] == "complete" for p in page_records)
+    print(f"Located {len(counts)} numbered headings; {reviewed} main-text pages audited.")
 
 
 if __name__ == "__main__":
