@@ -12664,7 +12664,7 @@
         "printed_page": "10",
         "line_start": 24
       },
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
       "summary": "There are five order-isomorphism types of three-element partial orders, as in Figure 4.",
       "dependencies": [
@@ -12672,7 +12672,7 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeElementPartialOrders",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ThreeElementPartialOrders",
-      "lean_file": null
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean"
     },
     {
       "id": "1.3.definition.P024L026O01",
@@ -13696,6 +13696,123 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean",
       "status": "verified",
       "purpose": "The two-element natural chain is not order-isomorphic to the two-element equality order.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.ThreeTable",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ThreeTable",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Six Boolean off-diagonal comparisons encode an arbitrary three-point reflexive relation.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeRelation",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeRelation",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Interpret a comparison table on Fin 3 with reflexive diagonal.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeRelationDecidable",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeRelationDecidable",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Decidability of the finite table relation for kernel enumeration.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeTableValid",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeTableValid",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Reflexivity, antisymmetry and transitivity of a finite comparison table.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeTableValidDecidable",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeTableValidDecidable",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Decidability of the finite order axioms.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeCanonicalTable",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeCanonicalTable",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "The five tables matching Figure 4 from left to right.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeMap",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeMap",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Encode all functions on three points by their three values.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeCanonicalValid",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeCanonicalValid",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Kernel verification that all five representatives satisfy the order axioms.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeCanonicalOrder",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeCanonicalOrder",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "The five concrete partial-order representatives on Fin 3.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeTableClassification",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeTableClassification",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Kernel enumeration of all 64 comparison tables and all 27 candidate bijections proves exhaustion.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeTableDistinct",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeTableDistinct",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Kernel enumeration proves injective order embeddings between representatives force their indices equal.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeOrderClassification",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeOrderClassification",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Encode an arbitrary order on Fin 3 as a Boolean table and recover an order isomorphism.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.threeCanonicalOrdersDistinct",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeCanonicalOrdersDistinct",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
+      "status": "verified",
+      "purpose": "Every isomorphism between the canonical three-point orders forces their indices equal.",
       "dependencies": []
     }
   ],

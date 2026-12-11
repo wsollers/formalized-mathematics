@@ -81,8 +81,14 @@ comparison yields an explicit bijection from `Fin n` that preserves and reflects
 the order. The empty chain is included; labels 0,...,n-1 correspond to the book's
 1,...,n by adding one. The two-element classification assumes two distinct elements exhaust the
 carrier, constructs an order isomorphism to the natural or equality order on
-`Fin 2`, and proves these representatives are not isomorphic. Larger finite
-classifications remain unimplemented.
+`Fin 2`, and proves these representatives are not isomorphic. The three-element classification uses six Boolean off-diagonal comparisons
+and a reflexive diagonal. Kernel-checked `decide` enumerates all 64 tables
+and the 27 functions on three points, proving exhaustion by the five orders
+in Figure 4 and pairwise non-isomorphism. An arbitrary partial order on `Fin 3`
+is encoded using classical decidability; the final theorem transports the
+result along an exhaustive bijection to any universe-polymorphic carrier.
+No order axioms or classification assertions are assumed in that encoding.
+Four-element poset and five-element lattice classifications remain open.
 
 Figure 6 is represented on `Fin 4`: 0 and 1 are the lower points, 2 and 3 the
 upper points. Its order axioms and lack of a least upper bound are proved with

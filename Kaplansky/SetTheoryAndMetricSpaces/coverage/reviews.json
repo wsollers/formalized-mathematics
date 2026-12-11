@@ -1332,7 +1332,7 @@
   },
   "1.3.example.P024L024O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "There are five order-isomorphism types of three-element partial orders, as in Figure 4.",
     "dependencies": [
@@ -1340,7 +1340,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeElementPartialOrders",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ThreeElementPartialOrders",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean"
   },
   "1.3.definition.P024L026O01": {
     "kind": "definition",

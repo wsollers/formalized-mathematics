@@ -8,7 +8,7 @@ following the user-authorized incremental workflow.
 
 All **70 source entries** are inventoried, including 16 exercises, defining
 order properties, examples, representation claims and explicit domain corrections.
-**51 are verified; 19 remain inventoried but unproved.**
+**52 are verified; 18 remain inventoried but unproved.**
 
 Verified work includes:
 
@@ -25,6 +25,9 @@ Verified work includes:
   proved by sorting an exhaustive duplicate-free enumeration, including n=0.
 - Exactly two two-element order types: explicit isomorphisms to the chain
   or antichain, together with proof that the representatives are distinct.
+- Exactly five three-element order types, matching Figure 4: antichain, one
+  edge, one minimum, one maximum and chain. Exhaustion and pairwise distinction
+  are kernel-checked and transported to any carrier with exactly three elements.
 - Exercises **1, 5, 6, 9, 10, 11, 12 and 13**: strict-order construction,
   powerset-chain characterization, chain distributivity, unique complements,
   completeness from suprema, conditional infima, the lower-segment criterion,
@@ -32,12 +35,13 @@ Verified work includes:
 
 The first coherent increment was committed as `694c448` (audit and partial
 orders); `5ab8389` adds lattice constructions and further proofs. `f28ef42` proves the
-order type of every finite chain; the current increment classifies two-element orders.
+order type of every finite chain; `32adc5c` classifies two-element
+orders. The current increment proves the five three-element order types.
 
 ## Overall coverage
 
-- **110 verified source entries, 35 helpers; 255 constants checked with aliases.**
-- Manifest: 669 entries, of which 110 are verified, 44 inventoried and 515 located.
+- **111 verified source entries, 48 helpers; 270 constants checked with aliases.**
+- Manifest: 669 entries, of which 111 are verified, 43 inventoried and 515 located.
 - Thirteen pages (PDF 15-27) completely audited; PDF 28 through line 36 audited.
 - Numbered book theorem coverage remains **0/79**. The opening material uses
   unnumbered claims, local equation labels and exercises.
@@ -45,8 +49,7 @@ order type of every finite chain; the current increment classifies two-element o
 
 ## Remaining work
 
-Section 1.3 still needs Exercises 2-4, 7-8 and 14-16; three- and four-element
-poset classifications; real, extended-real and rational examples; Boolean
+Section 1.3 still needs Exercises 2-4, 7-8 and 14-16; four-element poset classification; real, extended-real and rational examples; Boolean
 representation theorems and the infinite finite-width extension. These entries
 are tracked explicitly and are not counted as verified.
 
@@ -58,12 +61,12 @@ issues; statement resolution does not count as a proof.
 ## Validation
 
 - Kaplansky target build and declaration/alias/transitive-axiom audit passed
-  for all 145 source and supporting declarations (255 constants with aliases).
+  for all 159 source and supporting declarations (270 constants with aliases).
 - All nine Kaplansky and 13 shared/Landau checker regression tests passed.
 - Source dependency graph has no cycles.
 - No proof placeholders or custom axioms. Only standard propext, Quot.sound
   and Classical.choice occur, as explained in REPRESENTATION.md.
-- Full-book acceptance must fail: 559 source entries are not verified, the
+- Full-book acceptance must fail: 558 source entries are not verified, the
   whole-book page audit is unfinished, and prose candidates remain unclassified.
 - Concurrent edits to other books are excluded from these commits and from
   the Kaplansky audit; no whole-repository verification is claimed.
