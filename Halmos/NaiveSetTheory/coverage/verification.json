@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 893,
-  "checked_constants_including_aliases": 1619,
+  "checked_declarations": 946,
+  "checked_constants_including_aliases": 1713,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -1096,6 +1096,98 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section22.TwoMapsComplementPartition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.prose_candidate_P098L020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.InfiniteIffDominatesOmega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.prose_candidate_P098L021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.FiniteIffStrictlyBelowOmega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.prose_candidate_P099L028": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section23.CountableIffCountableSurjectiveSource": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section23.prose_candidate_P099L033": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.EvenNaturalsCountablyInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.prose_candidate_P099L035": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section23.OddNatural": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section23.prose_candidate_P099L041": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.FinitePartitionOmegaIntoInfiniteSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.exercise_P100L059": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.FiniteSubsetsOfCountableSetCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.prose_candidate_P100L060": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.CountableSubsetsTestWellOrdering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P101L007": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.CantorsTheorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.prose_candidate_P101L025": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.SetStrictlyBelowBinaryFunctionSet": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -4362,6 +4454,222 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section23.definition_P098L006": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.StrictlyDominatedBy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P098L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.DominatedByFiniteIsFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P098L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.StrictDominationMixedTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P099L010O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.CountableFiniteOrCountablyInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P099L017": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section23.SurjectiveOmegaImageCountable": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section23.exercise_P099L024": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.LeastPreimageSectionWithoutChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P099L030": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.NonemptyCountableIffInfiniteCountableSurjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P099L035O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.OddNaturalsCountablyInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P099L037": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.ParityEnumerationsCombine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P099L038": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.BinaryUnionOfCountableSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P099L039": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.FiniteUnionOfCountableSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P100L042": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.DiagonalRowsPartitionOmega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.definition_P100L043": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section23.DyadicValuationPartition": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P100L046": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.DyadicClassesPartitionOmega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P100L047": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.CountableSequenceUnionCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P100L051": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.CountableUnionOfCountableSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P100L054": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.ProductAsUnionOfSlices": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P100L056": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.CountableProductSlice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P100L052": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.ProductOfTwoCountableSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P101L014": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.SingletonInjectionIntoPowerSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P101L027O02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.PowerSetOmegaUncountable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P101L028": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.BinarySequencesUncountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.theorem_P101L030": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.OrdinalTwoPowerOmegaCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -5014,6 +5322,45 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section23.StrictDominationBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.StrictDominationEquivalenceBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.OddNaturalBridge": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section23.TriangularRecurrence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.TriangularStrictMono": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.DiagonalArrayInjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.DiagonalArraySurjective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.DyadicExponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section23.DyadicPartitionRecurrence": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
     "Halmos.NaiveSetTheory.Section01.PureSets": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
@@ -5160,6 +5507,10 @@
     "Halmos.NaiveSetTheory.Section18.EvenNatural": [],
     "Halmos.NaiveSetTheory.Section22.prose_candidate_P095L038": [],
     "Halmos.NaiveSetTheory.Section22.DominationReflexive": [],
+    "Halmos.NaiveSetTheory.Section23.prose_candidate_P099L009": [],
+    "Halmos.NaiveSetTheory.Section23.CountableSet": [],
+    "Halmos.NaiveSetTheory.Section23.prose_candidate_P101L020": [],
+    "Halmos.NaiveSetTheory.Section23.CantorDiagonalNotInRange": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -5500,6 +5851,18 @@
     "Halmos.NaiveSetTheory.Section22.AlternatingDescendants": [],
     "Halmos.NaiveSetTheory.Section22.definition_P096L033": [],
     "Halmos.NaiveSetTheory.Section22.ParentlessElements": [],
+    "Halmos.NaiveSetTheory.Section23.definition_P099L010": [],
+    "Halmos.NaiveSetTheory.Section23.CountablyInfiniteSet": [],
+    "Halmos.NaiveSetTheory.Section23.theorem_P099L014": [],
+    "Halmos.NaiveSetTheory.Section23.SubsetOfOmegaCountable": [],
+    "Halmos.NaiveSetTheory.Section23.theorem_P099L015": [],
+    "Halmos.NaiveSetTheory.Section23.SubsetOfCountableCountable": [],
+    "Halmos.NaiveSetTheory.Section23.definition_P100L011": [],
+    "Halmos.NaiveSetTheory.Section23.DiagonalNaturalArray": [],
+    "Halmos.NaiveSetTheory.Section23.definition_P101L018": [],
+    "Halmos.NaiveSetTheory.Section23.CantorDiagonalSubset": [],
+    "Halmos.NaiveSetTheory.Section23.definition_P101L027": [],
+    "Halmos.NaiveSetTheory.Section23.UncountableSet": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": [],
     "Halmos.NaiveSetTheory.Section09.FamilyUnionBridge": [],
@@ -5523,7 +5886,10 @@
     "Halmos.NaiveSetTheory.Section21.FamilySumOrderBridge": [],
     "Halmos.NaiveSetTheory.Section21.TaggingBijOn": [],
     "Halmos.NaiveSetTheory.Section22.RootOrbit": [],
-    "Halmos.NaiveSetTheory.Section22.ZeroLastEquiv": []
+    "Halmos.NaiveSetTheory.Section22.ZeroLastEquiv": [],
+    "Halmos.NaiveSetTheory.Section23.UncountabilityBridge": [],
+    "Halmos.NaiveSetTheory.Section23.CountabilityDominationBridge": [],
+    "Halmos.NaiveSetTheory.Section23.TriangularNumber": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
@@ -5582,9 +5948,12 @@
     "Halmos/NaiveSetTheory/Section22/Ancestry.lean": "7ceb2b0cd8714bdb8e3bbcbb81e2ffcd759168c1f48a2b30449eb2b79ee933cb",
     "Halmos/NaiveSetTheory/Section22/Comparisons.lean": "352a8ec3c027a1bd04834aa625e4bc1a06dbfa4668a14ee289437fc20333b272",
     "Halmos/NaiveSetTheory/Section22/Domination.lean": "fb8e5c74ca0d64ce8af37176bc41dfc76696ef0816b9be3c1a3e0a2a557d4382",
-    "Halmos/NaiveSetTheory.lean": "7a30ca0561d69dd34c10d56b3155328691be6f98a48ec86391c65cb2896b2188",
+    "Halmos/NaiveSetTheory/Section23/Cantor.lean": "531773de087e4ff489a9e36e7b4972d6ea85f39a44378c1836792cc4721d613d",
+    "Halmos/NaiveSetTheory/Section23/Countability.lean": "bf098bc1f022d05d7f9a82992fd36afe8b649270cc72be7c1a12dc194281f80a",
+    "Halmos/NaiveSetTheory/Section23/Partitions.lean": "c441a31c529687d618b48539afb142d4705c37e3fb30e32f437eb01663bf63e1",
+    "Halmos/NaiveSetTheory.lean": "dcecab8d1dfe6616f830cccc9172995fa4ae68c380c3af705c89e2c338536efa",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "fef7493ef04adf95a984e46ceb0fe1c157bfa64abde083005c204931dae9ebba"
+  "manifest_sha256": "c5c0a4d37166c31c1b0ac084c8e7e2f049070a581a386048b018482a3da56569"
 }

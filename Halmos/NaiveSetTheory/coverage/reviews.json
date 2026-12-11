@@ -11195,9 +11195,12 @@
       "S22.theorem.P096L014",
       "S13.prose-candidate.P060L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal; LT.lt",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P098L013": {
     "kind": "theorem",
@@ -11209,9 +11212,12 @@
       "S13.prose-candidate.P061L024",
       "S13.prose-candidate.P060L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Finite.of_injective",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.prose-candidate.P098L020": {
     "kind": "theorem",
@@ -11224,9 +11230,12 @@
       "S23.theorem.P098L013",
       "S13.exercise.P061L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Infinite.natEmbedding; Infinite.of_injective",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P098L023": {
     "kind": "theorem",
@@ -11237,9 +11246,12 @@
       "S22.theorem.P096L008",
       "S22.theorem.P096L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.prose-candidate.P098L021": {
     "kind": "theorem",
@@ -11252,9 +11264,12 @@
       "S22.definition.P095L025",
       "S23.definition.P098L006"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.prose-candidate.P099L009": {
     "kind": "definition",
@@ -11264,9 +11279,12 @@
       "S22.definition.P095L025",
       "S11.definition.P052L034O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Countable",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.definition.P099L010": {
     "kind": "definition",
@@ -11276,9 +11294,12 @@
       "S13.prose-candidate.P060L025",
       "S11.definition.P052L034O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Equiv",
+    "representation_note": "Aliases nonempty Mathlib equivalences with natural numbers, the source notion of countably infinite."
   },
   "S23.theorem.P099L010O02": {
     "kind": "theorem",
@@ -11290,9 +11311,12 @@
       "S23.prose-candidate.P098L021",
       "S22.theorem.P096L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "finite_or_infinite; nonempty_equiv_of_countable",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P099L014": {
     "kind": "theorem",
@@ -11303,9 +11327,12 @@
       "S22.definition.P095L025",
       "S08.prose-candidate.P039L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.to_countable",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P099L015": {
     "kind": "theorem",
@@ -11316,9 +11343,12 @@
       "S22.theorem.P096L008",
       "S08.prose-candidate.P039L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Countable.mono",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P099L017": {
     "kind": "theorem",
@@ -11331,9 +11361,12 @@
       "S13.exercise.P060L022O02",
       "S10.definition.P046L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.Surjective.countable",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.exercise.P099L024": {
     "kind": "exercise",
@@ -11346,9 +11379,12 @@
       "S08.prose-candidate.P039L012",
       "S08.definition.P040L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Defines the least fiber using Nat.find, proves the leastness and section laws, and specifies its graph as a typed set of pairs; this is not a metatheorem about choice-free derivability."
   },
   "S23.prose-candidate.P099L028": {
     "kind": "theorem",
@@ -11361,9 +11397,12 @@
       "S08.prose-candidate.P039L034",
       "S10.definition.P048L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P099L030": {
     "kind": "theorem",
@@ -11375,9 +11414,12 @@
       "S23.theorem.P099L017",
       "S10.definition.P048L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Retains Nonempty X; the specified countably infinite source is represented by an equivalence with natural numbers."
   },
   "S23.prose-candidate.P099L033": {
     "kind": "theorem",
@@ -11387,9 +11429,12 @@
       "S18.theorem.P080L025",
       "S23.definition.P099L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.prose-candidate.P099L035": {
     "kind": "definition",
@@ -11401,9 +11446,12 @@
       "S08.definition.P040L046",
       "S08.definition.P040L044"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Odd",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P099L035O02": {
     "kind": "theorem",
@@ -11415,9 +11463,12 @@
       "S12.theorem.P054L024",
       "S13.prose-candidate.P060L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P099L037": {
     "kind": "theorem",
@@ -11430,9 +11481,12 @@
       "S08.notation.P038L024",
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Retains nonemptiness for both parity enumerations; the following union theorem handles empty summands."
   },
   "S23.theorem.P099L038": {
     "kind": "theorem",
@@ -11443,9 +11497,12 @@
       "S23.theorem.P099L017",
       "S23.prose-candidate.P099L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Countable.union",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P099L039": {
     "kind": "theorem",
@@ -11458,9 +11515,12 @@
       "S04.theorem.P021L023",
       "S23.prose-candidate.P099L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Countable.sUnion",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.prose-candidate.P099L041": {
     "kind": "theorem",
@@ -11473,9 +11533,12 @@
       "S09.definition.P042L017",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses residue classes indexed by Fin n with the essential hypothesis n nonzero."
   },
   "S23.definition.P100L011": {
     "kind": "definition",
@@ -11486,9 +11549,12 @@
       "S12.theorem.P056L024",
       "S11.prose-candidate.P052L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib Nat.choose for triangular numbers; TriangularRecurrence proves the displayed array recurrence."
   },
   "S23.theorem.P100L042": {
     "kind": "theorem",
@@ -11501,9 +11567,12 @@
       "S13.definition.P061L010O02",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.definition.P100L043": {
     "kind": "definition",
@@ -11517,9 +11586,12 @@
       "S02.axiom.P014L013",
       "S12.theorem.P056L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Source-specific dyadic classes include zero only in class zero; DyadicPartitionRecurrence proves the book recursion."
   },
   "S23.theorem.P100L046": {
     "kind": "theorem",
@@ -11532,9 +11604,12 @@
       "S09.definition.P042L017",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P100L047": {
     "kind": "theorem",
@@ -11548,9 +11623,12 @@
       "S09.definition.P042L017",
       "S13.exercise.P060L022O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.countable_iUnion",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P100L051": {
     "kind": "theorem",
@@ -11563,9 +11641,12 @@
       "S04.prose-candidate.P020L024",
       "S23.prose-candidate.P099L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Countable.sUnion",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P100L054": {
     "kind": "theorem",
@@ -11576,9 +11657,12 @@
       "S09.definition.P042L017",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P100L056": {
     "kind": "theorem",
@@ -11591,9 +11675,12 @@
       "S06.prose-candidate.P032L012",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Countable.prod",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P100L052": {
     "kind": "theorem",
@@ -11606,9 +11693,12 @@
       "S23.prose-candidate.P099L009",
       "S23.theorem.P100L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Countable.prod",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.exercise.P100L059": {
     "kind": "exercise",
@@ -11621,9 +11711,12 @@
       "S13.prose-candidate.P058L008",
       "S13.prose-candidate.P061L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.countable_setOf_finite_subset",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.prose-candidate.P100L060": {
     "kind": "exercise",
@@ -11637,9 +11730,12 @@
       "S12.theorem.P056L024",
       "S23.theorem.P099L017"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Retains a linear order. A descending sequence would have countable range and contradict that range being well founded."
   },
   "S23.theorem.P101L014": {
     "kind": "theorem",
@@ -11651,9 +11747,12 @@
       "S08.definition.P040L032",
       "S22.definition.P095L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.singleton_injective",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.definition.P101L018": {
     "kind": "definition",
@@ -11665,9 +11764,12 @@
       "S08.notation.P038L010",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.prose-candidate.P101L020": {
     "kind": "theorem",
@@ -11677,9 +11779,12 @@
       "S23.definition.P101L018",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P101L007": {
     "kind": "theorem",
@@ -11691,9 +11796,12 @@
       "S22.theorem.P096L014",
       "S23.definition.P098L006"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.prose-candidate.P101L025": {
     "kind": "theorem",
@@ -11705,9 +11813,12 @@
       "S08.definition.P038L020",
       "S23.definition.P098L006"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.definition.P101L027": {
     "kind": "definition",
@@ -11716,9 +11827,12 @@
     "dependencies": [
       "S23.prose-candidate.P099L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Uncountable",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P101L027O02": {
     "kind": "theorem",
@@ -11730,9 +11844,12 @@
       "S23.definition.P101L027",
       "S23.definition.P098L006"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P101L028": {
     "kind": "theorem",
@@ -11745,9 +11862,12 @@
       "S08.definition.P038L020",
       "S11.definition.P053L015"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S23.theorem.P101L030": {
     "kind": "theorem",
@@ -11758,9 +11878,12 @@
       "S23.definition.P099L010",
       "S22.prose-candidate.P095L038"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.natCast_opow_omega0; Cardinal.mk_toType; Cardinal.lift_mk_eq'",
+    "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
   },
   "S25.theorem.P107L008": {
     "kind": "theorem",

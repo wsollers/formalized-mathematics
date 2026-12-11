@@ -5619,10 +5619,13 @@
         "S23.theorem.P098L013",
         "S13.exercise.P061L011"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A set X is infinite iff Omega is dominated by X. The forward direction uses choice via InfiniteHasOmegaSubset; the reverse follows from finite-subset closure and Omega's infinitude."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "A set X is infinite iff Omega is dominated by X. The forward direction uses choice via InfiniteHasOmegaSubset; the reverse follows from finite-subset closure and Omega's infinitude.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Infinite.natEmbedding; Infinite.of_injective",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.prose-candidate.P098L021",
@@ -5646,10 +5649,13 @@
         "S22.definition.P095L025",
         "S23.definition.P098L006"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "X is finite iff X is strictly dominated by Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "X is finite iff X is strictly dominated by Omega.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.prose-candidate.P099L009",
@@ -5670,10 +5676,13 @@
         "S22.definition.P095L025",
         "S11.definition.P052L034O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A set is countable or denumerable in this source iff it is dominated by Omega. Includes finite and empty sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "A set is countable or denumerable in this source iff it is dominated by Omega. Includes finite and empty sets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Countable",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.prose-candidate.P099L028",
@@ -5697,10 +5706,13 @@
         "S08.prose-candidate.P039L034",
         "S10.definition.P048L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "X is countable iff there exists some countable D and a surjection D to X; empty X is witnessed by empty D."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "X is countable iff there exists some countable D and a surjection D to X; empty X is witnessed by empty D.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.prose-candidate.P099L033",
@@ -5721,10 +5733,13 @@
         "S18.theorem.P080L025",
         "S23.definition.P099L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Doubling is a bijection Omega to the even naturals, so they are countably infinite."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "Doubling is a bijection Omega to the even naturals, so they are countably infinite.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.prose-candidate.P099L035",
@@ -5747,10 +5762,13 @@
         "S08.definition.P040L046",
         "S08.definition.P040L044"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A natural m is odd iff m=2*n+1 for some natural n."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "A natural m is odd iff m=2*n+1 for some natural n.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Odd",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.prose-candidate.P099L041",
@@ -5774,10 +5792,13 @@
         "S09.definition.P042L017",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every nonzero natural n there is a pairwise disjoint family of n infinite subsets of Omega whose union is Omega; residue classes give witnesses. The nonzero n condition is essential."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "summary": "For every nonzero natural n there is a pairwise disjoint family of n infinite subsets of Omega whose union is Omega; residue classes give witnesses. The nonzero n condition is essential.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses residue classes indexed by Fin n with the essential hypothesis n nonzero."
     },
     {
       "id": "S23.exercise.P100L059",
@@ -5801,10 +5822,13 @@
         "S13.prose-candidate.P058L008",
         "S13.prose-candidate.P061L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The set of finite subsets of a countable set is countable. A fixed injection into Omega permits a choice-free encoding by finite binary sums or sorted finite lists."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "The set of finite subsets of a countable set is countable. A fixed injection into Omega permits a choice-free encoding by finite binary sums or sorted finite lists.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.countable_setOf_finite_subset",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.prose-candidate.P100L060",
@@ -5829,10 +5853,13 @@
         "S12.theorem.P056L024",
         "S23.theorem.P099L017"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If every countable subset of a totally ordered X is well ordered in its inherited order, then X is well ordered. From a nonempty subset with no least point, choice plus recursion constructs a descending Omega-sequence; totality is essential."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "If every countable subset of a totally ordered X is well ordered in its inherited order, then X is well ordered. From a nonempty subset with no least point, choice plus recursion constructs a descending Omega-sequence; totality is essential.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Retains a linear order. A descending sequence would have countable range and contradict that range being well founded."
     },
     {
       "id": "S23.theorem.P101L007",
@@ -5855,10 +5882,13 @@
         "S22.theorem.P096L014",
         "S23.definition.P098L006"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set X is strictly dominated by PowerSet(X). Combine the singleton injection and the diagonal non-surjection result with Schroder-Bernstein; no Choice is needed."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "Every set X is strictly dominated by PowerSet(X). Combine the singleton injection and the diagonal non-surjection result with Schroder-Bernstein; no Choice is needed.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.prose-candidate.P101L020",
@@ -5879,10 +5909,13 @@
         "S23.definition.P101L018",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "No a in X satisfies f(a)=D: a in D iff a not in f(a) yields contradiction. Thus no function X to PowerSet(X) is onto, without an injectivity hypothesis."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "No a in X satisfies f(a)=D: a in D iff a not in f(a) yields contradiction. Thus no function X to PowerSet(X) is onto, without an injectivity hypothesis.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.prose-candidate.P101L025",
@@ -5905,10 +5938,13 @@
         "S08.definition.P038L020",
         "S23.definition.P098L006"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set X is strictly dominated by the set of functions from X to 2, using characteristic functions to identify that function set with PowerSet(X)."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "Every set X is strictly dominated by the set of functions from X to 2, using characteristic functions to identify that function set with PowerSet(X).",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S24.prose-candidate.P102L024",
@@ -21097,10 +21133,13 @@
         "S22.theorem.P096L014",
         "S13.prose-candidate.P060L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "X is strictly dominated by Y iff X is dominated by Y and Y is not dominated by X; equivalently domination without equinumerosity by Schroder-Bernstein."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "X is strictly dominated by Y iff X is dominated by Y and Y is not dominated by X; equivalently domination without equinumerosity by Schroder-Bernstein.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal; LT.lt",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P098L013",
@@ -21123,10 +21162,13 @@
         "S13.prose-candidate.P061L024",
         "S13.prose-candidate.P060L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If X is dominated by finite Y, then X is finite."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "If X is dominated by finite Y, then X is finite.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Finite.of_injective",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P098L023",
@@ -21148,10 +21190,13 @@
         "S22.theorem.P096L008",
         "S22.theorem.P096L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If X is dominated by Y and Y by Z, and either comparison is strict, then X is strictly dominated by Z."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "If X is dominated by Y and Y by Z, and either comparison is strict, then X is strictly dominated by Z.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.definition.P099L010",
@@ -21172,10 +21217,13 @@
         "S13.prose-candidate.P060L025",
         "S11.definition.P052L034O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A set is countably infinite iff it is equinumerous with Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "A set is countably infinite iff it is equinumerous with Omega.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Equiv",
+      "representation_note": "Aliases nonempty Mathlib equivalences with natural numbers, the source notion of countably infinite."
     },
     {
       "id": "S23.theorem.P099L010O02",
@@ -21198,10 +21246,13 @@
         "S23.prose-candidate.P098L021",
         "S22.theorem.P096L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A countable set is either finite or countably infinite."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "A countable set is either finite or countably infinite.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "finite_or_infinite; nonempty_equiv_of_countable",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P099L014",
@@ -21223,10 +21274,13 @@
         "S22.definition.P095L025",
         "S08.prose-candidate.P039L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every subset of Omega is countable, including empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "Every subset of Omega is countable, including empty.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.to_countable",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P099L015",
@@ -21248,10 +21302,13 @@
         "S22.theorem.P096L008",
         "S08.prose-candidate.P039L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every subset of a countable set is countable."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "Every subset of a countable set is countable.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Countable.mono",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P099L017",
@@ -21275,10 +21332,13 @@
         "S13.exercise.P060L022O02",
         "S10.definition.P046L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If f:Omega onto X, then X is countable. A section of f is an injection X to Omega; it can be chosen canonically by least fibers without Choice."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "If f:Omega onto X, then X is countable. A section of f is an injection X to Omega; it can be chosen canonically by least fibers without Choice.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Function.Surjective.countable",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.exercise.P099L024",
@@ -21302,10 +21362,13 @@
         "S08.prose-candidate.P039L012",
         "S08.definition.P040L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a surjection f:Omega to X, choose g(x) as the least n with f(n)=x. Its graph is specified inside X times Omega, f(g(x))=x, and g is injective. This supplies the explicitly mentioned choice-free alternative."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "For a surjection f:Omega to X, choose g(x) as the least n with f(n)=x. Its graph is specified inside X times Omega, f(g(x))=x, and g is injective. This supplies the explicitly mentioned choice-free alternative.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Defines the least fiber using Nat.find, proves the leastness and section laws, and specifies its graph as a typed set of pairs; this is not a metatheorem about choice-free derivability."
     },
     {
       "id": "S23.theorem.P099L030",
@@ -21328,10 +21391,13 @@
         "S23.theorem.P099L017",
         "S10.definition.P048L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a fixed countably infinite Y and nonempty X, X is countable iff a surjection Y to X exists. Preserve nonempty X; a retraction from Omega onto an injected nonempty subset extends by a fixed element."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "For a fixed countably infinite Y and nonempty X, X is countable iff a surjection Y to X exists. Preserve nonempty X; a retraction from Omega onto an injected nonempty subset extends by a fixed element.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Retains Nonempty X; the specified countably infinite source is represented by an equivalence with natural numbers."
     },
     {
       "id": "S23.theorem.P099L035O02",
@@ -21354,10 +21420,13 @@
         "S12.theorem.P054L024",
         "S13.prose-candidate.P060L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The map n -> 2*n+1 is a bijection from Omega to its odd naturals."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "The map n -> 2*n+1 is a bijection from Omega to its odd naturals.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P099L037",
@@ -21381,10 +21450,13 @@
         "S08.notation.P038L024",
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For nonempty countable X,Y, choose enumerations from even and odd naturals and combine them into a surjection Omega to X union Y. If either summand is empty, handle it separately; the claimed enumerations otherwise need not exist."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "For nonempty countable X,Y, choose enumerations from even and odd naturals and combine them into a surjection Omega to X union Y. If either summand is empty, handle it separately; the claimed enumerations otherwise need not exist.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Retains nonemptiness for both parity enumerations; the following union theorem handles empty summands."
     },
     {
       "id": "S23.theorem.P099L038",
@@ -21406,10 +21478,13 @@
         "S23.theorem.P099L017",
         "S23.prose-candidate.P099L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of two countable sets is countable, including empty summands. Two existential witnesses do not require the choice axiom."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "The union of two countable sets is countable, including empty summands. Two existential witnesses do not require the choice axiom.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Countable.union",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P099L039",
@@ -21433,10 +21508,13 @@
         "S04.theorem.P021L023",
         "S23.prose-candidate.P099L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of a finite set of countable sets is countable, by finite induction including the empty collection."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "summary": "The union of a finite set of countable sets is countable, by finite induction including the empty collection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Countable.sUnion",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.definition.P100L011",
@@ -21458,10 +21536,13 @@
         "S12.theorem.P056L024",
         "S11.prose-candidate.P052L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The displayed array has entry T(i+j)+i in row i,column j, where T(0)=0 and T(n+1)=T(n)+n+1. Thus rows begin 0,1,3,6 and 2,4,7,11. The coordinate formula is a project-explicit rendering of the pictured diagonal enumeration."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "summary": "The displayed array has entry T(i+j)+i in row i,column j, where T(0)=0 and T(n+1)=T(n)+n+1. Thus rows begin 0,1,3,6 and 2,4,7,11. The coordinate formula is a project-explicit rendering of the pictured diagonal enumeration.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib Nat.choose for triangular numbers; TriangularRecurrence proves the displayed array recurrence."
     },
     {
       "id": "S23.theorem.P100L042",
@@ -21485,10 +21566,13 @@
         "S13.definition.P061L010O02",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The diagonal array enumerates each natural exactly once; its rows form a pairwise disjoint Omega-indexed family of infinite subsets whose union is Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "summary": "The diagonal array enumerates each natural exactly once; its rows form a pairwise disjoint Omega-indexed family of infinite subsets whose union is Omega.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.definition.P100L043",
@@ -21513,10 +21597,13 @@
         "S02.axiom.P014L013",
         "S12.theorem.P056L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A0 contains zero and all odd naturals; A1 is the double of its nonzero part; for n>=1 let A(n+1) be the doubles of A(n). Equivalently A(n)={2^n*(2*k+1):k natural} for n>=1."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "summary": "A0 contains zero and all odd naturals; A1 is the double of its nonzero part; for n>=1 let A(n+1) be the doubles of A(n). Equivalently A(n)={2^n*(2*k+1):k natural} for n>=1.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Source-specific dyadic classes include zero only in class zero; DyadicPartitionRecurrence proves the book recursion."
     },
     {
       "id": "S23.theorem.P100L046",
@@ -21540,10 +21627,13 @@
         "S09.definition.P042L017",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The dyadic-valuation sets form an Omega-indexed pairwise disjoint family of infinite subsets with union Omega; zero belongs only to A0."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "summary": "The dyadic-valuation sets form an Omega-indexed pairwise disjoint family of infinite subsets with union Omega; zero belongs only to A0.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P100L047",
@@ -21568,10 +21658,13 @@
         "S09.definition.P042L017",
         "S13.exercise.P060L022O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For an Omega-indexed family of countable sets Xn, its union is countable, using choice to collect injections Xn to Omega. Empty Xn admit empty injections; no surjection from an infinite block to empty is asserted."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "For an Omega-indexed family of countable sets Xn, its union is countable, using choice to collect injections Xn to Omega. Empty Xn admit empty injections; no surjection from an infinite block to empty is asserted.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.countable_iUnion",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P100L051",
@@ -21595,10 +21688,13 @@
         "S04.prose-candidate.P020L024",
         "S23.prose-candidate.P099L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of a countable set of countable sets is countable. Includes finite and empty collections; the general theorem here retains Choice."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "The union of a countable set of countable sets is countable. Includes finite and empty collections; the general theorem here retains Choice.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Countable.sUnion",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P100L054",
@@ -21620,10 +21716,13 @@
         "S09.definition.P042L017",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For sets X,Y, X times Y is the union over y in Y of X times {y}, including empty Y."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "For sets X,Y, X times Y is the union over y in Y of X times {y}, including empty Y.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P100L056",
@@ -21647,10 +21746,13 @@
         "S06.prose-candidate.P032L012",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If X is countable and y is any set, X times {y} is countable via x -> (x,y)."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "If X is countable and y is any set, X times {y} is countable via x -> (x,y).",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Countable.prod",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P100L052",
@@ -21674,10 +21776,13 @@
         "S23.prose-candidate.P099L009",
         "S23.theorem.P100L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The Cartesian product of two countable sets is countable. The source derives this via countable unions; a choice-free alternative uses two fixed injections into Omega and the diagonal pairing."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "The Cartesian product of two countable sets is countable. The source derives this via countable unions; a choice-free alternative uses two fixed injections into Omega and the diagonal pairing.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Countable.prod",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P101L014",
@@ -21700,10 +21805,13 @@
         "S08.definition.P040L032",
         "S22.definition.P095L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The singleton map embeds any set X into PowerSet(X), including empty X."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "The singleton map embeds any set X into PowerSet(X), including empty X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.singleton_injective",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.definition.P101L018",
@@ -21726,10 +21834,13 @@
         "S08.notation.P038L010",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a function f:X to PowerSet(X), let D={x in X : x not in f(x)}, formed by specification."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "For a function f:X to PowerSet(X), let D={x in X : x not in f(x)}, formed by specification.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.definition.P101L027",
@@ -21749,10 +21860,13 @@
       "dependencies": [
         "S23.prose-candidate.P099L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A set is uncountable (non-denumerable) iff it is not countable."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "A set is uncountable (non-denumerable) iff it is not countable.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Uncountable",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P101L027O02",
@@ -21775,10 +21889,13 @@
         "S23.definition.P101L027",
         "S23.definition.P098L006"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The power set of Omega is uncountable."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "The power set of Omega is uncountable.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P101L028",
@@ -21802,10 +21919,13 @@
         "S08.definition.P038L020",
         "S11.definition.P053L015"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The set of all Omega-indexed sequences of zeroes and ones is uncountable; this is the function set 2^Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "The set of all Omega-indexed sequences of zeroes and ones is uncountable; this is the function set 2^Omega.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S23.theorem.P101L030",
@@ -21827,10 +21947,13 @@
         "S23.definition.P099L010",
         "S22.prose-candidate.P095L038"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "In contrast, the ordinal power 2^Omega is Omega itself and is countably infinite."
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "summary": "In contrast, the ordinal power 2^Omega is Omega itself and is countably infinite.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.natCast_opow_omega0; Cardinal.mk_toType; Cardinal.lift_mk_eq'",
+      "representation_note": "Uses Mathlib typed sets, cardinal comparisons, countability, equivalences and natural numbers; source-specific assertions are ordinary Lean proofs."
     },
     {
       "id": "S25.theorem.P107L008",
@@ -24795,6 +24918,114 @@
       "readable_alias": null,
       "purpose": "Section 22 supporting construction or bridge: DominationBridge.",
       "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.UncountabilityBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.UncountabilityBridge",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: UncountabilityBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.StrictDominationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.StrictDominationBridge",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: StrictDominationBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.StrictDominationEquivalenceBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.StrictDominationEquivalenceBridge",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: StrictDominationEquivalenceBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CountabilityDominationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.CountabilityDominationBridge",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: CountabilityDominationBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OddNaturalBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.OddNaturalBridge",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: OddNaturalBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TriangularNumber",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.TriangularNumber",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: TriangularNumber.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TriangularRecurrence",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.TriangularRecurrence",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: TriangularRecurrence.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TriangularStrictMono",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.TriangularStrictMono",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: TriangularStrictMono.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DiagonalArrayInjective",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.DiagonalArrayInjective",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: DiagonalArrayInjective.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DiagonalArraySurjective",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.DiagonalArraySurjective",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: DiagonalArraySurjective.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DyadicExponent",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.DyadicExponent",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: DyadicExponent.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DyadicPartitionRecurrence",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section23.DyadicPartitionRecurrence",
+      "readable_alias": null,
+      "purpose": "Section 23 supporting construction or bridge: DyadicPartitionRecurrence.",
+      "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
       "status": "verified",
       "dependencies": []
     }

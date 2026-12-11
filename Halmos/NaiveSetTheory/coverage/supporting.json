@@ -1501,5 +1501,113 @@
     "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.UncountabilityBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.UncountabilityBridge",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: UncountabilityBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Cantor.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.StrictDominationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.StrictDominationBridge",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: StrictDominationBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.StrictDominationEquivalenceBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.StrictDominationEquivalenceBridge",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: StrictDominationEquivalenceBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountabilityDominationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.CountabilityDominationBridge",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: CountabilityDominationBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OddNaturalBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.OddNaturalBridge",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: OddNaturalBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Countability.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TriangularNumber",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.TriangularNumber",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: TriangularNumber.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TriangularRecurrence",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.TriangularRecurrence",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: TriangularRecurrence.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TriangularStrictMono",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.TriangularStrictMono",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: TriangularStrictMono.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DiagonalArrayInjective",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.DiagonalArrayInjective",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: DiagonalArrayInjective.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DiagonalArraySurjective",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.DiagonalArraySurjective",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: DiagonalArraySurjective.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DyadicExponent",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.DyadicExponent",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: DyadicExponent.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DyadicPartitionRecurrence",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section23.DyadicPartitionRecurrence",
+    "readable_alias": null,
+    "purpose": "Section 23 supporting construction or bridge: DyadicPartitionRecurrence.",
+    "lean_file": "Halmos/NaiveSetTheory/Section23/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]
