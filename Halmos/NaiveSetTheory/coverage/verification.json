@@ -1,9 +1,15 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 80,
-  "checked_constants_including_aliases": 80,
+  "checked_declarations": 129,
+  "checked_constants_including_aliases": 148,
   "axiom_dependencies": {
+    "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L022": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section01.SubsetIsReflexive": [
+      "propext"
+    ],
     "Halmos.NaiveSetTheory.Foundation.ExtendLift": [
       "Quot.sound"
     ],
@@ -161,6 +167,53 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section01.AntisymmetrySourcesRegistered": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section03.TemporaryExistenceMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [],
+    "Halmos.NaiveSetTheory.Section01.Extension": [],
+    "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
+    "Halmos.NaiveSetTheory.Section01.Subset": [],
+    "Halmos.NaiveSetTheory.Section02.axiom_P014L013": [],
+    "Halmos.NaiveSetTheory.Section02.Specification": [],
+    "Halmos.NaiveSetTheory.Section03.axiom_P017L013": [],
+    "Halmos.NaiveSetTheory.Section03.Pairing": [],
+    "Halmos.NaiveSetTheory.Section04.axiom_P020L008": [],
+    "Halmos.NaiveSetTheory.Section04.Unions": [],
+    "Halmos.NaiveSetTheory.Section05.axiom_P027L030": [],
+    "Halmos.NaiveSetTheory.Section05.Powers": [],
+    "Halmos.NaiveSetTheory.Section11.axiom_P052L026": [],
+    "Halmos.NaiveSetTheory.Section11.Infinity": [],
+    "Halmos.NaiveSetTheory.Section15.axiom_P067L020": [],
+    "Halmos.NaiveSetTheory.Section15.Choice": [],
+    "Halmos.NaiveSetTheory.Section19.axiom_P083L014": [],
+    "Halmos.NaiveSetTheory.Section19.Substitution": [],
+    "Halmos.NaiveSetTheory.Section01.primitive_P010L010": [],
+    "Halmos.NaiveSetTheory.Section01.Membership": [],
+    "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
+    "Halmos.NaiveSetTheory.Section01.SetEquality": [],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityIsReflexive": [],
+    "Halmos.NaiveSetTheory.Section01.definition_P011L024O02": [],
+    "Halmos.NaiveSetTheory.Section01.ProperSubset": [],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L025": [],
+    "Halmos.NaiveSetTheory.Section01.SubsetIsTransitive": [],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L027": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityIsTransitive": [],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L028": [],
+    "Halmos.NaiveSetTheory.Section01.SubsetIsAntisymmetric": [],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L031": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityIsSymmetric": [],
+    "Halmos.NaiveSetTheory.Section03.axiom_P016L004": [],
+    "Halmos.NaiveSetTheory.Section03.ThereExistsASet": [],
     "Halmos.NaiveSetTheory.Foundation.Formula": [],
     "Halmos.NaiveSetTheory.Foundation.Negation": [],
     "Halmos.NaiveSetTheory.Foundation.Disjunction": [],
@@ -204,7 +257,34 @@
     "Halmos.NaiveSetTheory.Foundation.FiberInstance": [],
     "Halmos.NaiveSetTheory.Foundation.SubstitutionInstance": [],
     "Halmos.NaiveSetTheory.Foundation.SourceInstance": [],
-    "Halmos.NaiveSetTheory.Foundation.SourceTheory": []
+    "Halmos.NaiveSetTheory.Foundation.SourceTheory": [],
+    "Halmos.NaiveSetTheory.Section01.MembershipMeaning": [],
+    "Halmos.NaiveSetTheory.Section01.SetEqualityMeaning": [],
+    "Halmos.NaiveSetTheory.Section01.SubsetMeaning": [],
+    "Halmos.NaiveSetTheory.Section01.ProperSubsetMeaning": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityReflexiveStatement": [],
+    "Halmos.NaiveSetTheory.Section01.EqualitySymmetricStatement": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityTransitiveStatement": [],
+    "Halmos.NaiveSetTheory.Section01.SubsetReflexiveStatement": [],
+    "Halmos.NaiveSetTheory.Section01.SubsetTransitiveStatement": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityReflexiveMeaning": [],
+    "Halmos.NaiveSetTheory.Section01.EqualitySymmetricMeaning": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityTransitiveMeaning": [],
+    "Halmos.NaiveSetTheory.Section01.SubsetReflexiveMeaning": [],
+    "Halmos.NaiveSetTheory.Section01.SubsetTransitiveMeaning": [],
+    "Halmos.NaiveSetTheory.Section01.SubsetAntisymmetricStatement": [],
+    "Halmos.NaiveSetTheory.Section01.SubsetAntisymmetricMeaning": [],
+    "Halmos.NaiveSetTheory.Section01.AntisymmetryUsesOnlyExtension": [],
+    "Halmos.NaiveSetTheory.Section01.ExtensionRegistered": [],
+    "Halmos.NaiveSetTheory.Section02.SpecificationRegistered": [],
+    "Halmos.NaiveSetTheory.Section03.PairingRegistered": [],
+    "Halmos.NaiveSetTheory.Section04.UnionsRegistered": [],
+    "Halmos.NaiveSetTheory.Section05.PowersRegistered": [],
+    "Halmos.NaiveSetTheory.Section11.InfinityRegistered": [],
+    "Halmos.NaiveSetTheory.Section15.ChoiceRegistered": [],
+    "Halmos.NaiveSetTheory.Section19.SubstitutionRegistered": [],
+    "Halmos.NaiveSetTheory.Section03.TemporaryExistenceDerivation": [],
+    "Halmos.NaiveSetTheory.Section03.TemporaryExistenceUsesNoSource": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Foundation/Dependencies.lean": "0148f22842b5a8c14cdcd50240d8e04a79e2f79dd6d70d9edb2681d8541271fe",
@@ -212,9 +292,11 @@
     "Halmos/NaiveSetTheory/Foundation/Logic.lean": "24047e12bc2fb6fa1e87d10efb3d5c6c559932848d7b09959cb150e1a41bb461",
     "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean": "0f8cd57d68d93712104e19c1c77e2d91d4d9cdc46eee91ee2b424ac009966758",
     "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean": "37df7d7f16dc9765495ef614ce8b2f89556f4bb6672ddedae82886e25be39e1c",
-    "Halmos/NaiveSetTheory.lean": "76dcd7545453b636f8c3c66ac7df171e85940c40e1e17a7ef1586812a691f9be",
+    "Halmos/NaiveSetTheory/Section01/Basic.lean": "04cd97bff6d32f01ffa4b0a978893496e389fd75e7f855dc1b245ecb8f7d2fcf",
+    "Halmos/NaiveSetTheory/SourceDeclarations.lean": "7c955020fc1eccb4f9a80b41fa0f269fdee9ebf7dab645e3d9d362e02b09aba0",
+    "Halmos/NaiveSetTheory.lean": "bf394ce5af4260fc4670a8e29c30ef73e5ffebb3ffdb32c3c337e4738b46c8e4",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
-  "scope": "All pages audited; 80 verified logic/source-encoding helpers; all eight named source axioms encoded; zero verified book declarations.",
-  "manifest_sha256": "7e8f55e2b494bb1967ba9e7311e74b4383e55059eab8b8e02b43a249cb265861"
+  "scope": "19 verified source entries (6 book theorem derivations, 13 axiom/definition/primitive/notation entries) and 110 supporting declarations; full book incomplete.",
+  "manifest_sha256": "d2553e76aae30f314e13dc53255159172ce3d474ec9a761db7b0160218171e5e"
 }

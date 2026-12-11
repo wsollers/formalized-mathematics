@@ -17,6 +17,20 @@ class HalmosCoverageTests(unittest.TestCase):
     def test_current_manifest(self):
         self.assertEqual(coverage.validate_manifest(self.manifest), [])
 
+    def test_verified_theorem_needs_independent_statement(self):
+        row = next(i for i in self.manifest["items"]
+                   if i["kind"] == "theorem" and i["status"] == "verified")
+        row.pop("statement_declaration")
+        self.assertTrue(any("missing verified statement_declaration" in e
+                            for e in coverage.validate_manifest(self.manifest)))
+
+    def test_verified_theorem_needs_source_audit(self):
+        row = next(i for i in self.manifest["items"]
+                   if i["kind"] == "theorem" and i["status"] == "verified")
+        row["source_audit_declarations"] = ["Halmos.NaiveSetTheory.MissingAudit"]
+        self.assertTrue(any("missing verified source-use audit" in e
+                            for e in coverage.validate_manifest(self.manifest)))
+
     def test_missing_named_result(self):
         self.manifest["items"] = [i for i in self.manifest["items"]
                                   if i.get("original_identifier") != "Cantor's theorem"]

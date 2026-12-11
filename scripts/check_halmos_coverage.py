@@ -33,6 +33,8 @@ def validate_manifest(manifest):
     names = []
     page_map = {p["pdf_page"]: p["printed_page"] for p in pages}
     page_details = {p["pdf_page"]: p for p in pages}
+    verified_helpers = {h.get("lean_declaration") for h in helpers if h.get("status") == "verified"}
+    source_axioms = {i["id"] for i in items if i.get("kind") == "axiom"}
     for row in items + helpers:
         label = row["id"]
         if row.get("status") not in shared.STATES:
@@ -53,6 +55,16 @@ def validate_manifest(manifest):
             if not row.get("purpose") or not row.get("lean_file") or row["status"] not in ("implemented", "verified"):
                 errors.append(f"{label}: invalid supporting declaration")
             continue
+        if row.get("status") == "verified" and row.get("kind") == "theorem":
+            for field in ("statement_declaration", "semantic_bridge"):
+                if row.get(field) not in verified_helpers:
+                    errors.append(f"{label}: missing verified {field}")
+            audits = row.get("source_audit_declarations", [])
+            if not audits or any(name not in verified_helpers for name in audits):
+                errors.append(f"{label}: missing verified source-use audit")
+            used = row.get("used_source_items")
+            if not isinstance(used, list) or any(dep not in source_axioms for dep in used):
+                errors.append(f"{label}: invalid source-use list")
         if row.get("original_number") is not None or row.get("synthetic_identifier") is not True:
             errors.append(f"{label}: invented source numbering")
         src = row["source"]

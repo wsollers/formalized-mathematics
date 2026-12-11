@@ -4,16 +4,20 @@
     "readable_alias": "Halmos.NaiveSetTheory.Section01.Membership",
     "summary": "Membership is the primitive binary relation on sets; elements are themselves sets.",
     "dependencies": [],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.MembershipMeaning"
   },
   "S01.notation.P010L026": {
     "kind": "notation",
     "readable_alias": "Halmos.NaiveSetTheory.Section01.SetEquality",
     "summary": "Set equality and inequality use ordinary logical equality and its negation.",
     "dependencies": [],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.SetEqualityMeaning"
   },
   "S01.axiom.P010L035": {
     "kind": "axiom",
@@ -23,13 +27,15 @@
       "S01.primitive.P010L010",
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "encoding_declarations": [
       "Halmos.NaiveSetTheory.Foundation.ExtensionSentence",
       "Halmos.NaiveSetTheory.Foundation.ExtensionMeaning"
     ],
-    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+    "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+    "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+    "registration_declaration": "Halmos.NaiveSetTheory.Section01.ExtensionRegistered"
   },
   "S01.prose-candidate.P011L014": {
     "kind": "definition",
@@ -38,8 +44,10 @@
     "dependencies": [
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.SubsetMeaning"
   },
   "S01.prose-candidate.P011L022": {
     "kind": "theorem",
@@ -48,8 +56,15 @@
     "dependencies": [
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "statement_declaration": "Halmos.NaiveSetTheory.Section01.SubsetReflexiveStatement",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.SubsetReflexiveMeaning",
+    "used_source_items": [],
+    "source_audit_declarations": [
+      "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource"
+    ]
   },
   "S01.theorem.P011L024": {
     "kind": "theorem",
@@ -58,8 +73,15 @@
     "dependencies": [
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "statement_declaration": "Halmos.NaiveSetTheory.Section01.EqualityReflexiveStatement",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.EqualityReflexiveMeaning",
+    "used_source_items": [],
+    "source_audit_declarations": [
+      "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource"
+    ]
   },
   "S01.theorem.P011L025": {
     "kind": "theorem",
@@ -68,8 +90,15 @@
     "dependencies": [
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "statement_declaration": "Halmos.NaiveSetTheory.Section01.SubsetTransitiveStatement",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.SubsetTransitiveMeaning",
+    "used_source_items": [],
+    "source_audit_declarations": [
+      "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource"
+    ]
   },
   "S01.theorem.P011L027": {
     "kind": "theorem",
@@ -78,8 +107,15 @@
     "dependencies": [
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "statement_declaration": "Halmos.NaiveSetTheory.Section01.EqualityTransitiveStatement",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.EqualityTransitiveMeaning",
+    "used_source_items": [],
+    "source_audit_declarations": [
+      "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource"
+    ]
   },
   "S01.theorem.P011L028": {
     "kind": "theorem",
@@ -89,8 +125,18 @@
       "S01.prose-candidate.P011L014",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "statement_declaration": "Halmos.NaiveSetTheory.Section01.SubsetAntisymmetricStatement",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.SubsetAntisymmetricMeaning",
+    "used_source_items": [
+      "S01.axiom.P010L035"
+    ],
+    "source_audit_declarations": [
+      "Halmos.NaiveSetTheory.Section01.AntisymmetryUsesOnlyExtension",
+      "Halmos.NaiveSetTheory.Section01.AntisymmetrySourcesRegistered"
+    ]
   },
   "S01.theorem.P011L031": {
     "kind": "theorem",
@@ -99,8 +145,15 @@
     "dependencies": [
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "statement_declaration": "Halmos.NaiveSetTheory.Section01.EqualitySymmetricStatement",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.EqualitySymmetricMeaning",
+    "used_source_items": [],
+    "source_audit_declarations": [
+      "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource"
+    ]
   },
   "S01.theorem.P011L033": {
     "kind": "theorem",
@@ -123,14 +176,16 @@
       "S02.prose-candidate.P013L010",
       "S02.prose-candidate.P014L017"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "encoding_declarations": [
       "Halmos.NaiveSetTheory.Foundation.SpecificationInstance",
       "Halmos.NaiveSetTheory.Foundation.SpecificationMeaning",
       "Halmos.NaiveSetTheory.Foundation.FreeOccurs"
     ],
-    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+    "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+    "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+    "registration_declaration": "Halmos.NaiveSetTheory.Section02.SpecificationRegistered"
   },
   "S02.theorem.P014L019": {
     "kind": "theorem",
@@ -189,8 +244,11 @@
     "readable_alias": "Halmos.NaiveSetTheory.Section03.ThereExistsASet",
     "summary": "Temporary existence assumption: at least one set exists; infinity later supplies this.",
     "dependencies": [],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+    "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+    "registration_declaration": "Halmos.NaiveSetTheory.Section03.TemporaryExistenceDerivation"
   },
   "S03.prose-candidate.P016L008": {
     "kind": "theorem",
@@ -243,13 +301,15 @@
     "dependencies": [
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "encoding_declarations": [
       "Halmos.NaiveSetTheory.Foundation.PairingSentence",
       "Halmos.NaiveSetTheory.Foundation.PairingMeaning"
     ],
-    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+    "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+    "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+    "registration_declaration": "Halmos.NaiveSetTheory.Section03.PairingRegistered"
   },
   "S03.theorem.P017L022": {
     "kind": "theorem",
@@ -1444,13 +1504,15 @@
     "dependencies": [
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "encoding_declarations": [
       "Halmos.NaiveSetTheory.Foundation.UnionsSentence",
       "Halmos.NaiveSetTheory.Foundation.UnionsMeaning"
     ],
-    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+    "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+    "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+    "registration_declaration": "Halmos.NaiveSetTheory.Section04.UnionsRegistered"
   },
   "S05.axiom.P027L030": {
     "kind": "axiom",
@@ -1459,13 +1521,15 @@
     "dependencies": [
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "encoding_declarations": [
       "Halmos.NaiveSetTheory.Foundation.PowersSentence",
       "Halmos.NaiveSetTheory.Foundation.PowersMeaning"
     ],
-    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+    "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+    "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+    "registration_declaration": "Halmos.NaiveSetTheory.Section05.PowersRegistered"
   },
   "S06.definition.P030L011": {
     "kind": "definition",
@@ -3659,13 +3723,15 @@
       "S08.definition.P040L042",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "encoding_declarations": [
       "Halmos.NaiveSetTheory.Foundation.InfinitySentence",
       "Halmos.NaiveSetTheory.Foundation.InfinityMeaning"
     ],
-    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+    "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+    "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+    "registration_declaration": "Halmos.NaiveSetTheory.Section11.InfinityRegistered"
   },
   "S11.definition.P052L032": {
     "kind": "definition",
@@ -5388,13 +5454,15 @@
       "S09.definition.P044L019",
       "S09.definition.P043L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "encoding_declarations": [
       "Halmos.NaiveSetTheory.Foundation.ChoiceSentence",
       "Halmos.NaiveSetTheory.Foundation.ChoiceMeaning"
     ],
-    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+    "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+    "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+    "registration_declaration": "Halmos.NaiveSetTheory.Section15.ChoiceRegistered"
   },
   "S15.prose-candidate.P067L022": {
     "kind": "theorem",
@@ -7153,13 +7221,15 @@
       "S08.notation.P038L024",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "encoding_declarations": [
       "Halmos.NaiveSetTheory.Foundation.SubstitutionInstance",
       "Halmos.NaiveSetTheory.Foundation.SubstitutionMeaning"
     ],
-    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+    "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+    "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+    "registration_declaration": "Halmos.NaiveSetTheory.Section19.SubstitutionRegistered"
   },
   "S19.prose-candidate.P083L020": {
     "kind": "theorem",
@@ -10382,5 +10452,10 @@
     ],
     "status": "inventoried",
     "source_review": "image-reviewed"
+  },
+  "S01.definition.P011L024O02": {
+    "status": "verified",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.ProperSubsetMeaning"
   }
 }

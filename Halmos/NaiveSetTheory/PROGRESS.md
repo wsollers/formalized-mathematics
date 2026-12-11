@@ -1,6 +1,6 @@
 # Halmos: Naive Set Theory
 
-Source audit and eight-axiom encoding checkpoint, 2026-12-10. **The book is not formalized.**
+Source integration and first book proofs checkpoint, 2026-12-10. **The book is not formalized.**
 
 | Measure | Count |
 |---|---:|
@@ -15,9 +15,11 @@ Source audit and eight-axiom encoding checkpoint, 2026-12-10. **The book is not 
 | Excluded duplicate/explanatory candidates, with reasons | 400 |
 | Completed source page audits | 112 / 112 |
 | Open source metatheory issues | 2 |
-| Implemented book declarations | 0 |
-| Verified book declarations | 0 |
-| Verified supporting logic declarations | 80 |
+| Implemented source entries (including verified) | 19 |
+| Verified source entries | 19 |
+| Of these: book theorem derivations | 6 |
+| Of these: axioms, definitions and primitive/notation entries | 13 |
+| Verified supporting declarations | 110 |
 
 The preceding source increment added 85 reviewed items in sections 24-25
 and audited the front matter and index. All 25 sections now have page-level accounting. PDF 9 and
@@ -45,33 +47,37 @@ The chosen representation is explicit first-order syntax and derivations from
 registered source axioms, preserving untyped membership and sentence schemes
 without adding Foundation or unrestricted comprehension. The first logic module now implements syntax, interpretation,
 capture-safe variable substitution, classical deduction and soundness, with
-80 verified helpers. All eight named source axioms now have encoded formulas
-and proved semantic bridges. Source-instance tracing and pruning are checked.
-Conservative definitions, the temporary existence assumption, and integration
-of source declarations/aliases with derivations remain outstanding. See
-REPRESENTATION.md for the proof obligations.
+110 verified helpers. All eight named source axioms and the temporary existence
+statement now have source-specific declarations and direct aliases. These are
+encoded formula data, not global Lean axioms. Membership, equality, inclusion,
+and proper inclusion also have source declarations with semantic bridges.
 
-The current increment adds 33 verified helpers: exact pair and Kuratowski-pair
-encodings, graph values and exact-domain functions, Infinity, Choice and the
-Substitution scheme, and a full source-instance register. Choice retains the
-nonempty-index hypothesis. Substitution collects whole fiber sets; its input
-condition is an encoded formula, and fresh fiber/graph variables cannot capture
-its parameters. Exact-domain and empty-domain graph properties are proved.
-Source entries link encoding bridges but remain inventoried, not claimed proved.
+Six book theorems now have independently stated formulas and explicit checked
+derivations: reflexivity, symmetry and transitivity of equality, and reflexivity,
+transitivity and antisymmetry of inclusion. The first five use no source axioms;
+antisymmetry uses exactly one Extension instance. Separate kernel-checked audits
+verify those source-use lists. The temporary existence statement has a logical
+derivation under the nonempty-domain convention, without a source assumption.
+
+The 19 verified source entries comprise those six theorem derivations and 13
+axiom/definition/primitive/notation entries. This count does not mean that the
+nine recorded axioms were proved from set theory: eight are registered source
+principles, and the temporary existence item is additionally derived in logic.
+Conservative definitions for subsequent set constructions remain outstanding.
 
 ## Validation
 
 - Lean 4.32.1 repository build and Halmos import audit passed.
-- All 21 Halmos checker regression tests passed after removing a test fixture's
-  assumption that a located item always remains in the live inventory.
+- All 23 Halmos checker regression tests passed, including rejection of
+  verified theorems lacking independent statements or source-use audit helpers.
 - All 858 dependency entries were checked for cycles; none were found.
 - Full-book acceptance correctly fails for unfinished source scope and proofs.
 - Root README remains empty; source text and PDF images remain outside Git.
-- This increment changes only Halmos files.
-- All 80 logic helper declarations pass the compiler axiom audit.
+- Changes are confined to Halmos files and its dedicated coverage checker/tests.
+- All 129 source/supporting declarations pass the compiler axiom audit.
 
-The compiler audit verifies 80 supporting logic declarations and zero book
-declarations. The soundness proof covers every inference constructor; concrete
+The compiler audit verifies 110 supporting declarations and 19 source entries,
+plus all 19 direct source aliases. The soundness proof covers every inference constructor; concrete
 models additionally refute empty-theory contradiction and capture-unsafe
 generalization. These checks do not prove source-theory consistency. The verification checkpoint
 records the current manifest hash. See BUILD.md for reproduction commands.
@@ -80,9 +86,9 @@ records the current manifest hash. See BUILD.md for reproduction commands.
 
 1. Specify the two remaining metatheoretic claims with explicit theories and
    hypotheses; settle the final source-inventory acceptance scope.
-2. Integrate source declarations and their aliases with the checked register,
-   encode the temporary existence assumption, and add syntactic substitution
-   and closedness machinery.
+2. Continue section 1 with equality iff mutual inclusion, then build the
+   conservative set constructions needed by the next sections. Add syntactic
+   substitution and closedness machinery as the derivations require.
    Then formalize source statements and conservative definitions in dependency
    order. Maintain both Lean and source-axiom audits.
 3. Run full-book acceptance only after all source and proof work is complete.

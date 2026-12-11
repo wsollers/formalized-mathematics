@@ -1,11 +1,11 @@
 # Representation decision and proof obligations
 
-No Halmos book declaration has been implemented. The first logic module now
-implements explicit first-order syntax, semantic interpretation, capture-safe
-variable substitution, a classical deduction calculus, and its soundness proof.
-The 80 supporting declarations are verified separately from book coverage.
-All eight named source axioms have semantic encodings; source declaration
-integration and book derivations remain outstanding.
+Nineteen source entries are now verified: six book theorem derivations and
+13 axiom/definition/primitive/notation entries, each with its prescribed direct
+alias. The first-order syntax, interpretation, deduction and soundness machinery
+has 110 verified supporting declarations. Source axiom declarations are formula
+data with registration certificates; no global Lean set-theory axioms are added.
+Book proof coverage remains partial.
 
 Halmos studies pure, untyped sets with sets as members. A single ambient
 `Set alpha` cannot replace this: it does not provide the book's same-domain
@@ -123,9 +123,8 @@ empty-theory contradiction. `NoCapturedGeneralization` uses a two-element
 structure to refute a capture-unsafe inference. These checks are not proofs of
 consistency, model existence, or completeness for Halmos's source theory.
 
-Still required: source declaration integration, the temporary existence
-assumption, further closedness bookkeeping, syntactic substitution laws for
-manipulating derivations, and conservative definitions. The sound calculus is infrastructure;
+Still required: further closedness bookkeeping, syntactic substitution laws
+for manipulating derivations, and conservative definitions. The sound calculus is infrastructure;
 no source entry is promoted to verified because this module compiles.
 
 ## Remaining metatheory targets
@@ -185,10 +184,10 @@ source condition. No scheme over arbitrary Lean predicates is introduced.
 `EarlySourceInstance` accepts only these five principles, and `UsedEarlySources`
 proves that pruning preserves this restriction. The early register remains available as a
 restricted theory; the full register below includes the remaining three named
-principles. The temporary existence assumption is not yet registered. The
-source inventory entries reference their verified encoding helpers while retaining
-inventoried status: source declaration/alias and derivation integration are
-still needed. No global Lean axiom or set-theory model has been introduced.
+principles. The temporary existence statement now has a separate logical
+derivation. Source inventory entries reference verified declarations, direct
+aliases and encoding helpers. No global Lean axiom or set-theory model has
+been introduced.
 
 ## Graphs and the remaining three named axioms
 
@@ -228,6 +227,31 @@ over arbitrary Lean predicates.
 `SourceInstance` registers the five early principles plus Infinity, Choice,
 and formula instances of Substitution. `UsedRegisteredSources` verifies that
 source-dependency pruning preserves this full register. All eight source
-inventory entries link their checked encoding declarations. They remain
-inventoried until source-specific declaration/alias and proof integration is
-finished; this checkpoint does not inflate book proof counts.
+inventory entries link their checked source declarations, aliases and encoding
+bridges. Their verification counts source axiom data, not derived theorems;
+book theorem counts are reported separately.
+
+## First integrated source declarations and derivations
+
+`SourceDeclarations.lean` exposes the eight named source principles at their
+manifest-prescribed declaration names and PascalCase aliases. Registration
+certificates connect them to `SourceInstance`. The temporary existence statement
+is encoded separately as existence of a self-equal object. Its proof object uses
+only nonempty-domain logic; it does not add a ninth rule to the named register.
+
+`Section01/Basic.lean` defines the source membership/equality notation and the
+inclusion/proper-inclusion formulas, with semantic bridges. Six theorem formulas
+are written independently of their derivations. The source declarations return
+explicit `Derivation` objects rather than conditional assertions assuming the
+conclusion. Three equality laws and two inclusion laws have empty theory lists;
+inclusion antisymmetry has exactly `[ExtensionSentence]`. The computed occurrence
+lists are verified by `BasicProofsUseNoSource` and
+`AntisymmetryUsesOnlyExtension`; registration of the latter is also proved.
+
+The coverage metadata links each theorem to its independent statement, semantic
+bridge, and source-use audits. The checker rejects verified theorem entries
+missing verified helpers for those roles or carrying invalid source-use IDs.
+Those checks complement compiler verification; they are not an automatic proof
+that prose and formal statements agree. The semantic bridges and source review
+provide that inspectable boundary. Axioms remain explicitly counted as encoded
+source assumptions, separate from the six derived book theorems.

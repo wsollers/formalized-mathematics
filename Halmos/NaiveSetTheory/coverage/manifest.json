@@ -173,15 +173,16 @@
         "S01.primitive.P010L010",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
       "summary": "Two sets are equal exactly when their members coincide.",
       "encoding_declarations": [
         "Halmos.NaiveSetTheory.Foundation.ExtensionSentence",
         "Halmos.NaiveSetTheory.Foundation.ExtensionMeaning"
       ],
-      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+      "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+      "registration_declaration": "Halmos.NaiveSetTheory.Section01.ExtensionRegistered"
     },
     {
       "id": "S01.prose-candidate.P011L014",
@@ -201,10 +202,11 @@
       "dependencies": [
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Inclusion means that every member of the first set belongs to the second."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Inclusion means that every member of the first set belongs to the second.",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.SubsetMeaning"
     },
     {
       "id": "S01.prose-candidate.P011L022",
@@ -224,10 +226,16 @@
       "dependencies": [
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set is included in itself."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Every set is included in itself.",
+      "statement_declaration": "Halmos.NaiveSetTheory.Section01.SubsetReflexiveStatement",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.SubsetReflexiveMeaning",
+      "used_source_items": [],
+      "source_audit_declarations": [
+        "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource"
+      ]
     },
     {
       "id": "S02.prose-candidate.P013L010",
@@ -343,16 +351,17 @@
         "S02.prose-candidate.P013L010",
         "S02.prose-candidate.P014L017"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
       "summary": "For each set and sentence with a free element variable, the members satisfying that sentence form a set. Preserve the sentence-based scheme.",
       "encoding_declarations": [
         "Halmos.NaiveSetTheory.Foundation.SpecificationInstance",
         "Halmos.NaiveSetTheory.Foundation.SpecificationMeaning",
         "Halmos.NaiveSetTheory.Foundation.FreeOccurs"
       ],
-      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+      "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+      "registration_declaration": "Halmos.NaiveSetTheory.Section02.SpecificationRegistered"
     },
     {
       "id": "S02.prose-candidate.P014L017",
@@ -537,15 +546,16 @@
       "dependencies": [
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
       "summary": "For every two sets a containing set exists; exact membership is a later consequence.",
       "encoding_declarations": [
         "Halmos.NaiveSetTheory.Foundation.PairingSentence",
         "Halmos.NaiveSetTheory.Foundation.PairingMeaning"
       ],
-      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+      "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+      "registration_declaration": "Halmos.NaiveSetTheory.Section03.PairingRegistered"
     },
     {
       "id": "S03.prose-candidate.P017L029",
@@ -686,15 +696,16 @@
       "dependencies": [
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
       "summary": "Every collection has a set containing all members of its members.",
       "encoding_declarations": [
         "Halmos.NaiveSetTheory.Foundation.UnionsSentence",
         "Halmos.NaiveSetTheory.Foundation.UnionsMeaning"
       ],
-      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+      "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+      "registration_declaration": "Halmos.NaiveSetTheory.Section04.UnionsRegistered"
     },
     {
       "id": "S04.prose-candidate.P020L024",
@@ -1029,15 +1040,16 @@
       "dependencies": [
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
       "summary": "Every set has a containing collection of all its subsets.",
       "encoding_declarations": [
         "Halmos.NaiveSetTheory.Foundation.PowersSentence",
         "Halmos.NaiveSetTheory.Foundation.PowersMeaning"
       ],
-      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+      "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+      "registration_declaration": "Halmos.NaiveSetTheory.Section05.PowersRegistered"
     },
     {
       "id": "S05.prose-candidate.P027L042",
@@ -2046,15 +2058,16 @@
         "S08.definition.P040L042",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
       "summary": "There exists a set containing zero and containing x+ whenever it contains x. This is an encoded source axiom, not an unrestricted comprehension principle.",
       "encoding_declarations": [
         "Halmos.NaiveSetTheory.Foundation.InfinitySentence",
         "Halmos.NaiveSetTheory.Foundation.InfinityMeaning"
       ],
-      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+      "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+      "registration_declaration": "Halmos.NaiveSetTheory.Section11.InfinityRegistered"
     },
     {
       "id": "S11.prose-candidate.P052L034",
@@ -3262,15 +3275,16 @@
         "S09.definition.P044L019",
         "S09.definition.P043L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
       "summary": "The product of a nonempty family of nonempty sets is nonempty. Encode this source axiom with its explicit nonempty index condition.",
       "encoding_declarations": [
         "Halmos.NaiveSetTheory.Foundation.ChoiceSentence",
         "Halmos.NaiveSetTheory.Foundation.ChoiceMeaning"
       ],
-      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+      "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+      "registration_declaration": "Halmos.NaiveSetTheory.Section15.ChoiceRegistered"
     },
     {
       "id": "S15.prose-candidate.P067L022",
@@ -4412,15 +4426,16 @@
         "S08.notation.P038L024",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
       "summary": "For each encoded sentence S(a,b) with parameters: if for every a in A there is a set B with b in B iff S(a,b), there is a function F with domain A assigning exactly that set B to a. Respect free-variable and parameter side conditions; this is the source set-valued substitution scheme.",
       "encoding_declarations": [
         "Halmos.NaiveSetTheory.Foundation.SubstitutionInstance",
         "Halmos.NaiveSetTheory.Foundation.SubstitutionMeaning"
       ],
-      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
+      "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+      "registration_declaration": "Halmos.NaiveSetTheory.Section19.SubstitutionRegistered"
     },
     {
       "id": "S19.prose-candidate.P083L020",
@@ -6145,10 +6160,11 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section01.primitive_P010L010",
       "readable_alias": "Halmos.NaiveSetTheory.Section01.Membership",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Membership is the primitive binary relation on sets; elements are themselves sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Membership is the primitive binary relation on sets; elements are themselves sets.",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.MembershipMeaning"
     },
     {
       "id": "S01.notation.P010L026",
@@ -6166,10 +6182,11 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section01.notation_P010L026",
       "readable_alias": "Halmos.NaiveSetTheory.Section01.SetEquality",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Set equality and inequality use ordinary logical equality and its negation."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Set equality and inequality use ordinary logical equality and its negation.",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.SetEqualityMeaning"
     },
     {
       "id": "S01.theorem.P011L024",
@@ -6189,10 +6206,16 @@
       "dependencies": [
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set is equal to itself."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Every set is equal to itself.",
+      "statement_declaration": "Halmos.NaiveSetTheory.Section01.EqualityReflexiveStatement",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.EqualityReflexiveMeaning",
+      "used_source_items": [],
+      "source_audit_declarations": [
+        "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource"
+      ]
     },
     {
       "id": "S01.definition.P011L024O02",
@@ -6213,10 +6236,11 @@
         "S01.prose-candidate.P011L014",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Proper inclusion is inclusion together with inequality."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Proper inclusion is inclusion together with inequality.",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.ProperSubsetMeaning"
     },
     {
       "id": "S01.theorem.P011L025",
@@ -6236,10 +6260,16 @@
       "dependencies": [
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Inclusion of A in B and B in C implies inclusion of A in C."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Inclusion of A in B and B in C implies inclusion of A in C.",
+      "statement_declaration": "Halmos.NaiveSetTheory.Section01.SubsetTransitiveStatement",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.SubsetTransitiveMeaning",
+      "used_source_items": [],
+      "source_audit_declarations": [
+        "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource"
+      ]
     },
     {
       "id": "S01.theorem.P011L027",
@@ -6259,10 +6289,16 @@
       "dependencies": [
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Equality is transitive."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Equality is transitive.",
+      "statement_declaration": "Halmos.NaiveSetTheory.Section01.EqualityTransitiveStatement",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.EqualityTransitiveMeaning",
+      "used_source_items": [],
+      "source_audit_declarations": [
+        "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource"
+      ]
     },
     {
       "id": "S01.theorem.P011L028",
@@ -6283,10 +6319,19 @@
         "S01.prose-candidate.P011L014",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Mutual inclusion implies equality."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Mutual inclusion implies equality.",
+      "statement_declaration": "Halmos.NaiveSetTheory.Section01.SubsetAntisymmetricStatement",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.SubsetAntisymmetricMeaning",
+      "used_source_items": [
+        "S01.axiom.P010L035"
+      ],
+      "source_audit_declarations": [
+        "Halmos.NaiveSetTheory.Section01.AntisymmetryUsesOnlyExtension",
+        "Halmos.NaiveSetTheory.Section01.AntisymmetrySourcesRegistered"
+      ]
     },
     {
       "id": "S01.theorem.P011L031",
@@ -6306,10 +6351,16 @@
       "dependencies": [
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Equality is symmetric."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Equality is symmetric.",
+      "statement_declaration": "Halmos.NaiveSetTheory.Section01.EqualitySymmetricStatement",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.EqualitySymmetricMeaning",
+      "used_source_items": [],
+      "source_audit_declarations": [
+        "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource"
+      ]
     },
     {
       "id": "S01.theorem.P011L033",
@@ -6399,10 +6450,12 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section03.axiom_P016L004",
       "readable_alias": "Halmos.NaiveSetTheory.Section03.ThereExistsASet",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Temporary existence assumption: at least one set exists; infinity later supplies this."
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "summary": "Temporary existence assumption: at least one set exists; infinity later supplies this.",
+      "encoding_status": "Verified source formula declaration and direct alias; encoded axiom data, not a theorem asserting the axiom.",
+      "registration_declaration": "Halmos.NaiveSetTheory.Section03.TemporaryExistenceDerivation"
     },
     {
       "id": "S03.theorem.P016L019",
@@ -22401,6 +22454,276 @@
       "readable_alias": null,
       "purpose": "Dependency pruning preserves full source-instance registration.",
       "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.MembershipMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.MembershipMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of Membership.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.SetEqualityMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.SetEqualityMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of SetEquality.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.SubsetMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.SubsetMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of Subset.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.ProperSubsetMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.ProperSubsetMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of ProperSubset.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.EqualityReflexiveStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.EqualityReflexiveStatement",
+      "readable_alias": null,
+      "purpose": "Independent source statement formula for EqualityReflexive.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.EqualitySymmetricStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.EqualitySymmetricStatement",
+      "readable_alias": null,
+      "purpose": "Independent source statement formula for EqualitySymmetric.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.EqualityTransitiveStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.EqualityTransitiveStatement",
+      "readable_alias": null,
+      "purpose": "Independent source statement formula for EqualityTransitive.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.SubsetReflexiveStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.SubsetReflexiveStatement",
+      "readable_alias": null,
+      "purpose": "Independent source statement formula for SubsetReflexive.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.SubsetTransitiveStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.SubsetTransitiveStatement",
+      "readable_alias": null,
+      "purpose": "Independent source statement formula for SubsetTransitive.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.EqualityReflexiveMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.EqualityReflexiveMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of EqualityReflexive.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.EqualitySymmetricMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.EqualitySymmetricMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of EqualitySymmetric.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.EqualityTransitiveMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.EqualityTransitiveMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of EqualityTransitive.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.SubsetReflexiveMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.SubsetReflexiveMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of SubsetReflexive.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.SubsetTransitiveMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.SubsetTransitiveMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of SubsetTransitive.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.BasicProofsUseNoSource",
+      "readable_alias": null,
+      "purpose": "First five logical book proofs use no source axioms.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.SubsetAntisymmetricStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.SubsetAntisymmetricStatement",
+      "readable_alias": null,
+      "purpose": "Independent source statement formula for SubsetAntisymmetric.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.SubsetAntisymmetricMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.SubsetAntisymmetricMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of SubsetAntisymmetric.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.AntisymmetryUsesOnlyExtension",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.AntisymmetryUsesOnlyExtension",
+      "readable_alias": null,
+      "purpose": "Antisymmetry uses exactly one Extension instance.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.AntisymmetrySourcesRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.AntisymmetrySourcesRegistered",
+      "readable_alias": null,
+      "purpose": "Source declaration belongs to the named-axiom register.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.ExtensionRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.ExtensionRegistered",
+      "readable_alias": null,
+      "purpose": "Source declaration belongs to the named-axiom register.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section02.SpecificationRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section02.SpecificationRegistered",
+      "readable_alias": null,
+      "purpose": "Source declaration belongs to the named-axiom register.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.PairingRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.PairingRegistered",
+      "readable_alias": null,
+      "purpose": "Source declaration belongs to the named-axiom register.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section04.UnionsRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.UnionsRegistered",
+      "readable_alias": null,
+      "purpose": "Source declaration belongs to the named-axiom register.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section05.PowersRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.PowersRegistered",
+      "readable_alias": null,
+      "purpose": "Source declaration belongs to the named-axiom register.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section11.InfinityRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section11.InfinityRegistered",
+      "readable_alias": null,
+      "purpose": "Source declaration belongs to the named-axiom register.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section15.ChoiceRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.ChoiceRegistered",
+      "readable_alias": null,
+      "purpose": "Source declaration belongs to the named-axiom register.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section19.SubstitutionRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.SubstitutionRegistered",
+      "readable_alias": null,
+      "purpose": "Source declaration belongs to the named-axiom register.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.TemporaryExistenceDerivation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.TemporaryExistenceDerivation",
+      "readable_alias": null,
+      "purpose": "Historical temporary existence derived in nonempty-domain logic.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.TemporaryExistenceMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.TemporaryExistenceMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of TemporaryExistence.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.TemporaryExistenceUsesNoSource",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.TemporaryExistenceUsesNoSource",
+      "readable_alias": null,
+      "purpose": "Temporary existence uses no encoded source assumptions.",
+      "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
       "status": "verified",
       "dependencies": []
     }

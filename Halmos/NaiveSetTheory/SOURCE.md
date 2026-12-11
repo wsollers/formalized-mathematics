@@ -49,7 +49,9 @@ The page-by-page audit now covers all 112 PDF pages, including all 25 body
 sections, front matter and index. PDF 9 and 15 were text-reviewed; all other
 pages were checked against images. `coverage/page_audits.json` records scope,
 fingerprints, item IDs, and excluded candidate IDs for each completed page.
-There are 858 inventoried items and no remaining located/prose candidates.
+There are 858 reviewed items (839 inventoried and 19 verified), with no remaining
+located/prose candidates. Verified source entries include six theorem
+derivations; axioms and definitions are counted separately in PROGRESS.md.
 
 The natural power-law exercise now has an explicit project-selected finite
 scope; the self-injections comparison has finite and infinite cases and bound
@@ -57,7 +59,8 @@ cardinal dependencies. CH/GCH are proposition definitions, not source axioms
 or asserted theorems. Two source metatheory issues remain: the necessity of
 Substitution and relative consistency of CH. Until their formal scope is
 settled, the full-source-inventory acceptance flag remains false despite
-completed page accounting. No book declaration is implemented or verified.
+completed page accounting. The first source declarations and theorem derivations are now implemented;
+full-book proof completion is not claimed.
 
 `coverage/exclusions.json` retains 400 duplicate or explanatory candidate
 dispositions with reasons and links to the curated items. Exclusions are not
