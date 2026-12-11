@@ -1434,5 +1434,1175 @@
     ],
     "status": "inventoried",
     "source_review": "image-reviewed"
+  },
+  "S06.definition.P030L011": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.FourPointPrefixFamily",
+    "summary": "For distinct a,b,c,d ordered c,b,d,a, form the family with members {c}, {c,b}, {c,b,d}, {c,b,d,a}.",
+    "dependencies": [
+      "S04.definition.P022L023"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P030L029": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.FourPointOrderRecoveredFromPrefixes",
+    "summary": "For four distinct entries the family of successive prefixes uniquely recovers their order by inclusion and successive differences.",
+    "dependencies": [
+      "S06.definition.P030L011",
+      "S01.prose-candidate.P011L014",
+      "S05.definition.P025L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.exercise.P031L014": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.CharacterizeOrderPrefixFamilies",
+    "summary": "Characterize intrinsically the families of subsets of A that arise as principal inclusive initial segments of an order. The source explicitly defers a formal definition of order; later order dependencies remain open.",
+    "dependencies": [
+      "S01.prose-candidate.P011L014",
+      "S05.prose-candidate.P027L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.definition.P031L022": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.OrderedPair",
+    "summary": "The ordered pair of a and b is the unordered pair whose members are the singleton of a and the unordered pair of a and b; a,b are its first and second coordinates.",
+    "dependencies": [
+      "S03.prose-candidate.P017L032",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P031L028": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.OrderedPairEquality",
+    "summary": "Ordered pairs are equal exactly when their respective first and second coordinates are equal.",
+    "dependencies": [
+      "S06.definition.P031L022",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P031L029": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.OrderedPairIsSingletonIffCoordinatesEqual",
+    "summary": "The ordered pair of a,b is a singleton exactly when a equals b; in that case it is the singleton of the singleton of a.",
+    "dependencies": [
+      "S06.definition.P031L022",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P031L034": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.DistinctCoordinatePairMembers",
+    "summary": "If a differs from b, the pair has exactly one singleton member, {a}, and exactly one nonsingleton member, {a,b}.",
+    "dependencies": [
+      "S06.definition.P031L022",
+      "S03.definition.P018L013",
+      "S03.prose-candidate.P017L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P031L040": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.OrderedPairsHaveDoublePowerSetBound",
+    "summary": "If a belongs to A and b belongs to B, their ordered pair belongs to the power set of the power set of A union B.",
+    "dependencies": [
+      "S06.definition.P031L022",
+      "S05.prose-candidate.P027L042",
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P032L010": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.CartesianProductExistsUnique",
+    "summary": "Specification in the double power-set bound and extension produce a unique set consisting of exactly the ordered pairs from A and B.",
+    "dependencies": [
+      "S06.theorem.P031L040",
+      "S02.axiom.P014L013",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P032L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.CartesianProduct",
+    "summary": "The Cartesian product of A,B consists exactly of ordered pairs with first coordinate in A and second coordinate in B.",
+    "dependencies": [
+      "S06.theorem.P032L010",
+      "S06.definition.P031L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P032L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductSubsetsContainOrderedPairs",
+    "summary": "Every member of a Cartesian product and of any subset of it is an ordered pair.",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P032L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.PairSetHasProductBound",
+    "summary": "Every set of ordered pairs is included in a Cartesian product; both factors may be the union of the union of that set.",
+    "dependencies": [
+      "S06.definition.P031L022",
+      "S04.prose-candidate.P020L024",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P032L031": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.CoordinatesBelongToDoubleUnion",
+    "summary": "Both coordinates of each ordered pair in R belong to the union of the union of R.",
+    "dependencies": [
+      "S06.definition.P031L022",
+      "S04.prose-candidate.P020L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.definition.P032L036": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.FirstCoordinateProjectionSet",
+    "summary": "The first projection of R consists of a such that some pair (a,b) belongs to R, bounded by its double union.",
+    "dependencies": [
+      "S06.theorem.P032L031",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.definition.P032L038": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.SecondCoordinateProjectionSet",
+    "summary": "The second projection of R consists of b such that some pair (a,b) belongs to R, bounded by its double union.",
+    "dependencies": [
+      "S06.theorem.P032L031",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P032L033": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.CoordinateProjectionsAreLeastProductBounds",
+    "summary": "A pair set is included in the product of its coordinate projections, and any containing product includes these projections in its respective factors.",
+    "dependencies": [
+      "S06.definition.P032L036",
+      "S06.definition.P032L038",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P033L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.UnorderedPairBelongsToOrderedPair",
+    "summary": "The unordered pair of a,b is a member of their ordered pair; this is an encoding-dependent property.",
+    "dependencies": [
+      "S06.definition.P031L022",
+      "S03.prose-candidate.P017L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.exercise.P033L031": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductDistributesOverUnion",
+    "summary": "The product of A union B with X equals the union of A times X and B times X; source exercise part (i).",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "i"
+  },
+  "S06.exercise.P033L037": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductIntersection",
+    "summary": "The product of A intersect B with X intersect Y equals the intersection of A times X and B times Y; source part (ii).",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "ii"
+  },
+  "S06.exercise.P033L041": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductDifference",
+    "summary": "The product of A minus B with X equals A times X minus B times X; source part (iii).",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S05.definition.P025L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "iii"
+  },
+  "S06.theorem.P033L042": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductEmptyIffFactorEmpty",
+    "summary": "A Cartesian product is empty exactly when at least one factor is empty.",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P033L043": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductMonotone",
+    "summary": "Inclusion in both factors implies inclusion of the Cartesian products.",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S06.theorem.P033L043O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section06.NonemptyProductInclusionReflectsFactors",
+    "summary": "If A times B is nonempty, its inclusion in X times Y implies A included in X and B included in Y.",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S01.prose-candidate.P011L014",
+      "S06.theorem.P033L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P034L027": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.BinaryRelation",
+    "summary": "A binary relation is a set all of whose members are ordered pairs.",
+    "dependencies": [
+      "S06.definition.P031L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.notation.P035L008": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.Relates",
+    "summary": "Write x R y for membership of the ordered pair (x,y) in R.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S06.definition.P031L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P035L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.EmptyIsRelation",
+    "summary": "The empty set is a binary relation.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P035L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.ProductIsRelation",
+    "summary": "Every Cartesian product is a binary relation.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.definition.P035L015": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.EqualityRelation",
+    "summary": "On X, specify the pairs in X times X whose coordinates are equal.",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013",
+      "S01.notation.P010L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.definition.P035L019": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.BoundedMembershipRelation",
+    "summary": "Specify the pairs (x,A) in X times PowerSet(X) for which x belongs to A; this is bounded membership, not a global membership set.",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013",
+      "S01.primitive.P010L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.definition.P035L026": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.RelationDomain",
+    "summary": "The domain of a relation is its first coordinate projection.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S06.definition.P032L036"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.definition.P035L026O02": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.RelationRange",
+    "summary": "The range of a relation is its second coordinate projection.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S06.definition.P032L038"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P035L038": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.EmptyRelationDomainAndRange",
+    "summary": "The domain and range of the empty relation are both empty.",
+    "dependencies": [
+      "S07.definition.P035L026",
+      "S07.definition.P035L026O02",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P035L038O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.ProductRelationDomain",
+    "summary": "The domain of X times Y is X when Y is nonempty and is empty when Y is empty. This corrects the source's unqualified equality.",
+    "dependencies": [
+      "S07.definition.P035L026",
+      "S06.prose-candidate.P032L012",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P035L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.ProductRelationRange",
+    "summary": "The range of X times Y is Y when X is nonempty and is empty when X is empty. This corrects the source's unqualified equality.",
+    "dependencies": [
+      "S07.definition.P035L026O02",
+      "S06.prose-candidate.P032L012",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P035L039O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.EqualityRelationDomainAndRange",
+    "summary": "Both the domain and range of equality on X are X, including empty X.",
+    "dependencies": [
+      "S07.definition.P035L015",
+      "S07.definition.P035L026",
+      "S07.definition.P035L026O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P035L040": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.MembershipRelationDomainAndRange",
+    "summary": "The domain of bounded membership on X is X and its range is PowerSet(X) minus the singleton of empty.",
+    "dependencies": [
+      "S07.definition.P035L019",
+      "S07.definition.P035L026",
+      "S07.definition.P035L026O02",
+      "S05.prose-candidate.P027L042",
+      "S05.definition.P025L004",
+      "S03.definition.P018L013",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.definition.P035L044": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.RelationFromTo",
+    "summary": "A relation from X to Y is a subset of X times Y; a relation in X is a relation from X to X.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S06.prose-candidate.P032L012",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P035L044O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.RelationBoundsItsDomainAndRange",
+    "summary": "A relation included in X times Y has domain included in X and range included in Y.",
+    "dependencies": [
+      "S07.definition.P035L026",
+      "S07.definition.P035L026O02",
+      "S06.theorem.P032L033"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.definition.P035L049": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.ReflexiveRelation",
+    "summary": "A relation in X is reflexive when every x in X relates to itself.",
+    "dependencies": [
+      "S07.definition.P035L044",
+      "S07.notation.P035L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P035L050": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.SymmetricRelation",
+    "summary": "A relation is symmetric when x R y implies y R x.",
+    "dependencies": [
+      "S07.notation.P035L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.definition.P035L050O02": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.TransitiveRelation",
+    "summary": "A relation is transitive when x R y and y R z imply x R z.",
+    "dependencies": [
+      "S07.notation.P035L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.exercise.P035L051": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.ReflexivityIndependent",
+    "summary": "Exhibit a symmetric transitive relation that is not reflexive on its specified carrier, for example empty on a nonempty carrier.",
+    "dependencies": [
+      "S07.definition.P035L049",
+      "S07.prose-candidate.P035L050",
+      "S07.definition.P035L050O02",
+      "S07.prose-candidate.P035L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.exercise.P035L051O02": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.SymmetryIndependent",
+    "summary": "Exhibit a reflexive transitive relation that is not symmetric, using a two-element carrier with both loops and one directed edge.",
+    "dependencies": [
+      "S07.definition.P035L049",
+      "S07.prose-candidate.P035L050",
+      "S07.definition.P035L050O02",
+      "S06.definition.P031L022",
+      "S03.prose-candidate.P017L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.exercise.P035L051O03": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.TransitivityIndependent",
+    "summary": "Exhibit a reflexive symmetric relation that is not transitive, using a three-element carrier with loops and two adjacent undirected edges.",
+    "dependencies": [
+      "S07.definition.P035L049",
+      "S07.prose-candidate.P035L050",
+      "S07.definition.P035L050O02",
+      "S04.prose-candidate.P022L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.definition.P036L007": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.EquivalenceRelation",
+    "summary": "An equivalence relation in X is reflexive, symmetric and transitive.",
+    "dependencies": [
+      "S07.definition.P035L049",
+      "S07.prose-candidate.P035L050",
+      "S07.definition.P035L050O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P036L008": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.EqualityIsLeastEquivalence",
+    "summary": "Equality is an equivalence relation on X and is included in every equivalence relation on X.",
+    "dependencies": [
+      "S07.definition.P035L015",
+      "S07.definition.P036L007",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P036L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.ProductIsGreatestEquivalence",
+    "summary": "X times X is an equivalence relation on X and includes every equivalence relation on X.",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S07.definition.P036L007",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P036L011": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.Partition",
+    "summary": "A partition of X is a pairwise disjoint collection of nonempty subsets of X whose union is X.",
+    "dependencies": [
+      "S04.definition.P023L011",
+      "S01.prose-candidate.P011L014",
+      "S04.prose-candidate.P020L024",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.definition.P036L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.EquivalenceClass",
+    "summary": "For x in X and an equivalence relation R on X, the class x/R consists of y in X with x R y.",
+    "dependencies": [
+      "S07.definition.P036L007",
+      "S02.axiom.P014L013",
+      "S07.notation.P035L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P036L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.EqualityClassesAreSingletons",
+    "summary": "The equivalence class of x under equality on X is the singleton of x.",
+    "dependencies": [
+      "S07.definition.P036L013",
+      "S07.definition.P035L015",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P036L017": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.FullRelationClass",
+    "summary": "For x in X, its class under X times X is X. There is exactly one class when X is nonempty; none when X is empty.",
+    "dependencies": [
+      "S07.definition.P036L013",
+      "S06.prose-candidate.P032L012",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P036L019": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.QuotientSet",
+    "summary": "X/R is the collection of equivalence classes of members of X.",
+    "dependencies": [
+      "S07.definition.P036L013",
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.exercise.P036L021": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.QuotientSetExists",
+    "summary": "Specify within PowerSet(X) the sets equal to x/R for some x in X; this constructs X/R.",
+    "dependencies": [
+      "S07.prose-candidate.P036L019",
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P036L024": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.PartitionInducedRelation",
+    "summary": "For a partition C of X, x and y are related exactly when they belong to one common member of C.",
+    "dependencies": [
+      "S07.prose-candidate.P036L011",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P036L033": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.ClassesPartitionCarrier",
+    "summary": "The classes of an equivalence relation on X form a partition of X.",
+    "dependencies": [
+      "S07.prose-candidate.P036L019",
+      "S07.definition.P036L007",
+      "S07.prose-candidate.P036L011"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P036L033O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.ClassPartitionInducesOriginalRelation",
+    "summary": "The relation induced by the partition X/R is R.",
+    "dependencies": [
+      "S07.theorem.P036L033",
+      "S07.prose-candidate.P036L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P036L034": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.PartitionInducesEquivalence",
+    "summary": "The relation induced by any partition of X is an equivalence relation on X.",
+    "dependencies": [
+      "S07.prose-candidate.P036L024",
+      "S07.definition.P036L007"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P036L034O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.InducedClassesRecoverPartition",
+    "summary": "The quotient of X by the relation induced by its partition C is exactly C.",
+    "dependencies": [
+      "S07.prose-candidate.P036L024",
+      "S07.theorem.P036L034",
+      "S07.prose-candidate.P036L019"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P036L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.MemberBelongsToItsClass",
+    "summary": "Each x in X belongs to its own equivalence class.",
+    "dependencies": [
+      "S07.definition.P036L013",
+      "S07.definition.P035L049"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P036L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.IntersectingClassesAreEqual",
+    "summary": "Equivalence classes with a common member are equal; distinct classes are disjoint.",
+    "dependencies": [
+      "S07.definition.P036L013",
+      "S07.definition.P036L007",
+      "S04.definition.P023L009"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S07.theorem.P037L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section07.InducedClassIsPartitionBlock",
+    "summary": "For x in X, its class under the induced relation is the unique block of the partition containing x.",
+    "dependencies": [
+      "S07.prose-candidate.P036L024",
+      "S07.definition.P036L013",
+      "S07.prose-candidate.P036L011"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P038L004": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionFromTo",
+    "summary": "A function from X to Y is a globally single-valued relation contained in X times Y with domain X. The global uniqueness sentence and subsequent graph bounds fix the intended scope.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S07.definition.P035L044",
+      "S07.definition.P035L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.notation.P038L010": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionValue",
+    "summary": "For x in the domain, f(x) denotes the unique y related to x; distinguish evaluation from the direct image of a subset.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S07.notation.P035L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P038L020": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionSet",
+    "summary": "Y to the power X is the set of all function graphs from X to Y, specified inside PowerSet(X times Y).",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S05.prose-candidate.P027L042",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.notation.P038L024": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionGraph",
+    "summary": "In this book the function is its graph; alternative active-function vocabulary does not create a second object.",
+    "dependencies": [
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.OntoFunction",
+    "summary": "A function from X to Y is onto when its range equals Y.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S07.definition.P035L026O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P039L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.DirectImage",
+    "summary": "For A included in X and f from X to Y, the direct image is the set of y in Y attained at an argument in A.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S08.notation.P038L010",
+      "S02.axiom.P014L013",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P039L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.ImageOfDomainIsRange",
+    "summary": "The direct image of a function's domain is its range; onto is equivalent to this image being Y.",
+    "dependencies": [
+      "S08.definition.P039L013",
+      "S07.definition.P035L026O02",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L024": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.InclusionMap",
+    "summary": "For X included in Y, the inclusion map is the equality graph in X times Y and takes each x to itself.",
+    "dependencies": [
+      "S07.definition.P035L015",
+      "S08.definition.P038L004",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P039L028": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.InclusionMapExistsUnique",
+    "summary": "For X included in Y there is exactly one function from X to Y taking each x to itself.",
+    "dependencies": [
+      "S08.prose-candidate.P039L024",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L034": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.IdentityMap",
+    "summary": "The identity on X is the inclusion map of X into itself, equal to the equality relation on X.",
+    "dependencies": [
+      "S08.prose-candidate.P039L024",
+      "S07.definition.P035L015"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P039L039": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionRestriction",
+    "summary": "For f from Y to Z and X included in Y, restrict its graph to first coordinates in X, preserving its values; f is an extension of the restricted function.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S08.notation.P038L010",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P040L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.RestrictionRangeIsImage",
+    "summary": "The range of the restriction of f to X is the direct image of X.",
+    "dependencies": [
+      "S08.definition.P039L039",
+      "S07.definition.P035L026O02",
+      "S08.definition.P039L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P040L010": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.InclusionIsRestrictedIdentity",
+    "summary": "Inclusion of X into Y is the restriction of the identity on Y to X.",
+    "dependencies": [
+      "S08.definition.P039L039",
+      "S08.prose-candidate.P039L034",
+      "S08.prose-candidate.P039L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FirstProjectionMap",
+    "summary": "The first-coordinate function from X times Y to X sends (x,y) to x; it exists for all sets X,Y.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S06.prose-candidate.P032L012",
+      "S06.prose-candidate.P031L028"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P040L016": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.SecondProjectionMap",
+    "summary": "The second-coordinate function from X times Y to Y sends (x,y) to y; it exists for all sets X,Y.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S06.prose-candidate.P032L012",
+      "S06.prose-candidate.P031L028"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P040L013O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FirstProjectionOntoIff",
+    "summary": "The first projection is onto X exactly when X is empty or Y is nonempty; the printed unqualified onto claim requires this correction.",
+    "dependencies": [
+      "S08.prose-candidate.P040L013",
+      "S08.prose-candidate.P039L012",
+      "S07.theorem.P035L038O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P040L017": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.SecondProjectionOntoIff",
+    "summary": "The second projection is onto Y exactly when Y is empty or X is nonempty.",
+    "dependencies": [
+      "S08.definition.P040L016",
+      "S08.prose-candidate.P039L012",
+      "S07.theorem.P035L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P040L018": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.ProjectionMapRangesEqualCoordinateSets",
+    "summary": "The ranges of coordinate projection maps equal the corresponding coordinate projection sets of the product.",
+    "dependencies": [
+      "S08.prose-candidate.P040L013",
+      "S08.definition.P040L016",
+      "S06.definition.P032L036",
+      "S06.definition.P032L038",
+      "S07.definition.P035L026O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L022": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.CanonicalQuotientMap",
+    "summary": "The canonical map sends each x in X to its equivalence class x/R.",
+    "dependencies": [
+      "S07.definition.P036L013",
+      "S07.prose-candidate.P036L019",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P040L022O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.CanonicalQuotientMapOnto",
+    "summary": "The canonical map from X to X/R is onto, including when X is empty.",
+    "dependencies": [
+      "S08.prose-candidate.P040L022",
+      "S08.prose-candidate.P039L012",
+      "S07.prose-candidate.P036L019"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P040L024": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionKernelRelation",
+    "summary": "For an onto function f from X to Y, relate a,b in X exactly when f(a) equals f(b). The construction also makes sense without onto, but the source paragraph assumes onto.",
+    "dependencies": [
+      "S08.notation.P038L010",
+      "S08.definition.P038L004",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P040L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionKernelIsEquivalence",
+    "summary": "For an onto function f from X to Y, equality of function values defines an equivalence relation on X.",
+    "dependencies": [
+      "S08.definition.P040L024",
+      "S07.definition.P036L007"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P040L026": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionFiber",
+    "summary": "For y in the codomain, its fiber is the set of domain elements x with f(x)=y.",
+    "dependencies": [
+      "S08.notation.P038L010",
+      "S08.definition.P038L004",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P040L028": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.OntoFibersAreClasses",
+    "summary": "For an onto function, each codomain fiber is a nonempty class of the kernel relation.",
+    "dependencies": [
+      "S08.definition.P040L026",
+      "S08.definition.P040L024",
+      "S07.definition.P036L013",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P040L029": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FiberMapOntoQuotient",
+    "summary": "For an onto function from X to Y, assigning to y its fiber is an onto function from Y to the kernel quotient X/R.",
+    "dependencies": [
+      "S08.definition.P040L026",
+      "S08.theorem.P040L028",
+      "S07.prose-candidate.P036L019",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P040L030": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.DistinctFibersOfOntoFunction",
+    "summary": "Distinct codomain elements of an onto function have distinct fibers.",
+    "dependencies": [
+      "S08.definition.P040L026",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P040L032": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.OneToOneFunction",
+    "summary": "A function is one-to-one when distinct domain elements have distinct values.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S08.notation.P038L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L033": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.InclusionIsOneToOne",
+    "summary": "Every inclusion map is one-to-one.",
+    "dependencies": [
+      "S08.prose-candidate.P039L024",
+      "S08.definition.P040L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.exercise.P040L034": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.ProjectionOneToOneCases",
+    "summary": "The first projection is injective iff X is empty or Y has at most one element; the second iff Y is empty or X has at most one element.",
+    "dependencies": [
+      "S08.prose-candidate.P040L013",
+      "S08.definition.P040L016",
+      "S08.definition.P040L032",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P040L042": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.Zero",
+    "summary": "Zero is the empty set.",
+    "dependencies": [
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P040L044": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.One",
+    "summary": "One is the singleton of zero.",
+    "dependencies": [
+      "S08.definition.P040L042",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P040L046": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.Two",
+    "summary": "Two is the unordered pair of zero and one.",
+    "dependencies": [
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S03.prose-candidate.P017L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P041L007": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.ZeroOneTwoSizes",
+    "summary": "Zero has no elements, one has exactly one, and two has exactly two distinct elements.",
+    "dependencies": [
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S08.definition.P040L046",
+      "S03.prose-candidate.P018L016"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.definition.P041L010": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.CharacteristicFunction",
+    "summary": "For A included in X, its characteristic function from X to Two takes value One on A and Zero on its complement in X.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S08.definition.P040L046",
+      "S05.definition.P025L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.theorem.P041L013": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.CharacteristicFunctionsCorrespondToSubsets",
+    "summary": "The assignment taking A to its characteristic function is a bijection from PowerSet(X) to the function set Two to the power X.",
+    "dependencies": [
+      "S08.definition.P041L010",
+      "S05.prose-candidate.P027L042",
+      "S08.definition.P038L020",
+      "S08.definition.P040L032",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.notation.P041L017": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionAssignmentNotation",
+    "summary": "Arrow notation describes the function by assigning a value to each argument; it denotes the corresponding graph.",
+    "dependencies": [
+      "S08.notation.P038L010",
+      "S08.notation.P038L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S08.exercise.P041L022": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionsFromEmpty",
+    "summary": "For any Y, the set of functions from empty to Y is the singleton containing the empty graph; source exercise (i).",
+    "dependencies": [
+      "S08.definition.P038L020",
+      "S03.prose-candidate.P016L018",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "i"
+  },
+  "S08.exercise.P041L023": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section08.NoFunctionsToEmptyFromNonempty",
+    "summary": "For nonempty X there is no function from X to empty; source exercise (ii).",
+    "dependencies": [
+      "S08.definition.P038L020",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "ii"
   }
 }

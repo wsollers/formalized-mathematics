@@ -427,5 +427,424 @@
       "S05.exercise.P028L052"
     ],
     "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P030L009": {
+    "reason": "Motivation for the explicit prefix family.",
+    "covered_by": [
+      "S06.definition.P030L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P030L030": {
+    "reason": "Continuation of order recovery from the four-element example.",
+    "covered_by": [
+      "S06.theorem.P030L029"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P031L011": {
+    "reason": "Motivation and explicit warning that the general order exercise anticipates a later definition.",
+    "covered_by": [
+      "S06.exercise.P031L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P031L016": {
+    "reason": "Motivation and explicit warning that the general order exercise anticipates a later definition.",
+    "covered_by": [
+      "S06.exercise.P031L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P031L023": {
+    "reason": "Continuation of the ordered-pair definition.",
+    "covered_by": [
+      "S06.definition.P031L022"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P031L026": {
+    "reason": "Proof introduction and case analysis for coordinate recovery, recorded as the main theorem and its explicit subsidiary claims.",
+    "covered_by": [
+      "S06.prose-candidate.P031L028",
+      "S06.theorem.P031L029",
+      "S06.theorem.P031L034"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P031L027": {
+    "reason": "Proof introduction and case analysis for coordinate recovery, recorded as the main theorem and its explicit subsidiary claims.",
+    "covered_by": [
+      "S06.prose-candidate.P031L028",
+      "S06.theorem.P031L029",
+      "S06.theorem.P031L034"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P031L033": {
+    "reason": "Proof introduction and case analysis for coordinate recovery, recorded as the main theorem and its explicit subsidiary claims.",
+    "covered_by": [
+      "S06.prose-candidate.P031L028",
+      "S06.theorem.P031L029",
+      "S06.theorem.P031L034"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P031L036": {
+    "reason": "Proof introduction and case analysis for coordinate recovery, recorded as the main theorem and its explicit subsidiary claims.",
+    "covered_by": [
+      "S06.prose-candidate.P031L028",
+      "S06.theorem.P031L029",
+      "S06.theorem.P031L034"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P031L042": {
+    "reason": "Continuation of the double power-set bound calculation.",
+    "covered_by": [
+      "S06.theorem.P031L040"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P032L007": {
+    "reason": "Continuation of the double power-set bound calculation.",
+    "covered_by": [
+      "S06.theorem.P031L040"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P032L027": {
+    "reason": "Proof steps removing the braces by two unions.",
+    "covered_by": [
+      "S06.theorem.P032L031"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P032L030": {
+    "reason": "Proof steps removing the braces by two unions.",
+    "covered_by": [
+      "S06.theorem.P032L031"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P032L039": {
+    "reason": "Joint name of the two projection sets, registered separately.",
+    "covered_by": [
+      "S06.definition.P032L036",
+      "S06.definition.P032L038"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P032L043": {
+    "reason": "Historical and terminological commentary on pathological set theory, not a new mathematical statement.",
+    "covered_by": [],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P032L044": {
+    "reason": "Historical and terminological commentary on pathological set theory, not a new mathematical statement.",
+    "covered_by": [],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P033L009": {
+    "reason": "Discussion of the abstraction boundary and reuse of the proved properties; no new axiom is adopted.",
+    "covered_by": [
+      "S06.definition.P031L022",
+      "S06.prose-candidate.P031L028",
+      "S06.theorem.P032L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P033L015": {
+    "reason": "Discussion of the abstraction boundary and reuse of the proved properties; no new axiom is adopted.",
+    "covered_by": [
+      "S06.definition.P031L022",
+      "S06.prose-candidate.P031L028",
+      "S06.theorem.P032L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P033L016": {
+    "reason": "Discussion of the abstraction boundary and reuse of the proved properties; no new axiom is adopted.",
+    "covered_by": [
+      "S06.definition.P031L022",
+      "S06.prose-candidate.P031L028",
+      "S06.theorem.P032L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P033L018": {
+    "reason": "Repeated coordinate equality characterization.",
+    "covered_by": [
+      "S06.prose-candidate.P031L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S06.prose-candidate.P033L020": {
+    "reason": "Commentary about the encoding-dependent membership fact.",
+    "covered_by": [
+      "S06.theorem.P033L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P034L006": {
+    "reason": "Binary-relation motivation using human relationships; higher arities are explicitly outside scope.",
+    "covered_by": [
+      "S07.prose-candidate.P034L027"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P034L014": {
+    "reason": "Binary-relation motivation using human relationships; higher arities are explicitly outside scope.",
+    "covered_by": [
+      "S07.prose-candidate.P034L027"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P034L019": {
+    "reason": "Binary-relation motivation using human relationships; higher arities are explicitly outside scope.",
+    "covered_by": [
+      "S07.prose-candidate.P034L027"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P034L026": {
+    "reason": "Continuation of the set-of-ordered-pairs definition.",
+    "covered_by": [
+      "S07.prose-candidate.P034L027"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P035L007": {
+    "reason": "Continuation of the set-of-ordered-pairs definition.",
+    "covered_by": [
+      "S07.prose-candidate.P034L027"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P035L018": {
+    "reason": "Membership characterization already part of the equality relation definition.",
+    "covered_by": [
+      "S07.definition.P035L015"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P035L022": {
+    "reason": "Membership characterization already part of bounded membership relation.",
+    "covered_by": [
+      "S07.definition.P035L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P035L024": {
+    "reason": "Projection terminology and repeated definitions of domain and range.",
+    "covered_by": [
+      "S07.definition.P035L026",
+      "S07.definition.P035L026O02"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P035L027": {
+    "reason": "Projection terminology and repeated definitions of domain and range.",
+    "covered_by": [
+      "S07.definition.P035L026",
+      "S07.definition.P035L026O02"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P035L034": {
+    "reason": "Marriage example illustrates domains and ranges; no assertion about pure sets beyond the registered definitions.",
+    "covered_by": [],
+    "source_review": "image-reviewed"
+  },
+  "S07.prose-candidate.P036L042": {
+    "reason": "Continuation of the partition correspondence proof.",
+    "covered_by": [
+      "S07.theorem.P036L033",
+      "S07.theorem.P036L033O02"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P038L009": {
+    "reason": "Global uniqueness clause used to fix the scope of the function definition.",
+    "covered_by": [
+      "S08.definition.P038L004"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P038L013": {
+    "reason": "Evaluation notation and value/argument vocabulary.",
+    "covered_by": [
+      "S08.notation.P038L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P038L023": {
+    "reason": "Alternative terminology for active functions and their graphs; Halmos identifies the function with its graph.",
+    "covered_by": [
+      "S08.notation.P038L024"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P038L025": {
+    "reason": "Alternative terminology for active functions and their graphs; Halmos identifies the function with its graph.",
+    "covered_by": [
+      "S08.notation.P038L024"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L009": {
+    "reason": "Restated domain/range properties and the lead-in to onto terminology.",
+    "covered_by": [
+      "S08.definition.P038L004",
+      "S07.definition.P035L026O02",
+      "S08.prose-candidate.P039L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L010": {
+    "reason": "Restated domain/range properties and the lead-in to onto terminology.",
+    "covered_by": [
+      "S08.definition.P038L004",
+      "S07.definition.P035L026O02",
+      "S08.prose-candidate.P039L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L011": {
+    "reason": "Restated domain/range properties and the lead-in to onto terminology.",
+    "covered_by": [
+      "S08.definition.P038L004",
+      "S07.definition.P035L026O02",
+      "S08.prose-candidate.P039L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L014": {
+    "reason": "Continuation of the direct-image definition.",
+    "covered_by": [
+      "S08.definition.P039L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L015": {
+    "reason": "Continuation of the direct-image definition.",
+    "covered_by": [
+      "S08.definition.P039L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L025": {
+    "reason": "Synonyms and explanation that the defining value prescription determines a unique graph.",
+    "covered_by": [
+      "S08.prose-candidate.P039L024",
+      "S08.theorem.P039L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L026": {
+    "reason": "Synonyms and explanation that the defining value prescription determines a unique graph.",
+    "covered_by": [
+      "S08.prose-candidate.P039L024",
+      "S08.theorem.P039L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P039L040": {
+    "reason": "Continuation of restriction, extension and restriction notation.",
+    "covered_by": [
+      "S08.definition.P039L039"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L007": {
+    "reason": "Continuation of restriction, extension and restriction notation.",
+    "covered_by": [
+      "S08.definition.P039L039"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L008": {
+    "reason": "Continuation of restriction, extension and restriction notation.",
+    "covered_by": [
+      "S08.definition.P039L039"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L015": {
+    "reason": "Notation for evaluation at an ordered pair, used in the projection definition.",
+    "covered_by": [
+      "S08.prose-candidate.P040L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L019": {
+    "reason": "Continuation of the comparison of projection maps with projection sets.",
+    "covered_by": [
+      "S08.theorem.P040L018"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L021": {
+    "reason": "Lead-in and terminology for the quotient map.",
+    "covered_by": [
+      "S08.prose-candidate.P040L022"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L023": {
+    "reason": "Lead-in and terminology for the quotient map.",
+    "covered_by": [
+      "S08.prose-candidate.P040L022"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L027": {
+    "reason": "Continuation of fiber construction and identification with kernel classes.",
+    "covered_by": [
+      "S08.definition.P040L026",
+      "S08.theorem.P040L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L037": {
+    "reason": "Introduction to the three explicitly registered finite ordinals; general natural numbers deferred.",
+    "covered_by": [
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S08.definition.P040L046"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L040": {
+    "reason": "Introduction to the three explicitly registered finite ordinals; general natural numbers deferred.",
+    "covered_by": [
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S08.definition.P040L046"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P040L041": {
+    "reason": "Introduction to the three explicitly registered finite ordinals; general natural numbers deferred.",
+    "covered_by": [
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S08.definition.P040L046"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P041L019": {
+    "reason": "Examples of arrow notation, already registered as notation.",
+    "covered_by": [
+      "S08.notation.P041L017"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S08.prose-candidate.P041L021": {
+    "reason": "Examples of arrow notation, already registered as notation.",
+    "covered_by": [
+      "S08.notation.P041L017"
+    ],
+    "source_review": "image-reviewed"
   }
 }

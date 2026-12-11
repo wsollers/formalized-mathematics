@@ -45,14 +45,14 @@ descriptive PascalCase alias name and explicit dependency IDs.
 
 Statuses distinguish `located`, `inventoried`, `implemented`, and `verified`.
 Retrieval does not constitute review, and an inventory entry is not a proof.
-The audit now covers sections 1-5 (PDF 9-29, printed 1-21), including implicit
+The audit now covers sections 1-8 (PDF 9-41, printed 1-33), including implicit
 exercises and displayed formulas. PDF 9 and 15 were text-reviewed; the rest
 were checked against images. `coverage/page_audits.json` records scope,
 fingerprints, item IDs, and excluded candidate IDs for each completed page.
 Finite-cardinality forward dependencies remain open despite the statements
 themselves being inventoried.
 
-`coverage/exclusions.json` retains 59 duplicate or explanatory candidate
+`coverage/exclusions.json` retains 115 duplicate or explanatory candidate
 dispositions with reasons and links to the curated items. Exclusions are not
 verified statements. The generator rejects exclusions of named axioms/results
 and reviewed statements; the checker rejects completed pages lacking matching
@@ -64,3 +64,7 @@ the preceding line as its source anchor and explains the omission.
 
 The full source audit precedes book formalization, following the earlier
 Landau and Kaplansky workflow. See REPRESENTATION.md for domain constraints.
+
+The sections 6-8 audit preserves original exercise subparts (i)-(iii) as
+`original_subpart`, not global statement numbers. DOMAIN_AUDIT.md records
+empty-set corrections and the scope of graph functions and projection maps.

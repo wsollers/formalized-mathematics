@@ -8,6 +8,6 @@
     "Halmos/NaiveSetTheory.lean": "01930f7835b7bde8a1053cbc52323e7b2f05664ca2dd49eac23df234fdfa5167",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
-  "scope": "Halmos sections 1-5 source audit; zero implemented book declarations.",
-  "manifest_sha256": "c4af19690f233ad99aec7d9c207673852aaaeb58408e18c9789ad688bc278e49"
+  "scope": "Halmos sections 1-8 source audit; zero implemented book declarations.",
+  "manifest_sha256": "cbd59ff455964db4b5a37718ab711ef90ba921646234138df6236211f6dc4317"
 }

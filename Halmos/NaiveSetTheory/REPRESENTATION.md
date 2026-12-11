@@ -60,6 +60,11 @@ represented by a member of that domain. No consistency claim is made.
   constructed through the least successor set. They are not positive naturals.
 - Ordered pairs use the set construction in section 6. A Lean product requires
   a proved encoding bridge; functions are graphs with specified domain/range.
+  Codomains are external bounds, not components of graph equality. Keep
+  evaluation and direct image as distinct operations. Product projection
+  maps have the precise onto and one-to-one conditions in DOMAIN_AUDIT.md.
+  Partitions contain only nonempty blocks; the quotient of the empty carrier
+  is empty even for its full equivalence relation.
 - General intersections require the source's nonempty-family condition;
   complements are relative to a containing set, not an absolute universe.
   Section 5 separately defines E-bounded intersection, which equals E on the

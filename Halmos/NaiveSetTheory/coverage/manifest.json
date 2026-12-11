@@ -1136,148 +1136,8 @@
       "summary": "For a collection of subsets of E, intersection of their power sets bounded by the power set of E equals the power set of their E-bounded intersection, including the empty collection."
     },
     {
-      "id": "S06.prose-candidate.P030L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 30,
-        "printed_page": "22",
-        "line_start": 9
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P030L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P030L030",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 30,
-        "printed_page": "22",
-        "line_start": 30
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P030L030",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P031L011",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 31,
-        "printed_page": "23",
-        "line_start": 11
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P031L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P031L016",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 31,
-        "printed_page": "23",
-        "line_start": 16
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P031L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P031L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 31,
-        "printed_page": "23",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P031L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P031L026",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 31,
-        "printed_page": "23",
-        "line_start": 26
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P031L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P031L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 31,
-        "printed_page": "23",
-        "line_start": 27
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P031L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
       "id": "S06.prose-candidate.P031L028",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1289,95 +1149,19 @@
         "line_start": 28
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P031L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P031L033",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 31,
-        "printed_page": "23",
-        "line_start": 33
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P031L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P031L036",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 31,
-        "printed_page": "23",
-        "line_start": 36
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P031L036",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P031L042",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 31,
-        "printed_page": "23",
-        "line_start": 42
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P031L042",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P032L007",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 32,
-        "printed_page": "24",
-        "line_start": 7
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P032L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.OrderedPairEquality",
+      "dependencies": [
+        "S06.definition.P031L022",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Ordered pairs are equal exactly when their respective first and second coordinates are equal."
     },
     {
       "id": "S06.prose-candidate.P032L012",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1389,211 +1173,15 @@
         "line_start": 12
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P032L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P032L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 32,
-        "printed_page": "24",
-        "line_start": 27
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P032L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P032L030",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 32,
-        "printed_page": "24",
-        "line_start": 30
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P032L030",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P032L039",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 32,
-        "printed_page": "24",
-        "line_start": 39
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P032L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P032L043",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 32,
-        "printed_page": "24",
-        "line_start": 43
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P032L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P032L044",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 32,
-        "printed_page": "24",
-        "line_start": 44
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P032L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P033L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 33,
-        "printed_page": "25",
-        "line_start": 9
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P033L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P033L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 33,
-        "printed_page": "25",
-        "line_start": 15
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P033L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P033L016",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 33,
-        "printed_page": "25",
-        "line_start": 16
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P033L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P033L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 33,
-        "printed_page": "25",
-        "line_start": 18
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P033L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S06.prose-candidate.P033L020",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 6,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 33,
-        "printed_page": "25",
-        "line_start": 20
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section06.prose_candidate_P033L020",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.CartesianProduct",
+      "dependencies": [
+        "S06.theorem.P032L010",
+        "S06.definition.P031L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The Cartesian product of A,B consists exactly of ordered pairs with first coordinate in A and second coordinate in B."
     },
     {
       "id": "S06.exercise.P033L031",
@@ -1609,95 +1197,20 @@
         "line_start": 31
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section06.exercise_P033L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P034L006",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 34,
-        "printed_page": "26",
-        "line_start": 6
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P034L006",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P034L014",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 34,
-        "printed_page": "26",
-        "line_start": 14
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P034L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P034L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 34,
-        "printed_page": "26",
-        "line_start": 19
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P034L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P034L026",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 34,
-        "printed_page": "26",
-        "line_start": 26
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P034L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductDistributesOverUnion",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The product of A union B with X equals the union of A times X and B times X; source exercise part (i).",
+      "original_subpart": "i"
     },
     {
       "id": "S07.prose-candidate.P034L027",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1709,35 +1222,18 @@
         "line_start": 27
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P034L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P035L007",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 35,
-        "printed_page": "27",
-        "line_start": 7
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P035L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.BinaryRelation",
+      "dependencies": [
+        "S06.definition.P031L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A binary relation is a set all of whose members are ordered pairs."
     },
     {
       "id": "S07.prose-candidate.P035L012",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1749,115 +1245,19 @@
         "line_start": 12
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P035L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P035L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 35,
-        "printed_page": "27",
-        "line_start": 18
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P035L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P035L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 35,
-        "printed_page": "27",
-        "line_start": 22
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P035L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P035L024",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 35,
-        "printed_page": "27",
-        "line_start": 24
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P035L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P035L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 35,
-        "printed_page": "27",
-        "line_start": 27
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P035L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P035L034",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 35,
-        "printed_page": "27",
-        "line_start": 34
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P035L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.EmptyIsRelation",
+      "dependencies": [
+        "S07.prose-candidate.P034L027",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The empty set is a binary relation."
     },
     {
       "id": "S07.prose-candidate.P035L050",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1869,15 +1269,18 @@
         "line_start": 50
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P035L050",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.SymmetricRelation",
+      "dependencies": [
+        "S07.notation.P035L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A relation is symmetric when x R y implies y R x."
     },
     {
       "id": "S07.prose-candidate.P036L011",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1889,15 +1292,21 @@
         "line_start": 11
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P036L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.Partition",
+      "dependencies": [
+        "S04.definition.P023L011",
+        "S01.prose-candidate.P011L014",
+        "S04.prose-candidate.P020L024",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A partition of X is a pairwise disjoint collection of nonempty subsets of X whose union is X."
     },
     {
       "id": "S07.prose-candidate.P036L019",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1909,15 +1318,20 @@
         "line_start": 19
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P036L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.QuotientSet",
+      "dependencies": [
+        "S07.definition.P036L013",
+        "S05.prose-candidate.P027L042",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "X/R is the collection of equivalence classes of members of X."
     },
     {
       "id": "S07.prose-candidate.P036L024",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1929,15 +1343,20 @@
         "line_start": 24
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P036L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.PartitionInducedRelation",
+      "dependencies": [
+        "S07.prose-candidate.P036L011",
+        "S06.prose-candidate.P032L012",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a partition C of X, x and y are related exactly when they belong to one common member of C."
     },
     {
       "id": "S07.prose-candidate.P036L039",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1949,175 +1368,20 @@
         "line_start": 39
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P036L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S07.prose-candidate.P036L042",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 7,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 36,
-        "printed_page": "28",
-        "line_start": 42
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section07.prose_candidate_P036L042",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P038L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 38,
-        "printed_page": "30",
-        "line_start": 9
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P038L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P038L013",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 38,
-        "printed_page": "30",
-        "line_start": 13
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P038L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P038L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 38,
-        "printed_page": "30",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P038L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P038L025",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 38,
-        "printed_page": "30",
-        "line_start": 25
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P038L025",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P039L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 39,
-        "printed_page": "31",
-        "line_start": 9
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P039L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 39,
-        "printed_page": "31",
-        "line_start": 10
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P039L011",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 39,
-        "printed_page": "31",
-        "line_start": 11
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.IntersectingClassesAreEqual",
+      "dependencies": [
+        "S07.definition.P036L013",
+        "S07.definition.P036L007",
+        "S04.definition.P023L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Equivalence classes with a common member are equal; distinct classes are disjoint."
     },
     {
       "id": "S08.prose-candidate.P039L012",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2129,55 +1393,19 @@
         "line_start": 12
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P039L014",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 39,
-        "printed_page": "31",
-        "line_start": 14
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P039L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 39,
-        "printed_page": "31",
-        "line_start": 15
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.OntoFunction",
+      "dependencies": [
+        "S08.definition.P038L004",
+        "S07.definition.P035L026O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A function from X to Y is onto when its range equals Y."
     },
     {
       "id": "S08.prose-candidate.P039L024",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2189,55 +1417,21 @@
         "line_start": 24
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P039L025",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 39,
-        "printed_page": "31",
-        "line_start": 25
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L025",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P039L026",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 39,
-        "printed_page": "31",
-        "line_start": 26
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.InclusionMap",
+      "dependencies": [
+        "S07.definition.P035L015",
+        "S08.definition.P038L004",
+        "S06.prose-candidate.P032L012",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For X included in Y, the inclusion map is the equality graph in X times Y and takes each x to itself."
     },
     {
       "id": "S08.prose-candidate.P039L034",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2249,75 +1443,19 @@
         "line_start": 34
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P039L040",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 39,
-        "printed_page": "31",
-        "line_start": 40
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P040L007",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 40,
-        "printed_page": "32",
-        "line_start": 7
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P040L008",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 40,
-        "printed_page": "32",
-        "line_start": 8
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.IdentityMap",
+      "dependencies": [
+        "S08.prose-candidate.P039L024",
+        "S07.definition.P035L015"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The identity on X is the inclusion map of X into itself, equal to the equality relation on X."
     },
     {
       "id": "S08.prose-candidate.P040L013",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2329,75 +1467,20 @@
         "line_start": 13
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P040L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 40,
-        "printed_page": "32",
-        "line_start": 15
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P040L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 40,
-        "printed_page": "32",
-        "line_start": 19
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P040L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 40,
-        "printed_page": "32",
-        "line_start": 21
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FirstProjectionMap",
+      "dependencies": [
+        "S08.definition.P038L004",
+        "S06.prose-candidate.P032L012",
+        "S06.prose-candidate.P031L028"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The first-coordinate function from X times Y to X sends (x,y) to x; it exists for all sets X,Y."
     },
     {
       "id": "S08.prose-candidate.P040L022",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2409,55 +1492,20 @@
         "line_start": 22
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P040L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 40,
-        "printed_page": "32",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P040L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 40,
-        "printed_page": "32",
-        "line_start": 27
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.CanonicalQuotientMap",
+      "dependencies": [
+        "S07.definition.P036L013",
+        "S07.prose-candidate.P036L019",
+        "S08.definition.P038L004"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The canonical map sends each x in X to its equivalence class x/R."
     },
     {
       "id": "S08.prose-candidate.P040L033",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2469,111 +1517,15 @@
         "line_start": 33
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P040L037",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 40,
-        "printed_page": "32",
-        "line_start": 37
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L037",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P040L040",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 40,
-        "printed_page": "32",
-        "line_start": 40
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P040L041",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 40,
-        "printed_page": "32",
-        "line_start": 41
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L041",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P041L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 41,
-        "printed_page": "33",
-        "line_start": 19
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P041L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S08.prose-candidate.P041L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 8,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 41,
-        "printed_page": "33",
-        "line_start": 21
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section08.prose_candidate_P041L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.InclusionIsOneToOne",
+      "dependencies": [
+        "S08.prose-candidate.P039L024",
+        "S08.definition.P040L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every inclusion map is one-to-one."
     },
     {
       "id": "S08.exercise.P041L022",
@@ -2589,11 +1541,17 @@
         "line_start": 22
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section08.exercise_P041L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionsFromEmpty",
+      "dependencies": [
+        "S08.definition.P038L020",
+        "S03.prose-candidate.P016L018",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For any Y, the set of functions from empty to Y is the singleton containing the empty graph; source exercise (i).",
+      "original_subpart": "i"
     },
     {
       "id": "S09.prose-candidate.P042L006",
@@ -14055,6 +13013,2045 @@
       "source_review": "image-reviewed",
       "lean_file": null,
       "summary": "E is included in the power set of its union; strictness is possible, for example E empty."
+    },
+    {
+      "id": "S06.definition.P030L011",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 30,
+        "printed_page": "22",
+        "line_start": 11
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.definition_P030L011",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.FourPointPrefixFamily",
+      "dependencies": [
+        "S04.definition.P022L023"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For distinct a,b,c,d ordered c,b,d,a, form the family with members {c}, {c,b}, {c,b,d}, {c,b,d,a}."
+    },
+    {
+      "id": "S06.theorem.P030L029",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 30,
+        "printed_page": "22",
+        "line_start": 29
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P030L029",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.FourPointOrderRecoveredFromPrefixes",
+      "dependencies": [
+        "S06.definition.P030L011",
+        "S01.prose-candidate.P011L014",
+        "S05.definition.P025L004"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For four distinct entries the family of successive prefixes uniquely recovers their order by inclusion and successive differences."
+    },
+    {
+      "id": "S06.exercise.P031L014",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.exercise_P031L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.CharacterizeOrderPrefixFamilies",
+      "dependencies": [
+        "S01.prose-candidate.P011L014",
+        "S05.prose-candidate.P027L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Characterize intrinsically the families of subsets of A that arise as principal inclusive initial segments of an order. The source explicitly defers a formal definition of order; later order dependencies remain open."
+    },
+    {
+      "id": "S06.definition.P031L022",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 22
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.definition_P031L022",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.OrderedPair",
+      "dependencies": [
+        "S03.prose-candidate.P017L032",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The ordered pair of a and b is the unordered pair whose members are the singleton of a and the unordered pair of a and b; a,b are its first and second coordinates."
+    },
+    {
+      "id": "S06.theorem.P031L029",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 29
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P031L029",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.OrderedPairIsSingletonIffCoordinatesEqual",
+      "dependencies": [
+        "S06.definition.P031L022",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The ordered pair of a,b is a singleton exactly when a equals b; in that case it is the singleton of the singleton of a."
+    },
+    {
+      "id": "S06.theorem.P031L034",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P031L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.DistinctCoordinatePairMembers",
+      "dependencies": [
+        "S06.definition.P031L022",
+        "S03.definition.P018L013",
+        "S03.prose-candidate.P017L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If a differs from b, the pair has exactly one singleton member, {a}, and exactly one nonsingleton member, {a,b}."
+    },
+    {
+      "id": "S06.theorem.P031L040",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 40
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P031L040",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.OrderedPairsHaveDoublePowerSetBound",
+      "dependencies": [
+        "S06.definition.P031L022",
+        "S05.prose-candidate.P027L042",
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If a belongs to A and b belongs to B, their ordered pair belongs to the power set of the power set of A union B."
+    },
+    {
+      "id": "S06.theorem.P032L010",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P032L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.CartesianProductExistsUnique",
+      "dependencies": [
+        "S06.theorem.P031L040",
+        "S02.axiom.P014L013",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Specification in the double power-set bound and extension produce a unique set consisting of exactly the ordered pairs from A and B."
+    },
+    {
+      "id": "S06.theorem.P032L016",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P032L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductSubsetsContainOrderedPairs",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every member of a Cartesian product and of any subset of it is an ordered pair."
+    },
+    {
+      "id": "S06.theorem.P032L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P032L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.PairSetHasProductBound",
+      "dependencies": [
+        "S06.definition.P031L022",
+        "S04.prose-candidate.P020L024",
+        "S06.prose-candidate.P032L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every set of ordered pairs is included in a Cartesian product; both factors may be the union of the union of that set."
+    },
+    {
+      "id": "S06.theorem.P032L031",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 31
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P032L031",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.CoordinatesBelongToDoubleUnion",
+      "dependencies": [
+        "S06.definition.P031L022",
+        "S04.prose-candidate.P020L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Both coordinates of each ordered pair in R belong to the union of the union of R."
+    },
+    {
+      "id": "S06.definition.P032L036",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 36
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.definition_P032L036",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.FirstCoordinateProjectionSet",
+      "dependencies": [
+        "S06.theorem.P032L031",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The first projection of R consists of a such that some pair (a,b) belongs to R, bounded by its double union."
+    },
+    {
+      "id": "S06.definition.P032L038",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 38
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.definition_P032L038",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.SecondCoordinateProjectionSet",
+      "dependencies": [
+        "S06.theorem.P032L031",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The second projection of R consists of b such that some pair (a,b) belongs to R, bounded by its double union."
+    },
+    {
+      "id": "S06.theorem.P032L033",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 33
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P032L033",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.CoordinateProjectionsAreLeastProductBounds",
+      "dependencies": [
+        "S06.definition.P032L036",
+        "S06.definition.P032L038",
+        "S06.prose-candidate.P032L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A pair set is included in the product of its coordinate projections, and any containing product includes these projections in its respective factors."
+    },
+    {
+      "id": "S06.theorem.P033L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P033L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.UnorderedPairBelongsToOrderedPair",
+      "dependencies": [
+        "S06.definition.P031L022",
+        "S03.prose-candidate.P017L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The unordered pair of a,b is a member of their ordered pair; this is an encoding-dependent property."
+    },
+    {
+      "id": "S06.exercise.P033L037",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 37
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.exercise_P033L037",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductIntersection",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The product of A intersect B with X intersect Y equals the intersection of A times X and B times Y; source part (ii).",
+      "original_subpart": "ii"
+    },
+    {
+      "id": "S06.exercise.P033L041",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 41
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.exercise_P033L041",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductDifference",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S05.definition.P025L004"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The product of A minus B with X equals A times X minus B times X; source part (iii).",
+      "original_subpart": "iii"
+    },
+    {
+      "id": "S06.theorem.P033L042",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 42
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P033L042",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductEmptyIffFactorEmpty",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A Cartesian product is empty exactly when at least one factor is empty."
+    },
+    {
+      "id": "S06.theorem.P033L043",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 43
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P033L043",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.ProductMonotone",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Inclusion in both factors implies inclusion of the Cartesian products."
+    },
+    {
+      "id": "S06.theorem.P033L043O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 6,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 43
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section06.theorem_P033L043O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section06.NonemptyProductInclusionReflectsFactors",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S01.prose-candidate.P011L014",
+        "S06.theorem.P033L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If A times B is nonempty, its inclusion in X times Y implies A included in X and B included in Y."
+    },
+    {
+      "id": "S07.notation.P035L008",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 8
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.notation_P035L008",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.Relates",
+      "dependencies": [
+        "S07.prose-candidate.P034L027",
+        "S06.definition.P031L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Write x R y for membership of the ordered pair (x,y) in R."
+    },
+    {
+      "id": "S07.theorem.P035L014",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P035L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.ProductIsRelation",
+      "dependencies": [
+        "S07.prose-candidate.P034L027",
+        "S06.prose-candidate.P032L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every Cartesian product is a binary relation."
+    },
+    {
+      "id": "S07.definition.P035L015",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.definition_P035L015",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.EqualityRelation",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S02.axiom.P014L013",
+        "S01.notation.P010L026"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "On X, specify the pairs in X times X whose coordinates are equal."
+    },
+    {
+      "id": "S07.definition.P035L019",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.definition_P035L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.BoundedMembershipRelation",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S05.prose-candidate.P027L042",
+        "S02.axiom.P014L013",
+        "S01.primitive.P010L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Specify the pairs (x,A) in X times PowerSet(X) for which x belongs to A; this is bounded membership, not a global membership set."
+    },
+    {
+      "id": "S07.definition.P035L026",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.definition_P035L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.RelationDomain",
+      "dependencies": [
+        "S07.prose-candidate.P034L027",
+        "S06.definition.P032L036"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The domain of a relation is its first coordinate projection."
+    },
+    {
+      "id": "S07.definition.P035L026O02",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.definition_P035L026O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.RelationRange",
+      "dependencies": [
+        "S07.prose-candidate.P034L027",
+        "S06.definition.P032L038"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The range of a relation is its second coordinate projection."
+    },
+    {
+      "id": "S07.theorem.P035L038",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 38
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P035L038",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.EmptyRelationDomainAndRange",
+      "dependencies": [
+        "S07.definition.P035L026",
+        "S07.definition.P035L026O02",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The domain and range of the empty relation are both empty."
+    },
+    {
+      "id": "S07.theorem.P035L038O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 38
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P035L038O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.ProductRelationDomain",
+      "dependencies": [
+        "S07.definition.P035L026",
+        "S06.prose-candidate.P032L012",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The domain of X times Y is X when Y is nonempty and is empty when Y is empty. This corrects the source's unqualified equality."
+    },
+    {
+      "id": "S07.theorem.P035L039",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 39
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P035L039",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.ProductRelationRange",
+      "dependencies": [
+        "S07.definition.P035L026O02",
+        "S06.prose-candidate.P032L012",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The range of X times Y is Y when X is nonempty and is empty when X is empty. This corrects the source's unqualified equality."
+    },
+    {
+      "id": "S07.theorem.P035L039O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 39
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P035L039O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.EqualityRelationDomainAndRange",
+      "dependencies": [
+        "S07.definition.P035L015",
+        "S07.definition.P035L026",
+        "S07.definition.P035L026O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Both the domain and range of equality on X are X, including empty X."
+    },
+    {
+      "id": "S07.theorem.P035L040",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 40
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P035L040",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.MembershipRelationDomainAndRange",
+      "dependencies": [
+        "S07.definition.P035L019",
+        "S07.definition.P035L026",
+        "S07.definition.P035L026O02",
+        "S05.prose-candidate.P027L042",
+        "S05.definition.P025L004",
+        "S03.definition.P018L013",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The domain of bounded membership on X is X and its range is PowerSet(X) minus the singleton of empty."
+    },
+    {
+      "id": "S07.definition.P035L044",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 44
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.definition_P035L044",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.RelationFromTo",
+      "dependencies": [
+        "S07.prose-candidate.P034L027",
+        "S06.prose-candidate.P032L012",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A relation from X to Y is a subset of X times Y; a relation in X is a relation from X to X."
+    },
+    {
+      "id": "S07.theorem.P035L044O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 44
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P035L044O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.RelationBoundsItsDomainAndRange",
+      "dependencies": [
+        "S07.definition.P035L026",
+        "S07.definition.P035L026O02",
+        "S06.theorem.P032L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A relation included in X times Y has domain included in X and range included in Y."
+    },
+    {
+      "id": "S07.definition.P035L049",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 49
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.definition_P035L049",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.ReflexiveRelation",
+      "dependencies": [
+        "S07.definition.P035L044",
+        "S07.notation.P035L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A relation in X is reflexive when every x in X relates to itself."
+    },
+    {
+      "id": "S07.definition.P035L050O02",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 50
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.definition_P035L050O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.TransitiveRelation",
+      "dependencies": [
+        "S07.notation.P035L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A relation is transitive when x R y and y R z imply x R z."
+    },
+    {
+      "id": "S07.exercise.P035L051",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 51
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.exercise_P035L051",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.ReflexivityIndependent",
+      "dependencies": [
+        "S07.definition.P035L049",
+        "S07.prose-candidate.P035L050",
+        "S07.definition.P035L050O02",
+        "S07.prose-candidate.P035L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Exhibit a symmetric transitive relation that is not reflexive on its specified carrier, for example empty on a nonempty carrier."
+    },
+    {
+      "id": "S07.exercise.P035L051O02",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 51
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.exercise_P035L051O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.SymmetryIndependent",
+      "dependencies": [
+        "S07.definition.P035L049",
+        "S07.prose-candidate.P035L050",
+        "S07.definition.P035L050O02",
+        "S06.definition.P031L022",
+        "S03.prose-candidate.P017L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Exhibit a reflexive transitive relation that is not symmetric, using a two-element carrier with both loops and one directed edge."
+    },
+    {
+      "id": "S07.exercise.P035L051O03",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 51
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.exercise_P035L051O03",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.TransitivityIndependent",
+      "dependencies": [
+        "S07.definition.P035L049",
+        "S07.prose-candidate.P035L050",
+        "S07.definition.P035L050O02",
+        "S04.prose-candidate.P022L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Exhibit a reflexive symmetric relation that is not transitive, using a three-element carrier with loops and two adjacent undirected edges."
+    },
+    {
+      "id": "S07.definition.P036L007",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 7
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.definition_P036L007",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.EquivalenceRelation",
+      "dependencies": [
+        "S07.definition.P035L049",
+        "S07.prose-candidate.P035L050",
+        "S07.definition.P035L050O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "An equivalence relation in X is reflexive, symmetric and transitive."
+    },
+    {
+      "id": "S07.theorem.P036L008",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 8
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P036L008",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.EqualityIsLeastEquivalence",
+      "dependencies": [
+        "S07.definition.P035L015",
+        "S07.definition.P036L007",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Equality is an equivalence relation on X and is included in every equivalence relation on X."
+    },
+    {
+      "id": "S07.theorem.P036L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P036L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.ProductIsGreatestEquivalence",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S07.definition.P036L007",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "X times X is an equivalence relation on X and includes every equivalence relation on X."
+    },
+    {
+      "id": "S07.definition.P036L013",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.definition_P036L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.EquivalenceClass",
+      "dependencies": [
+        "S07.definition.P036L007",
+        "S02.axiom.P014L013",
+        "S07.notation.P035L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For x in X and an equivalence relation R on X, the class x/R consists of y in X with x R y."
+    },
+    {
+      "id": "S07.theorem.P036L016",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P036L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.EqualityClassesAreSingletons",
+      "dependencies": [
+        "S07.definition.P036L013",
+        "S07.definition.P035L015",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The equivalence class of x under equality on X is the singleton of x."
+    },
+    {
+      "id": "S07.theorem.P036L017",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P036L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.FullRelationClass",
+      "dependencies": [
+        "S07.definition.P036L013",
+        "S06.prose-candidate.P032L012",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For x in X, its class under X times X is X. There is exactly one class when X is nonempty; none when X is empty."
+    },
+    {
+      "id": "S07.exercise.P036L021",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 21
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.exercise_P036L021",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.QuotientSetExists",
+      "dependencies": [
+        "S07.prose-candidate.P036L019",
+        "S05.prose-candidate.P027L042",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Specify within PowerSet(X) the sets equal to x/R for some x in X; this constructs X/R."
+    },
+    {
+      "id": "S07.theorem.P036L033",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 33
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P036L033",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.ClassesPartitionCarrier",
+      "dependencies": [
+        "S07.prose-candidate.P036L019",
+        "S07.definition.P036L007",
+        "S07.prose-candidate.P036L011"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The classes of an equivalence relation on X form a partition of X."
+    },
+    {
+      "id": "S07.theorem.P036L033O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 33
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P036L033O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.ClassPartitionInducesOriginalRelation",
+      "dependencies": [
+        "S07.theorem.P036L033",
+        "S07.prose-candidate.P036L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The relation induced by the partition X/R is R."
+    },
+    {
+      "id": "S07.theorem.P036L034",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P036L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.PartitionInducesEquivalence",
+      "dependencies": [
+        "S07.prose-candidate.P036L024",
+        "S07.definition.P036L007"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The relation induced by any partition of X is an equivalence relation on X."
+    },
+    {
+      "id": "S07.theorem.P036L034O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P036L034O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.InducedClassesRecoverPartition",
+      "dependencies": [
+        "S07.prose-candidate.P036L024",
+        "S07.theorem.P036L034",
+        "S07.prose-candidate.P036L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The quotient of X by the relation induced by its partition C is exactly C."
+    },
+    {
+      "id": "S07.theorem.P036L037",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 37
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P036L037",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.MemberBelongsToItsClass",
+      "dependencies": [
+        "S07.definition.P036L013",
+        "S07.definition.P035L049"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Each x in X belongs to its own equivalence class."
+    },
+    {
+      "id": "S07.theorem.P037L014",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 37,
+        "printed_page": "29",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.theorem_P037L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section07.InducedClassIsPartitionBlock",
+      "dependencies": [
+        "S07.prose-candidate.P036L024",
+        "S07.definition.P036L013",
+        "S07.prose-candidate.P036L011"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For x in X, its class under the induced relation is the unique block of the partition containing x."
+    },
+    {
+      "id": "S08.definition.P038L004",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 38,
+        "printed_page": "30",
+        "line_start": 4
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P038L004",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionFromTo",
+      "dependencies": [
+        "S07.prose-candidate.P034L027",
+        "S07.definition.P035L044",
+        "S07.definition.P035L026"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A function from X to Y is a globally single-valued relation contained in X times Y with domain X. The global uniqueness sentence and subsequent graph bounds fix the intended scope."
+    },
+    {
+      "id": "S08.notation.P038L010",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 38,
+        "printed_page": "30",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.notation_P038L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionValue",
+      "dependencies": [
+        "S08.definition.P038L004",
+        "S07.notation.P035L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For x in the domain, f(x) denotes the unique y related to x; distinguish evaluation from the direct image of a subset."
+    },
+    {
+      "id": "S08.definition.P038L020",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 38,
+        "printed_page": "30",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P038L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionSet",
+      "dependencies": [
+        "S08.definition.P038L004",
+        "S05.prose-candidate.P027L042",
+        "S06.prose-candidate.P032L012",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Y to the power X is the set of all function graphs from X to Y, specified inside PowerSet(X times Y)."
+    },
+    {
+      "id": "S08.notation.P038L024",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 38,
+        "printed_page": "30",
+        "line_start": 24
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.notation_P038L024",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionGraph",
+      "dependencies": [
+        "S08.definition.P038L004"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "In this book the function is its graph; alternative active-function vocabulary does not create a second object."
+    },
+    {
+      "id": "S08.definition.P039L013",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P039L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.DirectImage",
+      "dependencies": [
+        "S08.definition.P038L004",
+        "S08.notation.P038L010",
+        "S02.axiom.P014L013",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For A included in X and f from X to Y, the direct image is the set of y in Y attained at an argument in A."
+    },
+    {
+      "id": "S08.theorem.P039L022",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 22
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P039L022",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.ImageOfDomainIsRange",
+      "dependencies": [
+        "S08.definition.P039L013",
+        "S07.definition.P035L026O02",
+        "S08.prose-candidate.P039L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The direct image of a function's domain is its range; onto is equivalent to this image being Y."
+    },
+    {
+      "id": "S08.theorem.P039L028",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 28
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P039L028",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.InclusionMapExistsUnique",
+      "dependencies": [
+        "S08.prose-candidate.P039L024",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For X included in Y there is exactly one function from X to Y taking each x to itself."
+    },
+    {
+      "id": "S08.definition.P039L039",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 39
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P039L039",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionRestriction",
+      "dependencies": [
+        "S08.definition.P038L004",
+        "S08.notation.P038L010",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For f from Y to Z and X included in Y, restrict its graph to first coordinates in X, preserving its values; f is an extension of the restricted function."
+    },
+    {
+      "id": "S08.theorem.P040L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P040L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.RestrictionRangeIsImage",
+      "dependencies": [
+        "S08.definition.P039L039",
+        "S07.definition.P035L026O02",
+        "S08.definition.P039L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The range of the restriction of f to X is the direct image of X."
+    },
+    {
+      "id": "S08.theorem.P040L010",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P040L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.InclusionIsRestrictedIdentity",
+      "dependencies": [
+        "S08.definition.P039L039",
+        "S08.prose-candidate.P039L034",
+        "S08.prose-candidate.P039L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Inclusion of X into Y is the restriction of the identity on Y to X."
+    },
+    {
+      "id": "S08.definition.P040L016",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P040L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.SecondProjectionMap",
+      "dependencies": [
+        "S08.definition.P038L004",
+        "S06.prose-candidate.P032L012",
+        "S06.prose-candidate.P031L028"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The second-coordinate function from X times Y to Y sends (x,y) to y; it exists for all sets X,Y."
+    },
+    {
+      "id": "S08.theorem.P040L013O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P040L013O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FirstProjectionOntoIff",
+      "dependencies": [
+        "S08.prose-candidate.P040L013",
+        "S08.prose-candidate.P039L012",
+        "S07.theorem.P035L038O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The first projection is onto X exactly when X is empty or Y is nonempty; the printed unqualified onto claim requires this correction."
+    },
+    {
+      "id": "S08.theorem.P040L017",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P040L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.SecondProjectionOntoIff",
+      "dependencies": [
+        "S08.definition.P040L016",
+        "S08.prose-candidate.P039L012",
+        "S07.theorem.P035L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The second projection is onto Y exactly when Y is empty or X is nonempty."
+    },
+    {
+      "id": "S08.theorem.P040L018",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P040L018",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.ProjectionMapRangesEqualCoordinateSets",
+      "dependencies": [
+        "S08.prose-candidate.P040L013",
+        "S08.definition.P040L016",
+        "S06.definition.P032L036",
+        "S06.definition.P032L038",
+        "S07.definition.P035L026O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The ranges of coordinate projection maps equal the corresponding coordinate projection sets of the product."
+    },
+    {
+      "id": "S08.theorem.P040L022O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 22
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P040L022O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.CanonicalQuotientMapOnto",
+      "dependencies": [
+        "S08.prose-candidate.P040L022",
+        "S08.prose-candidate.P039L012",
+        "S07.prose-candidate.P036L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The canonical map from X to X/R is onto, including when X is empty."
+    },
+    {
+      "id": "S08.definition.P040L024",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 24
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P040L024",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionKernelRelation",
+      "dependencies": [
+        "S08.notation.P038L010",
+        "S08.definition.P038L004",
+        "S06.prose-candidate.P032L012",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For an onto function f from X to Y, relate a,b in X exactly when f(a) equals f(b). The construction also makes sense without onto, but the source paragraph assumes onto."
+    },
+    {
+      "id": "S08.theorem.P040L025",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P040L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionKernelIsEquivalence",
+      "dependencies": [
+        "S08.definition.P040L024",
+        "S07.definition.P036L007"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For an onto function f from X to Y, equality of function values defines an equivalence relation on X."
+    },
+    {
+      "id": "S08.definition.P040L026",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P040L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionFiber",
+      "dependencies": [
+        "S08.notation.P038L010",
+        "S08.definition.P038L004",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For y in the codomain, its fiber is the set of domain elements x with f(x)=y."
+    },
+    {
+      "id": "S08.theorem.P040L028",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 28
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P040L028",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.OntoFibersAreClasses",
+      "dependencies": [
+        "S08.definition.P040L026",
+        "S08.definition.P040L024",
+        "S07.definition.P036L013",
+        "S08.prose-candidate.P039L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For an onto function, each codomain fiber is a nonempty class of the kernel relation."
+    },
+    {
+      "id": "S08.theorem.P040L029",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 29
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P040L029",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FiberMapOntoQuotient",
+      "dependencies": [
+        "S08.definition.P040L026",
+        "S08.theorem.P040L028",
+        "S07.prose-candidate.P036L019",
+        "S08.prose-candidate.P039L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For an onto function from X to Y, assigning to y its fiber is an onto function from Y to the kernel quotient X/R."
+    },
+    {
+      "id": "S08.theorem.P040L030",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 30
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P040L030",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.DistinctFibersOfOntoFunction",
+      "dependencies": [
+        "S08.definition.P040L026",
+        "S08.prose-candidate.P039L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Distinct codomain elements of an onto function have distinct fibers."
+    },
+    {
+      "id": "S08.definition.P040L032",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 32
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P040L032",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.OneToOneFunction",
+      "dependencies": [
+        "S08.definition.P038L004",
+        "S08.notation.P038L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A function is one-to-one when distinct domain elements have distinct values."
+    },
+    {
+      "id": "S08.exercise.P040L034",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.exercise_P040L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.ProjectionOneToOneCases",
+      "dependencies": [
+        "S08.prose-candidate.P040L013",
+        "S08.definition.P040L016",
+        "S08.definition.P040L032",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The first projection is injective iff X is empty or Y has at most one element; the second iff Y is empty or X has at most one element."
+    },
+    {
+      "id": "S08.definition.P040L042",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 42
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P040L042",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.Zero",
+      "dependencies": [
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Zero is the empty set."
+    },
+    {
+      "id": "S08.definition.P040L044",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 44
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P040L044",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.One",
+      "dependencies": [
+        "S08.definition.P040L042",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "One is the singleton of zero."
+    },
+    {
+      "id": "S08.definition.P040L046",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 46
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P040L046",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.Two",
+      "dependencies": [
+        "S08.definition.P040L042",
+        "S08.definition.P040L044",
+        "S03.prose-candidate.P017L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Two is the unordered pair of zero and one."
+    },
+    {
+      "id": "S08.theorem.P041L007",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 41,
+        "printed_page": "33",
+        "line_start": 7
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P041L007",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.ZeroOneTwoSizes",
+      "dependencies": [
+        "S08.definition.P040L042",
+        "S08.definition.P040L044",
+        "S08.definition.P040L046",
+        "S03.prose-candidate.P018L016"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Zero has no elements, one has exactly one, and two has exactly two distinct elements."
+    },
+    {
+      "id": "S08.definition.P041L010",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 41,
+        "printed_page": "33",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.definition_P041L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.CharacteristicFunction",
+      "dependencies": [
+        "S08.definition.P038L004",
+        "S08.definition.P040L042",
+        "S08.definition.P040L044",
+        "S08.definition.P040L046",
+        "S05.definition.P025L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For A included in X, its characteristic function from X to Two takes value One on A and Zero on its complement in X."
+    },
+    {
+      "id": "S08.theorem.P041L013",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 41,
+        "printed_page": "33",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.theorem_P041L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.CharacteristicFunctionsCorrespondToSubsets",
+      "dependencies": [
+        "S08.definition.P041L010",
+        "S05.prose-candidate.P027L042",
+        "S08.definition.P038L020",
+        "S08.definition.P040L032",
+        "S08.prose-candidate.P039L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The assignment taking A to its characteristic function is a bijection from PowerSet(X) to the function set Two to the power X."
+    },
+    {
+      "id": "S08.notation.P041L017",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 41,
+        "printed_page": "33",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.notation_P041L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.FunctionAssignmentNotation",
+      "dependencies": [
+        "S08.notation.P038L010",
+        "S08.notation.P038L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Arrow notation describes the function by assigning a value to each argument; it denotes the corresponding graph."
+    },
+    {
+      "id": "S08.exercise.P041L023",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 8,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 41,
+        "printed_page": "33",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.exercise_P041L023",
+      "readable_alias": "Halmos.NaiveSetTheory.Section08.NoFunctionsToEmptyFromNonempty",
+      "dependencies": [
+        "S08.definition.P038L020",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For nonempty X there is no function from X to empty; source exercise (ii).",
+      "original_subpart": "ii"
     }
   ],
   "supporting_declarations": [],
@@ -14900,6 +15897,817 @@
         "S05.exercise.P028L052"
       ],
       "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P030L009",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 30,
+        "printed_page": "22",
+        "line_start": 9
+      },
+      "reason": "Motivation for the explicit prefix family.",
+      "covered_by": [
+        "S06.definition.P030L011"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P030L030",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 30,
+        "printed_page": "22",
+        "line_start": 30
+      },
+      "reason": "Continuation of order recovery from the four-element example.",
+      "covered_by": [
+        "S06.theorem.P030L029"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P031L011",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 11
+      },
+      "reason": "Motivation and explicit warning that the general order exercise anticipates a later definition.",
+      "covered_by": [
+        "S06.exercise.P031L014"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P031L016",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 16
+      },
+      "reason": "Motivation and explicit warning that the general order exercise anticipates a later definition.",
+      "covered_by": [
+        "S06.exercise.P031L014"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P031L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 23
+      },
+      "reason": "Continuation of the ordered-pair definition.",
+      "covered_by": [
+        "S06.definition.P031L022"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P031L026",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 26
+      },
+      "reason": "Proof introduction and case analysis for coordinate recovery, recorded as the main theorem and its explicit subsidiary claims.",
+      "covered_by": [
+        "S06.prose-candidate.P031L028",
+        "S06.theorem.P031L029",
+        "S06.theorem.P031L034"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P031L027",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 27
+      },
+      "reason": "Proof introduction and case analysis for coordinate recovery, recorded as the main theorem and its explicit subsidiary claims.",
+      "covered_by": [
+        "S06.prose-candidate.P031L028",
+        "S06.theorem.P031L029",
+        "S06.theorem.P031L034"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P031L033",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 33
+      },
+      "reason": "Proof introduction and case analysis for coordinate recovery, recorded as the main theorem and its explicit subsidiary claims.",
+      "covered_by": [
+        "S06.prose-candidate.P031L028",
+        "S06.theorem.P031L029",
+        "S06.theorem.P031L034"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P031L036",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 36
+      },
+      "reason": "Proof introduction and case analysis for coordinate recovery, recorded as the main theorem and its explicit subsidiary claims.",
+      "covered_by": [
+        "S06.prose-candidate.P031L028",
+        "S06.theorem.P031L029",
+        "S06.theorem.P031L034"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P031L042",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 31,
+        "printed_page": "23",
+        "line_start": 42
+      },
+      "reason": "Continuation of the double power-set bound calculation.",
+      "covered_by": [
+        "S06.theorem.P031L040"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P032L007",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 7
+      },
+      "reason": "Continuation of the double power-set bound calculation.",
+      "covered_by": [
+        "S06.theorem.P031L040"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P032L027",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 27
+      },
+      "reason": "Proof steps removing the braces by two unions.",
+      "covered_by": [
+        "S06.theorem.P032L031"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P032L030",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 30
+      },
+      "reason": "Proof steps removing the braces by two unions.",
+      "covered_by": [
+        "S06.theorem.P032L031"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P032L039",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 39
+      },
+      "reason": "Joint name of the two projection sets, registered separately.",
+      "covered_by": [
+        "S06.definition.P032L036",
+        "S06.definition.P032L038"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P032L043",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 43
+      },
+      "reason": "Historical and terminological commentary on pathological set theory, not a new mathematical statement.",
+      "covered_by": [],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P032L044",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 32,
+        "printed_page": "24",
+        "line_start": 44
+      },
+      "reason": "Historical and terminological commentary on pathological set theory, not a new mathematical statement.",
+      "covered_by": [],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P033L009",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 9
+      },
+      "reason": "Discussion of the abstraction boundary and reuse of the proved properties; no new axiom is adopted.",
+      "covered_by": [
+        "S06.definition.P031L022",
+        "S06.prose-candidate.P031L028",
+        "S06.theorem.P032L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P033L015",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 15
+      },
+      "reason": "Discussion of the abstraction boundary and reuse of the proved properties; no new axiom is adopted.",
+      "covered_by": [
+        "S06.definition.P031L022",
+        "S06.prose-candidate.P031L028",
+        "S06.theorem.P032L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P033L016",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 16
+      },
+      "reason": "Discussion of the abstraction boundary and reuse of the proved properties; no new axiom is adopted.",
+      "covered_by": [
+        "S06.definition.P031L022",
+        "S06.prose-candidate.P031L028",
+        "S06.theorem.P032L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P033L018",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 18
+      },
+      "reason": "Repeated coordinate equality characterization.",
+      "covered_by": [
+        "S06.prose-candidate.P031L028"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S06.prose-candidate.P033L020",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 33,
+        "printed_page": "25",
+        "line_start": 20
+      },
+      "reason": "Commentary about the encoding-dependent membership fact.",
+      "covered_by": [
+        "S06.theorem.P033L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P034L006",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 34,
+        "printed_page": "26",
+        "line_start": 6
+      },
+      "reason": "Binary-relation motivation using human relationships; higher arities are explicitly outside scope.",
+      "covered_by": [
+        "S07.prose-candidate.P034L027"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P034L014",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 34,
+        "printed_page": "26",
+        "line_start": 14
+      },
+      "reason": "Binary-relation motivation using human relationships; higher arities are explicitly outside scope.",
+      "covered_by": [
+        "S07.prose-candidate.P034L027"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P034L019",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 34,
+        "printed_page": "26",
+        "line_start": 19
+      },
+      "reason": "Binary-relation motivation using human relationships; higher arities are explicitly outside scope.",
+      "covered_by": [
+        "S07.prose-candidate.P034L027"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P034L026",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 34,
+        "printed_page": "26",
+        "line_start": 26
+      },
+      "reason": "Continuation of the set-of-ordered-pairs definition.",
+      "covered_by": [
+        "S07.prose-candidate.P034L027"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P035L007",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 7
+      },
+      "reason": "Continuation of the set-of-ordered-pairs definition.",
+      "covered_by": [
+        "S07.prose-candidate.P034L027"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P035L018",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 18
+      },
+      "reason": "Membership characterization already part of the equality relation definition.",
+      "covered_by": [
+        "S07.definition.P035L015"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P035L022",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 22
+      },
+      "reason": "Membership characterization already part of bounded membership relation.",
+      "covered_by": [
+        "S07.definition.P035L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P035L024",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 24
+      },
+      "reason": "Projection terminology and repeated definitions of domain and range.",
+      "covered_by": [
+        "S07.definition.P035L026",
+        "S07.definition.P035L026O02"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P035L027",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 27
+      },
+      "reason": "Projection terminology and repeated definitions of domain and range.",
+      "covered_by": [
+        "S07.definition.P035L026",
+        "S07.definition.P035L026O02"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P035L034",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 35,
+        "printed_page": "27",
+        "line_start": 34
+      },
+      "reason": "Marriage example illustrates domains and ranges; no assertion about pure sets beyond the registered definitions.",
+      "covered_by": [],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S07.prose-candidate.P036L042",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 36,
+        "printed_page": "28",
+        "line_start": 42
+      },
+      "reason": "Continuation of the partition correspondence proof.",
+      "covered_by": [
+        "S07.theorem.P036L033",
+        "S07.theorem.P036L033O02"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P038L009",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 38,
+        "printed_page": "30",
+        "line_start": 9
+      },
+      "reason": "Global uniqueness clause used to fix the scope of the function definition.",
+      "covered_by": [
+        "S08.definition.P038L004"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P038L013",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 38,
+        "printed_page": "30",
+        "line_start": 13
+      },
+      "reason": "Evaluation notation and value/argument vocabulary.",
+      "covered_by": [
+        "S08.notation.P038L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P038L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 38,
+        "printed_page": "30",
+        "line_start": 23
+      },
+      "reason": "Alternative terminology for active functions and their graphs; Halmos identifies the function with its graph.",
+      "covered_by": [
+        "S08.notation.P038L024"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P038L025",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 38,
+        "printed_page": "30",
+        "line_start": 25
+      },
+      "reason": "Alternative terminology for active functions and their graphs; Halmos identifies the function with its graph.",
+      "covered_by": [
+        "S08.notation.P038L024"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P039L009",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 9
+      },
+      "reason": "Restated domain/range properties and the lead-in to onto terminology.",
+      "covered_by": [
+        "S08.definition.P038L004",
+        "S07.definition.P035L026O02",
+        "S08.prose-candidate.P039L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P039L010",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 10
+      },
+      "reason": "Restated domain/range properties and the lead-in to onto terminology.",
+      "covered_by": [
+        "S08.definition.P038L004",
+        "S07.definition.P035L026O02",
+        "S08.prose-candidate.P039L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P039L011",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 11
+      },
+      "reason": "Restated domain/range properties and the lead-in to onto terminology.",
+      "covered_by": [
+        "S08.definition.P038L004",
+        "S07.definition.P035L026O02",
+        "S08.prose-candidate.P039L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P039L014",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 14
+      },
+      "reason": "Continuation of the direct-image definition.",
+      "covered_by": [
+        "S08.definition.P039L013"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P039L015",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 15
+      },
+      "reason": "Continuation of the direct-image definition.",
+      "covered_by": [
+        "S08.definition.P039L013"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P039L025",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 25
+      },
+      "reason": "Synonyms and explanation that the defining value prescription determines a unique graph.",
+      "covered_by": [
+        "S08.prose-candidate.P039L024",
+        "S08.theorem.P039L028"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P039L026",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 26
+      },
+      "reason": "Synonyms and explanation that the defining value prescription determines a unique graph.",
+      "covered_by": [
+        "S08.prose-candidate.P039L024",
+        "S08.theorem.P039L028"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P039L040",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 39,
+        "printed_page": "31",
+        "line_start": 40
+      },
+      "reason": "Continuation of restriction, extension and restriction notation.",
+      "covered_by": [
+        "S08.definition.P039L039"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P040L007",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 7
+      },
+      "reason": "Continuation of restriction, extension and restriction notation.",
+      "covered_by": [
+        "S08.definition.P039L039"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P040L008",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 8
+      },
+      "reason": "Continuation of restriction, extension and restriction notation.",
+      "covered_by": [
+        "S08.definition.P039L039"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P040L015",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 15
+      },
+      "reason": "Notation for evaluation at an ordered pair, used in the projection definition.",
+      "covered_by": [
+        "S08.prose-candidate.P040L013"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P040L019",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 19
+      },
+      "reason": "Continuation of the comparison of projection maps with projection sets.",
+      "covered_by": [
+        "S08.theorem.P040L018"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P040L021",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 21
+      },
+      "reason": "Lead-in and terminology for the quotient map.",
+      "covered_by": [
+        "S08.prose-candidate.P040L022"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P040L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 23
+      },
+      "reason": "Lead-in and terminology for the quotient map.",
+      "covered_by": [
+        "S08.prose-candidate.P040L022"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P040L027",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 27
+      },
+      "reason": "Continuation of fiber construction and identification with kernel classes.",
+      "covered_by": [
+        "S08.definition.P040L026",
+        "S08.theorem.P040L028"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P040L037",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 37
+      },
+      "reason": "Introduction to the three explicitly registered finite ordinals; general natural numbers deferred.",
+      "covered_by": [
+        "S08.definition.P040L042",
+        "S08.definition.P040L044",
+        "S08.definition.P040L046"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P040L040",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 40
+      },
+      "reason": "Introduction to the three explicitly registered finite ordinals; general natural numbers deferred.",
+      "covered_by": [
+        "S08.definition.P040L042",
+        "S08.definition.P040L044",
+        "S08.definition.P040L046"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P040L041",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 40,
+        "printed_page": "32",
+        "line_start": 41
+      },
+      "reason": "Introduction to the three explicitly registered finite ordinals; general natural numbers deferred.",
+      "covered_by": [
+        "S08.definition.P040L042",
+        "S08.definition.P040L044",
+        "S08.definition.P040L046"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P041L019",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 41,
+        "printed_page": "33",
+        "line_start": 19
+      },
+      "reason": "Examples of arrow notation, already registered as notation.",
+      "covered_by": [
+        "S08.notation.P041L017"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S08.prose-candidate.P041L021",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 41,
+        "printed_page": "33",
+        "line_start": 21
+      },
+      "reason": "Examples of arrow notation, already registered as notation.",
+      "covered_by": [
+        "S08.notation.P041L017"
+      ],
+      "source_review": "image-reviewed"
     }
   ],
   "page_audits": {
@@ -15277,6 +17085,268 @@
       "excluded_ids": [
         "S05.prose-candidate.P029L007"
       ]
+    },
+    "30": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "c117ab0d10694a48617cabb9e19f1553709b9f53b36f1f4aa68c8783092708b8",
+      "scope_note": "The four-distinct-element prefix family and recovery of its order are inventoried; introductory discussion is motivation, not a general order definition.",
+      "item_ids": [
+        "S06.definition.P030L011",
+        "S06.theorem.P030L029"
+      ],
+      "excluded_ids": [
+        "S06.prose-candidate.P030L009",
+        "S06.prose-candidate.P030L030"
+      ]
+    },
+    "31": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "0b305bfc498b05a4233fb03452f74a005e58c52b6d96a9bbc4bf8980e0323293",
+      "scope_note": "General order-prefix characterization exercise retained with a forward-scope issue. Ordered-pair definition, coordinate recovery, singleton/distinct-coordinate cases and double power-set bound recorded.",
+      "item_ids": [
+        "S06.prose-candidate.P031L028",
+        "S06.exercise.P031L014",
+        "S06.definition.P031L022",
+        "S06.theorem.P031L029",
+        "S06.theorem.P031L034",
+        "S06.theorem.P031L040"
+      ],
+      "excluded_ids": [
+        "S06.prose-candidate.P031L011",
+        "S06.prose-candidate.P031L016",
+        "S06.prose-candidate.P031L023",
+        "S06.prose-candidate.P031L026",
+        "S06.prose-candidate.P031L027",
+        "S06.prose-candidate.P031L033",
+        "S06.prose-candidate.P031L036",
+        "S06.prose-candidate.P031L042"
+      ]
+    },
+    "32": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "8109fa592f485743b1dad942e42f62524bdefd059eb9f74b01d9f979504d5b7c",
+      "scope_note": "Product existence/uniqueness and definition, product bounds for pair sets, double-union coordinate bounds and both minimal projection sets recorded. Historical commentary excluded.",
+      "item_ids": [
+        "S06.prose-candidate.P032L012",
+        "S06.theorem.P032L010",
+        "S06.theorem.P032L016",
+        "S06.theorem.P032L019",
+        "S06.theorem.P032L031",
+        "S06.definition.P032L036",
+        "S06.definition.P032L038",
+        "S06.theorem.P032L033"
+      ],
+      "excluded_ids": [
+        "S06.prose-candidate.P032L007",
+        "S06.prose-candidate.P032L027",
+        "S06.prose-candidate.P032L030",
+        "S06.prose-candidate.P032L039",
+        "S06.prose-candidate.P032L043",
+        "S06.prose-candidate.P032L044"
+      ]
+    },
+    "33": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "b23eb2020a726038bf0a53b802e53ba0ad850ec3ea2990fc1e41bb271db660db",
+      "scope_note": "Encoding-dependent membership fact, all three labelled exercise parts, empty-product equivalence, monotonicity and its nonempty-product converse recorded. Earlier abstraction properties are cross-referenced.",
+      "item_ids": [
+        "S06.exercise.P033L031",
+        "S06.theorem.P033L019",
+        "S06.exercise.P033L037",
+        "S06.exercise.P033L041",
+        "S06.theorem.P033L042",
+        "S06.theorem.P033L043",
+        "S06.theorem.P033L043O02"
+      ],
+      "excluded_ids": [
+        "S06.prose-candidate.P033L009",
+        "S06.prose-candidate.P033L015",
+        "S06.prose-candidate.P033L016",
+        "S06.prose-candidate.P033L018",
+        "S06.prose-candidate.P033L020"
+      ]
+    },
+    "34": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "7571b676c26d3a76d2abc6832c8978e4ae4803367134e3ea41ff911067c115fc",
+      "scope_note": "Binary relation definition recorded; marriage and higher-arity examples are motivation, with higher-arity theory explicitly outside this section.",
+      "item_ids": [
+        "S07.prose-candidate.P034L027"
+      ],
+      "excluded_ids": [
+        "S07.prose-candidate.P034L006",
+        "S07.prose-candidate.P034L014",
+        "S07.prose-candidate.P034L019",
+        "S07.prose-candidate.P034L026"
+      ]
+    },
+    "35": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "b90daee658225489a77752baf3e8d02de9d12b7407d7314784c69d48e979b4ba",
+      "scope_note": "Relation notation, empty/product/equality/membership examples, domain/range definitions and examples, bounded relation terminology and three relation properties recorded. Each independence exercise split separately. Empty-factor domain and range corrections explicit.",
+      "item_ids": [
+        "S07.prose-candidate.P035L012",
+        "S07.prose-candidate.P035L050",
+        "S07.notation.P035L008",
+        "S07.theorem.P035L014",
+        "S07.definition.P035L015",
+        "S07.definition.P035L019",
+        "S07.definition.P035L026",
+        "S07.definition.P035L026O02",
+        "S07.theorem.P035L038",
+        "S07.theorem.P035L038O02",
+        "S07.theorem.P035L039",
+        "S07.theorem.P035L039O02",
+        "S07.theorem.P035L040",
+        "S07.definition.P035L044",
+        "S07.theorem.P035L044O02",
+        "S07.definition.P035L049",
+        "S07.definition.P035L050O02",
+        "S07.exercise.P035L051",
+        "S07.exercise.P035L051O02",
+        "S07.exercise.P035L051O03"
+      ],
+      "excluded_ids": [
+        "S07.prose-candidate.P035L007",
+        "S07.prose-candidate.P035L018",
+        "S07.prose-candidate.P035L022",
+        "S07.prose-candidate.P035L024",
+        "S07.prose-candidate.P035L027",
+        "S07.prose-candidate.P035L034"
+      ]
+    },
+    "36": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "300281715ef250043228947abfa1e9701f0b06a64a77e8a2e3f8d58922bb773c",
+      "scope_note": "Equivalence relations and extremal examples, partitions, classes, quotient existence exercise, induced relations and both correspondence directions recorded; class-membership and intersecting-class lemmas retained. Empty-carrier class correction explicit.",
+      "item_ids": [
+        "S07.prose-candidate.P036L011",
+        "S07.prose-candidate.P036L019",
+        "S07.prose-candidate.P036L024",
+        "S07.prose-candidate.P036L039",
+        "S07.definition.P036L007",
+        "S07.theorem.P036L008",
+        "S07.theorem.P036L009",
+        "S07.definition.P036L013",
+        "S07.theorem.P036L016",
+        "S07.theorem.P036L017",
+        "S07.exercise.P036L021",
+        "S07.theorem.P036L033",
+        "S07.theorem.P036L033O02",
+        "S07.theorem.P036L034",
+        "S07.theorem.P036L034O02",
+        "S07.theorem.P036L037"
+      ],
+      "excluded_ids": [
+        "S07.prose-candidate.P036L042"
+      ]
+    },
+    "37": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "7ddaffb86f5acec19b74811934a0f71d98c44dcf5275bc041f465004a25bdf85",
+      "scope_note": "Continuation of the partition-equivalence correspondence proof; the explicit class-equals-block assertion is registered. Reflexivity, symmetry and transitivity proof steps are covered by PartitionInducesEquivalence.",
+      "item_ids": [
+        "S07.theorem.P037L014"
+      ],
+      "excluded_ids": []
+    },
+    "38": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "074f567ff690239800826f5533d5dd0f788177ec5e53053b8cb50277ddcb6bc8",
+      "scope_note": "Graph-function definition, global uniqueness scope, evaluation, function set and graph terminology recorded. A codomain is external to the graph.",
+      "item_ids": [
+        "S08.definition.P038L004",
+        "S08.notation.P038L010",
+        "S08.definition.P038L020",
+        "S08.notation.P038L024"
+      ],
+      "excluded_ids": [
+        "S08.prose-candidate.P038L009",
+        "S08.prose-candidate.P038L013",
+        "S08.prose-candidate.P038L023",
+        "S08.prose-candidate.P038L025"
+      ]
+    },
+    "39": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "56ce1f0efd713dda1c23560993829f7e84f164196af68a3867779c8bc758a242",
+      "scope_note": "Onto and direct image, image of domain, inclusion and its unique graph, identity and restriction recorded. Direct image and evaluation use distinct formal operations despite shared source notation.",
+      "item_ids": [
+        "S08.prose-candidate.P039L012",
+        "S08.prose-candidate.P039L024",
+        "S08.prose-candidate.P039L034",
+        "S08.definition.P039L013",
+        "S08.theorem.P039L022",
+        "S08.theorem.P039L028",
+        "S08.definition.P039L039"
+      ],
+      "excluded_ids": [
+        "S08.prose-candidate.P039L009",
+        "S08.prose-candidate.P039L010",
+        "S08.prose-candidate.P039L011",
+        "S08.prose-candidate.P039L014",
+        "S08.prose-candidate.P039L015",
+        "S08.prose-candidate.P039L025",
+        "S08.prose-candidate.P039L026",
+        "S08.prose-candidate.P039L040"
+      ]
+    },
+    "40": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "1f9a6dde85ee312622d582cd77e9187d5561a99cf3363602912fe4e7257aba87",
+      "scope_note": "Restriction properties, coordinate maps and exact onto conditions, canonical quotient map, kernel/fibers and quotient correspondence, one-to-one property and projection exercise, and finite ordinals 0,1,2 recorded.",
+      "item_ids": [
+        "S08.prose-candidate.P040L013",
+        "S08.prose-candidate.P040L022",
+        "S08.prose-candidate.P040L033",
+        "S08.theorem.P040L009",
+        "S08.theorem.P040L010",
+        "S08.definition.P040L016",
+        "S08.theorem.P040L013O02",
+        "S08.theorem.P040L017",
+        "S08.theorem.P040L018",
+        "S08.theorem.P040L022O02",
+        "S08.definition.P040L024",
+        "S08.theorem.P040L025",
+        "S08.definition.P040L026",
+        "S08.theorem.P040L028",
+        "S08.theorem.P040L029",
+        "S08.theorem.P040L030",
+        "S08.definition.P040L032",
+        "S08.exercise.P040L034",
+        "S08.definition.P040L042",
+        "S08.definition.P040L044",
+        "S08.definition.P040L046"
+      ],
+      "excluded_ids": [
+        "S08.prose-candidate.P040L007",
+        "S08.prose-candidate.P040L008",
+        "S08.prose-candidate.P040L015",
+        "S08.prose-candidate.P040L019",
+        "S08.prose-candidate.P040L021",
+        "S08.prose-candidate.P040L023",
+        "S08.prose-candidate.P040L027",
+        "S08.prose-candidate.P040L037",
+        "S08.prose-candidate.P040L040",
+        "S08.prose-candidate.P040L041"
+      ]
+    },
+    "41": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "6d00dfe396834813268b5f1fae9a492f2ca73b0850c8e564314bced198b99811",
+      "scope_note": "Finite ordinal sizes, characteristic functions and subset correspondence, assignment notation and both labelled empty-domain/codomain exercises recorded.",
+      "item_ids": [
+        "S08.exercise.P041L022",
+        "S08.theorem.P041L007",
+        "S08.definition.P041L010",
+        "S08.theorem.P041L013",
+        "S08.notation.P041L017",
+        "S08.exercise.P041L023"
+      ],
+      "excluded_ids": [
+        "S08.prose-candidate.P041L019",
+        "S08.prose-candidate.P041L021"
+      ]
     }
   },
   "pages": [
@@ -15518,7 +17588,7 @@
       "librarian_printed_page": "22",
       "librarian_text_sha256": "c117ab0d10694a48617cabb9e19f1553709b9f53b36f1f4aa68c8783092708b8",
       "line_count": 37,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 31,
@@ -15526,7 +17596,7 @@
       "librarian_printed_page": "23",
       "librarian_text_sha256": "0b305bfc498b05a4233fb03452f74a005e58c52b6d96a9bbc4bf8980e0323293",
       "line_count": 43,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 32,
@@ -15534,7 +17604,7 @@
       "librarian_printed_page": "24",
       "librarian_text_sha256": "8109fa592f485743b1dad942e42f62524bdefd059eb9f74b01d9f979504d5b7c",
       "line_count": 45,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 33,
@@ -15542,7 +17612,7 @@
       "librarian_printed_page": "25",
       "librarian_text_sha256": "b23eb2020a726038bf0a53b802e53ba0ad850ec3ea2990fc1e41bb271db660db",
       "line_count": 45,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 34,
@@ -15550,7 +17620,7 @@
       "librarian_printed_page": "26",
       "librarian_text_sha256": "7571b676c26d3a76d2abc6832c8978e4ae4803367134e3ea41ff911067c115fc",
       "line_count": 28,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 35,
@@ -15558,7 +17628,7 @@
       "librarian_printed_page": "27",
       "librarian_text_sha256": "b90daee658225489a77752baf3e8d02de9d12b7407d7314784c69d48e979b4ba",
       "line_count": 53,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 36,
@@ -15566,7 +17636,7 @@
       "librarian_printed_page": "28",
       "librarian_text_sha256": "300281715ef250043228947abfa1e9701f0b06a64a77e8a2e3f8d58922bb773c",
       "line_count": 43,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 37,
@@ -15574,7 +17644,7 @@
       "librarian_printed_page": "29",
       "librarian_text_sha256": "7ddaffb86f5acec19b74811934a0f71d98c44dcf5275bc041f465004a25bdf85",
       "line_count": 16,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 38,
@@ -15582,7 +17652,7 @@
       "librarian_printed_page": "30",
       "librarian_text_sha256": "074f567ff690239800826f5533d5dd0f788177ec5e53053b8cb50277ddcb6bc8",
       "line_count": 30,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 39,
@@ -15590,7 +17660,7 @@
       "librarian_printed_page": "31",
       "librarian_text_sha256": "56ce1f0efd713dda1c23560993829f7e84f164196af68a3867779c8bc758a242",
       "line_count": 41,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 40,
@@ -15598,7 +17668,7 @@
       "librarian_printed_page": "32",
       "librarian_text_sha256": "1f9a6dde85ee312622d582cd77e9187d5561a99cf3363602912fe4e7257aba87",
       "line_count": 49,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 41,
@@ -15606,7 +17676,7 @@
       "librarian_printed_page": "33",
       "librarian_text_sha256": "6d00dfe396834813268b5f1fae9a492f2ca73b0850c8e564314bced198b99811",
       "line_count": 24,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 42,

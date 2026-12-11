@@ -373,5 +373,267 @@
     "excluded_ids": [
       "S05.prose-candidate.P029L007"
     ]
+  },
+  "30": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "c117ab0d10694a48617cabb9e19f1553709b9f53b36f1f4aa68c8783092708b8",
+    "scope_note": "The four-distinct-element prefix family and recovery of its order are inventoried; introductory discussion is motivation, not a general order definition.",
+    "item_ids": [
+      "S06.definition.P030L011",
+      "S06.theorem.P030L029"
+    ],
+    "excluded_ids": [
+      "S06.prose-candidate.P030L009",
+      "S06.prose-candidate.P030L030"
+    ]
+  },
+  "31": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "0b305bfc498b05a4233fb03452f74a005e58c52b6d96a9bbc4bf8980e0323293",
+    "scope_note": "General order-prefix characterization exercise retained with a forward-scope issue. Ordered-pair definition, coordinate recovery, singleton/distinct-coordinate cases and double power-set bound recorded.",
+    "item_ids": [
+      "S06.prose-candidate.P031L028",
+      "S06.exercise.P031L014",
+      "S06.definition.P031L022",
+      "S06.theorem.P031L029",
+      "S06.theorem.P031L034",
+      "S06.theorem.P031L040"
+    ],
+    "excluded_ids": [
+      "S06.prose-candidate.P031L011",
+      "S06.prose-candidate.P031L016",
+      "S06.prose-candidate.P031L023",
+      "S06.prose-candidate.P031L026",
+      "S06.prose-candidate.P031L027",
+      "S06.prose-candidate.P031L033",
+      "S06.prose-candidate.P031L036",
+      "S06.prose-candidate.P031L042"
+    ]
+  },
+  "32": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "8109fa592f485743b1dad942e42f62524bdefd059eb9f74b01d9f979504d5b7c",
+    "scope_note": "Product existence/uniqueness and definition, product bounds for pair sets, double-union coordinate bounds and both minimal projection sets recorded. Historical commentary excluded.",
+    "item_ids": [
+      "S06.prose-candidate.P032L012",
+      "S06.theorem.P032L010",
+      "S06.theorem.P032L016",
+      "S06.theorem.P032L019",
+      "S06.theorem.P032L031",
+      "S06.definition.P032L036",
+      "S06.definition.P032L038",
+      "S06.theorem.P032L033"
+    ],
+    "excluded_ids": [
+      "S06.prose-candidate.P032L007",
+      "S06.prose-candidate.P032L027",
+      "S06.prose-candidate.P032L030",
+      "S06.prose-candidate.P032L039",
+      "S06.prose-candidate.P032L043",
+      "S06.prose-candidate.P032L044"
+    ]
+  },
+  "33": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "b23eb2020a726038bf0a53b802e53ba0ad850ec3ea2990fc1e41bb271db660db",
+    "scope_note": "Encoding-dependent membership fact, all three labelled exercise parts, empty-product equivalence, monotonicity and its nonempty-product converse recorded. Earlier abstraction properties are cross-referenced.",
+    "item_ids": [
+      "S06.exercise.P033L031",
+      "S06.theorem.P033L019",
+      "S06.exercise.P033L037",
+      "S06.exercise.P033L041",
+      "S06.theorem.P033L042",
+      "S06.theorem.P033L043",
+      "S06.theorem.P033L043O02"
+    ],
+    "excluded_ids": [
+      "S06.prose-candidate.P033L009",
+      "S06.prose-candidate.P033L015",
+      "S06.prose-candidate.P033L016",
+      "S06.prose-candidate.P033L018",
+      "S06.prose-candidate.P033L020"
+    ]
+  },
+  "34": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "7571b676c26d3a76d2abc6832c8978e4ae4803367134e3ea41ff911067c115fc",
+    "scope_note": "Binary relation definition recorded; marriage and higher-arity examples are motivation, with higher-arity theory explicitly outside this section.",
+    "item_ids": [
+      "S07.prose-candidate.P034L027"
+    ],
+    "excluded_ids": [
+      "S07.prose-candidate.P034L006",
+      "S07.prose-candidate.P034L014",
+      "S07.prose-candidate.P034L019",
+      "S07.prose-candidate.P034L026"
+    ]
+  },
+  "35": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "b90daee658225489a77752baf3e8d02de9d12b7407d7314784c69d48e979b4ba",
+    "scope_note": "Relation notation, empty/product/equality/membership examples, domain/range definitions and examples, bounded relation terminology and three relation properties recorded. Each independence exercise split separately. Empty-factor domain and range corrections explicit.",
+    "item_ids": [
+      "S07.prose-candidate.P035L012",
+      "S07.prose-candidate.P035L050",
+      "S07.notation.P035L008",
+      "S07.theorem.P035L014",
+      "S07.definition.P035L015",
+      "S07.definition.P035L019",
+      "S07.definition.P035L026",
+      "S07.definition.P035L026O02",
+      "S07.theorem.P035L038",
+      "S07.theorem.P035L038O02",
+      "S07.theorem.P035L039",
+      "S07.theorem.P035L039O02",
+      "S07.theorem.P035L040",
+      "S07.definition.P035L044",
+      "S07.theorem.P035L044O02",
+      "S07.definition.P035L049",
+      "S07.definition.P035L050O02",
+      "S07.exercise.P035L051",
+      "S07.exercise.P035L051O02",
+      "S07.exercise.P035L051O03"
+    ],
+    "excluded_ids": [
+      "S07.prose-candidate.P035L007",
+      "S07.prose-candidate.P035L018",
+      "S07.prose-candidate.P035L022",
+      "S07.prose-candidate.P035L024",
+      "S07.prose-candidate.P035L027",
+      "S07.prose-candidate.P035L034"
+    ]
+  },
+  "36": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "300281715ef250043228947abfa1e9701f0b06a64a77e8a2e3f8d58922bb773c",
+    "scope_note": "Equivalence relations and extremal examples, partitions, classes, quotient existence exercise, induced relations and both correspondence directions recorded; class-membership and intersecting-class lemmas retained. Empty-carrier class correction explicit.",
+    "item_ids": [
+      "S07.prose-candidate.P036L011",
+      "S07.prose-candidate.P036L019",
+      "S07.prose-candidate.P036L024",
+      "S07.prose-candidate.P036L039",
+      "S07.definition.P036L007",
+      "S07.theorem.P036L008",
+      "S07.theorem.P036L009",
+      "S07.definition.P036L013",
+      "S07.theorem.P036L016",
+      "S07.theorem.P036L017",
+      "S07.exercise.P036L021",
+      "S07.theorem.P036L033",
+      "S07.theorem.P036L033O02",
+      "S07.theorem.P036L034",
+      "S07.theorem.P036L034O02",
+      "S07.theorem.P036L037"
+    ],
+    "excluded_ids": [
+      "S07.prose-candidate.P036L042"
+    ]
+  },
+  "37": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "7ddaffb86f5acec19b74811934a0f71d98c44dcf5275bc041f465004a25bdf85",
+    "scope_note": "Continuation of the partition-equivalence correspondence proof; the explicit class-equals-block assertion is registered. Reflexivity, symmetry and transitivity proof steps are covered by PartitionInducesEquivalence.",
+    "item_ids": [
+      "S07.theorem.P037L014"
+    ],
+    "excluded_ids": []
+  },
+  "38": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "074f567ff690239800826f5533d5dd0f788177ec5e53053b8cb50277ddcb6bc8",
+    "scope_note": "Graph-function definition, global uniqueness scope, evaluation, function set and graph terminology recorded. A codomain is external to the graph.",
+    "item_ids": [
+      "S08.definition.P038L004",
+      "S08.notation.P038L010",
+      "S08.definition.P038L020",
+      "S08.notation.P038L024"
+    ],
+    "excluded_ids": [
+      "S08.prose-candidate.P038L009",
+      "S08.prose-candidate.P038L013",
+      "S08.prose-candidate.P038L023",
+      "S08.prose-candidate.P038L025"
+    ]
+  },
+  "39": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "56ce1f0efd713dda1c23560993829f7e84f164196af68a3867779c8bc758a242",
+    "scope_note": "Onto and direct image, image of domain, inclusion and its unique graph, identity and restriction recorded. Direct image and evaluation use distinct formal operations despite shared source notation.",
+    "item_ids": [
+      "S08.prose-candidate.P039L012",
+      "S08.prose-candidate.P039L024",
+      "S08.prose-candidate.P039L034",
+      "S08.definition.P039L013",
+      "S08.theorem.P039L022",
+      "S08.theorem.P039L028",
+      "S08.definition.P039L039"
+    ],
+    "excluded_ids": [
+      "S08.prose-candidate.P039L009",
+      "S08.prose-candidate.P039L010",
+      "S08.prose-candidate.P039L011",
+      "S08.prose-candidate.P039L014",
+      "S08.prose-candidate.P039L015",
+      "S08.prose-candidate.P039L025",
+      "S08.prose-candidate.P039L026",
+      "S08.prose-candidate.P039L040"
+    ]
+  },
+  "40": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "1f9a6dde85ee312622d582cd77e9187d5561a99cf3363602912fe4e7257aba87",
+    "scope_note": "Restriction properties, coordinate maps and exact onto conditions, canonical quotient map, kernel/fibers and quotient correspondence, one-to-one property and projection exercise, and finite ordinals 0,1,2 recorded.",
+    "item_ids": [
+      "S08.prose-candidate.P040L013",
+      "S08.prose-candidate.P040L022",
+      "S08.prose-candidate.P040L033",
+      "S08.theorem.P040L009",
+      "S08.theorem.P040L010",
+      "S08.definition.P040L016",
+      "S08.theorem.P040L013O02",
+      "S08.theorem.P040L017",
+      "S08.theorem.P040L018",
+      "S08.theorem.P040L022O02",
+      "S08.definition.P040L024",
+      "S08.theorem.P040L025",
+      "S08.definition.P040L026",
+      "S08.theorem.P040L028",
+      "S08.theorem.P040L029",
+      "S08.theorem.P040L030",
+      "S08.definition.P040L032",
+      "S08.exercise.P040L034",
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S08.definition.P040L046"
+    ],
+    "excluded_ids": [
+      "S08.prose-candidate.P040L007",
+      "S08.prose-candidate.P040L008",
+      "S08.prose-candidate.P040L015",
+      "S08.prose-candidate.P040L019",
+      "S08.prose-candidate.P040L021",
+      "S08.prose-candidate.P040L023",
+      "S08.prose-candidate.P040L027",
+      "S08.prose-candidate.P040L037",
+      "S08.prose-candidate.P040L040",
+      "S08.prose-candidate.P040L041"
+    ]
+  },
+  "41": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "6d00dfe396834813268b5f1fae9a492f2ca73b0850c8e564314bced198b99811",
+    "scope_note": "Finite ordinal sizes, characteristic functions and subset correspondence, assignment notation and both labelled empty-domain/codomain exercises recorded.",
+    "item_ids": [
+      "S08.exercise.P041L022",
+      "S08.theorem.P041L007",
+      "S08.definition.P041L010",
+      "S08.theorem.P041L013",
+      "S08.notation.P041L017",
+      "S08.exercise.P041L023"
+    ],
+    "excluded_ids": [
+      "S08.prose-candidate.P041L019",
+      "S08.prose-candidate.P041L021"
+    ]
   }
 }

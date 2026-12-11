@@ -92,5 +92,60 @@
     },
     "issue": "The finite-power-set exercise uses finiteness, cardinality and exponentiation before their official definitions. Current dependency lists cover opening constructions but not yet the later source definitions.",
     "next_action": "During sections 11-13 and 24-25 audit, bind the forward dependencies to their exact source IDs; prove the cardinality exercises after those definitions."
+  },
+  {
+    "id": "product-relation-empty-factors",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 35,
+      "printed_page": "27",
+      "line_start": 38
+    },
+    "issue": "The source asserts dom(X times Y)=X and ran(X times Y)=Y without excluding empty factors.",
+    "resolution": "Record dom as X if Y is nonempty and empty otherwise; ran as Y if X is nonempty and empty otherwise. Counterexample to the unqualified domain claim: X={empty}, Y=empty. Swap factors for the range claim. Both displayed equalities hold when both factors are nonempty or both are empty."
+  },
+  {
+    "id": "projection-surjectivity-empty-factors",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 40,
+      "printed_page": "32",
+      "line_start": 13
+    },
+    "issue": "Both coordinate maps are called onto their respective factors without a nonemptiness qualification.",
+    "resolution": "The first map is onto iff X is empty or Y nonempty; the second iff Y is empty or X nonempty. Retain map construction for all factors. X={empty}, Y=empty refutes onto X. Injectivity likewise includes vacuous empty-product cases, recorded in ProjectionOneToOneCases."
+  },
+  {
+    "id": "full-relation-empty-quotient",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 36,
+      "printed_page": "28",
+      "line_start": 17
+    },
+    "issue": "The source describes X as the only equivalence class of X times X without explicitly requiring nonempty X.",
+    "resolution": "For each x in X the class is X. The quotient is {X} when X is nonempty and is empty when X is empty; do not include an empty block in a partition."
+  },
+  {
+    "id": "function-definition-global-uniqueness",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 38,
+      "printed_page": "30",
+      "line_start": 4
+    },
+    "issue": "Read in isolation, unique y in Y could permit extra graph pairs whose second coordinates lie outside Y.",
+    "resolution": "Read with the explicit global uniqueness clause at line 9 and the bound by PowerSet(X times Y) at line 20. Define a globally single-valued relation with domain X and range included in Y. The graph is the function; Y is an external bound, not an extra component of the graph."
+  },
+  {
+    "id": "order-prefix-exercise-forward-scope",
+    "status": "open",
+    "source": {
+      "pdf_page": 31,
+      "printed_page": "23",
+      "line_start": 14
+    },
+    "issue": "The exercise asks for intrinsic characterization of order-prefix families before order is defined, and explicitly calls its current formulation unofficial.",
+    "next_action": "During section 14 audit, fix its intended order notion, specify principal inclusive initial segments and their recovery, and bind exact source dependencies. Do not identify these families with arbitrary inclusion chains."
   }
 ]
