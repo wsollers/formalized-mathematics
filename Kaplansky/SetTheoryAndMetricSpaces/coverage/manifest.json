@@ -965,9 +965,9 @@
         "1.3.definition.P025L031O01",
         "1.3.prose-candidate.P025L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteChainCriterion.lean",
       "summary": "If every nonempty subset has a greatest and least member, the partial order is a finite chain. Empty subsets must be excluded to avoid an inconsistent hypothesis.",
       "domain_issue": "order-empty-subsets",
       "domain_audit": "DOMAIN_AUDIT.md",
@@ -13876,6 +13876,33 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean",
       "status": "verified",
       "purpose": "Positive lcm and gcd satisfy the join and meet universal properties.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.memberExtrema",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.memberExtrema",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteChainCriterion.lean",
+      "status": "verified",
+      "purpose": "Greatest and least bounds that belong to the subset, distinguishing extrema from external bounds.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.subsetMinimaWellFounded",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetMinimaWellFounded",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteChainCriterion.lean",
+      "status": "verified",
+      "purpose": "A least member in every nonempty subset makes the strict order well-founded.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finitePrincipalLowerSets",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finitePrincipalLowerSets",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteChainCriterion.lean",
+      "status": "verified",
+      "purpose": "Well-founded induction and greatest members of strict lower sets produce finite exhaustive lists of principal lower sets.",
       "dependencies": []
     }
   ],

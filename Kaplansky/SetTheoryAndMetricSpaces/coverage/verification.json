@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 168,
-  "checked_constants_including_aliases": 281,
+  "checked_declarations": 172,
+  "checked_constants_including_aliases": 286,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_1": [
       "propext",
@@ -88,6 +88,16 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IndexedSetIdentities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.SubsetExtremaForceFiniteChain": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -532,6 +542,16 @@
       "propext",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetMinimaWellFounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finitePrincipalLowerSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusion": [],
@@ -691,13 +711,15 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeCanonicalOrder": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeTableDistinct": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PositiveInteger": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.positiveIntegerOrder": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.positiveIntegerOrder": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.memberExtrema": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "f75db24b70bbdb5c6bd5b6415892d8cc4b0b41f772d14b063f6a0db8ecaa7c26",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/IndexedOperations.lean": "0202ba09ff00bae453ffba1d80b5432b0b9de4d830faadadfd898cf2a77250e8",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean": "d32bac7b61f2122548e28891f741c754117b761f614eb6cc875142a6a4568e4b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Chains.lean": "6a032ae709cbfbe5f64ac4256964eb35633d616512b339a0a49e8ecd691cc130",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteChainCriterion.lean": "4a0ef800b3bfd2b8d7ca1251592645dcd9d5beee5f1cba0dce3778ed8e495fce",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteExamples.lean": "3db58f1c8771078d4b1c4ea92c4740fb1646b1e5fb95f623936cbf1c2e1011c7",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteOrderType.lean": "34e3c2aa5bd1738fa9c25b7603f8d9a2d2ab50265836584b524f0e8d847d957f",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean": "3f145bcaf139e50c8290297d35f2c38dbbd39b29e4cc25ffe4082067b2fd23c8",
@@ -707,7 +729,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Segments.lean": "380268642972fa43b1dbd2849c26074b694cd5d7c6a852c44d1a66e9deb831a9",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean": "2bcb7253c89e576c315b9146a341b6b2e2f7583d8c3cc5efce1f965bd168b072",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean": "643476c1c6dcb7488ccbda1659a2f4c44ff4ba6e2052fadcf20c216342dbbcc0",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "059a3af693c97076f2f76e972c1b44c09afd5b467bbb92bd07118edff31cc7b4",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "1aa347c7f07d02a06fa5b2dca43752167da1d5d13aeae73ac17394b3049e0b92",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

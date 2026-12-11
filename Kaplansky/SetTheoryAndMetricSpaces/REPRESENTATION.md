@@ -108,3 +108,16 @@ finite value. A subset with a finite upper bound has a least such bound by
 strong induction on natural numbers; otherwise infinity is its supremum.
 Exercise 10 supplies infima as well. This construction includes empty subsets
 and has bottom 1, so no nonempty-subset restriction is added to completeness.
+
+## Extrema criterion for finite chains
+
+Exercise 2 uses `memberExtrema`: the greatest and least elements must belong
+to the subset. The audited nonempty-subset hypothesis prevents the printed
+empty-set omission from making the premise impossible. Least members make
+the strict order well-founded, proved by considering the subset of elements
+that are not accessible. Well-founded induction then constructs a finite list
+for each principal lower set: its strict lower set is either empty or has a
+greatest member with an already enumerated lower set. A greatest element of
+the whole nonempty carrier gives an exhaustive list; the empty carrier gets
+the empty list. Two-element subsets establish comparability. The conclusion
+uses existence of a finite exhaustive list as the meaning of finite carrier.

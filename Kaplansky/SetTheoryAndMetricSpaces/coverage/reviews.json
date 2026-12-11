@@ -1851,7 +1851,7 @@
   },
   "1.3.exercise-2": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "If every nonempty subset has a greatest and least member, the partial order is a finite chain. Empty subsets must be excluded to avoid an inconsistent hypothesis.",
     "dependencies": [
@@ -1861,7 +1861,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_2",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.SubsetExtremaForceFiniteChain",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteChainCriterion.lean",
     "domain_issue": "order-empty-subsets",
     "domain_audit": "DOMAIN_AUDIT.md",
     "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."

@@ -1,1 +1,1 @@
-import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PositiveIntegers
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteChainCriterion
