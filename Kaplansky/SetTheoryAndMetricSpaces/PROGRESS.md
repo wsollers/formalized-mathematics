@@ -42,7 +42,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 1.3 | 70 | 70 | 41 | 29 | 0 |
 | 1.4 | 45 | 45 | 19 | 26 | 0 |
 | 1.5 | 18 | 18 | 12 | 6 | 0 |
-| 2.1 | 34 | 26 | 20 | 6 | 8 |
+| 2.1 | 34 | 34 | 21 | 13 | 0 |
 | 2.2 | 15 | 0 | 0 | 0 | 15 |
 | 2.3 | 31 | 0 | 0 | 0 | 31 |
 | 2.4 | 4 | 0 | 0 | 0 | 4 |
@@ -68,9 +68,9 @@ or tactics, including the concrete examples. Every cited name is recorded in
 
 Numbered theorems verified: **5/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 243 source
-declarations, one supporting theorem, and their 244 direct aliases pass the
-transitive axiom audit (488 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 251 source
+declarations, one supporting theorem, and their 252 direct aliases pass the
+transitive axiom audit (504 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -87,10 +87,12 @@ exercises include the preorder quotient and integer divisibility, and the
 unique partition into nonempty indecomposable invariant sets. This completes
 Chapter 1's mathematical inventory, with the recorded interpretation limit.
 
-Section 2.1 is audited (34 entries). The first 26 are verified, including
-Theorems 1–5, all definitions and unnumbered claims/examples, and Exercises
-1–6. Empty/nontrivial dense-order corrections are documented. The historical
-transcendence survey is recorded as context, not a result developed here.
+Section 2.1 is fully verified (34 entries), including Theorems 1–5 and all
+14 exercises. The four dense-order types are pairwise nonisomorphic. The
+conditional-completeness result only assumes suprema for nonempty bounded
+countable subsets. Almost-disjoint infinite subsets are indexed injectively
+by all real numbers via increasing rational approximations. No starred
+exercise was deferred.
 
-Next: Section 2.1 Exercises 7–14, then Section 2.2.
+Next: Section 2.2; its source page images have been reviewed.
 The rest of the book remains open; a successful build is not full coverage.

@@ -140,3 +140,8 @@ proves finiteness under degree and individual coefficient bounds. Historical
 transcendence discussion and proof-only enumeration notation are accounted
 for in section2_1_audit.json. Page 41 remains in progress because Section 2.2
 starts there. Degenerate dense-order counterexamples are in DOMAIN_AUDIT.md.
+
+All 34 Section 2.1 entries are now verified, including every starred exercise.
+The remaining proofs use Mathlib order isomorphisms, rational intervals,
+cardinal complement lemmas and convergent rational sequences. There are no
+new supporting declarations in this section.

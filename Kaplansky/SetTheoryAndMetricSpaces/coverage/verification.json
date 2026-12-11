@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 244,
-  "checked_constants_including_aliases": 488,
+  "checked_declarations": 252,
+  "checked_constants_including_aliases": 504,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -710,6 +710,86 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableDenseOrdersWithoutEndpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.FourCountableDenseOrderTypes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableOrderEmbedsInRationals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.ConditionallyCompleteDenseOrderUncountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.InfiniteSetEquinumerousWithFiniteComplement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.UncountableSetEquinumerousWithCountableComplement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.RealChainInCountablePowerset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.ContinuumManyAlmostDisjointSubsets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableDirectedSubsetHasUpperBound": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -1615,8 +1695,10 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean": "29e46eace7cc0d0e1fe89f848d6b4814993541208f87b6dbdf3df0f9a1161c75",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/AlgebraicExamples.lean": "a71ecf3b3fb60c31d7fc29d914ed7e73557b85670883047e9ee692523b50a1d7",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean": "7b094362e8c0c631662e46d039370038800cdec7e23b0a1b386c6dc1f9180478",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/DenseOrders.lean": "635392910b1f3476e39ca78dab7cdcc5eab18538d845d848c8a10306edbe9f93",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Exercises.lean": "3a3d5afd32f5ee788309e1c16810cbc112941f134878efe82e57cb2cbb474595",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "39cd1d5f0bb0b0f3df994c3bd6df775c7106e2806b8dd59e13e88aa33b844da9",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/InfiniteSets.lean": "dca8e0b7f99747fb59c3b2340ae5862d9b08eef89bf2ea00f4d9f9953d0bd735",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "8e6cff639dfb8d98c879f94bcfdfbf0ed74686c1440674e2f7cc5e04faad8a1f",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
