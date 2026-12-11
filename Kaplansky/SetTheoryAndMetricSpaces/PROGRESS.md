@@ -8,7 +8,7 @@ following the user-authorized incremental workflow.
 
 All **70 source entries** are inventoried, including 16 exercises, defining
 order properties, examples, representation claims and explicit domain corrections.
-**56 are verified; 14 remain inventoried but unproved.**
+**57 are verified; 13 remain inventoried but unproved.**
 
 Verified work includes:
 
@@ -28,6 +28,9 @@ Verified work includes:
 - Exactly five three-element order types, matching Figure 4: antichain, one
   edge, one minimum, one maximum and chain. Exhaustion and pairwise distinction
   are kernel-checked and transported to any carrier with exactly three elements.
+- Exercise **7**: sixteen four-element order types with pairwise distinction
+  and exhaustion; exactly the diamond and four-element chain are lattices.
+  [Hasse diagrams](Section1_3/FourOrders.svg) use the formal representative indices.
 - Exercise **2**: member extrema for every nonempty subset force a finite
   chain, including the empty carrier. The proof produces an exhaustive list.
 - Exercise **15**: finite height n gives a disjoint cover by n antichains,
@@ -46,12 +49,13 @@ orders); `5ab8389` adds lattice constructions and further proofs. `f28ef42` prov
 order type of every finite chain; `32adc5c` classifies two-element
 orders. `a03fce0` proves the five three-element order types. `869af57` settles the
 positive-integer Exercises 3 and 4. `f66259c` proves Exercise 2.
-The current increment proves the antichain decomposition and minimality in Exercise 15.
+`60e5bcd` proves the antichain decomposition and minimality in Exercise 15.
+The current increment classifies four-element orders in Exercise 7.
 
 ## Overall coverage
 
-- **115 verified source entries, 66 helpers; 296 constants checked with aliases.**
-- Manifest: 669 entries, of which 115 are verified, 39 inventoried and 515 located.
+- **116 verified source entries, 82 helpers; 314 constants checked with aliases.**
+- Manifest: 669 entries, of which 116 are verified, 38 inventoried and 515 located.
 - Thirteen pages (PDF 15-27) completely audited; PDF 28 through line 36 audited.
 - Numbered book theorem coverage remains **0/79**. The opening material uses
   unnumbered claims, local equation labels and exercises.
@@ -59,8 +63,8 @@ The current increment proves the antichain decomposition and minimality in Exerc
 
 ## Remaining work
 
-Section 1.3 still needs Exercises 7-8, 14 and 16; four-element poset
-classification; real, extended-real and rational examples; Boolean
+Section 1.3 still needs Exercises 8, 14 and 16; real, extended-real
+and rational examples; Boolean
 representation theorems and the infinite finite-width extension. These entries
 are tracked explicitly and are not counted as verified.
 
@@ -72,12 +76,14 @@ issues; statement resolution does not count as a proof.
 ## Validation
 
 - Kaplansky target build and declaration/alias/transitive-axiom audit passed
-  for all 181 source and supporting declarations (296 constants with aliases).
+  for all 198 source and supporting declarations (314 constants with aliases).
 - All nine Kaplansky and 13 shared/Landau checker regression tests passed.
+- Four-element tables, witnesses and SVG regenerate byte-for-byte; diagrams
+  were rendered and visually checked.
 - Source dependency graph has no cycles.
 - No proof placeholders or custom axioms. Only standard propext, Quot.sound
   and Classical.choice occur, as explained in REPRESENTATION.md.
-- Full-book acceptance must fail: 554 source entries are not verified, the
+- Full-book acceptance must fail: 553 source entries are not verified, the
   whole-book page audit is unfinished, and prose candidates remain unclassified.
 - Concurrent edits to other books are excluded from these commits and from
   the Kaplansky audit; no whole-repository verification is claimed.

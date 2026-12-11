@@ -1921,7 +1921,7 @@
   },
   "1.3.exercise-7": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Classify the order-isomorphism types of four-element partial orders and identify which are lattices.",
     "dependencies": [
@@ -1930,7 +1930,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_7",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourElementPosetClassification",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean"
   },
   "1.3.exercise-8": {
     "kind": "exercise",

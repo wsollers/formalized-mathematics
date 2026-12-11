@@ -1084,9 +1084,9 @@
         "1.3.definition.P023L027",
         "1.3.definition.P026L029"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
       "summary": "Classify the order-isomorphism types of four-element partial orders and identify which are lattices."
     },
     {
@@ -13975,6 +13975,150 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean",
       "status": "verified",
       "purpose": "Every finite chain has at most as many elements as any finite antichain cover has classes.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.FourTable",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourTable",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Twelve Boolean off-diagonal comparisons encode reflexive relations on four points.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourRelation",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourRelation",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Interpret a four-point comparison table with reflexive diagonal.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourRelationDecidable",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourRelationDecidable",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Decidability of the table relation for kernel enumeration.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourTableValid",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourTableValid",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Reflexivity, antisymmetry and transitivity of a four-point comparison table.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourTableValidDecidable",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourTableValidDecidable",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Decidability of the four-point partial-order axioms.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourCanonicalTable",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourCanonicalTable",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Sixteen four-point representatives, indexed as in the companion Hasse diagrams.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourMap",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourMap",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "All functions on four points encoded by their four values.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourCanonicalValid",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourCanonicalValid",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Kernel proof that all sixteen representatives satisfy the partial-order axioms.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourCanonicalOrder",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourCanonicalOrder",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "The sixteen concrete four-point partial orders.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourTableWitness",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourTableWitness",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Generated candidate representative and isomorphism for each valid table; verified by fourTableCertificate.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourTableCertificate",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourTableCertificate",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Kernel checks candidate isomorphisms for every valid table among all 4096 Boolean tables.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourTableClassification",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourTableClassification",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Recover existential isomorphism witnesses from the checked table certificate.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourTableDistinct",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourTableDistinct",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Kernel enumeration rules out isomorphisms between differently indexed representatives.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourOrderClassification",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourOrderClassification",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Encode any partial order on Fin 4 and obtain an isomorphism from a representative.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourCanonicalOrdersDistinct",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourCanonicalOrdersDistinct",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Any isomorphism between the sixteen representatives forces equal indices.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.fourCanonicalLattices",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourCanonicalLattices",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
+      "status": "verified",
+      "purpose": "Kernel check: exactly representative 13 (diamond) and 15 (chain) are lattices.",
       "dependencies": []
     }
   ],

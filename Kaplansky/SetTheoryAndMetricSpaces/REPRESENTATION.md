@@ -88,7 +88,8 @@ in Figure 4 and pairwise non-isomorphism. An arbitrary partial order on `Fin 3`
 is encoded using classical decidability; the final theorem transports the
 result along an exhaustive bijection to any universe-polymorphic carrier.
 No order axioms or classification assertions are assumed in that encoding.
-Four-element poset and five-element lattice classifications remain open.
+Exercise 7 supplies the four-element classification below; the five-element
+lattice classification remains open.
 
 Figure 6 is represented on `Fin 4`: 0 and 1 are the lower points, 2 and 3 the
 upper points. Its order axioms and lack of a least upper bound are proved with
@@ -137,3 +138,26 @@ cover index for each point; its values on a chain are distinct. A list counting
 lemma bounds those values by the length of `List.finRange m`. Applying this
 to a chain of attained length n gives n <= m. Height zero is allowed and
 forces an empty carrier through the rank construction.
+
+## Four-element order classification
+
+Exercise 7 uses twelve Boolean off-diagonal entries and a reflexive diagonal.
+All 4096 tables are considered. The generator selects representatives of the
+219 labeled partial orders under relabeling, producing sixteen representatives.
+The candidate isomorphisms are data, not trusted proofs: `fourTableCertificate`
+checks every valid table in Lean's kernel. Further finite proofs establish
+validity, pairwise non-isomorphism, and that precisely indices 13 (diamond)
+and 15 (chain) satisfy the lattice definition. A transport proof handles any
+carrier with an exhaustive bijection from `Fin 4`. No native evaluation axiom
+is used.
+
+[The sixteen Hasse diagrams](Section1_3/FourOrders.svg) use the same representative
+indices and element labels as the Lean tables. Lines show immediate strict
+comparisons, with larger elements higher on the page; crossings without a
+circle are not vertices. The SVG was rendered and visually checked.
+
+Run `python Kaplansky/SetTheoryAndMetricSpaces/tools/generate_four_orders.py`
+from the repository root to regenerate the tables, certificate witnesses,
+data and SVG. The script preserves the hand-written transport proof section.
+Byte-for-byte regeneration was checked. Generated certificates must still
+pass the Kaplansky build and axiom audit before being counted as verified.
