@@ -8,7 +8,7 @@ following the user-authorized incremental workflow.
 
 All **70 source entries** are inventoried, including 16 exercises, defining
 order properties, examples, representation claims and explicit domain corrections.
-**59 are verified; 11 remain inventoried but unproved.**
+**60 are verified; 10 remain inventoried but unproved.**
 
 Verified work includes:
 
@@ -39,6 +39,9 @@ Verified work includes:
 - Exercise **14**: every infinite partial order contains an infinite chain
   or antichain. An injective homogeneous sequence is constructed using nested
   infinite subsets and classical choice, with no countability hypothesis.
+- Exercise **16**: a finite order of width n has a disjoint cover by n
+  chains, and no smaller chain cover exists. Strong induction proves the
+  upper bound and includes the empty carrier. All 16 section exercises are verified.
 - Exercise **15**: finite height n gives a disjoint cover by n antichains,
   and every finite antichain cover needs at least n classes. Infinite carriers
   of finite height and the empty height-zero carrier are included.
@@ -58,15 +61,15 @@ positive-integer Exercises 3 and 4. `f66259c` proves Exercise 2.
 `60e5bcd` proves the antichain decomposition and minimality in Exercise 15.
 `4380701` classifies four-element orders in Exercise 7; `23cfa21` classifies
 five-element lattices and their distributivity in Exercise 8. `333762e` proves
-the infinite chain-or-antichain theorem, Exercise 14. The current increment
-adds the maximum-antichain decomposition and anchored chain-cover joining
-lemmas for Exercise 16. `f2c22d6` supplies its lower bound and finite optima.
-The exercise remains unproved and is not added to the source coverage count.
+the infinite chain-or-antichain theorem, Exercise 14. `f2c22d6` supplies the
+chain-cover lower bound and finite optima; `92b1401` supplies the decomposition
+and joining lemmas. The current increment completes the finite induction and
+Exercise 16, proving equality of minimum chain-cover size and maximum antichain size.
 
 ## Overall coverage
 
-- **118 verified source entries, 134 helpers; 370 constants checked with aliases.**
-- Manifest: 669 entries, of which 118 are verified, 36 inventoried and 515 located.
+- **119 verified source entries, 151 helpers; 389 constants checked with aliases.**
+- Manifest: 669 entries, of which 119 are verified, 35 inventoried and 515 located.
 - Thirteen pages (PDF 15-27) completely audited; PDF 28 through line 36 audited.
 - Numbered book theorem coverage remains **0/79**. The opening material uses
   unnumbered claims, local equation labels and exercises.
@@ -74,18 +77,10 @@ The exercise remains unproved and is not added to the source coverage count.
 
 ## Remaining work
 
-Exercise 16 now has a verified lower bound: every antichain has at most as
-many elements as any finite chain cover has classes. Minimum finite chain
-covers and maximum finite antichains both exist, and covers admit disjoint
-refinements. Maximum-antichain hulls now cover the carrier and intersect in
-that antichain; matching anchored covers can be reindexed and joined. The
-finite induction establishing those covers and equality of the two optimum
-sizes remains to be proved.
-
-Section 1.3 still needs Exercise 16; real, extended-real
-and rational examples; Boolean
-representation theorems and the infinite finite-width extension. These entries
-are tracked explicitly and are not counted as verified.
+Section 1.3 still needs the real, extended-real and rational examples, Boolean
+representation results, and the infinite finite-width chain-decomposition
+extension. These ten entries are tracked explicitly and are not counted as
+verified. The finite Exercise 16 does not establish its infinite extension.
 
 The earlier Section 1.1-1.2 cardinality examples, numerical exercises and Boolean
 ring construction also remain unfinished. Section 1.4 and later still need
@@ -95,7 +90,7 @@ issues; statement resolution does not count as a proof.
 ## Validation
 
 - Kaplansky target build and declaration/alias/transitive-axiom audit passed
-  for all 252 source and supporting declarations (370 constants with aliases).
+  for all 270 source and supporting declarations (389 constants with aliases).
 - All nine Kaplansky and 13 shared/Landau checker regression tests passed.
 - Four-element order and five-element lattice tables and SVGs regenerate
   byte-for-byte; diagrams
@@ -103,7 +98,7 @@ issues; statement resolution does not count as a proof.
 - Source dependency graph has no cycles.
 - No proof placeholders or custom axioms. Only standard propext, Quot.sound
   and Classical.choice occur, as explained in REPRESENTATION.md.
-- Full-book acceptance must fail: 551 source entries are not verified, the
+- Full-book acceptance must fail: 550 source entries are not verified, the
   whole-book page audit is unfinished, and prose candidates remain unclassified.
 - Concurrent edits to other books are excluded from these commits and from
   the Kaplansky audit; no whole-repository verification is claimed.

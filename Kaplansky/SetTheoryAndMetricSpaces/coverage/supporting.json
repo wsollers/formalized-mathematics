@@ -1209,5 +1209,158 @@
     "status": "verified",
     "purpose": "A cover with as many chains as an antichain has elements can be reindexed by those elements.",
     "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.minimalPoint",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.minimalPoint",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "A point with no strictly smaller point in the carrier.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.maximalPoint",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.maximalPoint",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "A point with no strictly larger point in the carrier.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.listMinimalBelow",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.listMinimalBelow",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "Finite-list induction finds a minimal member below a designated element.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteComparableEndpoints",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteComparableEndpoints",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "A nonempty finite partial order has a comparable minimal and maximal pair.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subtypeEnumeration",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subtypeEnumeration",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "Filter an exhaustive list into a list of elements of a predicate subtype.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subtypeEnumerationMem",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subtypeEnumerationMem",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "Subtype enumeration preserves exactly the applicable list members.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subtypeEnumerationLength",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subtypeEnumerationLength",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "Subtype filtering does not increase enumeration length.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subtypeEnumerationShorter",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subtypeEnumerationShorter",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "A subset omitting a listed member has a strictly shorter enumeration.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.subtypeAntichainMap",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subtypeAntichainMap",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "Forgetting a subtype restriction preserves pairwise incomparability.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.padChainCover",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.padChainCover",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "A chain cover can be extended to a larger finite index set using empty classes.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.appendComplementChain",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.appendComplementChain",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "Append a chain to a cover of its complement.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.liftSubsetFamily",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.liftSubsetFamily",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "Lift a family of subsets of a subtype to predicates on the ambient carrier.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.liftSubsetCover",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.liftSubsetCover",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "Lifting preserves chains, membership in the subtype, and coverage of the subset.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.combineHullSubtypeCovers",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.combineHullSubtypeCovers",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "Reindex and lift covers of the two antichain hulls, then join through their anchors.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.boundaryAntichainRemoval",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.boundaryAntichainRemoval",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean",
+    "status": "verified",
+    "purpose": "When every maximum antichain has a full hull, removing a minimal and maximal point lowers width.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteChainCoverBoundAux",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainCoverBoundAux",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteDilworth.lean",
+    "status": "verified",
+    "purpose": "Strong induction on exhaustive-list length proves the finite chain-cover upper bound.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteChainCoverBound",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainCoverBound",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteDilworth.lean",
+    "status": "verified",
+    "purpose": "A finite order with antichain lengths at most n admits a cover by n chains.",
+    "dependencies": []
   }
 ]

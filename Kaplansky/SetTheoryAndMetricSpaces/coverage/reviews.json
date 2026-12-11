@@ -2003,7 +2003,7 @@
   },
   "1.3.exercise-16": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A finite partial order whose maximum antichain cardinality is n partitions into n chains.",
     "dependencies": [
@@ -2012,7 +2012,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_16",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteWidthChainDecomposition",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteDilworth.lean"
   },
   "1.3.definition.P028L013O10": {
     "kind": "definition",

@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 252,
-  "checked_constants_including_aliases": 370,
+  "checked_declarations": 270,
+  "checked_constants_including_aliases": 389,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_1": [
       "propext",
@@ -196,6 +196,16 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteHeightAntichainDecomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteWidthChainDecomposition": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -806,6 +816,67 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.listMinimalBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteComparableEndpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subtypeEnumeration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subtypeEnumerationMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subtypeEnumerationLength": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subtypeEnumerationShorter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subtypeAntichainMap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.appendComplementChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.liftSubsetCover": [
+      "Classical.choice"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.combineHullSubtypeCovers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.boundaryAntichainRemoval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainCoverBoundAux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainCoverBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusion": [],
@@ -990,17 +1061,23 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lowerHullChainAnchor": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.upperHullChainAnchor": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.joinAnchoredChains": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.joinAntichainHullCovers": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.joinAntichainHullCovers": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.minimalPoint": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.maximalPoint": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.padChainCover": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.liftSubsetFamily": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "f75db24b70bbdb5c6bd5b6415892d8cc4b0b41f772d14b063f6a0db8ecaa7c26",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/IndexedOperations.lean": "0202ba09ff00bae453ffba1d80b5432b0b9de4d830faadadfd898cf2a77250e8",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean": "d32bac7b61f2122548e28891f741c754117b761f614eb6cc875142a6a4568e4b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean": "7dc1431d13d60c9866f8714b5ac43c4e9e24a0121c29d1af2ecefcdbc9fd92c3",
-    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverBounds.lean": "985c205de917f6842272869571bd090a485ab84360f998ad8539f7aad0f5a003",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverBounds.lean": "7c21525d074350ea21fe470942e4663b6194c9f88d94db374b206decbfd1da43",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean": "861e258b0c184b9043febd54d4ed7c2cf824b87b0873b1219ed0488114786864",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean": "225531d870698f7ba29b6834a30e51e142272739d7a2d2661a80e0fbb8a8963c",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Chains.lean": "6a032ae709cbfbe5f64ac4256964eb35633d616512b339a0a49e8ecd691cc130",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteChainCriterion.lean": "4a0ef800b3bfd2b8d7ca1251592645dcd9d5beee5f1cba0dce3778ed8e495fce",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteDilworth.lean": "88a8d1042cd4176d3ecc0a046ec8c54505e45e870a02f7021b89ca505b78ea87",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteExamples.lean": "3db58f1c8771078d4b1c4ea92c4740fb1646b1e5fb95f623936cbf1c2e1011c7",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteOrderType.lean": "34e3c2aa5bd1738fa9c25b7603f8d9a2d2ab50265836584b524f0e8d847d957f",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean": "dcc241e49db37c1c23acc1077e7e6e4db75b82cea009b5b8581019d335bd65e7",
@@ -1014,7 +1091,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Segments.lean": "380268642972fa43b1dbd2849c26074b694cd5d7c6a852c44d1a66e9deb831a9",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean": "2bcb7253c89e576c315b9146a341b6b2e2f7583d8c3cc5efce1f965bd168b072",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean": "643476c1c6dcb7488ccbda1659a2f4c44ff4ba6e2052fadcf20c216342dbbcc0",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "f29527792b103d832d61f2922a75ec75fcb9347cf7e6df1f42ee8eb1a6d3906f",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "38e180b8cc2dc6271a5d8abc94d314a329683274291f189d0f3dc0b65b1a0231",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

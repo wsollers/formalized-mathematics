@@ -215,8 +215,8 @@ original chain. An exhaustive finite list gives a singleton chain cover; the
 least natural cover size therefore exists. Antichain lengths are bounded by
 the exhaustive list length and include zero, so an attained maximum also
 exists. These facts include the empty carrier and do not require a nonempty
-cover class at every index. They do not yet prove equality of minimum cover
-size and maximum antichain size. Exercise 16 remains inventoried, not verified.
+cover class at every index. Equality of minimum cover size and maximum antichain size is proved by
+the finite induction described below.
 
 ## Maximum-antichain decomposition
 
@@ -231,5 +231,23 @@ A chain cover with exactly as many classes as an antichain has members can
 be reindexed by those members. Choosing a covering-chain index gives an
 injective self-map of Fin n; finite-list counting proves its surjectivity.
 The joined-cover theorem takes the two hull covers as explicit hypotheses.
-It does not assume their existence or discharge the remaining induction in
-Exercise 16. No new source entry is marked verified for these supporting lemmas.
+Their existence is supplied by the separate finite induction for Exercise 16.
+
+## Finite Dilworth induction
+
+Exercise 16 uses strong induction on the length of an exhaustive carrier list;
+duplicate entries are harmless. Filtering that list into a proper subtype
+strictly shortens it. A largest antichain exists by the earlier finite bound.
+If some largest antichain has two proper hulls, induction provides covers of
+both hulls, and the reindexing and joining lemmas give a cover of the carrier.
+
+Otherwise, each largest antichain has a hull equal to the whole carrier. A
+finite-order induction provides comparable minimal and maximal points. Their
+one- or two-element chain meets every largest antichain, so removing it lowers
+the width. Induction covers the complement with one fewer chain, and adding
+back the removed chain completes the cover. The theorem also handles an empty
+carrier and width zero. Disjoint refinement and the antichain lower bound
+then give the numbered exercise, including minimality.
+
+Only finiteness of the carrier is used in this induction. The separately
+inventoried infinite finite-width extension is still unproved.

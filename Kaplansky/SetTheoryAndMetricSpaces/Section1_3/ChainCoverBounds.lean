@@ -2,7 +2,7 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteRamsey
 
 /-! Supporting results for Section 1.3 Exercise 16 (PDF 28).
 These prove the lower bound and existence of a minimum finite chain cover;
-they do not yet prove that its size equals the maximum antichain size.
+the equality with maximum antichain size is proved in FiniteDilworth.lean.
 -/
 set_option autoImplicit false
 namespace Kaplansky.SetTheoryAndMetricSpaces.Section1_3
