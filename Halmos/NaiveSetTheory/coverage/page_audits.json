@@ -1617,7 +1617,7 @@
   "85": {
     "method": "image-reviewed",
     "librarian_text_sha256": "710d15670038f3821ba58aedfec3326d036cb1727d93177a5617b39164566f2a",
-    "scope_note": "Image-reviewed ordinal-name preview, including omega powers, finite-height exponent towers, epsilon_0 and expressions beyond it. Exponent placement is preserved; arithmetic identification remains a forward-scope issue.",
+    "scope_note": "Image-reviewed ordinal-name preview, including omega powers, finite-height exponent towers, epsilon_0 and expressions beyond it. Exponent placement is preserved; the reviewed section 21 operations and tower sequence now supply exact forward dependencies.",
     "item_ids": [
       "S19.notation.P085L009",
       "S19.definition.P085L012",
@@ -1690,5 +1690,116 @@
       "S20.prose-candidate.P088L017",
       "S20.prose-candidate.P088L032"
     ]
+  },
+  "89": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "b61107218f849f4918a3f8fbb30905c24cdb07cc4963088aa66325192ece88c2",
+    "scope_note": "Disjoint-union characterization of natural addition, canonical tagged copies, disjointness and bijections; color analogy is only motivation.",
+    "item_ids": [
+      "S21.theorem.P089L010",
+      "S21.definition.P089L026",
+      "S21.theorem.P089L028",
+      "S21.theorem.P089L030"
+    ],
+    "excluded_ids": [
+      "S21.prose-candidate.P089L004",
+      "S21.prose-candidate.P089L008",
+      "S21.prose-candidate.P089L009"
+    ]
+  },
+  "90": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "49d694e616eb784964c22bc63b269e43e4a11bc961acac002361fe860da69d9b",
+    "scope_note": "Order transport, tagged families, binary and indexed well-order sums, order types, finite-cardinality identification, ordinal addition and indexed sums. No increasing-summand condition is imposed.",
+    "item_ids": [
+      "S21.prose-candidate.P090L026",
+      "S21.prose-candidate.P090L037",
+      "S21.prose-candidate.P090L039",
+      "S21.prose-candidate.P090L049",
+      "S21.theorem.P090L009",
+      "S21.definition.P090L018",
+      "S21.theorem.P090L019",
+      "S21.definition.P090L025",
+      "S21.definition.P090L031",
+      "S21.theorem.P090L034",
+      "S21.definition.P090L036",
+      "S21.theorem.P090L042"
+    ],
+    "excluded_ids": [
+      "S21.prose-candidate.P090L010",
+      "S21.prose-candidate.P090L021",
+      "S21.prose-candidate.P090L027",
+      "S21.prose-candidate.P090L032",
+      "S21.prose-candidate.P090L033",
+      "S21.prose-candidate.P090L035"
+    ]
+  },
+  "91": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "644dd186d7eb193fc196f8b6a6d4e3e345df3b0e898b1641fa7c89b1cfd0b45a",
+    "scope_note": "Independence of indexed sums, all displayed addition laws, strict inequality via nonzero right summand, noncommutativity, reverse-lexicographic products and ordinal multiplication.",
+    "item_ids": [
+      "S21.prose-candidate.P091L021",
+      "S21.prose-candidate.P091L036",
+      "S21.prose-candidate.P091L042",
+      "S21.prose-candidate.P091L043",
+      "S21.theorem.P091L007",
+      "S21.theorem.P091L012",
+      "S21.theorem.P091L013",
+      "S21.theorem.P091L018",
+      "S21.theorem.P091L020",
+      "S21.theorem.P091L025",
+      "S21.theorem.P091L026",
+      "S21.definition.P091L037"
+    ],
+    "excluded_ids": [
+      "S21.prose-candidate.P091L031",
+      "S21.prose-candidate.P091L035",
+      "S21.prose-candidate.P091L038"
+    ]
+  },
+  "92": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "bd9b0be7059cdcc775e1833d1da930c07e3e969a5aad33052c382a9ff18ad258",
+    "scope_note": "All multiplication identities, associativity and left distributivity, zero criterion, explicit failures of commutativity and right distributivity, power recursion and four displayed laws. Zero-base limit exception and set-codomain existence obligations are explicit.",
+    "item_ids": [
+      "S21.prose-candidate.P092L042",
+      "S21.prose-candidate.P092L043",
+      "S21.prose-candidate.P092L044",
+      "S21.theorem.P092L013",
+      "S21.theorem.P092L014",
+      "S21.theorem.P092L015",
+      "S21.theorem.P092L016",
+      "S21.theorem.P092L019",
+      "S21.theorem.P092L024",
+      "S21.theorem.P092L026",
+      "S21.notation.P092L028",
+      "S21.theorem.P092L034",
+      "S21.theorem.P092L035",
+      "S21.theorem.P092L033",
+      "S21.theorem.P092L035O02",
+      "S21.theorem.P092L044O02",
+      "S21.theorem.P092L045",
+      "S21.theorem.P092L047",
+      "S21.theorem.P092L048",
+      "S21.theorem.P092L052",
+      "S21.theorem.P092L054"
+    ],
+    "excluded_ids": [
+      "S21.prose-candidate.P092L039",
+      "S21.prose-candidate.P092L046"
+    ]
+  },
+  "93": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "7519e1485d158eae390a902a3ed3ae557b841e5462b3a7803eed989d2d0e76bf",
+    "scope_note": "Failure of the power-of-product law with numerical ordinal examples, and the explicit distinction between ordinal exponentiation and the earlier function-set notation.",
+    "item_ids": [
+      "S21.theorem.P093L008",
+      "S21.theorem.P093L008O02",
+      "S21.notation.P093L012",
+      "S21.theorem.P093L013"
+    ],
+    "excluded_ids": []
   }
 }

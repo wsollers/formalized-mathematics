@@ -2373,5 +2373,111 @@
       "S20.theorem.P088L034"
     ],
     "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P089L004": {
+    "reason": "Recall of the earlier recursion-based natural arithmetic, not a new definition.",
+    "covered_by": [
+      "S13.prose-candidate.P058L008",
+      "S13.prose-candidate.P058L048"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P089L008": {
+    "reason": "Alternative characterization developed on line 10, already registered.",
+    "covered_by": [
+      "S21.theorem.P089L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P089L009": {
+    "reason": "Alternative characterization developed on line 10, already registered.",
+    "covered_by": [
+      "S21.theorem.P089L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P090L010": {
+    "reason": "Continuation of structure transport through the tagging bijections.",
+    "covered_by": [
+      "S21.theorem.P090L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P090L021": {
+    "reason": "Introduction and name for the binary ordinal sum and its well-order property.",
+    "covered_by": [
+      "S21.definition.P090L025",
+      "S21.prose-candidate.P090L026"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P090L027": {
+    "reason": "Introduction and name for the binary ordinal sum and its well-order property.",
+    "covered_by": [
+      "S21.definition.P090L025",
+      "S21.prose-candidate.P090L026"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P090L032": {
+    "reason": "Expansion of the indexed union order, including unique summand membership by disjointness.",
+    "covered_by": [
+      "S21.definition.P090L031"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P090L033": {
+    "reason": "Expansion of the indexed union order, including unique summand membership by disjointness.",
+    "covered_by": [
+      "S21.definition.P090L031"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P090L035": {
+    "reason": "Transition to the ordinal-number operation and its order-type notation.",
+    "covered_by": [
+      "S21.definition.P090L036",
+      "S21.prose-candidate.P090L039"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P091L031": {
+    "reason": "Motivation and tagged-copy construction for repeated addition.",
+    "covered_by": [
+      "S21.prose-candidate.P091L036"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P091L035": {
+    "reason": "Motivation and tagged-copy construction for repeated addition.",
+    "covered_by": [
+      "S21.prose-candidate.P091L036"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P091L038": {
+    "reason": "Coordinate formula for the reverse lexicographic order, completed on line 39.",
+    "covered_by": [
+      "S21.definition.P091L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P092L039": {
+    "reason": "Motivation for exponentiation; the existence and recursion obligations are separately registered.",
+    "covered_by": [
+      "S21.prose-candidate.P092L042",
+      "S21.prose-candidate.P092L043"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S21.prose-candidate.P092L046": {
+    "reason": "Introduction to the four displayed power laws, all recovered from the image and registered separately.",
+    "covered_by": [
+      "S21.theorem.P092L047",
+      "S21.theorem.P092L048",
+      "S21.theorem.P092L052",
+      "S21.theorem.P092L054"
+    ],
+    "source_review": "image-reviewed"
   }
 }

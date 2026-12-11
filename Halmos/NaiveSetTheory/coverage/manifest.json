@@ -4551,12 +4551,15 @@
       "dependencies": [
         "S19.axiom.P083L014",
         "S19.exercise.P084L016",
-        "S19.prose-candidate.P083L040"
+        "S19.prose-candidate.P083L040",
+        "S21.prose-candidate.P091L042",
+        "S21.prose-candidate.P092L042",
+        "S20.theorem.P088L008"
       ],
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "The finite omega-block construction can be collected using substitution to form the next ordinal, denoted omega^2 on the next page. Its arithmetic identification is deferred pending section 21 definitions."
+      "summary": "Substitution collects the finite omega blocks; their supremum exists and is the ordinal denoted omega^2. Prove the identification using section 21 multiplication and power, not merely the preview notation."
     },
     {
       "id": "S20.prose-candidate.P086L019",
@@ -4740,108 +4743,8 @@
       "summary": "If every predecessor x of a has an ordinal representative for s(x), uniqueness makes each S-fiber a singleton. Substitution collects these singletons, and union of the range yields the set of representatives; distinguish that set from the set of singleton fibers."
     },
     {
-      "id": "S21.prose-candidate.P089L004",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 89,
-        "printed_page": "81",
-        "line_start": 4
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P089L004",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P089L008",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 89,
-        "printed_page": "81",
-        "line_start": 8
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P089L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P089L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 89,
-        "printed_page": "81",
-        "line_start": 9
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P089L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P090L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 90,
-        "printed_page": "82",
-        "line_start": 10
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P090L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 90,
-        "printed_page": "82",
-        "line_start": 21
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
       "id": "S21.prose-candidate.P090L026",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4853,95 +4756,20 @@
         "line_start": 26
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P090L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 90,
-        "printed_page": "82",
-        "line_start": 27
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P090L032",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 90,
-        "printed_page": "82",
-        "line_start": 32
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L032",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P090L033",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 90,
-        "printed_page": "82",
-        "line_start": 33
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P090L035",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 90,
-        "printed_page": "82",
-        "line_start": 35
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L035",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.WellOrderBinarySumWellOrdered",
+      "dependencies": [
+        "S21.definition.P090L025",
+        "S17.prose-candidate.P074L006",
+        "S14.prose-candidate.P064L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The binary ordinal sum of disjoint well ordered sets is well ordered, including empty summands."
     },
     {
       "id": "S21.prose-candidate.P090L037",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4953,15 +4781,21 @@
         "line_start": 37
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L037",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.FiniteOrderTypeEqualsCardinality",
+      "dependencies": [
+        "S21.definition.P090L036",
+        "S20.theorem.P087L032",
+        "S13.prose-candidate.P061L025",
+        "S13.theorem.P061L015"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a finite well ordered X, ord(X) equals its finite cardinality, independently of its particular well order."
     },
     {
       "id": "S21.prose-candidate.P090L039",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4973,15 +4807,21 @@
         "line_start": 39
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalAddition",
+      "dependencies": [
+        "S21.definition.P090L036",
+        "S21.definition.P089L026",
+        "S21.theorem.P090L009",
+        "S21.prose-candidate.P090L026"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta, take disjoint well ordered copies A,B of these types and define alpha+beta as the ordinal of their binary ordinal sum. Canonical tagged copies provide witnesses without a choice axiom."
     },
     {
       "id": "S21.prose-candidate.P090L049",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4993,15 +4833,21 @@
         "line_start": 49
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L049",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalIndexedSum",
+      "dependencies": [
+        "S21.definition.P090L036",
+        "S21.definition.P090L018",
+        "S21.theorem.P090L019",
+        "S21.theorem.P090L034"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a family of ordinals indexed by a well ordered set I, its indexed sum is the order type of the tagged family sum. The indexed family need not be increasing in ordinal magnitude."
     },
     {
       "id": "S21.prose-candidate.P091L021",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5013,55 +4859,21 @@
         "line_start": 21
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P091L031",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 91,
-        "printed_page": "83",
-        "line_start": 31
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P091L035",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 91,
-        "printed_page": "83",
-        "line_start": 35
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L035",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalLessIffNonzeroRightSummand",
+      "dependencies": [
+        "S20.definition.P087L017",
+        "S21.prose-candidate.P090L039",
+        "S20.theorem.P088L024",
+        "S20.theorem.P087L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta, alpha<beta iff there is a nonzero ordinal gamma with beta=alpha+gamma. The summand is on the right; no commutative cancellation is assumed."
     },
     {
       "id": "S21.prose-candidate.P091L036",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5073,35 +4885,20 @@
         "line_start": 36
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L036",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P091L038",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 91,
-        "printed_page": "83",
-        "line_start": 38
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.WellOrderProductIsRepeatedSum",
+      "dependencies": [
+        "S21.definition.P091L037",
+        "S21.theorem.P090L034",
+        "S21.definition.P090L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The product order is the well ordered sum of the tagged copies A times {b}, indexed by B. This proves well ordering including empty factors and fixes factor orientation."
     },
     {
       "id": "S21.prose-candidate.P091L042",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5113,15 +4910,20 @@
         "line_start": 42
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L042",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalMultiplication",
+      "dependencies": [
+        "S21.definition.P090L036",
+        "S21.definition.P091L037",
+        "S21.prose-candidate.P091L036"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta, alpha*beta is the order type of the ordinal product of representatives A,B of those types: beta-many copies of alpha."
     },
     {
       "id": "S21.prose-candidate.P091L043",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5133,35 +4935,20 @@
         "line_start": 43
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P092L039",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 92,
-        "printed_page": "84",
-        "line_start": 39
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P092L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalProductIndependentOfRepresentatives",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S18.prose-candidate.P079L041",
+        "S20.prose-candidate.P086L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Ordinal multiplication does not depend on the representatives A,B, by coordinatewise similarity. The ordinals themselves can serve as representatives."
     },
     {
       "id": "S21.prose-candidate.P092L042",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5173,15 +4960,25 @@
         "line_start": 42
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P092L042",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalPower",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S21.theorem.P091L018",
+        "S20.prose-candidate.P087L037",
+        "S20.theorem.P088L008",
+        "S19.axiom.P083L014",
+        "S17.theorem.P074L029",
+        "S08.definition.P040L044",
+        "S08.definition.P040L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Define alpha^beta by coherent transfinite recursion: alpha^0=1, alpha^(beta+1)=alpha^beta*alpha; for nonzero alpha and limit lambda use sup of alpha^gamma for gamma<lambda. For zero base set 0^beta=0 when beta>0 and 0^0=1. The separate zero-base clause repairs the source sketch's limit ambiguity."
     },
     {
       "id": "S21.prose-candidate.P092L043",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5193,15 +4990,21 @@
         "line_start": 43
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P092L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalPowerExistsUnique",
+      "dependencies": [
+        "S21.prose-candidate.P092L042",
+        "S19.axiom.P083L014",
+        "S17.theorem.P074L029",
+        "S20.theorem.P088L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For each ordinal base and each ordinal initial exponent domain, there is a unique coherent sequence satisfying the power equations. Prove by induction on histories, collecting earlier histories with substitution at limits. Do not instantiate the fixed-codomain recursion theorem with a nonexistent set of all ordinals."
     },
     {
       "id": "S21.prose-candidate.P092L044",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5213,31 +5016,15 @@
         "line_start": 44
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P092L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S21.prose-candidate.P092L046",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 21,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 92,
-        "printed_page": "84",
-        "line_start": 46
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section21.prose_candidate_P092L046",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalPowerZero",
+      "dependencies": [
+        "S21.prose-candidate.P092L042",
+        "S21.prose-candidate.P092L043"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every ordinal alpha, alpha^0=1, including 0^0=1."
     },
     {
       "id": "S22.prose-candidate.P094L009",
@@ -18098,7 +17885,10 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.notation_P084L014O02",
       "readable_alias": "Halmos.NaiveSetTheory.Section19.OmegaPlusNaturalNotation",
       "dependencies": [
-        "S19.theorem.P084L009"
+        "S19.theorem.P084L009",
+        "S21.prose-candidate.P090L039",
+        "S21.theorem.P091L018",
+        "S21.theorem.P091L020"
       ],
       "status": "inventoried",
       "source_review": "image-reviewed",
@@ -18250,12 +18040,15 @@
         "S19.prose-candidate.P084L014",
         "S19.notation.P084L014O02",
         "S19.prose-candidate.P083L040",
-        "S19.axiom.P083L014"
+        "S19.axiom.P083L014",
+        "S21.prose-candidate.P090L039",
+        "S21.prose-candidate.P091L042",
+        "S21.prose-candidate.P092L042"
       ],
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "The source previews omega*n and omega*n+k for positive finite n and finite k, then omega^2 as the next supremum. This borrows ordinal arithmetic not yet defined; bind those definitions during section 21 review."
+      "summary": "The source previews omega*n and omega*n+k for positive finite n and finite k, and omega^2 as the supremum of the finite blocks. The notation is bound to the section 21 ordinal addition, multiplication and power definitions, not natural arithmetic."
     },
     {
       "id": "S19.notation.P085L009",
@@ -18274,7 +18067,10 @@
       "readable_alias": "Halmos.NaiveSetTheory.Section19.HigherOrdinalArithmeticPreview",
       "dependencies": [
         "S19.notation.P084L036",
-        "S19.prose-candidate.P084L040"
+        "S19.prose-candidate.P084L040",
+        "S21.prose-candidate.P090L039",
+        "S21.prose-candidate.P091L042",
+        "S21.prose-candidate.P092L042"
       ],
       "status": "inventoried",
       "source_review": "image-reviewed",
@@ -18298,12 +18094,14 @@
       "readable_alias": "Halmos.NaiveSetTheory.Section19.EpsilonZeroPreview",
       "dependencies": [
         "S19.notation.P085L009",
-        "S19.axiom.P083L014"
+        "S19.axiom.P083L014",
+        "S21.prose-candidate.P092L043",
+        "S20.theorem.P088L008"
       ],
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "The symbol epsilon_0 names the next ordinal after all finite-height omega-exponent towers, that is their supremum once ordinal exponentiation and the tower sequence are defined. Preserve this as a forward definition, not an established fixed-point theorem here."
+      "summary": "Define t(0)=1 and t(n+1)=omega^t(n) using the reviewed ordinal power, collecting the finite-stage histories by substitution; epsilon_0 denotes sup(range(t)). This makes the source finite-height-tower preview precise. No fixed-point characterization is claimed at this source location."
     },
     {
       "id": "S19.notation.P085L013",
@@ -18321,7 +18119,10 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.notation_P085L013",
       "readable_alias": "Halmos.NaiveSetTheory.Section19.BeyondEpsilonZeroPreview",
       "dependencies": [
-        "S19.definition.P085L012"
+        "S19.definition.P085L012",
+        "S21.prose-candidate.P090L039",
+        "S21.prose-candidate.P091L042",
+        "S21.prose-candidate.P092L042"
       ],
       "status": "inventoried",
       "source_review": "image-reviewed",
@@ -18897,6 +18698,1081 @@
       "source_review": "image-reviewed",
       "lean_file": null,
       "summary": "Substitution collects the unique representatives of all strict initial segments of X; their range is an ordinal and the representative assignment is a similarity from X onto that ordinal. Includes empty X."
+    },
+    {
+      "id": "S21.theorem.P089L010",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 89,
+        "printed_page": "81",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P089L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.NaturalAdditionByDisjointCardinality",
+      "dependencies": [
+        "S13.theorem.P061L035O02",
+        "S13.prose-candidate.P058L008",
+        "S13.prose-candidate.P061L025"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For disjoint finite E,F with cardinalities m,n, the cardinality of their union is the previously defined natural sum m+n; this permits an equivalent definition independent of representatives."
+    },
+    {
+      "id": "S21.definition.P089L026",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 89,
+        "printed_page": "81",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P089L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.TwoTaggedCopies",
+      "dependencies": [
+        "S06.prose-candidate.P032L012",
+        "S08.definition.P040L042",
+        "S08.definition.P040L044",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For arbitrary E,F, form E times {0} and F times {1} as tagged copies."
+    },
+    {
+      "id": "S21.theorem.P089L028",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 89,
+        "printed_page": "81",
+        "line_start": 28
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P089L028",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.TwoTaggedCopiesDisjoint",
+      "dependencies": [
+        "S21.definition.P089L026",
+        "S06.prose-candidate.P031L028",
+        "S08.theorem.P041L007",
+        "S04.definition.P023L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The two tagged copies are disjoint because zero and one differ."
+    },
+    {
+      "id": "S21.theorem.P089L030",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 89,
+        "printed_page": "81",
+        "line_start": 30
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P089L030",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.TaggingBijections",
+      "dependencies": [
+        "S21.definition.P089L026",
+        "S06.prose-candidate.P031L028",
+        "S08.definition.P040L032",
+        "S08.prose-candidate.P039L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The maps x -> (x,0) and x -> (x,1) are bijections onto the corresponding tagged copies, including empty carriers."
+    },
+    {
+      "id": "S21.theorem.P090L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P090L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.TaggingTransportsOrder",
+      "dependencies": [
+        "S21.theorem.P089L030",
+        "S18.prose-candidate.P079L041",
+        "S17.prose-candidate.P074L006",
+        "S14.definition.P062L014",
+        "S14.prose-candidate.P062L021"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Transfer a given order to each tagged copy through its tagging bijection. Partial, total and well ordering are preserved by this similarity, so disjoint representatives can be chosen canonically."
+    },
+    {
+      "id": "S21.definition.P090L018",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P090L018",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.TaggedFamily",
+      "dependencies": [
+        "S09.definition.P042L005",
+        "S06.prose-candidate.P032L012",
+        "S03.definition.P018L013",
+        "S19.axiom.P083L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For an indexed family E_i, define the ith tagged set as E_i times {i}. Construct the family as a set-valued function with explicit bounds or substitution."
+    },
+    {
+      "id": "S21.theorem.P090L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P090L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.TaggedFamilyPairwiseDisjoint",
+      "dependencies": [
+        "S21.definition.P090L018",
+        "S06.prose-candidate.P031L028",
+        "S04.definition.P023L011",
+        "S18.prose-candidate.P079L041"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Tagged sets for distinct indices are disjoint; each is bijective with its original set by x -> (x,i), and inherited order is transported by similarity."
+    },
+    {
+      "id": "S21.definition.P090L025",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P090L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.WellOrderBinarySum",
+      "dependencies": [
+        "S17.prose-candidate.P074L006",
+        "S04.definition.P021L039",
+        "S06.prose-candidate.P032L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For disjoint well orders R on E and S on F, order E union F by R union S union (E times F), retaining each weak order and putting every E-element strictly before every F-element."
+    },
+    {
+      "id": "S21.definition.P090L031",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 31
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P090L031",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.WellOrderedFamilySum",
+      "dependencies": [
+        "S21.theorem.P090L019",
+        "S17.prose-candidate.P074L006",
+        "S09.definition.P042L017",
+        "S04.definition.P023L011"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a pairwise disjoint family of well ordered sets E_i indexed by well ordered I, order the union by index first and then by the order inside the unique summand. Empty index and empty summands are allowed."
+    },
+    {
+      "id": "S21.theorem.P090L034",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P090L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.WellOrderedFamilySumWellOrdered",
+      "dependencies": [
+        "S21.definition.P090L031",
+        "S17.prose-candidate.P074L006",
+        "S14.prose-candidate.P064L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The family sum is well ordered: first choose the least occupied index of a nonempty subset and then its least element within that summand."
+    },
+    {
+      "id": "S21.definition.P090L036",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 36
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P090L036",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrderTypeOrdinal",
+      "dependencies": [
+        "S20.theorem.P088L024",
+        "S18.prose-candidate.P079L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a well ordered X, ord(X) is its unique similar ordinal, supplied by the counting theorem. It depends on the order as well as the carrier."
+    },
+    {
+      "id": "S21.theorem.P090L042",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 42
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P090L042",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalAdditionIndependentOfRepresentatives",
+      "dependencies": [
+        "S21.prose-candidate.P090L039",
+        "S18.prose-candidate.P079L041",
+        "S20.prose-candidate.P086L019",
+        "S21.definition.P090L025"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The ordinal sum does not depend on the disjoint representatives A,B: component similarities combine into a similarity of their sums."
+    },
+    {
+      "id": "S21.theorem.P091L007",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 7
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L007",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalIndexedSumIndependentOfRepresentatives",
+      "dependencies": [
+        "S21.prose-candidate.P090L049",
+        "S18.theorem.P080L035",
+        "S19.axiom.P083L014",
+        "S18.prose-candidate.P079L041",
+        "S20.prose-candidate.P086L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Replacing the summands by other disjoint well ordered representatives with the same ordinal types leaves the indexed sum unchanged. Their unique similarities can be collected by substitution; no arbitrary family of choices is needed."
+    },
+    {
+      "id": "S21.theorem.P091L012",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalAddZero",
+      "dependencies": [
+        "S21.prose-candidate.P090L039",
+        "S08.definition.P040L042",
+        "S21.definition.P090L036"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every ordinal alpha, alpha+0=alpha."
+    },
+    {
+      "id": "S21.theorem.P091L013",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalZeroAdd",
+      "dependencies": [
+        "S21.prose-candidate.P090L039",
+        "S08.definition.P040L042",
+        "S21.definition.P090L036"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every ordinal alpha, 0+alpha=alpha."
+    },
+    {
+      "id": "S21.theorem.P091L018",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L018",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalAddOne",
+      "dependencies": [
+        "S21.prose-candidate.P090L039",
+        "S19.prose-candidate.P083L040",
+        "S08.definition.P040L044",
+        "S17.exercise.P077L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every ordinal alpha, alpha+1 is its set successor alpha+."
+    },
+    {
+      "id": "S21.theorem.P091L020",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalAdditionAssociative",
+      "dependencies": [
+        "S21.prose-candidate.P090L039",
+        "S21.theorem.P090L042",
+        "S18.prose-candidate.P079L041"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta,gamma, alpha+(beta+gamma)=(alpha+beta)+gamma."
+    },
+    {
+      "id": "S21.theorem.P091L025",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OneAddOmega",
+      "dependencies": [
+        "S21.prose-candidate.P090L039",
+        "S19.prose-candidate.P083L033",
+        "S12.prose-candidate.P057L024",
+        "S12.theorem.P054L037"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The ordinal sum 1+Omega equals Omega, as adjoining a new first point to the natural sequence preserves its order type."
+    },
+    {
+      "id": "S21.theorem.P091L026",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalAdditionNotCommutative",
+      "dependencies": [
+        "S21.theorem.P091L025",
+        "S21.theorem.P091L018",
+        "S20.prose-candidate.P088L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Omega+1 differs from Omega, whereas 1+Omega=Omega; these witness noncommutativity."
+    },
+    {
+      "id": "S21.definition.P091L037",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 37
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P091L037",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.WellOrderProduct",
+      "dependencies": [
+        "S17.prose-candidate.P074L006",
+        "S06.prose-candidate.P032L012",
+        "S14.prose-candidate.P063L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The ordinal product of well ordered A and B is A times B with reverse lexicographic order: compare the B-coordinate first, then the A-coordinate."
+    },
+    {
+      "id": "S21.theorem.P092L013",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalMulZero",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S06.theorem.P033L042",
+        "S08.definition.P040L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every ordinal alpha, alpha*0=0."
+    },
+    {
+      "id": "S21.theorem.P092L014",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalZeroMul",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S06.theorem.P033L042",
+        "S08.definition.P040L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every ordinal alpha, 0*alpha=0."
+    },
+    {
+      "id": "S21.theorem.P092L015",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L015",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalMulOne",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S08.definition.P040L044",
+        "S18.prose-candidate.P079L041"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every ordinal alpha, alpha*1=alpha."
+    },
+    {
+      "id": "S21.theorem.P092L016",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalOneMul",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S08.definition.P040L044",
+        "S18.prose-candidate.P079L041"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every ordinal alpha, 1*alpha=alpha."
+    },
+    {
+      "id": "S21.theorem.P092L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalMultiplicationAssociative",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S21.prose-candidate.P091L043",
+        "S18.prose-candidate.P079L041"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta,gamma, alpha*(beta*gamma)=(alpha*beta)*gamma."
+    },
+    {
+      "id": "S21.theorem.P092L024",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 24
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L024",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalLeftDistributive",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S21.prose-candidate.P090L039",
+        "S21.prose-candidate.P091L036"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta,gamma, alpha*(beta+gamma)=alpha*beta+alpha*gamma."
+    },
+    {
+      "id": "S21.theorem.P092L026",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalProductZeroIffFactorZero",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S06.theorem.P033L042",
+        "S21.theorem.P092L013",
+        "S21.theorem.P092L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "An ordinal product is zero iff at least one factor is zero."
+    },
+    {
+      "id": "S21.notation.P092L028",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 28
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.notation_P092L028",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalArithmeticPrecedence",
+      "dependencies": [
+        "S21.prose-candidate.P090L039",
+        "S21.prose-candidate.P091L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Multiplication binds more tightly than addition; alpha*beta+alpha*gamma means (alpha*beta)+(alpha*gamma)."
+    },
+    {
+      "id": "S21.theorem.P092L034",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.TwoMulOmega",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S19.prose-candidate.P083L033",
+        "S08.definition.P040L046",
+        "S21.prose-candidate.P091L036"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The ordinal product 2*Omega equals Omega, viewed as the sequence of consecutive two-element blocks."
+    },
+    {
+      "id": "S21.theorem.P092L035",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 35
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L035",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OmegaMulTwoGreaterThanOmega",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S21.prose-candidate.P090L039",
+        "S21.prose-candidate.P091L021",
+        "S19.prose-candidate.P084L014",
+        "S19.exercise.P084L016"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Omega*2 is Omega+Omega and is strictly greater than Omega; identify it with the earlier OmegaTwice construction."
+    },
+    {
+      "id": "S21.theorem.P092L033",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 33
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L033",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalMultiplicationNotCommutative",
+      "dependencies": [
+        "S21.theorem.P092L034",
+        "S21.theorem.P092L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The examples 2*Omega=Omega and Omega*2>Omega witness failure of ordinal multiplication commutativity."
+    },
+    {
+      "id": "S21.theorem.P092L035O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 35
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L035O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalRightDistributivityFails",
+      "dependencies": [
+        "S21.theorem.P092L034",
+        "S21.theorem.P092L035",
+        "S21.theorem.P092L016",
+        "S21.prose-candidate.P090L039",
+        "S21.prose-candidate.P091L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Right distributivity fails: (1+1)*Omega=Omega, but 1*Omega+1*Omega=Omega*2>Omega."
+    },
+    {
+      "id": "S21.theorem.P092L044O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 44
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L044O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalPowerSuccessor",
+      "dependencies": [
+        "S21.prose-candidate.P092L042",
+        "S21.prose-candidate.P092L043",
+        "S21.prose-candidate.P091L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta, alpha^(beta+1)=alpha^beta*alpha."
+    },
+    {
+      "id": "S21.theorem.P092L045",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 45
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L045",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalPowerLimit",
+      "dependencies": [
+        "S21.prose-candidate.P092L042",
+        "S21.prose-candidate.P092L043",
+        "S20.prose-candidate.P087L037",
+        "S20.theorem.P088L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For nonzero ordinal alpha and a source-limit ordinal lambda, alpha^lambda is the supremum of alpha^gamma for gamma<lambda. The nonzero-base condition is necessary for this exact formula including exponent zero."
+    },
+    {
+      "id": "S21.theorem.P092L047",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 47
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L047",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalZeroPowerPositive",
+      "dependencies": [
+        "S21.prose-candidate.P092L042",
+        "S21.prose-candidate.P092L043",
+        "S20.definition.P087L017"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinal alpha>=1, 0^alpha=0; retain the positive-exponent condition."
+    },
+    {
+      "id": "S21.theorem.P092L048",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 48
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L048",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalOnePower",
+      "dependencies": [
+        "S21.prose-candidate.P092L042",
+        "S21.prose-candidate.P092L043",
+        "S17.theorem.P074L029",
+        "S21.theorem.P092L015"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every ordinal gamma, 1^gamma=1."
+    },
+    {
+      "id": "S21.theorem.P092L052",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 52
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L052",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalPowerAdd",
+      "dependencies": [
+        "S21.prose-candidate.P092L042",
+        "S21.prose-candidate.P090L039",
+        "S21.prose-candidate.P091L042",
+        "S17.theorem.P074L029",
+        "S21.prose-candidate.P092L043"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta,gamma, alpha^(beta+gamma)=alpha^beta*alpha^gamma, with all zero cases governed by the stated conventions."
+    },
+    {
+      "id": "S21.theorem.P092L054",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 54
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L054",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalPowerMultiply",
+      "dependencies": [
+        "S21.prose-candidate.P092L042",
+        "S21.prose-candidate.P091L042",
+        "S17.theorem.P074L029",
+        "S21.prose-candidate.P092L043"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta,gamma, alpha^(beta*gamma)=(alpha^beta)^gamma. Preserve multiplication order in the exponent."
+    },
+    {
+      "id": "S21.theorem.P093L008",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 93,
+        "printed_page": "85",
+        "line_start": 8
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P093L008",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.FiniteBaseOmegaPowerExamples",
+      "dependencies": [
+        "S21.theorem.P092L045",
+        "S13.prose-candidate.P059L013",
+        "S19.prose-candidate.P083L033",
+        "S20.theorem.P088L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The ordinal powers 2^Omega and 4^Omega both equal Omega. The finite natural powers form unbounded sequences below Omega."
+    },
+    {
+      "id": "S21.theorem.P093L008O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 93,
+        "printed_page": "85",
+        "line_start": 8
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P093L008O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalPowerOfProductFails",
+      "dependencies": [
+        "S21.theorem.P093L008",
+        "S21.prose-candidate.P091L042",
+        "S21.theorem.P092L054",
+        "S21.prose-candidate.P091L021",
+        "S21.theorem.P092L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "In general (alpha*beta)^gamma differs from alpha^gamma*beta^gamma: (2*2)^Omega=Omega while 2^Omega*2^Omega=Omega^2>Omega."
+    },
+    {
+      "id": "S21.notation.P093L012",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 93,
+        "printed_page": "85",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.notation_P093L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalPowerVersusFunctionSet",
+      "dependencies": [
+        "S21.prose-candidate.P092L042",
+        "S08.definition.P038L020",
+        "S21.theorem.P093L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Distinguish ordinal exponentiation from the earlier function-set notation: the function set of all maps Omega to 2 is not the ordinal 2^Omega. Use distinct definitions and explicit notation where context is ambiguous."
+    },
+    {
+      "id": "S21.theorem.P093L013",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 21,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 93,
+        "printed_page": "85",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P093L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section21.OrdinalPowerNotFunctionSet",
+      "dependencies": [
+        "S21.notation.P093L012",
+        "S08.definition.P038L020",
+        "S21.theorem.P093L008",
+        "S19.prose-candidate.P083L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The set of all functions from Omega to 2 differs from the ordinal 2^Omega=Omega: empty belongs to Omega but the empty graph is not a function with domain Omega. Do not interpret ordinal-power laws as identities of function sets or their cardinalities."
     }
   ],
   "supporting_declarations": [],
@@ -23564,6 +24440,210 @@
         "S20.theorem.P088L034"
       ],
       "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P089L004",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 89,
+        "printed_page": "81",
+        "line_start": 4
+      },
+      "reason": "Recall of the earlier recursion-based natural arithmetic, not a new definition.",
+      "covered_by": [
+        "S13.prose-candidate.P058L008",
+        "S13.prose-candidate.P058L048"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P089L008",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 89,
+        "printed_page": "81",
+        "line_start": 8
+      },
+      "reason": "Alternative characterization developed on line 10, already registered.",
+      "covered_by": [
+        "S21.theorem.P089L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P089L009",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 89,
+        "printed_page": "81",
+        "line_start": 9
+      },
+      "reason": "Alternative characterization developed on line 10, already registered.",
+      "covered_by": [
+        "S21.theorem.P089L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P090L010",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 10
+      },
+      "reason": "Continuation of structure transport through the tagging bijections.",
+      "covered_by": [
+        "S21.theorem.P090L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P090L021",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 21
+      },
+      "reason": "Introduction and name for the binary ordinal sum and its well-order property.",
+      "covered_by": [
+        "S21.definition.P090L025",
+        "S21.prose-candidate.P090L026"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P090L027",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 27
+      },
+      "reason": "Introduction and name for the binary ordinal sum and its well-order property.",
+      "covered_by": [
+        "S21.definition.P090L025",
+        "S21.prose-candidate.P090L026"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P090L032",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 32
+      },
+      "reason": "Expansion of the indexed union order, including unique summand membership by disjointness.",
+      "covered_by": [
+        "S21.definition.P090L031"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P090L033",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 33
+      },
+      "reason": "Expansion of the indexed union order, including unique summand membership by disjointness.",
+      "covered_by": [
+        "S21.definition.P090L031"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P090L035",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 90,
+        "printed_page": "82",
+        "line_start": 35
+      },
+      "reason": "Transition to the ordinal-number operation and its order-type notation.",
+      "covered_by": [
+        "S21.definition.P090L036",
+        "S21.prose-candidate.P090L039"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P091L031",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 31
+      },
+      "reason": "Motivation and tagged-copy construction for repeated addition.",
+      "covered_by": [
+        "S21.prose-candidate.P091L036"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P091L035",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 35
+      },
+      "reason": "Motivation and tagged-copy construction for repeated addition.",
+      "covered_by": [
+        "S21.prose-candidate.P091L036"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P091L038",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 91,
+        "printed_page": "83",
+        "line_start": 38
+      },
+      "reason": "Coordinate formula for the reverse lexicographic order, completed on line 39.",
+      "covered_by": [
+        "S21.definition.P091L037"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P092L039",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 39
+      },
+      "reason": "Motivation for exponentiation; the existence and recursion obligations are separately registered.",
+      "covered_by": [
+        "S21.prose-candidate.P092L042",
+        "S21.prose-candidate.P092L043"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S21.prose-candidate.P092L046",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 92,
+        "printed_page": "84",
+        "line_start": 46
+      },
+      "reason": "Introduction to the four displayed power laws, all recovered from the image and registered separately.",
+      "covered_by": [
+        "S21.theorem.P092L047",
+        "S21.theorem.P092L048",
+        "S21.theorem.P092L052",
+        "S21.theorem.P092L054"
+      ],
+      "source_review": "image-reviewed"
     }
   ],
   "page_audits": {
@@ -25185,7 +26265,7 @@
     "85": {
       "method": "image-reviewed",
       "librarian_text_sha256": "710d15670038f3821ba58aedfec3326d036cb1727d93177a5617b39164566f2a",
-      "scope_note": "Image-reviewed ordinal-name preview, including omega powers, finite-height exponent towers, epsilon_0 and expressions beyond it. Exponent placement is preserved; arithmetic identification remains a forward-scope issue.",
+      "scope_note": "Image-reviewed ordinal-name preview, including omega powers, finite-height exponent towers, epsilon_0 and expressions beyond it. Exponent placement is preserved; the reviewed section 21 operations and tower sequence now supply exact forward dependencies.",
       "item_ids": [
         "S19.notation.P085L009",
         "S19.definition.P085L012",
@@ -25258,6 +26338,117 @@
         "S20.prose-candidate.P088L017",
         "S20.prose-candidate.P088L032"
       ]
+    },
+    "89": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "b61107218f849f4918a3f8fbb30905c24cdb07cc4963088aa66325192ece88c2",
+      "scope_note": "Disjoint-union characterization of natural addition, canonical tagged copies, disjointness and bijections; color analogy is only motivation.",
+      "item_ids": [
+        "S21.theorem.P089L010",
+        "S21.definition.P089L026",
+        "S21.theorem.P089L028",
+        "S21.theorem.P089L030"
+      ],
+      "excluded_ids": [
+        "S21.prose-candidate.P089L004",
+        "S21.prose-candidate.P089L008",
+        "S21.prose-candidate.P089L009"
+      ]
+    },
+    "90": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "49d694e616eb784964c22bc63b269e43e4a11bc961acac002361fe860da69d9b",
+      "scope_note": "Order transport, tagged families, binary and indexed well-order sums, order types, finite-cardinality identification, ordinal addition and indexed sums. No increasing-summand condition is imposed.",
+      "item_ids": [
+        "S21.prose-candidate.P090L026",
+        "S21.prose-candidate.P090L037",
+        "S21.prose-candidate.P090L039",
+        "S21.prose-candidate.P090L049",
+        "S21.theorem.P090L009",
+        "S21.definition.P090L018",
+        "S21.theorem.P090L019",
+        "S21.definition.P090L025",
+        "S21.definition.P090L031",
+        "S21.theorem.P090L034",
+        "S21.definition.P090L036",
+        "S21.theorem.P090L042"
+      ],
+      "excluded_ids": [
+        "S21.prose-candidate.P090L010",
+        "S21.prose-candidate.P090L021",
+        "S21.prose-candidate.P090L027",
+        "S21.prose-candidate.P090L032",
+        "S21.prose-candidate.P090L033",
+        "S21.prose-candidate.P090L035"
+      ]
+    },
+    "91": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "644dd186d7eb193fc196f8b6a6d4e3e345df3b0e898b1641fa7c89b1cfd0b45a",
+      "scope_note": "Independence of indexed sums, all displayed addition laws, strict inequality via nonzero right summand, noncommutativity, reverse-lexicographic products and ordinal multiplication.",
+      "item_ids": [
+        "S21.prose-candidate.P091L021",
+        "S21.prose-candidate.P091L036",
+        "S21.prose-candidate.P091L042",
+        "S21.prose-candidate.P091L043",
+        "S21.theorem.P091L007",
+        "S21.theorem.P091L012",
+        "S21.theorem.P091L013",
+        "S21.theorem.P091L018",
+        "S21.theorem.P091L020",
+        "S21.theorem.P091L025",
+        "S21.theorem.P091L026",
+        "S21.definition.P091L037"
+      ],
+      "excluded_ids": [
+        "S21.prose-candidate.P091L031",
+        "S21.prose-candidate.P091L035",
+        "S21.prose-candidate.P091L038"
+      ]
+    },
+    "92": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "bd9b0be7059cdcc775e1833d1da930c07e3e969a5aad33052c382a9ff18ad258",
+      "scope_note": "All multiplication identities, associativity and left distributivity, zero criterion, explicit failures of commutativity and right distributivity, power recursion and four displayed laws. Zero-base limit exception and set-codomain existence obligations are explicit.",
+      "item_ids": [
+        "S21.prose-candidate.P092L042",
+        "S21.prose-candidate.P092L043",
+        "S21.prose-candidate.P092L044",
+        "S21.theorem.P092L013",
+        "S21.theorem.P092L014",
+        "S21.theorem.P092L015",
+        "S21.theorem.P092L016",
+        "S21.theorem.P092L019",
+        "S21.theorem.P092L024",
+        "S21.theorem.P092L026",
+        "S21.notation.P092L028",
+        "S21.theorem.P092L034",
+        "S21.theorem.P092L035",
+        "S21.theorem.P092L033",
+        "S21.theorem.P092L035O02",
+        "S21.theorem.P092L044O02",
+        "S21.theorem.P092L045",
+        "S21.theorem.P092L047",
+        "S21.theorem.P092L048",
+        "S21.theorem.P092L052",
+        "S21.theorem.P092L054"
+      ],
+      "excluded_ids": [
+        "S21.prose-candidate.P092L039",
+        "S21.prose-candidate.P092L046"
+      ]
+    },
+    "93": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "7519e1485d158eae390a902a3ed3ae557b841e5462b3a7803eed989d2d0e76bf",
+      "scope_note": "Failure of the power-of-product law with numerical ordinal examples, and the explicit distinction between ordinal exponentiation and the earlier function-set notation.",
+      "item_ids": [
+        "S21.theorem.P093L008",
+        "S21.theorem.P093L008O02",
+        "S21.notation.P093L012",
+        "S21.theorem.P093L013"
+      ],
+      "excluded_ids": []
     }
   },
   "pages": [
@@ -25971,7 +27162,7 @@
       "librarian_printed_page": "81",
       "librarian_text_sha256": "b61107218f849f4918a3f8fbb30905c24cdb07cc4963088aa66325192ece88c2",
       "line_count": 39,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 90,
@@ -25979,7 +27170,7 @@
       "librarian_printed_page": "82",
       "librarian_text_sha256": "49d694e616eb784964c22bc63b269e43e4a11bc961acac002361fe860da69d9b",
       "line_count": 55,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 91,
@@ -25987,7 +27178,7 @@
       "librarian_printed_page": "83",
       "librarian_text_sha256": "644dd186d7eb193fc196f8b6a6d4e3e345df3b0e898b1641fa7c89b1cfd0b45a",
       "line_count": 44,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 92,
@@ -25995,7 +27186,7 @@
       "librarian_printed_page": "84",
       "librarian_text_sha256": "bd9b0be7059cdcc775e1833d1da930c07e3e969a5aad33052c382a9ff18ad258",
       "line_count": 55,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 93,
@@ -26003,7 +27194,7 @@
       "librarian_printed_page": "85",
       "librarian_text_sha256": "7519e1485d158eae390a902a3ed3ae557b841e5462b3a7803eed989d2d0e76bf",
       "line_count": 17,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 94,

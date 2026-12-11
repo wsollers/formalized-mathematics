@@ -9372,5 +9372,845 @@
     "status": "located",
     "source_review": "pending",
     "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P089L010",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 89,
+      "printed_page": "81",
+      "line_start": 10
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P089L010",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.definition.P089L026",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 89,
+      "printed_page": "81",
+      "line_start": 26
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P089L026",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P089L028",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 89,
+      "printed_page": "81",
+      "line_start": 28
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P089L028",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P089L030",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 89,
+      "printed_page": "81",
+      "line_start": 30
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P089L030",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P090L009",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 90,
+      "printed_page": "82",
+      "line_start": 9
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P090L009",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.definition.P090L018",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 90,
+      "printed_page": "82",
+      "line_start": 18
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P090L018",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P090L019",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 90,
+      "printed_page": "82",
+      "line_start": 19
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P090L019",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.definition.P090L025",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 90,
+      "printed_page": "82",
+      "line_start": 25
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P090L025",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.definition.P090L031",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 90,
+      "printed_page": "82",
+      "line_start": 31
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P090L031",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P090L034",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 90,
+      "printed_page": "82",
+      "line_start": 34
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P090L034",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.definition.P090L036",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 90,
+      "printed_page": "82",
+      "line_start": 36
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P090L036",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P090L042",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 90,
+      "printed_page": "82",
+      "line_start": 42
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P090L042",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P091L007",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 91,
+      "printed_page": "83",
+      "line_start": 7
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L007",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P091L012",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 91,
+      "printed_page": "83",
+      "line_start": 12
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L012",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P091L013",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 91,
+      "printed_page": "83",
+      "line_start": 13
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L013",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P091L018",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 91,
+      "printed_page": "83",
+      "line_start": 18
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L018",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P091L020",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 91,
+      "printed_page": "83",
+      "line_start": 20
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L020",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P091L025",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 91,
+      "printed_page": "83",
+      "line_start": 25
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L025",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P091L026",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 91,
+      "printed_page": "83",
+      "line_start": 26
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P091L026",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.definition.P091L037",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 91,
+      "printed_page": "83",
+      "line_start": 37
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.definition_P091L037",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L013",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 13
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L013",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L014",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 14
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L014",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L015",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 15
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L015",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L016",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 16
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L016",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L019",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 19
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L019",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L024",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 24
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L024",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L026",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 26
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L026",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.notation.P092L028",
+    "kind": "notation",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 28
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.notation_P092L028",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L034",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 34
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L034",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L035",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 35
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L035",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L033",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 33
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L033",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L035O02",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 35
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L035O02",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L044O02",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 44
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L044O02",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L045",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 45
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L045",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L047",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 47
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L047",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L048",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 48
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L048",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L052",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 52
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L052",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P092L054",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 54
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P092L054",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P093L008",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 93,
+      "printed_page": "85",
+      "line_start": 8
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P093L008",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P093L008O02",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 93,
+      "printed_page": "85",
+      "line_start": 8
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P093L008O02",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.notation.P093L012",
+    "kind": "notation",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 93,
+      "printed_page": "85",
+      "line_start": 12
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.notation_P093L012",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
+  },
+  {
+    "id": "S21.theorem.P093L013",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "section": 21,
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 93,
+      "printed_page": "85",
+      "line_start": 13
+    },
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.theorem_P093L013",
+    "readable_alias": null,
+    "dependencies": null,
+    "status": "located",
+    "source_review": "pending",
+    "lean_file": null
   }
 ]

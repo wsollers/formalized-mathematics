@@ -1,4 +1,4 @@
-# Domain audit: sections 6-20
+# Domain audit: sections 6-21
 
 These are reviewed statement specifications and counterexamples, not completed
 Lean proofs. Authoritative source: SRC-000486; all pages below were checked
@@ -277,7 +277,9 @@ it does not justify silently importing a typed ordinal model or Foundation.
 The image-checked preview distinguishes omega*2 from omega^2 and multiplication
 from exponentiation beyond epsilon_0. Epsilon_0 names the supremum of finite
 omega-exponent towers. Its construction and the other preview identifications
-retain an open dependency on the later ordinal-arithmetic definitions.
+now have exact dependencies on the reviewed ordinal-arithmetic definitions.
+Use t(0)=1 and t(n+1)=omega^t(n), then epsilon_0=sup(range(t)); collecting
+this sequence and proving the identifications remain proof obligations.
 
 ## Ordinal sets and counting (printed 78-80, PDF 86-88)
 
@@ -301,3 +303,35 @@ This supplies the compressed predecessor step for transfinite induction and
 then the whole well order. Empty segments and empty carriers are retained.
 Uniqueness is uniqueness up to order similarity followed by equality of similar
 ordinals, not uniqueness of an ordinal merely equinumerous with the carrier.
+
+## Ordinal arithmetic (printed 81-85, PDF 89-93)
+
+Tag each summand with its index to obtain disjoint representatives. Indexed
+ordinal sums require a well ordered index set, not summands increasing in
+ordinal magnitude. Empty index sets and empty summands are allowed. A tagged
+copy of each ordinal supplies canonical representatives; independence from
+other well ordered representatives follows from their unique similarities.
+
+Ordinal A times B uses reverse lexicographic order: compare the B-coordinate
+first, then the A-coordinate. Thus alpha*beta consists of beta-many copies
+of alpha. This orientation explains 2*omega=omega while omega*2>omega and
+preserves the left distributive law without asserting the false right one.
+
+The source's power sketch needs a zero-base clause. If its limit formula
+literally takes sup {0^gamma : gamma<omega}, then 0^0=1 forces a result of 1,
+contradicting the displayed law for positive powers of zero. Use 0^0=1 and
+0^beta=0 for beta>0; for nonzero alpha and limit lambda use the supremum of
+all alpha^gamma with gamma<lambda. The successor formula works for every base.
+
+The earlier transfinite recursion theorem requires a fixed set codomain. It
+cannot simply be instantiated with all ordinals. Establish coherent histories
+on fixed exponent domains by transfinite induction: append a product at
+successor stages; at limit stages use substitution to collect the unique
+earlier histories and take their union, then form the required set of values
+and its ordinal supremum. Compatibility and uniqueness remain proof obligations.
+
+Ordinal exponentiation is distinct from the function-set construction. In
+particular the ordinal 2^omega equals omega, whereas the set of all functions
+from omega to 2 is a different object. The example (2*2)^omega=omega but
+2^omega*2^omega=omega^2 also prevents importing the usual commutative
+power-of-product law into ordinal arithmetic.

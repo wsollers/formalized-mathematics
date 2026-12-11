@@ -515,7 +515,7 @@
   },
   {
     "id": "ordinal-arithmetic-preview-forward-scope",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "pdf_page": 84,
       "printed_page": "76",
@@ -525,6 +525,62 @@
       85
     ],
     "issue": "The ordinal-name preview uses sums, products, powers and finite-height exponent towers before defining ordinal arithmetic; epsilon_0 is named as the next ordinal after all such towers.",
-    "next_action": "During section 21 audit bind the preview to the exact ordinal-arithmetic definitions and specify the finite-height tower sequence and its supremum. Preserve the image-confirmed exponents and distinguish notation previews from proved arithmetic identities."
+    "next_action": "During section 21 audit bind the preview to the exact ordinal-arithmetic definitions and specify the finite-height tower sequence and its supremum. Preserve the image-confirmed exponents and distinguish notation previews from proved arithmetic identities.",
+    "resolution": "The preview now depends on OrdinalAddition (PDF 90 line 39), OrdinalMultiplication (PDF 91 line 42), and OrdinalPower (PDF 92 line 42), with existence, successor and supremum obligations explicit. Define the finite tower sequence by t(0)=1 and t(n+1)=omega^t(n), collected through finite histories and substitution; epsilon_0 is sup(range(t)). Earlier omega+n and omega-block notation is linked to the exact operations. Arithmetic identifications and the sequence construction remain proof obligations, not completed results."
+  },
+  {
+    "id": "ordinal-power-zero-base-limit",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 45
+    },
+    "issue": "The literal limit prescription takes the supremum of all earlier powers, including 0^0=1, contradicting the stated law 0^alpha=0 for positive alpha.",
+    "resolution": "Use a separate zero-base clause: 0^0=1 and 0^beta=0 for beta>0. Use sup over all gamma<lambda for nonzero base and source-limit lambda. Without the qualification the literal formula gives 0^omega=1. The successor equation remains valid for every base."
+  },
+  {
+    "id": "ordinal-power-recursion-codomain",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 92,
+      "printed_page": "84",
+      "line_start": 43
+    },
+    "issue": "The existing transfinite recursion theorem requires a fixed set codomain; the ordinals do not form such a set.",
+    "resolution": "Establish coherent power histories on each fixed ordinal exponent domain by transfinite induction. At a successor append the product; at a limit substitution collects the unique earlier histories, whose union is coherent and whose values form a set for the supremum operation. Prove compatibility and uniqueness. Do not apply the fixed-codomain theorem to all ordinals."
+  },
+  {
+    "id": "ordinal-product-coordinate-order",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 91,
+      "printed_page": "83",
+      "line_start": 37
+    },
+    "issue": "Using the earlier natural-pair lexicographic order would reverse the meaning of ordinal multiplication.",
+    "resolution": "Ordinal A times B compares the B-coordinate first, then A. Thus alpha*beta is beta-many copies of alpha, matching 2*omega=omega while omega*2>omega. Tagged summands and their component order similarities make the representation independent."
+  },
+  {
+    "id": "ordinal-exponent-not-function-space",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 93,
+      "printed_page": "85",
+      "line_start": 12
+    },
+    "issue": "The source uses exponent notation both for ordinal powers and unordered function sets.",
+    "resolution": "Keep distinct OrdinalPower and FunctionSet operations. The ordinal 2^omega is omega; it is not the set of functions from omega to 2. The ordinal power laws must not be transferred to function sets or their cardinalities."
+  },
+  {
+    "id": "ordinal-indexed-family-not-increasing",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 90,
+      "printed_page": "82",
+      "line_start": 46
+    },
+    "issue": "Well ordered family could be misread as requiring the ordinal summands to increase in value.",
+    "resolution": "The order belongs to the index set I. Arbitrary ordinal summands are allowed, including zero, with tagged pairwise-disjoint copies and order by index. No monotonicity of i -> alpha_i is assumed; empty sums are allowed."
   }
 ]
