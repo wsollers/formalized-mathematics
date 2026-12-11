@@ -52,5 +52,23 @@
     "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.SymmetricDifferenceBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceBridge",
+    "readable_alias": null,
+    "purpose": "Symmetric difference is the union of the two directed differences.",
+    "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ComplementCollectionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section05.ComplementCollectionBridge",
+    "readable_alias": null,
+    "purpose": "The image under relative complement agrees with the source inverse-membership definition for subsets of E.",
+    "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

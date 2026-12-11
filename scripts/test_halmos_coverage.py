@@ -134,6 +134,22 @@ class HalmosCoverageTests(unittest.TestCase):
         self.assertTrue(any("source line exceeds page" in e
                             for e in coverage.validate_manifest(self.manifest)))
 
+    def test_documented_metatheorem_requires_reason(self):
+        row = next(r for r in self.manifest["items"] if r["kind"] == "metatheorem")
+        row["status"] = "documented"
+        row.pop("documented_reason", None)
+        self.assertTrue(any("documented item requires" in e
+                            for e in coverage.validate_manifest(self.manifest)))
+        row["documented_reason"] = "Owner excludes source-axiom metatheory."
+        self.assertFalse(any("documented item requires" in e
+                             for e in coverage.validate_manifest(self.manifest)))
+
+    def test_ordinary_theorem_cannot_be_documented(self):
+        row = next(r for r in self.manifest["items"] if r["kind"] == "theorem")
+        row.update(status="documented", documented_reason="Not a proof")
+        self.assertTrue(any("documented item requires" in e
+                            for e in coverage.validate_manifest(self.manifest)))
+
     def test_generator_rejects_named_heading_exclusion(self):
         # Synthetic source fixture: no book cache is needed to run these tests.
         pages = []

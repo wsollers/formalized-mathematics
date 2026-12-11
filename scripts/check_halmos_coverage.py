@@ -53,6 +53,9 @@ def validate_manifest(manifest):
             if not row.get("purpose") or not row.get("lean_file") or row["status"] not in ("implemented", "verified"):
                 errors.append(f"{label}: invalid supporting declaration")
             continue
+        if row.get("status") == "documented":
+            if row.get("kind") != "metatheorem" or not row.get("documented_reason"):
+                errors.append(f"{label}: documented item requires a metatheorem and reason")
         if row.get("original_number") is not None or row.get("synthetic_identifier") is not True:
             errors.append(f"{label}: invented source numbering")
         src = row["source"]
@@ -152,9 +155,10 @@ def completion_errors(manifest):
         errors.append("Full source inventory is incomplete")
     if any(p["unnumbered_review"] != "complete" for p in manifest["pages"]):
         errors.append("Page-by-page source audit is incomplete")
-    remaining = sum(i["status"] != "verified" for i in manifest["items"] + manifest.get("supporting_declarations", []))
+    remaining = sum(i["status"] not in ("verified", "documented")
+                    for i in manifest["items"] + manifest.get("supporting_declarations", []))
     if remaining:
-        errors.append(f"{remaining} source items are not verified")
+        errors.append(f"{remaining} source items are not verified or documented")
     if any(i["kind"] == "prose-candidate" for i in manifest["items"]):
         errors.append("Unclassified prose candidates remain")
     issues_path = DEST / "issues.json"

@@ -975,10 +975,11 @@
         "S05.definition.P025L014",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For subsets A,B of E, A is included in B exactly when the complement of B is included in that of A."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "For subsets A,B of E, A is included in B exactly when the complement of B is included in that of A.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.prose-candidate.P026L015",
@@ -1000,10 +1001,12 @@
         "S01.prose-candidate.P011L014",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A is included in B exactly when A minus B is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "A is included in B exactly when A minus B is empty.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "sdiff_eq_bot_iff"
     },
     {
       "id": "S05.prose-candidate.P026L035",
@@ -1024,10 +1027,11 @@
         "S03.prose-candidate.P016L018",
         "S02.prose-candidate.P014L038"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "No set consists of all sets satisfying membership in every member of the empty collection, since every set satisfies that condition."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "No set consists of all sets satisfying membership in every member of the empty collection, since every set satisfies that condition.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.prose-candidate.P027L023",
@@ -1050,10 +1054,12 @@
         "S04.definition.P021L039",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Intersection bounded by E equals the unrestricted intersection after adjoining E to the collection."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "Intersection bounded by E equals the unrestricted intersection after adjoining E to the collection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.sInter_insert"
     },
     {
       "id": "S05.axiom.P027L030",
@@ -1073,10 +1079,12 @@
       "dependencies": [
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set has a containing collection of all its subsets."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Every set has a containing collection of all its subsets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.powerset, ZFSet.mem_powerset"
     },
     {
       "id": "S05.prose-candidate.P027L042",
@@ -1097,10 +1105,12 @@
         "S05.theorem.P027L034",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The power set of E consists exactly of its subsets."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "The power set of E consists exactly of its subsets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.powerset"
     },
     {
       "id": "S05.prose-candidate.P028L025",
@@ -1122,10 +1132,11 @@
         "S02.prose-candidate.P013L010",
         "S05.definition.P025L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Expand membership in the complement collection into an existential quantifier and the primitive membership characterization of relative complement."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Expand membership in the complement collection into an existential quantifier and the primitive membership characterization of relative complement.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.prose-candidate.P028L030",
@@ -1147,10 +1158,12 @@
         "S04.prose-candidate.P020L024",
         "S05.definition.P027L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Union and intersection over the complements mean union and E-bounded intersection of the complement collection."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Union and intersection over the complements mean union and E-bounded intersection of the complement collection.",
+      "proof_method": "proved_here",
+      "representation_note": "The notation names a pair: union of complement image, and intersection of that image bounded by E."
     },
     {
       "id": "S05.prose-candidate.P028L044",
@@ -1171,10 +1184,12 @@
         "S05.prose-candidate.P027L042",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Intersection of the power sets of E,F equals the power set of their intersection."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Intersection of the power sets of E,F equals the power set of their intersection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.powerset_inter"
     },
     {
       "id": "S05.exercise.P028L047",
@@ -1195,10 +1210,11 @@
         "S05.prose-candidate.P027L042",
         "S05.definition.P027L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a collection of subsets of E, intersection of their power sets bounded by the power set of E equals the power set of their E-bounded intersection, including the empty collection."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "For a collection of subsets of E, intersection of their power sets bounded by the power set of E equals the power set of their E-bounded intersection, including the empty collection.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S06.prose-candidate.P031L028",
@@ -7476,10 +7492,12 @@
         "S02.axiom.P014L013",
         "S02.notation.P014L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A minus B is specification inside A by nonmembership in B; B need not be a subset of A."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "A minus B is specification inside A by nonmembership in B; B need not be a subset of A.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.sdiff"
     },
     {
       "id": "S05.definition.P025L014",
@@ -7500,10 +7518,12 @@
         "S05.definition.P025L004",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "With all sets included in a fixed set E, the complement of A is E minus A."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "With all sets included in a fixed set E, the complement of A is E minus A.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.sdiff"
     },
     {
       "id": "S05.theorem.P025L016",
@@ -7523,10 +7543,12 @@
       "dependencies": [
         "S05.definition.P025L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For A included in E, taking the complement relative to E twice returns A."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "For A included in E, taking the complement relative to E twice returns A.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "sdiff_sdiff_eq_self"
     },
     {
       "id": "S05.theorem.P025L018",
@@ -7547,10 +7569,12 @@
         "S05.definition.P025L014",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The complement of the empty set relative to E is E."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "The complement of the empty set relative to E is E.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "sdiff_bot"
     },
     {
       "id": "S05.theorem.P025L018O02",
@@ -7571,10 +7595,12 @@
         "S05.definition.P025L014",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The complement of E relative to E is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "The complement of E relative to E is empty.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "sdiff_self"
     },
     {
       "id": "S05.theorem.P025L019",
@@ -7595,10 +7621,11 @@
         "S05.definition.P025L014",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The intersection of A with its complement is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "The intersection of A with its complement is empty.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.theorem.P025L021",
@@ -7619,10 +7646,12 @@
         "S05.definition.P025L014",
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For A included in E, union with its complement is E."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "For A included in E, union with its complement is E.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.union_sdiff_cancel"
     },
     {
       "id": "S05.theorem.P025L027",
@@ -7644,10 +7673,12 @@
         "S04.definition.P021L039",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The complement of a binary union is the intersection of the complements, all relative to E."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "The complement of a binary union is the intersection of the complements, all relative to E.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "sdiff_sup"
     },
     {
       "id": "S05.theorem.P025L029",
@@ -7669,10 +7700,12 @@
         "S04.definition.P021L039",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The complement of a binary intersection is the union of the complements, all relative to E."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "The complement of a binary intersection is the union of the complements, all relative to E.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "sdiff_inf"
     },
     {
       "id": "S05.metatheorem.P026L007",
@@ -7695,10 +7728,11 @@
         "S05.theorem.P025L027",
         "S05.theorem.P025L029"
       ],
-      "status": "inventoried",
+      "status": "documented",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Complementation transports equations and inclusions of bounded sets, interchanging union and intersection and reversing inclusion. Formalize on the syntax of Boolean set expressions."
+      "summary": "Complementation transports equations and inclusions of bounded sets, interchanging union and intersection and reversing inclusion. Formalize on the syntax of Boolean set expressions.",
+      "documented_reason": "PROMPT.md section 7 excludes the three metatheorems from formalization. Duality of expression syntax would require the forbidden formulas-as-data representation; ordinary complement identities are verified separately."
     },
     {
       "id": "S05.exercise.P026L014",
@@ -7720,10 +7754,11 @@
         "S05.definition.P025L014",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For subsets of E, A minus B is A intersect the complement of B."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "For subsets of E, A minus B is A intersect the complement of B.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.exercise.P026L016",
@@ -7744,10 +7779,12 @@
         "S05.definition.P025L004",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A minus (A minus B) equals A intersect B."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "A minus (A minus B) equals A intersect B.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "sdiff_sdiff_right_self"
     },
     {
       "id": "S05.exercise.P026L017",
@@ -7768,10 +7805,11 @@
         "S05.definition.P025L004",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A intersect (B minus C) equals (A intersect B) minus (A intersect C)."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "A intersect (B minus C) equals (A intersect B) minus (A intersect C).",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.exercise.P026L020",
@@ -7794,10 +7832,11 @@
         "S05.definition.P025L014",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A intersect B is included in (A intersect C) union (B intersect the complement of C), for subsets of E."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "A intersect B is included in (A intersect C) union (B intersect the complement of C), for subsets of E.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.exercise.P026L021",
@@ -7820,10 +7859,11 @@
         "S05.definition.P025L014",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "(A union C) intersect (B union the complement of C) is included in A union B, for subsets of E."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "(A union C) intersect (B union the complement of C) is included in A union B, for subsets of E.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.definition.P026L023",
@@ -7844,10 +7884,12 @@
         "S05.definition.P025L004",
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The symmetric difference or Boolean sum is the union of the two directed differences."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "The symmetric difference or Boolean sum is the union of the two directed differences.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "symmDiff"
     },
     {
       "id": "S05.theorem.P026L030",
@@ -7867,10 +7909,12 @@
       "dependencies": [
         "S05.definition.P026L023"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Symmetric difference is commutative."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "Symmetric difference is commutative.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "symmDiff_comm"
     },
     {
       "id": "S05.theorem.P026L030O02",
@@ -7890,10 +7934,12 @@
       "dependencies": [
         "S05.definition.P026L023"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Symmetric difference is associative."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "Symmetric difference is associative.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "symmDiff_assoc"
     },
     {
       "id": "S05.theorem.P026L031",
@@ -7914,10 +7960,12 @@
         "S05.definition.P026L023",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The symmetric difference of A and empty is A."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "The symmetric difference of A and empty is A.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "symmDiff_bot"
     },
     {
       "id": "S05.theorem.P026L031O02",
@@ -7938,10 +7986,12 @@
         "S05.definition.P026L023",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The symmetric difference of a set with itself is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "The symmetric difference of a set with itself is empty.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "symmDiff_self"
     },
     {
       "id": "S05.definition.P027L012",
@@ -7962,10 +8012,12 @@
         "S02.axiom.P014L013",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a collection of subsets of E, form the elements of E belonging to every member set; this includes the empty collection."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "For a collection of subsets of E, form the elements of E belonging to every member set; this includes the empty collection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter, Set.sInter"
     },
     {
       "id": "S05.theorem.P027L017",
@@ -7986,10 +8038,12 @@
         "S05.definition.P027L012",
         "S04.prose-candidate.P023L040"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a nonempty collection of subsets of E, bounded and unrestricted intersection agree."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "For a nonempty collection of subsets of E, bounded and unrestricted intersection agree.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter_eq_right, Set.sInter_subset_of_mem"
     },
     {
       "id": "S05.theorem.P027L021",
@@ -8010,10 +8064,11 @@
         "S05.definition.P027L012",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The intersection bounded by E of the empty collection equals E."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "summary": "The intersection bounded by E of the empty collection equals E.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.theorem.P027L034",
@@ -8035,10 +8090,12 @@
         "S02.axiom.P014L013",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Specification of the subsets inside a power bound gives exactly all subsets."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Specification of the subsets inside a power bound gives exactly all subsets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.powerset"
     },
     {
       "id": "S05.theorem.P027L042O02",
@@ -8059,10 +8116,12 @@
         "S05.prose-candidate.P027L042",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Extension makes the collection of exactly all subsets of E unique."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Extension makes the collection of exactly all subsets of E unique.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.ext"
     },
     {
       "id": "S05.theorem.P027L045",
@@ -8084,10 +8143,12 @@
         "S03.prose-candidate.P016L018",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The power set of the empty set is the singleton containing the empty set."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "The power set of the empty set is the singleton containing the empty set.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.powerset_empty"
     },
     {
       "id": "S05.theorem.P028L009",
@@ -8110,10 +8171,12 @@
         "S03.definition.P018L013",
         "S03.prose-candidate.P017L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The power set of a singleton consists of the empty set and that singleton."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "The power set of a singleton consists of the empty set and that singleton.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.powerset_singleton"
     },
     {
       "id": "S05.theorem.P028L011",
@@ -8137,10 +8200,11 @@
         "S03.prose-candidate.P017L032",
         "S04.definition.P022L023"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The power set of a pair consists of empty, the two singletons and the pair; this equality permits coincident entries."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "The power set of a pair consists of empty, the two singletons and the pair; this equality permits coincident entries.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.theorem.P028L012",
@@ -8164,10 +8228,12 @@
         "S13.prose-candidate.P061L025",
         "S13.prose-candidate.P059L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For three distinct entries the power set of their triple has eight elements. The intended three-element-set reading is recorded explicitly."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "For three distinct entries the power set of their triple has eight elements. The intended three-element-set reading is recorded explicitly.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.ncard_powerset, Set.ncard_insert_of_notMem, Set.ncard_pair"
     },
     {
       "id": "S05.exercise.P028L014",
@@ -8190,10 +8256,12 @@
         "S13.prose-candidate.P061L025",
         "S13.prose-candidate.P059L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A finite set of n elements has a power set with 2^n elements. Finiteness and exponentiation are used in advance of their later definitions."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "A finite set of n elements has a power set with 2^n elements. Finiteness and exponentiation are used in advance of their later definitions.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.ncard_powerset"
     },
     {
       "id": "S05.definition.P028L019",
@@ -8215,10 +8283,13 @@
         "S02.axiom.P014L013",
         "S05.definition.P025L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a collection of subsets of E, collect the subsets of E whose complements belong to the original collection."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "For a collection of subsets of E, collect the subsets of E whose complements belong to the original collection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.image",
+      "representation_note": "Complement collection is Mathlib image under relative complement. The bridge proves the source inverse-membership characterization for a collection of subsets of E."
     },
     {
       "id": "S05.theorem.P028L039",
@@ -8241,10 +8312,11 @@
         "S05.definition.P027L012",
         "S05.definition.P025L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Complement relative to E of a union equals the E-bounded intersection of complements; also valid for the empty family."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Complement relative to E of a union equals the E-bounded intersection of complements; also valid for the empty family.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.theorem.P028L041",
@@ -8267,10 +8339,11 @@
         "S05.definition.P027L012",
         "S05.definition.P025L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Complement of the E-bounded intersection equals the union of complements; also valid for the empty family."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Complement of the E-bounded intersection equals the union of complements; also valid for the empty family.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.exercise.P028L044O02",
@@ -8292,10 +8365,11 @@
         "S04.definition.P021L039",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Union of the power sets of E,F is included in the power set of their union."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Union of the power sets of E,F is included in the power set of their union.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.exercise.P028L052",
@@ -8317,10 +8391,11 @@
         "S04.prose-candidate.P020L024",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Union of the power sets of members of a collection is included in the power set of their union, including the empty collection."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Union of the power sets of members of a collection is included in the power set of their union, including the empty collection.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.theorem.P029L008",
@@ -8342,10 +8417,12 @@
         "S04.prose-candidate.P023L040",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The unrestricted intersection of all subsets of E is empty; the power set is nonempty since it contains empty. The displayed formula is missing from Librarian text."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "The unrestricted intersection of all subsets of E is empty; the power set is nonempty since it contains empty. The displayed formula is missing from Librarian text.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.eq_empty_iff_forall_notMem, Set.mem_sInter"
     },
     {
       "id": "S05.theorem.P029L011",
@@ -8366,10 +8443,12 @@
         "S05.prose-candidate.P027L042",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Inclusion of E in F implies inclusion of their power sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "Inclusion of E in F implies inclusion of their power sets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.powerset_mono"
     },
     {
       "id": "S05.exercise.P029L014",
@@ -8391,10 +8470,11 @@
         "S04.prose-candidate.P020L024",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of the power set of E equals E."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "The union of the power set of E equals E.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.exercise.P029L015",
@@ -8417,10 +8497,11 @@
         "S01.prose-candidate.P011L014",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "E is included in the power set of its union; strictness is possible, for example E empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "summary": "E is included in the power set of its union; strictness is possible, for example E empty.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S06.definition.P030L011",
@@ -21861,6 +21942,24 @@
       "readable_alias": null,
       "purpose": "Mathlib disjointness agrees with empty intersection.",
       "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SymmetricDifferenceBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceBridge",
+      "readable_alias": null,
+      "purpose": "Symmetric difference is the union of the two directed differences.",
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Complements.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ComplementCollectionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.ComplementCollectionBridge",
+      "readable_alias": null,
+      "purpose": "The image under relative complement agrees with the source inverse-membership definition for subsets of E.",
+      "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
       "status": "verified",
       "dependencies": []
     }

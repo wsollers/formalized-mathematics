@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 85,
-  "checked_constants_including_aliases": 164,
+  "checked_declarations": 135,
+  "checked_constants_including_aliases": 262,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -131,6 +131,76 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section04.UnionIntersectionExchangeIffSubset": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.prose_candidate_P025L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.ComplementReversesInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.prose_candidate_P026L015": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.SubsetIffDifferenceEmpty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.prose_candidate_P026L035": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.UnrestrictedEmptyIntersectionDoesNotExist": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.prose_candidate_P027L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.BoundedIntersectionByAdjoiningAmbient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.axiom_P027L030": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.Powers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.prose_candidate_P028L025": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.ComplementCollectionFormula": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.prose_candidate_P028L044": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.PowerSetIntersection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.exercise_P028L047": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.PowerSetGeneralIntersection": [
       "propext",
       "Quot.sound"
     ],
@@ -430,6 +500,292 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P025L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.ComplementInvolutive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P025L018": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.ComplementEmpty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P025L018O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.ComplementAmbient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P025L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.IntersectionComplement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P025L021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.UnionComplement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P025L027": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.ComplementUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P025L029": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.ComplementIntersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.exercise_P026L014": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.DifferenceAsIntersectionComplement": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.exercise_P026L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.DifferenceDifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.exercise_P026L017": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.IntersectionDifference": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.exercise_P026L020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.IntersectionSubsetComplementSplit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.definition_P026L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.SymmetricDifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P026L030": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceCommutative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P026L030O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceAssociative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P026L031": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceEmpty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P026L031O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceSelf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P027L017": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.BoundedIntersectionAgreesWhenNonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P027L021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.BoundedEmptyIntersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P027L042O02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.PowerSetUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P027L045": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.PowerSetEmpty": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P028L009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.PowerSetSingleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P028L011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.PowerSetPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P028L012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.PowerSetTripleCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.exercise_P028L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.FinitePowerSetCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P028L039": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.ComplementGeneralUnion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P028L041": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.ComplementGeneralIntersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.exercise_P028L044O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.PowerSetUnionInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.theorem_P029L008": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.IntersectionOfPowerSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.exercise_P029L014": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.UnionOfPowerSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.exercise_P029L015": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.SubsetPowerSetOfUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -454,6 +810,16 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section04.DisjointBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section05.ComplementCollectionBridge": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -484,6 +850,10 @@
     "Halmos.NaiveSetTheory.Section04.BinaryIntersectionMembership": [],
     "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L040": [],
     "Halmos.NaiveSetTheory.Section04.NonemptyIntersection": [],
+    "Halmos.NaiveSetTheory.Section05.prose_candidate_P027L042": [],
+    "Halmos.NaiveSetTheory.Section05.PowerSet": [],
+    "Halmos.NaiveSetTheory.Section05.prose_candidate_P028L030": [],
+    "Halmos.NaiveSetTheory.Section05.ComplementFamilyUnionAndIntersection": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -513,16 +883,34 @@
     "Halmos.NaiveSetTheory.Section04.definition_P021L039": [],
     "Halmos.NaiveSetTheory.Section04.BinaryUnion": [],
     "Halmos.NaiveSetTheory.Section04.definition_P022L024": [],
-    "Halmos.NaiveSetTheory.Section04.BinaryIntersection": []
+    "Halmos.NaiveSetTheory.Section04.BinaryIntersection": [],
+    "Halmos.NaiveSetTheory.Section05.definition_P025L004": [],
+    "Halmos.NaiveSetTheory.Section05.Difference": [],
+    "Halmos.NaiveSetTheory.Section05.definition_P025L014": [],
+    "Halmos.NaiveSetTheory.Section05.RelativeComplement": [],
+    "Halmos.NaiveSetTheory.Section05.exercise_P026L021": [],
+    "Halmos.NaiveSetTheory.Section05.ComplementSplitSubsetUnion": [],
+    "Halmos.NaiveSetTheory.Section05.definition_P027L012": [],
+    "Halmos.NaiveSetTheory.Section05.BoundedIntersection": [],
+    "Halmos.NaiveSetTheory.Section05.theorem_P027L034": [],
+    "Halmos.NaiveSetTheory.Section05.ExactPowerSetExists": [],
+    "Halmos.NaiveSetTheory.Section05.definition_P028L019": [],
+    "Halmos.NaiveSetTheory.Section05.ComplementCollection": [],
+    "Halmos.NaiveSetTheory.Section05.exercise_P028L052": [],
+    "Halmos.NaiveSetTheory.Section05.PowerSetGeneralUnionInclusion": [],
+    "Halmos.NaiveSetTheory.Section05.theorem_P029L011": [],
+    "Halmos.NaiveSetTheory.Section05.PowerSetMonotone": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
     "Halmos/NaiveSetTheory/Section02/Specification.lean": "d78dd7e487d59bdd7a48cc14a1c43732be0ce82e03c82a2e5bc0664159e45b37",
     "Halmos/NaiveSetTheory/Section03/Pairs.lean": "9041db3d7195f5e8965cac6c398389d81605e7760ba2ac2bf08b68156ff3de27",
     "Halmos/NaiveSetTheory/Section04/Unions.lean": "e1de7b54b23f541c7fb3da6a83896d7e24c694dd7f76939c5ba760ceda24d357",
-    "Halmos/NaiveSetTheory.lean": "55613a6dcea5d02ef049e986094c643e29d32271521b1220305744912a8a78d1",
+    "Halmos/NaiveSetTheory/Section05/Complements.lean": "082263a5ffd666bce8ebb0d5a9e7c1b548c228d249306eab76f995215728d0af",
+    "Halmos/NaiveSetTheory/Section05/Powers.lean": "37092d29f0e59837d2b09390837c5ee4d240156545fc10078b1510e7f0e577e2",
+    "Halmos/NaiveSetTheory.lean": "901d5bd450e7d49c714be1513f87d2fa8a5d1181e5172382b489ef91d3c41765",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "a591e8f7c7db1487965b3c9fda406a1ffcc3cd1f5650d8477996674650c3e231"
+  "manifest_sha256": "640486854ed73c864819295fee34722f9c35183de0459bae05bcc7c92ac7f396"
 }
