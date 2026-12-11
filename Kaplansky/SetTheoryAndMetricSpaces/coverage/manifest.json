@@ -13197,7 +13197,7 @@
         "printed_page": "13",
         "line_start": 15
       },
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
       "summary": "The finite full-powerset representation need not extend to infinite Boolean algebras.",
       "dependencies": [
@@ -13206,7 +13206,7 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteBooleanAlgebraNeedNotBePowerSet",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteBooleanAlgebraNeedNotBePowerSet",
-      "lean_file": null
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean"
     },
     {
       "id": "1.3.definition.P028L010O01",
@@ -14848,6 +14848,186 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
       "status": "verified",
       "purpose": "The atom map gives an order isomorphism to the full powerset of the atom carrier.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finitePredicate",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finitePredicate",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "A subset is finite when a finite list covers all its members.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finitePredicateSubset",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finitePredicateSubset",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Subsets of finitely covered predicates are finitely covered.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finitePredicateUnion",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finitePredicateUnion",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Finite unions of finitely covered predicates are finitely covered.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteOrCofinite",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteOrCofinite",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "A predicate or its complement has a finite covering list.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteOrCofiniteUnion",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteOrCofiniteUnion",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Closure of finite-or-cofinite predicates under binary union.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteOrCofiniteComplement",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteOrCofiniteComplement",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Closure under complement.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteOrCofiniteIntersection",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteOrCofiniteIntersection",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Closure under binary intersection.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.FiniteCofiniteSets",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteCofiniteSets",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "The carrier of finite-or-cofinite subsets of Nat.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteCofiniteOrder",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteOrder",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Inclusion order on the finite-or-cofinite algebra.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteCofiniteOperations",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteOperations",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Union and intersection satisfy the lattice universal properties.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteCofiniteZero",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteZero",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "The empty subset is an element of the algebra.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteCofiniteOne",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteOne",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "The full natural-number subset is an element of the algebra.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteCofiniteComplement",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteComplement",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Complement as an operation on the finite-or-cofinite carrier.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteCofiniteBooleanAlgebra",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteBooleanAlgebra",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "The explicit finite-or-cofinite operations form a complemented distributive lattice.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteCofiniteSingleton",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteSingleton",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "A singleton is a finite-or-cofinite subset.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteCofiniteInfinite",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteInfinite",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Distinct singleton subsets give an injective infinite sequence of algebra elements.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.evenSingletonFamily",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.evenSingletonFamily",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "The family of singleton subsets at even natural numbers.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteCofiniteEvenSingletonsNoSupremum",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteEvenSingletonsNoSupremum",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Every upper bound contains an odd point that can be removed, so no least upper bound exists.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.finiteCofiniteNotComplete",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteNotComplete",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "The even-singleton family witnesses failure of completeness.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.orderIsomorphismReflectsCompleteness",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderIsomorphismReflectsCompleteness",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean",
+      "status": "verified",
+      "purpose": "Pull back arbitrary suprema and hence completeness along an order isomorphism.",
       "dependencies": []
     }
   ],

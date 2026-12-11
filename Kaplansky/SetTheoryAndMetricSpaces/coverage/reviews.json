@@ -1727,7 +1727,7 @@
   },
   "1.3.theorem.P027L015O02": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The finite full-powerset representation need not extend to infinite Boolean algebras.",
     "dependencies": [
@@ -1736,7 +1736,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteBooleanAlgebraNeedNotBePowerSet",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteBooleanAlgebraNeedNotBePowerSet",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean"
   },
   "1.3.definition.P028L010O01": {
     "kind": "definition",

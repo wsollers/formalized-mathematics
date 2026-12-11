@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 283,
-  "checked_constants_including_aliases": 403,
+  "checked_declarations": 304,
+  "checked_constants_including_aliases": 425,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_1": [
       "propext",
@@ -526,6 +526,16 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteBooleanAlgebraNeedNotBePowerSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteBooleanAlgebraNeedNotBePowerSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chainLatticeOperations": [
       "propext",
       "Classical.choice",
@@ -927,6 +937,62 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finitePredicateUnion": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteOrCofiniteUnion": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteOrCofiniteComplement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteOrCofiniteIntersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteOperations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteComplement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteBooleanAlgebra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteSingleton": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.evenSingletonFamily": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteEvenSingletonsNoSupremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteNotComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusion": [],
@@ -1119,7 +1185,14 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.latticeAtom": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.nonzeroComplementMeet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteLatticeJoin": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.atomRepresentation": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.atomRepresentation": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finitePredicate": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finitePredicateSubset": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteOrCofinite": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteCofiniteSets": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteZero": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteCofiniteOne": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderIsomorphismReflectsCompleteness": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "f75db24b70bbdb5c6bd5b6415892d8cc4b0b41f772d14b063f6a0db8ecaa7c26",
@@ -1132,6 +1205,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverInductionTools.lean": "225531d870698f7ba29b6834a30e51e142272739d7a2d2661a80e0fbb8a8963c",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Chains.lean": "6a032ae709cbfbe5f64ac4256964eb35633d616512b339a0a49e8ecd691cc130",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteChainCriterion.lean": "4a0ef800b3bfd2b8d7ca1251592645dcd9d5beee5f1cba0dce3778ed8e495fce",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteCofinite.lean": "30fc476997d73eaf9057e2d6c3ff1dbd0dc86ca30b37ad6d1a8c9cbd23027f62",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteDilworth.lean": "88a8d1042cd4176d3ecc0a046ec8c54505e45e870a02f7021b89ca505b78ea87",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteExamples.lean": "3db58f1c8771078d4b1c4ea92c4740fb1646b1e5fb95f623936cbf1c2e1011c7",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteOrderType.lean": "34e3c2aa5bd1738fa9c25b7603f8d9a2d2ab50265836584b524f0e8d847d957f",
@@ -1146,7 +1220,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Segments.lean": "380268642972fa43b1dbd2849c26074b694cd5d7c6a852c44d1a66e9deb831a9",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean": "2bcb7253c89e576c315b9146a341b6b2e2f7583d8c3cc5efce1f965bd168b072",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean": "643476c1c6dcb7488ccbda1659a2f4c44ff4ba6e2052fadcf20c216342dbbcc0",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "4fc23e0553ce34b52973b53c8fc4d85e9a99801f2ae29905adf2df237be56e6a",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "f8e36e9bf8fb3adbf3c0e655266aafafff822ecc1e4dc4e32ba778b6e9944490",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

@@ -269,5 +269,26 @@ representation convention recorded in DOMAIN_AUDIT.md. The atom carrier has
 an explicit exhaustive finite list. The empty join is zero, and the argument
 also covers the one-element algebra, represented by the powerset of no atoms.
 
-The general infinite Boolean representation and the counterexample to full
-powerset representation in the infinite case remain separate unproved entries.
+The general infinite Boolean representation remains unproved. The failure of
+full-powerset representation in the infinite case is established below.
+
+## Infinite Boolean algebra that is not a powerset
+
+The carrier consists of predicates on Nat whose members or nonmembers have
+a finite covering list. Closure under union, intersection and complement
+is proved directly, and these operations form a complemented distributive
+lattice. Singleton subsets give an injective infinite sequence, so this
+Boolean algebra is infinite under the established finite-list convention.
+
+Consider all singleton subsets at even indices. An upper bound contains all
+even numbers, so it cannot be finite and must be cofinite. Infinitely many
+odd numbers ensure that some odd point belongs to that bound. Removing it
+leaves a finite-or-cofinite upper bound that is strictly smaller. Thus this
+family has no supremum; merely observing that its union is absent would not
+suffice, and is not the argument used.
+
+Completeness is pulled back along any order isomorphism, using arbitrary
+suprema and the earlier infimum construction. Since every full powerset is
+complete, the counterexample is not order-isomorphic to the powerset of any
+set, including sets in other universes. The general Boolean representation
+as a subfamily closed under finite operations is not contradicted.

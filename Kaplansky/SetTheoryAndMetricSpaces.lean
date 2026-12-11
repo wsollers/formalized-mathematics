@@ -1,1 +1,1 @@
-import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BooleanAtoms
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteCofinite
