@@ -2848,5 +2848,422 @@
       "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
       "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b"
     }
+  },
+  {
+    "id": "I.S3.definition.P027L023O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 27,
+      "printed_page": "13",
+      "line_start": 23
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_definition_p027_l023_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.LowerBoundInductionSet",
+    "dependencies": [
+      "definition-5"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Lower Bound Induction Set."
+  },
+  {
+    "id": "I.S3.supporting-result.P027L025O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 27,
+      "printed_page": "13",
+      "line_start": 25
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p027_l025_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.LowerBoundsContainOneButNotMemberSuccessors",
+    "dependencies": [
+      "theorem-24",
+      "I.S3.definition.P027L023O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Lower Bounds Contain One But Not Member Successors."
+  },
+  {
+    "id": "I.S3.supporting-result.P027L031O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 27,
+      "printed_page": "13",
+      "line_start": 31
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p027_l031_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.LowerBoundSetHasSuccessorBoundary",
+    "dependencies": [
+      "axiom-5",
+      "I.S3.supporting-result.P027L025O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Lower Bound Set Has Successor Boundary."
+  },
+  {
+    "id": "I.S3.supporting-result.P027L035O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 27,
+      "printed_page": "13",
+      "line_start": 35
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p027_l035_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.BoundaryLowerBoundBelongsToSet",
+    "dependencies": [
+      "theorem-25",
+      "I.S3.definition.P027L023O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Boundary Lower Bound Belongs To Set."
+  },
+  {
+    "id": "I.S4.definition.P028L029O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 28,
+      "printed_page": "14",
+      "line_start": 29
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p028_l029_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationCandidateAgreementSet",
+    "dependencies": [],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Multiplication Candidate Agreement Set."
+  },
+  {
+    "id": "I.S4.supporting-result.P028L018O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 28,
+      "printed_page": "14",
+      "line_start": 18
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p028_l018_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.FixedFirstFactorMultiplicationIsUnique",
+    "dependencies": [
+      "axiom-5",
+      "I.S4.definition.P028L029O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Fixed First Factor Multiplication Is Unique."
+  },
+  {
+    "id": "I.S4.definition.P029L009O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 29,
+      "printed_page": "15",
+      "line_start": 9
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l009_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationExistenceInductionSet",
+    "dependencies": [
+      "definition-1",
+      "axiom-2"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Multiplication Existence Induction Set."
+  },
+  {
+    "id": "I.S4.definition.P029L016O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 29,
+      "printed_page": "15",
+      "line_start": 16
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l016_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationBaseCandidate",
+    "dependencies": [],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Multiplication Base Candidate."
+  },
+  {
+    "id": "I.S4.definition.P029L027O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 29,
+      "printed_page": "15",
+      "line_start": 27
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l027_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationSuccessorCandidate",
+    "dependencies": [
+      "definition-1"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Multiplication Successor Candidate."
+  },
+  {
+    "id": "I.S4.supporting-result.P029L018O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 29,
+      "printed_page": "15",
+      "line_start": 18
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l018_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationBaseCandidateSatisfiesRecursion",
+    "dependencies": [
+      "I.S4.definition.P029L016O01",
+      "definition-1"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Multiplication Base Candidate Satisfies Recursion."
+  },
+  {
+    "id": "I.S4.supporting-result.P029L028O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 29,
+      "printed_page": "15",
+      "line_start": 28
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l028_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationSuccessorCandidateSatisfiesRecursion",
+    "dependencies": [
+      "I.S4.definition.P029L027O01",
+      "definition-1"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Multiplication Successor Candidate Satisfies Recursion."
+  },
+  {
+    "id": "I.S4.supporting-result.P029L036O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 29,
+      "printed_page": "15",
+      "line_start": 36
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l036_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationExistsForEachFirstFactor",
+    "dependencies": [
+      "axiom-5",
+      "I.S4.definition.P029L009O01",
+      "I.S4.supporting-result.P029L018O01",
+      "I.S4.supporting-result.P029L028O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Multiplication Exists For Each First Factor."
+  },
+  {
+    "id": "I.S4.definition.P029L040O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 29,
+      "printed_page": "15",
+      "line_start": 40
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l040_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationCommutativityInductionSet",
+    "dependencies": [
+      "definition-6"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Multiplication Commutativity Induction Set."
+  },
+  {
+    "id": "I.S4.supporting-result.P029L050O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 29,
+      "printed_page": "15",
+      "line_start": 50
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l050_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.OneTimesIsIdentity",
+    "dependencies": [
+      "theorem-29",
+      "theorem-28"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "One Times Is Identity."
+  },
+  {
+    "id": "I.S4.supporting-result.P030L009O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 30,
+      "printed_page": "16",
+      "line_start": 9
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p030_l009_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.SuccessorTimesIsProductPlusRightFactor",
+    "dependencies": [
+      "definition-6",
+      "definition-1"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Successor Times Is Product Plus Right Factor."
+  },
+  {
+    "id": "I.S4.definition.P030L023O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 30,
+      "printed_page": "16",
+      "line_start": 23
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p030_l023_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationDistributivityInductionSet",
+    "dependencies": [
+      "definition-6",
+      "definition-1"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Multiplication Distributivity Induction Set."
+  },
+  {
+    "id": "I.S4.definition.P030L043O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "I",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 30,
+      "printed_page": "16",
+      "line_start": 43
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p030_l043_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationAssociativityInductionSet",
+    "dependencies": [
+      "definition-6"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+    "summary": "Multiplication Associativity Induction Set."
   }
 ]

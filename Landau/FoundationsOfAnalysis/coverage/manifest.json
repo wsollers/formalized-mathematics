@@ -12994,6 +12994,423 @@
         "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
         "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b"
       }
+    },
+    {
+      "id": "I.S3.definition.P027L023O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 27,
+        "printed_page": "13",
+        "line_start": 23
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_definition_p027_l023_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.LowerBoundInductionSet",
+      "dependencies": [
+        "definition-5"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Lower Bound Induction Set."
+    },
+    {
+      "id": "I.S3.supporting-result.P027L025O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 27,
+        "printed_page": "13",
+        "line_start": 25
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p027_l025_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.LowerBoundsContainOneButNotMemberSuccessors",
+      "dependencies": [
+        "theorem-24",
+        "I.S3.definition.P027L023O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Lower Bounds Contain One But Not Member Successors."
+    },
+    {
+      "id": "I.S3.supporting-result.P027L031O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 27,
+        "printed_page": "13",
+        "line_start": 31
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p027_l031_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.LowerBoundSetHasSuccessorBoundary",
+      "dependencies": [
+        "axiom-5",
+        "I.S3.supporting-result.P027L025O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Lower Bound Set Has Successor Boundary."
+    },
+    {
+      "id": "I.S3.supporting-result.P027L035O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 27,
+        "printed_page": "13",
+        "line_start": 35
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p027_l035_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.BoundaryLowerBoundBelongsToSet",
+      "dependencies": [
+        "theorem-25",
+        "I.S3.definition.P027L023O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Boundary Lower Bound Belongs To Set."
+    },
+    {
+      "id": "I.S4.definition.P028L029O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 28,
+        "printed_page": "14",
+        "line_start": 29
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p028_l029_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationCandidateAgreementSet",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Multiplication Candidate Agreement Set."
+    },
+    {
+      "id": "I.S4.supporting-result.P028L018O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 28,
+        "printed_page": "14",
+        "line_start": 18
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p028_l018_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.FixedFirstFactorMultiplicationIsUnique",
+      "dependencies": [
+        "axiom-5",
+        "I.S4.definition.P028L029O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Fixed First Factor Multiplication Is Unique."
+    },
+    {
+      "id": "I.S4.definition.P029L009O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 9
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l009_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationExistenceInductionSet",
+      "dependencies": [
+        "definition-1",
+        "axiom-2"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Multiplication Existence Induction Set."
+    },
+    {
+      "id": "I.S4.definition.P029L016O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 16
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l016_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationBaseCandidate",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Multiplication Base Candidate."
+    },
+    {
+      "id": "I.S4.definition.P029L027O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 27
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l027_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationSuccessorCandidate",
+      "dependencies": [
+        "definition-1"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Multiplication Successor Candidate."
+    },
+    {
+      "id": "I.S4.supporting-result.P029L018O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 18
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l018_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationBaseCandidateSatisfiesRecursion",
+      "dependencies": [
+        "I.S4.definition.P029L016O01",
+        "definition-1"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Multiplication Base Candidate Satisfies Recursion."
+    },
+    {
+      "id": "I.S4.supporting-result.P029L028O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 28
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l028_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationSuccessorCandidateSatisfiesRecursion",
+      "dependencies": [
+        "I.S4.definition.P029L027O01",
+        "definition-1"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Multiplication Successor Candidate Satisfies Recursion."
+    },
+    {
+      "id": "I.S4.supporting-result.P029L036O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 36
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l036_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationExistsForEachFirstFactor",
+      "dependencies": [
+        "axiom-5",
+        "I.S4.definition.P029L009O01",
+        "I.S4.supporting-result.P029L018O01",
+        "I.S4.supporting-result.P029L028O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Multiplication Exists For Each First Factor."
+    },
+    {
+      "id": "I.S4.definition.P029L040O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 40
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l040_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationCommutativityInductionSet",
+      "dependencies": [
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Multiplication Commutativity Induction Set."
+    },
+    {
+      "id": "I.S4.supporting-result.P029L050O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 50
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l050_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.OneTimesIsIdentity",
+      "dependencies": [
+        "theorem-29",
+        "theorem-28"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "One Times Is Identity."
+    },
+    {
+      "id": "I.S4.supporting-result.P030L009O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 30,
+        "printed_page": "16",
+        "line_start": 9
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p030_l009_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.SuccessorTimesIsProductPlusRightFactor",
+      "dependencies": [
+        "definition-6",
+        "definition-1"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Successor Times Is Product Plus Right Factor."
+    },
+    {
+      "id": "I.S4.definition.P030L023O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 30,
+        "printed_page": "16",
+        "line_start": 23
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p030_l023_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationDistributivityInductionSet",
+      "dependencies": [
+        "definition-6",
+        "definition-1"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Multiplication Distributivity Induction Set."
+    },
+    {
+      "id": "I.S4.definition.P030L043O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "I",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 30,
+        "printed_page": "16",
+        "line_start": 43
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p030_l043_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationAssociativityInductionSet",
+      "dependencies": [
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
+      "summary": "Multiplication Associativity Induction Set."
     }
   ],
   "supporting_declarations": [
@@ -17687,61 +18104,215 @@
       "pdf_page": 23,
       "printed_page": "9",
       "librarian_text_sha256": "a6501aabbe0f608120252e8c9e5a3efa41da4ac10d55e3ff1f032a9f48db7e25",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 23,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "a6501aabbe0f608120252e8c9e5a3efa41da4ac10d55e3ff1f032a9f48db7e25",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-2",
+          "definition-3",
+          "definition-4",
+          "definition-5",
+          "theorem-10",
+          "theorem-11",
+          "theorem-12"
+        ],
+        "coverage_notes": "Definitions 2-5 and Theorems 10-12 reviewed. Order relations are defined by positive additive differences; nonstrict relations add equality. Definition 5 continues on PDF 24. Terminology belongs to the numbered definitions."
+      }
     },
     {
       "pdf_page": 24,
       "printed_page": "10",
       "librarian_text_sha256": "74524d79a9d55379cc7b66384ae0a18d26c5e89bade94d0bff504ca5cabab7b8",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 24,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "74524d79a9d55379cc7b66384ae0a18d26c5e89bade94d0bff504ca5cabab7b8",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "I.S3.supporting-result.P024L028O01",
+          "definition-5",
+          "theorem-13",
+          "theorem-14",
+          "theorem-15",
+          "theorem-16",
+          "theorem-17"
+        ],
+        "coverage_notes": "Definition 5 continuation and Theorems 13-17 reviewed. The preliminary reverse-order transitivity assertion has a separate existing supporting-result record. Both mixed cases of Theorem 16 are formalized. Theorem 17 continues on PDF 25."
+      }
     },
     {
       "pdf_page": 25,
       "printed_page": "11",
       "librarian_text_sha256": "5aba4fb0f0228a1604c77cbc2690617eafb6305b899a16d4ce04a52dbfc271d0",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 25,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "5aba4fb0f0228a1604c77cbc2690617eafb6305b899a16d4ce04a52dbfc271d0",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "I.S3.convention.P025L011O01",
+          "I.S3.supporting-result.P025L017O01",
+          "theorem-17",
+          "theorem-18",
+          "theorem-19",
+          "theorem-20"
+        ],
+        "coverage_notes": "Theorem 17 continuation; chained-order notation and its extra comparisons; Theorems 18-20 reviewed. The comparison statements preserve all three respective cases. Witnesses in the proof of Theorem 19 are bound variables, not new defined objects. Theorem 20 continues on PDF 26."
+      }
     },
     {
       "pdf_page": 26,
       "printed_page": "12",
       "librarian_text_sha256": "a4aab64bc48cb0deca7160678c027b47b74a1d0c0d39a5be73269889ed573837",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 26,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "a4aab64bc48cb0deca7160678c027b47b74a1d0c0d39a5be73269889ed573837",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-20",
+          "theorem-21",
+          "theorem-22",
+          "theorem-23",
+          "theorem-24",
+          "theorem-25"
+        ],
+        "coverage_notes": "Theorem 20 continuation and Theorems 21-25 reviewed, including both strict/nonstrict alternatives and the positive-domain lower bound one. Theorem 25 proof continues on PDF 27."
+      }
     },
     {
       "pdf_page": 27,
       "printed_page": "13",
       "librarian_text_sha256": "6a06648f2d2003e3d421e8b1ba407b7eecf11a4e729ab8d7f990386a6b5aa71c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 27,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "6a06648f2d2003e3d421e8b1ba407b7eecf11a4e729ab8d7f990386a6b5aa71c",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "I.S3.definition.P027L020O01",
+          "I.S3.definition.P027L023O01",
+          "I.S3.supporting-result.P027L025O01",
+          "I.S3.supporting-result.P027L031O01",
+          "I.S3.supporting-result.P027L035O01",
+          "theorem-25",
+          "theorem-26",
+          "theorem-27"
+        ],
+        "coverage_notes": "Theorem 25 proof continuation, Theorems 26-27, and the unnumbered least-element definition reviewed. The explicitly defined lower-bound set and the claims about its initial member, excluded successors, boundary existence, and boundary membership have separate source records. The given nonempty set N remains an arbitrary predicate."
+      }
     },
     {
       "pdf_page": 28,
       "printed_page": "14",
       "librarian_text_sha256": "54784063e2ea0b76b78576dd2fc115e4307e9c91f94346f49081447bf80bfc69",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 28,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "54784063e2ea0b76b78576dd2fc115e4307e9c91f94346f49081447bf80bfc69",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "I.S4.definition.P028L029O01",
+          "I.S4.supporting-result.P028L018O01",
+          "definition-6",
+          "theorem-28"
+        ],
+        "coverage_notes": "Theorem 28/Definition 6 reviewed with product terminology and full binary-operation uniqueness. Part A agreement set and fixed-factor uniqueness are recorded separately. Part B existence argument continues on PDF 29."
+      }
     },
     {
       "pdf_page": 29,
       "printed_page": "15",
       "librarian_text_sha256": "464f8b8d84daa2f71ff92f9cd368629ebb34bf6e800630e8053efe06412a07dd",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 29,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "464f8b8d84daa2f71ff92f9cd368629ebb34bf6e800630e8053efe06412a07dd",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "I.S4.definition.P029L009O01",
+          "I.S4.definition.P029L016O01",
+          "I.S4.definition.P029L027O01",
+          "I.S4.definition.P029L040O01",
+          "I.S4.supporting-result.P029L018O01",
+          "I.S4.supporting-result.P029L028O01",
+          "I.S4.supporting-result.P029L036O01",
+          "I.S4.supporting-result.P029L050O01",
+          "definition-6",
+          "theorem-28",
+          "theorem-29"
+        ],
+        "coverage_notes": "Theorem 28 Part B: existence set, base and successor candidate functions, their recursion checks, and the induction conclusion recorded separately. Theorem 29 induction set and left unit equation recorded; proof continues on PDF 30."
+      }
     },
     {
       "pdf_page": 30,
       "printed_page": "16",
       "librarian_text_sha256": "77341e6c277e06c31a73032872471d385817a0088769c6f6252e46806eeb73b1",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 30,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "77341e6c277e06c31a73032872471d385817a0088769c6f6252e46806eeb73b1",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "I.S4.definition.P029L040O01",
+          "I.S4.definition.P030L023O01",
+          "I.S4.definition.P030L043O01",
+          "I.S4.supporting-result.P030L009O01",
+          "I.S4.supporting-result.P030L016O01",
+          "theorem-29",
+          "theorem-30",
+          "theorem-31"
+        ],
+        "coverage_notes": "Theorem 29 continuation includes the left successor multiplication equation. Theorem 30 preliminary right-distributivity assertion already has a source record. Theorems 30-31 and their explicitly defined induction sets reviewed; Theorem 31 continues on PDF 31."
+      }
     },
     {
       "pdf_page": 31,
       "printed_page": "17",
       "librarian_text_sha256": "e56d26178e61863e28ef9e0944319ea0837cbe364a0cd99cc14fb92ed0e12578",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 31,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "e56d26178e61863e28ef9e0944319ea0837cbe364a0cd99cc14fb92ed0e12578",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "I.S4.definition.P030L043O01",
+          "theorem-31",
+          "theorem-32",
+          "theorem-33",
+          "theorem-34"
+        ],
+        "coverage_notes": "Theorem 31 continuation and Theorems 32-34 reviewed. All three respective comparison cases, reflection using positivity, and strict monotonicity in both factors are represented. No further defined sets or functions occur."
+      }
     },
     {
       "pdf_page": 32,
       "printed_page": "18",
       "librarian_text_sha256": "227ce5679395a639f41c0335759d2b6eea31b3c563904fc377e5fc0f1a970047",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 32,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "227ce5679395a639f41c0335759d2b6eea31b3c563904fc377e5fc0f1a970047",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-35",
+          "theorem-36"
+        ],
+        "coverage_notes": "Theorems 35-36 and their case arguments reviewed. Both mixed strict/nonstrict hypotheses of Theorem 35 and the nonstrict conclusion of Theorem 36 are represented. No additional unnumbered definitions or standalone supporting assertions occur."
+      }
     },
     {
       "pdf_page": 33,

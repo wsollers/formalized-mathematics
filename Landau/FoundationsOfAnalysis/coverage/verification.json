@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 758,
-  "checked_constants_including_aliases": 1232,
+  "checked_declarations": 775,
+  "checked_constants_including_aliases": 1266,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -4162,6 +4162,128 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_definition_p027_l023_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.LowerBoundInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p027_l025_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.LowerBoundsContainOneButNotMemberSuccessors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p027_l031_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.LowerBoundSetHasSuccessorBoundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p027_l035_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section3.BoundaryLowerBoundBelongsToSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p028_l018_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.FixedFirstFactorMultiplicationIsUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l009_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationExistenceInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l027_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationSuccessorCandidate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l018_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationBaseCandidateSatisfiesRecursion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l028_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationSuccessorCandidateSatisfiesRecursion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l036_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationExistsForEachFirstFactor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l040_o01": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationCommutativityInductionSet": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p029_l050_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.OneTimesIsIdentity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_supporting_result_p030_l009_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.SuccessorTimesIsProductPlusRightFactor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p030_l023_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationDistributivityInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p030_l043_o01": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationAssociativityInductionSet": [
+      "propext"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -5477,6 +5599,10 @@
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.NaturalEqualityDichotomy": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Section2.unnumbered_definition_p018_l042_o01": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Section2.AdditionCandidateAgreementSet": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p028_l029_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationCandidateAgreementSet": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l016_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationBaseCandidate": [],
     "Landau.FoundationsOfAnalysis.UniqueExists": [],
     "Landau.FoundationsOfAnalysis.ExactlyOneOfThree": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Natural": [],
@@ -5493,6 +5619,7 @@
     "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean": "6351b02fd4b6ffe72f0c707a82ce5878901b5ad7f9d718793bb4fd1a61eed8fd",
     "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean": "8952ce8a3ace8f60fecf6224edf0cccb282b758c2054274290ef2b3bde83f383",
     "Landau/FoundationsOfAnalysis/ChapterI/Order.lean": "f3bee773b0f6d792c2fd929b55e2176b27a361e021bc40ae1dc1d9e211def7bd",
+    "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean": "283019b83ae6ee7733d62b8aecf4af25080c3ccd2b017b6af1934a4134534d81",
     "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean": "674c92e770c7ec8b018949a1cc283507ff0cb1e5236d58151841f1840c3541c4",
     "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean": "edf176140d1dac0b624fed90f49cf4ec294576e96aa398fc4663b93026eaf719",
     "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean": "6932f52682b529cb9de7faff6f88e939cf772fae5f3e5380974395640b146d52",
@@ -5539,6 +5666,6 @@
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean": "085ff251f3ea1c92a2f215fd106f247b11a651bf10a23c5d709bb8db84ebfd96",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "024576cef22fc06f193b82eba3ab7012b902d42bb921dabc33a73a5bbebe152b"
+    "Landau.lean": "56e547915b388104431587d44bed1ccbd65ba222b88638bcbcaa47c00ed0e2ec"
   }
 }
