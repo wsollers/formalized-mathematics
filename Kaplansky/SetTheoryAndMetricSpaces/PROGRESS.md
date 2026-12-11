@@ -44,7 +44,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 1.5 | 18 | 18 | 12 | 6 | 0 |
 | 2.1 | 34 | 34 | 21 | 13 | 0 |
 | 2.2 | 27 | 27 | 9 | 18 | 0 |
-| 2.3 | 34 | 27 | 13 | 14 | 7 |
+| 2.3 | 34 | 34 | 14 | 20 | 0 |
 | 2.4 | 4 | 0 | 0 | 0 | 4 |
 | 2.5 | 5 | 0 | 0 | 0 | 5 |
 | 2.6 | 21 | 0 | 0 | 0 | 21 |
@@ -68,9 +68,9 @@ or tactics, including the concrete examples. Every cited name is recorded in
 
 Numbered theorems verified: **11/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 305 source
-declarations, one supporting theorem, and their 306 direct aliases pass the
-transitive axiom audit (612 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 312 source
+declarations, one supporting theorem, and their 313 direct aliases pass the
+transitive axiom audit (626 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -98,10 +98,12 @@ Section 2.2 is fully verified: 27 entries, including Cantor’s Theorem 6,
 the diagonal examples, the Russell and semantic paradox arguments, and all
 five interval/irrational/transcendental cardinality exercises.
 
-Section 2.3 is image-audited (34 entries); 27 entries are verified, including
-Theorems 7–11, Zorn’s lemma, comparison definitions and the powerset
-cardinality claims. Finite and arbitrary permutation cycle decompositions and the bijective core
-are verified. The general injective-map partition and six exercises remain open.
+Section 2.3 is complete: all 34 entries, Theorems 7–11 and all six exercises.
+The injective-map partition has finite, bilateral and unilateral cycles.
+Exercise 1 gives explicit conjugating bijections for translations and doubling;
+the fixed-point proof includes the piecewise bijection. Chain completeness is
+proved from chain bounds over an ordinary lattice, including empty chains.
+No starred exercise was deferred.
 
-Next: complete the Section 2.3 cycle results, then its exercises.
+Next: Section 2.4; its page images have been reviewed.
 The rest of the book remains open; a successful build is not full coverage.

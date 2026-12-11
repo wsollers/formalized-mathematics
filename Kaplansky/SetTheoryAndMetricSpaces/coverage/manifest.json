@@ -3439,7 +3439,9 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cardinalLEIffEmbedding",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalComparisonByEmbedding",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.definition.P045L038"
+      ],
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
@@ -3527,7 +3529,9 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_8",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.IntermediateSubsetIsEquinumerous",
-      "dependencies": [],
+      "dependencies": [
+        "theorem-7"
+      ],
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
@@ -3571,7 +3575,10 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.permutationCycleDecomposition",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PermutationCycleDecomposition",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.prose-candidate.P048L031",
+        "2.3.prose-candidate.P048L012"
+      ],
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Cycles.lean",
@@ -3596,7 +3603,9 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.permutationOrbitEquivalence",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PermutationOrbitEquivalence",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.definition.P048L029"
+      ],
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Cycles.lean",
@@ -3640,12 +3649,21 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.injectionCycleDecomposition",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.InjectionCycleDecomposition",
-      "dependencies": [],
-      "status": "inventoried",
+      "dependencies": [
+        "2.3.prose-candidate.P048L016",
+        "2.3.prose-candidate.P049L018",
+        "2.3.prose-candidate.P048L033"
+      ],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/GeneralCycles.lean",
       "summary": "The indecomposable invariant classes of an injective self-map partition its type into finite periodic, bilateral infinite, or unilateral infinite cycles.",
-      "mathlib_reference": null
+      "mathlib_reference": [
+        "Setoid.eqvGen_le",
+        "Set.BijOn.equiv",
+        "Function.iterate_cancel"
+      ],
+      "proof_origin": "local"
     },
     {
       "id": "2.3.prose-candidate.P049L018",
@@ -3683,7 +3701,9 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_9",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalComparisonIsPartialOrder",
-      "dependencies": [],
+      "dependencies": [
+        "theorem-7"
+      ],
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
@@ -3727,7 +3747,9 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_10",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.SetsAreComparableByInjection",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.principle.P051L015"
+      ],
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
@@ -3749,7 +3771,10 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_11",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalNumbersAreLinearlyOrdered",
-      "dependencies": [],
+      "dependencies": [
+        "theorem-9",
+        "theorem-10"
+      ],
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
@@ -3771,12 +3796,20 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_1",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.ConcreteCycleStructures",
-      "dependencies": [],
-      "status": "inventoried",
+      "dependencies": [
+        "2.3.prose-candidate.P049L006"
+      ],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/ConcreteCycles.lean",
       "summary": "Describe all cycles for translations by 1, 2 and positive n on positive integers; translation by any integer on integers; doubling positive integers; x maps to 2-x on integers; and inversion on nonzero rationals. Residue or odd-part classes describe the infinite cycles; the involutions have the specified fixed points and two-cycles.",
-      "mathlib_reference": null
+      "mathlib_reference": [
+        "Nat.divModEquiv",
+        "Int.divModEquiv",
+        "Nat.exists_eq_two_pow_mul_odd",
+        "Nat.ordCompl_pow_mul_of_not_dvd"
+      ],
+      "proof_origin": "local"
     },
     {
       "id": "2.3.exercise-2",
@@ -3792,12 +3825,15 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_2",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.LatticeHasUniqueMaximalElement",
-      "dependencies": [],
-      "status": "inventoried",
+      "dependencies": [
+        "2.3.principle.P051L015"
+      ],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Exercises.lean",
       "summary": "A lattice whose every chain has an upper bound has a unique maximal element.",
-      "mathlib_reference": null
+      "mathlib_reference": "zorn_le",
+      "proof_origin": "local"
     },
     {
       "id": "2.3.exercise-3",
@@ -3813,12 +3849,18 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_3",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.FixedPointSchroederBernstein",
-      "dependencies": [],
-      "status": "inventoried",
+      "dependencies": [
+        "1.4.exercise-15"
+      ],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Exercises.lean",
       "summary": "For f:A to B and g:B to A, S maps to complement of g(image-complement of f(S)) is monotone. For injective f and g, a fixed point yields a bijection A to B.",
-      "mathlib_reference": null
+      "mathlib_reference": [
+        "OrderHom.map_lfp",
+        "Function.Embedding.schroeder_bernstein_of_rel"
+      ],
+      "proof_origin": "local"
     },
     {
       "id": "2.3.exercise-4",
@@ -3834,12 +3876,15 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_4",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.MaximalAntichainExists",
-      "dependencies": [],
-      "status": "inventoried",
+      "dependencies": [
+        "2.3.principle.P051L015"
+      ],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Exercises.lean",
       "summary": "Every partial order contains an antichain maximal under inclusion.",
-      "mathlib_reference": null
+      "mathlib_reference": "zorn_subset",
+      "proof_origin": "local"
     },
     {
       "id": "2.3.exercise-5",
@@ -3855,12 +3900,15 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_5",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PartialOrderExtendsToLinearOrder",
-      "dependencies": [],
-      "status": "inventoried",
+      "dependencies": [
+        "2.3.principle.P051L015"
+      ],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Exercises.lean",
       "summary": "Every partial order extends to a linear order.",
-      "mathlib_reference": null
+      "mathlib_reference": "extend_partialOrder",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.3.exercise-6",
@@ -3876,12 +3924,15 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_6",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.ChainCompleteLatticeIsComplete",
-      "dependencies": [],
-      "status": "inventoried",
+      "dependencies": [
+        "2.3.principle.P051L015"
+      ],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Exercises.lean",
       "summary": "A lattice in which every chain has a least upper bound and a greatest lower bound has these bounds for every subset. Empty chains are included.",
-      "mathlib_reference": null
+      "mathlib_reference": "zorn_le",
+      "proof_origin": "local"
     },
     {
       "id": "2.4.prose-candidate.P054L023",
@@ -15080,7 +15131,9 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
       "source_review": "image-reviewed",
       "summary": "Every finite cardinal is strictly less than every infinite cardinal.",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.definition.P045L038"
+      ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.finiteBelowInfinite",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.FiniteBelowInfinite",
       "mathlib_reference": "Cardinal.natCast_lt_aleph0",
@@ -15102,7 +15155,9 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
       "source_review": "image-reviewed",
       "summary": "Aleph zero is at most every infinite cardinal, and strictly less than every uncountable cardinal.",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.definition.P045L038"
+      ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.alephZeroComparison",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.AlephZeroComparison",
       "mathlib_reference": [
@@ -15149,7 +15204,9 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
       "source_review": "image-reviewed",
       "summary": "Cardinal comparison is reflexive and transitive.",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.definition.P045L038"
+      ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cardinalReflexiveTransitive",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalReflexiveTransitive",
       "mathlib_reference": "le_trans",
@@ -15171,7 +15228,9 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
       "source_review": "image-reviewed",
       "summary": "Equivalent types have equivalent powersets, with cardinal two to the original cardinal.",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.prose-candidate.P046L019"
+      ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.powerSetCardinalWellDefined",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PowerSetCardinalWellDefined",
       "mathlib_reference": "Cardinal.mk_set",
@@ -15215,7 +15274,10 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
       "source_review": "image-reviewed",
       "summary": "Every cardinal is strictly smaller than two raised to that cardinal.",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.prose-candidate.P046L019",
+        "theorem-6"
+      ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cantorStrictInequality",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CantorStrictInequality",
       "mathlib_reference": "Cardinal.cantor",
@@ -15237,7 +15299,9 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
       "source_review": "image-reviewed",
       "summary": "Repeated powerset cardinal formation gives a strictly increasing sequence.",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.theorem.P046L025"
+      ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.iteratedPowerSetsStrictMono",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.IteratedPowerSetsStrictMono",
       "mathlib_reference": "Cardinal.cantor",
@@ -15259,7 +15323,9 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Cycles.lean",
       "source_review": "image-reviewed",
       "summary": "Every point of a permutation of a finite type is periodic; its orbit classes give disjoint finite cycles.",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.prose-candidate.P048L031"
+      ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.finitePermutationCycles",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.FinitePermutationCycles",
       "mathlib_reference": [
@@ -15328,7 +15394,9 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
       "source_review": "image-reviewed",
       "summary": "If the whole partial order is an antichain, every element is maximal.",
-      "dependencies": [],
+      "dependencies": [
+        "2.3.definition.P051L020"
+      ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.antichainElementsMaximal",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.AntichainElementsMaximal",
       "mathlib_reference": "IsAntichain.eq",

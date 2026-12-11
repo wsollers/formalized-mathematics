@@ -157,3 +157,9 @@ The first 27 entries are verified, including Theorems 7–11 and Zorn’s lemma.
 Cycle decomposition statements are retained as independent source claims;
 local partial-bijection notation within Theorem 10 is recorded as proof prose.
 Page 54 remains in progress for Section 2.4.
+
+All 34 Section 2.3 entries are verified. The general cycle decomposition
+uses the generated equivalence relation and Mathlib partitions. Exercise 1
+combines the positive translation cases in one theorem quantified over every
+positive step, treats signed integer steps including zero, and gives the
+odd-part conjugacy for doubling. All starred exercises are proved.

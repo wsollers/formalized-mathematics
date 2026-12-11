@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 306,
-  "checked_constants_including_aliases": 612,
+  "checked_declarations": 313,
+  "checked_constants_including_aliases": 626,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -970,6 +970,16 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.injectionCycleDecomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.InjectionCycleDecomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.bijectiveCore": [
       "propext",
       "Classical.choice",
@@ -1016,6 +1026,66 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalNumbersAreLinearlyOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.ConcreteCycleStructures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.LatticeHasUniqueMaximalElement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.FixedPointSchroederBernstein": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.MaximalAntichainExists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PartialOrderExtendsToLinearOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.ChainCompleteLatticeIsComplete": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -2102,9 +2172,12 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/InfiniteSets.lean": "dca8e0b7f99747fb59c3b2340ae5862d9b08eef89bf2ea00f4d9f9953d0bd735",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean": "215becbdeb9ceb63f9691d1f37a972d15774a675cfcd9cfed7129f70875ec163",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean": "2f382aa0733123832fa6663222d2cc588944d9c5ee683a7f671e8e3e05fe8656",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/ConcreteCycles.lean": "f79f228994b39f0ed179a3cb4e6470a5022a9b11d9de0da7fe20de34cbde1423",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Cycles.lean": "605a87696809c3b31d7636b99b93add3eae3801c167275a4e0543c6d3cd40fc7",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Exercises.lean": "0d76723f88e611fdb266252316bfa75b34e7a0df269e8399abe1e2c9186e6fea",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/GeneralCycles.lean": "9176632ff6aea47c7e5d7e8825603bd4d6f881333dc6739bff3c283d47bfdb21",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/InjectionCycles.lean": "ea7e135d9638e48e33d355646de4471f6fa2fd140a8af1af54c52cc934280d01",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "ff272654049acfa52f71b9aa621e18bb323c541ebe8e35845118f332f2470e51",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "2fe96edd608476f70a2394a21a042b070338052571dbf49f4a0e34b5dfb77326",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
