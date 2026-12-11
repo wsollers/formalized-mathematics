@@ -1993,5 +1993,62 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
     "summary": "The temporary real sum and product abbreviations also agree with right association."
+  },
+  {
+    "id": "V.S7.supporting-result.P122L029O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 7,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 122,
+      "printed_page": "108",
+      "line_start": 29
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section7.unnumbered_supporting_result_p122_l029_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section7.NonnegativeSquareComparisonReflectsOrder",
+    "source_review": "image-reviewed",
+    "summary": "Nonnegative Square Comparison Reflects Order.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-47",
+      "definition-55",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_le_reflect",
+      "theorem-168"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+  },
+  {
+    "id": "V.S7.supporting-result.P125L012O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 7,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 125,
+      "printed_page": "111",
+      "line_start": 12
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section7.unnumbered_supporting_result_p125_l012_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section7.UpperBoundsForBothSignsBoundAbsoluteValue",
+    "source_review": "image-reviewed",
+    "summary": "Upper Bounds For Both Signs Bound Absolute Value.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-44",
+      "definition-47",
+      "definition-53",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_absolute_le_of_both_bounds",
+      "theorem-168"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
   }
 ]

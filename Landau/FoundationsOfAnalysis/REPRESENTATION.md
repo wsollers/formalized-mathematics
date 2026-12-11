@@ -284,3 +284,15 @@ Theorems 230-256 derive the subtraction and quotient identities from the unique
 addition and multiplication solutions. Quotients remain dependent on explicit
 nonzero proofs; product and quotient nonvanishing are proved before they are
 used as nested denominators. No totalized division-by-zero operation is added.
+
+## Conjugation and absolute value
+
+Definitions 65–68 and Theorems 257–273 use the constructed real-coordinate
+pairs. Conjugation negates the second coordinate. Positive square roots are
+the cuts constructed in Theorem 161; zero has square root zero. The supporting
+`nonnegativeSquareRoot` function requires a proof of nonnegativity, so no
+value is silently assigned to a negative radicand. The modulus is the square
+root of the sum of coordinate squares. Multiplicativity, division, and both
+triangle inequalities are proved from the preceding real and complex laws.
+The two order assertions inside the proofs of Theorems 265 and 273 have
+synthetic section/page/line/order identifiers; these are not Landau numbers.

@@ -8542,11 +8542,15 @@
         "line_start": 7
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.definition_65",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexConjugate",
+      "dependencies": [
+        "definition-53",
+        "definition-57"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Conjugation.lean",
+      "summary": "Complex Conjugate."
     },
     {
       "id": "theorem-257",
@@ -8562,11 +8566,16 @@
         "line_start": 18
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_257",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexConjugationIsInvolutive",
+      "dependencies": [
+        "definition-57",
+        "definition-65",
+        "theorem-177"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Conjugation.lean",
+      "summary": "Complex Conjugation Is Involutive."
     },
     {
       "id": "theorem-258",
@@ -8582,11 +8591,17 @@
         "line_start": 23
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_258",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexConjugateIsZeroExactlyWhenZero",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-65",
+        "theorem-257"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Conjugation.lean",
+      "summary": "Complex Conjugate Is Zero Exactly When Zero."
     },
     {
       "id": "theorem-259",
@@ -8602,11 +8617,17 @@
         "line_start": 33
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_259",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexConjugationFixesExactlyRealPairs",
+      "dependencies": [
+        "definition-43",
+        "definition-53",
+        "definition-57",
+        "definition-65"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Conjugation.lean",
+      "summary": "Complex Conjugation Fixes Exactly Real Pairs."
     },
     {
       "id": "theorem-260",
@@ -8622,11 +8643,17 @@
         "line_start": 44
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_260",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexConjugationPreservesAddition",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-65",
+        "theorem-180"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Conjugation.lean",
+      "summary": "Complex Conjugation Preserves Addition."
     },
     {
       "id": "theorem-261",
@@ -8642,11 +8669,20 @@
         "line_start": 5
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_261",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexConjugationPreservesMultiplication",
+      "dependencies": [
+        "definition-57",
+        "definition-63",
+        "definition-65",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_neg_mul",
+        "theorem-180",
+        "theorem-197",
+        "theorem-198"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Conjugation.lean",
+      "summary": "Complex Conjugation Preserves Multiplication."
     },
     {
       "id": "theorem-262",
@@ -8662,11 +8698,20 @@
         "line_start": 26
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_262",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexConjugationPreservesSubtraction",
+      "dependencies": [
+        "definition-57",
+        "definition-61",
+        "definition-65",
+        "theorem-209",
+        "theorem-212",
+        "theorem-230",
+        "theorem-260"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Conjugation.lean",
+      "summary": "Complex Conjugation Preserves Subtraction."
     },
     {
       "id": "theorem-263",
@@ -8682,11 +8727,20 @@
         "line_start": 36
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_263",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexConjugationPreservesDivision",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-64",
+        "definition-65",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "theorem-258",
+        "theorem-261"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Conjugation.lean",
+      "summary": "Complex Conjugation Preserves Division."
     },
     {
       "id": "definition-66",
@@ -8702,11 +8756,15 @@
         "line_start": 8
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.definition_66",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.PositiveSquareRoot",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Positive Square Root."
     },
     {
       "id": "definition-67",
@@ -8722,11 +8780,14 @@
         "line_start": 13
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.definition_67",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ZeroSquareRoot",
+      "dependencies": [
+        "definition-43"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Zero Square Root."
     },
     {
       "id": "definition-68",
@@ -8742,11 +8803,19 @@
         "line_start": 17
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.definition_68",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAbsoluteValue",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-55",
+        "definition-57",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_nonnegative"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Complex Absolute Value."
     },
     {
       "id": "theorem-264",
@@ -8762,11 +8831,19 @@
         "line_start": 19
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_264",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAbsoluteValueIsPositiveExactlyOffZero",
+      "dependencies": [
+        "definition-45",
+        "definition-57",
+        "definition-58",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_eq_zero_iff",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_nonnegative"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Complex Absolute Value Is Positive Exactly Off Zero."
     },
     {
       "id": "theorem-265",
@@ -8782,11 +8859,25 @@
         "line_start": 22
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_265",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAbsoluteValueBoundsBothCoordinates",
+      "dependencies": [
+        "definition-43",
+        "definition-44",
+        "definition-47",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_nonnegative",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_square",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_absolute_square",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_le_reflect",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_square_le_sum_squares",
+        "theorem-168",
+        "theorem-170",
+        "theorem-175"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Complex Absolute Value Bounds Both Coordinates."
     },
     {
       "id": "theorem-266",
@@ -8802,11 +8893,18 @@
         "line_start": 62
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_266",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.NonnegativeRealPairsWithEqualSquaresAreEqual",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_injective",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_mul"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Nonnegative Real Pairs With Equal Squares Are Equal."
     },
     {
       "id": "theorem-267",
@@ -8822,11 +8920,20 @@
         "line_start": 27
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_267",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAbsoluteSquareEqualsProductWithConjugate",
+      "dependencies": [
+        "definition-57",
+        "definition-63",
+        "definition-65",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_square",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_conjugate",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_mul"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Complex Absolute Square Equals Product With Conjugate."
     },
     {
       "id": "theorem-268",
@@ -8842,11 +8949,26 @@
         "line_start": 36
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_268",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAbsoluteValuePreservesMultiplication",
+      "dependencies": [
+        "definition-55",
+        "definition-57",
+        "definition-63",
+        "definition-65",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_nonnegative",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_comm",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_mul",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_mul",
+        "theorem-226",
+        "theorem-261",
+        "theorem-266",
+        "theorem-267"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Complex Absolute Value Preserves Multiplication."
     },
     {
       "id": "theorem-269",
@@ -8862,11 +8984,22 @@
         "line_start": 49
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_269",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAbsoluteValuePreservesDivision",
+      "dependencies": [
+        "definition-56",
+        "definition-57",
+        "definition-58",
+        "definition-64",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_eq_zero_iff",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "theorem-268"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Complex Absolute Value Preserves Division."
     },
     {
       "id": "theorem-270",
@@ -8882,11 +9015,24 @@
         "line_start": 8
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_270",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSumOneHasAbsoluteSumAtLeastOne",
+      "dependencies": [
+        "definition-47",
+        "definition-52",
+        "definition-57",
+        "definition-59",
+        "definition-60",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_absolute_ge_self",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_ge_trans",
+        "theorem-191",
+        "theorem-265"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Complex Sum One Has Absolute Sum At Least One."
     },
     {
       "id": "theorem-271",
@@ -8902,11 +9048,37 @@
         "line_start": 23
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_271",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexTriangleInequality",
+      "dependencies": [
+        "definition-48",
+        "definition-52",
+        "definition-56",
+        "definition-57",
+        "definition-58",
+        "definition-59",
+        "definition-60",
+        "definition-64",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_eq_zero_iff",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_nonnegative",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_add_right",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_ge_of_positive",
+        "theorem-168",
+        "theorem-191",
+        "theorem-194",
+        "theorem-195",
+        "theorem-250",
+        "theorem-253",
+        "theorem-264",
+        "theorem-269",
+        "theorem-270"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Complex Triangle Inequality."
     },
     {
       "id": "theorem-272",
@@ -8922,11 +9094,23 @@
         "line_start": 50
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_272",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexNegationPreservesAbsoluteValue",
+      "dependencies": [
+        "definition-52",
+        "definition-53",
+        "definition-55",
+        "definition-57",
+        "definition-62",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_nonnegative",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_square",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_injective",
+        "theorem-198"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Complex Negation Preserves Absolute Value."
     },
     {
       "id": "theorem-273",
@@ -8942,11 +9126,28 @@
         "line_start": 56
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_273",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexReverseTriangleInequality",
+      "dependencies": [
+        "definition-44",
+        "definition-47",
+        "definition-54",
+        "definition-57",
+        "definition-61",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_absolute_le_of_both_bounds",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_sub_le_of_le_add",
+        "theorem-168",
+        "theorem-181",
+        "theorem-209",
+        "theorem-219",
+        "theorem-230",
+        "theorem-271",
+        "theorem-272"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "Complex Reverse Triangle Inequality."
     },
     {
       "id": "theorem-274",
@@ -11602,6 +11803,63 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
       "summary": "The temporary real sum and product abbreviations also agree with right association."
+    },
+    {
+      "id": "V.S7.supporting-result.P122L029O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "V",
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 122,
+        "printed_page": "108",
+        "line_start": 29
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section7.unnumbered_supporting_result_p122_l029_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section7.NonnegativeSquareComparisonReflectsOrder",
+      "source_review": "image-reviewed",
+      "summary": "Nonnegative Square Comparison Reflects Order.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_le_reflect",
+        "theorem-168"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "V.S7.supporting-result.P125L012O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "V",
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 125,
+        "printed_page": "111",
+        "line_start": 12
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section7.unnumbered_supporting_result_p125_l012_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section7.UpperBoundsForBothSignsBoundAbsoluteValue",
+      "source_review": "image-reviewed",
+      "summary": "Upper Bounds For Both Signs Bound Absolute Value.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-44",
+        "definition-47",
+        "definition-53",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_absolute_le_of_both_bounds",
+        "theorem-168"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
     }
   ],
   "supporting_declarations": [
@@ -14025,6 +14283,383 @@
         "theorem-226",
         "theorem-240"
       ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "nonnegativeSquareRoot.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "definition-66",
+        "definition-67"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot_square",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot_square",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "nonnegativeSquareRoot square.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut_square",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot_nonnegative",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot_nonnegative",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "nonnegativeSquareRoot nonnegative.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_square_nonnegative",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_square_nonnegative",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real square nonnegative.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-47",
+        "definition-55"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_nonnegative",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_nonnegative",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real sum squares nonnegative.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "definition-52",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_square_nonnegative",
+        "theorem-191"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_square",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_square",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "complex absolute square.",
+      "status": "verified",
+      "dependencies": [
+        "definition-52",
+        "definition-55",
+        "definition-57",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot_square"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_nonnegative",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_nonnegative",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "complex absolute nonnegative.",
+      "status": "verified",
+      "dependencies": [
+        "definition-47",
+        "definition-57",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.nonnegativeSquareRoot_nonnegative"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_eq_zero_iff",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_eq_zero_iff",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "complex absolute eq zero iff.",
+      "status": "verified",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-68",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_square",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_lt",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_lt",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real nonnegative square lt.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-46",
+        "definition-47",
+        "definition-55",
+        "theorem-147"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_le_reflect",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_le_reflect",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real nonnegative square le reflect.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "definition-48",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_le_not_reverse_lt",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_lt",
+        "theorem-167"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_injective",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_injective",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real nonnegative square injective.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_le_not_reverse_lt",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_le_reflect"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_absolute_square",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_absolute_square",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real absolute square.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-44",
+        "definition-55"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_square_le_sum_squares",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_square_le_sum_squares",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real square le sum squares.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "definition-48",
+        "definition-52",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_square_nonnegative",
+        "theorem-168",
+        "theorem-191"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_mul",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_pair_mul",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real pair mul.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-54",
+        "definition-55",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_conjugate",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_mul_conjugate",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "complex mul conjugate.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-53",
+        "definition-54",
+        "definition-55",
+        "definition-57",
+        "definition-63",
+        "definition-65",
+        "theorem-175",
+        "theorem-177",
+        "theorem-179",
+        "theorem-194",
+        "theorem-197"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_mul",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_mul",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real nonnegative mul.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-47",
+        "definition-55"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_absolute_ge_self",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_absolute_ge_self",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real absolute ge self.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-44",
+        "definition-47"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_ge_trans",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_ge_trans",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real ge trans.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "theorem-168",
+        "theorem-173"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_ge_of_positive",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_mul_ge_of_positive",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real mul ge of positive.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-47",
+        "definition-55",
+        "theorem-203"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_add_le_right",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_add_le_right",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real add le right.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-48",
+        "definition-52",
+        "theorem-188"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_add_sub_cancel",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_add_sub_cancel",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real add sub cancel.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-54",
+        "theorem-175",
+        "theorem-187"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_sub_le_of_le_add",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_sub_le_of_le_add",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real sub le of le add.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-48",
+        "definition-52",
+        "definition-53",
+        "definition-54",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_add_le_right",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_add_sub_cancel",
+        "theorem-175"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_absolute_le_of_both_bounds",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_absolute_le_of_both_bounds",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "real absolute le of both bounds.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-44",
+        "definition-48",
+        "definition-53"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
     }
   ],
   "pages": [
