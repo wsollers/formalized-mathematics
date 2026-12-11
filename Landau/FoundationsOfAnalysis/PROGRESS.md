@@ -5,8 +5,8 @@ Chapters I-II, through Theorem 115 and Definition 27, are verified. Chapter III 
 Theorems 116-162 and Definitions 28-42 verified. Chapter IV has Theorems
 163-205 and Definitions 43-56 verified. Chapter V has Theorems 206-301
 and Definitions 57-73 verified. The
-unnumbered and notation-convention audits for Chapters II–V remain open.
-Chapter I has a completed page audit; the whole book remains incomplete.
+unnumbered and notation-convention audits for Chapters III–V remain open.
+Chapters I–II have completed page audits; the whole book remains incomplete.
 
 | Accounting category | Current result |
 |---|---:|
@@ -14,25 +14,26 @@ Chapter I has a completed page audit; the whole book remains incomplete.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 123; exhaustive total still unknown |
+| Unnumbered candidates recorded | 132; exhaustive total still unknown |
 | Numbered theorems verified | 301 / 301 |
 | Numbered definitions verified | 73 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 112 |
-| Notation/terminology items documented separately | 11 |
+| Unnumbered mathematical definitions/results verified | 118 |
+| Notation/terminology items documented separately | 14 |
 | Implementation helpers and instances checked separately | 284 |
-| Exhaustive main-text page audits recorded | 18 / 134 |
+| Exhaustive main-text page audits recorded | 42 / 134 |
 
-Latest increment: printed pages 9–18 (PDF 23–32) audited against page images
-and Librarian text, completing the Chapter I page audit. Added 17 mathematical
-records for the lower-bound set in the least-element proof and the candidate
-functions, induction sets, and supporting assertions in multiplication.
-`lake build Landau` passed (55 jobs); the coverage build checked 775 declarations
-and their aliases. The checker’s 23 regression tests passed after the page-audit
-framework was added. The remaining 116 pages in Chapters II–V still need the
-exhaustive audit; earlier numbered-statement reviews do not count as page audits.
-Full-book acceptance remains blocked by the incomplete source inventory and
-page review, not by a compiler failure.
+Latest increment: printed pages 19–42 (PDF 33–56) audited against page images
+and Librarian text, completing the Chapter II page audit. Added six mathematical
+records: the three-factor rearrangement, quotient candidate and its solution
+proof, positive-integer domain, induction pullback, and the structural
+natural/integer correspondence. Added three domain/notation conventions and
+linked compound definitions to their checked component declarations.
+`lake build Landau` passed (55 jobs); the coverage build checked 781 declarations
+and their aliases. All 24 checker regression tests passed. The remaining 92 pages
+in Chapters III–V still need the exhaustive audit; earlier numbered-statement
+reviews do not count as page audits. Full-book acceptance remains blocked by
+the incomplete source inventory and page review, not by a compiler failure.
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
 Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and

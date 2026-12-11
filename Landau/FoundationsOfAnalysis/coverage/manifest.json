@@ -2172,7 +2172,11 @@
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
-      "summary": "For x greater than y, select the positive cross-product difference as numerator and the product of denominators as denominator, exactly as in the construction in Theorem 67."
+      "summary": "For x greater than y, select the positive cross-product difference as numerator and the product of denominators as denominator, exactly as in the construction in Theorem 67.",
+      "component_declarations": [
+        "Landau.FoundationsOfAnalysis.ChapterII.subtraction_numerator",
+        "Landau.FoundationsOfAnalysis.ChapterII.subtraction_solves_addition"
+      ]
     },
     {
       "id": "definition-15",
@@ -2447,7 +2451,9 @@
         "theorem-73",
         "theorem-39",
         "theorem-69",
-        "theorem-38"
+        "theorem-38",
+        "II.S4.definition.P048L062O01",
+        "II.S4.supporting-result.P048L066O01"
       ],
       "status": "verified",
       "source_review": "image-reviewed",
@@ -2496,7 +2502,11 @@
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
-      "summary": "Equality means having the same fractions as members; inequality is its negation, recorded in the companion helper."
+      "summary": "Equality means having the same fractions as members; inequality is its negation, recorded in the companion helper.",
+      "component_declarations": [
+        "Landau.FoundationsOfAnalysis.ChapterII.rational_inequality",
+        "Landau.FoundationsOfAnalysis.ChapterII.rational_equality_is_extensional"
+      ]
     },
     {
       "id": "theorem-78",
@@ -2588,7 +2598,10 @@
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
-      "summary": "Greater than means some member of the first class is greater than some member of the second; independent of representatives."
+      "summary": "Greater than means some member of the first class is greater than some member of the second; independent of representatives.",
+      "component_declarations": [
+        "Landau.FoundationsOfAnalysis.ChapterII.rational_greater_iff"
+      ]
     },
     {
       "id": "definition-19",
@@ -2612,7 +2625,10 @@
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
-      "summary": "Less than means some member of the first class is less than some member of the second; independent of representatives."
+      "summary": "Less than means some member of the first class is less than some member of the second; independent of representatives.",
+      "component_declarations": [
+        "Landau.FoundationsOfAnalysis.ChapterII.rational_less_iff"
+      ]
     },
     {
       "id": "theorem-81",
@@ -2949,7 +2965,11 @@
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
-      "summary": "The class containing a sum of member fractions, hence every such sum."
+      "summary": "The class containing a sum of member fractions, hence every such sum.",
+      "component_declarations": [
+        "Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary",
+        "Landau.FoundationsOfAnalysis.ChapterII.rational_add_ofFraction"
+      ]
     },
     {
       "id": "theorem-92",
@@ -3269,7 +3289,11 @@
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
-      "summary": "The class containing a product of member fractions, hence every such product."
+      "summary": "The class containing a product of member fractions, hence every such product.",
+      "component_declarations": [
+        "Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary",
+        "Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction"
+      ]
     },
     {
       "id": "theorem-102",
@@ -3625,7 +3649,8 @@
         "support:Landau.FoundationsOfAnalysis.ChapterII.integerSuccessor_ofNatural",
         "support:Landau.FoundationsOfAnalysis.ChapterII.integerToNatural",
         "support:Landau.FoundationsOfAnalysis.ChapterII.integerToNatural_spec",
-        "support:Landau.FoundationsOfAnalysis.UniqueExists"
+        "support:Landau.FoundationsOfAnalysis.UniqueExists",
+        "II.S5.definition.P055L052O01"
       ],
       "status": "verified",
       "source_review": "image-reviewed",
@@ -10309,7 +10334,7 @@
       "summary": "Chained equality denotes conjunction of adjacent equalities.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
         "representation": "Consecutive equalities are a conjunction of adjacent equalities. Lean represents the premises separately or with `And`; `calc` expresses an equality chain. The mathematical transitivity consequences are separately proved in `ChainedEqualityConsequences`."
       }
     },
@@ -10362,7 +10387,7 @@
       "summary": "Parentheses delimit the argument of successor and later operations.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
         "representation": "Parentheses delimit arguments and subexpressions in Lean syntax. Successor is a function application, with parentheses around compound arguments when needed. The associated mathematical congruence assertion is separately proved as `SuccessorRespectsEquality`."
       }
     },
@@ -10415,7 +10440,7 @@
       "summary": "Meaning of chained mixed strict and non-strict inequalities.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
         "representation": "Mixed comparison chains mean the conjunction of their adjacent comparisons. The Lean statements use separate hypotheses or conjunctions. The additional nonadjacent comparisons are proved in `ChainedInequalityConsequences`."
       }
     },
@@ -10552,7 +10577,7 @@
       "summary": "Operands of fraction addition are summands.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
         "representation": "Summands names the two operands of fraction addition (Definition 13). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
       }
     },
@@ -10583,7 +10608,7 @@
       "summary": "Operands of fraction multiplication are factors.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
         "representation": "Factors names the operands of fraction multiplication (Definition 15). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
       }
     },
@@ -10869,7 +10894,7 @@
       "summary": "The bound index in sums and products may be renamed.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
         "representation": "The bound index of a finite fold may be renamed. Lean functions bind their index explicitly, and alpha-renaming a bound variable does not change the function. This does not assert a permutation theorem; the actual reindexing theorem is Theorem 283."
       }
     },
@@ -10977,7 +11002,7 @@
       "summary": "Ellipsis notation for finite sums and products.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
         "representation": "The source ellipsis is an informal spelling of the finite sum or product over the specified interval. Lean uses Definitions 69 and 70, including their finite domains and nonempty-interval hypotheses, instead of introducing a parser for ellipses."
       }
     },
@@ -11009,7 +11034,7 @@
       "summary": "A string of additions is interpreted by left association.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
         "representation": "An unparenthesized string of additions is grouped to the left. The Lean fold recursion explicitly adds each next term to the previous partial sum. Associativity and index independence are mathematical results, already proved separately."
       }
     },
@@ -11041,7 +11066,7 @@
       "summary": "A string of multiplications is interpreted by repeated multiplication.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
         "representation": "A string of factors is evaluated by repeated multiplication, with grouping supplied by the finite-fold recursion. The source letters in the displayed long product are dummy operands, not new constants."
       }
     },
@@ -11073,7 +11098,7 @@
       "summary": "Mixed addition and subtraction notation.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
         "representation": "Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention."
       }
     },
@@ -12992,7 +13017,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
-        "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b"
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
       }
     },
     {
@@ -13411,6 +13436,247 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
       "summary": "Multiplication Associativity Induction Set."
+    },
+    {
+      "id": "II.S3.supporting-result.P041L073O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 41,
+        "printed_page": "27",
+        "line_start": 73
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section3.unnumbered_supporting_result_p041_l073_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section3.ThreeFactorRearrangement",
+      "dependencies": [
+        "theorem-29",
+        "theorem-31"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
+      "summary": "Three Factor Rearrangement."
+    },
+    {
+      "id": "II.S4.definition.P048L062O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 48,
+        "printed_page": "34",
+        "line_start": 62
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section4.unnumbered_definition_p048_l062_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section4.FractionQuotientCandidate",
+      "dependencies": [
+        "definition-7",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Fraction Quotient Candidate."
+    },
+    {
+      "id": "II.S4.supporting-result.P048L066O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 48,
+        "printed_page": "34",
+        "line_start": 66
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section4.unnumbered_supporting_result_p048_l066_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section4.FractionQuotientCandidateSolvesMultiplication",
+      "dependencies": [
+        "II.S4.definition.P048L062O01",
+        "definition-15",
+        "definition-8"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+      "summary": "Fraction Quotient Candidate Solves Multiplication."
+    },
+    {
+      "id": "II.S5.definition.P054L059O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 54,
+        "printed_page": "40",
+        "line_start": 59
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_definition_p054_l059_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.PositiveIntegerDomain",
+      "dependencies": [
+        "definition-25"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+      "summary": "Positive Integer Domain."
+    },
+    {
+      "id": "II.S5.definition.P055L052O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 55,
+        "printed_page": "41",
+        "line_start": 52
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_definition_p055_l052_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.IntegerInductionPullback",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterII.integerOfNatural"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+      "summary": "Integer Induction Pullback."
+    },
+    {
+      "id": "II.S5.supporting-result.P055L059O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 55,
+        "printed_page": "41",
+        "line_start": 59
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p055_l059_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.NaturalIntegerStructuralCorrespondence",
+      "dependencies": [
+        "theorem-111",
+        "theorem-112",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.integerToNatural_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.integerToNatural_ofNatural"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+      "summary": "Natural Integer Structural Correspondence."
+    },
+    {
+      "id": "II.S5.convention.P049L009O01",
+      "kind": "convention",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 49,
+        "printed_page": "35",
+        "line_start": 9
+      },
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-16"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "representation": "Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
+      }
+    },
+    {
+      "id": "II.S5.convention.P055L064O01",
+      "kind": "convention",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 55,
+        "printed_page": "41",
+        "line_start": 64
+      },
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-26",
+        "II.S5.supporting-result.P055L059O01"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "representation": "From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
+      }
+    },
+    {
+      "id": "II.S5.convention.P056L047O01",
+      "kind": "convention",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "II",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 56,
+        "printed_page": "42",
+        "line_start": 47
+      },
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-27",
+        "II.S5.supporting-result.P056L041O01",
+        "II.S5.supporting-result.P056L047O01"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "representation": "The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.",
+        "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
+      }
     }
   ],
   "supporting_declarations": [
@@ -18318,145 +18584,501 @@
       "pdf_page": 33,
       "printed_page": "19",
       "librarian_text_sha256": "3ab6fa3953cf26166e12e2291d80737103e5c89e44620b8be4027abd7bdc9658",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 33,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "3ab6fa3953cf26166e12e2291d80737103e5c89e44620b8be4027abd7bdc9658",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-7",
+          "definition-8",
+          "theorem-37",
+          "theorem-38",
+          "theorem-39"
+        ],
+        "coverage_notes": "Fractions are ordered pairs of positive naturals, not quotient objects. Definitions 7-8 and Theorems 37-39 reviewed with equivalence distinct from pair equality. Theorem 39 continues on PDF 34."
+      }
     },
     {
       "pdf_page": 34,
       "printed_page": "20",
       "librarian_text_sha256": "4e05aeba0af0c326a5cecd0642d2f0718b7192c2e31da1250dfa5c12c3e9887b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 34,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "4e05aeba0af0c326a5cecd0642d2f0718b7192c2e31da1250dfa5c12c3e9887b",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S1.definition.P034L025O01",
+          "II.S1.supporting-result.P034L007O01",
+          "II.S1.supporting-result.P034L025O01",
+          "theorem-39",
+          "theorem-40"
+        ],
+        "coverage_notes": "Theorem 39 continuation includes a separately recorded generic four-factor rearrangement. The class definition and equivalence-iff-same-class assertion are recorded. Theorem 40 uses an arbitrary positive scale factor."
+      }
     },
     {
       "pdf_page": 35,
       "printed_page": "21",
       "librarian_text_sha256": "e341454eeb4eff757975e766c4942a8f973e776a830a8c16e0d7ec8487cf8808",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 35,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "e341454eeb4eff757975e766c4942a8f973e776a830a8c16e0d7ec8487cf8808",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-10",
+          "definition-9",
+          "theorem-41",
+          "theorem-42",
+          "theorem-43"
+        ],
+        "coverage_notes": "Definitions 9-10 and Theorems 41-43 reviewed, including exclusive equivalence/greater/less trichotomy. Theorem 43 proof continues on PDF 36."
+      }
     },
     {
       "pdf_page": 36,
       "printed_page": "22",
       "librarian_text_sha256": "350701e8a71e51bc9d41d670630a6f59c59fd9fa9b7bff9bb38882c9149b3997",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 36,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "350701e8a71e51bc9d41d670630a6f59c59fd9fa9b7bff9bb38882c9149b3997",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S2.supporting-result.P036L023O01",
+          "II.S2.supporting-result.P036L058O01",
+          "theorem-43",
+          "theorem-44",
+          "theorem-45"
+        ],
+        "coverage_notes": "Theorem 43 continuation and Theorems 44-45 reviewed. Both preliminary remarks quantify over all representatives and have separate supporting records. Theorem 45 proof continues on PDF 37."
+      }
     },
     {
       "pdf_page": 37,
       "printed_page": "23",
       "librarian_text_sha256": "5118096af592e62866d7d79674a15cfc0b157e6509a633608f74f3d42e124635",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 37,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "5118096af592e62866d7d79674a15cfc0b157e6509a633608f74f3d42e124635",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-11",
+          "definition-12",
+          "theorem-45",
+          "theorem-46",
+          "theorem-47",
+          "theorem-48"
+        ],
+        "coverage_notes": "Theorem 45 continuation; Definitions 11-12 and Theorems 46-48 reviewed. Nonstrict comparisons use equivalence, not pair equality. Theorem 48 continues on PDF 38."
+      }
     },
     {
       "pdf_page": 38,
       "printed_page": "24",
       "librarian_text_sha256": "c037a2106010467064f543e0f8d01884fbd54148ca549e4c16e189d0bce7ee57",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 38,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "c037a2106010467064f543e0f8d01884fbd54148ca549e4c16e189d0bce7ee57",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-48",
+          "theorem-49",
+          "theorem-50",
+          "theorem-51",
+          "theorem-52"
+        ],
+        "coverage_notes": "Theorem 48 continuation and Theorems 49-52 reviewed. Mixed transitivity includes both alternatives; equivalence cases are handled explicitly. No additional proof-local definitions occur."
+      }
     },
     {
       "pdf_page": 39,
       "printed_page": "25",
       "librarian_text_sha256": "47f52bff4045cb209f8dc4dc697b74420577fb7d82419c80eae841d84c9d719d",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 39,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "47f52bff4045cb209f8dc4dc697b74420577fb7d82419c80eae841d84c9d719d",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-53",
+          "theorem-54",
+          "theorem-55"
+        ],
+        "coverage_notes": "Theorems 53-55 reviewed. Their Lean existential witnesses are respectively the doubled numerator, doubled denominator, and mediant shown in the source. The displayed witness expressions are already preserved in the numbered proofs; no independently named objects are introduced."
+      }
     },
     {
       "pdf_page": 40,
       "printed_page": "26",
       "librarian_text_sha256": "874fd391962a02760c1cba9cfdf382b429ff1de91217a8d6fda75c84220f6968",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 40,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "874fd391962a02760c1cba9cfdf382b429ff1de91217a8d6fda75c84220f6968",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S3.supporting-result.P040L033O01",
+          "II.S3.terminology.P040L033O01",
+          "definition-13",
+          "theorem-56",
+          "theorem-57",
+          "theorem-58"
+        ],
+        "coverage_notes": "Definition 13 and Theorems 56-58 reviewed. Summand terminology and the class-independence preliminary remark have separate records. Theorem 58 proof continues on PDF 41."
+      }
     },
     {
       "pdf_page": 41,
       "printed_page": "27",
       "librarian_text_sha256": "626f18078e0580c8a8f8a5caa8a6847db9ea2cbd0565cd94ade66c29b9691ed1",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 41,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "626f18078e0580c8a8f8a5caa8a6847db9ea2cbd0565cd94ade66c29b9691ed1",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S3.supporting-result.P041L073O01",
+          "theorem-58",
+          "theorem-59",
+          "theorem-60",
+          "theorem-61"
+        ],
+        "coverage_notes": "Theorem 58 continuation and Theorems 59-61 reviewed. The generic three-factor rearrangement in Theorem 61 has a separate source record. Other displayed chains are proof derivations. Theorem 61 continues on PDF 42."
+      }
     },
     {
       "pdf_page": 42,
       "printed_page": "28",
       "librarian_text_sha256": "83ccda381377b252da9c11e1e4b8a5394f2eb228800fe3ee5716ff3dd3e8bb9b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 42,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "83ccda381377b252da9c11e1e4b8a5394f2eb228800fe3ee5716ff3dd3e8bb9b",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-61",
+          "theorem-62",
+          "theorem-63",
+          "theorem-64"
+        ],
+        "coverage_notes": "Theorem 61 continuation and Theorems 62-64 reviewed. Comparison preservation and reflection include all three respective cases. Theorem 64 continues on PDF 43."
+      }
     },
     {
       "pdf_page": 43,
       "printed_page": "29",
       "librarian_text_sha256": "5d281842af3c681b4b831b2866c6eeb8d2945f7e33dc8a3ff66ebd90950b5022",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 43,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "5d281842af3c681b4b831b2866c6eeb8d2945f7e33dc8a3ff66ebd90950b5022",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S3.supporting-result.P043L070O01",
+          "theorem-64",
+          "theorem-65",
+          "theorem-66",
+          "theorem-67"
+        ],
+        "coverage_notes": "Theorem 64 continuation and Theorems 65-67 reviewed. Both mixed cases, nonstrict case, and uniqueness up to fraction equivalence are included. The preliminary nonexistence assertion is separately proved. Theorem 67 continues on PDF 44."
+      }
     },
     {
       "pdf_page": 44,
       "printed_page": "30",
       "librarian_text_sha256": "5ec4dd7fb70cf7aa2312230bd55e43a6190fcc553baf3c5fde705468df7f6fa5",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 44,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "5ec4dd7fb70cf7aa2312230bd55e43a6190fcc553baf3c5fde705468df7f6fa5",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S3.supporting-result.P044L037O01",
+          "definition-14",
+          "theorem-67"
+        ],
+        "coverage_notes": "Theorem 67 construction and Definition 14 reviewed together: the chosen positive cross-product difference u is the numerator u1, and x2*y2 is the denominator u2. These are the components of the specific fraction named by Definition 14, with its numerator equation and solution proof explicitly linked as component declarations. The subsequent assertion about any solution is separately recorded."
+      }
     },
     {
       "pdf_page": 45,
       "printed_page": "31",
       "librarian_text_sha256": "cd717e5d3b68c150c2993f7969e4720e696b3568f25f9a1ccb5e09905437b845",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 45,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "cd717e5d3b68c150c2993f7969e4720e696b3568f25f9a1ccb5e09905437b845",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S4.supporting-result.P045L039O01",
+          "II.S4.terminology.P045L039O01",
+          "definition-15",
+          "theorem-68",
+          "theorem-69",
+          "theorem-70"
+        ],
+        "coverage_notes": "Definition 15 and Theorems 68-70 reviewed. Factor terminology and product-class independence have separate records. Theorem 70 continues on PDF 46."
+      }
     },
     {
       "pdf_page": 46,
       "printed_page": "32",
       "librarian_text_sha256": "38c101fc0c09ecb5b5e09c65f319759b6757d8f346bef5d92f08c5232397f731",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 46,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "38c101fc0c09ecb5b5e09c65f319759b6757d8f346bef5d92f08c5232397f731",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-70",
+          "theorem-71",
+          "theorem-72"
+        ],
+        "coverage_notes": "Theorem 70 continuation and Theorems 71-72 reviewed. The distributive law and all three comparison cases hold up to fraction equivalence as specified. Theorem 72 continues on PDF 47."
+      }
     },
     {
       "pdf_page": 47,
       "printed_page": "33",
       "librarian_text_sha256": "36048b5e1d82d7372d2413b377cfd308a5ad9ab4312fbe8f053cbc41d4a312cd",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 47,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "36048b5e1d82d7372d2413b377cfd308a5ad9ab4312fbe8f053cbc41d4a312cd",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-72",
+          "theorem-73",
+          "theorem-74",
+          "theorem-75"
+        ],
+        "coverage_notes": "Theorem 72 continuation and Theorems 73-75 reviewed, including reflection and both mixed comparison alternatives. No further proof-local definitions or standalone supporting assertions occur."
+      }
     },
     {
       "pdf_page": 48,
       "printed_page": "34",
       "librarian_text_sha256": "4b33fef6c4dd0cf0da59c212bb9ffacdeba2ffd11bbe3617b455d59911932a11",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 48,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "4b33fef6c4dd0cf0da59c212bb9ffacdeba2ffd11bbe3617b455d59911932a11",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S4.definition.P048L062O01",
+          "II.S4.supporting-result.P048L066O01",
+          "theorem-76",
+          "theorem-77"
+        ],
+        "coverage_notes": "Theorems 76-77 reviewed. The explicitly defined fraction candidate with numerator x1*y2 and denominator x2*y1, and its solution verification, now have separate source records and are used in Theorem 77. Uniqueness is up to equivalence."
+      }
     },
     {
       "pdf_page": 49,
       "printed_page": "35",
       "librarian_text_sha256": "f0f12cb1669cbcf517deb5370b80dfd094b3771fe64763afea97c9664be0d56a",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 49,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "f0f12cb1669cbcf517deb5370b80dfd094b3771fe64763afea97c9664be0d56a",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S5.convention.P049L009O01",
+          "definition-16",
+          "definition-17",
+          "definition-18",
+          "definition-19",
+          "theorem-78",
+          "theorem-79",
+          "theorem-80"
+        ],
+        "coverage_notes": "Definitions 16-19 and Theorems 78-80 reviewed. Capital-letter domain convention separately documented. Definition 17 includes inequality as a companion declaration and extensional equality. Representative independence in Definitions 18-19 is linked to the proved comparison equivalences."
+      }
     },
     {
       "pdf_page": 50,
       "printed_page": "36",
       "librarian_text_sha256": "48e69b6572afb5d3b92bbda93cf1c95720365b3fd39d2cb62be019d3d44fc61c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 50,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "48e69b6572afb5d3b92bbda93cf1c95720365b3fd39d2cb62be019d3d44fc61c",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-20",
+          "definition-21",
+          "theorem-81",
+          "theorem-82",
+          "theorem-83",
+          "theorem-84",
+          "theorem-85",
+          "theorem-86",
+          "theorem-87"
+        ],
+        "coverage_notes": "Theorems 81-87 and Definitions 20-21 reviewed. Rational equality is class equality; exclusive trichotomy and both mixed transitivity cases are retained. No further unnumbered definitions occur."
+      }
     },
     {
       "pdf_page": 51,
       "printed_page": "37",
       "librarian_text_sha256": "9164c8cc5bf39bb08fde29796722727551a9aacf3e6a650e462494472704e54b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 51,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "9164c8cc5bf39bb08fde29796722727551a9aacf3e6a650e462494472704e54b",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-22",
+          "theorem-88",
+          "theorem-89",
+          "theorem-90",
+          "theorem-91",
+          "theorem-92",
+          "theorem-93",
+          "theorem-94",
+          "theorem-95",
+          "theorem-96"
+        ],
+        "coverage_notes": "Theorems 88-96 and Definition 22 reviewed. The class operation includes every sum of representatives through rationalLiftBinary and its transfer lemma. Density and unboundedness are transferred from the corresponding fraction results."
+      }
     },
     {
       "pdf_page": 52,
       "printed_page": "38",
       "librarian_text_sha256": "5cf350e59c19160091c04cc6bae13a093316413e45e9fcec6c5aefe8af36fe0b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 52,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "5cf350e59c19160091c04cc6bae13a093316413e45e9fcec6c5aefe8af36fe0b",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S5.supporting-result.P052L044O01",
+          "definition-23",
+          "definition-24",
+          "theorem-100",
+          "theorem-101",
+          "theorem-102",
+          "theorem-97",
+          "theorem-98",
+          "theorem-99"
+        ],
+        "coverage_notes": "Theorems 97-102 and Definitions 23-24 reviewed. Theorem 101 retains strict positivity of the difference and unique existence; the preliminary no-solution assertion has its own record. Product-class well-definedness is linked to its verified component declarations."
+      }
     },
     {
       "pdf_page": 53,
       "printed_page": "39",
       "librarian_text_sha256": "c49b28534478394bfb8051e997c2720b0cec6d028b88b97a0ec6fe8c6edf3b44",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 53,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "c49b28534478394bfb8051e997c2720b0cec6d028b88b97a0ec6fe8c6edf3b44",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-103",
+          "theorem-104",
+          "theorem-105",
+          "theorem-106",
+          "theorem-107",
+          "theorem-108",
+          "theorem-109",
+          "theorem-110",
+          "theorem-111"
+        ],
+        "coverage_notes": "Theorems 103-111 reviewed. Theorem 110 has unique class solution for arbitrary positive rational arguments. Theorem 111 continues on PDF 54 and includes both directions of all three comparisons."
+      }
     },
     {
       "pdf_page": 54,
       "printed_page": "40",
       "librarian_text_sha256": "c386e7826e773312806c685e18e7966b25258bf60a1925561aee8f691a107299",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 54,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "c386e7826e773312806c685e18e7966b25258bf60a1925561aee8f691a107299",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S5.definition.P054L059O01",
+          "II.S5.supporting-result.P054L022O01",
+          "II.S5.supporting-result.P054L022O02",
+          "II.S5.supporting-result.P054L031O01",
+          "definition-25",
+          "theorem-111",
+          "theorem-112",
+          "theorem-113"
+        ],
+        "coverage_notes": "Theorem 111 continuation, Definition 25, and Theorems 112-113 reviewed. Both uniqueness assertions and the closure preliminary remark are separately recorded. The set of all positive integers in Theorem 113 has an explicit source definition; its one and successor are the specified fraction classes."
+      }
     },
     {
       "pdf_page": 55,
       "printed_page": "41",
       "librarian_text_sha256": "91168d0fd65c0789516cfe4b4b2a6f0f91bffe49b1775c0aea176f954a776da7",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 55,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "91168d0fd65c0789516cfe4b4b2a6f0f91bffe49b1775c0aea176f954a776da7",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S5.convention.P055L064O01",
+          "II.S5.definition.P055L052O01",
+          "II.S5.supporting-result.P055L059O01",
+          "definition-26",
+          "theorem-113"
+        ],
+        "coverage_notes": "Theorem 113 continuation includes the explicitly defined induction pullback set. The subsequent natural/integer identification is backed by a bijection and preservation/reflection of comparisons and preservation of operations, separately proved. Domain replacement is documented, and Definition 26 provides the embedding."
+      }
     },
     {
       "pdf_page": 56,
       "printed_page": "42",
       "librarian_text_sha256": "13265d01e4d7b8657a569f722a9aa724995c170f59167deb82bfa6a938727ec6",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 56,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "13265d01e4d7b8657a569f722a9aa724995c170f59167deb82bfa6a938727ec6",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "II.S5.convention.P056L047O01",
+          "II.S5.supporting-result.P056L014O01",
+          "II.S5.supporting-result.P056L041O01",
+          "II.S5.supporting-result.P056L047O01",
+          "definition-26",
+          "definition-27",
+          "theorem-114",
+          "theorem-115"
+        ],
+        "coverage_notes": "Multiplication-by-one example, Theorems 114-115, and Definition 27 reviewed. Quotient/fraction-class agreement and representation of every rational as an integer quotient are separately proved. Changed fraction-bar convention is documented. Theorem 115 uses the positive integer embedding; its existing constructive proof supplies a natural witness for that embedded integer."
+      }
     },
     {
       "pdf_page": 57,

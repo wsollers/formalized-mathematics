@@ -200,6 +200,13 @@ abbrev FractionSubtractionExistsAndIsUniqueUpToEquivalence := @theorem_67
 
 namespace Section3
 
+/-- The general three-factor rearrangement in Theorem 61's proof,
+printed p. 27, PDF 41, lines 73–75. -/
+theorem unnumbered_supporting_result_p041_l073_o01 (x y z : Natural) :
+    (x * y) * z = (x * z) * y := by
+  rw [ChapterI.theorem_31, ChapterI.theorem_29 y z, ← ChapterI.theorem_31]
+abbrev ThreeFactorRearrangement := unnumbered_supporting_result_p041_l073_o01
+
 /-- Preliminary remark to Theorem 56, printed p. 26 (PDF 40, line 33). -/
 theorem unnumbered_supporting_result_p040_l033_o01 {x y z u : Fraction}
     (hxy : Section1.FractionEquivalenceClass x = Section1.FractionEquivalenceClass y)

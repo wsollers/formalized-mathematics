@@ -898,7 +898,11 @@
       "definition-13"
     ],
     "summary": "For x greater than y, select the positive cross-product difference as numerator and the product of denominators as denominator, exactly as in the construction in Theorem 67.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterII.subtraction_numerator",
+      "Landau.FoundationsOfAnalysis.ChapterII.subtraction_solves_addition"
+    ]
   },
   "theorem-56": {
     "source_review": "image-reviewed",
@@ -1180,7 +1184,9 @@
       "theorem-73",
       "theorem-39",
       "theorem-69",
-      "theorem-38"
+      "theorem-38",
+      "II.S4.definition.P048L062O01",
+      "II.S4.supporting-result.P048L066O01"
     ],
     "summary": "For any x and y, y times u equivalent to x has a solution; any two solutions are equivalent. The explicit solution is (x numerator times y denominator, x denominator times y numerator).",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean"
@@ -1201,7 +1207,11 @@
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.RationalEquality",
     "dependencies": [],
     "summary": "Equality means having the same fractions as members; inequality is its negation, recorded in the companion helper.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterII.rational_inequality",
+      "Landau.FoundationsOfAnalysis.ChapterII.rational_equality_is_extensional"
+    ]
   },
   "theorem-78": {
     "source_review": "image-reviewed",
@@ -1241,7 +1251,10 @@
       "definition-9"
     ],
     "summary": "Greater than means some member of the first class is greater than some member of the second; independent of representatives.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterII.rational_greater_iff"
+    ]
   },
   "definition-19": {
     "source_review": "image-reviewed",
@@ -1252,7 +1265,10 @@
       "definition-18"
     ],
     "summary": "Less than means some member of the first class is less than some member of the second; independent of representatives.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterII.rational_less_iff"
+    ]
   },
   "theorem-81": {
     "source_review": "image-reviewed",
@@ -1407,7 +1423,11 @@
       "theorem-56"
     ],
     "summary": "The class containing a sum of member fractions, hence every such sum.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary",
+      "Landau.FoundationsOfAnalysis.ChapterII.rational_add_ofFraction"
+    ]
   },
   "theorem-92": {
     "source_review": "image-reviewed",
@@ -1571,7 +1591,11 @@
       "theorem-68"
     ],
     "summary": "The class containing a product of member fractions, hence every such product.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterII.rationalLiftBinary",
+      "Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction"
+    ]
   },
   "theorem-102": {
     "source_review": "image-reviewed",
@@ -1760,7 +1784,8 @@
       "support:Landau.FoundationsOfAnalysis.ChapterII.integerSuccessor_ofNatural",
       "support:Landau.FoundationsOfAnalysis.ChapterII.integerToNatural",
       "support:Landau.FoundationsOfAnalysis.ChapterII.integerToNatural_spec",
-      "support:Landau.FoundationsOfAnalysis.UniqueExists"
+      "support:Landau.FoundationsOfAnalysis.UniqueExists",
+      "II.S5.definition.P055L052O01"
     ],
     "summary": "The positive integer subtype satisfies all five natural-number axioms, with the specified one class and successor class.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean"

@@ -89,6 +89,11 @@ class InventoryTests(unittest.TestCase):
         del self.manifest["pages"][14]
         self.assertTrue(any("PDF pages 1 through 150" in e for e in coverage.completion_errors(self.manifest, True)))
 
+    def test_unregistered_definition_component_is_detected(self):
+        self.manifest["items"][0]["component_declarations"] = ["MissingComponent"]
+        self.assertTrue(any("component declaration is not registered" in e
+                            for e in coverage.validate_manifest(self.manifest)))
+
     def test_nested_comments_do_not_hide_following_placeholder(self):
         code = coverage.lean_code('/- sorry /- admit -/ -/ theorem x : True := by sorry')
         self.assertEqual(code.count("sorry"), 1)

@@ -125,15 +125,31 @@ theorem theorem_76 {x y z u : Fraction} (hxy : x ≥ₑ y) (hzu : z ≥ₑ u) :
     · exact Or.inr (theorem_68 hxy hzu)
 abbrev FractionMultiplicationPreservesNonStrictOrder := @theorem_76
 
+namespace Section4
+
+/-- The explicit quotient candidate in Theorem 77, printed p. 34, PDF 48, line 62. -/
+def unnumbered_definition_p048_l062_o01 (x y : Fraction) : Fraction :=
+  (x.1 * y.2, x.2 * y.1)
+abbrev FractionQuotientCandidate := unnumbered_definition_p048_l062_o01
+
+/-- Verification of the candidate, PDF 48, line 66. -/
+theorem unnumbered_supporting_result_p048_l066_o01 (x y : Fraction) :
+    (y *ₑ FractionQuotientCandidate x y) ∼ x := by
+  apply ChapterI.natural_ext
+  simp only [FractionQuotientCandidate, unnumbered_definition_p048_l062_o01,
+    definition_15, ChapterI.mul_val, Nat.mul_comm, Nat.mul_left_comm]
+abbrev FractionQuotientCandidateSolvesMultiplication := unnumbered_supporting_result_p048_l066_o01
+
+end Section4
+
 /-- Theorem 77, printed p. 34 (PDF 48). Every fraction is positive, so the
 explicit solution requires no additional nonzero hypothesis. -/
 theorem theorem_77 (x y : Fraction) :
     (∃ u, (y *ₑ u) ∼ x) ∧
     (∀ v w, (y *ₑ v) ∼ x → (y *ₑ w) ∼ x → v ∼ w) := by
   constructor
-  · refine ⟨(x.1 * y.2, x.2 * y.1), ?_⟩
-    apply ChapterI.natural_ext
-    simp only [definition_15, ChapterI.mul_val, Nat.mul_comm, Nat.mul_left_comm]
+  · exact ⟨Section4.FractionQuotientCandidate x y,
+      Section4.FractionQuotientCandidateSolvesMultiplication x y⟩
   · intro v w hv hw
     apply (theorem_73 v w y).2.1
     exact theorem_39 (theorem_69 v y)

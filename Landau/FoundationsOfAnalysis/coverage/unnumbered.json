@@ -163,7 +163,7 @@
     "summary": "Chained equality denotes conjunction of adjacent equalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
       "representation": "Consecutive equalities are a conjunction of adjacent equalities. Lean represents the premises separately or with `And`; `calc` expresses an equality chain. The mathematical transitivity consequences are separately proved in `ChainedEqualityConsequences`."
     }
   },
@@ -216,7 +216,7 @@
     "summary": "Parentheses delimit the argument of successor and later operations.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
       "representation": "Parentheses delimit arguments and subexpressions in Lean syntax. Successor is a function application, with parentheses around compound arguments when needed. The associated mathematical congruence assertion is separately proved as `SuccessorRespectsEquality`."
     }
   },
@@ -269,7 +269,7 @@
     "summary": "Meaning of chained mixed strict and non-strict inequalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
       "representation": "Mixed comparison chains mean the conjunction of their adjacent comparisons. The Lean statements use separate hypotheses or conjunctions. The additional nonadjacent comparisons are proved in `ChainedInequalityConsequences`."
     }
   },
@@ -406,7 +406,7 @@
     "summary": "Operands of fraction addition are summands.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
       "representation": "Summands names the two operands of fraction addition (Definition 13). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -437,7 +437,7 @@
     "summary": "Operands of fraction multiplication are factors.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
       "representation": "Factors names the operands of fraction multiplication (Definition 15). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -723,7 +723,7 @@
     "summary": "The bound index in sums and products may be renamed.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
       "representation": "The bound index of a finite fold may be renamed. Lean functions bind their index explicitly, and alpha-renaming a bound variable does not change the function. This does not assert a permutation theorem; the actual reindexing theorem is Theorem 283."
     }
   },
@@ -831,7 +831,7 @@
     "summary": "Ellipsis notation for finite sums and products.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
       "representation": "The source ellipsis is an informal spelling of the finite sum or product over the specified interval. Lean uses Definitions 69 and 70, including their finite domains and nonempty-interval hypotheses, instead of introducing a parser for ellipses."
     }
   },
@@ -863,7 +863,7 @@
     "summary": "A string of additions is interpreted by left association.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
       "representation": "An unparenthesized string of additions is grouped to the left. The Lean fold recursion explicitly adds each next term to the previous partial sum. Associativity and index independence are mathematical results, already proved separately."
     }
   },
@@ -895,7 +895,7 @@
     "summary": "A string of multiplications is interpreted by repeated multiplication.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
       "representation": "A string of factors is evaluated by repeated multiplication, with grouping supplied by the finite-fold recursion. The source letters in the displayed long product are dummy operands, not new constants."
     }
   },
@@ -927,7 +927,7 @@
     "summary": "Mixed addition and subtraction notation.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
       "representation": "Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention."
     }
   },
@@ -2846,7 +2846,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
-      "sha256": "1892d56f88853996c25aa427999fe147215f4f4cb15ed599b81ab60bbf683d6b"
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
     }
   },
   {
@@ -3265,5 +3265,246 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean",
     "summary": "Multiplication Associativity Induction Set."
+  },
+  {
+    "id": "II.S3.supporting-result.P041L073O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 41,
+      "printed_page": "27",
+      "line_start": 73
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section3.unnumbered_supporting_result_p041_l073_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section3.ThreeFactorRearrangement",
+    "dependencies": [
+      "theorem-29",
+      "theorem-31"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean",
+    "summary": "Three Factor Rearrangement."
+  },
+  {
+    "id": "II.S4.definition.P048L062O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 48,
+      "printed_page": "34",
+      "line_start": 62
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section4.unnumbered_definition_p048_l062_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section4.FractionQuotientCandidate",
+    "dependencies": [
+      "definition-7",
+      "definition-6"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+    "summary": "Fraction Quotient Candidate."
+  },
+  {
+    "id": "II.S4.supporting-result.P048L066O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 48,
+      "printed_page": "34",
+      "line_start": 66
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section4.unnumbered_supporting_result_p048_l066_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section4.FractionQuotientCandidateSolvesMultiplication",
+    "dependencies": [
+      "II.S4.definition.P048L062O01",
+      "definition-15",
+      "definition-8"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean",
+    "summary": "Fraction Quotient Candidate Solves Multiplication."
+  },
+  {
+    "id": "II.S5.definition.P054L059O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 54,
+      "printed_page": "40",
+      "line_start": 59
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_definition_p054_l059_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.PositiveIntegerDomain",
+    "dependencies": [
+      "definition-25"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+    "summary": "Positive Integer Domain."
+  },
+  {
+    "id": "II.S5.definition.P055L052O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 55,
+      "printed_page": "41",
+      "line_start": 52
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_definition_p055_l052_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.IntegerInductionPullback",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerOfNatural"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+    "summary": "Integer Induction Pullback."
+  },
+  {
+    "id": "II.S5.supporting-result.P055L059O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 55,
+      "printed_page": "41",
+      "line_start": 59
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p055_l059_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section5.NaturalIntegerStructuralCorrespondence",
+    "dependencies": [
+      "theorem-111",
+      "theorem-112",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerToNatural_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.integerToNatural_ofNatural"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean",
+    "summary": "Natural Integer Structural Correspondence."
+  },
+  {
+    "id": "II.S5.convention.P049L009O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 49,
+      "printed_page": "35",
+      "line_start": 9
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [
+      "definition-16"
+    ],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
+    }
+  },
+  {
+    "id": "II.S5.convention.P055L064O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 55,
+      "printed_page": "41",
+      "line_start": 64
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [
+      "definition-26",
+      "II.S5.supporting-result.P055L059O01"
+    ],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
+    }
+  },
+  {
+    "id": "II.S5.convention.P056L047O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "II",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 56,
+      "printed_page": "42",
+      "line_start": 47
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [
+      "definition-27",
+      "II.S5.supporting-result.P056L041O01",
+      "II.S5.supporting-result.P056L047O01"
+    ],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.",
+      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
+    }
   }
 ]

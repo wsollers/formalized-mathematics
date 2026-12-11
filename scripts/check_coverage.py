@@ -190,6 +190,12 @@ def validate_manifest(manifest):
         for dep in helper.get("dependencies") or []:
             if dep not in ids:
                 errors.append(f"{helper['id']}: unknown dependency {dep}")
+    checked_names = {i["lean_declaration"] for i in items + helpers
+                     if i.get("status") in {"implemented", "verified"}}
+    for item in items:
+        for component in item.get("component_declarations", []):
+            if component not in checked_names:
+                errors.append(f"{item['id']}: component declaration is not registered for verification: {component}")
     if [p["pdf_page"] for p in manifest["pages"]] != list(range(1, 151)):
         errors.append("Page accounting is incomplete")
     return errors

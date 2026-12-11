@@ -69,3 +69,21 @@ Mixed addition/subtraction notation expands subtraction to addition of the negat
 SRC-000372, printed p. 1, PDF 15, Librarian line 13.
 
 Small italic letters denote positive natural numbers unless another domain is specified. Lean binds variables with explicit types; `Natural` excludes zero. Later chapters explicitly change the types of letters as Landau constructs further number systems.
+
+## II.S5.convention.P049L009O01
+
+SRC-000372, printed p. 35, PDF 49, Librarian line 9.
+
+Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.
+
+## II.S5.convention.P055L064O01
+
+SRC-000372, printed p. 41, PDF 55, Librarian line 64.
+
+From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.
+
+## II.S5.convention.P056L047O01
+
+SRC-000372, printed p. 42, PDF 56, Librarian line 47.
+
+The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.

@@ -71,4 +71,5 @@ Page-audit evidence is stored in `coverage/page_reviews.json`; regenerating the
 manifest checks its PDF identity, text hash, and source-item references. New items
 on a reviewed page require updating its audit. The checker rejects a bare
 `complete` page status without evidence, missing pages, and stale page hashes.
-The regression suite currently has 23 tests.
+The regression suite currently has 24 tests. Component declarations of compound source definitions
+must also be registered for compiler verification.

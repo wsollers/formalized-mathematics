@@ -74,6 +74,20 @@ theorem integerSuccessor_ofNatural (x : Natural) :
     integerSuccessor (integerOfNatural x) = integerOfNatural (ChapterI.successor x) := by
   rw [integerSuccessor, integerToNatural_ofNatural]
 
+namespace Section5
+
+/-- The set of all integers in Theorem 113, printed p. 40, PDF 54, line 59. -/
+def unnumbered_definition_p054_l059_o01 (X : Rational) : Prop := definition_25 X
+abbrev PositiveIntegerDomain := unnumbered_definition_p054_l059_o01
+
+/-- Pull back a set of integers to a set of naturals, PDF 55, line 52.
+The set of integers is arbitrary; this is the new set defined in the proof. -/
+def unnumbered_definition_p055_l052_o01 (P : Integer → Prop) (x : Natural) : Prop :=
+  P (integerOfNatural x)
+abbrev IntegerInductionPullback := unnumbered_definition_p055_l052_o01
+
+end Section5
+
 /-- Theorem 113 proves all five Peano properties for the integer subtype,
 with the one and successor explicitly specified by Landau. -/
 theorem theorem_113 :
@@ -92,8 +106,10 @@ theorem theorem_113 :
     have hn := ChapterI.axiom_4 (integerOfNatural_injective h)
     rw [← integerToNatural_spec I, ← integerToNatural_spec J, hn]
   · intro P base step I
-    have induction := ChapterI.axiom_5 (fun x => P (integerOfNatural x)) base
-      (fun x hx => by simpa only [integerSuccessor_ofNatural] using step (integerOfNatural x) hx)
+    have induction := ChapterI.axiom_5 (Section5.IntegerInductionPullback P) base
+      (fun x hx => by
+        change P (integerOfNatural (ChapterI.successor x))
+        simpa only [integerSuccessor_ofNatural] using step (integerOfNatural x) hx)
     rw [← integerToNatural_spec I]
     exact induction (integerToNatural I)
 abbrev PositiveIntegersSatisfyThePeanoAxioms := theorem_113
@@ -142,6 +158,27 @@ theorem theorem_115 (X Y : Rational) :
 abbrev RationalArchimedeanProperty := theorem_115
 
 namespace Section5
+
+/-- Structural content of the identification paragraph, printed p. 41,
+PDF 55, line 59. The inverse laws give a bijection, and the remaining clauses
+preserve and reflect comparisons and preserve both operations. This is what
+justifies transporting natural-number results to the integer domain. -/
+theorem unnumbered_supporting_result_p055_l059_o01 :
+    (∀ I, integerOfNatural (integerToNatural I) = I) ∧
+    (∀ x, integerToNatural (integerOfNatural x) = x) ∧
+    (∀ x y, (definition_18 (definition_26 x) (definition_26 y) ↔ x > y) ∧
+      (definition_26 x = definition_26 y ↔ x = y) ∧
+      (definition_19 (definition_26 x) (definition_26 y) ↔ x < y)) ∧
+    (∀ x y, definition_22 (definition_26 x) (definition_26 y) = definition_26 (x + y) ∧
+      definition_24 (definition_26 x) (definition_26 y) = definition_26 (x * y)) := by
+  refine ⟨integerToNatural_spec, integerToNatural_ofNatural, ?_, ?_⟩
+  · intro x y
+    simpa only [definition_26, rational_greater_iff, rational_eq_iff, rational_less_iff]
+      using theorem_111 x y
+  · intro x y
+    simpa only [definition_26, rational_add_ofFraction, rational_mul_ofFraction, rational_eq_iff]
+      using theorem_112 x y
+abbrev NaturalIntegerStructuralCorrespondence := unnumbered_supporting_result_p055_l059_o01
 
 /-- The uniqueness assertion following Definition 25 (PDF 54, line 22). -/
 theorem unnumbered_supporting_result_p054_l022_o01 (I : Integer) :

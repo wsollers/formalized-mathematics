@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 775,
-  "checked_constants_including_aliases": 1266,
+  "checked_declarations": 781,
+  "checked_constants_including_aliases": 1278,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -4284,6 +4284,46 @@
     "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationAssociativityInductionSet": [
       "propext"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section3.unnumbered_supporting_result_p041_l073_o01": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section3.ThreeFactorRearrangement": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section4.unnumbered_definition_p048_l062_o01": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section4.FractionQuotientCandidate": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section4.unnumbered_supporting_result_p048_l066_o01": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section4.FractionQuotientCandidateSolvesMultiplication": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_definition_p054_l059_o01": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.PositiveIntegerDomain": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_definition_p055_l052_o01": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.IntegerInductionPullback": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.unnumbered_supporting_result_p055_l059_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterII.Section5.NaturalIntegerStructuralCorrespondence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -5621,10 +5661,10 @@
     "Landau/FoundationsOfAnalysis/ChapterI/Order.lean": "f3bee773b0f6d792c2fd929b55e2176b27a361e021bc40ae1dc1d9e211def7bd",
     "Landau/FoundationsOfAnalysis/ChapterI/OrderMultiplicationProofObjects.lean": "283019b83ae6ee7733d62b8aecf4af25080c3ccd2b017b6af1934a4134534d81",
     "Landau/FoundationsOfAnalysis/ChapterI/Unnumbered.lean": "674c92e770c7ec8b018949a1cc283507ff0cb1e5236d58151841f1840c3541c4",
-    "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean": "edf176140d1dac0b624fed90f49cf4ec294576e96aa398fc4663b93026eaf719",
+    "Landau/FoundationsOfAnalysis/ChapterII/Addition.lean": "4d710bd29a2f36620fd217047286c1c96138bb029966cd9aa7d1cf981aa2eade",
     "Landau/FoundationsOfAnalysis/ChapterII/Fractions.lean": "6932f52682b529cb9de7faff6f88e939cf772fae5f3e5380974395640b146d52",
-    "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean": "bf0b4591e9f0f49a5b8d9f1e6d471ee493ae2429fe3a47bbe051ddcc8b52fbcf",
-    "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean": "37fda52f16e1def8cdf648982c24149f1c4ac8afafdaca732f260f97d263fa19",
+    "Landau/FoundationsOfAnalysis/ChapterII/Integers.lean": "d2c608bd12884aa54a28de7a5853645720a65742bc778cf30001f22742795072",
+    "Landau/FoundationsOfAnalysis/ChapterII/Multiplication.lean": "7c17db2933a3aa91aa44ce6c50506297d2f3385c355727a788d1ca6ad7df2be3",
     "Landau/FoundationsOfAnalysis/ChapterII/Order.lean": "b38b1b20f33b74fe8bd9faa978ac4a9b8a1d20b51caa66748bca2aad469fad57",
     "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean": "d93cbcd6d9a0bef7ab7fff48928a39f479cba934259007cd9e9e669d6674bf53",
     "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean": "e7cbd418fe09786a223932680d6ca71782d69594888dd2ac5144c068777c580b",
