@@ -7791,7 +7791,12 @@
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
-      "summary": "Multiplication by a nonzero complex number has a unique solution for every prescribed product."
+      "summary": "Multiplication by a nonzero complex number has a unique solution for every prescribed product.",
+      "component_declarations": [
+        "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_definition_p113_l046_o01",
+        "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_supporting_result_p111_l008_o01",
+        "Landau.FoundationsOfAnalysis.ChapterV.complex_inverse_exists"
+      ]
     },
     {
       "id": "definition-64",
@@ -7816,7 +7821,10 @@
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
-      "summary": "The quotient by a nonzero complex number is the unique solution of its multiplication equation."
+      "summary": "The quotient by a nonzero complex number is the unique solution of its multiplication equation.",
+      "component_declarations": [
+        "Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec"
+      ]
     },
     {
       "id": "theorem-230",
@@ -10375,7 +10383,7 @@
       "summary": "Chained equality denotes conjunction of adjacent equalities.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
         "representation": "Consecutive equalities are a conjunction of adjacent equalities. Lean represents the premises separately or with `And`; `calc` expresses an equality chain. The mathematical transitivity consequences are separately proved in `ChainedEqualityConsequences`."
       }
     },
@@ -10428,7 +10436,7 @@
       "summary": "Parentheses delimit the argument of successor and later operations.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
         "representation": "Parentheses delimit arguments and subexpressions in Lean syntax. Successor is a function application, with parentheses around compound arguments when needed. The associated mathematical congruence assertion is separately proved as `SuccessorRespectsEquality`."
       }
     },
@@ -10481,7 +10489,7 @@
       "summary": "Meaning of chained mixed strict and non-strict inequalities.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
         "representation": "Mixed comparison chains mean the conjunction of their adjacent comparisons. The Lean statements use separate hypotheses or conjunctions. The additional nonadjacent comparisons are proved in `ChainedInequalityConsequences`."
       }
     },
@@ -10618,7 +10626,7 @@
       "summary": "Operands of fraction addition are summands.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
         "representation": "Summands names the two operands of fraction addition (Definition 13). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
       }
     },
@@ -10649,7 +10657,7 @@
       "summary": "Operands of fraction multiplication are factors.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
         "representation": "Factors names the operands of fraction multiplication (Definition 15). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
       }
     },
@@ -10935,7 +10943,7 @@
       "summary": "The bound index in sums and products may be renamed.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
         "representation": "The bound index of a finite fold may be renamed. Lean functions bind their index explicitly, and alpha-renaming a bound variable does not change the function. This does not assert a permutation theorem; the actual reindexing theorem is Theorem 283."
       }
     },
@@ -11043,7 +11051,7 @@
       "summary": "Ellipsis notation for finite sums and products.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
         "representation": "The source ellipsis is an informal spelling of the finite sum or product over the specified interval. Lean uses Definitions 69 and 70, including their finite domains and nonempty-interval hypotheses, instead of introducing a parser for ellipses."
       }
     },
@@ -11075,7 +11083,7 @@
       "summary": "A string of additions is interpreted by left association.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
         "representation": "An unparenthesized string of additions is grouped to the left. The Lean fold recursion explicitly adds each next term to the previous partial sum. Associativity and index independence are mathematical results, already proved separately."
       }
     },
@@ -11107,7 +11115,7 @@
       "summary": "A string of multiplications is interpreted by repeated multiplication.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
         "representation": "A string of factors is evaluated by repeated multiplication, with grouping supplied by the finite-fold recursion. The source letters in the displayed long product are dummy operands, not new constants."
       }
     },
@@ -11139,7 +11147,7 @@
       "summary": "Mixed addition and subtraction notation.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
         "representation": "Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention."
       }
     },
@@ -13058,7 +13066,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
       }
     },
     {
@@ -13655,7 +13663,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
       }
     },
     {
@@ -13685,7 +13693,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
       }
     },
     {
@@ -13716,7 +13724,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
       }
     },
     {
@@ -14022,7 +14030,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "Small Greek letters denote cuts unless otherwise specified. Lean binds these variables with type `Cut`; later changes of domain use their corresponding explicit types.",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
       }
     },
     {
@@ -14230,7 +14238,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "A capital italic letter with an asterisk denotes the cut of positive rational numbers below that rational. Lean uses `definition_37 R : Cut`, so this notation changes the type from `Rational` to `Cut`.",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
       }
     },
     {
@@ -14626,7 +14634,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "Small italic letters with asterisks denote integral cuts. Lean uses the IntegralCut subtype and integralCutOfNatural embedding, retaining the distinction from positive integers.",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
       }
     },
     {
@@ -14657,7 +14665,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "Rational and integer names are transferred to their corresponding cuts. Lean retains the old types for membership in cuts and uses definition_41 explicitly. RationalCutStructuralCorrespondence supplies the bijection and preservation of comparison and arithmetic; Theorem 156 supplies the integral-cut Peano structure.",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
       }
     },
     {
@@ -14734,7 +14742,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "Capital Greek letters denote real numbers unless otherwise specified. Lean binds these variables with type RealNumber; small Greek letters continue to denote positive cuts when used as magnitudes.",
-        "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
       }
     },
     {
@@ -15058,6 +15066,119 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
       "summary": "Negating a reflected boundary gives a boundary of the original division."
+    },
+    {
+      "id": "V.S3.supporting-result.P111L008O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "V",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 111,
+        "printed_page": "97",
+        "line_start": 8
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_supporting_result_p111_l008_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section3.NonzeroComplexHasPositiveCoordinateSquareSum",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-45",
+        "definition-52",
+        "definition-55"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/MultiplicativeProofObjects.lean",
+      "summary": "A complex number is nonzero exactly when the sum of its real coordinate squares is positive."
+    },
+    {
+      "id": "V.S3.supporting-result.P112L048O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "V",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 112,
+        "printed_page": "98",
+        "line_start": 48
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_supporting_result_p112_l048_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleExpressionsAreCyclic",
+      "dependencies": [
+        "V.S3.definition.P112L011O01",
+        "V.S3.definition.P112L011O02",
+        "theorem-175",
+        "theorem-186",
+        "theorem-194",
+        "theorem-199"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/MultiplicativeProofObjects.lean",
+      "summary": "Three-term real sums and products are invariant under cyclic permutation."
+    },
+    {
+      "id": "V.S3.definition.P113L046O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "V",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 113,
+        "printed_page": "99",
+        "line_start": 46
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_definition_p113_l046_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section3.ComplexDivisionSquareDenominator",
+      "dependencies": [
+        "definition-52",
+        "definition-55"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/MultiplicativeProofObjects.lean",
+      "summary": "The named real denominator H is the sum of the squares of the two coordinates of the complex divisor."
+    },
+    {
+      "id": "V.S1.convention.P106L025O01",
+      "kind": "convention",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "V",
+      "section": 1,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 106,
+        "printed_page": "92",
+        "line_start": 25
+      },
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-59"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Small German letters denote complex numbers. The letters n and e are reserved for the complex zero and one introduced in Definitions 58 and 59. Lean uses ComplexNumber, definition_58, and definition_59 rather than relying on typography to distinguish these domains.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "representation": "Small German letters denote complex numbers. The letters n and e are reserved for the complex zero and one introduced in Definitions 58 and 59. Lean uses ComplexNumber, definition_58, and definition_59 rather than relying on typography to distinguish these domains.",
+        "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      }
     }
   ],
   "supporting_declarations": [
@@ -21441,85 +21562,286 @@
       "pdf_page": 106,
       "printed_page": "92",
       "librarian_text_sha256": "0c4f5eb0e5a01dfaf2edb4344e727e529da61ba96306caf53fe77c24021c5f7c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 106,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "0c4f5eb0e5a01dfaf2edb4344e727e529da61ba96306caf53fe77c24021c5f7c",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "V.S1.convention.P106L025O01",
+          "V.S1.supporting-result.P106L028O01",
+          "definition-57",
+          "definition-58",
+          "definition-59",
+          "theorem-206",
+          "theorem-207",
+          "theorem-208"
+        ],
+        "coverage_notes": "Definitions 57-59 and Theorems 206-208 reviewed. Pair equality and inequality are part of Definition 57, and the equality dichotomy is separately proved. The small-German-letter convention and reserved zero/one letters are documented."
+      }
     },
     {
       "pdf_page": 107,
       "printed_page": "93",
       "librarian_text_sha256": "4e4ed5d012776d4c401afbb4127951f8a3433b9924ce23cb6d5b96410eb3b082",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 107,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "4e4ed5d012776d4c401afbb4127951f8a3433b9924ce23cb6d5b96410eb3b082",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-60",
+          "theorem-209",
+          "theorem-210",
+          "theorem-211",
+          "theorem-212"
+        ],
+        "coverage_notes": "Definition 60 and Theorems 209-212 reviewed. Coordinate labels are bound variables in pair decompositions. The explicit subtraction solution is part of Theorem 212 and subsequently Definition 61."
+      }
     },
     {
       "pdf_page": 108,
       "printed_page": "94",
       "librarian_text_sha256": "14b9f9f92f058f782f3728123419f98950dffb1f0377bc472fc30a4b07d22a18",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 108,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "14b9f9f92f058f782f3728123419f98950dffb1f0377bc472fc30a4b07d22a18",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-61",
+          "definition-62",
+          "theorem-212",
+          "theorem-213",
+          "theorem-214",
+          "theorem-215",
+          "theorem-216",
+          "theorem-217"
+        ],
+        "coverage_notes": "Theorem 212 conclusion, Definitions 61-62 and Theorems 213-217 reviewed. Coordinate descriptions and verbal operation names belong to these numbered items; no additional object is introduced."
+      }
     },
     {
       "pdf_page": 109,
       "printed_page": "95",
       "librarian_text_sha256": "277844d457dd3a73e894ae1436b3d3197053d93018d9963e7cbeb06d5ec7b701",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 109,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "277844d457dd3a73e894ae1436b3d3197053d93018d9963e7cbeb06d5ec7b701",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-217",
+          "theorem-218",
+          "theorem-219"
+        ],
+        "coverage_notes": "Theorem 217 conclusion and Theorems 218-219 reviewed. All displayed identities are steps of the numbered proofs; no new definition or separate supporting assertion occurs."
+      }
     },
     {
       "pdf_page": 110,
       "printed_page": "96",
       "librarian_text_sha256": "8d45e8a5e6b922594881118500309d4d52038c77c10b69e06a5fa9879d2e72c8",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 110,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "8d45e8a5e6b922594881118500309d4d52038c77c10b69e06a5fa9879d2e72c8",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-63",
+          "theorem-220",
+          "theorem-221"
+        ],
+        "coverage_notes": "Definition 63 and Theorems 220-221 reviewed. Multiplication is the ordered real-pair formula. The no-zero-divisors proof continues on PDF 111."
+      }
     },
     {
       "pdf_page": 111,
       "printed_page": "97",
       "librarian_text_sha256": "20bad1fea4036cfd8d2e385b7fda6e321f8c3f3083898ece16f344b984a1f440",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 111,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "20bad1fea4036cfd8d2e385b7fda6e321f8c3f3083898ece16f344b984a1f440",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "V.S3.supporting-result.P111L008O01",
+          "theorem-221",
+          "theorem-222",
+          "theorem-223",
+          "theorem-224"
+        ],
+        "coverage_notes": "Theorem 221 conclusion and Theorems 222-224 reviewed. The equivalence between a nonzero complex number and a positive sum of coordinate squares is now a separate supporting result. The cancellation calculations are steps of Theorem 221."
+      }
     },
     {
       "pdf_page": 112,
       "printed_page": "98",
       "librarian_text_sha256": "b7742429cdac0878ee8962bc70b31379bef5782702b5c136f329c413b520800e",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 112,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "b7742429cdac0878ee8962bc70b31379bef5782702b5c136f329c413b520800e",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "V.S3.definition.P112L011O01",
+          "V.S3.definition.P112L011O02",
+          "V.S3.supporting-result.P112L016O01",
+          "V.S3.supporting-result.P112L048O01",
+          "theorem-225",
+          "theorem-226"
+        ],
+        "coverage_notes": "Theorems 225-226 reviewed. Both temporary triple-expression definitions and the association assertion were already inventoried. The general cyclic product and sum identities are now a separate proved record. Coordinate relettering introduces no new construction."
+      }
     },
     {
       "pdf_page": 113,
       "printed_page": "99",
       "librarian_text_sha256": "5b5d74d30205278f03d498761d46a35cf0dc4aef40d71f881cf28d519324eeef",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 113,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "5b5d74d30205278f03d498761d46a35cf0dc4aef40d71f881cf28d519324eeef",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "V.S3.definition.P113L046O01",
+          "V.S3.supporting-result.P111L008O01",
+          "theorem-226",
+          "theorem-227",
+          "theorem-228",
+          "theorem-229"
+        ],
+        "coverage_notes": "Theorem 226 conclusion and Theorems 227-229 reviewed. The named square-sum denominator H now has a source definition. Its positivity is linked to the preceding nonzero criterion. The inverse-product solution is the quotient subsequently named by Definition 64, with its inverse construction and solution specification registered."
+      }
     },
     {
       "pdf_page": 114,
       "printed_page": "100",
       "librarian_text_sha256": "2524c6d6425a5bcec39afafab65f39adf8f621900b480bdc5262961fb8de7d24",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 114,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "2524c6d6425a5bcec39afafab65f39adf8f621900b480bdc5262961fb8de7d24",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-64",
+          "theorem-229"
+        ],
+        "coverage_notes": "Theorem 229 conclusion and Definition 64 reviewed. The pair inverse product is the existing verified complex_inverse_exists construction, and division retains its nonzero-divisor condition."
+      }
     },
     {
       "pdf_page": 115,
       "printed_page": "101",
       "librarian_text_sha256": "69b58bff73af7a4cf8e0b00f9133901f075d4966b0962370c758ff871a1ba26b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 115,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "69b58bff73af7a4cf8e0b00f9133901f075d4966b0962370c758ff871a1ba26b",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-230",
+          "theorem-231",
+          "theorem-232",
+          "theorem-233",
+          "theorem-234",
+          "theorem-235",
+          "theorem-236",
+          "theorem-237",
+          "theorem-238",
+          "theorem-239"
+        ],
+        "coverage_notes": "Theorems 230-239 reviewed. These are subtraction identities in the unrestricted complex domain. Proof calculations introduce no auxiliary definitions."
+      }
     },
     {
       "pdf_page": 116,
       "printed_page": "102",
       "librarian_text_sha256": "ce42b8f5a66f1a56867e2e71e2ead410c96fbfc67b3cb8fe197189b93708f424",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 116,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "ce42b8f5a66f1a56867e2e71e2ead410c96fbfc67b3cb8fe197189b93708f424",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-240",
+          "theorem-241",
+          "theorem-242",
+          "theorem-243",
+          "theorem-244"
+        ],
+        "coverage_notes": "Theorems 240-244 reviewed. Each displayed division has the source nonzero hypotheses, including the nonzero numerator needed for the reciprocal quotient in Theorem 242. No additional unnumbered item occurs."
+      }
     },
     {
       "pdf_page": 117,
       "printed_page": "103",
       "librarian_text_sha256": "ad6c8f426a4b6cb536fe65139582b9ad51c375ab59a0818cccf4e9c7dc49ab6c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 117,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "ad6c8f426a4b6cb536fe65139582b9ad51c375ab59a0818cccf4e9c7dc49ab6c",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-244",
+          "theorem-245",
+          "theorem-246",
+          "theorem-247",
+          "theorem-248",
+          "theorem-249"
+        ],
+        "coverage_notes": "Theorem 244 conclusion and Theorems 245-249 reviewed. Quotient-product and quotient-of-quotients identities retain every required nonzero divisor. Theorem 249 continues on PDF 118."
+      }
     },
     {
       "pdf_page": 118,
       "printed_page": "104",
       "librarian_text_sha256": "5ba21f313414e10eb2c2c696bd027a748eff93d7b4a7941d1f151f273bb11865",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 118,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "5ba21f313414e10eb2c2c696bd027a748eff93d7b4a7941d1f151f273bb11865",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-249",
+          "theorem-250",
+          "theorem-251",
+          "theorem-252"
+        ],
+        "coverage_notes": "Theorem 249 conclusion and Theorems 250-252 reviewed. The cross-multiplication proof separates the zero numerator case; the theorem itself permits zero numerators and requires only nonzero denominators."
+      }
     },
     {
       "pdf_page": 119,
       "printed_page": "105",
       "librarian_text_sha256": "21d71df3e1079acb39a596fa8e89ce61cd44ee2556bb3e028bcc83a0161306e5",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 119,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "21d71df3e1079acb39a596fa8e89ce61cd44ee2556bb3e028bcc83a0161306e5",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-253",
+          "theorem-254",
+          "theorem-255",
+          "theorem-256"
+        ],
+        "coverage_notes": "Theorems 253-256 reviewed. Sum and difference quotient formulas retain the exact nonzero-denominator domains. No additional definition or separately stated supporting result occurs."
+      }
     },
     {
       "pdf_page": 120,

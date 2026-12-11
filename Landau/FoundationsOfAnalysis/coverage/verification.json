@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 829,
-  "checked_constants_including_aliases": 1374,
+  "checked_declarations": 832,
+  "checked_constants_including_aliases": 1380,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -4768,6 +4768,36 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_supporting_result_p111_l008_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.NonzeroComplexHasPositiveCoordinateSquareSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_supporting_result_p112_l048_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleExpressionsAreCyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_definition_p113_l046_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.ComplexDivisionSquareDenominator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -6151,11 +6181,12 @@
     "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean": "794cfc02fa691942ecb34a4c925ab02ed31988ca17a507ee072167ee059cf247",
     "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean": "c13ba1b3c0f1965d9e9f923f3ae75af855882c2d32f1243d851f16f824a87cbd",
     "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean": "cc4b85c24cf74fdaca3eec0b3bb89a272c0dbe8c74c8d66cb0592a077b9dda07",
+    "Landau/FoundationsOfAnalysis/ChapterV/MultiplicativeProofObjects.lean": "316b53357834249e247b93024bf0944d4bbcaa78ef3963eaebfa88f3d64a969b",
     "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean": "d3936576395c4c9f3dd0aa296d61962ce1fa9d0bc985578f97a16d57ec9f81cd",
     "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean": "032aa068943500d28d7870ba799e5e28534703ba531fb36ef25a43f8283674fa",
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean": "085ff251f3ea1c92a2f215fd106f247b11a651bf10a23c5d709bb8db84ebfd96",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "dbf103fe039d0e1834f907585ed3ba77cbacfb38f8ca81dbc1a312120135fd95"
+    "Landau.lean": "c6140d9d2b9e7151f64c6ea41d33c225c32cf7281d66db2669b097a245e31ad8"
   }
 }

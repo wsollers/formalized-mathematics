@@ -3922,7 +3922,12 @@
       "theorem-226"
     ],
     "summary": "Multiplication by a nonzero complex number has a unique solution for every prescribed product.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_definition_p113_l046_o01",
+      "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_supporting_result_p111_l008_o01",
+      "Landau.FoundationsOfAnalysis.ChapterV.complex_inverse_exists"
+    ]
   },
   "definition-64": {
     "source_review": "image-reviewed",
@@ -3934,7 +3939,10 @@
       "theorem-229"
     ],
     "summary": "The quotient by a nonzero complex number is the unique solution of its multiplication equation.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec"
+    ]
   },
   "theorem-230": {
     "source_review": "image-reviewed",

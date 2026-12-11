@@ -1317,5 +1317,206 @@
       "theorem-205"
     ],
     "coverage_notes": "Theorem 205 conclusion reviewed. Zero is the boundary in the two middle cases. The reflected partition, its validity, the negated boundary candidate, and transfer of both boundary conditions have separate records. This concludes Chapter IV."
+  },
+  {
+    "pdf_page": 106,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "0c4f5eb0e5a01dfaf2edb4344e727e529da61ba96306caf53fe77c24021c5f7c",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "V.S1.convention.P106L025O01",
+      "V.S1.supporting-result.P106L028O01",
+      "definition-57",
+      "definition-58",
+      "definition-59",
+      "theorem-206",
+      "theorem-207",
+      "theorem-208"
+    ],
+    "coverage_notes": "Definitions 57-59 and Theorems 206-208 reviewed. Pair equality and inequality are part of Definition 57, and the equality dichotomy is separately proved. The small-German-letter convention and reserved zero/one letters are documented."
+  },
+  {
+    "pdf_page": 107,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "4e4ed5d012776d4c401afbb4127951f8a3433b9924ce23cb6d5b96410eb3b082",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-60",
+      "theorem-209",
+      "theorem-210",
+      "theorem-211",
+      "theorem-212"
+    ],
+    "coverage_notes": "Definition 60 and Theorems 209-212 reviewed. Coordinate labels are bound variables in pair decompositions. The explicit subtraction solution is part of Theorem 212 and subsequently Definition 61."
+  },
+  {
+    "pdf_page": 108,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "14b9f9f92f058f782f3728123419f98950dffb1f0377bc472fc30a4b07d22a18",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-61",
+      "definition-62",
+      "theorem-212",
+      "theorem-213",
+      "theorem-214",
+      "theorem-215",
+      "theorem-216",
+      "theorem-217"
+    ],
+    "coverage_notes": "Theorem 212 conclusion, Definitions 61-62 and Theorems 213-217 reviewed. Coordinate descriptions and verbal operation names belong to these numbered items; no additional object is introduced."
+  },
+  {
+    "pdf_page": 109,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "277844d457dd3a73e894ae1436b3d3197053d93018d9963e7cbeb06d5ec7b701",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-217",
+      "theorem-218",
+      "theorem-219"
+    ],
+    "coverage_notes": "Theorem 217 conclusion and Theorems 218-219 reviewed. All displayed identities are steps of the numbered proofs; no new definition or separate supporting assertion occurs."
+  },
+  {
+    "pdf_page": 110,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "8d45e8a5e6b922594881118500309d4d52038c77c10b69e06a5fa9879d2e72c8",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-63",
+      "theorem-220",
+      "theorem-221"
+    ],
+    "coverage_notes": "Definition 63 and Theorems 220-221 reviewed. Multiplication is the ordered real-pair formula. The no-zero-divisors proof continues on PDF 111."
+  },
+  {
+    "pdf_page": 111,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "20bad1fea4036cfd8d2e385b7fda6e321f8c3f3083898ece16f344b984a1f440",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "V.S3.supporting-result.P111L008O01",
+      "theorem-221",
+      "theorem-222",
+      "theorem-223",
+      "theorem-224"
+    ],
+    "coverage_notes": "Theorem 221 conclusion and Theorems 222-224 reviewed. The equivalence between a nonzero complex number and a positive sum of coordinate squares is now a separate supporting result. The cancellation calculations are steps of Theorem 221."
+  },
+  {
+    "pdf_page": 112,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "b7742429cdac0878ee8962bc70b31379bef5782702b5c136f329c413b520800e",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "V.S3.definition.P112L011O01",
+      "V.S3.definition.P112L011O02",
+      "V.S3.supporting-result.P112L016O01",
+      "V.S3.supporting-result.P112L048O01",
+      "theorem-225",
+      "theorem-226"
+    ],
+    "coverage_notes": "Theorems 225-226 reviewed. Both temporary triple-expression definitions and the association assertion were already inventoried. The general cyclic product and sum identities are now a separate proved record. Coordinate relettering introduces no new construction."
+  },
+  {
+    "pdf_page": 113,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "5b5d74d30205278f03d498761d46a35cf0dc4aef40d71f881cf28d519324eeef",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "V.S3.definition.P113L046O01",
+      "V.S3.supporting-result.P111L008O01",
+      "theorem-226",
+      "theorem-227",
+      "theorem-228",
+      "theorem-229"
+    ],
+    "coverage_notes": "Theorem 226 conclusion and Theorems 227-229 reviewed. The named square-sum denominator H now has a source definition. Its positivity is linked to the preceding nonzero criterion. The inverse-product solution is the quotient subsequently named by Definition 64, with its inverse construction and solution specification registered."
+  },
+  {
+    "pdf_page": 114,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "2524c6d6425a5bcec39afafab65f39adf8f621900b480bdc5262961fb8de7d24",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-64",
+      "theorem-229"
+    ],
+    "coverage_notes": "Theorem 229 conclusion and Definition 64 reviewed. The pair inverse product is the existing verified complex_inverse_exists construction, and division retains its nonzero-divisor condition."
+  },
+  {
+    "pdf_page": 115,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "69b58bff73af7a4cf8e0b00f9133901f075d4966b0962370c758ff871a1ba26b",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-230",
+      "theorem-231",
+      "theorem-232",
+      "theorem-233",
+      "theorem-234",
+      "theorem-235",
+      "theorem-236",
+      "theorem-237",
+      "theorem-238",
+      "theorem-239"
+    ],
+    "coverage_notes": "Theorems 230-239 reviewed. These are subtraction identities in the unrestricted complex domain. Proof calculations introduce no auxiliary definitions."
+  },
+  {
+    "pdf_page": 116,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "ce42b8f5a66f1a56867e2e71e2ead410c96fbfc67b3cb8fe197189b93708f424",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-240",
+      "theorem-241",
+      "theorem-242",
+      "theorem-243",
+      "theorem-244"
+    ],
+    "coverage_notes": "Theorems 240-244 reviewed. Each displayed division has the source nonzero hypotheses, including the nonzero numerator needed for the reciprocal quotient in Theorem 242. No additional unnumbered item occurs."
+  },
+  {
+    "pdf_page": 117,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "ad6c8f426a4b6cb536fe65139582b9ad51c375ab59a0818cccf4e9c7dc49ab6c",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-244",
+      "theorem-245",
+      "theorem-246",
+      "theorem-247",
+      "theorem-248",
+      "theorem-249"
+    ],
+    "coverage_notes": "Theorem 244 conclusion and Theorems 245-249 reviewed. Quotient-product and quotient-of-quotients identities retain every required nonzero divisor. Theorem 249 continues on PDF 118."
+  },
+  {
+    "pdf_page": 118,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "5ba21f313414e10eb2c2c696bd027a748eff93d7b4a7941d1f151f273bb11865",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-249",
+      "theorem-250",
+      "theorem-251",
+      "theorem-252"
+    ],
+    "coverage_notes": "Theorem 249 conclusion and Theorems 250-252 reviewed. The cross-multiplication proof separates the zero numerator case; the theorem itself permits zero numerators and requires only nonzero denominators."
+  },
+  {
+    "pdf_page": 119,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "21d71df3e1079acb39a596fa8e89ce61cd44ee2556bb3e028bcc83a0161306e5",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-253",
+      "theorem-254",
+      "theorem-255",
+      "theorem-256"
+    ],
+    "coverage_notes": "Theorems 253-256 reviewed. Sum and difference quotient formulas retain the exact nonzero-denominator domains. No additional definition or separately stated supporting result occurs."
   }
 ]

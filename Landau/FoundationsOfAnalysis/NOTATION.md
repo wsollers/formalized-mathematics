@@ -117,3 +117,9 @@ Rational and integer names are transferred to their corresponding cuts. Lean ret
 SRC-000372, printed p. 69, PDF 83, Librarian line 29.
 
 Capital Greek letters denote real numbers unless otherwise specified. Lean binds these variables with type RealNumber; small Greek letters continue to denote positive cuts when used as magnitudes.
+
+## V.S1.convention.P106L025O01
+
+SRC-000372, printed p. 92, PDF 106, Librarian lines 25 and 59.
+
+Small German letters denote complex numbers. The letters n and e are reserved for the complex zero and one introduced in Definitions 58 and 59. Lean uses ComplexNumber, definition_58, and definition_59 rather than relying on typography to distinguish these domains.
