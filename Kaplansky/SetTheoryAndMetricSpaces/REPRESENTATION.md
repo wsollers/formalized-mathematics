@@ -307,8 +307,8 @@ provides a strictly larger real for every proposed upper bound.
 These are concrete real-number examples, not results conditional on an assumed
 linear order. Arbitrary real subsets inherit the order, so the subset result
 also covers rational and integral subsets without requiring nonemptiness.
-This increment does not construct embeddings of separate rational or integer
-carriers, or prove the remaining rational-interval example.
+The rational embedding and rational-interval example are developed below;
+no separate integer-carrier embedding is claimed here.
 The transitive axiom audit includes the imported construction; no new axioms
 or mathlib dependency are introduced.
 
@@ -332,3 +332,26 @@ a nonempty bounded collection uses the real supremum. Exercise 10 then
 supplies all infima and the lattice property. In particular, the empty set
 has supremum negative infinity and infimum positive infinity. No
 nonemptiness or boundedness assumption restricts the completeness theorem.
+
+## Bounded rational-interval counterexample
+
+`RationalInterval.lean` uses the Chapter II positive rational equivalence
+classes, embeds each as its rational cut in the positive real constructor,
+and proves that non-strict order is preserved and reflected. The interval
+carrier is a real subtype containing zero and exactly those positive rational
+images at most two. Thus the positive-only convention of Landau Chapter II
+does not accidentally remove Kaplansky's zero endpoint.
+
+The source subset contains zero and the positive members q with q*q < 2,
+using the constructed rational multiplication. The square-root-of-two cut
+has exactly those positive lower members. Its irrationality is proved for
+this particular cut, using the square identity, preservation of rational-cut
+multiplication, and the proved natural-number parity descent.
+
+An interval upper bound q is exactly an upper rational number of that cut.
+If it were a least interval upper bound, it would also be least among all
+upper rational numbers: those above two cannot be smaller than q. The cut
+would therefore equal the rational cut at q, contradicting irrationality.
+Zero cannot be an upper bound because the cut has a positive lower member.
+The final theorem includes the chain property, both endpoints, failure of
+a supremum for the precise source subset, and failure of completeness.

@@ -69,7 +69,7 @@ pages PDF 15-27 are fully audited; PDF 28 is audited through line 36.
 `opening_audit.json` and `section1_3_audit.json` record paragraph accounting and
 scope decisions. Definitions, defining properties, laws, examples, exercises
 and representation claims have source records. Inventory completion is distinct
-from proof completion: Section 1.3 has 67 verified entries among 70 inventoried.
+from proof completion: Section 1.3 has 68 verified entries among 70 inventoried.
 `exclusions.json` records reviewed duplicate candidates and nonmathematical
 prose, with reasons; excluded items cannot also have review overlays.
 
@@ -102,3 +102,10 @@ The extended-real definition and completeness claim on PDF 25 are implemented
 in `Section1_3/ExtendedReals.lean`. The real supremum bridge uses Landau
 Chapter IV theorem 205 (Dedekind partition boundary) and `real_order_dense`;
 all empty-set and unbounded-set cases are handled in the extended carrier.
+
+The rational-interval example was rechecked against PDF 25-26: the interval
+is inclusive, 0 <= x <= 2, and the subset is exactly x squared < 2.
+`Section1_3/RationalInterval.lean` implements it using the constructed
+Landau Chapter II rational classes and Chapter III square-root cut. The
+specific cut's irrationality is derived using `squareRootCut_square` and
+`nat_square_ne_twice_square`, rather than an existential irrational witness.

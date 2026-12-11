@@ -1524,7 +1524,7 @@
   },
   "1.3.example.P025L047O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The rational interval from zero to two has endpoints, but its elements with square less than two have no rational least upper bound.",
     "dependencies": [
@@ -1534,7 +1534,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.boundedRationalIntervalNotComplete",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BoundedRationalIntervalNotComplete",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean"
   },
   "1.3.example.P026L006O01": {
     "kind": "example",

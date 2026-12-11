@@ -1,1 +1,1 @@
-import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ExtendedReals
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RationalInterval

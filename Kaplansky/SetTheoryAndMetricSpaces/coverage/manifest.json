@@ -12938,7 +12938,7 @@
         "printed_page": "11",
         "line_start": 47
       },
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
       "summary": "The rational interval from zero to two has endpoints, but its elements with square less than two have no rational least upper bound.",
       "dependencies": [
@@ -12948,7 +12948,7 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.boundedRationalIntervalNotComplete",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BoundedRationalIntervalNotComplete",
-      "lean_file": null
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean"
     },
     {
       "id": "1.3.example.P026L006O01",
@@ -15109,6 +15109,159 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean",
       "status": "verified",
       "purpose": "Construct suprema for every extended-real subset, including empty and unbounded cases.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.rationalTwo",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rationalTwo",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "The positive rational class of the natural number two.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.sqrtTwoCut",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.sqrtTwoCut",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "The constructed Dedekind cut whose lower rationals have square less than two.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.sqrtTwoMembership",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.sqrtTwoMembership",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "Identify cut membership with the literal rational inequality q squared less than two.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.twoNotBelowSqrtTwo",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoNotBelowSqrtTwo",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "Verify that two is an upper number of the square-root-of-two cut by fraction arithmetic.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.sqrtTwoIsIrrational",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.sqrtTwoIsIrrational",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "Exclude a rational representative of the specific square-root-of-two cut using parity descent.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.positiveRationalReal",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.positiveRationalReal",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "Embed a positive rational class into the constructed signed real carrier via its rational cut.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.positiveRationalReal_le",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.positiveRationalReal_le",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "Prove that this embedding preserves and reflects non-strict rational order.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.rationalInterval",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rationalInterval",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "The actual rational interval from zero to two as a subtype of the constructed real carrier.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.rationalIntervalOrder",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rationalIntervalOrder",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "Restrict the real order to the rational interval.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.rationalIntervalZero",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rationalIntervalZero",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "The included zero endpoint, distinct from positive rational classes.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.rationalIntervalPoint",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rationalIntervalPoint",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "A positive rational at most two as an element of the interval.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.rationalIntervalTwo",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rationalIntervalTwo",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "The included upper endpoint two.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.rationalSquareBelowTwo",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rationalSquareBelowTwo",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "The source subset: zero and positive interval members with rational square less than two.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.rationalIntervalEndpoints",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rationalIntervalEndpoints",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "Prove that zero and two are the least and greatest interval elements.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.sqrtTwoMemberInInterval",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.sqrtTwoMemberInInterval",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "Every lower rational of the square-root-of-two cut belongs to the bounded interval.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.rationalIntervalUpperIff",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rationalIntervalUpperIff",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "Identify interval upper bounds of the source subset with upper numbers of the cut.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.rationalSquareBelowTwoHasNoSupremum",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rationalSquareBelowTwoHasNoSupremum",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RationalInterval.lean",
+      "status": "verified",
+      "purpose": "A proposed rational interval supremum would be a least upper rational of an irrational cut.",
       "dependencies": []
     }
   ],
