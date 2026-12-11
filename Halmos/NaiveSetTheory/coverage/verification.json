@@ -1,13 +1,96 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 0,
-  "checked_constants_including_aliases": 0,
-  "axiom_dependencies": {},
+  "checked_declarations": 15,
+  "checked_constants_including_aliases": 29,
+  "axiom_dependencies": {
+    "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.Extension": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.primitive_P010L010": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.Membership": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.definition_P011L024O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.ProperSubset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L025": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.SubsetIsTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L028": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.SubsetIsAntisymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L033": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.EqualityIffMutualInclusion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L043": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.MembershipIsNotTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
+    "Halmos.NaiveSetTheory.Section01.PureSets": [],
+    "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
+    "Halmos.NaiveSetTheory.Section01.Subset": [],
+    "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L022": [],
+    "Halmos.NaiveSetTheory.Section01.SubsetIsReflexive": [],
+    "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
+    "Halmos.NaiveSetTheory.Section01.SetEquality": [],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityIsReflexive": [],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L027": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityIsTransitive": [],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L031": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityIsSymmetric": []
+  },
   "lean_source_sha256": {
-    "Halmos/NaiveSetTheory.lean": "90eee47d15bea35ae6f2104c344dcff8cbe9c0a294a72342df22324794fddc5a",
+    "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
+    "Halmos/NaiveSetTheory.lean": "c06251cdbc29650f1e9537a6230576c68b6a5dc8a50cf1d03143ddd8e4526805",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
-  "scope": "Purge checkpoint: zero implemented items; retained source inventory.",
-  "manifest_sha256": "de7819b27989b54f66403d404794e8e8b03024d1d698c7a5d0b574264bc7454e"
+  "scope": "Ordinary Mathlib section 1: 14 source declarations, one bridge.",
+  "manifest_sha256": "e51b3b0f569e79bf0a23c4b09da7b5a3c5b94f792b93e2e9ef65373f8461c54e"
 }

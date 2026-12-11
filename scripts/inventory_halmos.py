@@ -119,8 +119,11 @@ def generate(source, reviews=None, additions=None, page_reviews=None, exclusions
         row.update(overlay)
     return {
         "schema_version": 2, "source_id": SOURCE_ID, "source_sha256": SOURCE_SHA,
-        "pdf_pages": 112, "full_source_inventory_complete": False,
-        "note": "Known named headings and heuristic prose candidates; not an exhaustive statement inventory.",
+        "pdf_pages": 112,
+        "full_source_inventory_complete": (
+            all(page_reviews.get(str(p)) == "complete" for p in range(1, 113))
+            and all(r["kind"] != "prose-candidate" and r["status"] != "located" for r in rows)),
+        "note": "Reviewed source inventory retained under Halmos/PROMPT.md; implementation status is separate.",
         "sections": [{"number": n, "pdf_page": p, "printed_page": printed_page(p)}
                      for n, p in enumerate(SECTION_STARTS, 1)],
         "items": rows, "supporting_declarations": [], "excluded_candidates": excluded,

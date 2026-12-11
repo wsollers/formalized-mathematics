@@ -1,12 +1,13 @@
 # Halmos: Naive Set Theory
 
-Purge checkpoint, 2026-12-10. The withdrawn first-order encoding was deleted
-under Halmos/PROMPT.md. Zero items are implemented or verified. The 858-item
-inventory, 112 page audits, 400 exclusions, and source corrections are retained.
+Mathlib formalization under Halmos/PROMPT.md. Purged the withdrawn encoding
+on 2026-12-10 (7c1c748). Mathlib v4.32.1 binaries are installed.
+Section 1 is complete: 14 ordinary source declarations and one strict-subset
+bridge; all compiler axiom checks pass. The book remains incomplete.
 
 | Section | Items | Verified | Cited from Mathlib | Proved here | Documented | Open |
 |---|---:|---:|---:|---:|---:|---:|
-| 01 | 14 | 0 | 0 | 0 | 0 | 14 |
+| 01 | 14 | 14 | 13 | 1 | 0 | 0 |
 | 02 | 13 | 0 | 0 | 0 | 0 | 13 |
 | 03 | 23 | 0 | 0 | 0 | 0 | 23 |
 | 04 | 33 | 0 | 0 | 0 | 0 | 33 |
@@ -32,5 +33,6 @@ inventory, 112 page audits, 400 exclusions, and source corrections are retained.
 | 24 | 39 | 0 | 0 | 0 | 0 | 39 |
 | 25 | 46 | 0 | 0 | 0 | 0 | 46 |
 
-Next: add the pinned Mathlib dependency, then formalize in book order using
-ordinary Lean statements. The book is not formalized.
+Validation: lake build Halmos, Halmos coverage/axiom audit, and checker tests.
+Next: section 2, retaining domain corrections and recording any statements
+that cannot be expressed under the mandated representation.

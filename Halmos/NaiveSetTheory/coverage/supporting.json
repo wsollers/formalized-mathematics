@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "bridge.ProperSubset",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge",
+    "readable_alias": null,
+    "purpose": "The source strict inclusion condition is equivalent to Mathlib strict subset.",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "status": "verified",
+    "dependencies": []
+  }
+]

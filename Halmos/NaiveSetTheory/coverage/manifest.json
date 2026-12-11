@@ -3,8 +3,8 @@
   "source_id": "SRC-000486",
   "source_sha256": "2104a182955cd30a1662346eb9d7e86c45199995d75fdd67a06242b8f37a7bbe",
   "pdf_pages": 112,
-  "full_source_inventory_complete": false,
-  "note": "Known named headings and heuristic prose candidates; not an exhaustive statement inventory.",
+  "full_source_inventory_complete": true,
+  "note": "Reviewed source inventory retained under Halmos/PROMPT.md; implementation status is separate.",
   "sections": [
     {
       "number": 1,
@@ -149,10 +149,13 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012",
       "readable_alias": "Halmos.NaiveSetTheory.Section01.PureSets",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "text-reviewed",
-      "lean_file": null,
-      "summary": "Sets are primitive objects; all members in the theory are sets. Collection is a synonym, and physical-object examples are illustrative only."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Sets are primitive objects; all members in the theory are sets. Collection is a synonym, and physical-object examples are illustrative only.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet",
+      "representation_note": "Uses Mathlib ZFSet for untyped sets and membership."
     },
     {
       "id": "S01.axiom.P010L035",
@@ -173,10 +176,13 @@
         "S01.primitive.P010L010",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Two sets are equal exactly when their members coincide."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Two sets are equal exactly when their members coincide.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.ext",
+      "representation_note": "Uses Mathlib ZFSet for untyped sets and membership."
     },
     {
       "id": "S01.prose-candidate.P011L014",
@@ -196,10 +202,13 @@
       "dependencies": [
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Inclusion means that every member of the first set belongs to the second."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Inclusion means that every member of the first set belongs to the second.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Subset",
+      "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
     },
     {
       "id": "S01.prose-candidate.P011L022",
@@ -219,10 +228,13 @@
       "dependencies": [
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set is included in itself."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Every set is included in itself.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Subset.refl",
+      "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
     },
     {
       "id": "S02.prose-candidate.P013L010",
@@ -6104,10 +6116,13 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section01.primitive_P010L010",
       "readable_alias": "Halmos.NaiveSetTheory.Section01.Membership",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Membership is the primitive binary relation on sets; elements are themselves sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Membership is the primitive binary relation on sets; elements are themselves sets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Membership.mem",
+      "representation_note": "Uses Mathlib ZFSet for untyped sets and membership."
     },
     {
       "id": "S01.notation.P010L026",
@@ -6125,10 +6140,13 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section01.notation_P010L026",
       "readable_alias": "Halmos.NaiveSetTheory.Section01.SetEquality",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Set equality and inequality use ordinary logical equality and its negation."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Set equality and inequality use ordinary logical equality and its negation.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Eq",
+      "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
     },
     {
       "id": "S01.theorem.P011L024",
@@ -6148,10 +6166,13 @@
       "dependencies": [
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set is equal to itself."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Every set is equal to itself.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Eq.refl",
+      "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
     },
     {
       "id": "S01.definition.P011L024O02",
@@ -6172,10 +6193,13 @@
         "S01.prose-candidate.P011L014",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Proper inclusion is inclusion together with inequality."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Proper inclusion is inclusion together with inequality.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "LT.lt",
+      "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
     },
     {
       "id": "S01.theorem.P011L025",
@@ -6195,10 +6219,13 @@
       "dependencies": [
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Inclusion of A in B and B in C implies inclusion of A in C."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Inclusion of A in B and B in C implies inclusion of A in C.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Subset.trans",
+      "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
     },
     {
       "id": "S01.theorem.P011L027",
@@ -6218,10 +6245,13 @@
       "dependencies": [
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Equality is transitive."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Equality is transitive.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Eq.trans",
+      "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
     },
     {
       "id": "S01.theorem.P011L028",
@@ -6242,10 +6272,13 @@
         "S01.prose-candidate.P011L014",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Mutual inclusion implies equality."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Mutual inclusion implies equality.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Subset.antisymm",
+      "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
     },
     {
       "id": "S01.theorem.P011L031",
@@ -6265,10 +6298,13 @@
       "dependencies": [
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Equality is symmetric."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Equality is symmetric.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Eq.symm",
+      "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
     },
     {
       "id": "S01.theorem.P011L033",
@@ -6290,10 +6326,13 @@
         "S01.theorem.P011L028",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Equality is equivalent to inclusion in both directions."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Equality is equivalent to inclusion in both directions.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Subset.antisymm_iff",
+      "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
     },
     {
       "id": "S02.theorem.P014L019",
@@ -6501,10 +6540,12 @@
         "S03.prose-candidate.P016L018",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "There exist pure sets a,b,c with a in b and b in c but a not in c; inclusion and membership are distinct relations."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "There exist pure sets a,b,c with a in b and b in c but a not in c; inclusion and membership are distinct relations.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib ZFSet for untyped sets and membership."
     },
     {
       "id": "S02.definition.P013L019",
@@ -21642,7 +21683,17 @@
       "summary": "GCH is the sentence schema/class-level assertion that for each ordinal alpha, aleph_(alpha+1)=2^(aleph_alpha). Register as a conjecture proposition, not an axiom or proved theorem."
     }
   ],
-  "supporting_declarations": [],
+  "supporting_declarations": [
+    {
+      "id": "bridge.ProperSubset",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge",
+      "readable_alias": null,
+      "purpose": "The source strict inclusion condition is equivalent to Mathlib strict subset.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    }
+  ],
   "excluded_candidates": [
     {
       "id": "S01.prose-candidate.P009L013",

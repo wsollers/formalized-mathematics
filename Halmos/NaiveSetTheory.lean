@@ -1,1 +1,3 @@
-/-! Halmos source inventory. Formalization follows Halmos/PROMPT.md. -/
+import Halmos.NaiveSetTheory.Section01.Basic
+
+/-! Ordinary Mathlib formalization following Halmos/PROMPT.md. -/

@@ -4,18 +4,24 @@
     "readable_alias": "Halmos.NaiveSetTheory.Section01.Membership",
     "summary": "Membership is the primitive binary relation on sets; elements are themselves sets.",
     "dependencies": [],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Membership.mem",
+    "representation_note": "Uses Mathlib ZFSet for untyped sets and membership."
   },
   "S01.notation.P010L026": {
     "kind": "notation",
     "readable_alias": "Halmos.NaiveSetTheory.Section01.SetEquality",
     "summary": "Set equality and inequality use ordinary logical equality and its negation.",
     "dependencies": [],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Eq",
+    "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
   },
   "S01.axiom.P010L035": {
     "kind": "axiom",
@@ -25,9 +31,12 @@
       "S01.primitive.P010L010",
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.ext",
+    "representation_note": "Uses Mathlib ZFSet for untyped sets and membership."
   },
   "S01.prose-candidate.P011L014": {
     "kind": "definition",
@@ -36,9 +45,12 @@
     "dependencies": [
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Subset",
+    "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
   },
   "S01.prose-candidate.P011L022": {
     "kind": "theorem",
@@ -47,9 +59,12 @@
     "dependencies": [
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Subset.refl",
+    "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
   },
   "S01.theorem.P011L024": {
     "kind": "theorem",
@@ -58,9 +73,12 @@
     "dependencies": [
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Eq.refl",
+    "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
   },
   "S01.theorem.P011L025": {
     "kind": "theorem",
@@ -69,9 +87,12 @@
     "dependencies": [
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Subset.trans",
+    "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
   },
   "S01.theorem.P011L027": {
     "kind": "theorem",
@@ -80,9 +101,12 @@
     "dependencies": [
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Eq.trans",
+    "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
   },
   "S01.theorem.P011L028": {
     "kind": "theorem",
@@ -92,9 +116,12 @@
       "S01.prose-candidate.P011L014",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Subset.antisymm",
+    "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
   },
   "S01.theorem.P011L031": {
     "kind": "theorem",
@@ -103,9 +130,12 @@
     "dependencies": [
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Eq.symm",
+    "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
   },
   "S01.theorem.P011L033": {
     "kind": "theorem",
@@ -116,9 +146,12 @@
       "S01.theorem.P011L028",
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Subset.antisymm_iff",
+    "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
   },
   "S02.axiom.P014L013": {
     "kind": "axiom",
@@ -346,9 +379,12 @@
     "readable_alias": "Halmos.NaiveSetTheory.Section01.PureSets",
     "summary": "Sets are primitive objects; all members in the theory are sets. Collection is a synonym, and physical-object examples are illustrative only.",
     "dependencies": [],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "text-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet",
+    "representation_note": "Uses Mathlib ZFSet for untyped sets and membership."
   },
   "S01.theorem.P011L043": {
     "kind": "theorem",
@@ -358,9 +394,11 @@
       "S03.prose-candidate.P016L018",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib ZFSet for untyped sets and membership."
   },
   "S02.prose-candidate.P013L010": {
     "kind": "definition",
@@ -11200,7 +11238,10 @@
     "lean_file": null
   },
   "S01.definition.P011L024O02": {
-    "status": "inventoried",
-    "lean_file": null
+    "status": "verified",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "LT.lt",
+    "representation_note": "Uses Mathlib typed sets and ordinary Lean equality."
   }
 }
