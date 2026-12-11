@@ -1,0 +1,34 @@
+{
+  "section": "A1",
+  "source_span": {
+    "start": [
+      131,
+      1
+    ],
+    "end": [
+      135,
+      10
+    ]
+  },
+  "review": "complete",
+  "evidence": "PDF images 131–135 inspected alongside cached text. Appendix 2 starts on PDF 136 and is not included.",
+  "paragraph_accounting": {
+    "131:7-132:7": "Normed-group and real-normed-space definitions, norm postulates and scalar law retained. The integers are not a real vector space. The functional-analysis label and pointer to Appendix 2 are context.",
+    "132:9-26": "Unnumbered norm-induced metric theorem retained; continuation candidate excluded.",
+    "132:27-133:10": "All three finite norms, l1 membership/norm/addition, and bounded-sequence example retained; (27),(28) are proof-local finite-sum estimates.",
+    "133:11-134:7": "l2 membership/norm, Hilbert-space structural claim, finite inner product and Cauchy-Schwarz, finite and infinite triangle inequalities, and absolute convergence/infinite Cauchy-Schwarz retained. (29),(31) are proof-local estimates.",
+    "134:8-14": "All three continuous-function norms retained as separate examples. The source gives no proof here.",
+    "134:15-26": "Prime-adic norm retains the printed base 2, plus ultrametricity and the unequal-valuation equality remark.",
+    "134:27-38": "General bounded-function norm, its finite/countable specializations, and arbitrary metric-valued bounded-function metric retained.",
+    "134:39-135:10": "Shortest-arc circle and antipodal quotient retained. Higher-dimensional geometry and the explicitly unspecified hyperbolic metric are contextual extensions, not theorem statements."
+  },
+  "domain_decisions": [
+    "Use Mathlib normed groups/spaces, lp, PiLp, EuclideanSpace, Lp, bounded continuous functions on discrete domains, and AddCircle.",
+    "Finite products allow dimension zero, with empty supremum equal to zero.",
+    "The function domain may be empty; all norms and supremum distances are zero there.",
+    "Integral norms use the usual volume measure on the closed unit interval; full support makes the continuous-to-Lp map injective.",
+    "The base in Example 10 is exactly 2 for every prime p. Its completion is the p-adic integers with the corresponding normalization; the full p-adic field is not the completion of Z.",
+    "Bounded signed partial sums in (31) alone do not imply convergence; prove absolute summability before passing to the infinite Cauchy-Schwarz inequality.",
+    "The arc circle is not the chord metric inherited from the plane. Use period 2*pi and preserve the displayed piecewise formula."
+  ]
+}

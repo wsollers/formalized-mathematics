@@ -289,5 +289,31 @@
     "review": "PDF image 126 inspected.",
     "problem": "The printed length upper bounds allow singleton moves. A player whose target is the meagre singleton {x} can choose [x,x] first and force x as the outcome, contradicting the informal exercise.",
     "resolution": "Require every legal interval to have strictly positive length. Formalize the response rule avoiding successive nowhere dense pieces and its winning guarantee for shrinking nested play."
+  },
+  {
+    "id": "appendix1-normalizations",
+    "status": "resolved",
+    "affected_items": [
+      "A1.example.P134L015O01",
+      "A1.theorem.P134L003O01",
+      "5.1.prose-candidate.P106L039"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 134,
+        "line_start": 3
+      },
+      {
+        "pdf_page": 134,
+        "line_start": 15
+      },
+      {
+        "pdf_page": 106,
+        "line_start": 39
+      }
+    ],
+    "review": "PDF images 131–135 inspected, with earlier audited completion discussion revisited.",
+    "problem": "Example 10 uses base 2 rather than the standard p-adic norm base p, and starts from integers, so its completion is not the full p-adic field. Bounded signed partial sums in the infinite Cauchy-Schwarz passage do not by themselves imply convergence.",
+    "resolution": "Retain the base-2 norm and identify the completion with p-adic integers under the matching normalization. Prove absolute summability in the infinite inner-product argument. The previously inventoried completion discussion remains unverified until its proofs are completed."
   }
 ]

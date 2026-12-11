@@ -102,3 +102,6 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CategoryExamples
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CantorCategory
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.MazurGame
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CategoryExercises
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.NormedGroups
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.LpExamples
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.BoundedFunctions

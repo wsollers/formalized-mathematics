@@ -276,3 +276,11 @@ The ODE theorem concerns solutions staying inside the specified rectangle. Endpo
 PDF images 125–128 were inspected, including the blank page 128. Theorem 79 requires a nonempty complete space and asserts that its whole space is not meagre. Ball criteria use strictly positive radii. Isolation means isolation in the ambient space. The rational and convergent-sequence examples are interpreted in the relative topology of [0,1].
 
 Mazur's game as printed permits degenerate intervals: the first player with target {x} can choose [x,x], after which every legal nested interval and the outcome equal x. This refutes the stated meagre-target strategy claim. The corrected game requires every move to have positive length, as well as the printed upper length bound. Its response strategy avoids successive nowhere dense pieces, and nested intervals of shrinking length still determine a unique point.
+
+## Appendix 1: norms, completions and arc distance
+
+PDF images 131–135 were inspected. All finite-dimensional examples permit dimension zero, and all bounded-function examples permit an empty domain; the relevant supremum is then zero. Integral norms on continuous functions use volume on [0,1], whose full support ensures injectivity into Lp.
+
+Example 10 explicitly uses 2^(-v_p(a)) for every prime p, not the conventional p^(-v_p(a)). This normalization must be preserved. Since the starting set is Z, its completion is the p-adic integers with the corresponding normalization, not the full p-adic field. The Section 5.1 completion discussion is retained for proof here.
+
+The passage from (31) to an infinite inner product needs absolute summability: bounded signed partial sums alone need not converge. The formal statement includes absolute summability. Example 13 uses shortest-arc distance, represented by AddCircle of period 2*pi, rather than the Euclidean chord metric. Its antipodal quotient has period pi.
