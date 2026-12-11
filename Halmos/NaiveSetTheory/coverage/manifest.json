@@ -5331,10 +5331,12 @@
         "S21.theorem.P090L034",
         "S21.definition.P090L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The product order is the well ordered sum of the tagged copies A times {b}, indexed by B. This proves well ordering including empty factors and fixes factor orientation."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "The product order is the well ordered sum of the tagged copies A times {b}, indexed by B. This proves well ordering including empty factors and fixes factor orientation.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly."
     },
     {
       "id": "S21.prose-candidate.P091L042",
@@ -5356,10 +5358,13 @@
         "S21.definition.P091L037",
         "S21.prose-candidate.P091L036"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta, alpha*beta is the order type of the ordinal product of representatives A,B of those types: beta-many copies of alpha."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "For ordinals alpha,beta, alpha*beta is the order type of the ordinal product of representatives A,B of those types: beta-many copies of alpha.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "HMul.hMul"
     },
     {
       "id": "S21.prose-candidate.P091L043",
@@ -5381,10 +5386,12 @@
         "S18.prose-candidate.P079L041",
         "S20.prose-candidate.P086L019"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Ordinal multiplication does not depend on the representatives A,B, by coordinatewise similarity. The ordinals themselves can serve as representatives."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "Ordinal multiplication does not depend on the representatives A,B, by coordinatewise similarity. The ordinals themselves can serve as representatives.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly."
     },
     {
       "id": "S21.prose-candidate.P092L042",
@@ -5411,10 +5418,13 @@
         "S08.definition.P040L044",
         "S08.definition.P040L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Define alpha^beta by coherent transfinite recursion: alpha^0=1, alpha^(beta+1)=alpha^beta*alpha; for nonzero alpha and limit lambda use sup of alpha^gamma for gamma<lambda. For zero base set 0^beta=0 when beta>0 and 0^0=1. The separate zero-base clause repairs the source sketch's limit ambiguity."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "Define alpha^beta by coherent transfinite recursion: alpha^0=1, alpha^(beta+1)=alpha^beta*alpha; for nonzero alpha and limit lambda use sup of alpha^gamma for gamma<lambda. For zero base set 0^beta=0 when beta>0 and 0^0=1. The separate zero-base clause repairs the source sketch's limit ambiguity.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "HPow.hPow"
     },
     {
       "id": "S21.prose-candidate.P092L043",
@@ -5437,10 +5447,12 @@
         "S17.theorem.P074L029",
         "S20.theorem.P088L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For each ordinal base and each ordinal initial exponent domain, there is a unique coherent sequence satisfying the power equations. Prove by induction on histories, collecting earlier histories with substitution at limits. Do not instantiate the fixed-codomain recursion theorem with a nonexistent set of all ordinals."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "For each ordinal base and each ordinal initial exponent domain, there is a unique coherent sequence satisfying the power equations. Prove by induction on histories, collecting earlier histories with substitution at limits. Do not instantiate the fixed-codomain recursion theorem with a nonexistent set of all ordinals.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly."
     },
     {
       "id": "S21.prose-candidate.P092L044",
@@ -5461,10 +5473,13 @@
         "S21.prose-candidate.P092L042",
         "S21.prose-candidate.P092L043"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every ordinal alpha, alpha^0=1, including 0^0=1."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "For every ordinal alpha, alpha^0=1, including 0^0=1.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "Ordinal.opow_zero"
     },
     {
       "id": "S22.prose-candidate.P095L038",
@@ -19742,10 +19757,13 @@
         "S06.prose-candidate.P032L012",
         "S14.prose-candidate.P063L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The ordinal product of well ordered A and B is A times B with reverse lexicographic order: compare the B-coordinate first, then the A-coordinate."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "The ordinal product of well ordered A and B is A times B with reverse lexicographic order: compare the B-coordinate first, then the A-coordinate.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "InvImage, Prod.Lex"
     },
     {
       "id": "S21.theorem.P092L013",
@@ -19767,10 +19785,13 @@
         "S06.theorem.P033L042",
         "S08.definition.P040L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every ordinal alpha, alpha*0=0."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "For every ordinal alpha, alpha*0=0.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "mul_zero"
     },
     {
       "id": "S21.theorem.P092L014",
@@ -19792,10 +19813,13 @@
         "S06.theorem.P033L042",
         "S08.definition.P040L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every ordinal alpha, 0*alpha=0."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "For every ordinal alpha, 0*alpha=0.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "zero_mul"
     },
     {
       "id": "S21.theorem.P092L015",
@@ -19817,10 +19841,13 @@
         "S08.definition.P040L044",
         "S18.prose-candidate.P079L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every ordinal alpha, alpha*1=alpha."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "For every ordinal alpha, alpha*1=alpha.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "mul_one"
     },
     {
       "id": "S21.theorem.P092L016",
@@ -19842,10 +19869,13 @@
         "S08.definition.P040L044",
         "S18.prose-candidate.P079L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every ordinal alpha, 1*alpha=alpha."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "For every ordinal alpha, 1*alpha=alpha.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "one_mul"
     },
     {
       "id": "S21.theorem.P092L019",
@@ -19867,10 +19897,13 @@
         "S21.prose-candidate.P091L043",
         "S18.prose-candidate.P079L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta,gamma, alpha*(beta*gamma)=(alpha*beta)*gamma."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "For ordinals alpha,beta,gamma, alpha*(beta*gamma)=(alpha*beta)*gamma.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "mul_assoc"
     },
     {
       "id": "S21.theorem.P092L024",
@@ -19892,10 +19925,13 @@
         "S21.prose-candidate.P090L039",
         "S21.prose-candidate.P091L036"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta,gamma, alpha*(beta+gamma)=alpha*beta+alpha*gamma."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "For ordinals alpha,beta,gamma, alpha*(beta+gamma)=alpha*beta+alpha*gamma.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "mul_add"
     },
     {
       "id": "S21.theorem.P092L026",
@@ -19918,10 +19954,13 @@
         "S21.theorem.P092L013",
         "S21.theorem.P092L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "An ordinal product is zero iff at least one factor is zero."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "An ordinal product is zero iff at least one factor is zero.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "mul_eq_zero"
     },
     {
       "id": "S21.notation.P092L028",
@@ -19942,10 +19981,13 @@
         "S21.prose-candidate.P090L039",
         "S21.prose-candidate.P091L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Multiplication binds more tightly than addition; alpha*beta+alpha*gamma means (alpha*beta)+(alpha*gamma)."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "Multiplication binds more tightly than addition; alpha*beta+alpha*gamma means (alpha*beta)+(alpha*gamma).",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "HAdd.hAdd, HMul.hMul"
     },
     {
       "id": "S21.theorem.P092L034",
@@ -19968,10 +20010,13 @@
         "S08.definition.P040L046",
         "S21.prose-candidate.P091L036"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The ordinal product 2*Omega equals Omega, viewed as the sequence of consecutive two-element blocks."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "The ordinal product 2*Omega equals Omega, viewed as the sequence of consecutive two-element blocks.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "Ordinal.natCast_mul_omega0"
     },
     {
       "id": "S21.theorem.P092L035",
@@ -19995,10 +20040,12 @@
         "S19.prose-candidate.P084L014",
         "S19.exercise.P084L016"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega*2 is Omega+Omega and is strictly greater than Omega; identify it with the earlier OmegaTwice construction."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "Omega*2 is Omega+Omega and is strictly greater than Omega; identify it with the earlier OmegaTwice construction.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly."
     },
     {
       "id": "S21.theorem.P092L033",
@@ -20019,10 +20066,12 @@
         "S21.theorem.P092L034",
         "S21.theorem.P092L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The examples 2*Omega=Omega and Omega*2>Omega witness failure of ordinal multiplication commutativity."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "The examples 2*Omega=Omega and Omega*2>Omega witness failure of ordinal multiplication commutativity.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly."
     },
     {
       "id": "S21.theorem.P092L035O02",
@@ -20046,10 +20095,12 @@
         "S21.prose-candidate.P090L039",
         "S21.prose-candidate.P091L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Right distributivity fails: (1+1)*Omega=Omega, but 1*Omega+1*Omega=Omega*2>Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "summary": "Right distributivity fails: (1+1)*Omega=Omega, but 1*Omega+1*Omega=Omega*2>Omega.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly."
     },
     {
       "id": "S21.theorem.P092L044O02",
@@ -20071,10 +20122,13 @@
         "S21.prose-candidate.P092L043",
         "S21.prose-candidate.P091L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta, alpha^(beta+1)=alpha^beta*alpha."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "For ordinals alpha,beta, alpha^(beta+1)=alpha^beta*alpha.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "Ordinal.opow_add_one"
     },
     {
       "id": "S21.theorem.P092L045",
@@ -20097,10 +20151,13 @@
         "S20.prose-candidate.P087L037",
         "S20.theorem.P088L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For nonzero ordinal alpha and a source-limit ordinal lambda, alpha^lambda is the supremum of alpha^gamma for gamma<lambda. The nonzero-base condition is necessary for this exact formula including exponent zero."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "For nonzero ordinal alpha and a source-limit ordinal lambda, alpha^lambda is the supremum of alpha^gamma for gamma<lambda. The nonzero-base condition is necessary for this exact formula including exponent zero.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "Ordinal.opow_limit"
     },
     {
       "id": "S21.theorem.P092L047",
@@ -20122,10 +20179,13 @@
         "S21.prose-candidate.P092L043",
         "S20.definition.P087L017"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinal alpha>=1, 0^alpha=0; retain the positive-exponent condition."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "For ordinal alpha>=1, 0^alpha=0; retain the positive-exponent condition.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "Ordinal.zero_opow"
     },
     {
       "id": "S21.theorem.P092L048",
@@ -20148,10 +20208,13 @@
         "S17.theorem.P074L029",
         "S21.theorem.P092L015"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every ordinal gamma, 1^gamma=1."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "For every ordinal gamma, 1^gamma=1.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "Ordinal.one_opow"
     },
     {
       "id": "S21.theorem.P092L052",
@@ -20175,10 +20238,13 @@
         "S17.theorem.P074L029",
         "S21.prose-candidate.P092L043"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta,gamma, alpha^(beta+gamma)=alpha^beta*alpha^gamma, with all zero cases governed by the stated conventions."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "For ordinals alpha,beta,gamma, alpha^(beta+gamma)=alpha^beta*alpha^gamma, with all zero cases governed by the stated conventions.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "Ordinal.opow_add"
     },
     {
       "id": "S21.theorem.P092L054",
@@ -20201,10 +20267,13 @@
         "S17.theorem.P074L029",
         "S21.prose-candidate.P092L043"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta,gamma, alpha^(beta*gamma)=(alpha^beta)^gamma. Preserve multiplication order in the exponent."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "For ordinals alpha,beta,gamma, alpha^(beta*gamma)=(alpha^beta)^gamma. Preserve multiplication order in the exponent.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "Ordinal.opow_mul"
     },
     {
       "id": "S21.theorem.P093L008",
@@ -20227,10 +20296,13 @@
         "S19.prose-candidate.P083L033",
         "S20.theorem.P088L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The ordinal powers 2^Omega and 4^Omega both equal Omega. The finite natural powers form unbounded sequences below Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "The ordinal powers 2^Omega and 4^Omega both equal Omega. The finite natural powers form unbounded sequences below Omega.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "Ordinal.natCast_opow_omega0"
     },
     {
       "id": "S21.theorem.P093L008O02",
@@ -20254,10 +20326,12 @@
         "S21.prose-candidate.P091L021",
         "S21.theorem.P092L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "In general (alpha*beta)^gamma differs from alpha^gamma*beta^gamma: (2*2)^Omega=Omega while 2^Omega*2^Omega=Omega^2>Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "In general (alpha*beta)^gamma differs from alpha^gamma*beta^gamma: (2*2)^Omega=Omega while 2^Omega*2^Omega=Omega^2>Omega.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly."
     },
     {
       "id": "S21.notation.P093L012",
@@ -20279,10 +20353,13 @@
         "S08.definition.P038L020",
         "S21.theorem.P093L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Distinguish ordinal exponentiation from the earlier function-set notation: the function set of all maps Omega to 2 is not the ordinal 2^Omega. Use distinct definitions and explicit notation where context is ambiguous."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "Distinguish ordinal exponentiation from the earlier function-set notation: the function set of all maps Omega to 2 is not the ordinal 2^Omega. Use distinct definitions and explicit notation where context is ambiguous.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly.",
+      "mathlib_reference": "ZFSet.funs, HPow.hPow"
     },
     {
       "id": "S21.theorem.P093L013",
@@ -20305,10 +20382,12 @@
         "S21.theorem.P093L008",
         "S19.prose-candidate.P083L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The set of all functions from Omega to 2 differs from the ordinal 2^Omega=Omega: empty belongs to Omega but the empty graph is not a function with domain Omega. Do not interpret ordinal-power laws as identities of function sets or their cardinalities."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "summary": "The set of all functions from Omega to 2 differs from the ordinal 2^Omega=Omega: empty belongs to Omega but the empty graph is not a function with domain Omega. Do not interpret ordinal-power laws as identities of function sets or their cardinalities.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib ordinal multiplication uses second-coordinate-first lexicographic order, related to repeated sums by ProductRepeatedSumIso. OmegaTwiceArithmeticBridge identifies the preliminary ZFSet construction. Ordinal power uses Mathlib opow; PowerHistoryEqPower and PowerHistoryRange prove uniqueness, compatibility, and bounded ranges without applying fixed-codomain recursion to a set of all ordinals. Zero-base limit ambiguity is repaired explicitly."
     },
     {
       "id": "S22.exercise.P094L019",
@@ -24329,6 +24408,78 @@
       "readable_alias": null,
       "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
       "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ProductRepeatedSumIso",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.ProductRepeatedSumIso",
+      "readable_alias": null,
+      "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OrdinalMultiplicationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.OrdinalMultiplicationBridge",
+      "readable_alias": null,
+      "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaTwiceArithmeticBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.OmegaTwiceArithmeticBridge",
+      "readable_alias": null,
+      "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PowerHistory",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.PowerHistory",
+      "readable_alias": null,
+      "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OrdinalPowerHistory",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.OrdinalPowerHistory",
+      "readable_alias": null,
+      "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PowerHistoryEqPower",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.PowerHistoryEqPower",
+      "readable_alias": null,
+      "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PowerHistoryRange",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.PowerHistoryRange",
+      "readable_alias": null,
+      "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaSquareGreater",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.OmegaSquareGreater",
+      "readable_alias": null,
+      "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
       "status": "verified",
       "dependencies": []
     }

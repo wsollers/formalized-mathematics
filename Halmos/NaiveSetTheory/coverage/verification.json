@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 803,
-  "checked_constants_including_aliases": 1473,
+  "checked_declarations": 840,
+  "checked_constants_including_aliases": 1539,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -1010,6 +1010,66 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section21.OrdinalLessIffNonzeroRightSummand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L036": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.WellOrderProductIsRepeatedSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L042": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalMultiplication": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L043": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalProductIndependentOfRepresentatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P092L042": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P092L043": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPowerExistsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P092L044": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPowerZero": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -3890,6 +3950,226 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalMulZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalZeroMul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L015": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalMulOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalOneMul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalMultiplicationAssociative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L024": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalLeftDistributive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L026": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalProductZeroIffFactorZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.notation_P092L028": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalArithmeticPrecedence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L034": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.TwoMulOmega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L035": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OmegaMulTwoGreaterThanOmega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L033": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalMultiplicationNotCommutative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L035O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalRightDistributivityFails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L044O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPowerSuccessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L045": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPowerLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L047": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalZeroPowerPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L048": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalOnePower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L052": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPowerAdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P092L054": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPowerMultiply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P093L008": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.FiniteBaseOmegaPowerExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P093L008O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPowerOfProductFails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.notation_P093L012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPowerVersusFunctionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P093L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPowerNotFunctionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -4398,6 +4678,45 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section21.ProductRepeatedSumIso": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalMultiplicationBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OmegaTwiceArithmeticBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.PowerHistory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalPowerHistory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.PowerHistoryEqPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.PowerHistoryRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OmegaSquareGreater": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
     "Halmos.NaiveSetTheory.Section01.PureSets": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
@@ -4870,6 +5189,8 @@
     "Halmos.NaiveSetTheory.Section21.WellOrderBinarySum": [],
     "Halmos.NaiveSetTheory.Section21.definition_P090L031": [],
     "Halmos.NaiveSetTheory.Section21.WellOrderedFamilySum": [],
+    "Halmos.NaiveSetTheory.Section21.definition_P091L037": [],
+    "Halmos.NaiveSetTheory.Section21.WellOrderProduct": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": [],
     "Halmos.NaiveSetTheory.Section09.FamilyUnionBridge": [],
@@ -4943,11 +5264,13 @@
     "Halmos/NaiveSetTheory/Section19/Ordinals.lean": "78a7e576ba5b82d2ebccbd8ffd5832078fd6c3e5df27f4224082478606e204ad",
     "Halmos/NaiveSetTheory/Section20/Counting.lean": "82340d30cc2d5f5bf41fb6f434d88282155b0a617fcc80323a999be24188424f",
     "Halmos/NaiveSetTheory/Section20/Ordinals.lean": "87c85ef2e4595927abd831c2db3c1bff07d280a89653458376d6c9feb09702d9",
+    "Halmos/NaiveSetTheory/Section21/Powers.lean": "92a52ff56ef00c116c3e3a17488f16317d2e14c42911453cca0e1c272f6c7036",
+    "Halmos/NaiveSetTheory/Section21/Products.lean": "97cf37bcf6be4ec039a515203fb599cb5ff6584c38d7f20e0d1f3d8b7721fd99",
     "Halmos/NaiveSetTheory/Section21/Sums.lean": "794875e90030427c642b8540c6fb20c8c1219d052b1fc76621a4a0f9a3c9d472",
     "Halmos/NaiveSetTheory/Section21/Tags.lean": "642ad6763c0578d005d2b0bf96dd613655384df4d584cdde9386d625a631a205",
-    "Halmos/NaiveSetTheory.lean": "5a072f057b37fc4bcda6374f68cbe135237364114b2e8a5cbdf9ad69cbd63a83",
+    "Halmos/NaiveSetTheory.lean": "bd23311c5e9802504eb38e780a23d22faed7e111b6bad3ef6f1b842d9a0d3336",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "5a1ebc18400f81221c0375e966f30119e4db16df90beaaad57f2d3cf3ac2ed65"
+  "manifest_sha256": "d24ef7f1786324bdf3188a22d447c68b77221f365eedf0bc31bd2018429adc62"
 }

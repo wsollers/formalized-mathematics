@@ -1195,5 +1195,77 @@
     "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.ProductRepeatedSumIso",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.ProductRepeatedSumIso",
+    "readable_alias": null,
+    "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalMultiplicationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.OrdinalMultiplicationBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaTwiceArithmeticBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.OmegaTwiceArithmeticBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Products.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PowerHistory",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.PowerHistory",
+    "readable_alias": null,
+    "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalPowerHistory",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.OrdinalPowerHistory",
+    "readable_alias": null,
+    "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PowerHistoryEqPower",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.PowerHistoryEqPower",
+    "readable_alias": null,
+    "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PowerHistoryRange",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.PowerHistoryRange",
+    "readable_alias": null,
+    "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaSquareGreater",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.OmegaSquareGreater",
+    "readable_alias": null,
+    "purpose": "Bridge for ordinal product order, bounded coherent power histories, or source arithmetic examples.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]
