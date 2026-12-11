@@ -1,1 +1,1 @@
-import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ChainCoverBounds
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ChainCoverDecomposition

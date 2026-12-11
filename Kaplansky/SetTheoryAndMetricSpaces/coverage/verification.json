@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 240,
-  "checked_constants_including_aliases": 358,
+  "checked_declarations": 252,
+  "checked_constants_including_aliases": 370,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_1": [
       "propext",
@@ -783,6 +783,29 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainListLeEq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainListSubset": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.maximumAntichainHullsCover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finInjectionSurjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chainCoverAnchoredReindex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusion": [],
@@ -960,7 +983,14 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderIsomorphismReflectsLattice": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteSubset": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chainCover": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainList": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainList": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainLowerHull": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainUpperHull": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainHullsIntersection": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lowerHullChainAnchor": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.upperHullChainAnchor": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.joinAnchoredChains": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.joinAntichainHullCovers": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "f75db24b70bbdb5c6bd5b6415892d8cc4b0b41f772d14b063f6a0db8ecaa7c26",
@@ -968,6 +998,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean": "d32bac7b61f2122548e28891f741c754117b761f614eb6cc875142a6a4568e4b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean": "7dc1431d13d60c9866f8714b5ac43c4e9e24a0121c29d1af2ecefcdbc9fd92c3",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverBounds.lean": "985c205de917f6842272869571bd090a485ab84360f998ad8539f7aad0f5a003",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean": "861e258b0c184b9043febd54d4ed7c2cf824b87b0873b1219ed0488114786864",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Chains.lean": "6a032ae709cbfbe5f64ac4256964eb35633d616512b339a0a49e8ecd691cc130",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteChainCriterion.lean": "4a0ef800b3bfd2b8d7ca1251592645dcd9d5beee5f1cba0dce3778ed8e495fce",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteExamples.lean": "3db58f1c8771078d4b1c4ea92c4740fb1646b1e5fb95f623936cbf1c2e1011c7",
@@ -983,7 +1014,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Segments.lean": "380268642972fa43b1dbd2849c26074b694cd5d7c6a852c44d1a66e9deb831a9",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean": "2bcb7253c89e576c315b9146a341b6b2e2f7583d8c3cc5efce1f965bd168b072",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean": "643476c1c6dcb7488ccbda1659a2f4c44ff4ba6e2052fadcf20c216342dbbcc0",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "140ef6abffb0964698e2899c77c9bc7604a474c888a30f602d085fd50aa43bc0",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "f29527792b103d832d61f2922a75ec75fcb9347cf7e6df1f42ee8eb1a6d3906f",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

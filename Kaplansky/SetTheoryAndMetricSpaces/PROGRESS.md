@@ -59,12 +59,13 @@ positive-integer Exercises 3 and 4. `f66259c` proves Exercise 2.
 `4380701` classifies four-element orders in Exercise 7; `23cfa21` classifies
 five-element lattices and their distributivity in Exercise 8. `333762e` proves
 the infinite chain-or-antichain theorem, Exercise 14. The current increment
-adds seven verified supporting declarations for Exercise 16; that exercise
-remains unproved and is not added to the source coverage count.
+adds the maximum-antichain decomposition and anchored chain-cover joining
+lemmas for Exercise 16. `f2c22d6` supplies its lower bound and finite optima.
+The exercise remains unproved and is not added to the source coverage count.
 
 ## Overall coverage
 
-- **118 verified source entries, 122 helpers; 358 constants checked with aliases.**
+- **118 verified source entries, 134 helpers; 370 constants checked with aliases.**
 - Manifest: 669 entries, of which 118 are verified, 36 inventoried and 515 located.
 - Thirteen pages (PDF 15-27) completely audited; PDF 28 through line 36 audited.
 - Numbered book theorem coverage remains **0/79**. The opening material uses
@@ -76,7 +77,10 @@ remains unproved and is not added to the source coverage count.
 Exercise 16 now has a verified lower bound: every antichain has at most as
 many elements as any finite chain cover has classes. Minimum finite chain
 covers and maximum finite antichains both exist, and covers admit disjoint
-refinements. The equality of the two optimum sizes remains to be proved.
+refinements. Maximum-antichain hulls now cover the carrier and intersect in
+that antichain; matching anchored covers can be reindexed and joined. The
+finite induction establishing those covers and equality of the two optimum
+sizes remains to be proved.
 
 Section 1.3 still needs Exercise 16; real, extended-real
 and rational examples; Boolean
@@ -91,7 +95,7 @@ issues; statement resolution does not count as a proof.
 ## Validation
 
 - Kaplansky target build and declaration/alias/transitive-axiom audit passed
-  for all 240 source and supporting declarations (358 constants with aliases).
+  for all 252 source and supporting declarations (370 constants with aliases).
 - All nine Kaplansky and 13 shared/Landau checker regression tests passed.
 - Four-element order and five-element lattice tables and SVGs regenerate
   byte-for-byte; diagrams

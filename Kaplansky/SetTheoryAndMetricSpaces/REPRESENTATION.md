@@ -217,3 +217,19 @@ the exhaustive list length and include zero, so an attained maximum also
 exists. These facts include the empty carrier and do not require a nonempty
 cover class at every index. They do not yet prove equality of minimum cover
 size and maximum antichain size. Exercise 16 remains inventoried, not verified.
+
+## Maximum-antichain decomposition
+
+For a maximum antichain, every point lies below or above one of its members:
+otherwise it could be prepended to give a larger antichain. Its lower and
+upper hulls intersect exactly in the antichain itself. If a chain inside
+the lower hull contains an antichain member, that member bounds the chain
+above; the dual assertion holds for the upper hull. Thus two chains with
+the same anchor, one in each hull, have a chain as their union.
+
+A chain cover with exactly as many classes as an antichain has members can
+be reindexed by those members. Choosing a covering-chain index gives an
+injective self-map of Fin n; finite-list counting proves its surjectivity.
+The joined-cover theorem takes the two hull covers as explicit hypotheses.
+It does not assume their existence or discharge the remaining induction in
+Exercise 16. No new source entry is marked verified for these supporting lemmas.

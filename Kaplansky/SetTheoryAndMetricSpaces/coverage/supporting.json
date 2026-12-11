@@ -1101,5 +1101,113 @@
     "status": "verified",
     "purpose": "Every finite carrier has an attained maximum antichain cardinality.",
     "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.antichainListLeEq",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainListLeEq",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "Comparable members of an antichain list are equal.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.antichainListSubset",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainListSubset",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "The membership predicate of an antichain list is an antichain in the induced order.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.antichainLowerHull",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainLowerHull",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "Elements below some member of the chosen antichain.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.antichainUpperHull",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainUpperHull",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "Elements above some member of the chosen antichain.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.antichainHullsIntersection",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainHullsIntersection",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "The lower and upper hulls of an antichain intersect exactly in that antichain.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.maximumAntichainHullsCover",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.maximumAntichainHullsCover",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "Every point is above or below some member of a maximum finite antichain.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.lowerHullChainAnchor",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lowerHullChainAnchor",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "A chain in the lower hull containing an antichain anchor lies below that anchor.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.upperHullChainAnchor",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.upperHullChainAnchor",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "A chain in the upper hull containing an antichain anchor lies above that anchor.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.joinAnchoredChains",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.joinAnchoredChains",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "A chain ending below an anchor and one starting above it have a chain as their union.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.joinAntichainHullCovers",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.joinAntichainHullCovers",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "Matching anchored covers of the two antichain hulls combine into a cover of the carrier.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finInjectionSurjective",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finInjectionSurjective",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "An injective self-map of Fin n is surjective, proved by finite-list counting.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.chainCoverAnchoredReindex",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chainCoverAnchoredReindex",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverDecomposition.lean",
+    "status": "verified",
+    "purpose": "A cover with as many chains as an antichain has elements can be reindexed by those elements.",
+    "dependencies": []
   }
 ]
