@@ -11063,7 +11063,7 @@
     "kind": "example",
     "status": "inventoried",
     "source_review": "image-reviewed",
-    "summary": "The Ulm classification implication fails without countability: some uncountable reduced p-primary abelian groups have equal Ulm invariants but are not isomorphic.",
+    "summary": "Dropping countability from Ulm classification permits reduced p-primary abelian groups with equal Ulm invariants but no additive isomorphism; at least one of the two groups is uncountable. The source does not require both groups to be uncountable.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.uncountableUlmCounterexample",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UncountableUlmCounterexample",

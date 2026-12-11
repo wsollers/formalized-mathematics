@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 892,
-  "checked_constants_including_aliases": 1784,
+  "checked_declarations": 894,
+  "checked_constants_including_aliases": 1788,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -7246,6 +7246,26 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmInvariant_iso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmInvariantIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.uncountableReducedPrimaryProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UncountableReducedPrimaryProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusion": [],
@@ -7550,6 +7570,8 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/NoMaximalExamples.lean": "a661297ff63d1983bda8084b24c2d2bc80d032299ea7376ccfae8f0ece2484e0",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/PowerSubgroups.lean": "e7dca34a81564fd00ed579cf01f010650f741d008f7dd9a34355c34bc2721ca0",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmBasics.lean": "330a3a3e9e80c95c840f5727dd2ef09471bfd891f76e168f5b127dfef9bf7f1b",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmInvariance.lean": "732339deb8290d94147918726139803305475e39092a4b2cd7808a0494dbc076",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmProduct.lean": "cb4de20cfeb6497561b4a21cb35b243680c06e6356e221dec46aa1c5e58a8aa1",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/CompactnessExamples.lean": "a1d5908f2133627e4ef587234524dcc2e3c36ab0e78eae27ecb332b384f57420",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/CountabilityExamples.lean": "8902bf01f6c39d61e35a9565bd08b27a253efb69addb2b7d89b8ae92ca47ae12",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean": "f3f635dc1c61728cabf9d82e797478a61bb5ccc71ac6d2b639c92d93e1668fa5",
@@ -7680,7 +7702,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExamples.lean": "356af336b7dd9e00edddb8be7ada387111cf746281aee953d78ad8ffee613393",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExercises.lean": "2f2786e2b49c6f40f0a8ced822c578c05eb674b2753605ac72973734bd4f6260",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/MazurGame.lean": "7dfc18184dd531819c1aa07c893af02a8bf157cc90d56e1322a39a4e14e46094",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "dfaf7eef1199b0154ba113b92725d55ac4500c1572e368f5f583728c8691fb29",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "e650cb3869a84331aeac76657b50c6a33be0d99e5421e4f975acdfaf51b4a059",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

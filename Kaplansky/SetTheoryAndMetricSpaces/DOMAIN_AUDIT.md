@@ -296,3 +296,14 @@ Basis statements include zero vector spaces. Maximal-extension statements assume
 PDF images 141–146 were inspected (146 is blank). The printed connectedness condition allows the empty space; use Mathlib PreconnectedSpace, with ConnectedSpace reserved for nonempty spaces. An isometry need not be surjective (the inclusion of a singleton into a two-point metric space is a counterexample), so the homeomorphism statement explicitly requires bijectivity.
 
 The equivalence between countable compactness and every infinite subset having an ordinary accumulation point requires T1. Without it, a countably infinite discrete family of indiscrete two-point fibers has the latter property (the partner of any selected point is an accumulation point) but its countable cover by fibers has no finite subcover. Compactness and normality otherwise do not acquire unstated separation hypotheses. Product metrizability keeps nontrivial factors and permits an empty index type.
+
+## Appendix 2: scope of the failure without countability
+
+PDF page 140, lines 14–16 assert that countability cannot be dropped from
+Ulm classification. This means a pair of reduced primary groups with equal
+invariants and no isomorphism, with at least one group uncountable. The
+previous review unnecessarily requested two uncountable groups. A countable
+direct sum versus an uncountable primary product is a valid source-faithful
+counterexample once equality of all their invariants is proved. This
+clarification does not remove the reducedness requirement or supply the
+still-missing invariant calculation.

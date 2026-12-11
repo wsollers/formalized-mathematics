@@ -13,5 +13,36 @@
       "1.3.definition.P028L025O01"
     ],
     "mathlib_reference": "Fintype.all_card_le_filter_rel_iff_exists_injective"
+  },
+  {
+    "id": "A2.support.ulmInvariant_iso",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "verified",
+    "purpose": "The isomorphism-to-equal-invariants direction needed for Ulm classification; uses transfinite induction and an induced linear equivalence on each invariant quotient.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmInvariant_iso",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmInvariantIso",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmInvariance.lean",
+    "dependencies": [
+      "A2.definition.P139L040O01",
+      "A2.definition.P140L012O01"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.uncountableReducedPrimaryProduct",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "verified",
+    "purpose": "Candidate uncountable side of the Ulm counterexample: the 2-primary component of the product of ZMod (2^(n+1)) is uncountable, primary, and has zero filtration at omega. Equality of invariants with a comparison group is not asserted. All Ulm invariants at or above omega are zero; the finite-height invariant calculation is still outstanding.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.uncountableReducedPrimaryProduct",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UncountableReducedPrimaryProduct",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmProduct.lean",
+    "dependencies": [
+      "A2.definition.P139L040O01"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
   }
 ]
