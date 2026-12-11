@@ -817,5 +817,113 @@
     "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.ComparisonRuleAtSimilarity",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.ComparisonRuleAtSimilarity",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SimilarityOfNoPrincipal",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.SimilarityOfNoPrincipal",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ComparisonSolutionIsSimilarity",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.ComparisonSolutionIsSimilarity",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SimilarityOnSegments",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.SimilarityOnSegments",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MatchedTargetUnique",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedTargetUnique",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MatchedMap",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedMap",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MatchedSegmentIso",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedSegmentIso",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RestrictSegmentIso",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.RestrictSegmentIso",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MatchedBelow",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedBelow",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MatchedMapStrictMono",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedMapStrictMono",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MatchedInclusion",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedInclusion",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MatchedInitialEmbedding",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedInitialEmbedding",
+    "readable_alias": null,
+    "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

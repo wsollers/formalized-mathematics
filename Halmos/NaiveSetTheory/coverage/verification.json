@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 673,
-  "checked_constants_including_aliases": 1255,
+  "checked_declarations": 693,
+  "checked_constants_including_aliases": 1283,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -772,6 +772,36 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section18.CompositeIsSimilarity": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.prose_candidate_P081L026": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.ComparisonRecursionOnto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.prose_candidate_P081L032": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.MatchedInitialSegmentsExhaustOneSide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.exercise_P081L034": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.WellOrderedSubsetSimilarToWholeOrSegment": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.primitive_P010L010": [
@@ -3116,6 +3146,52 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section18.definition_P081L020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.ComparisonSequenceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.theorem_P081L025": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.ComparisonRecursionMatchesSegments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.theorem_P081L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.WellOrderComparability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.definition_P081L029": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.MatchedInitialSegmentDomain": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.exercise_P081L035": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.SimilarityPreservesSuprema": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -3435,6 +3511,64 @@
     ],
     "Halmos.NaiveSetTheory.Section18.EvenNaturalBridge": [
       "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.ComparisonRuleAtSimilarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.SimilarityOfNoPrincipal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.ComparisonSolutionIsSimilarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.SimilarityOnSegments": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.MatchedTargetUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.MatchedMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.MatchedSegmentIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.RestrictSegmentIso": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.MatchedBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.MatchedMapStrictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.MatchedInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section18.MatchedInitialEmbedding": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
@@ -3962,11 +4096,13 @@
     "Halmos/NaiveSetTheory/Section17/PartialOrders.lean": "3bfe5286147d7c8f4428207f5a9784a7529b5b8a0d45650300396cfea5f9e118",
     "Halmos/NaiveSetTheory/Section17/PartialUnions.lean": "ac191691f71fbb7512636b9e256707e6fd862d109c72dc9c65a8c03aa15ec482",
     "Halmos/NaiveSetTheory/Section17/Unions.lean": "04c29f43565e84d101f13fe0723edab90fe2b4f2c7ec40e7e3f725bfebae02b3",
+    "Halmos/NaiveSetTheory/Section18/Comparison.lean": "d019b3429833c7db11f8e814df4430574e115a9c835b9b9664398e2db59fdae7",
+    "Halmos/NaiveSetTheory/Section18/Matched.lean": "e0b71303b3fcd02fe6285c40c1f7ff4dcf5642f46d90a1851c2c224546df2e29",
     "Halmos/NaiveSetTheory/Section18/Recursion.lean": "b3f890139d8197acba146124bf965a06cf510d30264084a80ca71b89e03d499b",
     "Halmos/NaiveSetTheory/Section18/Similarity.lean": "f5806bcb0a387c514d5ab55a1c95d922d9871d4751b91d7d94a39be5feaed771",
-    "Halmos/NaiveSetTheory.lean": "d07ba8b60a8a2c6617f587ada880ac19f05fe1693a51e660eb62186625e98399",
+    "Halmos/NaiveSetTheory.lean": "228973e22f2627af0e3476acc5eb2a1e2d55fe228dbcee148beb7cb2f1f9f073",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "6a280b5d892e658464d78c0c0b1d432d5be298391c05653699c58e76ec6d847e"
+  "manifest_sha256": "f8af0c51c32037b676de98423b3e4b897f1fb69ddd50ee906c1d98a03f630364"
 }

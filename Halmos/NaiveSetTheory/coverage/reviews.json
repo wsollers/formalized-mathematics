@@ -8811,9 +8811,11 @@
       "S14.prose-candidate.P064L033",
       "S08.definition.P039L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
   },
   "S18.theorem.P081L025": {
     "kind": "theorem",
@@ -8826,9 +8828,11 @@
       "S18.theorem.P081L009",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
   },
   "S18.prose-candidate.P081L026": {
     "kind": "theorem",
@@ -8839,9 +8843,11 @@
       "S17.prose-candidate.P074L006",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
   },
   "S18.theorem.P081L014": {
     "kind": "theorem",
@@ -8854,9 +8860,11 @@
       "S14.definition.P064L020",
       "S08.exercise.P041L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
   },
   "S18.definition.P081L029": {
     "kind": "definition",
@@ -8870,9 +8878,11 @@
       "S02.axiom.P014L013",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
   },
   "S18.prose-candidate.P081L032": {
     "kind": "theorem",
@@ -8884,9 +8894,11 @@
       "S18.theorem.P081L009",
       "S17.prose-candidate.P074L006"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
   },
   "S18.exercise.P081L034": {
     "kind": "exercise",
@@ -8898,9 +8910,12 @@
       "S17.prose-candidate.P074L006",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem.",
+    "mathlib_reference": "RelEmbedding.collapse"
   },
   "S18.exercise.P081L035": {
     "kind": "exercise",
@@ -8912,9 +8927,12 @@
       "S08.definition.P039L013",
       "S18.theorem.P080L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem.",
+    "mathlib_reference": "OrderIso.isLUB_image"
   },
   "S19.definition.P082L014": {
     "kind": "definition",

@@ -4600,10 +4600,12 @@
         "S17.prose-candidate.P074L006",
         "S18.prose-candidate.P079L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Under those comparison hypotheses, U is a similarity onto Y. Its range is an initial subset; a missing least point would make X similar to a strict initial segment of Y, a contradiction. This supplies the source's implicit surjectivity step."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+      "summary": "Under those comparison hypotheses, U is a similarity onto Y. Its range is an initial subset; a missing least point would make X similar to a strict initial segment of Y, a contradiction. This supplies the source's implicit surjectivity step.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
     },
     {
       "id": "S18.prose-candidate.P081L032",
@@ -4626,10 +4628,12 @@
         "S18.theorem.P081L009",
         "S17.prose-candidate.P074L006"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "In the alternative comparison proof, U is a similarity X0 to Y0; these are initial subsets, each whole or a strict principal segment, and either X0=X or X0 is a strict segment and Y0=Y. Prove directly from matched segments without using transfinite recursion."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "summary": "In the alternative comparison proof, U is a similarity X0 to Y0; these are initial subsets, each whole or a strict principal segment, and either X0=X or X0 is a strict segment and Y0=Y. Prove directly from matched segments without using transfinite recursion.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
     },
     {
       "id": "S18.exercise.P081L034",
@@ -4652,10 +4656,13 @@
         "S17.prose-candidate.P074L006",
         "S18.prose-candidate.P079L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Each subset of well ordered X with inherited order is similar either to X or to a strict principal initial segment of X."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "summary": "Each subset of well ordered X with inherited order is similar either to X or to a strict principal initial segment of X.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem.",
+      "mathlib_reference": "RelEmbedding.collapse"
     },
     {
       "id": "S19.prose-candidate.P082L017",
@@ -17900,10 +17907,12 @@
         "S14.prose-candidate.P064L033",
         "S08.definition.P039L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For well ordered X and nonempty well ordered Y, send each sequence t of type a in Y to the least strict upper bound of its range, if one exists, and otherwise to the least point of Y. Strict upper bound means above every range element."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+      "summary": "For well ordered X and nonempty well ordered Y, send each sequence t of type a in Y to the least strict upper bound of its range, if one exists, and otherwise to the least point of Y. Strict upper bound means above every range element.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
     },
     {
       "id": "S18.theorem.P081L025",
@@ -17927,10 +17936,12 @@
         "S18.theorem.P081L009",
         "S18.prose-candidate.P079L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Assuming nonempty well orders X,Y and neither similar to an initial segment of the other, the recursion for the comparison rule maps s(a) by similarity onto s(U(a)) for every a in X. The fallback case would imply Y is similar to s(a), contradicting the hypothesis."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+      "summary": "Assuming nonempty well orders X,Y and neither similar to an initial segment of the other, the recursion for the comparison rule maps s(a) by similarity onto s(U(a)) for every a in X. The fallback case would imply Y is similar to s(a), contradicting the hypothesis.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
     },
     {
       "id": "S18.theorem.P081L014",
@@ -17954,10 +17965,12 @@
         "S14.definition.P064L020",
         "S08.exercise.P041L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For well ordered X,Y, either they are similar or one is similar to a strict principal initial segment of the other. Handle empty carriers before using the nonempty recursive construction."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+      "summary": "For well ordered X,Y, either they are similar or one is similar to a strict principal initial segment of the other. Handle empty carriers before using the nonempty recursive construction.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
     },
     {
       "id": "S18.definition.P081L029",
@@ -17982,10 +17995,12 @@
         "S02.axiom.P014L013",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "X0 consists of a in X whose strict initial segment is similar to s(b) for some b in well ordered Y; the corresponding b is unique. Define U(a)=b and Y0=range U, using bounded specification."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "summary": "X0 consists of a in X whose strict initial segment is similar to s(b) for some b in well ordered Y; the corresponding b is unique. Define U(a)=b and Y0=range U, using bounded specification.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem."
     },
     {
       "id": "S18.exercise.P081L035",
@@ -18008,10 +18023,13 @@
         "S08.definition.P039L013",
         "S18.theorem.P080L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A similarity of well orders sends the supremum, when it exists, of every subset E of X to the supremum of its image in Y. Include E empty; the isomorphism also gives the reverse existence implication."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "summary": "A similarity of well orders sends the supremum, when it exists, of every subset E of X to the supremum of its image in Y. Include E empty; the isomorphism also gives the reverse existence implication.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib linear orders with well-founded strict order. Comparison uses principal-segment embeddings; the recursive comparison solution agrees with an order isomorphism. The alternate proof constructs the matched-segment map directly and proves its initial images exhaust one side, without invoking the transfinite recursion theorem.",
+      "mathlib_reference": "OrderIso.isLUB_image"
     },
     {
       "id": "S19.definition.P082L014",
@@ -23737,6 +23755,114 @@
       "readable_alias": null,
       "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
       "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ComparisonRuleAtSimilarity",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.ComparisonRuleAtSimilarity",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SimilarityOfNoPrincipal",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.SimilarityOfNoPrincipal",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ComparisonSolutionIsSimilarity",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.ComparisonSolutionIsSimilarity",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SimilarityOnSegments",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.SimilarityOnSegments",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Comparison.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MatchedTargetUnique",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedTargetUnique",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MatchedMap",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedMap",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MatchedSegmentIso",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedSegmentIso",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.RestrictSegmentIso",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.RestrictSegmentIso",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MatchedBelow",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedBelow",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MatchedMapStrictMono",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedMapStrictMono",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MatchedInclusion",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedInclusion",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MatchedInitialEmbedding",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.MatchedInitialEmbedding",
+      "readable_alias": null,
+      "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
       "status": "verified",
       "dependencies": []
     }
