@@ -1990,7 +1990,7 @@
   },
   "1.3.exercise-15": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A partial order whose maximum chain cardinality is finite n partitions into n antichains, and fewer cannot cover it.",
     "dependencies": [
@@ -1999,7 +1999,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_15",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteHeightAntichainDecomposition",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean"
   },
   "1.3.exercise-16": {
     "kind": "exercise",

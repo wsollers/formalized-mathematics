@@ -525,5 +525,77 @@
     "status": "verified",
     "purpose": "Well-founded induction and greatest members of strict lower sets produce finite exhaustive lists of principal lower sets.",
     "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.descendingChain",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.descendingChain",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean",
+    "status": "verified",
+    "purpose": "A finite chain enumerated in strict descending order, with length counting elements.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.boundedNatMaximum",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.boundedNatMaximum",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean",
+    "status": "verified",
+    "purpose": "Every inhabited bounded predicate on natural numbers has an attained maximum.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.extendDescendingChain",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendDescendingChain",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean",
+    "status": "verified",
+    "purpose": "Prepending a strictly greater element extends a descending chain.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteHeightRank",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteHeightRank",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean",
+    "status": "verified",
+    "purpose": "Longest descending-chain tails assign ranks below the height bound, strictly increasing along strict comparisons.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.nodupListLengthBound",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.nodupListLengthBound",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean",
+    "status": "verified",
+    "purpose": "A duplicate-free list contained in another list has no greater length; used for finite counting.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.antichainCover",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainCover",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean",
+    "status": "verified",
+    "purpose": "A finite indexed family of antichains covering the whole carrier.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.rankAntichainPartition",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.rankAntichainPartition",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean",
+    "status": "verified",
+    "purpose": "Fibers of a strictly order-increasing finite rank form a disjoint antichain cover.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.antichainCoverChainBound",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainCoverChainBound",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/AntichainDecomposition.lean",
+    "status": "verified",
+    "purpose": "Every finite chain has at most as many elements as any finite antichain cover has classes.",
+    "dependencies": []
   }
 ]

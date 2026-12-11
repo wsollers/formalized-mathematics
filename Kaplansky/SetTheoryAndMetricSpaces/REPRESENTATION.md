@@ -121,3 +121,19 @@ greatest member with an already enumerated lower set. A greatest element of
 the whole nonempty carrier gives an exhaustive list; the empty carrier gets
 the empty list. Two-element subsets establish comparability. The conclusion
 uses existence of a finite exhaustive list as the meaning of finite carrier.
+
+## Finite-height antichain decomposition
+
+Exercise 15 measures chain length in elements, using lists whose distinct
+elements are pairwise strictly decreasing. The maximum-height hypothesis
+consists of a bound on all such list lengths and an attained length n. The
+carrier need not be finite. For each point, choose a longest chain starting
+there and use its tail length as a rank in `Fin n`. Extending a chain proves
+that ranks strictly increase with strict comparisons. Equal-rank fibers are
+antichains, cover the carrier, and are disjoint.
+
+Minimality is proved for arbitrary covers, even overlapping ones: choose a
+cover index for each point; its values on a chain are distinct. A list counting
+lemma bounds those values by the length of `List.finRange m`. Applying this
+to a chain of attained length n gives n <= m. Height zero is allowed and
+forces an empty carrier through the rank construction.
