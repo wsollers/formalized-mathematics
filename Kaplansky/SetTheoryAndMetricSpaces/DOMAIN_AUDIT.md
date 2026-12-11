@@ -196,3 +196,9 @@ is one, but no such surjection exists. The letters are transposed: the
 correct statement has infinite domain E of cardinal e, codomain D of
 cardinal d≤e, and counts surjections by d^e. This also handles empty D
 correctly (both sides zero when E is infinite).
+
+## Section 3.1: nonempty subsets and collections
+
+The DCC remark (PDF 64, lines 17–20) needs “every nonempty subset”; the empty subset has no minimal element. Exercise 8 (PDF 68, lines 41–43) needs a nonempty collection C: C = ∅ satisfies the ascending-union condition vacuously but has no maximal member. Exercise 11 (PDF 69, lines 12–15) must quantify nonempty subsets: ∅ has neither a top nor a bottom. These corrections are explicit in the formal statements.
+
+Theorem 22 remains valid on an empty type, although its proof using nonempty subsets must treat that case separately. Mathlib handles it. PDF 67 line 6 should cite Theorem 19, not 18. An ideal here is IsLowerSet, not Mathlib’s directed Order.Ideal.

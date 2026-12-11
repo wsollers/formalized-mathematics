@@ -48,7 +48,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 2.4 | 9 | 9 | 4 | 5 | 0 |
 | 2.5 | 9 | 9 | 5 | 4 | 0 |
 | 2.6 | 30 | 30 | 15 | 15 | 0 |
-| 3.1 | 29 | 0 | 0 | 0 | 29 |
+| 3.1 | 27 | 11 | 9 | 2 | 16 |
 | 3.2 | 15 | 0 | 0 | 0 | 15 |
 | 3.3 | 17 | 0 | 0 | 0 | 17 |
 | 3.4 | 6 | 0 | 0 | 0 | 6 |
@@ -66,11 +66,11 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **16/79**.
+Numbered theorems verified: **23/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 360 source
-declarations, one supporting theorem, and their 361 direct aliases pass the
-transitive axiom audit (722 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 371 source
+declarations, one supporting theorem, and their 372 direct aliases pass the
+transitive axiom audit (744 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -122,5 +122,7 @@ finite exponents and the Exercise 11 label correction are explicit.
 
 Chapter 2’s audited inventory is complete: 143 verified entries and
 Theorems 1–16. No starred exercise was deferred.
-Next: Section 3.1; its page images have been reviewed.
+Section 3.1 is audited: 27 retained entries. Its four definition aliases and
+Theorems 17–23 are verified; the remaining five claims and eleven exercises
+are next. No exercise has been deferred.
 The rest of the book remains open; a successful build is not full coverage.

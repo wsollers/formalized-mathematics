@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 361,
-  "checked_constants_including_aliases": 722,
+  "checked_declarations": 372,
+  "checked_constants_including_aliases": 744,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -1332,6 +1332,78 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.wellOrdered": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrderedSet": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrderingIffNoInfiniteDescent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.IdealIsWholeOrInitialSegment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_19": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrderedSegmentsImplyWellOrdering": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.NoOrderIsomorphismWithProperInitialSegment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_21": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrdersAreComparableByInitialSegments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.EverySetCanBeWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.SetsOfCardinalsAreWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -2448,6 +2520,10 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionSpace": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.firstProjection": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FirstProjection": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.ideal": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.OrderIdeal": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.segment": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.InitialSegment": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
@@ -2577,7 +2653,9 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.secondProjection": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.SecondProjection": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.functionGraph": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionGraph": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionGraph": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.descendingChainCondition": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.DescendingChainCondition": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -2615,7 +2693,8 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean": "3a978cdba5ac965fdca5ed5ed0bebb3850ad0bce14d8e3e59f746a2b17bfa20d",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean": "3fcd103b50a93567a867a308144a23f70194def7108ebd3f7e631e8533333a4b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/FunctionCounts.lean": "9501e1636f6a205ad7704b41680aafa78129a2e27c047b2a6a857b5fc32a736d",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "98428b48f6bdc5a0e166b2ff9db023cfc336926ba76afc785033a538bd35b7d3",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean": "3ac41d7194bb0f189cf7f40c28a8b754b42a951414436e9e7096f12f2f809dd7",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "c3c98f1b00635e380353f2e51610ec567e1d7faf8200536fb9ad4b4369a2a4ae",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

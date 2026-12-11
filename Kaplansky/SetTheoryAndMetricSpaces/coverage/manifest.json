@@ -4603,17 +4603,19 @@
         "printed_page": "49",
         "line_start": 13
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.definition_P063L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.wellOrdered",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrderedSet",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "summary": "A linear order is well-ordered when its strict order is well-founded.",
+      "mathlib_reference": "WellFoundedLT",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.1.prose-candidate.P063L016",
-      "kind": "prose-candidate",
+      "kind": "claim",
       "original_identifier": null,
       "original_number": null,
       "section": "3.1",
@@ -4623,13 +4625,15 @@
         "printed_page": "49",
         "line_start": 16
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.prose_candidate_P063L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.leastElementCharacterization",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.LeastElementCharacterization",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "In a partial order, every nonempty subset has a least element iff the order is total and well-founded.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-17",
@@ -4645,31 +4649,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_17",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrderingIffNoInfiniteDescent",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.1.prose-candidate.P064L032",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 64,
-        "printed_page": "50",
-        "line_start": 32
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.prose_candidate_P064L032",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "summary": "A linear order is well-founded exactly when no infinite strictly descending sequence exists.",
+      "mathlib_reference": "wellFounded_iff_isEmpty_descending_chain",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.1.definition.P064L034",
@@ -4683,13 +4669,15 @@
         "printed_page": "50",
         "line_start": 34
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.definition_P064L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.ideal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.OrderIdeal",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "summary": "An ideal means a lower set, without a directedness requirement.",
+      "mathlib_reference": "IsLowerSet",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.1.definition.P064L038",
@@ -4703,33 +4691,15 @@
         "printed_page": "50",
         "line_start": 38
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.definition_P064L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.1.prose-candidate.P064L039",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 64,
-        "printed_page": "50",
-        "line_start": 39
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.prose_candidate_P064L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.segment",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.InitialSegment",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "summary": "The segment determined by a is the strict lower interval Iio a.",
+      "mathlib_reference": "Set.Iio",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-18",
@@ -4745,11 +4715,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_18",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.IdealIsWholeOrInitialSegment",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "summary": "Every lower set in a well-order is the whole set or a strict initial interval.",
+      "mathlib_reference": "IsLowerSet.eq_univ_or_Iio",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-19",
@@ -4765,51 +4737,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_19",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrderedSegmentsImplyWellOrdering",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.1.prose-candidate.P065L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 65,
-        "printed_page": "51",
-        "line_start": 19
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.prose_candidate_P065L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.1.prose-candidate.P065L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 65,
-        "printed_page": "51",
-        "line_start": 21
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.prose_candidate_P065L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "summary": "If every strict initial interval of a linear order is well-founded, the whole order is well-founded.",
+      "mathlib_reference": "wellFounded_iff_wellFounded_subrel",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-20",
@@ -4825,11 +4759,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_20",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.NoOrderIsomorphismWithProperInitialSegment",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "summary": "A well-order is not order-isomorphic to any of its strict initial intervals.",
+      "mathlib_reference": "StrictMono.le_apply",
+      "proof_origin": "local"
     },
     {
       "id": "theorem-21",
@@ -4845,31 +4781,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_21",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrdersAreComparableByInitialSegments",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.1.prose-candidate.P065L044",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 65,
-        "printed_page": "51",
-        "line_start": 44
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.prose_candidate_P065L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "summary": "Of two well-orders, one is order-isomorphic to a lower set in the other.",
+      "mathlib_reference": "InitialSeg.total",
+      "proof_origin": "local"
     },
     {
       "id": "theorem-22",
@@ -4885,51 +4803,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_22",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.EverySetCanBeWellOrdered",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.1.prose-candidate.P066L032",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 66,
-        "printed_page": "52",
-        "line_start": 32
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.prose_candidate_P066L032",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.1.prose-candidate.P066L043",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 66,
-        "printed_page": "52",
-        "line_start": 43
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.prose_candidate_P066L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "summary": "Every type, including the empty type, admits a well-founded linear order.",
+      "mathlib_reference": "exists_wellFoundedLT",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-23",
@@ -4945,11 +4825,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_23",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.SetsOfCardinalsAreWellOrdered",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "summary": "Every set of cardinals is well-ordered by the inherited order.",
+      "mathlib_reference": "wellFounded_lt",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.1.exercise-1",
@@ -4964,12 +4846,14 @@
         "line_start": 24
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.SubsetsOfWellOrders",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Every subset of a well-order is well-ordered.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.1.exercise-2",
@@ -4984,12 +4868,14 @@
         "line_start": 26
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.BoundedSubsetsHaveSuprema",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Every bounded-above subset of a well-order has a least upper bound; the subset may be empty.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.1.exercise-3",
@@ -5004,12 +4890,14 @@
         "line_start": 28
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.CountableSubsetsDetectWellOrdering",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A linear order whose countable subsets are well-ordered is well-ordered.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.1.exercise-4",
@@ -5024,12 +4912,14 @@
         "line_start": 30
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.MonotoneInjectionsAreInflationary",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A monotone injective self-map of a well-order is inflationary; consequently no proper initial interval is isomorphic to the whole order.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.1.exercise-5",
@@ -5044,12 +4934,14 @@
         "line_start": 33
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.RealWellOrdersAreCountable",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Every well-ordered subset of the usual real line is countable.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.1.exercise-6",
@@ -5064,12 +4956,14 @@
         "line_start": 36
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.UnionOfTwoWellOrders",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "If two well-ordered subsets cover a linear order, that order is well-ordered.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.1.exercise-7",
@@ -5084,12 +4978,14 @@
         "line_start": 39
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.FiniteUnionsOfWellOrders",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Finite unions of well-ordered subsets are well-ordered; an infinite union of integer singletons supplies a counterexample.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.1.exercise-8",
@@ -5104,12 +5000,14 @@
         "line_start": 41
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.CountableAscendingUnionMaximality",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A nonempty collection of subsets of a countable type, closed under unions of ascending natural-number sequences, has a maximal member.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.1.exercise-9",
@@ -5124,12 +5022,14 @@
         "line_start": 3
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.CofinalWellOrderedSubset",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Every linear order has a cofinal well-ordered subset.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.1.exercise-10",
@@ -5144,12 +5044,14 @@
         "line_start": 6
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.CardinalityOfOrders",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "For infinite D, each of the collections of partial, linear, and well-orders on D has cardinality 2^#D.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.1.exercise-11",
@@ -5164,12 +5066,14 @@
         "line_start": 12
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_11",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrderReverseWellOrderDecomposition",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "If every nonempty subset of a linear order has a greatest or least element, a lower well-ordered part and an upper reverse-well-ordered part partition the order.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.2.prose-candidate.P069L025",
@@ -15957,6 +15861,116 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionGraph",
       "mathlib_reference": "Set.graphOn",
       "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.1.definition.P064L017",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 64,
+        "printed_page": "50",
+        "line_start": 17
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean",
+      "source_review": "image-reviewed",
+      "summary": "The descending chain condition on a partial order is well-foundedness of its strict order.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.descendingChainCondition",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.DescendingChainCondition",
+      "mathlib_reference": "WellFoundedLT",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.1.claim.P064L018",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 64,
+        "printed_page": "50",
+        "line_start": 18
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The descending chain condition is equivalent both to no infinite strictly descending sequence and to every nonempty subset having a minimal element.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.descendingChainCharacterization",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.DescendingChainCharacterization",
+      "mathlib_reference": "WellFounded.wellFoundedLT_iff_exists_minimal",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.1.claim.P063L019",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 63,
+        "printed_page": "49",
+        "line_start": 19
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "Every infinite well-order contains an initial segment order-isomorphic to the natural numbers.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.initialNaturalSequence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.InitialNaturalSequence",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.1.example.P064L008",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 64,
+        "printed_page": "50",
+        "line_start": 8
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The two rational sequences b+1-(1/2)^n for b=0,1 form a well-ordered subset with two successive copies of the natural order.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.twoRationalSequences",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.TwoRationalSequences",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.1.claim.P066L018",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 66,
+        "printed_page": "52",
+        "line_start": 18
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "A finite n-element set admits exactly n! well-orders, including the one- and two-element cases.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.finiteWellOrderCount",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.FiniteWellOrderCount",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -16014,7 +16028,14 @@
     "2.3.prose-candidate.P053L010": "Local extension of a maximal partial bijection in the contradiction proving Theorem 10.",
     "2.6.prose-candidate.P058L041": "Repeats the powerset/characteristic-bijection conclusion at P058L031.",
     "2.6.prose-candidate.P060L006": "Local LS/RS cardinal interpretation within the proof of equation (10); the equation and explicit product projection bijection are retained.",
-    "2.6.prose-candidate.P060L022": "Local LS/RS abbreviations and proof narration within the retained currying bijection."
+    "2.6.prose-candidate.P060L022": "Local LS/RS abbreviations and proof narration within the retained currying bijection.",
+    "3.1.prose-candidate.P064L032": "Transition introducing the two definitions immediately below; no additional assertion.",
+    "3.1.prose-candidate.P064L039": "Continuation of the segment definition already retained at P064L038.",
+    "3.1.prose-candidate.P065L019": "Recall of the order-isomorphism definition already formalized in Section 1.4.",
+    "3.1.prose-candidate.P065L021": "Continuation of that recalled definition, not a new assertion.",
+    "3.1.prose-candidate.P065L044": "Proof-local sets I,J and matching map for Theorem 21; accounted for by that theorem.",
+    "3.1.prose-candidate.P066L032": "Proof-local union of a chain of compatible well-orders for Theorem 22.",
+    "3.1.prose-candidate.P066L043": "Continuation of the same chain-union proof; not a separate globally stated result."
   },
   "supporting_declarations": [
     {
@@ -16473,49 +16494,49 @@
       "printed_page": "49",
       "librarian_printed_page": "49",
       "librarian_text_sha256": "460cc4a5316b8dd84d147856327100bf54ba6005fbed68763c055ef2d728fa46",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 64,
       "printed_page": "50",
       "librarian_printed_page": "50",
       "librarian_text_sha256": "de95c5185cc63bed0b8f24fb7213ef75a92e823c74033a6f5f9af91a9bc2702d",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 65,
       "printed_page": "51",
       "librarian_printed_page": "51",
       "librarian_text_sha256": "4f2bb6d0f5b0c404a31765d31b80635a00acdcafc9ad38a2dea8662912cdef07",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 66,
       "printed_page": "52",
       "librarian_printed_page": "52",
       "librarian_text_sha256": "c5c8a6a32f15a20225f45ec12082697fbbf3e9c2bc97966407a51d818950a4c6",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 67,
       "printed_page": "53",
       "librarian_printed_page": "53",
       "librarian_text_sha256": "8284c96ecde3ea51f565cabf2dc2d7d34551de6c645e46adf34eebc49f4c19c0",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 68,
       "printed_page": "54",
       "librarian_printed_page": "54",
       "librarian_text_sha256": "87f469378bc084ff6221b7d0ef89b7b0526b072516b19fa7122e8ae51fbf48aa",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 69,
       "printed_page": "55",
       "librarian_printed_page": "55",
       "librarian_text_sha256": "3ed35750fbeca4c0424662771c206c2cdee700e2f29734b6f2a8b326e3471c78",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 70,

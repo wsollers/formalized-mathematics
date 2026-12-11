@@ -180,3 +180,10 @@ All eleven exercises and all table entries are included. DOMAIN_AUDIT records
 the positive-exponent restriction and the transposed labels in Exercise 11.
 The fixed-size-subset proof uses function graphs and includes cardinal zero.
 This completes the audited Chapter 2 inventory with no deferred exercises.
+
+Section 3.1 audit covers PDF 63–69 (printed 49–55) through Exercise 11.
+All 27 retained entries have reviewed statements. Seven prose candidates
+are transitions, duplicate definitions, or proof-local constructions. Five
+missed claims/definitions are restored, including the rational two-block
+example and finite factorial count. Theorems 17–23 and four definition
+aliases pass the build and axiom audit; remaining claims and exercises are open.

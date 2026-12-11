@@ -53,5 +53,12 @@
   "2.3.prose-candidate.P053L010": "Local extension of a maximal partial bijection in the contradiction proving Theorem 10.",
   "2.6.prose-candidate.P058L041": "Repeats the powerset/characteristic-bijection conclusion at P058L031.",
   "2.6.prose-candidate.P060L006": "Local LS/RS cardinal interpretation within the proof of equation (10); the equation and explicit product projection bijection are retained.",
-  "2.6.prose-candidate.P060L022": "Local LS/RS abbreviations and proof narration within the retained currying bijection."
+  "2.6.prose-candidate.P060L022": "Local LS/RS abbreviations and proof narration within the retained currying bijection.",
+  "3.1.prose-candidate.P064L032": "Transition introducing the two definitions immediately below; no additional assertion.",
+  "3.1.prose-candidate.P064L039": "Continuation of the segment definition already retained at P064L038.",
+  "3.1.prose-candidate.P065L019": "Recall of the order-isomorphism definition already formalized in Section 1.4.",
+  "3.1.prose-candidate.P065L021": "Continuation of that recalled definition, not a new assertion.",
+  "3.1.prose-candidate.P065L044": "Proof-local sets I,J and matching map for Theorem 21; accounted for by that theorem.",
+  "3.1.prose-candidate.P066L032": "Proof-local union of a chain of compatible well-orders for Theorem 22.",
+  "3.1.prose-candidate.P066L043": "Continuation of the same chain-union proof; not a separate globally stated result."
 }

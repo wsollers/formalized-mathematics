@@ -1,0 +1,30 @@
+{
+  "section": "3.1",
+  "source_span": {
+    "start": [
+      63,
+      6
+    ],
+    "end": [
+      69,
+      15
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 63–69 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "63:8-64:11": "Well-order definition, equivalent least-element characterization, initial natural sequence, and explicit two-block rational example retained. Historical introduction is context.",
+    "64:13-65:17": "Theorems 17–19, descending-chain definition and characterization, ideals as lower sets, segments as Iio. Proofs belong to their theorems.",
+    "65:19-66:5": "Order-isomorphism recall duplicates Section 1.4. Theorems 20–21 retained; good elements and matching sets are proof-local.",
+    "66:7-67:22": "Theorem 22 retained. Finite n! well-order count retained as a claim including the small cases. Incompatible B1/B2 restrictions and chain unions illustrate the proof, not additional definitions.",
+    "67:24-68:20": "Alternative proof of Theorem 10 is a duplicate; pedagogical/historical discussion is context. Theorem 23 retained. Aleph notation previews Sections 3.2 and 3.4.",
+    "68:24-69:15": "All eleven exercises, including all parts, infinite-union counterexample and four starred exercises retained."
+  },
+  "domain_decisions": [
+    "DCC minimal-element characterization quantifies nonempty subsets.",
+    "Exercise 8 requires a nonempty collection; the empty collection is a counterexample.",
+    "Exercise 11 means nonempty subsets, since the empty subset has neither greatest nor least element.",
+    "Theorem 22 includes the empty type; the source nonempty-subset Zorn proof needs this trivial case separately.",
+    "PDF 67 line 6 cites Theorem 18 where Theorem 19 is intended."
+  ]
+}
