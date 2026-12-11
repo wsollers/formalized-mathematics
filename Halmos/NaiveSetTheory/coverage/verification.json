@@ -1,14 +1,46 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 15,
-  "checked_constants_including_aliases": 29,
+  "checked_declarations": 24,
+  "checked_constants_including_aliases": 47,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.Extension": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.axiom_P014L013": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.Specification": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L030": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.RussellSubset": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L034": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.RussellSubsetIsOutside": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L038": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.NoUniversalSet": [
       "propext",
       "Quot.sound"
     ],
@@ -58,11 +90,35 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section02.theorem_P014L019": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.SpecificationIsUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.notation_P014L026": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.Nonmembership": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L043": [
       "propext",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.MembershipIsNotTransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.definition_P015L012": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section02.UniversalSet": [
       "propext",
       "Quot.sound"
     ],
@@ -77,6 +133,10 @@
     "Halmos.NaiveSetTheory.Section01.Subset": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L022": [],
     "Halmos.NaiveSetTheory.Section01.SubsetIsReflexive": [],
+    "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L039": [],
+    "Halmos.NaiveSetTheory.Section02.UnusedExistentialVariable": [],
+    "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L008": [],
+    "Halmos.NaiveSetTheory.Section02.BoundVariableRenaming": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -88,9 +148,10 @@
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
-    "Halmos/NaiveSetTheory.lean": "c06251cdbc29650f1e9537a6230576c68b6a5dc8a50cf1d03143ddd8e4526805",
+    "Halmos/NaiveSetTheory/Section02/Specification.lean": "d78dd7e487d59bdd7a48cc14a1c43732be0ce82e03c82a2e5bc0664159e45b37",
+    "Halmos/NaiveSetTheory.lean": "56a2324be73638af9b759f214ac6015e57b2fedc72292e051e35d01b46923205",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
-  "scope": "Ordinary Mathlib section 1: 14 source declarations, one bridge.",
-  "manifest_sha256": "e51b3b0f569e79bf0a23c4b09da7b5a3c5b94f792b93e2e9ef65373f8461c54e"
+  "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
+  "manifest_sha256": "1974b79e9af05df8adc2cae6fb0b6659133f75f657655b841244c0a8c82aee18"
 }

@@ -162,9 +162,12 @@
       "S02.prose-candidate.P013L010",
       "S02.prose-candidate.P014L017"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.sep, ZFSet.mem_sep",
+    "representation_note": "PROMPT.md explicitly chooses ZFSet.sep with Lean predicates for Specification; no source-axiom derivability claim is made."
   },
   "S02.theorem.P014L019": {
     "kind": "theorem",
@@ -174,9 +177,11 @@
       "S02.axiom.P014L013",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.ext"
   },
   "S02.notation.P014L026": {
     "kind": "notation",
@@ -185,9 +190,11 @@
     "dependencies": [
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Membership.mem, Not"
   },
   "S02.prose-candidate.P014L030": {
     "kind": "definition",
@@ -197,9 +204,11 @@
       "S02.axiom.P014L013",
       "S02.notation.P014L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.sep"
   },
   "S02.prose-candidate.P014L034": {
     "kind": "theorem",
@@ -208,9 +217,10 @@
     "dependencies": [
       "S02.prose-candidate.P014L030"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+    "proof_method": "proved_here"
   },
   "S02.prose-candidate.P014L038": {
     "kind": "theorem",
@@ -219,9 +229,10 @@
     "dependencies": [
       "S02.prose-candidate.P014L034"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+    "proof_method": "proved_here"
   },
   "S03.axiom.P016L004": {
     "kind": "axiom",
@@ -410,7 +421,8 @@
     ],
     "status": "inventoried",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": null,
+    "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
   },
   "S02.definition.P013L019": {
     "kind": "definition",
@@ -421,7 +433,8 @@
     ],
     "status": "inventoried",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": null,
+    "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
   },
   "S02.prose-candidate.P013L028": {
     "kind": "definition",
@@ -433,7 +446,8 @@
     ],
     "status": "inventoried",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": null,
+    "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
   },
   "S02.prose-candidate.P013L039": {
     "kind": "theorem",
@@ -442,9 +456,11 @@
     "dependencies": [
       "S02.prose-candidate.P013L028"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "exists_const"
   },
   "S02.prose-candidate.P014L008": {
     "kind": "theorem",
@@ -453,9 +469,12 @@
     "dependencies": [
       "S02.prose-candidate.P013L028"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Iff.rfl",
+    "representation_note": "Bound-variable renaming is definitional equality in Lean; this states its existential predicate instance without encoding syntax."
   },
   "S02.prose-candidate.P014L017": {
     "kind": "definition",
@@ -466,7 +485,8 @@
     ],
     "status": "inventoried",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": null,
+    "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
   },
   "S02.definition.P015L012": {
     "kind": "definition",
@@ -475,9 +495,11 @@
     "dependencies": [
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "text-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Hypothetical universality is a predicate on ZFSet, not the typed set Set.univ."
   },
   "S03.exercise.P018L028": {
     "kind": "exercise",

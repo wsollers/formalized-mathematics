@@ -8,7 +8,7 @@ bridge; all compiler axiom checks pass. The book remains incomplete.
 | Section | Items | Verified | Cited from Mathlib | Proved here | Documented | Open |
 |---|---:|---:|---:|---:|---:|---:|
 | 01 | 14 | 14 | 13 | 1 | 0 | 0 |
-| 02 | 13 | 0 | 0 | 0 | 0 | 13 |
+| 02 | 13 | 9 | 6 | 3 | 0 | 4 |
 | 03 | 23 | 0 | 0 | 0 | 0 | 23 |
 | 04 | 33 | 0 | 0 | 0 | 0 | 33 |
 | 05 | 49 | 0 | 0 | 0 | 0 | 49 |
@@ -34,5 +34,5 @@ bridge; all compiler axiom checks pass. The book remains incomplete.
 | 25 | 46 | 0 | 0 | 0 | 0 | 46 |
 
 Validation: lake build Halmos, Halmos coverage/axiom audit, and checker tests.
-Next: section 2, retaining domain corrections and recording any statements
-that cannot be expressed under the mandated representation.
+Section 2: nine items verified; four syntax-only entries remain inventoried with
+issues under PROMPT.md section 9. Next: section 3.

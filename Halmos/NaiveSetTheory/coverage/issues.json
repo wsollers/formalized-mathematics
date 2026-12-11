@@ -8,8 +8,8 @@
       "line_start": 18
     },
     "issue": "Pure sets and same-domain membership cannot be replaced silently by typed predicates.",
-    "next_action": "Choose an iterative set model or explicit first-order formalization, account for universes, and establish the required bridges.",
-    "resolution": "Use explicit one-sorted first-order syntax with equality and binary membership, and derive source statements in a checked deductive calculus from the registered source axioms. Do not replace sets by Set alpha or add Foundation. This is a design decision; the calculus and soundness proof remain unimplemented."
+    "next_action": "Apply PROMPT.md section 6.",
+    "resolution": "Superseded by owner PROMPT.md: use typed Mathlib sets normally and ZFSet for the enumerated untyped statements."
   },
   {
     "id": "sentence-schemes",
@@ -24,8 +24,8 @@
       83
     ],
     "issue": "Specification and substitution are sentence-based schemes; unrestricted predicates change their scope.",
-    "next_action": "Represent syntax and satisfaction or explicitly justify the stronger semantic realization.",
-    "resolution": "Specification and substitution are schemes over encoded first-order formulas with explicit parameters and capture-avoiding binding/substitution. Arbitrary Lean predicates are used only in semantics of encoded formulas, never as new source scheme instances. Soundness and substitution lemmas remain proof obligations."
+    "next_action": "Apply PROMPT.md section 6 without encoded syntax.",
+    "resolution": "Superseded by owner PROMPT.md: Specification and Substitution use ZFSet.sep and ZFSet.image with Lean predicates/functions. Source-axiom derivability is explicitly given up."
   },
   {
     "id": "continuum-hypotheses",
@@ -747,5 +747,53 @@
     },
     "issue": "The historical consistency sentence cannot be formalized as unconditional consistency or as a proof of CH.",
     "next_action": "Separately encode standard first-order ZF/ZFC and the historical relative result Con(ZF) implies Con(ZFC+GCH), then derive a consistency consequence for Halmos plus CH through an explicit translation. This stronger ambient antecedent is not identified with Con(Halmos). Exact encodings, constructibility and translation remain outstanding. No object-theory proof of CH is asserted."
+  },
+  {
+    "id": "representation-S02.prose-candidate.P013L010",
+    "status": "open",
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 13,
+      "printed_page": "5",
+      "line_start": 10
+    },
+    "issue": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9.",
+    "next_action": "Requires an owner decision on retaining syntax-only inventory items under the mandated representation."
+  },
+  {
+    "id": "representation-S02.prose-candidate.P013L028",
+    "status": "open",
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 13,
+      "printed_page": "5",
+      "line_start": 28
+    },
+    "issue": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9.",
+    "next_action": "Requires an owner decision on retaining syntax-only inventory items under the mandated representation."
+  },
+  {
+    "id": "representation-S02.prose-candidate.P014L017",
+    "status": "open",
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 14,
+      "printed_page": "6",
+      "line_start": 17
+    },
+    "issue": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9.",
+    "next_action": "Requires an owner decision on retaining syntax-only inventory items under the mandated representation."
+  },
+  {
+    "id": "representation-S02.definition.P013L019",
+    "status": "open",
+    "source": {
+      "source_id": "SRC-000486",
+      "pdf_page": 13,
+      "printed_page": "5",
+      "line_start": 19
+    },
+    "issue": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9.",
+    "next_action": "Requires an owner decision on retaining syntax-only inventory items under the mandated representation."
   }
 ]

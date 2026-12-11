@@ -258,7 +258,8 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Sentences are finite expressions generated from atomic membership and equality by the listed connectives and quantifiers; the book allows free variables in what it calls sentences."
+      "summary": "Sentences are finite expressions generated from atomic membership and equality by the listed connectives and quantifiers; the book allows free variables in what it calls sentences.",
+      "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
     },
     {
       "id": "S02.prose-candidate.P013L028",
@@ -282,7 +283,8 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Formation rules apply the five connectives and bind a variable with either quantifier; parentheses disambiguate the expression."
+      "summary": "Formation rules apply the five connectives and bind a variable with either quantifier; parentheses disambiguate the expression.",
+      "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
     },
     {
       "id": "S02.prose-candidate.P013L039",
@@ -302,10 +304,12 @@
       "dependencies": [
         "S02.prose-candidate.P013L028"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "In a nonempty domain, existential quantification over a variable absent from a formula does not change its truth value."
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+      "summary": "In a nonempty domain, existential quantification over a variable absent from a formula does not change its truth value.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "exists_const"
     },
     {
       "id": "S02.prose-candidate.P014L008",
@@ -325,10 +329,13 @@
       "dependencies": [
         "S02.prose-candidate.P013L028"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Capture-avoiding renaming of a bound variable preserves meaning, illustrated by existential membership."
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+      "summary": "Capture-avoiding renaming of a bound variable preserves meaning, illustrated by existential membership.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Iff.rfl",
+      "representation_note": "Bound-variable renaming is definitional equality in Lean; this states its existential predicate instance without encoding syntax."
     },
     {
       "id": "S02.axiom.P014L013",
@@ -350,10 +357,13 @@
         "S02.prose-candidate.P013L010",
         "S02.prose-candidate.P014L017"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For each set and sentence with a free element variable, the members satisfying that sentence form a set. Preserve the sentence-based scheme."
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+      "summary": "For each set and sentence with a free element variable, the members satisfying that sentence form a set. Preserve the sentence-based scheme.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.sep, ZFSet.mem_sep",
+      "representation_note": "PROMPT.md explicitly chooses ZFSet.sep with Lean predicates for Specification; no source-axiom derivability claim is made."
     },
     {
       "id": "S02.prose-candidate.P014L017",
@@ -376,7 +386,8 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "A free occurrence is one not bound by a quantifier on that variable; a condition is a sentence with the indicated variable free."
+      "summary": "A free occurrence is one not bound by a quantifier on that variable; a condition is a sentence with the indicated variable free.",
+      "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
     },
     {
       "id": "S02.prose-candidate.P014L030",
@@ -397,10 +408,12 @@
         "S02.axiom.P014L013",
         "S02.notation.P014L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Within A, specify the members that are not members of themselves."
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+      "summary": "Within A, specify the members that are not members of themselves.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.sep"
     },
     {
       "id": "S02.prose-candidate.P014L034",
@@ -420,10 +433,11 @@
       "dependencies": [
         "S02.prose-candidate.P014L030"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The Russell subset of A does not belong to A."
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+      "summary": "The Russell subset of A does not belong to A.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S02.prose-candidate.P014L038",
@@ -443,10 +457,11 @@
       "dependencies": [
         "S02.prose-candidate.P014L034"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every set there is a set that is not its member."
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+      "summary": "For every set there is a set that is not its member.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S03.prose-candidate.P016L008",
@@ -6353,10 +6368,12 @@
         "S02.axiom.P014L013",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Extensionality makes the set specified by a condition unique."
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+      "summary": "Extensionality makes the set specified by a condition unique.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.ext"
     },
     {
       "id": "S02.notation.P014L026",
@@ -6376,10 +6393,12 @@
       "dependencies": [
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Nonmembership denotes the negation of membership."
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+      "summary": "Nonmembership denotes the negation of membership.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Membership.mem, Not"
     },
     {
       "id": "S03.axiom.P016L004",
@@ -6568,7 +6587,8 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "The seven logical operators are conjunction, inclusive disjunction, negation, implication, equivalence, existential quantification and universal quantification."
+      "summary": "The seven logical operators are conjunction, inclusive disjunction, negation, implication, equivalence, existential quantification and universal quantification.",
+      "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
     },
     {
       "id": "S02.definition.P015L012",
@@ -6588,10 +6608,12 @@
       "dependencies": [
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "text-reviewed",
-      "lean_file": null,
-      "summary": "A universal set would contain every set in the domain of discourse."
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Specification.lean",
+      "summary": "A universal set would contain every set in the domain of discourse.",
+      "proof_method": "proved_here",
+      "representation_note": "Hypothetical universality is a predicate on ZFSet, not the typed set Set.univ."
     },
     {
       "id": "S03.theorem.P018L036",
