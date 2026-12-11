@@ -1015,5 +1015,122 @@
     "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalRepresentation",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.OrdinalRepresentation",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountingMap",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.CountingMap",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountingMapRange",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.CountingMapRange",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountingSimilarity",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.CountingSimilarity",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CanonicalOrdinalRepresentation",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.CanonicalOrdinalRepresentation",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalRepresentationUnique",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.OrdinalRepresentationUnique",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountingMapRestriction",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.CountingMapRestriction",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountingPredecessorRange",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.CountingPredecessorRange",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountingMapRep",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.CountingMapRep",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalSimilarity",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.OrdinalSimilarity",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalLessBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.OrdinalLessBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TransfiniteOrdinalBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.TransfiniteOrdinalBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.LimitOrdinalBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section20.LimitOrdinalBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

@@ -9394,9 +9394,12 @@
       "S12.prose-candidate.P055L014",
       "S14.definition.P064L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax.",
+    "mathlib_reference": "ZFSet.IsOrdinal.isTransitive"
   },
   "S20.theorem.P086L013": {
     "kind": "theorem",
@@ -9408,9 +9411,11 @@
       "S17.prose-candidate.P074L006",
       "S14.definition.P064L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P086L017": {
     "kind": "theorem",
@@ -9420,9 +9425,11 @@
       "S20.theorem.P086L013",
       "S19.prose-candidate.P083L030"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P086L021": {
     "kind": "theorem",
@@ -9435,9 +9442,11 @@
       "S17.theorem.P074L029",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.prose-candidate.P086L019": {
     "kind": "theorem",
@@ -9448,9 +9457,11 @@
       "S18.prose-candidate.P079L035",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P087L009": {
     "kind": "theorem",
@@ -9463,9 +9474,11 @@
       "S17.definition.P075L033",
       "S19.prose-candidate.P083L030"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P087L012": {
     "kind": "theorem",
@@ -9478,9 +9491,11 @@
       "S20.prose-candidate.P086L019",
       "S01.definition.P011L024O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.definition.P087L017": {
     "kind": "definition",
@@ -9490,9 +9505,12 @@
       "S20.theorem.P087L012",
       "S20.theorem.P087L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax.",
+    "mathlib_reference": "LT.lt"
   },
   "S20.theorem.P087L020": {
     "kind": "theorem",
@@ -9504,9 +9522,11 @@
       "S20.prose-candidate.P086L019",
       "S19.prose-candidate.P084L031"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P087L024": {
     "kind": "theorem",
@@ -9518,9 +9538,11 @@
       "S14.prose-candidate.P062L021",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P087L025": {
     "kind": "theorem",
@@ -9532,9 +9554,11 @@
       "S17.prose-candidate.P074L006",
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P087L032": {
     "kind": "theorem",
@@ -9548,9 +9572,12 @@
       "S13.prose-candidate.P061L024",
       "S13.exercise.P061L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax.",
+    "mathlib_reference": "Ordinal.card_lt_aleph0"
   },
   "S20.prose-candidate.P087L033": {
     "kind": "definition",
@@ -9560,9 +9587,12 @@
       "S19.prose-candidate.P083L030",
       "S13.prose-candidate.P061L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax.",
+    "mathlib_reference": "LE.le"
   },
   "S20.theorem.P087L034": {
     "kind": "theorem",
@@ -9575,9 +9605,11 @@
       "S19.prose-candidate.P083L033",
       "S13.exercise.P061L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P087L035": {
     "kind": "theorem",
@@ -9589,9 +9621,11 @@
       "S20.definition.P087L017",
       "S14.definition.P064L030"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P087L036": {
     "kind": "theorem",
@@ -9603,9 +9637,12 @@
       "S20.theorem.P087L012",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax.",
+    "mathlib_reference": "Order.succ_eq_iff_covBy"
   },
   "S20.prose-candidate.P087L037": {
     "kind": "definition",
@@ -9615,9 +9652,12 @@
       "S20.prose-candidate.P087L033",
       "S20.theorem.P087L036"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax.",
+    "mathlib_reference": "Order.IsSuccLimit"
   },
   "S20.theorem.P087L037O02": {
     "kind": "theorem",
@@ -9629,9 +9669,12 @@
       "S20.definition.P087L017",
       "S20.theorem.P087L036"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax.",
+    "mathlib_reference": "Ordinal.isSuccLimit_omega0"
   },
   "S20.prose-candidate.P087L043": {
     "kind": "theorem",
@@ -9645,9 +9688,11 @@
       "S19.theorem.P083L026O02",
       "S12.theorem.P054L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P087L044": {
     "kind": "theorem",
@@ -9658,9 +9703,11 @@
       "S20.theorem.P087L012",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P088L008": {
     "kind": "theorem",
@@ -9671,9 +9718,11 @@
       "S20.theorem.P087L012",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.prose-candidate.P088L014": {
     "kind": "theorem",
@@ -9685,9 +9734,11 @@
       "S20.definition.P087L017",
       "S11.theorem.P053L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P088L011": {
     "kind": "theorem",
@@ -9697,9 +9748,11 @@
       "S20.theorem.P088L008",
       "S20.prose-candidate.P088L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.definition.P088L029": {
     "kind": "definition",
@@ -9711,9 +9764,11 @@
       "S14.definition.P064L020",
       "S02.prose-candidate.P013L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.prose-candidate.P088L031": {
     "kind": "theorem",
@@ -9727,9 +9782,11 @@
       "S07.definition.P035L026O02",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P088L034": {
     "kind": "theorem",
@@ -9744,9 +9801,11 @@
       "S19.prose-candidate.P083L030",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "proof_method": "proved_here",
+    "representation_note": "CountingMap and CountingSimilarity identify the pure-set range with an ordinal and prove the assignment preserves and reflects membership. The source representative formula is an ordinary Lean predicate as required by PROMPT.md."
   },
   "S20.theorem.P088L035": {
     "kind": "theorem",
@@ -9756,9 +9815,11 @@
       "S20.theorem.P088L034",
       "S17.theorem.P074L029"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P088L036": {
     "kind": "theorem",
@@ -9770,9 +9831,11 @@
       "S20.theorem.P088L034",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S20.theorem.P088L024": {
     "kind": "theorem",
@@ -9784,9 +9847,11 @@
       "S18.theorem.P080L012",
       "S18.prose-candidate.P080L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section20/Counting.lean",
+    "proof_method": "proved_here",
+    "representation_note": "ZFSet is used for ordinal membership, unions, and pure-set representatives; typed Ordinal is used for order, finiteness thresholds, and limits. LimitOrdinalBridge excludes zero and matches the source transfinite/no-predecessor convention. CountingMap uses Mathlib ordinal typein and toZFSet, with a relation isomorphism and explicit singleton-fiber collection bridges. Representative formulas are Lean predicates under PROMPT.md, not encoded syntax."
   },
   "S21.theorem.P089L010": {
     "kind": "theorem",
