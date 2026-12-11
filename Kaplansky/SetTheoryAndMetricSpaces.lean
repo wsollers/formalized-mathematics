@@ -112,3 +112,6 @@ import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.Antipodal
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.AppendixCompletions
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix2.AlgebraDefinitions
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix2.BasesAndIdeals
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix2.MaximalSubgroups
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PowerSubgroups
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmBasics

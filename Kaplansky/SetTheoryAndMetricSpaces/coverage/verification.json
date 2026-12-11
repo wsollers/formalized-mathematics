@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 832,
-  "checked_constants_including_aliases": 1664,
+  "checked_declarations": 836,
+  "checked_constants_including_aliases": 1672,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -6718,6 +6718,16 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.properSubgroupContainedInMaximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ProperSubgroupContainedInMaximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.freeAbelianBasisCriterion": [
       "propext",
       "Classical.choice",
@@ -6744,6 +6754,36 @@
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PrimaryGroupCriterion": [
       "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.powerSubgroupsDescending": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PowerSubgroupsDescending": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmFiltrationStabilizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmFiltrationStabilizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmQuotientVectorSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmQuotientVectorSpace": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
@@ -7037,6 +7077,9 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/PrimeAdicNorm.lean": "d889086454aea167f9acaf646569f6c66dca752c42bacb26eb62ea96fdfb83b5",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean": "7ba8e58db0cd792df63d43bbbf804e82dc6691a6656ee3bfd7972601e836ed6f",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/BasesAndIdeals.lean": "6167c0a8cd0fc419766db99ebf1a35a92500d0fc6a6b8fbd30c861438e4c9c39",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/MaximalSubgroups.lean": "b22249e5d1d0544616f7144479c4ed7b1e17480ebcac7c0657f3d15afb62833d",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/PowerSubgroups.lean": "e7dca34a81564fd00ed579cf01f010650f741d008f7dd9a34355c34bc2721ca0",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmBasics.lean": "330a3a3e9e80c95c840f5727dd2ef09471bfd891f76e168f5b127dfef9bf7f1b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean": "24535ec6e446079e76ec2be59a2fbe54ce353105794df7b27dbabea0d9f7c63e",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainPartitions.lean": "3a73014456c1788176ef6a20d2644654dd47c6bf837ac59782bbec8d3fc8882c",
@@ -7158,7 +7201,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExamples.lean": "356af336b7dd9e00edddb8be7ada387111cf746281aee953d78ad8ffee613393",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExercises.lean": "2f2786e2b49c6f40f0a8ced822c578c05eb674b2753605ac72973734bd4f6260",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/MazurGame.lean": "7dfc18184dd531819c1aa07c893af02a8bf157cc90d56e1322a39a4e14e46094",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "775b759c479567263b65e9aed640692aceb819d6573e7b2d27f7ec89721555a4",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "52e6b065a4215616633288495a68baa11542771e7c988ef8940b3139171d22a3",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

@@ -19409,8 +19409,8 @@
         "printed_page": "124",
         "line_start": 9
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/MaximalSubgroups.lean",
       "source_review": "image-reviewed",
       "summary": "In a finitely generated group, every proper subgroup is contained in a maximal subgroup.",
       "dependencies": [],
@@ -19519,8 +19519,8 @@
         "printed_page": "125",
         "line_start": 35
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/PowerSubgroups.lean",
       "source_review": "image-reviewed",
       "summary": "The images p^n G form a descending chain; this chain reaches zero at a finite stage iff a uniform finite p-power kills every element.",
       "dependencies": [],
@@ -19541,8 +19541,8 @@
         "printed_page": "126",
         "line_start": 3
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmBasics.lean",
       "source_review": "image-reviewed",
       "summary": "The transfinite descending p-power filtration stabilizes at some ordinal: G_lambda=p G_lambda.",
       "dependencies": [],
@@ -19563,8 +19563,8 @@
         "printed_page": "126",
         "line_start": 10
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmBasics.lean",
       "source_review": "image-reviewed",
       "summary": "The quotient (P intersect G_alpha)/(P intersect G_(alpha+1)) is killed by p and has the natural ZMod p module structure.",
       "dependencies": [],
