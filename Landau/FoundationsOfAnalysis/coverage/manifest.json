@@ -15179,6 +15179,31 @@
         "representation": "Small German letters denote complex numbers. The letters n and e are reserved for the complex zero and one introduced in Definitions 58 and 59. Lean uses ComplexNumber, definition_58, and definition_59 rather than relying on typography to distinguish these domains.",
         "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
       }
+    },
+    {
+      "id": "V.S7.supporting-result.P125L013O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "V",
+      "section": 7,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 125,
+        "printed_page": "111",
+        "line_start": 13
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section7.unnumbered_supporting_result_p125_l013_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section7.RealAbsoluteValueEqualsSelfOrNegative",
+      "dependencies": [
+        "definition-44",
+        "definition-53"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+      "summary": "A real absolute value equals either the real number or its negative."
     }
   ],
   "supporting_declarations": [
@@ -21847,37 +21872,118 @@
       "pdf_page": 120,
       "printed_page": "106",
       "librarian_text_sha256": "2f8c764df12702b184729003185082e6e3ddfa9761974a2f3fe94b2c6be33718",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 120,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "2f8c764df12702b184729003185082e6e3ddfa9761974a2f3fe94b2c6be33718",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-65",
+          "theorem-257",
+          "theorem-258",
+          "theorem-259",
+          "theorem-260"
+        ],
+        "coverage_notes": "Definition 65 and Theorems 257-260 reviewed: conjugation is defined coordinatewise, and its equality, addition, and negation laws introduce no further proof-local objects."
+      }
     },
     {
       "pdf_page": 121,
       "printed_page": "107",
       "librarian_text_sha256": "babc1e9488d94ebca98a09daf43bb805b2bf076490f6a47e0c0c1e06f9e81f04",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 121,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "babc1e9488d94ebca98a09daf43bb805b2bf076490f6a47e0c0c1e06f9e81f04",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-261",
+          "theorem-262",
+          "theorem-263"
+        ],
+        "coverage_notes": "Theorems 261-263 reviewed, including the nonzero hypothesis for conjugation of a quotient. No additional unnumbered item occurs."
+      }
     },
     {
       "pdf_page": 122,
       "printed_page": "108",
       "librarian_text_sha256": "ae2b35d6f67526f70843a4dbb572ac31a9c36e783bf2591547d39c7aebf79ccc",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 122,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "ae2b35d6f67526f70843a4dbb572ac31a9c36e783bf2591547d39c7aebf79ccc",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "definition-66",
+          "definition-67",
+          "definition-68",
+          "theorem-264",
+          "theorem-265",
+          "theorem-266",
+          "V.S7.supporting-result.P122L029O01"
+        ],
+        "coverage_notes": "Definitions 66-68 and Theorems 264-266 reviewed. The supporting comparison of nonnegative squares is recorded separately. The square-root and absolute-value definitions retain their nonnegative domains."
+      }
     },
     {
       "pdf_page": 123,
       "printed_page": "109",
       "librarian_text_sha256": "56f026ef2d7d2d307437bc97142a845f034e6375426fd691d38aeba57255f860",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 123,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "56f026ef2d7d2d307437bc97142a845f034e6375426fd691d38aeba57255f860",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-266",
+          "theorem-267",
+          "theorem-268",
+          "theorem-269"
+        ],
+        "coverage_notes": "Theorem 266 conclusion and Theorems 267-269 reviewed. The modulus is zero exactly at complex zero; no additional proof-local definition occurs."
+      }
     },
     {
       "pdf_page": 124,
       "printed_page": "110",
       "librarian_text_sha256": "4a251238758ff48b07cdd8e351559df908dfe3c2a85f505128a687248a320d56",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 124,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "4a251238758ff48b07cdd8e351559df908dfe3c2a85f505128a687248a320d56",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-269",
+          "theorem-270",
+          "theorem-271",
+          "theorem-272",
+          "theorem-273"
+        ],
+        "coverage_notes": "Theorem 269 conclusion and Theorems 270-273 reviewed. The triangle and reverse triangle inequalities retain real-valued moduli. The proof of Theorem 273 continues on PDF 125."
+      }
     },
     {
       "pdf_page": 125,
       "printed_page": "111",
       "librarian_text_sha256": "454dd7d0c8babc6c193c1f14ee6e05fa933dd843abdcfbdc28f483208bd8985d",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 125,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "454dd7d0c8babc6c193c1f14ee6e05fa933dd843abdcfbdc28f483208bd8985d",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-273",
+          "V.S7.supporting-result.P125L012O01",
+          "V.S7.supporting-result.P125L013O01"
+        ],
+        "coverage_notes": "Theorem 273 conclusion reviewed. Both the upper-bound-for-both-signs assertion and the absolute-value signed alternatives are separately recorded."
+      }
     },
     {
       "pdf_page": 126,

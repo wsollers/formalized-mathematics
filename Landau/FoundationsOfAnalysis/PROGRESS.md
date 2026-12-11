@@ -14,21 +14,19 @@ Chapters I–IV have completed page audits; the whole book remains incomplete.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 189; exhaustive total still unknown |
+| Unnumbered candidates recorded | 190; exhaustive total still unknown |
 | Numbered theorems verified | 301 / 301 |
 | Numbered definitions verified | 73 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 169 |
+| Unnumbered mathematical definitions/results verified | 170 |
 | Notation/terminology items documented separately | 20 |
 | Implementation helpers and instances checked separately | 284 |
-| Exhaustive main-text page audits recorded | 105 / 134 |
+| Exhaustive main-text page audits recorded | 111 / 134 |
 
-Latest increment: printed pages 92–105 (PDF 106–119), Chapter V sections
-1–5, audited against page images and Librarian text. Added three mathematical
-records: the positive coordinate-square criterion for nonzero complex numbers,
-cyclic triple-expression identities, and the named square-sum denominator in
-complex division. Added the small-German-letter and reserved zero/one convention.
-Chapters I–IV have complete page audits. Chapter V's remaining 29 pages still
+Latest increment: printed pages 106–111 (PDF 120–125), Chapter V sections
+6–7, audited against page images and Librarian text. Added the supporting
+assertion that a real absolute value equals the number or its negative.
+Chapters I–IV have complete page audits. Chapter V's remaining 23 pages still
 require exhaustive audit; whole-book completion is not claimed.
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
@@ -36,7 +34,7 @@ Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and
 Chapter III sections 1-5, Theorems 116-162 and Definitions 28-42; and Chapter IV
 sections 1-5, Theorems 163-205 and Definitions 43-56; and Chapter V
 sections 1-10, Theorems 206-301 and Definitions 57-73.
-There are 548 verified source records, 284 checked implementation helpers, and
+There are 549 verified source records, 284 checked implementation helpers, and
 20 separately documented notation/terminology records. Every currently recorded
 in-scope candidate has a disposition, but the exhaustive page audit remains open
 and may add further items.
@@ -45,7 +43,7 @@ Validation:
 
 - `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
 - `python scripts/test_coverage.py`: all 24 regression tests passed.
-- `python scripts/check_coverage.py --build`: checked 832 declarations plus their
+- `python scripts/check_coverage.py --build`: checked 833 declarations plus their
   source aliases, with no proof placeholders or custom axioms.
 - The compiler axiom report and Lean-source hashes are in
   `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.

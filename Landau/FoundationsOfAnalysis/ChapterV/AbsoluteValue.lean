@@ -298,6 +298,16 @@ theorem unnumbered_supporting_result_p125_l012_o01 (Ξ Η : RealNumber)
       ((ChapterIV.theorem_168 _ _).mp h₂))
 abbrev UpperBoundsForBothSignsBoundAbsoluteValue := unnumbered_supporting_result_p125_l012_o01
 
+/-- The absolute value is one of the two signed alternatives (PDF 125, line 13). -/
+theorem unnumbered_supporting_result_p125_l013_o01 (Η : RealNumber) :
+    ChapterIV.definition_44 Η = Η ∨
+      ChapterIV.definition_44 Η = ChapterIV.definition_53 Η := by
+  cases Η with
+  | positive _ => exact Or.inl rfl
+  | zero => exact Or.inl rfl
+  | negative _ => exact Or.inr rfl
+abbrev RealAbsoluteValueEqualsSelfOrNegative := unnumbered_supporting_result_p125_l013_o01
+
 end Section7
 
 end Landau.FoundationsOfAnalysis.ChapterV

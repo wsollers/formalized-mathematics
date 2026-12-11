@@ -4959,5 +4959,30 @@
       "representation": "Small German letters denote complex numbers. The letters n and e are reserved for the complex zero and one introduced in Definitions 58 and 59. Lean uses ComplexNumber, definition_58, and definition_59 rather than relying on typography to distinguish these domains.",
       "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
     }
+  },
+  {
+    "id": "V.S7.supporting-result.P125L013O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 7,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 125,
+      "printed_page": "111",
+      "line_start": 13
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section7.unnumbered_supporting_result_p125_l013_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section7.RealAbsoluteValueEqualsSelfOrNegative",
+    "dependencies": [
+      "definition-44",
+      "definition-53"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
+    "summary": "A real absolute value equals either the real number or its negative."
   }
 ]

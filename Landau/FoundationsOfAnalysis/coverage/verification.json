@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 832,
-  "checked_constants_including_aliases": 1380,
+  "checked_declarations": 833,
+  "checked_constants_including_aliases": 1382,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -4798,6 +4798,14 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section7.unnumbered_supporting_result_p125_l013_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section7.RealAbsoluteValueEqualsSelfOrNegative": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -6167,7 +6175,7 @@
     "Landau/FoundationsOfAnalysis/ChapterIV/NumberClasses.lean": "cac6a9e2ba0442870c8f19d30ae29b8d707f1b7c0b609b79f3554106bf13dca4",
     "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean": "df224d607d2162998b5a04d7ae6f88412b1537d059392df639a57912f8d61280",
     "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean": "9a4478e9d14569d71f312c4b5db4b1ea03a9844d11be7d0d88cd4df2dbe888c9",
-    "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean": "7d890eb505df198aa60fd320a7622f4e4f0f327148401599b264d52638a3eded",
+    "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean": "3bba3fdd3da6b6f7dc88057e40710859d5fd1beb5170a232ad5c233078ab262f",
     "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean": "9f11ffb8aaf738bb0ecdef0b12c1f120457631af06d75a657fb6793691de23a9",
     "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean": "5e820385fc6b918637af6ff5fdcbc85a0b6746884814dc138113f09b7cf0d788",
     "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean": "c96b2d11b39fa9dfe7b64abdcf29d72fc44a42c7fb6a1c4faa5fccea8ea62a28",
