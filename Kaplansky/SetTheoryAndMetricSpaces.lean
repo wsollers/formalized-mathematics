@@ -101,3 +101,4 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CategoryBasics
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CategoryExamples
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CantorCategory
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.MazurGame
+import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CategoryExercises

@@ -61,7 +61,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 5.3 | 39 | 39 | 16 | 23 | 0 |
 | 6.1 | 17 | 17 | 6 | 11 | 0 |
 | 6.2 | 16 | 16 | 4 | 12 | 0 |
-| 6.3 | 25 | 16 | 5 | 11 | 9 |
+| 6.3 | 25 | 25 | 6 | 19 | 0 |
 | A1 | 13 | 0 | 0 | 0 | 13 |
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
@@ -177,3 +177,5 @@ Section 6.2 core was committed as `5227d61`. All 16 items are now verified, incl
 Section 6.2 was completed in `a2c1cd5`. Section 6.3 is fully audited (25 items), including the recovered Mazur game claim and informal exercise. Its four definitions, three category bridges and Theorems 78–79 are verified. All 79 numbered theorems and both numbered lemmas are now verified; this is not full-book completion, because Section 6.3 examples/exercises and the appendixes remain. The build and checker verified 767 source items plus one supporting theorem (1536 declarations and aliases).
 
 Section 6.3 core was committed as `92bf3d0`. Seven further items are verified: the singleton and finite-set criteria, rational and convergent-sequence examples, all Cantor-set properties, the unique nested-interval outcome, and the corrected Mazur response strategy. The strategy handles either turn parity and keeps every response nondegenerate while avoiding successive nowhere dense pieces. The build and checker verified 774 source items plus one supporting theorem (1550 declarations and aliases). Nine numbered exercises remain in this section.
+
+Section 6.3 examples were committed as `07c3e6f`. All 25 items are now verified, including all nine numbered exercises and starred Exercise 9. The infinite isolated-point result uses Baire density of singleton interiors, and the irrational-set argument retains the real closed-set convention. Chapter 6 is complete, with no new deferrals. The build and checker verified 783 source items plus one supporting theorem (1568 declarations and aliases). Appendix 1 PDF images 131–135 have been reviewed.
