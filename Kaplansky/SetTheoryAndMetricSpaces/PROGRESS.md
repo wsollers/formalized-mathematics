@@ -2,7 +2,7 @@
 
 Updated 2026-12-11. The chapter-by-chapter pass has reached the end of the book.
 Every section through 6.3 and Appendixes 1–3 is audited; all 154 PDF pages
-are accounted for. **889 of 893 source items are verified.** Four reviewed
+are accounted for. **890 of 893 source items are verified.** Three reviewed
 items remain unproved with explicit reasons below. Full proof coverage is
 not claimed, and the checker's strict full-book-completion flag remains false.
 
@@ -27,7 +27,7 @@ Numbered lemmas verified: **2/2**.
 | 3.2 | 32 | 32 | 18 | 14 | 0 |
 | 3.3 | 27 | 27 | 9 | 18 | 0 |
 | 3.4 | 12 | 12 | 4 | 8 | 0 |
-| 4.1 | 41 | 40 | 12 | 28 | 1 |
+| 4.1 | 41 | 41 | 12 | 29 | 0 |
 | 4.2 | 31 | 31 | 17 | 14 | 0 |
 | 4.3 | 47 | 47 | 21 | 26 | 0 |
 | 4.4 | 24 | 24 | 14 | 10 | 0 |
@@ -43,18 +43,14 @@ Numbered lemmas verified: **2/2**.
 
 Validation: `lake build Kaplansky` and the Kaplansky coverage checker pass.
 All 889 source declarations, one supporting theorem, and their 890 direct
-aliases pass the transitive axiom audit (1780 constants). Dependencies are
+aliases pass the transitive axiom audit (1782 constants). Dependencies are
 acyclic. No forbidden proof construct or Landau import occurs in Kaplansky;
 Landau has no Mathlib imports. All 11 checker tests pass. The stale
 missing-review test now explicitly removes the review from its fixture.
 
-The four unproved items are retained as `inventoried`, with no placeholder
+The three unproved items are retained as `inventoried`, with no placeholder
 Lean declarations:
 
-- **Section 4.1, starred Exercise 13(b):** the five-point degenerate-triangle
-  characterization of real-line embeddability. The missing compatibility
-  lemma must show that an incompatible four-point configuration excludes a
-  fifth point. Parts (a) and (c) are proved.
 - **Section 5.1, starred Exercise 17:** existence of midpoints in a complete
   metrically convex space. The proposed Zorn argument still needs bounds
   for chains of nested metric segments.
@@ -66,8 +62,8 @@ Lean declarations:
   reduced uncountable primary groups with equal invariants and a proof of
   nonisomorphism remain unconstructed.
 
-Details and searches attempted are in `coverage/issues.json`. The two
-starred exercises use the deferral provision of PROMPT section 9. The Ulm
+Details and searches attempted are in `coverage/issues.json`. The remaining
+starred exercise uses the deferral provision of PROMPT section 9. The Ulm
 claims are explicit proof gaps recorded under its section 10 accounting
 requirement, not verified or weakened replacements.
 
@@ -85,3 +81,7 @@ Recent verified increments are `f41e21a` (maximal-subobject counterexamples),
 `78d2352` (arbitrary-rank free subgroups and the Appendix 3 audit), and
 `1b46f60` (the first 47 Appendix 3 items). Earlier section reports and
 commit details remain in Git history.
+
+Exercise 4.1.13(b) is now verified: signed distances from two anchors
+give an isometric embedding into the real line. A fifth point rules out
+the exceptional four-point configuration by finite linear arithmetic.

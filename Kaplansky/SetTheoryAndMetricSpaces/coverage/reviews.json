@@ -6832,13 +6832,13 @@
   },
   "4.1.exercise-13": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Exercise 13(b), converse: every metric space with at least five points and all triangles degenerate admits an isometric embedding into the real line. The real-line direction and four-point counterexample are separately tracked as parts a and c.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_13",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.DegenerateTrianglesAndRealEmbedding",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/DegenerateEmbedding.lean",
     "mathlib_reference": null,
     "proof_origin": "local"
   },

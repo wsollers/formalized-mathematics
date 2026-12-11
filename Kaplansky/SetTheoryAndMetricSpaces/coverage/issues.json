@@ -145,7 +145,7 @@
   },
   {
     "id": "section4-1-exercise13-converse",
-    "status": "open",
+    "status": "resolved",
     "affected_items": [
       "4.1.exercise-13"
     ],
@@ -158,7 +158,7 @@
     ],
     "review": "Section 4.1 PDF images reviewed; searched Mathlib metric/isometry and normed-space modules for degenerate-triangle and real-embedding characterizations.",
     "problem": "The starred five-point converse has no matching Mathlib theorem found. A signed-distance construction relative to two anchors reduces the proof to compatibility of every pair; the four-cycle counterexample shows why degenerate triples alone do not imply that compatibility.",
-    "resolution": "Deferred under PROMPT.md section 9 after considering anchored signed coordinates and a finite five-point distance analysis. The missing lemma is that any incompatible four-point configuration exhausts the space, ruling out a fifth distinct point. No theorem or placeholder is asserted for the converse. The real-line direction and explicit four-point L1 counterexample are implemented separately; continue in book order."
+    "resolution": "Verified exercise_13 constructs signed distances from two distinct anchors. For each pair, a fifth point outside the anchors and pair exists by finite cardinality. The ten degenerate-triangle constraints force signed-coordinate distance compatibility, proved by kernel-checked real linear arithmetic and finite case splits. The resulting map is an Isometry into Mathlib real numbers."
   },
   {
     "id": "section5-1-appendix-completions",

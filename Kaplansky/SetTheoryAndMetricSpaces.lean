@@ -44,6 +44,7 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Transforms
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Combinations
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.RealIsometries
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Degenerate
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.DegenerateEmbedding
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Constructions
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Extension
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.QuotientDiameter

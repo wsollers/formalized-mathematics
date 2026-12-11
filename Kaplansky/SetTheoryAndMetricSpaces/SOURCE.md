@@ -68,8 +68,8 @@ All 154 PDF pages have been audited against page images as of 2026-12-11.
 The section audits cover every section through 6.3 and Appendixes 1–3;
 `coverage/book_audit.json` accounts for the front matter, blank pages,
 bibliography and index. All candidates are classified or excluded with reasons.
-Inventory completion is distinct from proof completion: 889 of 893 source
-items are verified; four unproved items have explicit reasons in
+Inventory completion is distinct from proof completion: 890 of 893 source
+items are verified; three unproved items have explicit reasons in
 `coverage/issues.json`.
 `exclusions.json` records reviewed duplicate candidates and nonmathematical
 prose, with reasons; excluded items cannot also have review overlays.
