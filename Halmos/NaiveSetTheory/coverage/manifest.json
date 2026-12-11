@@ -1696,10 +1696,12 @@
       "dependencies": [
         "S09.definition.P042L017"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "An element belongs to the family union exactly when it belongs to at least one indexed set."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "An element belongs to the family union exactly when it belongs to at least one indexed set.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.mem_iUnion"
     },
     {
       "id": "S09.prose-candidate.P043L026",
@@ -1720,10 +1722,12 @@
         "S09.definition.P043L019",
         "S09.definition.P043L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a nonempty-index family, membership in its intersection is equivalent to membership in every term."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "For a nonempty-index family, membership in its intersection is equivalent to membership in every term.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.mem_iInter"
     },
     {
       "id": "S09.exercise.P043L043",
@@ -1745,10 +1749,11 @@
         "S04.definition.P022L024",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The intersection of the union of A_i and the union of B_j equals the union over pairs (i,j) of A_i intersect B_j."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "The intersection of the union of A_i and the union of B_j equals the union over pairs (i,j) of A_i intersect B_j.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S09.prose-candidate.P044L031",
@@ -1769,10 +1774,12 @@
         "S09.definition.P042L005",
         "S04.definition.P022L023"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Ordered triples, quadruples and other finite tuples are families on specified index sets of the corresponding size."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "Ordered triples, quadruples and other finite tuples are families on specified index sets of the corresponding size.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Fin"
     },
     {
       "id": "S09.prose-candidate.P044L040",
@@ -1796,10 +1803,12 @@
         "S05.definition.P025L004",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The restriction projection onto the J-indexed product is onto exactly when that target product is empty or the product over I minus J has a member. In particular, a member of the full product suffices; no choice principle is presumed."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "The restriction projection onto the J-indexed product is onto exactly when that target product is empty or the product over I minus J has a member. In particular, a member of the full product suffices; no choice principle is presumed.",
+      "proof_method": "proved_here",
+      "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
     },
     {
       "id": "S09.prose-candidate.P044L041",
@@ -1821,10 +1830,13 @@
         "S09.theorem.P044L030",
         "S08.notation.P038L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Projection to a singleton subindex set, identified by its evaluation bijection with the factor, gives the coordinate map x mapped to x_j."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "Projection to a singleton subindex set, identified by its evaluation bijection with the factor, gives the coordinate map x mapped to x_j.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Function.eval",
+      "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
     },
     {
       "id": "S09.prose-candidate.P045L007",
@@ -1846,10 +1858,12 @@
         "S09.definition.P044L019",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A function on a Cartesian product is called a function of several variables; one on a binary product is a function of two variables."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "A function on a Cartesian product is called a function of several variables; one on a binary product is a function of two variables.",
+      "proof_method": "proved_here",
+      "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
     },
     {
       "id": "S09.exercise.P045L009",
@@ -1870,10 +1884,11 @@
         "S09.definition.P042L017",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The product of the union of A_i and the union of B_j is the union over (i,j) of A_i times B_j, including empty index sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "The product of the union of A_i and the union of B_j is the union over (i,j) of A_i times B_j, including empty index sets.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S09.prose-candidate.P045L014",
@@ -1895,10 +1910,11 @@
         "S01.prose-candidate.P011L014",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The family union is the unique upper bound included in every upper bound of its terms; the upper-bound requirement is part of the characterization, including for the empty family."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "The family union is the unique upper bound included in every upper bound of its terms; the upper-bound requirement is part of the characterization, including for the empty family.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S10.prose-candidate.P046L027",
@@ -10789,10 +10805,11 @@
         "S08.notation.P038L010",
         "S07.definition.P035L026O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A family in X is a function from an index set I to X; members of I are indices, its values are terms, and its range is the indexed set."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "A family in X is a function from an index set I to X; members of I are indices, its values are terms, and its range is the indexed set.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S09.definition.P042L015",
@@ -10813,10 +10830,11 @@
         "S09.definition.P042L005",
         "S05.prose-candidate.P027L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A family of subsets of X is a function from its index set to PowerSet(X)."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "A family of subsets of X is a function from its index set to PowerSet(X).",
+      "proof_method": "proved_here"
     },
     {
       "id": "S09.definition.P042L017",
@@ -10838,10 +10856,12 @@
         "S07.definition.P035L026O02",
         "S04.prose-candidate.P020L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of a family of sets is the union of its range."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "The union of a family of sets is the union of its range.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.iUnion"
     },
     {
       "id": "S09.theorem.P042L027",
@@ -10865,10 +10885,12 @@
         "S08.definition.P040L044",
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For index set Two, the family union is the binary union of its terms at Zero and One."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "For index set Two, the family union is the binary union of its terms at Zero and One.",
+      "proof_method": "proved_here",
+      "representation_note": "Bool represents the source two-element index set, as justified by the preceding section TwoAsBoolBridge."
     },
     {
       "id": "S09.theorem.P042L029",
@@ -10890,10 +10912,12 @@
         "S08.prose-candidate.P039L034",
         "S07.definition.P035L026O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every collection is the range of a family, namely its identity map."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "Every collection is the range of a family, namely its identity map.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Subtype.range_coe"
     },
     {
       "id": "S09.theorem.P043L011",
@@ -10914,10 +10938,11 @@
         "S09.definition.P042L017",
         "S09.prose-candidate.P042L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If K is the union of index sets I_j over j in J, union of A_k over K equals union over j of union over i in I_j of A_i; empty index sets are allowed."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "If K is the union of index sets I_j over j in J, union of A_k over K equals union over j of union over i in I_j of A_i; empty index sets are allowed.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S09.exercise.P043L015",
@@ -10939,10 +10964,12 @@
         "S08.definition.P040L032",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Formulate generalized commutativity as invariance of the union under a bijective relabelling of the index set and prove it."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "Formulate generalized commutativity as invariance of the union under a bijective relabelling of the index set and prove it.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Function.Surjective.iUnion_comp"
     },
     {
       "id": "S09.theorem.P043L017",
@@ -10963,10 +10990,11 @@
         "S09.definition.P042L017",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of an empty-index family is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "The union of an empty-index family is empty.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S09.definition.P043L019",
@@ -10988,10 +11016,12 @@
         "S07.definition.P035L026O02",
         "S04.prose-candidate.P023L040"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a family with nonempty domain, its intersection is the unrestricted intersection of its range."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "For a family with nonempty domain, its intersection is the unrestricted intersection of its range.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.iInter"
     },
     {
       "id": "S09.definition.P043L025",
@@ -11013,10 +11043,12 @@
         "S07.definition.P035L026",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A family is nonempty when its index set, equivalently its function domain, is nonempty; this does not assert that its terms are nonempty sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "A family is nonempty when its index set, equivalently its function domain, is nonempty; this does not assert that its terms are nonempty sets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nonempty"
     },
     {
       "id": "S09.theorem.P043L030",
@@ -11038,10 +11070,12 @@
         "S08.definition.P040L032",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A bijective relabelling of a nonempty index set preserves the unrestricted intersection."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "A bijective relabelling of a nonempty index set preserves the unrestricted intersection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Function.Surjective.iInter_comp"
     },
     {
       "id": "S09.theorem.P043L030O02",
@@ -11063,10 +11097,11 @@
         "S09.definition.P042L017",
         "S09.definition.P043L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For nonempty J and nonempty I_j for each j, intersection over their union equals the iterated unrestricted intersection. These conditions ensure all displayed intersections are defined."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "For nonempty J and nonempty I_j for each j, intersection over their union equals the iterated unrestricted intersection. These conditions ensure all displayed intersections are defined.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S09.theorem.P043L036",
@@ -11087,10 +11122,12 @@
         "S09.definition.P042L017",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "B intersect the union of A_i equals the union of B intersect A_i, including empty index sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "B intersect the union of A_i equals the union of B intersect A_i, including empty index sets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter_iUnion"
     },
     {
       "id": "S09.theorem.P043L038",
@@ -11111,10 +11148,12 @@
         "S09.definition.P043L019",
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a nonempty-index family, B union its intersection equals the intersection of B union each term."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "For a nonempty-index family, B union its intersection equals the intersection of B union each term.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.union_iInter"
     },
     {
       "id": "S09.exercise.P043L044",
@@ -11136,10 +11175,11 @@
         "S04.definition.P021L039",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For two nonempty index sets, the union of the two family intersections equals the intersection over pairs (i,j) of A_i union B_j. The complete second equation is omitted from the text extraction after the word and."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "For two nonempty index sets, the union of the two family intersections equals the intersection over pairs (i,j) of A_i union B_j. The complete second equation is omitted from the text extraction after the word and.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S09.notation.P044L007",
@@ -11160,10 +11200,12 @@
         "S09.definition.P042L005",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A double index i,j means a single index (i,j) in the Cartesian product of the two index sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "summary": "A double index i,j means a single index (i,j) in the Cartesian product of the two index sets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Prod"
     },
     {
       "id": "S09.theorem.P044L012",
@@ -11187,10 +11229,12 @@
         "S08.definition.P040L032",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For distinct indices a,b, families z on {a,b} with z_a in X and z_b in Y correspond bijectively to X times Y via z mapped to (z_a,z_b)."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "For distinct indices a,b, families z on {a,b} with z_a in X and z_b in Y correspond bijectively to X times Y via z mapped to (z_a,z_b).",
+      "proof_method": "proved_here",
+      "representation_note": "The index carrier consists exactly of two specified distinct indices. For a source pair {a,b}, use its subtype; evaluation is proved bijective."
     },
     {
       "id": "S09.definition.P044L019",
@@ -11213,10 +11257,12 @@
         "S09.definition.P042L017",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The Cartesian product of a family X_i is the set of function graphs on I whose value at each i lies in X_i. It can be specified inside the function set from I to the union of the family's range."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "The Cartesian product of a family X_i is the set of function graphs on I whose value at each i lies in X_i. It can be specified inside the function set from I to the union of the family's range.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.pi"
     },
     {
       "id": "S09.theorem.P044L027",
@@ -11237,10 +11283,11 @@
         "S09.definition.P044L019",
         "S08.definition.P038L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "When every term of the family equals X, its product is the function set from I to X, including empty I."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "When every term of the family equals X, its product is the function set from I to X, including empty I.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S09.theorem.P044L028",
@@ -11261,10 +11308,13 @@
         "S09.definition.P044L019",
         "S09.theorem.P044L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For two distinct indices, the family product corresponds bijectively to the earlier binary Cartesian product; the encodings need not be equal."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "For two distinct indices, the family product corresponds bijectively to the earlier binary Cartesian product; the encodings need not be equal.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "piFinTwoEquiv",
+      "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
     },
     {
       "id": "S09.theorem.P044L030",
@@ -11288,10 +11338,13 @@
         "S08.definition.P040L032",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A product indexed by a singleton corresponds bijectively to its sole factor by evaluation."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "A product indexed by a singleton corresponds bijectively to its sole factor by evaluation.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Equiv.piUnique",
+      "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
     },
     {
       "id": "S09.definition.P044L033",
@@ -11313,10 +11366,13 @@
         "S08.definition.P039L039",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For J included in I, the projection from the full product to the J-indexed product sends each tuple to its restriction to J; this is a function for all families."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "For J included in I, the projection from the full product to the J-indexed product sends each tuple to its restriction to J; this is a function for all families.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.restrict",
+      "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
     },
     {
       "id": "S09.exercise.P045L010",
@@ -11337,10 +11393,11 @@
         "S09.definition.P043L019",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For two nonempty index sets, the product of the two unrestricted family intersections is the intersection over (i,j) of A_i times B_j."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "For two nonempty index sets, the product of the two unrestricted family intersections is the intersection over (i,j) of A_i times B_j.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S09.exercise.P045L013",
@@ -11361,10 +11418,12 @@
         "S09.definition.P043L019",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The intersection of a nonempty-index family is included in each term."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "The intersection of a nonempty-index family is included in each term.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.iInter_subset"
     },
     {
       "id": "S09.exercise.P045L013O02",
@@ -11385,10 +11444,12 @@
         "S09.definition.P042L017",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every term of a family is included in its union."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "Every term of a family is included in its union.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.subset_iUnion"
     },
     {
       "id": "S09.exercise.P045L016",
@@ -11410,10 +11471,11 @@
         "S01.prose-candidate.P011L014",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a nonempty-index family, its intersection is the unique lower bound including every lower bound of its terms."
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+      "summary": "For a nonempty-index family, its intersection is the unique lower bound including every lower bound of its terms.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S10.definition.P046L004",
@@ -22255,6 +22317,33 @@
       "readable_alias": null,
       "purpose": "Bool is equivalent to the two source sets Zero and One.",
       "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FamilyUnionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section09.FamilyUnionBridge",
+      "readable_alias": null,
+      "purpose": "Indexed union equals union of the range.",
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FamilyIntersectionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section09.FamilyIntersectionBridge",
+      "readable_alias": null,
+      "purpose": "Indexed intersection equals intersection of the nonempty range.",
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FamilyProductBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section09.FamilyProductBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib Set.pi equals a dependent function product after passing to subtypes.",
+      "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
       "status": "verified",
       "dependencies": []
     }

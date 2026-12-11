@@ -11,5 +11,7 @@ import Halmos.NaiveSetTheory.Section07.Partitions
 import Halmos.NaiveSetTheory.Section08.Functions
 import Halmos.NaiveSetTheory.Section08.Fibers
 import Halmos.NaiveSetTheory.Section08.Characteristic
+import Halmos.NaiveSetTheory.Section09.Families
+import Halmos.NaiveSetTheory.Section09.Products
 
 /-! Ordinary Mathlib formalization following Halmos/PROMPT.md. -/

@@ -142,5 +142,32 @@
     "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.FamilyUnionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section09.FamilyUnionBridge",
+    "readable_alias": null,
+    "purpose": "Indexed union equals union of the range.",
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FamilyIntersectionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section09.FamilyIntersectionBridge",
+    "readable_alias": null,
+    "purpose": "Indexed intersection equals intersection of the nonempty range.",
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FamilyProductBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section09.FamilyProductBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib Set.pi equals a dependent function product after passing to subtypes.",
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

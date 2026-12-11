@@ -3322,9 +3322,10 @@
       "S08.notation.P038L010",
       "S07.definition.P035L026O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "proved_here"
   },
   "S09.definition.P042L015": {
     "kind": "definition",
@@ -3334,9 +3335,10 @@
       "S09.definition.P042L005",
       "S05.prose-candidate.P027L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "proved_here"
   },
   "S09.definition.P042L017": {
     "kind": "definition",
@@ -3347,9 +3349,11 @@
       "S07.definition.P035L026O02",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.iUnion"
   },
   "S09.prose-candidate.P042L026": {
     "kind": "theorem",
@@ -3358,9 +3362,11 @@
     "dependencies": [
       "S09.definition.P042L017"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.mem_iUnion"
   },
   "S09.theorem.P042L027": {
     "kind": "theorem",
@@ -3373,9 +3379,11 @@
       "S08.definition.P040L044",
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Bool represents the source two-element index set, as justified by the preceding section TwoAsBoolBridge."
   },
   "S09.theorem.P042L029": {
     "kind": "theorem",
@@ -3386,9 +3394,11 @@
       "S08.prose-candidate.P039L034",
       "S07.definition.P035L026O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Subtype.range_coe"
   },
   "S09.theorem.P043L011": {
     "kind": "theorem",
@@ -3398,9 +3408,10 @@
       "S09.definition.P042L017",
       "S09.prose-candidate.P042L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "proved_here"
   },
   "S09.exercise.P043L015": {
     "kind": "exercise",
@@ -3411,9 +3422,11 @@
       "S08.definition.P040L032",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.Surjective.iUnion_comp"
   },
   "S09.theorem.P043L017": {
     "kind": "theorem",
@@ -3423,9 +3436,10 @@
       "S09.definition.P042L017",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "proved_here"
   },
   "S09.definition.P043L019": {
     "kind": "definition",
@@ -3436,9 +3450,11 @@
       "S07.definition.P035L026O02",
       "S04.prose-candidate.P023L040"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.iInter"
   },
   "S09.definition.P043L025": {
     "kind": "definition",
@@ -3449,9 +3465,11 @@
       "S07.definition.P035L026",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nonempty"
   },
   "S09.prose-candidate.P043L026": {
     "kind": "theorem",
@@ -3461,9 +3479,11 @@
       "S09.definition.P043L019",
       "S09.definition.P043L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.mem_iInter"
   },
   "S09.theorem.P043L030": {
     "kind": "theorem",
@@ -3474,9 +3494,11 @@
       "S08.definition.P040L032",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.Surjective.iInter_comp"
   },
   "S09.theorem.P043L030O02": {
     "kind": "theorem",
@@ -3487,9 +3509,10 @@
       "S09.definition.P042L017",
       "S09.definition.P043L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "proved_here"
   },
   "S09.theorem.P043L036": {
     "kind": "theorem",
@@ -3499,9 +3522,11 @@
       "S09.definition.P042L017",
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inter_iUnion"
   },
   "S09.theorem.P043L038": {
     "kind": "theorem",
@@ -3511,9 +3536,11 @@
       "S09.definition.P043L019",
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.union_iInter"
   },
   "S09.exercise.P043L043": {
     "kind": "exercise",
@@ -3524,9 +3551,10 @@
       "S04.definition.P022L024",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "proved_here"
   },
   "S09.exercise.P043L044": {
     "kind": "exercise",
@@ -3537,9 +3565,10 @@
       "S04.definition.P021L039",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "proved_here"
   },
   "S09.notation.P044L007": {
     "kind": "notation",
@@ -3549,9 +3578,11 @@
       "S09.definition.P042L005",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Families.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Prod"
   },
   "S09.theorem.P044L012": {
     "kind": "theorem",
@@ -3564,9 +3595,11 @@
       "S08.definition.P040L032",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "proved_here",
+    "representation_note": "The index carrier consists exactly of two specified distinct indices. For a source pair {a,b}, use its subtype; evaluation is proved bijective."
   },
   "S09.definition.P044L019": {
     "kind": "definition",
@@ -3578,9 +3611,11 @@
       "S09.definition.P042L017",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.pi"
   },
   "S09.theorem.P044L027": {
     "kind": "theorem",
@@ -3590,9 +3625,10 @@
       "S09.definition.P044L019",
       "S08.definition.P038L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "proved_here"
   },
   "S09.theorem.P044L028": {
     "kind": "theorem",
@@ -3602,9 +3638,12 @@
       "S09.definition.P044L019",
       "S09.theorem.P044L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "piFinTwoEquiv",
+    "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
   },
   "S09.theorem.P044L030": {
     "kind": "theorem",
@@ -3617,9 +3656,12 @@
       "S08.definition.P040L032",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Equiv.piUnique",
+    "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
   },
   "S09.prose-candidate.P044L031": {
     "kind": "definition",
@@ -3629,9 +3671,11 @@
       "S09.definition.P042L005",
       "S04.definition.P022L023"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Fin"
   },
   "S09.definition.P044L033": {
     "kind": "definition",
@@ -3642,9 +3686,12 @@
       "S08.definition.P039L039",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.restrict",
+    "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
   },
   "S09.prose-candidate.P044L040": {
     "kind": "theorem",
@@ -3657,9 +3704,11 @@
       "S05.definition.P025L004",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
   },
   "S09.prose-candidate.P044L041": {
     "kind": "definition",
@@ -3670,9 +3719,12 @@
       "S09.theorem.P044L030",
       "S08.notation.P038L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.eval",
+    "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
   },
   "S09.prose-candidate.P045L007": {
     "kind": "definition",
@@ -3683,9 +3735,11 @@
       "S09.definition.P044L019",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Factors are types, or subtypes of source sets. FamilyProductBridge identifies the Set.pi product with dependent functions into the factors. Fin 2 and Unique index carriers represent two-point and singleton index sets."
   },
   "S09.exercise.P045L009": {
     "kind": "exercise",
@@ -3695,9 +3749,10 @@
       "S09.definition.P042L017",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "proved_here"
   },
   "S09.exercise.P045L010": {
     "kind": "exercise",
@@ -3707,9 +3762,10 @@
       "S09.definition.P043L019",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "proved_here"
   },
   "S09.exercise.P045L013": {
     "kind": "exercise",
@@ -3719,9 +3775,11 @@
       "S09.definition.P043L019",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.iInter_subset"
   },
   "S09.exercise.P045L013O02": {
     "kind": "exercise",
@@ -3731,9 +3789,11 @@
       "S09.definition.P042L017",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.subset_iUnion"
   },
   "S09.prose-candidate.P045L014": {
     "kind": "exercise",
@@ -3744,9 +3804,10 @@
       "S01.prose-candidate.P011L014",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "proved_here"
   },
   "S09.exercise.P045L016": {
     "kind": "exercise",
@@ -3757,9 +3818,10 @@
       "S01.prose-candidate.P011L014",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
+    "proof_method": "proved_here"
   },
   "S10.definition.P046L004": {
     "kind": "definition",

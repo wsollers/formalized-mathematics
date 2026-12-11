@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 242,
-  "checked_constants_including_aliases": 468,
+  "checked_declarations": 280,
+  "checked_constants_including_aliases": 541,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -236,6 +236,42 @@
     ],
     "Halmos.NaiveSetTheory.Section08.FunctionsFromEmpty": [
       "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.exercise_P043L043": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.IntersectionOfFamilyUnions": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.prose_candidate_P044L040": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.PartialProductProjectionOntoCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.exercise_P045L009": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.ProductOfFamilyUnions": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.prose_candidate_P045L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.FamilyUnionLeastUpperBound": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.primitive_P010L010": [
@@ -1174,6 +1210,158 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P042L027": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.TwoIndexedUnion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P042L029": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.CollectionIsFamilyRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P043L011": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.FamilyUnionAssociative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.exercise_P043L015": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.FamilyUnionReindexing": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P043L017": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.EmptyFamilyUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P043L030": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.FamilyIntersectionReindexing": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P043L030O02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.FamilyIntersectionAssociative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P043L036": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.IntersectionDistributesOverFamilyUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P043L038": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.UnionDistributesOverFamilyIntersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.exercise_P043L044": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.UnionOfFamilyIntersections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P044L012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.PairIndexedFamiliesCorrespondToPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P044L028": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.TwoIndexedProductCorrespondence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.theorem_P044L030": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.SingletonIndexedProductCorrespondence": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.exercise_P045L010": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.ProductOfFamilyIntersections": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.exercise_P045L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.FamilyIntersectionLowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.exercise_P045L013O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.FamilyUnionUpperBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.exercise_P045L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section09.FamilyIntersectionGreatestLowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -1296,6 +1484,16 @@
     "Halmos.NaiveSetTheory.Section08.CanonicalQuotientMap": [],
     "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L033": [],
     "Halmos.NaiveSetTheory.Section08.InclusionIsOneToOne": [],
+    "Halmos.NaiveSetTheory.Section09.prose_candidate_P042L026": [],
+    "Halmos.NaiveSetTheory.Section09.FamilyUnionMembership": [],
+    "Halmos.NaiveSetTheory.Section09.prose_candidate_P043L026": [],
+    "Halmos.NaiveSetTheory.Section09.FamilyIntersectionMembership": [],
+    "Halmos.NaiveSetTheory.Section09.prose_candidate_P044L031": [],
+    "Halmos.NaiveSetTheory.Section09.FiniteIndexedTuple": [],
+    "Halmos.NaiveSetTheory.Section09.prose_candidate_P044L041": [],
+    "Halmos.NaiveSetTheory.Section09.FamilyCoordinateProjection": [],
+    "Halmos.NaiveSetTheory.Section09.prose_candidate_P045L007": [],
+    "Halmos.NaiveSetTheory.Section09.FunctionOfSeveralVariables": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -1422,8 +1620,29 @@
     "Halmos.NaiveSetTheory.Section08.FunctionAssignmentNotation": [],
     "Halmos.NaiveSetTheory.Section08.exercise_P041L023": [],
     "Halmos.NaiveSetTheory.Section08.NoFunctionsToEmptyFromNonempty": [],
+    "Halmos.NaiveSetTheory.Section09.definition_P042L005": [],
+    "Halmos.NaiveSetTheory.Section09.IndexedFamily": [],
+    "Halmos.NaiveSetTheory.Section09.definition_P042L015": [],
+    "Halmos.NaiveSetTheory.Section09.FamilyOfSubsets": [],
+    "Halmos.NaiveSetTheory.Section09.definition_P042L017": [],
+    "Halmos.NaiveSetTheory.Section09.FamilyUnion": [],
+    "Halmos.NaiveSetTheory.Section09.definition_P043L019": [],
+    "Halmos.NaiveSetTheory.Section09.FamilyIntersection": [],
+    "Halmos.NaiveSetTheory.Section09.definition_P043L025": [],
+    "Halmos.NaiveSetTheory.Section09.NonemptyFamily": [],
+    "Halmos.NaiveSetTheory.Section09.notation_P044L007": [],
+    "Halmos.NaiveSetTheory.Section09.DoubleIndexNotation": [],
+    "Halmos.NaiveSetTheory.Section09.definition_P044L019": [],
+    "Halmos.NaiveSetTheory.Section09.FamilyProduct": [],
+    "Halmos.NaiveSetTheory.Section09.theorem_P044L027": [],
+    "Halmos.NaiveSetTheory.Section09.ConstantFamilyProduct": [],
+    "Halmos.NaiveSetTheory.Section09.definition_P044L033": [],
+    "Halmos.NaiveSetTheory.Section09.PartialProductProjection": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge": [],
-    "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": []
+    "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": [],
+    "Halmos.NaiveSetTheory.Section09.FamilyUnionBridge": [],
+    "Halmos.NaiveSetTheory.Section09.FamilyIntersectionBridge": [],
+    "Halmos.NaiveSetTheory.Section09.FamilyProductBridge": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
@@ -1439,9 +1658,11 @@
     "Halmos/NaiveSetTheory/Section08/Characteristic.lean": "4a2ffb438db6990c38229750c2e9ed8d52934ff2956f675c6481d82af826bec9",
     "Halmos/NaiveSetTheory/Section08/Fibers.lean": "a09193ab03c2514becd6adcf4e10f15e02fecf2aaad83574e4c8cb76066bdfac",
     "Halmos/NaiveSetTheory/Section08/Functions.lean": "bbe12d42cd153f38b4b44ac5bdfbaa35128effa21fd510b36bc192394372f506",
-    "Halmos/NaiveSetTheory.lean": "4fa8af87d8007801ecbf4088545dfdf1a52338c2b0a4566bc1f9ae4a673d1882",
+    "Halmos/NaiveSetTheory/Section09/Families.lean": "c05a8e489be281553e3b1d4691fadfc6169118cdfc61b3c42621efbbc3a32a4e",
+    "Halmos/NaiveSetTheory/Section09/Products.lean": "c8b3bba3ac3bfd1f9a07bdb4bc36b59cc6e407e0ed7f38b87e4dc1cd47f5a4d7",
+    "Halmos/NaiveSetTheory.lean": "8e84f6b6e0670b41b5d0c0b355081550b266529ac19df18d9fe88eff288a21a6",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "9d4872bd09d0179bf5d1145c0a509021e4a8811c015e65317258b5d1cdabb19b"
+  "manifest_sha256": "6201bbd67a5e654706d76df87592e414433def96a36fa88f11bd04e49d45a8aa"
 }
