@@ -41,5 +41,14 @@
   "2.1.prose-candidate.P036L026": "Proof enumeration notation inside Theorem 1, not a separate statement. Empty members are handled by the theorem without requiring an enumeration of each.",
   "2.1.prose-candidate.P036L038": "Proof enumeration notation inside Theorem 1, not a separate statement. Empty members are handled by the theorem without requiring an enumeration of each.",
   "2.2.prose-candidate.P042L043": "Repeats the cardinal-equality criterion at P042L007.",
-  "2.2.prose-candidate.P045L024": "Hint within Exercise 2; its conclusion is included in the parent exercise."
+  "2.2.prose-candidate.P045L024": "Hint within Exercise 2; its conclusion is included in the parent exercise.",
+  "2.3.prose-candidate.P045L036": "Notation and introductory prose; the comparison definitions are separate reviewed entries.",
+  "2.3.prose-candidate.P050L033": "Historical biography, not a mathematical claim.",
+  "2.3.prose-candidate.P050L035": "Historical biography, not a mathematical claim.",
+  "2.3.prose-candidate.P052L012": "Local partial-bijection notation within the proof of Theorem 10, not an independent definition used by the book.",
+  "2.3.prose-candidate.P052L013": "Verification of the local partial-bijection order within Theorem 10 proof.",
+  "2.3.prose-candidate.P052L017": "Transitivity check within the local order construction in Theorem 10 proof.",
+  "2.3.prose-candidate.P052L025": "Definition of the union map within the proof of Theorem 10; its well-definedness is a proof step.",
+  "2.3.prose-candidate.P052L033": "Injectivity check on the local union map within Theorem 10 proof.",
+  "2.3.prose-candidate.P053L010": "Local extension of a maximal partial bijection in the contradiction proving Theorem 10."
 }

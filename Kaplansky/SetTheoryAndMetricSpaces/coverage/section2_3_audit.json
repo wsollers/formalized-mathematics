@@ -1,0 +1,32 @@
+{
+  "section": "2.3",
+  "source_span": {
+    "start": [
+      45,
+      32
+    ],
+    "end": [
+      54,
+      18
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 45–54 inspected with cached text.",
+  "paragraph_accounting": {
+    "45:32-46:23": "Comparison definitions, representative independence, finite/infinite examples, proper-image warning, reflexivity/transitivity and powerset cardinal notation.",
+    "46:24-47:8": "Singleton injection, strict Cantor inequality, iterated strict growth. Historical attribution is context.",
+    "47:9-41": "Theorems 7 and 8, and deduction; the deduction is part of the proof, not a separate result.",
+    "47:42-49:10": "Finite, bilateral and unilateral cycle definitions, orbit equivalence and decomposition claims are all retained.",
+    "49:12-49:47": "Bijective core claim retained. Cyclewise shift/identity construction is a proof of Theorem 8, not a second theorem.",
+    "50:3-51:14": "Theorem 9; informal failed infinite-pairing argument and historical biographies excluded as context.",
+    "51:15-51:25": "Zorn principle, maximal-element definition, and antichain observation retained; Zorn is proved using Mathlib.",
+    "51:26-53:22": "Theorem 10 and its local partial-bijection construction; local order, chain union and one-pair extension are proof steps accounted for by Theorem 10, not independent notions.",
+    "53:24-54:18": "Theorem 11 and all six exercises; Exercise 1 has seven cases, Exercise 3 has both monotonicity and fixed-point construction."
+  },
+  "domain_decisions": [
+    "Empty types permitted throughout.",
+    "Zorn and chain completeness include empty chains; thus nonemptiness is derived, not silently assumed.",
+    "Positive-integer translations require positive step; integer translation permits zero and negative steps.",
+    "Inverse map exercise has domain nonzero rationals."
+  ]
+}

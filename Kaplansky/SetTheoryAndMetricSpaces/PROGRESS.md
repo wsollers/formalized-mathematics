@@ -44,7 +44,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 1.5 | 18 | 18 | 12 | 6 | 0 |
 | 2.1 | 34 | 34 | 21 | 13 | 0 |
 | 2.2 | 27 | 27 | 9 | 18 | 0 |
-| 2.3 | 31 | 0 | 0 | 0 | 31 |
+| 2.3 | 34 | 27 | 13 | 14 | 7 |
 | 2.4 | 4 | 0 | 0 | 0 | 4 |
 | 2.5 | 5 | 0 | 0 | 0 | 5 |
 | 2.6 | 21 | 0 | 0 | 0 | 21 |
@@ -66,11 +66,11 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **6/79**.
+Numbered theorems verified: **11/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 278 source
-declarations, one supporting theorem, and their 279 direct aliases pass the
-transitive axiom audit (558 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 305 source
+declarations, one supporting theorem, and their 306 direct aliases pass the
+transitive axiom audit (612 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -98,5 +98,10 @@ Section 2.2 is fully verified: 27 entries, including Cantor’s Theorem 6,
 the diagonal examples, the Russell and semantic paradox arguments, and all
 five interval/irrational/transcendental cardinality exercises.
 
-Next: Section 2.3, beginning with its source audit.
+Section 2.3 is image-audited (34 entries); 27 entries are verified, including
+Theorems 7–11, Zorn’s lemma, comparison definitions and the powerset
+cardinality claims. Finite and arbitrary permutation cycle decompositions and the bijective core
+are verified. The general injective-map partition and six exercises remain open.
+
+Next: complete the Section 2.3 cycle results, then its exercises.
 The rest of the book remains open; a successful build is not full coverage.

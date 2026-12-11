@@ -3404,26 +3404,6 @@
       "proof_origin": "local"
     },
     {
-      "id": "2.3.prose-candidate.P045L036",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 45,
-        "printed_page": "31",
-        "line_start": 36
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P045L036",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
       "id": "2.3.definition.P045L038",
       "kind": "definition",
       "original_identifier": null,
@@ -3435,17 +3415,19 @@
         "printed_page": "31",
         "line_start": 38
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.definition_P045L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cardinalLE",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalLessOrEqual",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "Cardinal comparison is Mathlib Cardinal less-or-equal.",
+      "mathlib_reference": "Cardinal.le_def",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.3.prose-candidate.P045L039",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "2.3",
@@ -3455,17 +3437,19 @@
         "printed_page": "31",
         "line_start": 39
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P045L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cardinalLEIffEmbedding",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalComparisonByEmbedding",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "Cardinal comparison of types is equivalent to existence of an embedding, independent of equivalent representatives.",
+      "mathlib_reference": "Cardinal.le_def",
+      "proof_origin": "local"
     },
     {
       "id": "2.3.prose-candidate.P045L041",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "2.3",
@@ -3475,17 +3459,19 @@
         "printed_page": "31",
         "line_start": 41
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P045L041",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cardinalLT",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalStrictComparison",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "Strict comparison is Mathlib Cardinal less-than; it is equivalent to less-or-equal and inequality.",
+      "mathlib_reference": "lt_iff_le_and_ne",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.3.prose-candidate.P046L019",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "2.3",
@@ -3495,13 +3481,15 @@
         "printed_page": "32",
         "line_start": 19
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P046L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.powerSetCardinal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PowerSetCardinal",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "The cardinal of the powerset is two raised to the cardinal of the set.",
+      "mathlib_reference": "Cardinal.mk_set",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-7",
@@ -3517,11 +3505,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_7",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CantorSchroederBernstein",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "Injections in both directions imply a bijection.",
+      "mathlib_reference": "Function.Embedding.schroeder_bernstein",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-8",
@@ -3537,15 +3527,17 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_8",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.IntermediateSubsetIsEquinumerous",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "An injective self-map with range contained in C yields an equivalence of its domain with C.",
+      "mathlib_reference": "Function.Embedding.antisymm",
+      "proof_origin": "local"
     },
     {
       "id": "2.3.prose-candidate.P048L012",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "2.3",
@@ -3555,17 +3547,19 @@
         "printed_page": "34",
         "line_start": 12
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P048L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.bilateralCycle",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.BilateralInfiniteCycle",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "A bilateral infinite cycle is an injective integer-indexed sequence with f(a_i)=a_(i+1).",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.3.prose-candidate.P048L016",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "2.3",
@@ -3575,17 +3569,22 @@
         "printed_page": "34",
         "line_start": 16
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P048L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.permutationCycleDecomposition",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PermutationCycleDecomposition",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Cycles.lean",
+      "summary": "The orbit classes of a permutation partition its type; each orbit is a finite periodic cycle or a bilateral infinite cycle.",
+      "mathlib_reference": [
+        "MulAction.zpow_smul_eq_iff_minimalPeriod_dvd",
+        "MulAction.zpow_mod_period_smul"
+      ],
+      "proof_origin": "local"
     },
     {
       "id": "2.3.prose-candidate.P048L031",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "2.3",
@@ -3595,17 +3594,19 @@
         "printed_page": "34",
         "line_start": 31
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P048L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.permutationOrbitEquivalence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PermutationOrbitEquivalence",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Cycles.lean",
+      "summary": "Being an integer iterate of a permutation is an equivalence relation.",
+      "mathlib_reference": "Equiv.Perm.SameCycle.equivalence",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.3.prose-candidate.P048L033",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "2.3",
@@ -3615,17 +3616,19 @@
         "printed_page": "34",
         "line_start": 33
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P048L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.unilateralCycle",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.UnilateralInfiniteCycle",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "A unilateral infinite cycle is an injective natural-indexed sequence obeying f(a_i)=a_(i+1), whose initial element is outside the range of f.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.3.prose-candidate.P049L006",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "2.3",
@@ -3635,17 +3638,18 @@
         "printed_page": "35",
         "line_start": 6
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P049L006",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.injectionCycleDecomposition",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.InjectionCycleDecomposition",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "The indecomposable invariant classes of an injective self-map partition its type into finite periodic, bilateral infinite, or unilateral infinite cycles.",
       "mathlib_reference": null
     },
     {
       "id": "2.3.prose-candidate.P049L018",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "2.3",
@@ -3655,13 +3659,15 @@
         "printed_page": "35",
         "line_start": 18
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P049L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.bijectiveCore",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.BijectiveCore",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/InjectionCycles.lean",
+      "summary": "For an injective self-map, the points with predecessors of every finite length form the greatest subset mapped onto itself; its complement consists of the forward orbits of points outside the range.",
+      "mathlib_reference": "Function.Injective.iterate",
+      "proof_origin": "local"
     },
     {
       "id": "theorem-9",
@@ -3677,55 +3683,17 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_9",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalComparisonIsPartialOrder",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "2.3.prose-candidate.P050L033",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 50,
-        "printed_page": "36",
-        "line_start": 33
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P050L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "2.3.prose-candidate.P050L035",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 50,
-        "printed_page": "36",
-        "line_start": 35
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P050L035",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "Cardinal less-or-equal is reflexive, transitive and antisymmetric.",
+      "mathlib_reference": "Cardinal.partialOrder",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.3.principle.P051L015",
-      "kind": "principle",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "2.3",
@@ -3735,13 +3703,15 @@
         "printed_page": "37",
         "line_start": 15
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.principle_P051L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.zornPrinciple",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.ZornPrinciple",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "If every chain in a partial order has an upper bound, there is a maximal element. Empty chains are included; this is a theorem, not a new axiom.",
+      "mathlib_reference": "zorn_le",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-10",
@@ -3757,131 +3727,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_10",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.SetsAreComparableByInjection",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "2.3.prose-candidate.P052L012",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 52,
-        "printed_page": "38",
-        "line_start": 12
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P052L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "2.3.prose-candidate.P052L013",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 52,
-        "printed_page": "38",
-        "line_start": 13
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P052L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "2.3.prose-candidate.P052L017",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 52,
-        "printed_page": "38",
-        "line_start": 17
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P052L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "2.3.prose-candidate.P052L025",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 52,
-        "printed_page": "38",
-        "line_start": 25
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P052L025",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "2.3.prose-candidate.P052L033",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 52,
-        "printed_page": "38",
-        "line_start": 33
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P052L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "2.3.prose-candidate.P053L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 53,
-        "printed_page": "39",
-        "line_start": 10
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.prose_candidate_P053L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "For any two types there is an embedding in at least one direction.",
+      "mathlib_reference": "Function.Embedding.total",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-11",
@@ -3897,11 +3749,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_11",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalNumbersAreLinearlyOrdered",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "summary": "Cardinal less-or-equal is a linear order, in particular any two cardinals are comparable.",
+      "mathlib_reference": "Cardinal.linearOrder",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.3.exercise-1",
@@ -3916,11 +3770,12 @@
         "line_start": 28
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.ConcreteCycleStructures",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Describe all cycles for translations by 1, 2 and positive n on positive integers; translation by any integer on integers; doubling positive integers; x maps to 2-x on integers; and inversion on nonzero rationals. Residue or odd-part classes describe the infinite cycles; the involutions have the specified fixed points and two-cycles.",
       "mathlib_reference": null
     },
     {
@@ -3936,11 +3791,12 @@
         "line_start": 37
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.LatticeHasUniqueMaximalElement",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "A lattice whose every chain has an upper bound has a unique maximal element.",
       "mathlib_reference": null
     },
     {
@@ -3956,11 +3812,12 @@
         "line_start": 39
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.FixedPointSchroederBernstein",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "For f:A to B and g:B to A, S maps to complement of g(image-complement of f(S)) is monotone. For injective f and g, a fixed point yields a bijection A to B.",
       "mathlib_reference": null
     },
     {
@@ -3976,11 +3833,12 @@
         "line_start": 3
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.MaximalAntichainExists",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Every partial order contains an antichain maximal under inclusion.",
       "mathlib_reference": null
     },
     {
@@ -3996,11 +3854,12 @@
         "line_start": 9
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PartialOrderExtendsToLinearOrder",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Every partial order extends to a linear order.",
       "mathlib_reference": null
     },
     {
@@ -4016,11 +3875,12 @@
         "line_start": 17
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.ChainCompleteLatticeIsComplete",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "A lattice in which every chain has a least upper bound and a greatest lower bound has these bounds for every subset. Empty chains are included.",
       "mathlib_reference": null
     },
     {
@@ -15203,6 +15063,276 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.RussellClassNotASet",
       "mathlib_reference": null,
       "proof_origin": "local"
+    },
+    {
+      "id": "2.3.theorem.P046L003",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 46,
+        "printed_page": "32",
+        "line_start": 3
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every finite cardinal is strictly less than every infinite cardinal.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.finiteBelowInfinite",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.FiniteBelowInfinite",
+      "mathlib_reference": "Cardinal.natCast_lt_aleph0",
+      "proof_origin": "local"
+    },
+    {
+      "id": "2.3.theorem.P046L004",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 46,
+        "printed_page": "32",
+        "line_start": 4
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "Aleph zero is at most every infinite cardinal, and strictly less than every uncountable cardinal.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.alephZeroComparison",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.AlephZeroComparison",
+      "mathlib_reference": [
+        "Cardinal.aleph0_le_mk",
+        "Cardinal.aleph0_lt_mk"
+      ],
+      "proof_origin": "local"
+    },
+    {
+      "id": "2.3.example.P046L006",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 46,
+        "printed_page": "32",
+        "line_start": 6
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "The successor injection on natural numbers is not onto, but its range has the same cardinality as its domain.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.properImageEqualCardinal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.ProperImageEqualCardinal",
+      "mathlib_reference": "Equiv.ofInjective",
+      "proof_origin": "local"
+    },
+    {
+      "id": "2.3.theorem.P046L013",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 46,
+        "printed_page": "32",
+        "line_start": 13
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "Cardinal comparison is reflexive and transitive.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cardinalReflexiveTransitive",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalReflexiveTransitive",
+      "mathlib_reference": "le_trans",
+      "proof_origin": "local"
+    },
+    {
+      "id": "2.3.theorem.P046L020",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 46,
+        "printed_page": "32",
+        "line_start": 20
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "Equivalent types have equivalent powersets, with cardinal two to the original cardinal.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.powerSetCardinalWellDefined",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PowerSetCardinalWellDefined",
+      "mathlib_reference": "Cardinal.mk_set",
+      "proof_origin": "local"
+    },
+    {
+      "id": "2.3.theorem.P046L024",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 46,
+        "printed_page": "32",
+        "line_start": 24
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "The singleton function is injective.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.singletonInjection",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.SingletonInjection",
+      "mathlib_reference": "Set.singleton_injective",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "2.3.theorem.P046L025",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 46,
+        "printed_page": "32",
+        "line_start": 25
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every cardinal is strictly smaller than two raised to that cardinal.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cantorStrictInequality",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CantorStrictInequality",
+      "mathlib_reference": "Cardinal.cantor",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "2.3.theorem.P046L041",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 46,
+        "printed_page": "32",
+        "line_start": 41
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "Repeated powerset cardinal formation gives a strictly increasing sequence.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.iteratedPowerSetsStrictMono",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.IteratedPowerSetsStrictMono",
+      "mathlib_reference": "Cardinal.cantor",
+      "proof_origin": "local"
+    },
+    {
+      "id": "2.3.theorem.P047L042",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 47,
+        "printed_page": "33",
+        "line_start": 42
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Cycles.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every point of a permutation of a finite type is periodic; its orbit classes give disjoint finite cycles.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.finitePermutationCycles",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.FinitePermutationCycles",
+      "mathlib_reference": [
+        "Function.Injective.mem_periodicPts",
+        "Setoid.isPartition_classes"
+      ],
+      "proof_origin": "local"
+    },
+    {
+      "id": "2.3.definition.P048L029",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 48,
+        "printed_page": "34",
+        "line_start": 29
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "Integer iterates of a permutation use Mathlib integer powers.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.integerIterate",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.IntegerIterate",
+      "mathlib_reference": "zpow_add",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "2.3.definition.P051L020",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 51,
+        "printed_page": "37",
+        "line_start": 20
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "A maximal element is Mathlib IsMax.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.maximalElement",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.MaximalElement",
+      "mathlib_reference": "IsMax",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "2.3.theorem.P051L022",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 51,
+        "printed_page": "37",
+        "line_start": 22
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
+      "source_review": "image-reviewed",
+      "summary": "If the whole partial order is an antichain, every element is maximal.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.antichainElementsMaximal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.AntichainElementsMaximal",
+      "mathlib_reference": "IsAntichain.eq",
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -15248,7 +15378,16 @@
     "2.1.prose-candidate.P036L026": "Proof enumeration notation inside Theorem 1, not a separate statement. Empty members are handled by the theorem without requiring an enumeration of each.",
     "2.1.prose-candidate.P036L038": "Proof enumeration notation inside Theorem 1, not a separate statement. Empty members are handled by the theorem without requiring an enumeration of each.",
     "2.2.prose-candidate.P042L043": "Repeats the cardinal-equality criterion at P042L007.",
-    "2.2.prose-candidate.P045L024": "Hint within Exercise 2; its conclusion is included in the parent exercise."
+    "2.2.prose-candidate.P045L024": "Hint within Exercise 2; its conclusion is included in the parent exercise.",
+    "2.3.prose-candidate.P045L036": "Notation and introductory prose; the comparison definitions are separate reviewed entries.",
+    "2.3.prose-candidate.P050L033": "Historical biography, not a mathematical claim.",
+    "2.3.prose-candidate.P050L035": "Historical biography, not a mathematical claim.",
+    "2.3.prose-candidate.P052L012": "Local partial-bijection notation within the proof of Theorem 10, not an independent definition used by the book.",
+    "2.3.prose-candidate.P052L013": "Verification of the local partial-bijection order within Theorem 10 proof.",
+    "2.3.prose-candidate.P052L017": "Transitivity check within the local order construction in Theorem 10 proof.",
+    "2.3.prose-candidate.P052L025": "Definition of the union map within the proof of Theorem 10; its well-definedness is a proof step.",
+    "2.3.prose-candidate.P052L033": "Injectivity check on the local union map within Theorem 10 proof.",
+    "2.3.prose-candidate.P053L010": "Local extension of a maximal partial bijection in the contradiction proving Theorem 10."
   },
   "supporting_declarations": [
     {
@@ -15581,70 +15720,70 @@
       "printed_page": "31",
       "librarian_printed_page": "31",
       "librarian_text_sha256": "f6777e9970d17720153b1033157106fcc514980970b323680a01047c4d062e98",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 46,
       "printed_page": "32",
       "librarian_printed_page": "32",
       "librarian_text_sha256": "7087277b258fcb1a0838387dd92c917daa581c0515541f0e2c21fc45c72d575f",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 47,
       "printed_page": "33",
       "librarian_printed_page": "33",
       "librarian_text_sha256": "d8f90f1625e060cb8c12ad3a8a4d41475ccbdc42ffc68edaf92eb8e38bc7bae3",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 48,
       "printed_page": "34",
       "librarian_printed_page": "34",
       "librarian_text_sha256": "861f3c4199a6c48602684e5d779ea29c81028a2f89c5d12566837243dc1bc2af",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 49,
       "printed_page": "35",
       "librarian_printed_page": "35",
       "librarian_text_sha256": "de3705f913f6f9af33d8c147d4ba4e4015fba1916a29a7d2d934d37242e8031c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 50,
       "printed_page": "36",
       "librarian_printed_page": "36",
       "librarian_text_sha256": "80d74c60d474ea41cbe7bd8bd8f40c302ce8867ebf95810a5e2c02ebdc076a1b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 51,
       "printed_page": "37",
       "librarian_printed_page": "37",
       "librarian_text_sha256": "d48eefa0b9b51accf80cdaebddff7c7b630392edb5888a9dbb858d5e7556ba6b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 52,
       "printed_page": "38",
       "librarian_printed_page": "38",
       "librarian_text_sha256": "512ea2f8e4bc8ebdb31368f57a727b966014a67e39fa6e70209e1fe0730401dc",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 53,
       "printed_page": "39",
       "librarian_printed_page": "39",
       "librarian_text_sha256": "112d608e584bb5123c1e9adbb5a8183a74d7a011e70717d6dc2cd11710cdae9a",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 54,
       "printed_page": "40",
       "librarian_printed_page": "40",
       "librarian_text_sha256": "4b0d20342146f4193709e1369e34f4ab5340b23cf388289952ea19c5b567074c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 55,

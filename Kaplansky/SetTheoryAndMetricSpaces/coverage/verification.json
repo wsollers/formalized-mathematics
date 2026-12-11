@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 279,
-  "checked_constants_including_aliases": 558,
+  "checked_declarations": 306,
+  "checked_constants_including_aliases": 612,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -894,6 +894,132 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cardinalLE": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalLessOrEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cardinalLEIffEmbedding": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalComparisonByEmbedding": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cardinalLT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalStrictComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.powerSetCardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PowerSetCardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CantorSchroederBernstein": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.IntermediateSubsetIsEquinumerous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.permutationCycleDecomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PermutationCycleDecomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.permutationOrbitEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PermutationOrbitEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.bijectiveCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.BijectiveCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalComparisonIsPartialOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.zornPrinciple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.ZornPrinciple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.SetsAreComparableByInjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.theorem_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalNumbersAreLinearlyOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -1618,6 +1744,114 @@
       "propext",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.finiteBelowInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.FiniteBelowInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.alephZeroComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.AlephZeroComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.properImageEqualCardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.ProperImageEqualCardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cardinalReflexiveTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CardinalReflexiveTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.powerSetCardinalWellDefined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.PowerSetCardinalWellDefined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.singletonInjection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.SingletonInjection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.cantorStrictInequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.CantorStrictInequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.iteratedPowerSetsStrictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.IteratedPowerSetsStrictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.finitePermutationCycles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.FinitePermutationCycles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.integerIterate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.IntegerIterate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.antichainElementsMaximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.AntichainElementsMaximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -1710,6 +1944,10 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.NoSurjectionOntoPowerSet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.diagonalMissing": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.DiagonalSetMissingFromRange": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.bilateralCycle": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.BilateralInfiniteCycle": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.unilateralCycle": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.UnilateralInfiniteCycle": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
@@ -1833,7 +2071,9 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.twoCardParadox": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.TwoCardParadox": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.liarParadox": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.LiarParadox": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.LiarParadox": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.maximalElement": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_3.MaximalElement": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -1861,7 +2101,10 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Exercises.lean": "3a3d5afd32f5ee788309e1c16810cbc112941f134878efe82e57cb2cbb474595",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/InfiniteSets.lean": "dca8e0b7f99747fb59c3b2340ae5862d9b08eef89bf2ea00f4d9f9953d0bd735",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean": "215becbdeb9ceb63f9691d1f37a972d15774a675cfcd9cfed7129f70875ec163",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "501959feb03d7f37ba7e7c48e50d1153712f3457163f72ca10849604127f2a67",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean": "2f382aa0733123832fa6663222d2cc588944d9c5ee683a7f671e8e3e05fe8656",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Cycles.lean": "605a87696809c3b31d7636b99b93add3eae3801c167275a4e0543c6d3cd40fc7",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/InjectionCycles.lean": "ea7e135d9638e48e33d355646de4471f6fa2fd140a8af1af54c52cc934280d01",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "ff272654049acfa52f71b9aa621e18bb323c541ebe8e35845118f332f2470e51",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

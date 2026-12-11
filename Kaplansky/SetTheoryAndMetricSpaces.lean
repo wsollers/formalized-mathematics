@@ -10,3 +10,6 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FixedPoints
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_5.InvariantPartition
 import Kaplansky.SetTheoryAndMetricSpaces.Section2_1.InfiniteSets
 import Kaplansky.SetTheoryAndMetricSpaces.Section2_2.Cardinals
+
+import Kaplansky.SetTheoryAndMetricSpaces.Section2_3.Comparison
+import Kaplansky.SetTheoryAndMetricSpaces.Section2_3.InjectionCycles

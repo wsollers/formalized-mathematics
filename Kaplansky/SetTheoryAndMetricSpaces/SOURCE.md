@@ -151,3 +151,9 @@ The semantic paradoxes are stated as contradictions between explicit
 propositions or relations; Russell’s argument also uses Mathlib ZFSet.
 All five exercises use Mathlib cardinality and real interval definitions.
 Page 45 remains in progress because Section 2.3 begins there.
+
+Section 2.3 was audited against PDF images 45–54: 34 reviewed entries.
+The first 27 entries are verified, including Theorems 7–11 and Zorn’s lemma.
+Cycle decomposition statements are retained as independent source claims;
+local partial-bijection notation within Theorem 10 is recorded as proof prose.
+Page 54 remains in progress for Section 2.4.
