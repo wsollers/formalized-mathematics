@@ -50,7 +50,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 2.6 | 30 | 30 | 15 | 15 | 0 |
 | 3.1 | 27 | 27 | 10 | 17 | 0 |
 | 3.2 | 32 | 32 | 18 | 14 | 0 |
-| 3.3 | 17 | 0 | 0 | 0 | 17 |
+| 3.3 | 27 | 27 | 9 | 18 | 0 |
 | 3.4 | 6 | 0 | 0 | 0 | 6 |
 | 4.1 | 35 | 0 | 0 | 0 | 35 |
 | 4.2 | 25 | 0 | 0 | 0 | 25 |
@@ -133,3 +133,5 @@ recursion. The aleph-two exponent calculation uses regularity to bound each
 countable map inside a smaller initial segment. No exercise is deferred.
 Next: Section 3.3, whose page images have been reviewed.
 The rest of the book remains open; a successful build is not full coverage.
+
+Section 3.3 is complete: both numbered lemmas, all choice formulations and supporting claims, and all six exercises are verified. The Bourbaki–Witt arguments preserve the existential chain-LUB hypotheses. The converse inner-inverse exercise explicitly recovers a selector from tagged points. No exercises are deferred. Both numbered lemmas are now verified (2/2); numbered theorems remain 25/79. The build and checker verified 446 source items plus one supporting theorem (894 declarations and aliases).

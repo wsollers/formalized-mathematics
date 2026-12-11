@@ -62,5 +62,12 @@
   "3.1.prose-candidate.P066L032": "Proof-local union of a chain of compatible well-orders for Theorem 22.",
   "3.1.prose-candidate.P066L043": "Continuation of the same chain-union proof; not a separate globally stated result.",
   "3.2.prose-candidate.P070L015": "Foundational caution and historical context, with the mathematical Burali-Forti claim separately retained at P070L011.",
-  "3.2.prose-candidate.P070L029": "Explanation of reused finite-cardinal notation; mathematical content retained in naturalOrdinals at P070L026."
+  "3.2.prose-candidate.P070L029": "Explanation of reused finite-cardinal notation; mathematical content retained in naturalOrdinals at P070L026.",
+  "3.3.prose-candidate.P072L042": "Continuation of the retained choice-function principle at P072L041.",
+  "3.3.prose-candidate.P075L018": "Proof-local restriction to an upper cone in Lemma 1; not a new global assertion. The formal lemma retains the original partial-order hypotheses.",
+  "3.3.prose-candidate.P076L028": "Proof-local poset of chains in the alternate proof of Lemma 2; the chain-union LUB fact is separately retained at P074L015.",
+  "3.3.prose-candidate.P076L041": "Proof-local choice map for AC to ZL-prime, accounted for by the retained principles and equivalence.",
+  "3.3.prose-candidate.P077L010": "Proof-local choice function in the second AC-to-Zorn proof.",
+  "3.3.prose-candidate.P077L012": "Continuation defining the proof-local strict upper-bound selector.",
+  "3.3.prose-candidate.P077L013": "Continuation of that selector definition; the underlying upper-bound-outside-chain claim is retained at P077L007."
 }

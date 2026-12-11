@@ -208,3 +208,7 @@ Theorem 22 remains valid on an empty type, although its proof using nonempty sub
 The displayed 2ω, 3ω, etc. mean successive copies of the natural order; Mathlib writes ω * 2, ω * 3. The source explicitly calls an ordinal countable when its cardinal is exactly ℵ₀ (PDF 70, lines 38–39); the formal predicate preserves this and does not silently include finite ordinals.
 
 The limit-cardinal definition (PDF 71, lines 25–26) needs positivity for its statement that ℵ₀ is first: zero has no immediate predecessor too. Use IsSuccLimit, which excludes zero. Burali–Forti is formalized as the failure of Small.{u} Ordinal.{u}; the type of all universe-u ordinals lives in a larger universe. Theorem 24 therefore includes the corresponding lift in the order type of Iio.
+
+## Section 3.3: empty chains and choice formulations
+
+Both numbered lemmas quantify every chain, including the empty chain. Their existential LUB hypothesis therefore already implies a nonempty carrier. Tower admissibility includes the empty-chain LUB. Exercise 5 handles empty types explicitly. Exercise 6 constructs its selector from the assumed inner inverse on tagged sets and elements. The equivalences of choice principles are theorems in Lean’s classical foundations, not claims of independence or elimination of Classical.choice.

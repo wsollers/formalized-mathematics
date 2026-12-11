@@ -5373,33 +5373,15 @@
         "printed_page": "58",
         "line_start": 41
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.principle_P072L041",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.3.prose-candidate.P072L042",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 72,
-        "printed_page": "58",
-        "line_start": 42
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.prose_candidate_P072L042",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.choiceFunction",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceFunction",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "summary": "Every type admits a function selecting an element from each of its nonempty subsets.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "lemma-1",
@@ -5415,11 +5397,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.lemma_1",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.NoEverywhereImmediateSuccessorMap",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean",
+      "summary": "In a partial order where every chain has a least upper bound, no self-map sends every point to an immediate strict successor.",
+      "mathlib_reference": "ChainCompletePartialOrder.nonempty_fixedPoints_of_inflationary",
+      "proof_origin": "local"
     },
     {
       "id": "lemma-2",
@@ -5435,135 +5419,17 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.lemma_2",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.NoEverywhereStrictlyIncreasingSelfMap",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.3.prose-candidate.P075L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 75,
-        "printed_page": "61",
-        "line_start": 18
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.prose_candidate_P075L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.3.prose-candidate.P076L028",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 76,
-        "printed_page": "62",
-        "line_start": 28
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.prose_candidate_P076L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.3.prose-candidate.P076L041",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 76,
-        "printed_page": "62",
-        "line_start": 41
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.prose_candidate_P076L041",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.3.prose-candidate.P077L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 77,
-        "printed_page": "63",
-        "line_start": 10
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.prose_candidate_P077L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.3.prose-candidate.P077L012",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 77,
-        "printed_page": "63",
-        "line_start": 12
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.prose_candidate_P077L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.3.prose-candidate.P077L013",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 77,
-        "printed_page": "63",
-        "line_start": 13
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.prose_candidate_P077L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean",
+      "summary": "In a partial order where every chain has a least upper bound, no self-map is strictly above the identity everywhere.",
+      "mathlib_reference": "ChainCompletePartialOrder.nonempty_fixedPoints_of_inflationary",
+      "proof_origin": "local"
     },
     {
       "id": "3.3.prose-candidate.P078L007",
-      "kind": "prose-candidate",
+      "kind": "principle",
       "original_identifier": null,
       "original_number": null,
       "section": "3.3",
@@ -5573,13 +5439,15 @@
         "printed_page": "64",
         "line_start": 7
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.prose_candidate_P078L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.countableChoice",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.CountableChoice",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "summary": "The transversal and product versions of choice hold in particular for countable index types.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.3.exercise-1",
@@ -5594,12 +5462,14 @@
         "line_start": 14
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.SurjectionCardinalBound",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Exercises.lean",
+      "summary": "A surjection A to B gives #B\u2264#A.",
+      "mathlib_reference": "Cardinal.mk_le_of_surjective",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.3.exercise-2",
@@ -5614,12 +5484,14 @@
         "line_start": 20
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.FiniteSubsetsOfInfiniteSet",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Exercises.lean",
+      "summary": "An infinite set and its collection of finite subsets have the same cardinality.",
+      "mathlib_reference": "Cardinal.mk_finset_of_infinite",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.3.exercise-3",
@@ -5634,12 +5506,14 @@
         "line_start": 26
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ExtendChainToMaximal",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Exercises.lean",
+      "summary": "Every chain extends to a maximal chain.",
+      "mathlib_reference": "IsChain.exists_maxChain",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.3.exercise-4",
@@ -5654,12 +5528,14 @@
         "line_start": 29
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.IncomparablePointsGiveTwoMaximalChains",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Exercises.lean",
+      "summary": "A poset that is not a chain has at least two distinct maximal chains.",
+      "mathlib_reference": "IsChain.exists_maxChain",
+      "proof_origin": "local"
     },
     {
       "id": "3.3.exercise-5",
@@ -5674,12 +5550,14 @@
         "line_start": 32
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.InnerInverseExists",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Exercises.lean",
+      "summary": "Every self-map f admits g with f composed with g composed with f equal to f, including on the empty type.",
+      "mathlib_reference": "Function.invFun_eq",
+      "proof_origin": "local"
     },
     {
       "id": "3.3.exercise-6",
@@ -5694,12 +5572,14 @@
         "line_start": 35
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.InnerInverseImpliesChoice",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Exercises.lean",
+      "summary": "The universal existence of inner inverses for self-maps implies a choice function on every type; use tagged points and a sentinel to recover a selector.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.4.prose-candidate.P078L046",
@@ -16375,6 +16255,380 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.TransfiniteConstruction",
       "mathlib_reference": "WellFoundedLT.fix_eq",
       "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.3.definition.P075L021",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 75,
+        "printed_page": "61",
+        "line_start": 21
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean",
+      "source_review": "image-reviewed",
+      "summary": "With a bottom element, a tower is Mathlib IsAdmissible with bottom as base: closed under the map and chain suprema.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.tower",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.Tower",
+      "mathlib_reference": "ChainCompletePartialOrder.IsAdmissible",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.3.definition.P075L029",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 75,
+        "printed_page": "61",
+        "line_start": 29
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean",
+      "source_review": "image-reviewed",
+      "summary": "The least tower is the intersection of all admissible subsets with bottom as base.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.leastTower",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.LeastTower",
+      "mathlib_reference": "ChainCompletePartialOrder.bot",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.3.principle.P073L016",
+      "kind": "principle",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 73,
+        "printed_page": "59",
+        "line_start": 16
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "The choice-function, Zorn, and well-ordering principles are equivalent as universe-indexed propositions in Lean classical foundations.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.choiceZornWellOrdering",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceZornWellOrdering",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.3.claim.P073L037",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 73,
+        "printed_page": "59",
+        "line_start": 37
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "In a well-order the least member of each nonempty subset supplies a choice function.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.choiceByMinimum",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceByMinimum",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.3.principle.P073L045",
+      "kind": "principle",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 73,
+        "printed_page": "59",
+        "line_start": 45
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "A partial order where every chain has a least upper bound has a maximal element.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.chainCompleteZorn",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChainCompleteZorn",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.3.principle.P074L007",
+      "kind": "principle",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 74,
+        "printed_page": "60",
+        "line_start": 7
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every partial order has a maximal chain, including the empty order.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.maximalChainPrinciple",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.MaximalChainPrinciple",
+      "mathlib_reference": "maxChain_spec",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.3.principle.P074L010",
+      "kind": "principle",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 74,
+        "printed_page": "60",
+        "line_start": 10
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "The upper-bound, least-upper-bound and maximal-chain formulations of Zorn are equivalent.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.zornVariants",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ZornVariants",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.3.claim.P074L015",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 74,
+        "printed_page": "60",
+        "line_start": 15
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "The union of a chain of chains is a chain and is the least upper bound under inclusion.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.chainOfChainsSupremum",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChainOfChainsSupremum",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.3.claim.P074L018",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 74,
+        "printed_page": "60",
+        "line_start": 18
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "An upper bound of a maximal chain in a partial order is a maximal element.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.maximalChainUpperBound",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.MaximalChainUpperBound",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.3.claim.P075L023",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 75,
+        "printed_page": "61",
+        "line_start": 23
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean",
+      "source_review": "image-reviewed",
+      "summary": "Mathlib admissibility at bottom is equivalent to the source three tower conditions, including closure under least upper bounds of empty chains.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.towerCharacterization",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.TowerCharacterization",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.3.claim.P075L028",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 75,
+        "printed_page": "61",
+        "line_start": 28
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean",
+      "source_review": "image-reviewed",
+      "summary": "The whole partial order is a tower.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.universalTower",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.UniversalTower",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.3.claim.P075L030",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 75,
+        "printed_page": "61",
+        "line_start": 30
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean",
+      "source_review": "image-reviewed",
+      "summary": "For an inflationary map the intersection of all towers is itself a tower.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.leastTowerAdmissible",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.LeastTowerAdmissible",
+      "mathlib_reference": "ChainCompletePartialOrder.bot_isAdmissible",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.3.claim.P075L032",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 75,
+        "printed_page": "61",
+        "line_start": 32
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean",
+      "source_review": "image-reviewed",
+      "summary": "For an inflationary map the least tower is a chain, as in the source argument under the stronger immediate-successor hypothesis.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.leastTowerChain",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.LeastTowerChain",
+      "mathlib_reference": "ChainCompletePartialOrder.IsExtremePt.bot_isChain",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.3.claim.P077L007",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 77,
+        "printed_page": "63",
+        "line_start": 7
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "In a poset with no maximal elements, every bounded chain has an upper bound outside itself.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.upperBoundOutsideChain",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.UpperBoundOutsideChain",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.3.principle.P077L038",
+      "kind": "principle",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 77,
+        "printed_page": "63",
+        "line_start": 38
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every pairwise disjoint family of nonempty subsets has a transversal contained in their union and meeting each member in exactly one element.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.choiceTransversal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceTransversal",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.3.principle.P078L005",
+      "kind": "principle",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 78,
+        "printed_page": "64",
+        "line_start": 5
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "A dependent product of nonempty types is nonempty.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.nonemptyProduct",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.NonemptyProduct",
+      "mathlib_reference": "Classical.choice",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.3.principle.P078L006",
+      "kind": "principle",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 78,
+        "printed_page": "64",
+        "line_start": 6
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean",
+      "source_review": "image-reviewed",
+      "summary": "Choice functions, disjoint-family transversals and nonempty dependent products are equivalent as classical universe-indexed propositions.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.choiceFormulations",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceFormulations",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -16441,7 +16695,14 @@
     "3.1.prose-candidate.P066L032": "Proof-local union of a chain of compatible well-orders for Theorem 22.",
     "3.1.prose-candidate.P066L043": "Continuation of the same chain-union proof; not a separate globally stated result.",
     "3.2.prose-candidate.P070L015": "Foundational caution and historical context, with the mathematical Burali-Forti claim separately retained at P070L011.",
-    "3.2.prose-candidate.P070L029": "Explanation of reused finite-cardinal notation; mathematical content retained in naturalOrdinals at P070L026."
+    "3.2.prose-candidate.P070L029": "Explanation of reused finite-cardinal notation; mathematical content retained in naturalOrdinals at P070L026.",
+    "3.3.prose-candidate.P072L042": "Continuation of the retained choice-function principle at P072L041.",
+    "3.3.prose-candidate.P075L018": "Proof-local restriction to an upper cone in Lemma 1; not a new global assertion. The formal lemma retains the original partial-order hypotheses.",
+    "3.3.prose-candidate.P076L028": "Proof-local poset of chains in the alternate proof of Lemma 2; the chain-union LUB fact is separately retained at P074L015.",
+    "3.3.prose-candidate.P076L041": "Proof-local choice map for AC to ZL-prime, accounted for by the retained principles and equivalence.",
+    "3.3.prose-candidate.P077L010": "Proof-local choice function in the second AC-to-Zorn proof.",
+    "3.3.prose-candidate.P077L012": "Continuation defining the proof-local strict upper-bound selector.",
+    "3.3.prose-candidate.P077L013": "Continuation of that selector definition; the underlying upper-bound-outside-chain claim is retained at P077L007."
   },
   "supporting_declarations": [
     {
@@ -16963,49 +17224,49 @@
       "printed_page": "58",
       "librarian_printed_page": "58",
       "librarian_text_sha256": "f415a478de57beca2cc7a083c750931747a86aeb0544d4ee9a424dffbdf4b540",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 73,
       "printed_page": "59",
       "librarian_printed_page": "59",
       "librarian_text_sha256": "a441b161601ea981318a458ff8ee14df03fced75c2a18e123c6aebabacf57f8c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 74,
       "printed_page": "60",
       "librarian_printed_page": "60",
       "librarian_text_sha256": "3b394ccf86dae340207dacc382ed74108756138e08d506edcc3dc66ecf6320ff",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 75,
       "printed_page": "61",
       "librarian_printed_page": "61",
       "librarian_text_sha256": "e5d221dcf2eee04bdc7075335993961d5c41529acc395d8a636cd298ce29d32b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 76,
       "printed_page": "62",
       "librarian_printed_page": "62",
       "librarian_text_sha256": "d8022965e1fdd2c3b84017f1c2ec619db8fe6b44e4fe4c3fb9525ffcad073ba2",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 77,
       "printed_page": "63",
       "librarian_printed_page": "63",
       "librarian_text_sha256": "58988ed6c6b708b27e2d95473faa6c40bd178ae32863f23d3e9cd8479c822bf9",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 78,
       "printed_page": "64",
       "librarian_printed_page": "64",
       "librarian_text_sha256": "e5d0cc1505119a679738dec11ca6981905dd702fdd30c3a640b35fff9e13603c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 79,

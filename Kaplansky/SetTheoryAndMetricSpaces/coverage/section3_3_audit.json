@@ -1,0 +1,29 @@
+{
+  "section": "3.3",
+  "source_span": {
+    "start": [
+      72,
+      29
+    ],
+    "end": [
+      78,
+      37
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 72–78 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "72:31-73:39": "Choice principle, AC/Zorn/well-order equivalence, and minimum-selector construction retained. Biography and subjective discussion are context.",
+    "73:40-74:39": "Zorn recall duplicates Section 2.3; least-upper-bound and maximal-chain versions, equivalence, union-of-chains and maximal-chain upper-bound argument retained. Presentation preferences are context.",
+    "74:41-76:34": "Both numbered lemmas retained with original existential chain-LUB hypotheses. Tower and least-tower aliases, exact bridge, existence/intersection/chain facts retained using Mathlib admissibility. Upper-cone restriction, comparison sets V/W and the chain-poset map are local proof devices.",
+    "76:36-77:34": "The two AC-to-Zorn proofs justify the retained equivalence. The outside-chain bound is separately retained. Special well-orders and their agreement set E are local constructions inside the second proof, not a new global order notion.",
+    "77:36-78:10": "Transversal and product formulations, their equivalence, and both countable specializations retained.",
+    "78:14-37": "All six exercises retained, including empty types and the explicit converse from inner inverses."
+  },
+  "domain_decisions": [
+    "Every-chain hypotheses include the empty chain and thus imply a nonempty carrier; no additional Nonempty assumption is inserted into either numbered lemma.",
+    "Tower admissibility is at a global bottom; the bridge explicitly includes the empty-chain least upper bound.",
+    "Equivalences are proved in Lean classical foundations and are not claims about relative consistency or elimination of Classical.choice.",
+    "Bourbaki-Witt proves the two lemmas without using Zorn; the local Mathlib chain-complete instance is constructed from the given existential LUBs."
+  ]
+}

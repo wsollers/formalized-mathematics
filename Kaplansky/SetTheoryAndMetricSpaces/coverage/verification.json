@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 420,
-  "checked_constants_including_aliases": 840,
+  "checked_declarations": 447,
+  "checked_constants_including_aliases": 894,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -1648,6 +1648,98 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.choiceFunction": [
+      "Classical.choice"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceFunction": [
+      "Classical.choice"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.lemma_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.NoEverywhereImmediateSuccessorMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.lemma_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.NoEverywhereStrictlyIncreasingSelfMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.countableChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.CountableChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.SurjectionCardinalBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.FiniteSubsetsOfInfiniteSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ExtendChainToMaximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.IncomparablePointsGiveTwoMaximalChains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.InnerInverseExists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.exercise_6": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.InnerInverseImpliesChoice": [
+      "propext"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -2888,6 +2980,142 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.choiceZornWellOrdering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceZornWellOrdering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.choiceByMinimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceByMinimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.chainCompleteZorn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChainCompleteZorn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.maximalChainPrinciple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.MaximalChainPrinciple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.zornVariants": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ZornVariants": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.chainOfChainsSupremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChainOfChainsSupremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.maximalChainUpperBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.MaximalChainUpperBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.towerCharacterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.TowerCharacterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.leastTowerAdmissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.LeastTowerAdmissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.leastTowerChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.LeastTowerChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.upperBoundOutsideChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.UpperBoundOutsideChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.choiceTransversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceTransversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.nonemptyProduct": [
+      "Classical.choice"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.NonemptyProduct": [
+      "Classical.choice"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.choiceFormulations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceFormulations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -3123,7 +3351,13 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.functionGraph": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionGraph": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.descendingChainCondition": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.DescendingChainCondition": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.DescendingChainCondition": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.tower": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.Tower": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.leastTower": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.LeastTower": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.universalTower": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.UniversalTower": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -3169,7 +3403,10 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean": "6dafad4e1bb882de50038b9d999ec745e80a08694ddd1b4de0bb32f7adcc9e32",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Exercises.lean": "06113a864e396262e14dfd6faed932d40c72be6e032b17674cea6a540f6e57ed",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean": "0077b4625bcefbf4199edb0ac7110363c999faf803c853bc9f6b91bb5220080b",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "f3f7e538826f3261f7e4456320a88b0580ce2a519c3d4b5296891e347567e2ab",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Exercises.lean": "b1138fbf65c82ae46ad1ba174b1ecad6a2f39cc69ca82b39a3eff177a17c0429",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean": "e2c2854f9902f87e03933434020249596f027a3f7378d6d5f07a659eab07f492",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean": "1c018e3c6b7e6f4f53c3984faf1f6d505dc1edb22337dadc823fe4bc88ea7c9d",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "77bcd1f4031bfbefcbd1cf8d0d3648498e455bff9e4dbf87595c530311432ad9",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
