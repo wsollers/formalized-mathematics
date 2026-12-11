@@ -64,13 +64,13 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 6.3 | 25 | 25 | 6 | 19 | 0 |
 | A1 | 27 | 27 | 6 | 21 | 0 |
 | A2 | 29 | 27 | 16 | 11 | 2 |
-| A3 | 51 | 0 | 0 | 0 | 51 |
+| A3 | 51 | 47 | 37 | 10 | 4 |
 
 Numbered theorems verified: **79/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 838 source
-declarations, one supporting theorem, and their 839 direct aliases pass the
-transitive axiom audit (1678 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 885 source
+declarations, one supporting theorem, and their 886 direct aliases pass the
+transitive axiom audit (1772 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -195,3 +195,5 @@ Appendix 2 definitions and initial algebra results were committed as `40a3c25`. 
 Appendix 2 subgroup and filtration results were committed as `5cec898`. Both nonexistence examples are now verified: the additive rationals have no maximal proper subgroup, and their zero-multiplication nonunital ring has no maximal proper two-sided ideal. The proof transports the subgroup result through an order isomorphism of ideal and subgroup lattices. The build and checker verified 837 source items plus one supporting theorem (1676 declarations and aliases). Three Appendix 2 results remain.
 
 Appendix 2 counterexamples were committed as `f41e21a`. The arbitrary-rank free-subgroup theorem is now verified: a well-order on an ambient basis supplies leading-coefficient ideals, chosen generators give an independent family, and well-founded descent proves spanning. No finite-rank hypothesis is added. The build and checker verified 838 source items plus one supporting theorem (1678 declarations and aliases). The two external Ulm classification claims remain unproved with explicit reasons in issues.json. Appendix 3 is fully image-audited, recovering 51 items and recording the empty-space, isometry-surjectivity and T1 conventions.
+
+The free-subgroup theorem and Appendix 3 audit were committed as `78d2352`. Appendix 3 now has 47 verified items: all 23 definition aliases, the basic topology and connectedness results, Tietze extension and its metric specialization, Tychonoff, and six counterexample/comparison claims. The real-line/open-interval homeomorphism explicitly separates completeness and properness from topological invariance. The build and checker verified 885 source items plus one supporting theorem (1772 declarations and aliases). Four Appendix 3 results remain.

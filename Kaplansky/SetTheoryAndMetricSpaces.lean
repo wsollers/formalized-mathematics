@@ -1,3 +1,6 @@
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix3.TopologyCounterexamples
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Definitions
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix3.TopologyBasics
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix2.FreeSubgroups
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix2.NoMaximalExamples
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Representation

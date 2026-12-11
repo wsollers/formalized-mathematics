@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 839,
-  "checked_constants_including_aliases": 1678,
+  "checked_declarations": 886,
+  "checked_constants_including_aliases": 1772,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -4062,6 +4062,64 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PTorsionSubgroup": [
       "propext"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.metricTopology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.MetricTopology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.topologyFromClosedSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.TopologyFromClosedSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.uniformSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.UniformSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.lindelofSpace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.LindelofSpace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.discreteTopology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.DiscreteTopology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.productTopologyBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ProductTopologyBasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -6816,6 +6874,308 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.neighborhood": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Neighborhood": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.sequenceConverges": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SequenceConverges": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.continuousAt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ContinuousAt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.firstCountableTopology": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.FirstCountableTopology": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.sequentialCompactness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SequentialCompactness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.countableCompactness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CountableCompactness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.compactness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Compactness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.boundedCompactness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.BoundedCompactness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.subspaceTopology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SubspaceTopology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.normalSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.NormalSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.openSetAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.OpenSetAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.indiscreteNotMetrizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.IndiscreteNotMetrizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.closedSetAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ClosedSetAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.neighborhoodCriterion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.NeighborhoodCriterion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.sequenceConvergenceCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SequenceConvergenceCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.closedImpliesSequentiallyClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ClosedImpliesSequentiallyClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.continuityCriteria": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ContinuityCriteria": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.isometryHomeomorphism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.IsometryHomeomorphism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.compactnessHomeomorphismInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompactnessHomeomorphismInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.completenessNotHomeomorphismInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompletenessNotHomeomorphismInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.countableCompactnessCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CountableCompactnessCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.propernessNotTopological": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.PropernessNotTopological": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.properImpliesLocallyCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ProperImpliesLocallyCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.locallyCompactNotProper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.LocallyCompactNotProper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.connectednessCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ConnectednessCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.realIntervalsConnected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.RealIntervalsConnected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.nontrivialDiscreteNotConnected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.NontrivialDiscreteNotConnected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.compactNotClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompactNotClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.compactHausdorffClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompactHausdorffClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.tietzeExtension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.TietzeExtension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.metricNormalAndTietze": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.MetricNormalAndTietze": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.tychonoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Tychonoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -6940,6 +7300,8 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.Separable": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.openBase": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.OpenBase": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.topologicalSpace": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.TopologicalSpace": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
@@ -7095,7 +7457,23 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ring": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Ring": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ideal": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Ideal": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Ideal": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.closedSet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ClosedSet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.continuous": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Continuous": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.homeomorphism": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Homeomorphism": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.separableSpace": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SeparableSpace": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.secondCountableTopology": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SecondCountableTopology": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.localCompactness": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.LocalCompactness": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.connectedness": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Connectedness": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.hausdorffSpace": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.HausdorffSpace": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/Antipodal.lean": "2ae7139ab246d00176b60df1bee0df6a19e7f18cc19c5cf4444b9baed20f09d0",
@@ -7112,6 +7490,9 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/NoMaximalExamples.lean": "a661297ff63d1983bda8084b24c2d2bc80d032299ea7376ccfae8f0ece2484e0",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/PowerSubgroups.lean": "e7dca34a81564fd00ed579cf01f010650f741d008f7dd9a34355c34bc2721ca0",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmBasics.lean": "330a3a3e9e80c95c840f5727dd2ef09471bfd891f76e168f5b127dfef9bf7f1b",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean": "f3f635dc1c61728cabf9d82e797478a61bb5ccc71ac6d2b639c92d93e1668fa5",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean": "32da7ba072168e81a454d38196417f891fa4a55a51d1a03f02b02802326c0142",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyCounterexamples.lean": "ebd3706bdca15765fcec16b321967636862a8f8aebdd3af2f626622035abd89b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean": "24535ec6e446079e76ec2be59a2fbe54ce353105794df7b27dbabea0d9f7c63e",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainPartitions.lean": "3a73014456c1788176ef6a20d2644654dd47c6bf837ac59782bbec8d3fc8882c",
@@ -7233,7 +7614,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExamples.lean": "356af336b7dd9e00edddb8be7ada387111cf746281aee953d78ad8ffee613393",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExercises.lean": "2f2786e2b49c6f40f0a8ced822c578c05eb674b2753605ac72973734bd4f6260",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/MazurGame.lean": "7dfc18184dd531819c1aa07c893af02a8bf157cc90d56e1322a39a4e14e46094",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "0179a21bb7b5730a5f0bde32e1825b3704a9fb361d59b7001f5d8d977ec1a417",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "8e9108d6ed781200c1c4c7a541d55bb3696c7137ce4cec61536fb4b806267e52",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

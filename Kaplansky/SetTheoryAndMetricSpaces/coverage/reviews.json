@@ -11097,87 +11097,87 @@
   },
   "A3.prose-candidate.P141L011": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A topology is Mathlib TopologicalSpace.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.topologicalSpace",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.TopologicalSpace",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "TopologicalSpace",
+    "proof_origin": "mathlib"
   },
   "A3.prose-candidate.P141L019": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A metric topology has precisely the sets containing an open ball around each point.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.metricTopology",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.MetricTopology",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "Metric.isOpen_iff",
+    "proof_origin": "mathlib"
   },
   "A3.prose-candidate.P142L010": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The closed-set axioms determine a topology by complementation. Use TopologicalSpace.ofClosed.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.topologyFromClosedSets",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.TopologyFromClosedSets",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "TopologicalSpace.ofClosed",
+    "proof_origin": "mathlib"
   },
   "A3.prose-candidate.P142L032": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "UniformSpace is the additional structure supporting uniform continuity, Cauchy filters and completeness.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.uniformSpace",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.UniformSpace",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "UniformSpace",
+    "proof_origin": "mathlib"
   },
   "A3.prose-candidate.P143L008": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "LindelofSpace means every open cover has a countable subcover.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.lindelofSpace",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.LindelofSpace",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "LindelofSpace",
+    "proof_origin": "mathlib"
   },
   "A3.prose-candidate.P143L039": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "DiscreteTopology means every subset is open.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.discreteTopology",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.DiscreteTopology",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "DiscreteTopology",
+    "proof_origin": "mathlib"
   },
   "A3.prose-candidate.P145L010": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The product topology has a basis consisting of open cylinders restricting only finitely many coordinates.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.productTopologyBasis",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ProductTopologyBasis",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "isTopologicalBasis_pi",
+    "proof_origin": "mathlib"
   },
   "A3.prose-candidate.P145L018": {
     "kind": "theorem",
@@ -11193,291 +11193,303 @@
   },
   "A3.definition.P142L005O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Closed sets are Mathlib IsClosed.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.closedSet",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ClosedSet",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "IsClosed",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P142L013O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Neighborhoods are the Mathlib nhds filter.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.neighborhood",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Neighborhood",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "nhds",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P142L016O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Sequence convergence is Filter.Tendsto u atTop (nhds x).",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.sequenceConverges",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SequenceConverges",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "Filter.Tendsto",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P142L025O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Continuity at a point is Mathlib ContinuousAt.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.continuousAt",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ContinuousAt",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "ContinuousAt",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P142L027O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Continuity on the space is Mathlib Continuous.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.continuous",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Continuous",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "Continuous",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P142L038O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Homeomorphism is the Mathlib bundled homeomorphism.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.homeomorphism",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Homeomorphism",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "Homeomorph",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P143L006O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "SeparableSpace means existence of a countable dense subset.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.separableSpace",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SeparableSpace",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "TopologicalSpace.SeparableSpace",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P143L009O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "SecondCountableTopology means a countable open basis.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.secondCountableTopology",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SecondCountableTopology",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "SecondCountableTopology",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P143L010O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "FirstCountableTopology means countably generated neighborhood filters.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.firstCountableTopology",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.FirstCountableTopology",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "FirstCountableTopology",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P143L015O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Sequential compactness is Mathlib IsSeqCompact on the whole space.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.sequentialCompactness",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SequentialCompactness",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "IsSeqCompact",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P143L016O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Use Mathlib CountablyCompactSpace; its equivalence to the printed accumulation-point condition requires T1 and is separately retained.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.countableCompactness",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CountableCompactness",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "CountablyCompactSpace",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P143L017O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Compactness is Mathlib CompactSpace, without an implicit Hausdorff hypothesis.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.compactness",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Compactness",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "CompactSpace",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P143L027O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Local compactness is Mathlib LocallyCompactSpace, without implicit separation assumptions.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.localCompactness",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.LocalCompactness",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "LocallyCompactSpace",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P143L030O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "For metric spaces, bounded compactness is Mathlib ProperSpace.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.boundedCompactness",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.BoundedCompactness",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "ProperSpace",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P143L034O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The printed clopen-set definition permits the empty space, so use PreconnectedSpace. ConnectedSpace additionally requires nonemptiness.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.connectedness",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Connectedness",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "PreconnectedSpace",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P144L006O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Hausdorff means Mathlib T2Space.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.hausdorffSpace",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.HausdorffSpace",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "T2Space",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P144L010O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The subspace topology is TopologicalSpace.induced under the subtype inclusion.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.subspaceTopology",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SubspaceTopology",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "TopologicalSpace.induced",
+    "proof_origin": "mathlib"
   },
   "A3.definition.P144L029O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "NormalSpace separates disjoint closed subsets by disjoint open subsets, without adding T1.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.normalSpace",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.NormalSpace",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/Definitions.lean",
+    "mathlib_reference": "NormalSpace",
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P141L014O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Empty and whole sets, arbitrary unions and finite intersections of open sets are open.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.openSetAxioms",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.OpenSetAxioms",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": [
+      "isOpen_sUnion",
+      "Set.Finite.isOpen_sInter"
+    ],
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P141L022O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The indiscrete topology on a nontrivial type is not metrizable.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.indiscreteNotMetrizable",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.IndiscreteNotMetrizable",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyCounterexamples.lean",
+    "mathlib_reference": [
+      "TopologicalSpace.indiscrete_iff_forall_inseparable",
+      "Inseparable.eq"
+    ],
     "proof_origin": "local"
   },
   "A3.theorem.P142L007O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Empty and whole sets, arbitrary intersections and finite unions of closed sets are closed.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.closedSetAxioms",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ClosedSetAxioms",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": [
+      "isClosed_sInter",
+      "Set.Finite.isClosed_biUnion"
+    ],
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P142L014O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A set is a neighborhood of x iff it contains an open set containing x.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.neighborhoodCriterion",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.NeighborhoodCriterion",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "mem_nhds_iff",
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P142L017O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Convergence of a sequence is equivalent to eventual membership in every neighborhood.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.sequenceConvergenceCriterion",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SequenceConvergenceCriterion",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": [
+      "Filter.tendsto_def",
+      "Filter.mem_atTop_sets"
+    ],
     "proof_origin": "local"
   },
   "A3.theorem.P142L019O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every closed subset of a topological space is sequentially closed.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.closedImpliesSequentiallyClosed",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ClosedImpliesSequentiallyClosed",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "IsClosed.isSeqClosed",
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P142L020O01": {
     "kind": "theorem",
@@ -11493,50 +11505,60 @@
   },
   "A3.theorem.P142L026O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Continuity at a point has the neighborhood criterion, and continuity on the space is equivalent to open preimages.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.continuityCriteria",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ContinuityCriteria",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": [
+      "Filter.tendsto_def",
+      "continuous_def"
+    ],
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P142L041O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A bijective isometry is a homeomorphism; there exists a homeomorphism of metric spaces that is not an isometry. The surjectivity requirement is explicit.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.isometryHomeomorphism",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.IsometryHomeomorphism",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyCounterexamples.lean",
+    "mathlib_reference": [
+      "Topology.IsEmbedding.toHomeomorphOfSurjective",
+      "Homeomorph.mulLeft₀"
+    ],
     "proof_origin": "local"
   },
   "A3.theorem.P142L044O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A homeomorphism preserves compactness.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.compactnessHomeomorphismInvariant",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompactnessHomeomorphismInvariant",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "Topology.IsEmbedding.isCompact_iff",
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P142L045O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "There are homeomorphic metric spaces of which exactly one is complete.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.completenessNotHomeomorphismInvariant",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompletenessNotHomeomorphismInvariant",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyCounterexamples.lean",
+    "mathlib_reference": [
+      "orderIsoIooNegOneOne",
+      "completeSpace_coe_iff_isComplete",
+      "isClosed_Ioo_iff"
+    ],
     "proof_origin": "local"
   },
   "A3.theorem.P143L003O01": {
@@ -11565,146 +11587,149 @@
   },
   "A3.theorem.P143L026O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "In a T1 space, countable compactness is equivalent to every infinite subset having an accumulation point. T1 is necessary for the equivalence with Mathlib countable compactness.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.countableCompactnessCriterion",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CountableCompactnessCriterion",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "isCountablyCompact_iff_infinite_subset_has_accPt",
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P143L031O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Properness is not a topological invariant: a proper metric space is homeomorphic to a nonproper one.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.propernessNotTopological",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.PropernessNotTopological",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyCounterexamples.lean",
+    "mathlib_reference": "orderIsoIooNegOneOne",
     "proof_origin": "local"
   },
   "A3.theorem.P143L032O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every proper metric space is locally compact.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.properImpliesLocallyCompact",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ProperImpliesLocallyCompact",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "ProperSpace",
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P143L033O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A locally compact metric space need not be proper.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.locallyCompactNotProper",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.LocallyCompactNotProper",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyCounterexamples.lean",
+    "mathlib_reference": "ProperSpace",
     "proof_origin": "local"
   },
   "A3.theorem.P143L035O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "PreconnectedSpace is equivalent to every clopen subset being empty or the whole space.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.connectednessCriterion",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ConnectednessCriterion",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "preconnectedSpace_iff_clopen",
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P143L036O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The real line is connected, and every real interval is preconnected, including empty intervals.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.realIntervalsConnected",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.RealIntervalsConnected",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "Set.OrdConnected.isPreconnected",
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P143L037O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A discrete space with at least two points is not preconnected.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.nontrivialDiscreteNotConnected",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.NontrivialDiscreteNotConnected",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "IsClopen.eq_univ",
     "proof_origin": "local"
   },
   "A3.theorem.P144L013O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "There exists a compact nonclosed subset of a non-Hausdorff space.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.compactNotClosed",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompactNotClosed",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyCounterexamples.lean",
+    "mathlib_reference": [
+      "isCompact_singleton",
+      "IndiscreteTopology.isClosed_iff"
+    ],
     "proof_origin": "local"
   },
   "A3.theorem.P144L014O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Compact subsets of Hausdorff spaces are closed.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.compactHausdorffClosed",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompactHausdorffClosed",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "IsCompact.isClosed",
+    "proof_origin": "mathlib"
   },
   "A3.theorem.P144L032O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every continuous real-valued function on a closed subset of a normal space extends continuously to the whole space.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.tietzeExtension",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.TietzeExtension",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "ContinuousMap.exists_extension",
     "proof_origin": "local"
   },
   "A3.theorem.P144L035O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Metric spaces are normal and continuous real-valued functions on their closed subsets extend continuously.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.metricNormalAndTietze",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.MetricNormalAndTietze",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "ContinuousMap.exists_extension",
     "proof_origin": "local"
   },
   "A3.theorem.P145L014O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Any product of compact spaces is compact.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.tychonoff",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Tychonoff",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/TopologyBasics.lean",
+    "mathlib_reference": "Pi.compactSpace",
+    "proof_origin": "mathlib"
   }
 }
