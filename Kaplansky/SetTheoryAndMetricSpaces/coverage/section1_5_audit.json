@@ -1,0 +1,27 @@
+{
+  "section": "1.5",
+  "source_span": {
+    "start": [
+      33,
+      3
+    ],
+    "end": [
+      34,
+      30
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF page images 33 and 34 checked against cached line-numbered text.",
+  "paragraph_accounting": {
+    "33:5-17": "Ordered pairs, pair equality, binary relations; discussion of products/inverses is a preview, not a stated construction or theorem.",
+    "33:18-33": "Equivalence, reflexivity, symmetry, transitivity, antisymmetry; partition correspondence proved in Exercises 2-3.",
+    "33:34-44": "Binary and indexed Cartesian products; finite products are the finite-index special case; relation-as-subset uses SetRel.",
+    "34:5-7": "Exercise 1 formalizes the specified mathematical relations. Brother/sibling/friend/parent/ancestor have no specified universe or predicates: no unconditional theorem is claimed for those five informal discussion prompts. For example, siblings may include or exclude oneself and half-siblings need not be transitive; friendship symmetry depends on its definition.",
+    "34:9-23": "Exercises 2-4 include disjointness, coverage, equivalence classes, induced quotient order and integer divisibility.",
+    "34:25-30": "Invariant and indecomposable definitions; Exercise 5 unique partition. Nonempty blocks are explicit via Setoid.IsPartition."
+  },
+  "domain_decisions": [
+    "Partitions have nonempty blocks; otherwise adding the empty block destroys uniqueness. The empty ambient set has the empty partition.",
+    "Exercise 1 failure of symmetry of inclusion needs a nonempty base."
+  ]
+}

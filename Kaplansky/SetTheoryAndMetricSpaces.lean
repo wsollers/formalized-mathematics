@@ -7,3 +7,4 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteOrders
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourOrders
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiveLattices
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FixedPoints
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_5.InvariantPartition

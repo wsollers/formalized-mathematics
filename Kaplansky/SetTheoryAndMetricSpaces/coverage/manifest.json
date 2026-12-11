@@ -2276,7 +2276,7 @@
     },
     {
       "id": "1.5.prose-candidate.P033L007",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.5",
@@ -2286,17 +2286,19 @@
         "printed_page": "19",
         "line_start": 7
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P033L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.orderedPair",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.OrderedPair",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "summary": "Ordered pairs use Mathlib products.",
+      "mathlib_reference": "Prod.mk",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.5.prose-candidate.P033L009",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "1.5",
@@ -2306,37 +2308,19 @@
         "printed_page": "19",
         "line_start": 9
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P033L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.5.prose-candidate.P033L014",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.5",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 33,
-        "printed_page": "19",
-        "line_start": 14
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P033L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.orderedPairEquality",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.OrderedPairEquality",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "summary": "Two ordered pairs are equal exactly when both coordinates are equal.",
+      "mathlib_reference": "Prod.mk.injEq",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.5.prose-candidate.P033L019",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.5",
@@ -2346,17 +2330,19 @@
         "printed_page": "19",
         "line_start": 19
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P033L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.equivalenceRelation",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.EquivalenceRelation",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "summary": "An equivalence relation is reflexive, symmetric and transitive.",
+      "mathlib_reference": "Equivalence",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.5.prose-candidate.P033L026",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.5",
@@ -2366,17 +2352,19 @@
         "printed_page": "19",
         "line_start": 26
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P033L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.reflexivity",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.Reflexivity",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "summary": "Every element is related to itself.",
+      "mathlib_reference": "Std.Refl",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.5.prose-candidate.P033L034",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.5",
@@ -2386,13 +2374,15 @@
         "printed_page": "19",
         "line_start": 34
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P033L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.cartesianProduct",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.CartesianProduct",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "summary": "The Cartesian product consists of pairs with coordinates in the respective sets.",
+      "mathlib_reference": "Set.prod",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.5.exercise-1",
@@ -2407,12 +2397,14 @@
         "line_start": 5
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.RelationPropertyExamples",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "summary": "Inclusion is reflexive and transitive but not symmetric on a nonempty base; integer greater-than is transitive, not reflexive and not symmetric. Informal kinship/friendship words have no specified mathematical predicates; their interpretation is recorded separately in the audit.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.5.exercise-2",
@@ -2427,32 +2419,14 @@
         "line_start": 9
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.5.prose-candidate.P034L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.5",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 34,
-        "printed_page": "20",
-        "line_start": 10
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P034L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.PartitionDefinesEquivalence",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "summary": "For disjoint subsets covering the ambient type, belonging to the same subset is an equivalence relation.",
+      "mathlib_reference": "Setoid.eqv_classes_of_disjoint_union",
+      "proof_origin": "local"
     },
     {
       "id": "1.5.exercise-3",
@@ -2467,32 +2441,14 @@
         "line_start": 13
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.5.prose-candidate.P034L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.5",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 34,
-        "printed_page": "20",
-        "line_start": 15
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P034L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.EquivalenceClassesPartition",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "summary": "Equivalence classes are identical or disjoint, nonempty, and form a partition.",
+      "mathlib_reference": "Setoid.isPartition_classes",
+      "proof_origin": "local"
     },
     {
       "id": "1.5.exercise-4",
@@ -2507,72 +2463,14 @@
         "line_start": 18
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.5.prose-candidate.P034L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.5",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 34,
-        "printed_page": "20",
-        "line_start": 19
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P034L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.5.prose-candidate.P034L020",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.5",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 34,
-        "printed_page": "20",
-        "line_start": 20
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P034L020",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.5.prose-candidate.P034L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.5",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 34,
-        "printed_page": "20",
-        "line_start": 22
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P034L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.PreorderQuotientPartialOrder",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "summary": "Mutual comparison in a preorder is an equivalence relation; the quotient carries the induced partial order. Integer mutual divisibility identifies precisely equal absolute values.",
+      "mathlib_reference": "toAntisymmetrization_le_toAntisymmetrization_iff",
+      "proof_origin": "local"
     },
     {
       "id": "1.5.exercise-5",
@@ -2587,32 +2485,14 @@
         "line_start": 25
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.5.prose-candidate.P034L029",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.5",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 34,
-        "printed_page": "20",
-        "line_start": 29
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.prose_candidate_P034L029",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.UniqueIndecomposableInvariantPartition",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/InvariantPartition.lean",
+      "summary": "Every self-map has a unique partition into nonempty indecomposable invariant subsets; the blocks are the classes of the equivalence relation generated by x related to f(x).",
+      "mathlib_reference": "Setoid.eqvGen_le",
+      "proof_origin": "local"
     },
     {
       "id": "2.1.prose-candidate.P036L004",
@@ -14535,6 +14415,182 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CharacteristicFunction",
       "mathlib_reference": "Set.indicator",
       "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.5.definition.P033L010",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.5",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 33,
+        "printed_page": "19",
+        "line_start": 10
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "source_review": "image-reviewed",
+      "summary": "A relation is a predicate on two arguments, equivalently a set of ordered pairs.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.relation",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.BinaryRelation",
+      "mathlib_reference": "SetRel",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.5.definition.P033L026O02",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.5",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 33,
+        "printed_page": "19",
+        "line_start": 26
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "source_review": "image-reviewed",
+      "summary": "Related arguments may be exchanged.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.symmetry",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.Symmetry",
+      "mathlib_reference": "Std.Symm",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.5.definition.P033L026O03",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.5",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 33,
+        "printed_page": "19",
+        "line_start": 26
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "source_review": "image-reviewed",
+      "summary": "Two consecutive related pairs give a related pair.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.transitivity",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.Transitivity",
+      "mathlib_reference": "IsTrans",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.5.definition.P033L029",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.5",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 33,
+        "printed_page": "19",
+        "line_start": 29
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "source_review": "image-reviewed",
+      "summary": "Mutual relatedness implies equality.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.antisymmetry",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.Antisymmetry",
+      "mathlib_reference": "Std.Antisymm",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.5.definition.P033L038",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.5",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 33,
+        "printed_page": "19",
+        "line_start": 38
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "source_review": "image-reviewed",
+      "summary": "Indexed products consist of functions taking each coordinate in its prescribed set, including the empty index set.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.indexedProduct",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.IndexedCartesianProduct",
+      "mathlib_reference": "Set.pi",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.5.definition.P034L013",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.5",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 34,
+        "printed_page": "20",
+        "line_start": 13
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "source_review": "image-reviewed",
+      "summary": "The equivalence classes of a setoid.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.equivalenceClasses",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.EquivalenceClasses",
+      "mathlib_reference": "Setoid.classes",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.5.definition.P034L025",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.5",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 34,
+        "printed_page": "20",
+        "line_start": 25
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "source_review": "image-reviewed",
+      "summary": "A subset is invariant under f when f maps it into itself.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.invariant",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.InvariantSubset",
+      "mathlib_reference": "Set.MapsTo",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.5.definition.P034L027",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.5",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 34,
+        "printed_page": "20",
+        "line_start": 27
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean",
+      "source_review": "image-reviewed",
+      "summary": "An invariant set is indecomposable if it is not the union of two disjoint nonempty invariant subsets. The definition allows the empty set; partition blocks are nonempty. ",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.indecomposable",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.IndecomposableInvariantSubset",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -14569,7 +14625,14 @@
     "1.4.prose-candidate.P032L015": "Image-reviewed duplicate inside Exercise 12; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-12.",
     "1.4.prose-candidate.P032L016": "Image-reviewed duplicate inside Exercise 12; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-12.",
     "1.4.prose-candidate.P032L019": "Image-reviewed duplicate inside Exercise 13; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-13.",
-    "1.4.prose-candidate.P032L021": "Image-reviewed duplicate inside Exercise 13; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-13."
+    "1.4.prose-candidate.P032L021": "Image-reviewed duplicate inside Exercise 13; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-13.",
+    "1.5.prose-candidate.P033L014": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
+    "1.5.prose-candidate.P034L010": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
+    "1.5.prose-candidate.P034L015": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
+    "1.5.prose-candidate.P034L019": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
+    "1.5.prose-candidate.P034L020": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
+    "1.5.prose-candidate.P034L022": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
+    "1.5.prose-candidate.P034L029": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json."
   },
   "supporting_declarations": [
     {
@@ -14818,14 +14881,14 @@
       "printed_page": "19",
       "librarian_printed_page": "19",
       "librarian_text_sha256": "fdfac1d9096a1f6222206cd6bac722e5ad52932c7020aba4e67191b686c085b4",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 34,
       "printed_page": "20",
       "librarian_printed_page": "20",
       "librarian_text_sha256": "b5a4db03d81b03d006f479f32b1ba05bbb278d45689a3ff67851a661c78cb4fd",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 35,

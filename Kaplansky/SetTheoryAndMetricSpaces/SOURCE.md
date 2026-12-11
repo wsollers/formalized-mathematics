@@ -126,3 +126,9 @@ Section 1.4 was audited against PDF images 28–32 and is fully verified
 candidates are tied to their parent exercises. Positive periods, nonempty
 constant-map domains, and empty indexed intersections are recorded in the
 domain audit. All Mathlib references were checked by Lean.
+
+Section 1.5 was audited against PDF images 33–34: 18 reviewed entries.
+The generated-equivalence-relation proof of Exercise 5 uses Mathlib setoids
+and partitions. Partition blocks are nonempty; the ambient type may be empty.
+Exercise 1's informal kinship/friendship prompts are recorded with their
+interpretation limit; no unstated social predicates are introduced.

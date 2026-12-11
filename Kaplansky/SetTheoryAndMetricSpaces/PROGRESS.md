@@ -41,7 +41,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 1.2 | 57 | 57 | 36 | 21 | 0 |
 | 1.3 | 70 | 70 | 41 | 29 | 0 |
 | 1.4 | 45 | 45 | 19 | 26 | 0 |
-| 1.5 | 17 | 0 | 0 | 0 | 17 |
+| 1.5 | 18 | 18 | 12 | 6 | 0 |
 | 2.1 | 27 | 0 | 0 | 0 | 27 |
 | 2.2 | 15 | 0 | 0 | 0 | 15 |
 | 2.3 | 31 | 0 | 0 | 0 | 31 |
@@ -68,9 +68,9 @@ or tactics, including the concrete examples. Every cited name is recorded in
 
 Numbered theorems verified: **0/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 199 source
-declarations, one supporting theorem, and their 200 direct aliases pass the
-transitive axiom audit (400 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 217 source
+declarations, one supporting theorem, and their 218 direct aliases pass the
+transitive axiom audit (436 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -80,5 +80,12 @@ The proofs cover inverses, the six power/domain cases, positive periods,
 image/preimage laws (including empty index sets), fixed points, invariant
 subsets and infinite chains. All three domain corrections are explicit.
 
-Next: Section 1.5, whose two source page images have been reviewed.
+Section 1.5 has 18 verified entries, including all five exercise declarations.
+The audit records the undefined informal relationship labels in Exercise 1;
+its mathematical inclusion/integer-order parts are proved. The remaining
+exercises include the preorder quotient and integer divisibility, and the
+unique partition into nonempty indecomposable invariant sets. This completes
+Chapter 1's mathematical inventory, with the recorded interpretation limit.
+
+Next: Section 2.1 and the first five numbered theorems.
 The rest of the book remains open; a successful build is not full coverage.

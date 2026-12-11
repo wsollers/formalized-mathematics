@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 200,
-  "checked_constants_including_aliases": 400,
+  "checked_declarations": 218,
+  "checked_constants_including_aliases": 436,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -504,6 +504,60 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InfiniteChainContainsIncreasingOrDecreasingIntegers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.orderedPairEquality": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.OrderedPairEquality": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.RelationPropertyExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.PartitionDefinesEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.EquivalenceClassesPartition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.exercise_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.PreorderQuotientPartialOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.UniqueIndecomposableInvariantPartition": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -1130,6 +1184,16 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.indecomposable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.IndecomposableInvariantSubset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -1208,6 +1272,14 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CompositeCriteriaOnRange": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_18": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LeftAbsorbingMapsAreConstant": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.orderedPair": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.OrderedPair": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.equivalenceRelation": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.EquivalenceRelation": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.reflexivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.Reflexivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.cartesianProduct": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.CartesianProduct": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
@@ -1293,7 +1365,21 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.iterate": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionIterate": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.locallyPeriodic": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LocallyPeriodicFunction": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LocallyPeriodicFunction": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.relation": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.BinaryRelation": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.symmetry": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.Symmetry": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.transitivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.Transitivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.antisymmetry": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.Antisymmetry": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.indexedProduct": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.IndexedCartesianProduct": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.equivalenceClasses": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.EquivalenceClasses": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.invariant": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.InvariantSubset": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -1313,7 +1399,9 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Images.lean": "ac686b0907e3af60b196c5a2c7336e1a6644728a057f0d4a6a91f9fc2ff4f6e2",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Iteration.lean": "93b03f0375761365cf64168945d6a9dd1b9fa8d80c1f3a1ec42c253006719cc6",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Powers.lean": "91755a6cefce7e05a5f3b2d55b37264cfc1a8928c111d17207e9db96776b26e5",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "a9c541d18e988df19f2dca23f66810011b5a998c752ede7291313e96f2df34f9",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/InvariantPartition.lean": "8190a4b088cd82df07c44950927a42f2fa9d9dfa6cc83cb5880b416e885b3ac6",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean": "29e46eace7cc0d0e1fe89f848d6b4814993541208f87b6dbdf3df0f9a1161c75",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "f17fafe7692a7bd6dfdb0ea0b11f94b8af92fa0d64eefe284f030981fb71be8c",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

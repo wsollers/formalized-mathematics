@@ -147,3 +147,19 @@ Images PDF 28-32 were checked on 2026-12-11.
 
 These are statement corrections, not additional exclusions of empty domains
 from the function formalization.
+
+## Section 1.5: partitions and informal relation examples
+
+PDF images 33–34 were reviewed. Partition blocks are nonempty, as in
+Mathlib `Setoid.IsPartition`; otherwise adjoining the empty block destroys
+the uniqueness in Exercise 5 (even for the identity on a singleton).
+The empty ambient type still has its empty partition. The definition of an
+indecomposable invariant set itself allows the empty set; nonemptiness is
+imposed by membership in a partition, not on all invariant sets.
+
+Exercise 1's inclusion relation is not symmetric when the base is nonempty
+(the empty set and a singleton witness this). For the empty base it is
+symmetric, so this hypothesis is explicit. Integer greater-than needs no
+correction. The five informal kinship/friendship labels have no defined
+predicates in the source; their interpretation limits are recorded in the
+section audit, rather than silently imposing invented social definitions.
