@@ -1,0 +1,33 @@
+{
+  "section": "5.1",
+  "source_span": {
+    "start": [
+      98,
+      6
+    ],
+    "end": [
+      108,
+      23
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 98–108 inspected alongside cached text. Page 108 Section 5.2 remains for its own audit.",
+  "paragraph_accounting": {
+    "98:8-99:47": "Cauchy definition and bridge, subsequence definition and both examples, Theorems 43–45 retained.",
+    "99:49-100:44": "Rational counterexample, completeness alias/bridge, monotone convergence and repeated-value generalization, Theorems 46–47 retained. Euclidean completeness is explicitly postponed to Section 6.1.",
+    "101:3-102:6": "Theorems 48–50 and singleton-intersection observation retained. Compactness forward reference is covered in Section 5.3.",
+    "102:8-104:30": "Uniform continuity alias/bridge, implication to continuity, discrete reciprocal space and alternating counterexample, Theorems 51–53 and completion alias retained. Source proof at 103:28 cites Theorem 52 where Theorem 51 is intended.",
+    "104:31-106:33": "Uniform convergence and bounded function definitions/bridges, Theorems 54–57 retained. Construction discussion is proof context.",
+    "106:35-107:4": "Completion examples retained as a separate inventoried item, explicitly linked to Appendix 1 for their metric definitions and the p-adic terminology correction.",
+    "107:8-108:23": "All eighteen exercises retained, including both starred exercises and all subparts."
+  },
+  "domain_decisions": [
+    "Empty spaces remain allowed.",
+    "Theorem 50 uses extended diameters and does not require bounded initial sets.",
+    "Theorem 56 has its stated basepoint; Theorem 57 does not acquire a nonempty hypothesis.",
+    "Exercise 9 requires a nonempty set for the source real infimum.",
+    "Exercise 13 explicitly assumes differentiability, avoiding the totalized derivative outside its domain.",
+    "Exercise 16 includes the whole space and empty open set.",
+    "Metric convexity in Exercise 17 is the Menger between-point condition, not linear convexity."
+  ]
+}

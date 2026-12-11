@@ -224,3 +224,11 @@ The book defines connectedness by absence of nontrivial clopen sets, allowing th
 ## Section 4.4
 
 Exercise 3 describes distance from a set as a real-valued infimum. For the empty set, the extended infimum is infinity and is not real-valued. The real-infimum statement therefore requires the set to be nonempty, explicitly recorded in Lean. Mathlib real infDist totalizes the empty case as zero; that convention is not silently substituted for the source infimum. Exercise 4 still permits the empty closed set. Exercise 1 assumes only that images of convergent sequences converge somewhere; preservation of the correct limit is derived by interleaving the original sequence with its limit. Empty metric spaces and covers remain allowed.
+
+## Section 5.1: completeness and completion
+
+PDF images 98–108 were reviewed. Empty metric spaces remain allowed. Theorem 50 uses extended diameters tending to zero; early sets need not be bounded. Its nonempty-set assumptions are present in the source. Theorem 56 explicitly fixes a basepoint, but Theorem 57 applies also to the empty space via the canonical completion. Theorem 53 compares arbitrary complete spaces with isometric dense embeddings, not merely the canonical construction.
+
+Exercise 9 retains the nonempty-set hypothesis needed by the source real infimum (as in Section 4.4 Exercise 3). Exercise 13 explicitly assumes differentiability as well as a bounded derivative; Mathlib's totalized derivative alone would not express the source hypothesis. Exercise 16 includes both empty and full open subspaces, without applying the hint's reciprocal distance to an empty complement. Exercise 17 uses metric betweenness, not convexity in a vector space.
+
+The forward reference at PDF 106:39 to Appendix 1 Example 10 needs a terminology correction: completing the integers with the stated p-adic metric gives p-adic integers, not the entire p-adic field. The completion examples (including the integral metrics in Examples 9(b,c)) remain inventoried and explicitly linked to the Appendix 1 audit in issue `section5-1-appendix-completions`; they are not counted as verified.

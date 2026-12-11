@@ -92,5 +92,9 @@
   "4.4.prose-candidate.P094L035": "Continuation of Theorem 39.",
   "4.4.prose-candidate.P095L009": "Transition to global continuity.",
   "4.4.prose-candidate.P095L040": "Preview of extensions and the following uniqueness theorem.",
-  "4.4.prose-candidate.P096L024": "Continuation of Exercise 1."
+  "4.4.prose-candidate.P096L024": "Continuation of Exercise 1.",
+  "5.1.prose-candidate.P103L034": "Proof-local well-definedness of the extension, covered by Theorem 52.",
+  "5.1.prose-candidate.P104L004": "Proof-local distance equality, covered by the isometry conclusion of Theorem 52.",
+  "5.1.prose-candidate.P104L012": "Transition to the immediately following completion definition.",
+  "5.1.prose-candidate.P104L046": "Continuation of the uniform-convergence definition, retained at P104L045 and its metric bridge."
 }

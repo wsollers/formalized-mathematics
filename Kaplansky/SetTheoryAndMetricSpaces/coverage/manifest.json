@@ -7996,13 +7996,15 @@
         "printed_page": "84",
         "line_start": 14
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.definition_P098L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.cauchySequence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CauchySequence",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "A Cauchy sequence in the metric uniformity.",
+      "mathlib_reference": "CauchySeq",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-43",
@@ -8018,11 +8020,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_43",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ConvergentSequencesAreCauchy",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "Every convergent sequence is Cauchy.",
+      "mathlib_reference": "Filter.Tendsto.cauchySeq",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-44",
@@ -8038,11 +8042,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_44",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CauchySequenceWithConvergentSubsequenceConverges",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "A Cauchy sequence with a subsequence converging to x converges to x.",
+      "mathlib_reference": "tendsto_nhds_of_cauchySeq_of_subseq",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-45",
@@ -8058,11 +8064,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_45",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CauchySequenceHasBoundedRange",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "The range of a Cauchy sequence has finite extended diameter.",
+      "mathlib_reference": "CauchySeq.isBounded_range",
+      "proof_origin": "mathlib"
     },
     {
       "id": "5.1.definition.P100L007",
@@ -8076,13 +8084,15 @@
         "printed_page": "86",
         "line_start": 7
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.definition_P100L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.complete",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Complete",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "Completeness of a metric uniform space.",
+      "mathlib_reference": "CompleteSpace",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-46",
@@ -8098,11 +8108,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_46",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.DistinctSequenceInChainHasMonotoneSubsequence",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "An injective sequence in a linear order has a strictly increasing or strictly decreasing subsequence.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-47",
@@ -8118,11 +8130,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_47",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.RealNumbersAreComplete",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "The real metric space is complete.",
+      "mathlib_reference": null,
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-48",
@@ -8138,11 +8152,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_48",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ClosedSubsetOfCompleteSpaceIsComplete",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "A closed subset of a complete metric space is complete.",
+      "mathlib_reference": "IsClosed.isComplete",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-49",
@@ -8158,11 +8174,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_49",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteSubspaceIsClosed",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "A complete metric subspace is closed in its ambient space.",
+      "mathlib_reference": "completeSpace_coe_iff_isComplete",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-50",
@@ -8178,11 +8196,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_50",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompletenessIffShrinkingClosedIntersectionProperty",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/NestedSets.lean",
+      "summary": "Completeness is equivalent to nonempty intersection for descending nonempty closed sets whose extended diameters tend to zero.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.definition.P102L012",
@@ -8196,17 +8216,19 @@
         "printed_page": "88",
         "line_start": 12
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.definition_P102L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.uniformContinuity",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.UniformContinuity",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "Uniform continuity between metric spaces.",
+      "mathlib_reference": "UniformContinuous",
+      "proof_origin": "mathlib"
     },
     {
       "id": "5.1.prose-candidate.P102L031",
-      "kind": "prose-candidate",
+      "kind": "example",
       "original_identifier": null,
       "original_number": null,
       "section": "5.1",
@@ -8216,13 +8238,15 @@
         "printed_page": "88",
         "line_start": 31
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.prose_candidate_P102L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.alternatingReciprocalMapContinuousNotUniform",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.AlternatingReciprocalMapContinuousNotUniform",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The function taking alternating values 1 and 0 on positive integer reciprocals is continuous but not uniformly continuous.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-51",
@@ -8238,11 +8262,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_51",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.UniformContinuityPreservesCauchySequences",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Extensions.lean",
+      "summary": "Uniformly continuous maps preserve Cauchy sequences.",
+      "mathlib_reference": "UniformContinuous.comp_cauchySeq",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-52",
@@ -8258,71 +8284,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_52",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.UniformlyContinuousMapExtendsFromDenseSubspace",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.1.prose-candidate.P103L034",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 103,
-        "printed_page": "89",
-        "line_start": 34
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.prose_candidate_P103L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.1.prose-candidate.P104L004",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 104,
-        "printed_page": "90",
-        "line_start": 4
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.prose_candidate_P104L004",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.1.prose-candidate.P104L012",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 104,
-        "printed_page": "90",
-        "line_start": 12
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.prose_candidate_P104L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Extensions.lean",
+      "summary": "A uniformly continuous map on an isometric dense subspace extends uniquely to a continuous map into a complete metric space; the extension is uniformly continuous and preserves isometry.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.definition.P104L014",
@@ -8336,13 +8304,15 @@
         "printed_page": "90",
         "line_start": 14
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.definition_P104L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.completion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Completion",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "The canonical metric completion; arbitrary isometric dense complete realizations are compared in Theorem 53.",
+      "mathlib_reference": "UniformSpace.Completion",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-53",
@@ -8358,11 +8328,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_53",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompletionsAreIsometricOverOriginalSpace",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Extensions.lean",
+      "summary": "Two isometric dense complete realizations of a metric space are isometrically equivalent over the original space.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.definition.P104L045",
@@ -8376,33 +8348,15 @@
         "printed_page": "90",
         "line_start": 45
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.definition_P104L045",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.1.prose-candidate.P104L046",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 104,
-        "printed_page": "90",
-        "line_start": 46
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.prose_candidate_P104L046",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.uniformConvergence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.UniformConvergence",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "summary": "Uniform convergence of a sequence of functions.",
+      "mathlib_reference": "TendstoUniformly",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-54",
@@ -8418,11 +8372,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_54",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.UniformLimitOfContinuousFunctionsIsContinuous",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/FunctionSpaces.lean",
+      "summary": "A uniform limit of continuous functions is continuous.",
+      "mathlib_reference": "TendstoUniformly.continuous",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-55",
@@ -8438,11 +8394,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_55",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedContinuousFunctionSpaceIsComplete",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/FunctionSpaces.lean",
+      "summary": "Bounded continuous functions into a complete metric space form a complete metric space.",
+      "mathlib_reference": "BoundedContinuousFunction.instCompleteSpace",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-56",
@@ -8458,11 +8416,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_56",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.DistanceDifferenceEmbeddingIsIsometric",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/FunctionSpaces.lean",
+      "summary": "For a fixed basepoint a, the functions x \u21a6 dist u x - dist a x give an isometric embedding into bounded continuous real functions.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-57",
@@ -8478,15 +8438,17 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_57",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.EveryMetricSpaceHasCompletion",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/FunctionSpaces.lean",
+      "summary": "Every metric space embeds isometrically and densely in its complete canonical completion, including the empty space.",
+      "mathlib_reference": "UniformSpace.Completion.coe_isometry",
+      "proof_origin": "mathlib"
     },
     {
       "id": "5.1.prose-candidate.P106L039",
-      "kind": "prose-candidate",
+      "kind": "example",
       "original_identifier": null,
       "original_number": null,
       "section": "5.1",
@@ -8496,13 +8458,15 @@
         "printed_page": "92",
         "line_start": 39
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.prose_candidate_P106L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.appendixCompletionExamples",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.AppendixCompletionExamples",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Appendix 1 completion examples: integer p-adic completion gives p-adic integers; continuous functions on [0,1] with integral L1 or L2 metrics are incomplete, with the stated Lebesgue/Hilbert completions. Detailed formulations remain linked to the Appendix 1 audit.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-1",
@@ -8517,12 +8481,14 @@
         "line_start": 8
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedRealSequencesComplete",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The space of bounded real sequences with its supremum metric is complete.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-2",
@@ -8537,12 +8503,14 @@
         "line_start": 9
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.DenseCauchyLimitsImplyComplete",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "If a dense metric subspace has limits in the ambient space for all its Cauchy sequences, the ambient space is complete.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-3",
@@ -8557,12 +8525,14 @@
         "line_start": 12
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompletionPreservesUltrametric",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Completion preserves the ultrametric inequality.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-4",
@@ -8577,12 +8547,14 @@
         "line_start": 14
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteViaUniformInverse",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A continuous bijection from a complete metric space with uniformly continuous inverse has complete codomain.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-5",
@@ -8597,12 +8569,14 @@
         "line_start": 17
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CountableClosedSubsetsDetectComplete",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "If all countable closed subsets of a metric space are complete, the space is complete.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-6",
@@ -8617,12 +8591,14 @@
         "line_start": 19
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ClosedBallsDetectComplete",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "If every closed ball is complete, the metric space is complete.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-7",
@@ -8637,12 +8613,14 @@
         "line_start": 21
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteUnionAndIntersection",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The union and intersection of two complete subsets are complete.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-8",
@@ -8657,12 +8635,14 @@
         "line_start": 23
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.PointDistanceUniformlyContinuous",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Distance from a fixed point is uniformly continuous.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-9",
@@ -8677,12 +8657,14 @@
         "line_start": 25
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.SetDistanceUniformlyContinuous",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Distance from a fixed nonempty set is uniformly continuous.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-10",
@@ -8697,12 +8679,14 @@
         "line_start": 27
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteDiscreteEquivalences",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Eventual constancy of every Cauchy sequence, completeness plus discreteness, and completeness of every subset are equivalent.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-11",
@@ -8717,12 +8701,14 @@
         "line_start": 32
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_11",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.DescendingClosedEmptyIntersection",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "There is a descending sequence of nonempty closed real sets with empty intersection.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-12",
@@ -8737,12 +8723,14 @@
         "line_start": 34
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_12",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.RealUniformContinuityExamples",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "On the real line, square is not uniformly continuous, whereas absolute value and reciprocal of one plus square are uniformly continuous.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-13",
@@ -8757,12 +8745,14 @@
         "line_start": 39
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_13",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedDerivativeUniformContinuity",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A differentiable real function with bounded derivative is uniformly continuous.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-14",
@@ -8777,12 +8767,14 @@
         "line_start": 3
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_14",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.NonconvergentSubsequenceOutsideNeighborhood",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Failure of convergence gives a subsequence outside a neighborhood of the proposed limit.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-15",
@@ -8797,12 +8789,14 @@
         "line_start": 7
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_15",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.SubsequenceCriterionForConvergence",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "If every subsequence has a further subsequence converging to y, the original sequence converges to y.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-16",
@@ -8817,12 +8811,14 @@
         "line_start": 10
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_16",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.OpenSubspaceCompletelyMetrizable",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Every open subspace of a complete metric space admits a compatible complete metric.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-17",
@@ -8837,12 +8833,14 @@
         "line_start": 16
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_17",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteMetricConvexMidpoint",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Every complete metric-convex space has a midpoint for each pair of points.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.1.exercise-18",
@@ -8857,12 +8855,14 @@
         "line_start": 23
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_18",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteSpacesEveryCardinality",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Complete metric spaces exist of every cardinality.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.definition.P108L031",
@@ -17455,6 +17455,402 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DensityClosureCriterion",
       "mathlib_reference": "dense_iff_closure_eq",
       "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.1.definition.P099L021O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 99,
+        "printed_page": "85",
+        "line_start": 21
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "source_review": "image-reviewed",
+      "summary": "A subsequence is composition with a strictly increasing natural-number order embedding.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.subsequence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Subsequence",
+      "mathlib_reference": "OrderEmbedding",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.1.definition.P105L019O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 105,
+        "printed_page": "91",
+        "line_start": 19
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "source_review": "image-reviewed",
+      "summary": "The metric space of bounded continuous functions.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.boundedContinuousFunctions",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedContinuousFunctions",
+      "mathlib_reference": "BoundedContinuousFunction",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.1.definition.P105L020O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 105,
+        "printed_page": "91",
+        "line_start": 20
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "source_review": "image-reviewed",
+      "summary": "A function is bounded when its range is bounded.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.boundedFunction",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedFunction",
+      "mathlib_reference": "Bornology.IsBounded",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.1.definition.P108L016O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 108,
+        "printed_page": "94",
+        "line_start": 16
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "source_review": "image-reviewed",
+      "summary": "Metric convexity means that between any two distinct points lies a third point realizing equality in the triangle inequality.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.metricConvex",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.MetricConvex",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.1.theorem.P098L015O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 98,
+        "printed_page": "84",
+        "line_start": 15
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "source_review": "image-reviewed",
+      "summary": "The Cauchy condition is equivalent to the book epsilon-tail condition.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.cauchyMetricCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CauchyMetricCriterion",
+      "mathlib_reference": "Metric.cauchySeq_iff",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.1.theorem.P100L008O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 100,
+        "printed_page": "86",
+        "line_start": 8
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "source_review": "image-reviewed",
+      "summary": "Completeness is equivalent to convergence of every Cauchy sequence.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.completenessSequenceCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompletenessSequenceCriterion",
+      "mathlib_reference": "Metric.complete_of_cauchySeq_tendsto",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.1.theorem.P102L013O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 102,
+        "printed_page": "88",
+        "line_start": 13
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "source_review": "image-reviewed",
+      "summary": "Uniform continuity is equivalent to the global epsilon-delta condition.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.uniformContinuityMetricCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.UniformContinuityMetricCriterion",
+      "mathlib_reference": "Metric.uniformContinuous_iff",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.1.theorem.P105L003O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 105,
+        "printed_page": "91",
+        "line_start": 3
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean",
+      "source_review": "image-reviewed",
+      "summary": "Uniform convergence is equivalent to the uniform epsilon-tail condition.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.uniformConvergenceMetricCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.UniformConvergenceMetricCriterion",
+      "mathlib_reference": "Metric.tendstoUniformly_iff",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.1.theorem.P101L030O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 101,
+        "printed_page": "87",
+        "line_start": 30
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/NestedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Any intersection of sets with diameters tending to zero has at most one point.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.shrinkingIntersectionSubsingleton",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ShrinkingIntersectionSubsingleton",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.1.example.P099L013O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 99,
+        "printed_page": "85",
+        "line_start": 13
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The reciprocal sequence is the even-indexed subsequence of the interleaving of reciprocals and zeros.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.reciprocalSubsequence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ReciprocalSubsequence",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.1.example.P099L017O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 99,
+        "printed_page": "85",
+        "line_start": 17
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The constant zero sequence is the odd-indexed subsequence of the interleaving of reciprocals and zeros.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.zeroSubsequence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ZeroSubsequence",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.1.example.P099L049O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 99,
+        "printed_page": "85",
+        "line_start": 49
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "There exists a rational Cauchy sequence converging in the reals to sqrt 2, with no rational limit.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.rationalCauchyNoLimit",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.RationalCauchyNoLimit",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.1.theorem.P100L012O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 100,
+        "printed_page": "86",
+        "line_start": 12
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "Every bounded monotone real sequence converges, with either monotonicity direction allowed.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.boundedMonotoneRealSequenceConverges",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedMonotoneRealSequenceConverges",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.1.theorem.P100L014O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 100,
+        "printed_page": "86",
+        "line_start": 14
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "Any sequence in a linear order has a monotone or antitone subsequence, allowing repetitions.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.monotoneSubsequenceWithRepetitions",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.MonotoneSubsequenceWithRepetitions",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.1.example.P102L028O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 102,
+        "printed_page": "88",
+        "line_start": 28
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The real subspace consisting of positive integer reciprocals is discrete.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.reciprocalSpaceDiscrete",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ReciprocalSpaceDiscrete",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.1.theorem.P102L016O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 102,
+        "printed_page": "88",
+        "line_start": 16
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "Uniform continuity implies continuity.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.uniformContinuityImpliesContinuity",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.UniformContinuityImpliesContinuity",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.1.theorem.P105L022O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 105,
+        "printed_page": "91",
+        "line_start": 22
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The bounded-function metric is the supremum of pointwise distances, with zero on an empty domain.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.boundedFunctionMetricSup",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedFunctionMetricSup",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.1.theorem.P105L023O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 105,
+        "printed_page": "91",
+        "line_start": 23
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "Convergence in the bounded-function metric is equivalent to uniform convergence.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.boundedFunctionMetricConvergence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedFunctionMetricConvergence",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -17551,7 +17947,11 @@
     "4.4.prose-candidate.P094L035": "Continuation of Theorem 39.",
     "4.4.prose-candidate.P095L009": "Transition to global continuity.",
     "4.4.prose-candidate.P095L040": "Preview of extensions and the following uniqueness theorem.",
-    "4.4.prose-candidate.P096L024": "Continuation of Exercise 1."
+    "4.4.prose-candidate.P096L024": "Continuation of Exercise 1.",
+    "5.1.prose-candidate.P103L034": "Proof-local well-definedness of the extension, covered by Theorem 52.",
+    "5.1.prose-candidate.P104L004": "Proof-local distance equality, covered by the isometry conclusion of Theorem 52.",
+    "5.1.prose-candidate.P104L012": "Transition to the immediately following completion definition.",
+    "5.1.prose-candidate.P104L046": "Continuation of the uniform-convergence definition, retained at P104L045 and its metric bridge."
   },
   "supporting_declarations": [
     {
@@ -18255,77 +18655,77 @@
       "printed_page": "84",
       "librarian_printed_page": "84",
       "librarian_text_sha256": "3481e527aee03711d30848cf41ffcc08bf777baa6bb83418d02db01f7f3495f5",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 99,
       "printed_page": "85",
       "librarian_printed_page": "85",
       "librarian_text_sha256": "f93ebd371596c53271ae631d7ab040d5dbe5f5748ec52ab983095f8c19a65c5e",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 100,
       "printed_page": "86",
       "librarian_printed_page": "86",
       "librarian_text_sha256": "de10ffcef6f84fd5e62bcc4400dbf5f16b55df5ee4d064cf1ae104146fbd2e6a",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 101,
       "printed_page": "87",
       "librarian_printed_page": "87",
       "librarian_text_sha256": "f5b3d86d242b3f0cb4cb7f9afc3dd9d8a42465b5b3664903b2aff2ebe37d531f",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 102,
       "printed_page": "88",
       "librarian_printed_page": "88",
       "librarian_text_sha256": "2a57368e322c702d16f59fc48cd0446716beea1ead3c2e2a5dcd924ddfc797be",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 103,
       "printed_page": "89",
       "librarian_printed_page": "89",
       "librarian_text_sha256": "f55b03a0ca7817581154562eb7c1bf5373b2c723d38e947023e2ad4505917437",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 104,
       "printed_page": "90",
       "librarian_printed_page": "90",
       "librarian_text_sha256": "24ec90b4bc3b0c2dfe00eb54db86c467ece122133f53f5f405205775587ff61a",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 105,
       "printed_page": "91",
       "librarian_printed_page": "91",
       "librarian_text_sha256": "3610f52313d1439e8ef10552e6cf36f7cfdaaed869fdd6658913f5370e850e1e",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 106,
       "printed_page": "92",
       "librarian_printed_page": "92",
       "librarian_text_sha256": "81cd86ba41d8cb02d45a1c9af86195264baf62f874c2557eccef70afeff8ce34",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 107,
       "printed_page": "93",
       "librarian_printed_page": "93",
       "librarian_text_sha256": "06bd75569876be22a3f3e39a2e34634969b0ec254394bd5302c2f992fda3773d",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 108,
       "printed_page": "94",
       "librarian_printed_page": "94",
       "librarian_text_sha256": "7110e7e052e87e3f4d15e11f15a701e4047ec4c971397052d8bfdb281ad3cfe3",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 109,

@@ -56,7 +56,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 4.2 | 31 | 31 | 17 | 14 | 0 |
 | 4.3 | 47 | 47 | 21 | 26 | 0 |
 | 4.4 | 24 | 24 | 14 | 10 | 0 |
-| 5.1 | 44 | 0 | 0 | 0 | 44 |
+| 5.1 | 58 | 29 | 22 | 7 | 29 |
 | 5.2 | 19 | 0 | 0 | 0 | 19 |
 | 5.3 | 40 | 0 | 0 | 0 | 40 |
 | 6.1 | 9 | 0 | 0 | 0 | 9 |
@@ -66,7 +66,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **42/79**.
+Numbered theorems verified: **57/79**.
 
 Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 419 source
 declarations, one supporting theorem, and their 420 direct aliases pass the
@@ -151,3 +151,5 @@ Section 4.2 was committed as `d7d83c0`. Section 4.3 is fully audited: 47 items. 
 Section 4.3’s core was committed as `6660dc7`. All 47 items are now verified, including all twenty exercises and every starred exercise. The proofs include strictly decreasing distances to a limit point, the hyperbola/axis zero-distance example, the continuum bound for countable closures, and both discreteness characterizations. Exercise 13 separates the even and odd subsequences and uses the open-closure hypothesis to contradict their common limit. No new deferrals. The build and checker verified 576 source items and one supporting theorem (1154 declarations and aliases).
 
 Section 4.3 was completed in `a1b18f4`. Section 4.4 is fully audited and verified: 24 items, including Theorems 38–42 and all ten exercises. The proofs include preservation of unspecified sequential convergence, pasting and its infinite-cover counterexample, both continuum counts, a bounded homeomorphic metric, and all open/closed-map distinctions. Exercise 3 records the nonempty-set requirement for a real-valued infimum. Chapter 4 now has 142/143 verified items; only the previously documented Section 4.1 Exercise 13(b) deferral remains. The build and checker verified 600 source items and one supporting theorem (1202 declarations and aliases).
+
+Section 4.4 was committed as `1e03bb6`. Section 5.1 is audited (58 items). Its nine definitions, Theorems 43–57 and five bridge/diameter claims are verified. The extension theorem retains uniqueness, uniform continuity and isometry; the bounded-function embedding has the stated distance-difference formula. Empty spaces remain allowed. The remaining examples and eighteen exercises are in progress; the forward-referenced Appendix 1 completion claims remain explicitly inventoried. The build and checker verified 629 source items and one supporting theorem (1260 declarations and aliases).

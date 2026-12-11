@@ -159,5 +159,25 @@
     "review": "Section 4.1 PDF images reviewed; searched Mathlib metric/isometry and normed-space modules for degenerate-triangle and real-embedding characterizations.",
     "problem": "The starred five-point converse has no matching Mathlib theorem found. A signed-distance construction relative to two anchors reduces the proof to compatibility of every pair; the four-cycle counterexample shows why degenerate triples alone do not imply that compatibility.",
     "resolution": "Deferred under PROMPT.md section 9 after considering anchored signed coordinates and a finite five-point distance analysis. The missing lemma is that any incompatible four-point configuration exhausts the space, ruling out a fifth distinct point. No theorem or placeholder is asserted for the converse. The real-line direction and explicit four-point L1 counterexample are implemented separately; continue in book order."
+  },
+  {
+    "id": "section5-1-appendix-completions",
+    "status": "open",
+    "affected_items": [
+      "5.1.prose-candidate.P106L039"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 106,
+        "line_start": 39
+      },
+      {
+        "pdf_page": 107,
+        "line_start": 3
+      }
+    ],
+    "review": "Section 5.1 PDF images reviewed; Appendix 1 definitions consulted as forward references.",
+    "problem": "Completion discussion depends on Appendix 1 Examples 7–10. The integer p-adic completion is the ring of p-adic integers, not the full field. L1/L2 incompleteness and completion identifications also require explicit appendix models.",
+    "resolution": "Retain the item as inventoried and revisit with the Appendix 1 image audit; do not count this discussion as verified or exclude its mathematical claims."
   }
 ]
