@@ -1496,7 +1496,7 @@
   },
   "1.3.definition.P025L041O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Adjoin a new greatest and a new least element to the real chain.",
     "dependencies": [
@@ -1506,11 +1506,11 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealNumbers",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ExtendedRealNumbers",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean"
   },
   "1.3.prose-candidate.P025L043": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every subset of the extended real chain has a least upper and greatest lower bound, including the empty subset.",
     "dependencies": [
@@ -1520,7 +1520,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealCompleteness",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ExtendedRealCompleteness",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean"
   },
   "1.3.example.P025L047O01": {
     "kind": "example",

@@ -308,6 +308,27 @@ These are concrete real-number examples, not results conditional on an assumed
 linear order. Arbitrary real subsets inherit the order, so the subset result
 also covers rational and integral subsets without requiring nonemptiness.
 This increment does not construct embeddings of separate rational or integer
-carriers, or prove the remaining rational-interval or extended-real examples.
+carriers, or prove the remaining rational-interval example.
 The transitive axiom audit includes the imported construction; no new axioms
 or mathlib dependency are introduced.
+
+## Extended-real completeness
+
+`ExtendedReals.lean` adjoins two new constructors to the constructed real
+carrier. Its finite comparisons are exactly `realPartialOrder.le`; negative
+infinity is least and positive infinity is greatest. The order axioms,
+totality and endpoint properties are proved explicitly.
+
+For a nonempty bounded real subset S, the predicate A consists of real x
+strictly below some member of S. A and its complement form a Dedekind
+partition. Theorem 205 gives its boundary; order density shows every member
+of S lies below that boundary, and every upper bound lies above it. This
+proves a real supremum without assuming conditional completeness.
+
+For an extended-real subset containing positive infinity, its supremum is
+positive infinity. Otherwise examine its finite members: no finite members
+gives negative infinity; an unbounded collection gives positive infinity;
+a nonempty bounded collection uses the real supremum. Exercise 10 then
+supplies all infima and the lattice property. In particular, the empty set
+has supremum negative infinity and infimum positive infinity. No
+nonemptiness or boundedness assumption restricts the completeness theorem.

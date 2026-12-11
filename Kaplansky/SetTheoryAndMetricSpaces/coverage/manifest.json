@@ -825,9 +825,9 @@
         "1.3.definition.P025L021O01",
         "1.3.definition.P025L022O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean",
       "summary": "Every subset of the extended real chain has a least upper and greatest lower bound, including the empty subset."
     },
     {
@@ -12914,7 +12914,7 @@
         "printed_page": "11",
         "line_start": 41
       },
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
       "summary": "Adjoin a new greatest and a new least element to the real chain.",
       "dependencies": [
@@ -12924,7 +12924,7 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealNumbers",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ExtendedRealNumbers",
-      "lean_file": null
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean"
     },
     {
       "id": "1.3.example.P025L047O01",
@@ -15046,6 +15046,69 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RealOrder.lean",
       "status": "verified",
       "purpose": "Bridge from the constructed real non-strict comparison to Kaplansky partial-order data, proving all three laws.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.realLeOfNotReverseLt",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realLeOfNotReverseLt",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean",
+      "status": "verified",
+      "purpose": "Recover non-strict comparison from trichotomy when the reverse strict comparison is impossible.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.realBoundedSupremum",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realBoundedSupremum",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean",
+      "status": "verified",
+      "purpose": "Derive nonempty bounded real suprema from the constructed Dedekind partition boundary and order density.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.extendedRealLe",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealLe",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean",
+      "status": "verified",
+      "purpose": "Extend the actual real order by distinct bottom and top constructors.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.extendedRealOrder",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealOrder",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean",
+      "status": "verified",
+      "purpose": "Verify reflexivity, antisymmetry and transitivity for the adjoined endpoints.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.extendedRealsFormChain",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealsFormChain",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean",
+      "status": "verified",
+      "purpose": "Prove totality of the extended real order from real totality.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.extendedRealEndpoints",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealEndpoints",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean",
+      "status": "verified",
+      "purpose": "Prove the adjoined negative and positive infinities are respectively bottom and top.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.extendedRealSupremum",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealSupremum",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ExtendedReals.lean",
+      "status": "verified",
+      "purpose": "Construct suprema for every extended-real subset, including empty and unbounded cases.",
       "dependencies": []
     }
   ],

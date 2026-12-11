@@ -69,7 +69,7 @@ pages PDF 15-27 are fully audited; PDF 28 is audited through line 36.
 `opening_audit.json` and `section1_3_audit.json` record paragraph accounting and
 scope decisions. Definitions, defining properties, laws, examples, exercises
 and representation claims have source records. Inventory completion is distinct
-from proof completion: Section 1.3 has 65 verified entries among 70 inventoried.
+from proof completion: Section 1.3 has 67 verified entries among 70 inventoried.
 `exclusions.json` records reviewed duplicate candidates and nonmathematical
 prose, with reasons; excluded items cannot also have review overlays.
 
@@ -97,3 +97,8 @@ order definitions, trichotomy, transitivity and existence of a larger real.
 The bridge is in `Section1_3/RealOrder.lean`; REPRESENTATION.md records the
 precise carrier and relation. Imported proofs are included in the transitive
 axiom check, while source coverage remains specific to Kaplansky.
+
+The extended-real definition and completeness claim on PDF 25 are implemented
+in `Section1_3/ExtendedReals.lean`. The real supremum bridge uses Landau
+Chapter IV theorem 205 (Dedekind partition boundary) and `real_order_dense`;
+all empty-set and unbounded-set cases are handled in the extended carrier.

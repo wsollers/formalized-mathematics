@@ -8,14 +8,16 @@ following the user-authorized incremental workflow.
 
 All **70 source entries** are inventoried, including 16 exercises, defining
 order properties, examples, representation claims and explicit domain corrections.
-**65 are verified; 5 remain inventoried but unproved.**
+**67 are verified; 3 remain inventoried but unproved.**
 
 Verified work includes:
 
 - The constructed real numbers form a chain, every real subset inherits that
   chain structure (including the empty subset), and the full real chain has no
   upper bound. The carrier and order come from Landau signed Dedekind cuts.
-
+- Adjoining distinct negative and positive infinities gives a complete chain.
+  Bounded real suprema follow from Dedekind partitions; arbitrary extended-real
+  suprema and infima include empty subsets and unbounded subsets.
 - Partial orders and their defining properties, strict and reversed comparison,
   chains, induced and powerset orders, bounds and uniqueness, endpoints,
   segments, convexity, antichains and subchains.
@@ -74,13 +76,14 @@ the infinite chain-or-antichain theorem, Exercise 14. `f2c22d6` supplies the
 chain-cover lower bound and finite optima; `92b1401` supplies the decomposition
 and joining lemmas. `49ccc75` completes Exercise 16 and the finite induction.
 `dc56318` proves the finite Boolean-algebra powerset representation. The
-infinite counterexample is committed as `652991b`. The current increment
-proves the three real-order examples using the constructed Landau reals.
+infinite counterexample is committed as `652991b`. `b73fa99` proves the three
+real-order examples using the constructed Landau reals. The current increment
+constructs the extended real chain and proves its completeness.
 
 ## Overall coverage
 
-- **124 verified source entries, 185 helpers; 433 constants checked with aliases.**
-- Manifest: 669 entries, of which 124 are verified, 30 inventoried and 515 located.
+- **126 verified source entries, 192 helpers; 444 constants checked with aliases.**
+- Manifest: 669 entries, of which 126 are verified, 28 inventoried and 515 located.
 - Thirteen pages (PDF 15-27) completely audited; PDF 28 through line 36 audited.
 - Numbered book theorem coverage remains **0/79**. The opening material uses
   unnumbered claims, local equation labels and exercises.
@@ -88,9 +91,9 @@ proves the three real-order examples using the constructed Landau reals.
 
 ## Remaining work
 
-Section 1.3 still needs the extended-real and rational examples, the
+Section 1.3 still needs the rational-interval example, the
 general Boolean representation, and the infinite finite-width chain-decomposition
-extension. These five entries are tracked explicitly and are not counted as
+extension. These three entries are tracked explicitly and are not counted as
 verified. The finite Exercise 16 does not establish its infinite extension.
 
 The earlier Section 1.1-1.2 cardinality examples, numerical exercises and Boolean
@@ -101,7 +104,7 @@ issues; statement resolution does not count as a proof.
 ## Validation
 
 - Kaplansky target build and declaration/alias/transitive-axiom audit passed
-  for all 309 source and supporting declarations (433 constants with aliases).
+  for all 318 source and supporting declarations (444 constants with aliases).
 - All nine Kaplansky and 13 shared/Landau checker regression tests passed.
 - Four-element order and five-element lattice tables and SVGs regenerate
   byte-for-byte; diagrams
@@ -109,7 +112,7 @@ issues; statement resolution does not count as a proof.
 - Source dependency graph has no cycles.
 - No proof placeholders or custom axioms. Only standard propext, Quot.sound
   and Classical.choice occur, as explained in REPRESENTATION.md.
-- Full-book acceptance must fail: 545 source entries are not verified, the
+- Full-book acceptance must fail: 543 source entries are not verified, the
   whole-book page audit is unfinished, and prose candidates remain unclassified.
 - Concurrent edits to other books are excluded from these commits and from
   the Kaplansky audit; no whole-repository verification is claimed.
