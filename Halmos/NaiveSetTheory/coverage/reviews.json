@@ -3832,9 +3832,11 @@
       "S08.definition.P038L004",
       "S05.prose-candidate.P027L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image"
   },
   "S10.theorem.P046L008": {
     "kind": "theorem",
@@ -3844,9 +3846,11 @@
       "S08.definition.P039L013",
       "S09.definition.P042L017"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image_iUnion"
   },
   "S10.exercise.P046L009": {
     "kind": "exercise",
@@ -3858,9 +3862,10 @@
       "S08.definition.P040L046",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "proved_here"
   },
   "S10.exercise.P046L009O02": {
     "kind": "exercise",
@@ -3873,9 +3878,10 @@
       "S08.definition.P040L044",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "proved_here"
   },
   "S10.definition.P046L014": {
     "kind": "definition",
@@ -3886,9 +3892,11 @@
       "S08.notation.P038L010",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.preimage"
   },
   "S10.definition.P046L015": {
     "kind": "definition",
@@ -3899,9 +3907,11 @@
       "S05.prose-candidate.P027L042",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.preimage"
   },
   "S10.theorem.P046L019": {
     "kind": "theorem",
@@ -3912,9 +3922,10 @@
       "S08.prose-candidate.P039L012",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "proved_here"
   },
   "S10.theorem.P046L022": {
     "kind": "theorem",
@@ -3926,9 +3937,10 @@
       "S03.definition.P018L013",
       "S08.definition.P040L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "proved_here"
   },
   "S10.definition.P046L024": {
     "kind": "definition",
@@ -3940,9 +3952,11 @@
       "S08.notation.P038L010",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Equiv.ofInjective"
   },
   "S10.prose-candidate.P046L027": {
     "kind": "theorem",
@@ -3952,9 +3966,10 @@
       "S10.definition.P046L024",
       "S08.notation.P038L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "proved_here"
   },
   "S10.theorem.P047L013": {
     "kind": "theorem",
@@ -3965,9 +3980,11 @@
       "S08.definition.P039L013",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image_preimage_subset"
   },
   "S10.theorem.P047L017": {
     "kind": "theorem",
@@ -3978,9 +3995,11 @@
       "S08.definition.P039L013",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image_preimage_eq"
   },
   "S10.theorem.P047L022": {
     "kind": "theorem",
@@ -3991,9 +4010,11 @@
       "S08.definition.P039L013",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.subset_preimage_image"
   },
   "S10.theorem.P047L025": {
     "kind": "theorem",
@@ -4004,9 +4025,11 @@
       "S08.definition.P039L013",
       "S08.definition.P040L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.preimage_image_eq"
   },
   "S10.theorem.P047L032": {
     "kind": "theorem",
@@ -4016,9 +4039,11 @@
       "S10.definition.P046L014",
       "S09.definition.P042L017"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.preimage_iUnion"
   },
   "S10.theorem.P047L034": {
     "kind": "theorem",
@@ -4029,9 +4054,12 @@
       "S09.definition.P043L019",
       "S05.definition.P027L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.preimage_iInter",
+    "representation_note": "Typed carrier types represent the source domain and codomain (use subtypes for bounded sets). Complements are relative to these carriers; typed intersections are bounded by their carrier, so the empty-family instance is retained."
   },
   "S10.theorem.P047L039": {
     "kind": "theorem",
@@ -4042,9 +4070,12 @@
       "S05.definition.P025L004",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Images.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.preimage_compl",
+    "representation_note": "Typed carrier types represent the source domain and codomain (use subtypes for bounded sets). Complements are relative to these carriers; typed intersections are bounded by their carrier, so the empty-family instance is retained."
   },
   "S10.definition.P048L008": {
     "kind": "definition",
@@ -4057,9 +4088,11 @@
       "S07.definition.P035L026",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.comp"
   },
   "S10.theorem.P048L016": {
     "kind": "theorem",
@@ -4071,9 +4104,11 @@
       "S07.definition.P035L026",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions on Fin 2 are restricted to the displayed domain sets X and Y; their images give the directional compatibility criterion for these restrictions."
   },
   "S10.prose-candidate.P048L019": {
     "kind": "theorem",
@@ -4083,9 +4118,10 @@
       "S10.definition.P048L008",
       "S08.definition.P040L046"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "proved_here"
   },
   "S10.theorem.P048L022": {
     "kind": "theorem",
@@ -4095,9 +4131,11 @@
       "S10.definition.P048L008",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.comp_assoc"
   },
   "S10.theorem.P048L025": {
     "kind": "theorem",
@@ -4107,9 +4145,11 @@
       "S10.definition.P048L008",
       "S10.definition.P046L015"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.preimage_preimage"
   },
   "S10.definition.P048L033": {
     "kind": "definition",
@@ -4121,9 +4161,11 @@
       "S06.prose-candidate.P032L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "SetRel.inv"
   },
   "S10.prose-candidate.P048L035": {
     "kind": "theorem",
@@ -4133,9 +4175,10 @@
       "S10.definition.P048L033",
       "S07.definition.P035L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "proved_here"
   },
   "S10.theorem.P048L037": {
     "kind": "theorem",
@@ -4146,9 +4189,11 @@
       "S07.definition.P035L026",
       "S07.definition.P035L026O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "SetRel.dom_inv, SetRel.cod_inv"
   },
   "S10.theorem.P048L038": {
     "kind": "theorem",
@@ -4160,9 +4205,10 @@
       "S10.definition.P046L014",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "proved_here"
   },
   "S10.definition.P048L040": {
     "kind": "definition",
@@ -4173,9 +4219,12 @@
       "S06.prose-candidate.P032L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "SetRel.comp",
+    "representation_note": "The source composite SR is Mathlib SetRel.comp R S. The alias accepts S then R to match that order."
   },
   "S10.exercise.P049L013": {
     "kind": "exercise",
@@ -4185,9 +4234,10 @@
       "S10.definition.P048L033",
       "S10.definition.P048L040"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "proved_here"
   },
   "S10.theorem.P049L014": {
     "kind": "theorem",
@@ -4197,9 +4247,10 @@
       "S10.definition.P048L040",
       "S10.definition.P048L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "proved_here"
   },
   "S10.theorem.P049L019": {
     "kind": "theorem",
@@ -4210,9 +4261,10 @@
       "S10.theorem.P049L014",
       "S10.prose-candidate.P048L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "proved_here"
   },
   "S10.theorem.P049L019O02": {
     "kind": "theorem",
@@ -4222,9 +4274,11 @@
       "S10.definition.P048L040",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "SetRel.comp_assoc"
   },
   "S10.theorem.P049L019O03": {
     "kind": "theorem",
@@ -4235,9 +4289,11 @@
       "S10.definition.P048L033",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "SetRel.inv_comp"
   },
   "S10.prose-candidate.P049L022": {
     "kind": "theorem",
@@ -4248,9 +4304,11 @@
       "S07.definition.P035L015",
       "S07.definition.P035L044"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "SetRel.comp_id, SetRel.id_comp"
   },
   "S10.prose-candidate.P049L024": {
     "kind": "exercise",
@@ -4264,9 +4322,10 @@
       "S07.definition.P035L026O02",
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "proved_here"
   },
   "S10.prose-candidate.P049L025": {
     "kind": "theorem",
@@ -4277,9 +4336,11 @@
       "S07.definition.P035L015",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "SetRel.id_subset_iff"
   },
   "S10.theorem.P049L025O02": {
     "kind": "theorem",
@@ -4290,9 +4351,10 @@
       "S10.definition.P048L033",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "proved_here"
   },
   "S10.theorem.P049L025O03": {
     "kind": "theorem",
@@ -4303,9 +4365,11 @@
       "S10.definition.P048L040",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "SetRel.isTrans_iff_comp_subset_self"
   },
   "S10.exercise.P049L029": {
     "kind": "exercise",
@@ -4316,10 +4380,11 @@
       "S04.definition.P022L024",
       "S08.definition.P040L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "ii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Characterizations.lean",
+    "proof_method": "proved_here"
   },
   "S10.exercise.P049L031": {
     "kind": "exercise",
@@ -4331,10 +4396,12 @@
       "S01.prose-candidate.P011L014",
       "S08.definition.P040L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "iii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Characterizations.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed carrier types represent the source domain and codomain (use subtypes for bounded sets). Complements are relative to these carriers; typed intersections are bounded by their carrier, so the empty-family instance is retained."
   },
   "S10.exercise.P049L032": {
     "kind": "exercise",
@@ -4346,10 +4413,12 @@
       "S01.prose-candidate.P011L014",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "iv",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Characterizations.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed carrier types represent the source domain and codomain (use subtypes for bounded sets). Complements are relative to these carriers; typed intersections are bounded by their carrier, so the empty-family instance is retained."
   },
   "S10.exercise.P049L034": {
     "kind": "exercise",
@@ -4361,11 +4430,13 @@
       "S08.definition.P040L032",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "i",
     "source_locator_note": "The EXERCISE heading is extracted after all four parts at line 34; part (i) is in lines 27-28. Image review confirms the heading precedes the parts.",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Characterizations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.LeftInverse.injective, Function.LeftInverse.surjective"
   },
   "S11.definition.P050L005": {
     "kind": "definition",

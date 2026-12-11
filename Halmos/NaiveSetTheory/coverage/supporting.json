@@ -169,5 +169,14 @@
     "lean_file": "Halmos/NaiveSetTheory/Section09/Products.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.RelationCoordinatesBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section10.RelationCoordinatesBridge",
+    "readable_alias": null,
+    "purpose": "SetRel dom and cod agree with the coordinate images used in earlier sections.",
+    "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

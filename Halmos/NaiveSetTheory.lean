@@ -13,5 +13,8 @@ import Halmos.NaiveSetTheory.Section08.Fibers
 import Halmos.NaiveSetTheory.Section08.Characteristic
 import Halmos.NaiveSetTheory.Section09.Families
 import Halmos.NaiveSetTheory.Section09.Products
+import Halmos.NaiveSetTheory.Section10.Images
+import Halmos.NaiveSetTheory.Section10.Composites
+import Halmos.NaiveSetTheory.Section10.Characterizations
 
 /-! Ordinary Mathlib formalization following Halmos/PROMPT.md. -/

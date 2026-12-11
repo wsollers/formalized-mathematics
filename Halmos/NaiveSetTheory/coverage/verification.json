@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 280,
-  "checked_constants_including_aliases": 541,
+  "checked_declarations": 322,
+  "checked_constants_including_aliases": 624,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -272,6 +272,38 @@
     "Halmos.NaiveSetTheory.Section09.FamilyUnionLeastUpperBound": [
       "propext",
       "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.prose_candidate_P046L027": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.InverseFunctionValueIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.prose_candidate_P048L019": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section10.FunctionCompositionNotCommutative": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section10.prose_candidate_P049L022": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.IdentityRelationIsCompositionUnit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.prose_candidate_P049L024": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.IdentityAndConverseProductsQuery": [
+      "propext",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.primitive_P010L010": [
@@ -1362,6 +1394,170 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P046L008": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.DirectImagePreservesFamilyUnions": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.exercise_P046L009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.DirectImageNeedNotPreserveIntersections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.exercise_P046L009O02": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section10.DirectImageNeedNotPreserveComplements": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P046L022": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.OneToOneIffSingletonFibers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.definition_P046L024": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.InverseFunctionOnRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P047L013": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.ImageOfInverseImageSubset": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P047L017": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.OntoImageOfInverseImage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P047L025": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.InjectiveInverseImageOfImage": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P047L032": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.InverseImagePreservesFamilyUnions": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P047L034": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.InverseImagePreservesFamilyIntersections": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P048L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.CompositionCompatibilityIsDirectional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P048L038": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.ConverseFunctionGraphAndSingletonPreimage": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P049L014": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.FunctionCompositionIsRelationComposition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P049L019": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.RelationCompositionNotCommutative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P049L019O02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.RelationCompositionAssociative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.theorem_P049L019O03": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.ConverseOfComposite": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.exercise_P049L029": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.ImagePreservesBinaryIntersectionsIffInjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.exercise_P049L031": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.ImageComplementInclusionIffInjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.exercise_P049L032": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.ComplementImageInclusionIffOnto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -1426,6 +1622,10 @@
     "Halmos.NaiveSetTheory.Section08.TwoAsBoolBridge": [
       "propext",
       "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section10.RelationCoordinatesBridge": [
+      "propext",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
@@ -1494,6 +1694,12 @@
     "Halmos.NaiveSetTheory.Section09.FamilyCoordinateProjection": [],
     "Halmos.NaiveSetTheory.Section09.prose_candidate_P045L007": [],
     "Halmos.NaiveSetTheory.Section09.FunctionOfSeveralVariables": [],
+    "Halmos.NaiveSetTheory.Section10.prose_candidate_P048L035": [],
+    "Halmos.NaiveSetTheory.Section10.MembershipConverseIsContaining": [],
+    "Halmos.NaiveSetTheory.Section10.prose_candidate_P049L025": [],
+    "Halmos.NaiveSetTheory.Section10.ReflexiveIffContainsIdentity": [],
+    "Halmos.NaiveSetTheory.Section10.exercise_P049L034": [],
+    "Halmos.NaiveSetTheory.Section10.LeftInverseImpliesInjectiveAndOnto": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -1638,6 +1844,36 @@
     "Halmos.NaiveSetTheory.Section09.ConstantFamilyProduct": [],
     "Halmos.NaiveSetTheory.Section09.definition_P044L033": [],
     "Halmos.NaiveSetTheory.Section09.PartialProductProjection": [],
+    "Halmos.NaiveSetTheory.Section10.definition_P046L004": [],
+    "Halmos.NaiveSetTheory.Section10.DirectImageOperator": [],
+    "Halmos.NaiveSetTheory.Section10.definition_P046L014": [],
+    "Halmos.NaiveSetTheory.Section10.InverseImage": [],
+    "Halmos.NaiveSetTheory.Section10.definition_P046L015": [],
+    "Halmos.NaiveSetTheory.Section10.InverseImageOperator": [],
+    "Halmos.NaiveSetTheory.Section10.theorem_P046L019": [],
+    "Halmos.NaiveSetTheory.Section10.OntoIffNonemptyInverseImages": [],
+    "Halmos.NaiveSetTheory.Section10.theorem_P047L022": [],
+    "Halmos.NaiveSetTheory.Section10.SubsetInverseImageOfImage": [],
+    "Halmos.NaiveSetTheory.Section10.theorem_P047L039": [],
+    "Halmos.NaiveSetTheory.Section10.InverseImageComplement": [],
+    "Halmos.NaiveSetTheory.Section10.definition_P048L008": [],
+    "Halmos.NaiveSetTheory.Section10.FunctionComposition": [],
+    "Halmos.NaiveSetTheory.Section10.theorem_P048L022": [],
+    "Halmos.NaiveSetTheory.Section10.FunctionCompositionAssociative": [],
+    "Halmos.NaiveSetTheory.Section10.theorem_P048L025": [],
+    "Halmos.NaiveSetTheory.Section10.InverseImageOfComposite": [],
+    "Halmos.NaiveSetTheory.Section10.definition_P048L033": [],
+    "Halmos.NaiveSetTheory.Section10.ConverseRelation": [],
+    "Halmos.NaiveSetTheory.Section10.theorem_P048L037": [],
+    "Halmos.NaiveSetTheory.Section10.ConverseSwapsDomainAndRange": [],
+    "Halmos.NaiveSetTheory.Section10.definition_P048L040": [],
+    "Halmos.NaiveSetTheory.Section10.RelationComposition": [],
+    "Halmos.NaiveSetTheory.Section10.exercise_P049L013": [],
+    "Halmos.NaiveSetTheory.Section10.KinshipRelationExpressionQuery": [],
+    "Halmos.NaiveSetTheory.Section10.theorem_P049L025O02": [],
+    "Halmos.NaiveSetTheory.Section10.SymmetricIffIncludedInConverse": [],
+    "Halmos.NaiveSetTheory.Section10.theorem_P049L025O03": [],
+    "Halmos.NaiveSetTheory.Section10.TransitiveIffCompositeIncluded": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": [],
     "Halmos.NaiveSetTheory.Section09.FamilyUnionBridge": [],
@@ -1660,9 +1896,12 @@
     "Halmos/NaiveSetTheory/Section08/Functions.lean": "bbe12d42cd153f38b4b44ac5bdfbaa35128effa21fd510b36bc192394372f506",
     "Halmos/NaiveSetTheory/Section09/Families.lean": "c05a8e489be281553e3b1d4691fadfc6169118cdfc61b3c42621efbbc3a32a4e",
     "Halmos/NaiveSetTheory/Section09/Products.lean": "c8b3bba3ac3bfd1f9a07bdb4bc36b59cc6e407e0ed7f38b87e4dc1cd47f5a4d7",
-    "Halmos/NaiveSetTheory.lean": "8e84f6b6e0670b41b5d0c0b355081550b266529ac19df18d9fe88eff288a21a6",
+    "Halmos/NaiveSetTheory/Section10/Characterizations.lean": "a31cd55a7c749bc61c6f5e77f81faf0cbe204e0fce73d3ba69f490d7260f48a1",
+    "Halmos/NaiveSetTheory/Section10/Composites.lean": "6d98f724b511a9716ca0ec64a54fbaee3da9859a6e7325db2bc03336c8f8f06d",
+    "Halmos/NaiveSetTheory/Section10/Images.lean": "a84ff5942b304724ce89df61a5bb2b9dc0317579c314cba74e5d666f2ee8a62b",
+    "Halmos/NaiveSetTheory.lean": "1cde34bf8ae7efa6195e72e7c37b100187afc0ec9dc9e35674eda21ca9bb59d1",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "6201bbd67a5e654706d76df87592e414433def96a36fa88f11bd04e49d45a8aa"
+  "manifest_sha256": "59814b3504d7665f3ea8b22a01829df296c04ba80b155b7dd4703d6058e38479"
 }
