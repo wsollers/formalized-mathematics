@@ -1574,5 +1574,94 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
     "summary": "The rationals whose squares are below a given cut constitute a cut."
+  },
+  {
+    "id": "IV.S1.supporting-result.P083L031O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 83,
+      "printed_page": "69",
+      "line_start": 31
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section1.unnumbered_supporting_result_p083_l031_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section1.RealEqualityDichotomy",
+    "dependencies": [
+      "definition-43"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean",
+    "summary": "Real equality and inequality are exhaustive and mutually exclusive."
+  },
+  {
+    "id": "IV.S2.supporting-result.P084L046O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 84,
+      "printed_page": "70",
+      "line_start": 46
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section2.unnumbered_supporting_result_p084_l046_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section2.RealLessThanExtendsCutLessThan",
+    "dependencies": [
+      "definition-31",
+      "definition-46",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_reverse_iff"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean",
+    "summary": "Real less-than agrees with the existing cut less-than on positive numbers."
+  },
+  {
+    "id": "IV.S2.supporting-result.P087L053O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 2,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 87,
+      "printed_page": "73",
+      "line_start": 53
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section2.unnumbered_supporting_result_p087_l053_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section2.RationalTranslatesGivePositiveAndNegativeIrrationals",
+    "dependencies": [
+      "definition-23",
+      "definition-30",
+      "definition-34",
+      "definition-37",
+      "definition-41",
+      "definition-42",
+      "definition-50",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_add",
+      "theorem-130",
+      "theorem-133",
+      "theorem-136",
+      "theorem-154",
+      "theorem-92"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/NumberClasses.lean",
+    "summary": "Adding any positive rational to an irrational cut gives both a positive irrational real and, by taking its negative copy, a negative irrational real."
   }
 ]

@@ -1326,5 +1326,45 @@
     "status": "verified",
     "purpose": "Exclude a square equal to twice a positive square by parity and strong-induction descent.",
     "dependencies": []
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.IsPositive",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.IsPositive",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Recognize the positive constructor independently of the real order.",
+    "dependencies": [
+      "definition-43"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.IsNegative",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.IsNegative",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Recognize the negative constructor independently of the real order.",
+    "dependencies": [
+      "definition-43"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_reverse_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_reverse_iff",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Express reversal of cut order as an equivalence for the signed-real comparison proof.",
+    "dependencies": [
+      "definition-30",
+      "definition-31",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-121",
+      "theorem-122"
+    ]
   }
 ]

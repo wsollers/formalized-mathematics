@@ -2678,5 +2678,254 @@
     ],
     "summary": "There exists an irrational positive cut, witnessed by the square root of two.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Irrationality.lean"
+  },
+  "definition-43": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealNumber",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "summary": "The real numbers consist of positive cuts, a distinct zero, and a disjoint negative copy of the cuts.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean"
+  },
+  "theorem-163": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealEqualityIsReflexive",
+    "dependencies": [
+      "definition-43"
+    ],
+    "summary": "Real equality is reflexive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean"
+  },
+  "theorem-164": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealEqualityIsSymmetric",
+    "dependencies": [
+      "definition-43"
+    ],
+    "summary": "Real equality is symmetric.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean"
+  },
+  "theorem-165": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealEqualityIsTransitive",
+    "dependencies": [
+      "definition-43"
+    ],
+    "summary": "Real equality is transitive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean"
+  },
+  "definition-44": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAbsoluteValue",
+    "dependencies": [
+      "definition-43"
+    ],
+    "summary": "Absolute value keeps a positive magnitude, sends zero to zero, and removes the negative sign.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "theorem-166": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.NonzeroRealAbsoluteValueIsPositive",
+    "dependencies": [
+      "definition-43",
+      "definition-44",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.IsNegative",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.IsPositive"
+    ],
+    "summary": "The absolute value of a positive or negative real number is positive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "definition-45": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealGreaterThan",
+    "dependencies": [
+      "definition-30",
+      "definition-31",
+      "definition-43"
+    ],
+    "summary": "Extend positive cut order to signed real numbers, reversing magnitude order for negatives and placing zero between the signs.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "definition-46": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealLessThan",
+    "dependencies": [
+      "definition-43",
+      "definition-45"
+    ],
+    "summary": "A real number is less than another exactly when the other is greater.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "theorem-167": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealOrderTrichotomy",
+    "dependencies": [
+      "definition-43",
+      "definition-45",
+      "definition-46",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_reverse_iff",
+      "support:Landau.FoundationsOfAnalysis.ExactlyOneOfThree",
+      "theorem-123"
+    ],
+    "summary": "Exactly one of equality, greater-than, and less-than holds for two real numbers.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "definition-47": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealGreaterThanOrEqual",
+    "dependencies": [
+      "definition-43",
+      "definition-45"
+    ],
+    "summary": "Real greater-than-or-equal means strict greater-than or equality.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "definition-48": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealLessThanOrEqual",
+    "dependencies": [
+      "definition-43",
+      "definition-46"
+    ],
+    "summary": "Real less-than-or-equal means strict less-than or equality.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "theorem-168": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealNonStrictOrderReverses",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "definition-47",
+      "definition-48"
+    ],
+    "summary": "Greater-than-or-equal reverses to less-than-or-equal, in both directions.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "theorem-169": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealSignsAreComparisonsWithZero",
+    "dependencies": [
+      "definition-43",
+      "definition-45",
+      "definition-46",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.IsNegative",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.IsPositive"
+    ],
+    "summary": "Positive numbers are precisely those greater than zero; negative numbers are precisely those less than zero.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "theorem-170": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAbsoluteValueIsNonnegative",
+    "dependencies": [
+      "definition-43",
+      "definition-44",
+      "definition-45",
+      "definition-47"
+    ],
+    "summary": "Every real absolute value is nonnegative.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "theorem-171": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealStrictOrderIsTransitive",
+    "dependencies": [
+      "definition-43",
+      "definition-45",
+      "definition-46",
+      "theorem-121",
+      "theorem-122",
+      "theorem-126"
+    ],
+    "summary": "Strict real order is transitive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "theorem-172": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealMixedOrderIsTransitive",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "definition-48",
+      "theorem-171"
+    ],
+    "summary": "Real order is transitive when one comparison is strict and the other non-strict.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "theorem-173": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealNonStrictOrderIsTransitive",
+    "dependencies": [
+      "definition-43",
+      "definition-48",
+      "theorem-172"
+    ],
+    "summary": "Non-strict real order is transitive.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean"
+  },
+  "definition-49": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.IsRationalReal",
+    "dependencies": [
+      "definition-39",
+      "definition-43"
+    ],
+    "summary": "Extend rationality to zero and negative numbers, preserving the positive rational cuts.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/NumberClasses.lean"
+  },
+  "definition-50": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.IsIrrationalReal",
+    "dependencies": [
+      "definition-43",
+      "definition-49"
+    ],
+    "summary": "Extend irrationality to negative numbers as failure of rationality, retaining positive irrationality and excluding zero.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/NumberClasses.lean"
+  },
+  "definition-51": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.IsIntegralReal",
+    "dependencies": [
+      "definition-40",
+      "definition-43"
+    ],
+    "summary": "Extend integrality to zero and negative numbers, preserving positive integral cuts.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/NumberClasses.lean"
+  },
+  "theorem-174": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.EveryRealIntegerIsRational",
+    "dependencies": [
+      "definition-26",
+      "definition-43",
+      "definition-49",
+      "definition-51"
+    ],
+    "summary": "Every real integer is rational.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/NumberClasses.lean"
   }
 }

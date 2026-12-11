@@ -195,3 +195,19 @@ y positive. Parity and strong induction produce an impossible smaller positive
 denominator. This replaces Landau’s subtraction descent without changing the
 statement or using ambient real numbers, rational square-root axioms, or a
 pre-existing irrationality theorem.
+
+## Signed real numbers
+
+Definition 43 is an inductive type with positive, zero, and negative constructors.
+The positive and negative constructors carry Chapter III cuts, so their
+injectivity and disjointness are intrinsic to the construction. The sign
+predicates inspect constructors independently of order. Definition 45 retains
+cut order for positives, reverses it for negatives, and places zero between
+the signs. Definition 44 returns a real number, including zero, rather than a
+necessarily positive cut.
+
+Definitions 49-51 are total predicates extending the earlier positive
+classifications. Zero is rational and integral, and is not irrational; negative
+classification is determined by the underlying positive cut. The unnumbered
+rational-translate argument uses positive rational subtraction and cut-addition
+cancellation. It does not assume later signed-real addition.
