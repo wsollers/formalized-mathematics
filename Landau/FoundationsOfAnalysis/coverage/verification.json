@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 481,
-  "checked_constants_including_aliases": 818,
+  "checked_declarations": 506,
+  "checked_constants_including_aliases": 858,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -2506,6 +2506,126 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_63": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplication": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_220": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationIsCommutative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_221": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductIsZeroExactlyWhenFactorIsZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_222": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationByOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_223": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationByNegativeOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_224": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductWithOneNegatedFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_225": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductWithBothFactorsNegated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_226": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationIsAssociative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_227": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationDistributesOverAddition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_228": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationDistributesOverSubtraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_229": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.NonzeroComplexDivisionHasUniqueSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_64": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexQuotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -2896,6 +3016,36 @@
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterV.Section1.ComplexEqualityDichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_definition_p112_l011_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_definition_p112_l011_o02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_supporting_result_p112_l016_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleAbbreviationsAllowEitherAssociation": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -3525,6 +3675,56 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.real_mul_add_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complex_mul_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complex_neg_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.real_mul_quotient_cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complex_inverse_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -3585,6 +3785,8 @@
     "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean": "7f2ebb7d419355bfd677636e75f181aed200d39e3d1334c73a3697a66fd1a914",
     "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean": "9f11ffb8aaf738bb0ecdef0b12c1f120457631af06d75a657fb6793691de23a9",
     "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean": "c96b2d11b39fa9dfe7b64abdcf29d72fc44a42c7fb6a1c4faa5fccea8ea62a28",
-    "Landau.lean": "f5afdac52263b08c45867bb415f275bcac977d1c6c33d15ec613fd096ac2dc05"
+    "Landau/FoundationsOfAnalysis/ChapterV/Division.lean": "e108b0eb6fc012cd0a28053591c1185c0d2c9d0350963fab00a68134e5c1175c",
+    "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean": "cc4b85c24cf74fdaca3eec0b3bb89a272c0dbe8c74c8d66cb0592a077b9dda07",
+    "Landau.lean": "a13ae64e8332bee921f63d2b8e50e592a96f061f87e9ef876c88dcc513bd55c7"
   }
 }

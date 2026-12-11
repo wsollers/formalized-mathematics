@@ -264,3 +264,18 @@ constants n and e through numbered declarations and descriptive aliases.
 Theorem 212 states both the coordinate-difference solution and its uniqueness;
 Definition 61 uses that explicit pair. Definition 62 remains zero minus the
 input, with componentwise negation proved in Theorem 214.
+
+## Complex multiplication and division
+
+Definition 63 is the explicit two-coordinate product from the source. The
+zero-product proof uses real sum-of-squares nonvanishing and the previously
+proved real arithmetic, without an imported complex-field structure.
+Associativity and distributivity normalize expressions using proved real laws.
+The temporary three-term real abbreviations in Theorem 226’s proof are actual
+Lean definitions, with their association identities proved separately.
+
+The inverse in Theorem 229 has coordinates H1 divided by D and the negative of
+H2 divided by D, where D is the sum of their squares. Nonvanishing of D is proved
+from the nonzero complex input; both inverse coordinates are checked by real
+cancellation. Definition 64 requires a nonzero denominator and selects the
+unique multiplication solution.

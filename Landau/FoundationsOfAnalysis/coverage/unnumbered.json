@@ -1913,5 +1913,85 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean",
     "summary": "Complex equality and inequality are exhaustive and mutually exclusive."
+  },
+  {
+    "id": "V.S3.definition.P112L011O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 112,
+      "printed_page": "98",
+      "line_start": 11
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_definition_p112_l011_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleSum",
+    "dependencies": [
+      "definition-43",
+      "definition-52"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+    "summary": "The temporary three-term real sum abbreviation uses left association."
+  },
+  {
+    "id": "V.S3.definition.P112L011O02",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 112,
+      "printed_page": "98",
+      "line_start": 11
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_definition_p112_l011_o02",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleProduct",
+    "dependencies": [
+      "definition-43",
+      "definition-55"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+    "summary": "The temporary three-term real product abbreviation uses left association."
+  },
+  {
+    "id": "V.S3.supporting-result.P112L016O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 112,
+      "printed_page": "98",
+      "line_start": 16
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_supporting_result_p112_l016_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleAbbreviationsAllowEitherAssociation",
+    "dependencies": [
+      "V.S3.definition.P112L011O01",
+      "V.S3.definition.P112L011O02",
+      "definition-43",
+      "definition-52",
+      "definition-55",
+      "theorem-186",
+      "theorem-199"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+    "summary": "The temporary real sum and product abbreviations also agree with right association."
   }
 ]

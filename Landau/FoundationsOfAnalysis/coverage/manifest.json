@@ -7417,11 +7417,17 @@
         "line_start": 7
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.definition_63",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplication",
+      "dependencies": [
+        "definition-52",
+        "definition-54",
+        "definition-55",
+        "definition-57"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "Complex multiplication is the pair consisting of the difference of diagonal real products and the sum of cross products."
     },
     {
       "id": "theorem-220",
@@ -7437,11 +7443,17 @@
         "line_start": 18
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_220",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationIsCommutative",
+      "dependencies": [
+        "definition-57",
+        "definition-63",
+        "theorem-175",
+        "theorem-194"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "Complex multiplication is commutative."
     },
     {
       "id": "theorem-221",
@@ -7457,11 +7469,28 @@
         "line_start": 26
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_221",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductIsZeroExactlyWhenFactorIsZero",
+      "dependencies": [
+        "definition-52",
+        "definition-55",
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_zero",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero",
+        "theorem-175",
+        "theorem-182",
+        "theorem-192",
+        "theorem-194",
+        "theorem-199",
+        "theorem-201",
+        "theorem-220"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "A complex product is zero exactly when at least one factor is zero."
     },
     {
       "id": "theorem-222",
@@ -7477,11 +7506,21 @@
         "line_start": 54
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_222",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationByOne",
+      "dependencies": [
+        "definition-53",
+        "definition-54",
+        "definition-57",
+        "definition-59",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+        "theorem-195"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "Multiplication by the distinguished complex one preserves every complex number."
     },
     {
       "id": "theorem-223",
@@ -7497,11 +7536,20 @@
         "line_start": 59
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_223",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationByNegativeOne",
+      "dependencies": [
+        "definition-57",
+        "definition-59",
+        "definition-62",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_neg_mul",
+        "theorem-220",
+        "theorem-222"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "Multiplication by negative complex one negates the input."
     },
     {
       "id": "theorem-224",
@@ -7517,11 +7565,18 @@
         "line_start": 66
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_224",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductWithOneNegatedFactor",
+      "dependencies": [
+        "definition-57",
+        "definition-62",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_neg_mul",
+        "theorem-220"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "Negating either complex factor negates the product."
     },
     {
       "id": "theorem-225",
@@ -7537,11 +7592,18 @@
         "line_start": 5
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_225",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductWithBothFactorsNegated",
+      "dependencies": [
+        "definition-57",
+        "definition-62",
+        "definition-63",
+        "theorem-215",
+        "theorem-224"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "Negating both complex factors leaves the product unchanged."
     },
     {
       "id": "theorem-226",
@@ -7557,11 +7619,24 @@
         "line_start": 9
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_226",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationIsAssociative",
+      "dependencies": [
+        "definition-54",
+        "definition-57",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_left_comm",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm",
+        "theorem-175",
+        "theorem-180",
+        "theorem-186",
+        "theorem-194",
+        "theorem-197",
+        "theorem-201"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "Complex multiplication is associative."
     },
     {
       "id": "theorem-227",
@@ -7577,11 +7652,21 @@
         "line_start": 5
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_227",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationDistributesOverAddition",
+      "dependencies": [
+        "definition-54",
+        "definition-57",
+        "definition-60",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_left_comm",
+        "theorem-180",
+        "theorem-186",
+        "theorem-201"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "Complex multiplication distributes over addition."
     },
     {
       "id": "theorem-228",
@@ -7597,11 +7682,19 @@
         "line_start": 18
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_228",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationDistributesOverSubtraction",
+      "dependencies": [
+        "definition-57",
+        "definition-61",
+        "definition-63",
+        "theorem-218",
+        "theorem-224",
+        "theorem-227"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "Complex multiplication distributes over subtraction."
     },
     {
       "id": "theorem-229",
@@ -7617,11 +7710,22 @@
         "line_start": 22
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_229",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.NonzeroComplexDivisionHasUniqueSolution",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_inverse_exists",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_cancel",
+        "support:Landau.FoundationsOfAnalysis.UniqueExists",
+        "theorem-220",
+        "theorem-222",
+        "theorem-226"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+      "summary": "Multiplication by a nonzero complex number has a unique solution for every prescribed product."
     },
     {
       "id": "definition-64",
@@ -7637,11 +7741,16 @@
         "line_start": 22
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.definition_64",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexQuotient",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "theorem-229"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+      "summary": "The quotient by a nonzero complex number is the unique solution of its multiplication equation."
     },
     {
       "id": "theorem-230",
@@ -11177,6 +11286,86 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean",
       "summary": "Complex equality and inequality are exhaustive and mutually exclusive."
+    },
+    {
+      "id": "V.S3.definition.P112L011O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "V",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 112,
+        "printed_page": "98",
+        "line_start": 11
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_definition_p112_l011_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleSum",
+      "dependencies": [
+        "definition-43",
+        "definition-52"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "The temporary three-term real sum abbreviation uses left association."
+    },
+    {
+      "id": "V.S3.definition.P112L011O02",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "V",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 112,
+        "printed_page": "98",
+        "line_start": 11
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_definition_p112_l011_o02",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleProduct",
+      "dependencies": [
+        "definition-43",
+        "definition-55"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "The temporary three-term real product abbreviation uses left association."
+    },
+    {
+      "id": "V.S3.supporting-result.P112L016O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "V",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 112,
+        "printed_page": "98",
+        "line_start": 16
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section3.unnumbered_supporting_result_p112_l016_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section3.RealTripleAbbreviationsAllowEitherAssociation",
+      "dependencies": [
+        "V.S3.definition.P112L011O01",
+        "V.S3.definition.P112L011O02",
+        "definition-43",
+        "definition-52",
+        "definition-55",
+        "theorem-186",
+        "theorem-199"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "summary": "The temporary real sum and product abbreviations also agree with right association."
     }
   ],
   "supporting_declarations": [
@@ -13339,6 +13528,187 @@
         "support:Landau.FoundationsOfAnalysis.ChapterIV.nonstrict_partition_has_boundary",
         "support:Landau.FoundationsOfAnalysis.ChapterIV.real_boundary_iff_bounds",
         "support:Landau.FoundationsOfAnalysis.ChapterIV.strict_partition_has_boundary"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_add_right",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_mul_add_right",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Derive right distributivity for the constructed reals.",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-55",
+        "theorem-194",
+        "theorem-201"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Reorder nested products of the constructed reals.",
+      "dependencies": [
+        "definition-43",
+        "definition-55",
+        "theorem-194",
+        "theorem-199"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove right multiplication by real zero uniformly.",
+      "dependencies": [
+        "definition-43",
+        "definition-55"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Show that a sum of two real squares vanishes exactly when both inputs vanish.",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-55"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_zero",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_mul_zero",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove right multiplication by complex zero.",
+      "dependencies": [
+        "definition-52",
+        "definition-53",
+        "definition-54",
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_neg_mul",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_neg_mul",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove negation in the first complex factor negates the product.",
+      "dependencies": [
+        "definition-52",
+        "definition-53",
+        "definition-54",
+        "definition-55",
+        "definition-57",
+        "definition-62",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_neg_mul",
+        "theorem-177",
+        "theorem-180"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_quotient_cancel",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_mul_quotient_cancel",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Cancel a nonzero real quotient denominator inside a product.",
+      "dependencies": [
+        "definition-43",
+        "definition-55",
+        "definition-56",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_inverse_exists",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_inverse_exists",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Construct the complex inverse using coordinate quotients by a nonzero sum of squares.",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-53",
+        "definition-54",
+        "definition-55",
+        "definition-56",
+        "definition-57",
+        "definition-58",
+        "definition-59",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_mul_left_cancel",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_quotient_cancel",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero",
+        "theorem-175",
+        "theorem-177",
+        "theorem-179",
+        "theorem-194",
+        "theorem-195",
+        "theorem-197",
+        "theorem-201",
+        "theorem-202"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_cancel",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_cancel",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Cancel a nonzero complex factor using the proved zero-product law.",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-61",
+        "definition-63",
+        "theorem-213",
+        "theorem-221",
+        "theorem-228"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Record the equation and uniqueness property of the chosen complex quotient.",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "theorem-229"
       ]
     }
   ],

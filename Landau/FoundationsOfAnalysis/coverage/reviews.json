@@ -3676,5 +3676,198 @@
     ],
     "summary": "Negating a complex difference reverses its operands.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean"
+  },
+  "definition-63": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplication",
+    "dependencies": [
+      "definition-52",
+      "definition-54",
+      "definition-55",
+      "definition-57"
+    ],
+    "summary": "Complex multiplication is the pair consisting of the difference of diagonal real products and the sum of cross products.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean"
+  },
+  "theorem-220": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationIsCommutative",
+    "dependencies": [
+      "definition-57",
+      "definition-63",
+      "theorem-175",
+      "theorem-194"
+    ],
+    "summary": "Complex multiplication is commutative.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean"
+  },
+  "theorem-221": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductIsZeroExactlyWhenFactorIsZero",
+    "dependencies": [
+      "definition-52",
+      "definition-55",
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero",
+      "theorem-175",
+      "theorem-182",
+      "theorem-192",
+      "theorem-194",
+      "theorem-199",
+      "theorem-201",
+      "theorem-220"
+    ],
+    "summary": "A complex product is zero exactly when at least one factor is zero.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean"
+  },
+  "theorem-222": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationByOne",
+    "dependencies": [
+      "definition-53",
+      "definition-54",
+      "definition-57",
+      "definition-59",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+      "theorem-195"
+    ],
+    "summary": "Multiplication by the distinguished complex one preserves every complex number.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean"
+  },
+  "theorem-223": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationByNegativeOne",
+    "dependencies": [
+      "definition-57",
+      "definition-59",
+      "definition-62",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_neg_mul",
+      "theorem-220",
+      "theorem-222"
+    ],
+    "summary": "Multiplication by negative complex one negates the input.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean"
+  },
+  "theorem-224": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductWithOneNegatedFactor",
+    "dependencies": [
+      "definition-57",
+      "definition-62",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_neg_mul",
+      "theorem-220"
+    ],
+    "summary": "Negating either complex factor negates the product.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean"
+  },
+  "theorem-225": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductWithBothFactorsNegated",
+    "dependencies": [
+      "definition-57",
+      "definition-62",
+      "definition-63",
+      "theorem-215",
+      "theorem-224"
+    ],
+    "summary": "Negating both complex factors leaves the product unchanged.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean"
+  },
+  "theorem-226": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationIsAssociative",
+    "dependencies": [
+      "definition-54",
+      "definition-57",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_left_comm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm",
+      "theorem-175",
+      "theorem-180",
+      "theorem-186",
+      "theorem-194",
+      "theorem-197",
+      "theorem-201"
+    ],
+    "summary": "Complex multiplication is associative.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean"
+  },
+  "theorem-227": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationDistributesOverAddition",
+    "dependencies": [
+      "definition-54",
+      "definition-57",
+      "definition-60",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_left_comm",
+      "theorem-180",
+      "theorem-186",
+      "theorem-201"
+    ],
+    "summary": "Complex multiplication distributes over addition.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean"
+  },
+  "theorem-228": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplicationDistributesOverSubtraction",
+    "dependencies": [
+      "definition-57",
+      "definition-61",
+      "definition-63",
+      "theorem-218",
+      "theorem-224",
+      "theorem-227"
+    ],
+    "summary": "Complex multiplication distributes over subtraction.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean"
+  },
+  "theorem-229": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.NonzeroComplexDivisionHasUniqueSolution",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_inverse_exists",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_cancel",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists",
+      "theorem-220",
+      "theorem-222",
+      "theorem-226"
+    ],
+    "summary": "Multiplication by a nonzero complex number has a unique solution for every prescribed product.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean"
+  },
+  "definition-64": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexQuotient",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "theorem-229"
+    ],
+    "summary": "The quotient by a nonzero complex number is the unique solution of its multiplication equation.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean"
   }
 }

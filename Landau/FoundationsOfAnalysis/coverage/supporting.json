@@ -2159,5 +2159,186 @@
       "support:Landau.FoundationsOfAnalysis.ChapterIV.real_boundary_iff_bounds",
       "support:Landau.FoundationsOfAnalysis.ChapterIV.strict_partition_has_boundary"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_add_right",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_mul_add_right",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Derive right distributivity for the constructed reals.",
+    "dependencies": [
+      "definition-43",
+      "definition-52",
+      "definition-55",
+      "theorem-194",
+      "theorem-201"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Reorder nested products of the constructed reals.",
+    "dependencies": [
+      "definition-43",
+      "definition-55",
+      "theorem-194",
+      "theorem-199"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove right multiplication by real zero uniformly.",
+    "dependencies": [
+      "definition-43",
+      "definition-55"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Show that a sum of two real squares vanishes exactly when both inputs vanish.",
+    "dependencies": [
+      "definition-43",
+      "definition-52",
+      "definition-55"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_mul_zero",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove right multiplication by complex zero.",
+    "dependencies": [
+      "definition-52",
+      "definition-53",
+      "definition-54",
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_neg_mul",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_neg_mul",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove negation in the first complex factor negates the product.",
+    "dependencies": [
+      "definition-52",
+      "definition-53",
+      "definition-54",
+      "definition-55",
+      "definition-57",
+      "definition-62",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_neg_mul",
+      "theorem-177",
+      "theorem-180"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_quotient_cancel",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_mul_quotient_cancel",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Cancel a nonzero real quotient denominator inside a product.",
+    "dependencies": [
+      "definition-43",
+      "definition-55",
+      "definition-56",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_left_comm"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_inverse_exists",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_inverse_exists",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Construct the complex inverse using coordinate quotients by a nonzero sum of squares.",
+    "dependencies": [
+      "definition-43",
+      "definition-52",
+      "definition-53",
+      "definition-54",
+      "definition-55",
+      "definition-56",
+      "definition-57",
+      "definition-58",
+      "definition-59",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_mul_left_cancel",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_quotient_cancel",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero",
+      "theorem-175",
+      "theorem-177",
+      "theorem-179",
+      "theorem-194",
+      "theorem-195",
+      "theorem-197",
+      "theorem-201",
+      "theorem-202"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_cancel",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_cancel",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Cancel a nonzero complex factor using the proved zero-product law.",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-61",
+      "definition-63",
+      "theorem-213",
+      "theorem-221",
+      "theorem-228"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Division.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Record the equation and uniqueness property of the chosen complex quotient.",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "definition-64",
+      "theorem-229"
+    ]
   }
 ]
