@@ -7576,33 +7576,15 @@
         "printed_page": "80",
         "line_start": 7
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.definition_P094L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.4.prose-candidate.P094L008",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 94,
-        "printed_page": "80",
-        "line_start": 8
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.prose_candidate_P094L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.continuityAt",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityAt",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "summary": "Pointwise continuity uses ContinuousAt.",
+      "mathlib_reference": "ContinuousAt",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-38",
@@ -7618,31 +7600,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.theorem_38",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityAtPointIffNeighborhoodCriterion",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.4.prose-candidate.P094L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 94,
-        "printed_page": "80",
-        "line_start": 18
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.prose_candidate_P094L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "summary": "Continuity at a point is equivalent to sending a suitable neighborhood into each target neighborhood.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-39",
@@ -7658,51 +7622,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.theorem_39",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityAtPointIffSequentialContinuity",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.4.prose-candidate.P094L035",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 94,
-        "printed_page": "80",
-        "line_start": 35
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.prose_candidate_P094L035",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.4.prose-candidate.P095L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 95,
-        "printed_page": "81",
-        "line_start": 9
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.prose_candidate_P095L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "summary": "Continuity at a point is equivalent to preservation of sequential limits at that point.",
+      "mathlib_reference": "tendsto_nhds_iff_seq_tendsto",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.4.definition.P095L011",
@@ -7716,13 +7642,15 @@
         "printed_page": "81",
         "line_start": 11
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.definition_P095L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.continuity",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.Continuity",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "summary": "Global continuity uses Continuous.",
+      "mathlib_reference": "Continuous",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-40",
@@ -7738,31 +7666,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.theorem_40",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityIffOpenAndClosedPreimageCriteria",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.4.prose-candidate.P095L040",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 95,
-        "printed_page": "81",
-        "line_start": 40
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.prose_candidate_P095L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "summary": "Continuity is equivalent to open preimages and to closed preimages.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.4.definition.P095L044",
@@ -7776,13 +7686,15 @@
         "printed_page": "81",
         "line_start": 44
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.definition_P095L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.denseSet",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DenseSet",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "summary": "Dense subsets use Dense.",
+      "mathlib_reference": "Dense",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-41",
@@ -7798,11 +7710,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.theorem_41",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuousEqualizerIsClosed",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "summary": "The equalizer of two continuous maps into a metric space is closed.",
+      "mathlib_reference": "isClosed_eq",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-42",
@@ -7818,11 +7732,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.theorem_42",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuousMapsAgreeingOnDenseSetAreEqual",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "summary": "Continuous maps agreeing on a dense set agree everywhere.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.4.exercise-1",
@@ -7837,32 +7753,14 @@
         "line_start": 23
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.4.prose-candidate.P096L024",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 96,
-        "printed_page": "82",
-        "line_start": 24
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.prose_candidate_P096L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityPreservesConvergentSequences",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/ContinuityExercises.lean",
+      "summary": "A function is continuous iff it sends each convergent sequence to some convergent sequence; the target limit is not assumed in this hypothesis.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.4.exercise-2",
@@ -7877,12 +7775,14 @@
         "line_start": 26
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DistanceFromPointContinuous",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/ContinuityExercises.lean",
+      "summary": "Distance from a fixed point is continuous.",
+      "mathlib_reference": "Continuous.dist",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.4.exercise-3",
@@ -7897,12 +7797,14 @@
         "line_start": 28
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DistanceFromNonemptySetContinuous",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/ContinuityExercises.lean",
+      "summary": "Real distance from a fixed nonempty set is continuous.",
+      "mathlib_reference": "Metric.continuous_infDist_pt",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.4.exercise-4",
@@ -7917,12 +7819,14 @@
         "line_start": 31
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.SeparateClosedSetAndPoint",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/ContinuityExercises.lean",
+      "summary": "A closed set and an external point are separated by a continuous real function vanishing on the set and nonzero at the point.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.4.exercise-5",
@@ -7937,12 +7841,14 @@
         "line_start": 34
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.OpenAndFiniteClosedPasting",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Pasting.lean",
+      "summary": "Continuity on an open cover or a finite closed cover implies continuity; the closed-cover assertion fails for arbitrary infinite covers.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.4.exercise-6",
@@ -7957,12 +7863,14 @@
         "line_start": 40
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DiscreteIffAllMapsContinuous",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Pasting.lean",
+      "summary": "A metric space is discrete iff every map from it into any metric space is continuous.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.4.exercise-7",
@@ -7977,12 +7885,14 @@
         "line_start": 42
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuousSelfMapCardinalities",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/MapCardinality.lean",
+      "summary": "There are continuum many continuous real self-maps and continuum many continuous Euclidean-plane self-maps.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.4.exercise-8",
@@ -7997,12 +7907,14 @@
         "line_start": 5
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.CompositionContinuousAt",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Pasting.lean",
+      "summary": "Compositions of maps continuous at the relevant points are continuous there.",
+      "mathlib_reference": "ContinuousAt.comp",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.4.exercise-9",
@@ -8017,12 +7929,16 @@
         "line_start": 7
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.BoundedHomeomorphicMetric",
+      "dependencies": [
+        "4.1.exercise-9"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/BoundedMetric.lean",
+      "summary": "Every metric space is homeomorphic to one with finite diameter.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.4.exercise-10",
@@ -8037,16 +7953,18 @@
         "line_start": 11
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.OpenClosedAndContinuousMaps",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/OpenClosedMaps.lean",
+      "summary": "Continuous and open maps are distinct classes, as are continuous and closed maps; for a bijection, being open, being closed and having continuous inverse are equivalent.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.4.prose-candidate.P097L014",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "4.4",
@@ -8056,13 +7974,15 @@
         "printed_page": "83",
         "line_start": 14
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.prose_candidate_P097L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.closedMap",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ClosedMap",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "summary": "Closed mappings send closed sets to closed sets.",
+      "mathlib_reference": "IsClosedMap",
+      "proof_origin": "mathlib"
     },
     {
       "id": "5.1.definition.P098L014",
@@ -17425,6 +17345,116 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SetDistance",
       "mathlib_reference": null,
       "proof_origin": "local"
+    },
+    {
+      "id": "4.4.definition.P097L007O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 97,
+        "printed_page": "83",
+        "line_start": 7
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "source_review": "image-reviewed",
+      "summary": "Homeomorphisms use Mathlib Homeomorph.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.homeomorphism",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.Homeomorphism",
+      "mathlib_reference": "Homeomorph",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.4.definition.P097L011O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 97,
+        "printed_page": "83",
+        "line_start": 11
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "source_review": "image-reviewed",
+      "summary": "Open mappings send open sets to open sets.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.openMap",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.OpenMap",
+      "mathlib_reference": "IsOpenMap",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.4.theorem.P094L009O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 94,
+        "printed_page": "80",
+        "line_start": 9
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "source_review": "image-reviewed",
+      "summary": "Pointwise continuity is equivalent to the epsilon-delta criterion.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.continuityMetricCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityMetricCriterion",
+      "mathlib_reference": "Metric.continuousAt_iff",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.4.theorem.P095L012O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 95,
+        "printed_page": "81",
+        "line_start": 12
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "source_review": "image-reviewed",
+      "summary": "Global continuity is equivalent to continuity at every point.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.continuityPointwiseCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityPointwiseCriterion",
+      "mathlib_reference": "continuous_iff_continuousAt",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.4.theorem.P095L044O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 95,
+        "printed_page": "81",
+        "line_start": 44
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean",
+      "source_review": "image-reviewed",
+      "summary": "Density is equivalent to closure being the whole space.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.densityClosureCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DensityClosureCriterion",
+      "mathlib_reference": "dense_iff_closure_eq",
+      "proof_origin": "mathlib"
     }
   ],
   "excluded_candidates": {
@@ -17515,7 +17545,13 @@
     "4.3.prose-candidate.P089L028": "Transition to the closed-set definition.",
     "4.3.prose-candidate.P090L004": "Continuation of Theorem 32, not a separate item.",
     "4.3.prose-candidate.P091L045": "The same equivalence is retained as Exercise 2.",
-    "4.3.prose-candidate.P092L039": "Continuation of Exercise 5, not a separate item."
+    "4.3.prose-candidate.P092L039": "Continuation of Exercise 5, not a separate item.",
+    "4.4.prose-candidate.P094L008": "Continuation of the pointwise continuity definition.",
+    "4.4.prose-candidate.P094L018": "Continuation of Theorem 38.",
+    "4.4.prose-candidate.P094L035": "Continuation of Theorem 39.",
+    "4.4.prose-candidate.P095L009": "Transition to global continuity.",
+    "4.4.prose-candidate.P095L040": "Preview of extensions and the following uniqueness theorem.",
+    "4.4.prose-candidate.P096L024": "Continuation of Exercise 1."
   },
   "supporting_declarations": [
     {
@@ -18191,28 +18227,28 @@
       "printed_page": "80",
       "librarian_printed_page": "80",
       "librarian_text_sha256": "f3fddb2abcbc0694079f0fb35a6c37ce66ea9b92e078f023813d22f8b8893284",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 95,
       "printed_page": "81",
       "librarian_printed_page": "81",
       "librarian_text_sha256": "94b5b8c7c687678d73ae4c32ee259a1c3cb1f83ae0244b8e941df9259dea1c06",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 96,
       "printed_page": "82",
       "librarian_printed_page": "82",
       "librarian_text_sha256": "c7f2d4fc989d964d796b8278042cddaa20951b2492e01b06ddc10b62b49defa8",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 97,
       "printed_page": "83",
       "librarian_printed_page": "83",
       "librarian_text_sha256": "b1040827ece15dfd6271d56f9d167d07c8961f883a329ee5eece327872258712",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 98,

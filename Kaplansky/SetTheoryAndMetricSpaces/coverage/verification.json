@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 577,
-  "checked_constants_including_aliases": 1154,
+  "checked_declarations": 601,
+  "checked_constants_including_aliases": 1202,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -2564,6 +2564,164 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.continuityAt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityAt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.theorem_38": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityAtPointIffNeighborhoodCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.theorem_39": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityAtPointIffSequentialContinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.theorem_40": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityIffOpenAndClosedPreimageCriteria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.theorem_41": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuousEqualizerIsClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.theorem_42": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuousMapsAgreeingOnDenseSetAreEqual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityPreservesConvergentSequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DistanceFromPointContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DistanceFromNonemptySetContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.SeparateClosedSetAndPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.OpenAndFiniteClosedPasting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DiscreteIffAllMapsContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuousSelfMapCardinalities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.CompositionContinuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.BoundedHomeomorphicMetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.exercise_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.OpenClosedAndContinuousMaps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -4356,6 +4514,36 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.continuityMetricCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityMetricCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.continuityPointwiseCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityPointwiseCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.densityClosureCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DensityClosureCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -4470,6 +4658,12 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Connected": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.setClosure": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SetClosure": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.continuity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.Continuity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.denseSet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DenseSet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.closedMap": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ClosedMap": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
@@ -4607,7 +4801,11 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.leastTower": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.LeastTower": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.universalTower": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.UniversalTower": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.UniversalTower": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.homeomorphism": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.Homeomorphism": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.openMap": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.OpenMap": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -4676,7 +4874,13 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/Extremal.lean": "0cd415564767015caa7223c58ab5045013ba61198151e8dd0ea4e760f53c0399",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/RemainingClosed.lean": "45f6f40f49bc0201e3dc040ffb985be32839ca192dbb152266179e6ba8bd7732",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/SetDistance.lean": "30dcb8f860f5edbd1082b68d55f58abfd2ecac27556ab14b26f5f752101388d0",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "6172c01fa2a1cb244aa217e7bf1660ec3f7cbece399c3fff269f45629a817bf9",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/BoundedMetric.lean": "b6b1d7f15e9423abc7249e58b38461f16d45f5e4fe0634cc7a6c4461996deaee",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Continuity.lean": "726b8b7af82fd287ca6a5cae238973b11bf760a12f0118cb800c998e7d2761bf",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/ContinuityExercises.lean": "49f794ab75727c1574db4b4667540e53443c4b4521b57f373a34a19e79105610",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/MapCardinality.lean": "723a8318d657445460a5bdb04eb3c623d8fda684b7867bd209ff57088ca9a215",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/OpenClosedMaps.lean": "459a0471e2c8a517cf144b284e69c1671725faa54fd0d766eb3c47057e483b2b",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Pasting.lean": "5b82181174d4e842927b99ebeeffbc06d385b8627e2300b0b8a15e9d4c8f1377",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "07892d7aac2b5cb701f910a356bdcf43dba190ae8ee7cafa3bafc29949d41c99",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

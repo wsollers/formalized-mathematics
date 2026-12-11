@@ -48,3 +48,9 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosureCardinality
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.AlmostDiscrete
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Extremal
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.RemainingClosed
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_4.Continuity
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ContinuityExercises
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_4.Pasting
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_4.MapCardinality
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_4.BoundedMetric
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_4.OpenClosedMaps

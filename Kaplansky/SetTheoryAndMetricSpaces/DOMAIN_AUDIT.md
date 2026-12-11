@@ -220,3 +220,7 @@ The opening real conditional-completeness statement requires nonempty sets: the 
 ## Section 4.3
 
 The book defines connectedness by absence of nontrivial clopen sets, allowing the empty space. This is Mathlib `PreconnectedSpace`, with an explicit clopen bridge. Set distance in Exercise 10 is an extended nonnegative infimum: the empty infimum is infinity. A real-valued totalized empty infimum would give zero distance to the empty set and make the singleton/closure equivalence false. No nonemptiness assumptions are needed with the extended convention. The three sequences are indexed from zero. Closedness of balls, spheres and annuli holds for arbitrary radii.
+
+## Section 4.4
+
+Exercise 3 describes distance from a set as a real-valued infimum. For the empty set, the extended infimum is infinity and is not real-valued. The real-infimum statement therefore requires the set to be nonempty, explicitly recorded in Lean. Mathlib real infDist totalizes the empty case as zero; that convention is not silently substituted for the source infimum. Exercise 4 still permits the empty closed set. Exercise 1 assumes only that images of convergent sequences converge somewhere; preservation of the correct limit is derived by interleaving the original sequence with its limit. Empty metric spaces and covers remain allowed.

@@ -86,5 +86,11 @@
   "4.3.prose-candidate.P089L028": "Transition to the closed-set definition.",
   "4.3.prose-candidate.P090L004": "Continuation of Theorem 32, not a separate item.",
   "4.3.prose-candidate.P091L045": "The same equivalence is retained as Exercise 2.",
-  "4.3.prose-candidate.P092L039": "Continuation of Exercise 5, not a separate item."
+  "4.3.prose-candidate.P092L039": "Continuation of Exercise 5, not a separate item.",
+  "4.4.prose-candidate.P094L008": "Continuation of the pointwise continuity definition.",
+  "4.4.prose-candidate.P094L018": "Continuation of Theorem 38.",
+  "4.4.prose-candidate.P094L035": "Continuation of Theorem 39.",
+  "4.4.prose-candidate.P095L009": "Transition to global continuity.",
+  "4.4.prose-candidate.P095L040": "Preview of extensions and the following uniqueness theorem.",
+  "4.4.prose-candidate.P096L024": "Continuation of Exercise 1."
 }

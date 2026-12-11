@@ -1,0 +1,28 @@
+{
+  "section": "4.4",
+  "source_span": {
+    "start": [
+      94,
+      3
+    ],
+    "end": [
+      97,
+      19
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 94–97 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "94:5-28": "Pointwise continuity alias, epsilon-delta bridge and Theorem 38 retained.",
+    "94:30-95:7": "Theorem 39 retained. Choice remark and sequential counterexample are proof-local.",
+    "95:9-37": "Global continuity alias/pointwise bridge and Theorem 40 retained.",
+    "95:39-96:18": "Density alias/closure bridge and Theorems 41–42 retained. The proof of Theorem 41 cites Theorem 40 for sequence preservation; the directly relevant prior result is Theorem 39.",
+    "96:23-97:19": "All ten exercises and all subparts retained, with homeomorphism, open-map and closed-map aliases. Exercise 1 preserves convergence without assuming its target limit in advance."
+  },
+  "domain_decisions": [
+    "Exercise 3 uses real infDist with a nonempty set: the empty infimum is not real-valued. Section 4.3 retains the extended distance convention. Mathlib totalizes real infDist at the empty set by zero, but that is not the source real-infimum definition.",
+    "Exercise 4 permits the empty closed set; a constant nonzero function handles it.",
+    "All empty spaces and empty covers remain allowed.",
+    "Exercise 7 uses the standard Euclidean metric on the plane."
+  ]
+}
