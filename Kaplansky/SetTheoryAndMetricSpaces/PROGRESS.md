@@ -2,7 +2,7 @@
 
 Updated 2026-12-11. The chapter-by-chapter pass has reached the end of the book.
 Every section through 6.3 and Appendixes 1–3 is audited; all 154 PDF pages
-are accounted for. **890 of 893 source items are verified.** Three reviewed
+are accounted for. **891 of 893 source items are verified.** Two reviewed
 items remain unproved with explicit reasons below. Full proof coverage is
 not claimed, and the checker's strict full-book-completion flag remains false.
 
@@ -31,7 +31,7 @@ Numbered lemmas verified: **2/2**.
 | 4.2 | 31 | 31 | 17 | 14 | 0 |
 | 4.3 | 47 | 47 | 21 | 26 | 0 |
 | 4.4 | 24 | 24 | 14 | 10 | 0 |
-| 5.1 | 58 | 57 | 31 | 26 | 1 |
+| 5.1 | 58 | 58 | 31 | 27 | 0 |
 | 5.2 | 30 | 30 | 9 | 21 | 0 |
 | 5.3 | 39 | 39 | 16 | 23 | 0 |
 | 6.1 | 17 | 17 | 6 | 11 | 0 |
@@ -42,18 +42,15 @@ Numbered lemmas verified: **2/2**.
 | A3 | 51 | 51 | 37 | 14 | 0 |
 
 Validation: `lake build Kaplansky` and the Kaplansky coverage checker pass.
-All 889 source declarations, one supporting theorem, and their 890 direct
-aliases pass the transitive axiom audit (1782 constants). Dependencies are
+All 891 source declarations, one supporting theorem, and their 892 direct
+aliases pass the transitive axiom audit (1784 constants). Dependencies are
 acyclic. No forbidden proof construct or Landau import occurs in Kaplansky;
 Landau has no Mathlib imports. All 11 checker tests pass. The stale
 missing-review test now explicitly removes the review from its fixture.
 
-The three unproved items are retained as `inventoried`, with no placeholder
+The two unproved items are retained as `inventoried`, with no placeholder
 Lean declarations:
 
-- **Section 5.1, starred Exercise 17:** existence of midpoints in a complete
-  metrically convex space. The proposed Zorn argument still needs bounds
-  for chains of nested metric segments.
 - **Appendix 2, Ulm classification:** countable reduced primary groups are
   classified by their Ulm invariants. The filtration, stabilization and
   invariant quotient modules are proved; the height-preserving extension
@@ -62,8 +59,7 @@ Lean declarations:
   reduced uncountable primary groups with equal invariants and a proof of
   nonisomorphism remain unconstructed.
 
-Details and searches attempted are in `coverage/issues.json`. The remaining
-starred exercise uses the deferral provision of PROMPT section 9. The Ulm
+Details and searches attempted are in `coverage/issues.json`. The Ulm
 claims are explicit proof gaps recorded under its section 10 accounting
 requirement, not verified or weakened replacements.
 
@@ -85,3 +81,7 @@ commit details remain in Git history.
 Exercise 4.1.13(b) is now verified: signed distances from two anchors
 give an isometric embedding into the real line. A fifth point rules out
 the exceptional four-point configuration by finite linear arithmetic.
+
+Exercise 5.1.17 is now verified: completeness bounds chains of nested
+metric brackets, and metric convexity forces a maximal bracket to be a
+midpoint. All 58 Section 5.1 items are verified.

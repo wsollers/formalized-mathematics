@@ -65,6 +65,7 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section4_4.MapCardinality
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_4.BoundedMetric
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_4.OpenClosedMaps
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Completeness
+import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Midpoint
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.NestedSets
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Extensions
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.FunctionSpaces

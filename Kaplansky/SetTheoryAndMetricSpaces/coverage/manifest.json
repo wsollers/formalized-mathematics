@@ -8840,9 +8840,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_17",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteMetricConvexMidpoint",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Midpoint.lean",
       "summary": "Every complete metric-convex space has a midpoint for each pair of points.",
       "mathlib_reference": null,
       "proof_origin": "local"
