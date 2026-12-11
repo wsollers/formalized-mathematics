@@ -1,4 +1,5 @@
 import Halmos.NaiveSetTheory.Foundation.RemainingAxioms
+import Halmos.NaiveSetTheory.Foundation.ContextRules
 
 namespace Halmos.NaiveSetTheory.Section01
 open Foundation
@@ -153,5 +154,50 @@ theorem AntisymmetrySourcesRegistered :
   have hp' := List.mem_singleton.mp hp
   subst p
   exact .early .extension
+
+def EqualityMutualInclusionStatement : Formula :=
+  .universal (.universal (Biconditional (SetEquality 1 0)
+    (.conjunction (Subset 1 0) (Subset 0 1))))
+
+theorem EqualityMutualInclusionMeaning {D : Type u} (mem : D → D → Prop) (v : Nat → D) :
+    Interpret mem v EqualityMutualInclusionStatement ↔ ∀ a b,
+      (a = b ↔ (∀ x, mem x a → mem x b) ∧ (∀ x, mem x b → mem x a)) := by
+  simp only [EqualityMutualInclusionStatement, Interpret, InterpretBiconditional,
+    SubsetMeaning, SetEqualityMeaning, Extend]
+
+noncomputable def theorem_P011L033 :
+    Derivation [ExtensionSentence] [] EqualityMutualInclusionStatement := by
+  apply Derivation.universalIntro
+  apply Derivation.universalIntro
+  apply Derivation.conjunctionIntro
+  · apply Derivation.implicationIntro
+    apply Derivation.conjunctionIntro
+    · apply Derivation.universalIntro
+      apply Derivation.implicationIntro
+      have eq : Derivation [ExtensionSentence] [.member 0 2, .equal 2 1] (.equal 2 1) :=
+        .assumption (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+      exact .equalityElim (p := .member 1 0) eq (.assumption (List.mem_cons_self ..))
+    · apply Derivation.universalIntro
+      apply Derivation.implicationIntro
+      have eq : Derivation [ExtensionSentence] [.member 0 1, .equal 2 1] (.equal 2 1) :=
+        .assumption (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+      have back : Derivation [ExtensionSentence] [.member 0 1, .equal 2 1]
+          (.implies (.member 0 1) (.member 0 2)) :=
+        .equalityElim (p := .implies (.member 1 0) (.member 1 3)) eq
+          (.implicationIntro (.assumption (List.mem_cons_self ..)))
+      exact .implicationElim back (.assumption (List.mem_cons_self ..))
+  · apply Derivation.implicationIntro
+    have anti := ClosedInContext SubsetIsAntisymmetric
+      [.conjunction (Subset 1 0) (Subset 0 1)]
+    exact .implicationElim (.universalElim 0 (.universalElim 1 anti))
+      (.assumption (List.mem_cons_self ..))
+noncomputable abbrev EqualityIffMutualInclusion := @theorem_P011L033
+
+theorem MutualInclusionUsesOnlyExtension :
+    UsedSources EqualityIffMutualInclusion = [ExtensionSentence] := by
+  change UsedSources (ClosedInContext SubsetIsAntisymmetric
+    [.conjunction (Subset 1 0) (Subset 0 1)]) ++ [] = [ExtensionSentence]
+  rw [List.append_nil]
+  exact (ClosedInContextSources SubsetIsAntisymmetric _).trans AntisymmetryUsesOnlyExtension
 
 end Halmos.NaiveSetTheory.Section01

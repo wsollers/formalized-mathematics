@@ -1,6 +1,6 @@
 # Halmos: Naive Set Theory
 
-Source integration and first book proofs checkpoint, 2026-12-10. **The book is not formalized.**
+Mutual inclusion and empty-set proofs checkpoint, 2026-12-10. **The book is not formalized.**
 
 | Measure | Count |
 |---|---:|
@@ -15,11 +15,11 @@ Source integration and first book proofs checkpoint, 2026-12-10. **The book is n
 | Excluded duplicate/explanatory candidates, with reasons | 400 |
 | Completed source page audits | 112 / 112 |
 | Open source metatheory issues | 2 |
-| Implemented source entries (including verified) | 19 |
-| Verified source entries | 19 |
-| Of these: book theorem derivations | 6 |
+| Implemented source entries (including verified) | 22 |
+| Verified source entries | 22 |
+| Of these: book theorem derivations | 9 |
 | Of these: axioms, definitions and primitive/notation entries | 13 |
-| Verified supporting declarations | 110 |
+| Verified supporting declarations | 134 |
 
 The preceding source increment added 85 reviewed items in sections 24-25
 and audited the front matter and index. All 25 sections now have page-level accounting. PDF 9 and
@@ -47,23 +47,31 @@ The chosen representation is explicit first-order syntax and derivations from
 registered source axioms, preserving untyped membership and sentence schemes
 without adding Foundation or unrestricted comprehension. The first logic module now implements syntax, interpretation,
 capture-safe variable substitution, classical deduction and soundness, with
-110 verified helpers. All eight named source axioms and the temporary existence
+134 verified helpers. All eight named source axioms and the temporary existence
 statement now have source-specific declarations and direct aliases. These are
 encoded formula data, not global Lean axioms. Membership, equality, inclusion,
 and proper inclusion also have source declarations with semantic bridges.
 
-Six book theorems now have independently stated formulas and explicit checked
-derivations: reflexivity, symmetry and transitivity of equality, and reflexivity,
-transitivity and antisymmetry of inclusion. The first five use no source axioms;
-antisymmetry uses exactly one Extension instance. Separate kernel-checked audits
-verify those source-use lists. The temporary existence statement has a logical
-derivation under the nonempty-domain convention, without a source assumption.
+Nine book theorems now have independently stated formulas and explicit checked
+derivations: the three equality laws; reflexivity, transitivity and antisymmetry
+of inclusion; equality iff mutual inclusion; and existence and uniqueness of
+the empty set. The first five use no source axioms. Antisymmetry, the mutual-
+inclusion equivalence, and empty-set uniqueness each use exactly Extension.
+Empty-set existence uses exactly one Specification instance with condition
+`x != x`; its arbitrary ambient set comes from nonempty-domain logic.
 
-The 19 verified source entries comprise those six theorem derivations and 13
+The current increment adds context weakening and derived existential
+introduction/elimination. All four proof transformations have checked source-
+occurrence preservation laws. Existential elimination shifts both context and
+conclusion under the witness, preventing it from escaping its scope. No new
+inference constructor or global Lean axiom was introduced.
+
+The 22 verified source entries comprise nine theorem derivations and 13
 axiom/definition/primitive/notation entries. This count does not mean that the
 nine recorded axioms were proved from set theory: eight are registered source
 principles, and the temporary existence item is additionally derived in logic.
-Conservative definitions for subsequent set constructions remain outstanding.
+The empty-set constant and later conservative definitions remain outstanding;
+existence and uniqueness have been proved before introducing that constant.
 
 ## Validation
 
@@ -74,10 +82,10 @@ Conservative definitions for subsequent set constructions remain outstanding.
 - Full-book acceptance correctly fails for unfinished source scope and proofs.
 - Root README remains empty; source text and PDF images remain outside Git.
 - Changes are confined to Halmos files and its dedicated coverage checker/tests.
-- All 129 source/supporting declarations pass the compiler axiom audit.
+- All 156 source/supporting declarations pass the compiler axiom audit.
 
-The compiler audit verifies 110 supporting declarations and 19 source entries,
-plus all 19 direct source aliases. The soundness proof covers every inference constructor; concrete
+The compiler audit verifies 134 supporting declarations and 22 source entries,
+plus all 22 direct source aliases. The soundness proof covers every inference constructor; concrete
 models additionally refute empty-theory contradiction and capture-unsafe
 generalization. These checks do not prove source-theory consistency. The verification checkpoint
 records the current manifest hash. See BUILD.md for reproduction commands.
@@ -86,9 +94,9 @@ records the current manifest hash. See BUILD.md for reproduction commands.
 
 1. Specify the two remaining metatheoretic claims with explicit theories and
    hypotheses; settle the final source-inventory acceptance scope.
-2. Continue section 1 with equality iff mutual inclusion, then build the
-   conservative set constructions needed by the next sections. Add syntactic
-   substitution and closedness machinery as the derivations require.
+2. Introduce the empty set through a checked conservative definition, then
+   continue exact-pair and related set constructions. Finish the remaining
+   earlier source entries and add substitution/closedness machinery as needed.
    Then formalize source statements and conservative definitions in dependency
    order. Maintain both Lean and source-axiom audits.
 3. Run full-book acceptance only after all source and proof work is complete.

@@ -1,9 +1,9 @@
 # Representation decision and proof obligations
 
-Nineteen source entries are now verified: six book theorem derivations and
+Twenty-two source entries are now verified: nine book theorem derivations and
 13 axiom/definition/primitive/notation entries, each with its prescribed direct
 alias. The first-order syntax, interpretation, deduction and soundness machinery
-has 110 verified supporting declarations. Source axiom declarations are formula
+has 134 verified supporting declarations. Source axiom declarations are formula
 data with registration certificates; no global Lean set-theory axioms are added.
 Book proof coverage remains partial.
 
@@ -254,4 +254,33 @@ missing verified helpers for those roles or carrying invalid source-use IDs.
 Those checks complement compiler verification; they are not an automatic proof
 that prose and formal statements agree. The semantic bridges and source review
 provide that inspectable boundary. Axioms remain explicitly counted as encoded
-source assumptions, separate from the six derived book theorems.
+source assumptions, separate from the nine derived book theorems.
+
+## Proof reuse, existential rules, and the empty set
+
+`Foundation/ContextRules.lean` derives context weakening without changing the
+available source theory. `WeakenPreservesSources` proves equality of the exact
+source-occurrence lists, not merely inclusion. `ClosedInContext` specializes
+this operation to closed proofs. Existential introduction and elimination are
+proof-object transformations built from the existing classical calculus; each
+has a proved source-occurrence equation. Elimination's branch shifts both the
+open context and desired conclusion under a fresh witness. No rule is added
+to `Derivation`, and soundness continues to follow from the existing theorem.
+
+Equality iff mutual inclusion reuses the prior antisymmetry derivation in its
+reverse direction; its forward direction uses equality substitution. Its exact
+source list is one Extension occurrence. The source statement and semantic
+bridge remain independent of the proof object.
+
+`Section03/Empty.lean` uses Specification with the encoded condition `x != x`.
+The condition has a free element variable and is checked against the scheme
+register. A specified fiber cannot have a member, since that would imply a
+self-inequality. The derived existential rules then produce the closed empty-
+set existence statement. Its exact source list has one Specification instance;
+nonempty-domain logic supplies an arbitrary ambient set without an extra
+source assumption. A separate derivation proves uniqueness using Extension.
+
+These are existence and uniqueness of an object satisfying the empty-membership
+formula. A new object-language constant for that set has not yet been introduced;
+its conservative definition remains the next obligation. No external choice of
+an empty-set interpretation is being counted as a book proof.

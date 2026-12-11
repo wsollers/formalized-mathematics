@@ -164,8 +164,17 @@
       "S01.theorem.P011L028",
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+    "statement_declaration": "Halmos.NaiveSetTheory.Section01.EqualityMutualInclusionStatement",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section01.EqualityMutualInclusionMeaning",
+    "source_audit_declarations": [
+      "Halmos.NaiveSetTheory.Section01.MutualInclusionUsesOnlyExtension"
+    ],
+    "used_source_items": [
+      "S01.axiom.P010L035"
+    ]
   },
   "S02.axiom.P014L013": {
     "kind": "axiom",
@@ -259,8 +268,19 @@
       "S02.axiom.P014L013",
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+    "statement_declaration": "Halmos.NaiveSetTheory.Section03.EmptyExistsStatement",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section03.EmptyExistsMeaning",
+    "source_audit_declarations": [
+      "Halmos.NaiveSetTheory.Section03.EmptyExistsUsesSpecification",
+      "Halmos.NaiveSetTheory.Section03.EmptyExistsSourcesRegistered"
+    ],
+    "used_source_items": [
+      "S02.axiom.P014L013"
+    ],
+    "proof_note": "The temporary set-existence convention is supplied by nonempty-domain logic. The only source leaf is Specification with condition x unequal to x."
   },
   "S03.prose-candidate.P016L012": {
     "kind": "theorem",
@@ -269,8 +289,17 @@
     "dependencies": [
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
-    "source_review": "image-reviewed"
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+    "statement_declaration": "Halmos.NaiveSetTheory.Section03.EmptyUniqueStatement",
+    "semantic_bridge": "Halmos.NaiveSetTheory.Section03.EmptyUniqueMeaning",
+    "source_audit_declarations": [
+      "Halmos.NaiveSetTheory.Section03.EmptyUniqueUsesOnlyExtension"
+    ],
+    "used_source_items": [
+      "S01.axiom.P010L035"
+    ]
   },
   "S03.prose-candidate.P016L018": {
     "kind": "definition",

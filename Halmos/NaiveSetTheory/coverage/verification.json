@@ -1,14 +1,30 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 129,
-  "checked_constants_including_aliases": 148,
+  "checked_declarations": 156,
+  "checked_constants_including_aliases": 178,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L022": [
       "propext"
     ],
     "Halmos.NaiveSetTheory.Section01.SubsetIsReflexive": [
       "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section03.prose_candidate_P016L008": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.EmptySetExists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.theorem_P011L033": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.EqualityIffMutualInclusion": [
+      "propext",
+      "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Foundation.ExtendLift": [
       "Quot.sound"
@@ -178,12 +194,75 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Foundation.WeakenContext": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.WeakenPreservesSources": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.ClosedInContext": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.ClosedInContextSources": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.ExistsIntro": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.ExistsIntroSources": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.ExistsElim": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.ExistsElimSources": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.EqualityMutualInclusionMeaning": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section01.MutualInclusionUsesOnlyExtension": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.EmptyExistsMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.EmptyFiberWitness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.EmptyExistsUsesSpecification": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.EmptyExistsSourcesRegistered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section03.EmptyUniqueMeaning": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [],
     "Halmos.NaiveSetTheory.Section01.Extension": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
     "Halmos.NaiveSetTheory.Section01.Subset": [],
     "Halmos.NaiveSetTheory.Section02.axiom_P014L013": [],
     "Halmos.NaiveSetTheory.Section02.Specification": [],
+    "Halmos.NaiveSetTheory.Section03.prose_candidate_P016L012": [],
+    "Halmos.NaiveSetTheory.Section03.EmptySetIsUnique": [],
     "Halmos.NaiveSetTheory.Section03.axiom_P017L013": [],
     "Halmos.NaiveSetTheory.Section03.Pairing": [],
     "Halmos.NaiveSetTheory.Section04.axiom_P020L008": [],
@@ -284,19 +363,30 @@
     "Halmos.NaiveSetTheory.Section15.ChoiceRegistered": [],
     "Halmos.NaiveSetTheory.Section19.SubstitutionRegistered": [],
     "Halmos.NaiveSetTheory.Section03.TemporaryExistenceDerivation": [],
-    "Halmos.NaiveSetTheory.Section03.TemporaryExistenceUsesNoSource": []
+    "Halmos.NaiveSetTheory.Section03.TemporaryExistenceUsesNoSource": [],
+    "Halmos.NaiveSetTheory.Section01.EqualityMutualInclusionStatement": [],
+    "Halmos.NaiveSetTheory.Section03.FalseEqualityCondition": [],
+    "Halmos.NaiveSetTheory.Section03.EmptySpecification": [],
+    "Halmos.NaiveSetTheory.Section03.EmptyExistsStatement": [],
+    "Halmos.NaiveSetTheory.Section03.EmptySpecificationRegistered": [],
+    "Halmos.NaiveSetTheory.Section03.EmptyFiber": [],
+    "Halmos.NaiveSetTheory.Section03.EmptyFiberHasNoMembers": [],
+    "Halmos.NaiveSetTheory.Section03.EmptyUniqueStatement": [],
+    "Halmos.NaiveSetTheory.Section03.EmptyUniqueUsesOnlyExtension": []
   },
   "lean_source_sha256": {
+    "Halmos/NaiveSetTheory/Foundation/ContextRules.lean": "7909587ec0dd3a8575e9890c2e2d3c82346fcae145957a3a979f175930b6862d",
     "Halmos/NaiveSetTheory/Foundation/Dependencies.lean": "0148f22842b5a8c14cdcd50240d8e04a79e2f79dd6d70d9edb2681d8541271fe",
     "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean": "abc00c21e2e435bba5f13796ed7684f4c31cd286b2027b01aeffc66d9fdb60ed",
     "Halmos/NaiveSetTheory/Foundation/Logic.lean": "24047e12bc2fb6fa1e87d10efb3d5c6c559932848d7b09959cb150e1a41bb461",
     "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean": "0f8cd57d68d93712104e19c1c77e2d91d4d9cdc46eee91ee2b424ac009966758",
     "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean": "37df7d7f16dc9765495ef614ce8b2f89556f4bb6672ddedae82886e25be39e1c",
-    "Halmos/NaiveSetTheory/Section01/Basic.lean": "04cd97bff6d32f01ffa4b0a978893496e389fd75e7f855dc1b245ecb8f7d2fcf",
+    "Halmos/NaiveSetTheory/Section01/Basic.lean": "396e056e65a899cc2537a7d529ec674838cf4772cb6548685b3acf49e6406c0f",
+    "Halmos/NaiveSetTheory/Section03/Empty.lean": "c734e284e195722d3d43d806c3ca78117bcce4bb42a39048b6c2dd98687738ef",
     "Halmos/NaiveSetTheory/SourceDeclarations.lean": "7c955020fc1eccb4f9a80b41fa0f269fdee9ebf7dab645e3d9d362e02b09aba0",
-    "Halmos/NaiveSetTheory.lean": "bf394ce5af4260fc4670a8e29c30ef73e5ffebb3ffdb32c3c337e4738b46c8e4",
+    "Halmos/NaiveSetTheory.lean": "7c61f7ec90efdfe9eae5ce90d0f80268005daa1546019a9d370941b84eb90bc5",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
-  "scope": "19 verified source entries (6 book theorem derivations, 13 axiom/definition/primitive/notation entries) and 110 supporting declarations; full book incomplete.",
-  "manifest_sha256": "d2553e76aae30f314e13dc53255159172ce3d474ec9a761db7b0160218171e5e"
+  "scope": "22 verified source entries (9 book theorem derivations and 13 axiom/definition/primitive/notation entries), 134 supporting declarations; full book incomplete.",
+  "manifest_sha256": "6ef819e94959ba07141d2db7c8da5e46df55bd74c38e4afd225c6bf91d54d968"
 }

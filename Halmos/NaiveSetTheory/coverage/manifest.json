@@ -476,10 +476,20 @@
         "S02.axiom.P014L013",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Specify an always false equality condition within an existing set to obtain a set with no members."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "summary": "Specify an always false equality condition within an existing set to obtain a set with no members.",
+      "statement_declaration": "Halmos.NaiveSetTheory.Section03.EmptyExistsStatement",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section03.EmptyExistsMeaning",
+      "source_audit_declarations": [
+        "Halmos.NaiveSetTheory.Section03.EmptyExistsUsesSpecification",
+        "Halmos.NaiveSetTheory.Section03.EmptyExistsSourcesRegistered"
+      ],
+      "used_source_items": [
+        "S02.axiom.P014L013"
+      ],
+      "proof_note": "The temporary set-existence convention is supplied by nonempty-domain logic. The only source leaf is Specification with condition x unequal to x."
     },
     {
       "id": "S03.prose-candidate.P016L012",
@@ -499,10 +509,18 @@
       "dependencies": [
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Any two sets with no members are equal."
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "summary": "Any two sets with no members are equal.",
+      "statement_declaration": "Halmos.NaiveSetTheory.Section03.EmptyUniqueStatement",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section03.EmptyUniqueMeaning",
+      "source_audit_declarations": [
+        "Halmos.NaiveSetTheory.Section03.EmptyUniqueUsesOnlyExtension"
+      ],
+      "used_source_items": [
+        "S01.axiom.P010L035"
+      ]
     },
     {
       "id": "S03.prose-candidate.P016L018",
@@ -6382,10 +6400,18 @@
         "S01.theorem.P011L028",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Equality is equivalent to inclusion in both directions."
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "summary": "Equality is equivalent to inclusion in both directions.",
+      "statement_declaration": "Halmos.NaiveSetTheory.Section01.EqualityMutualInclusionStatement",
+      "semantic_bridge": "Halmos.NaiveSetTheory.Section01.EqualityMutualInclusionMeaning",
+      "source_audit_declarations": [
+        "Halmos.NaiveSetTheory.Section01.MutualInclusionUsesOnlyExtension"
+      ],
+      "used_source_items": [
+        "S01.axiom.P010L035"
+      ]
     },
     {
       "id": "S02.theorem.P014L019",
@@ -22724,6 +22750,222 @@
       "readable_alias": null,
       "purpose": "Temporary existence uses no encoded source assumptions.",
       "lean_file": "Halmos/NaiveSetTheory/SourceDeclarations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Foundation.WeakenContext",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.WeakenContext",
+      "readable_alias": null,
+      "purpose": "Reuse derivations under larger contexts while retaining quantifier side conditions.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/ContextRules.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Foundation.WeakenPreservesSources",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.WeakenPreservesSources",
+      "readable_alias": null,
+      "purpose": "Context weakening preserves the exact source-occurrence list.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/ContextRules.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Foundation.ClosedInContext",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ClosedInContext",
+      "readable_alias": null,
+      "purpose": "Reuse a closed proof under an arbitrary context.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/ContextRules.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Foundation.ClosedInContextSources",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ClosedInContextSources",
+      "readable_alias": null,
+      "purpose": "Reusing a closed proof preserves source occurrences.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/ContextRules.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Foundation.ExistsIntro",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ExistsIntro",
+      "readable_alias": null,
+      "purpose": "Derive existential introduction from existing classical rules.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/ContextRules.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Foundation.ExistsIntroSources",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ExistsIntroSources",
+      "readable_alias": null,
+      "purpose": "Existential introduction preserves source occurrences.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/ContextRules.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Foundation.ExistsElim",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ExistsElim",
+      "readable_alias": null,
+      "purpose": "Derive existential elimination with shifted context and conclusion for a fresh witness.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/ContextRules.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Foundation.ExistsElimSources",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ExistsElimSources",
+      "readable_alias": null,
+      "purpose": "Existential elimination concatenates exactly the two premise source lists.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/ContextRules.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.EqualityMutualInclusionStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.EqualityMutualInclusionStatement",
+      "readable_alias": null,
+      "purpose": "Independent source formula for EqualityMutualInclusion.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.EqualityMutualInclusionMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.EqualityMutualInclusionMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic bridge for EqualityMutualInclusion.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section01.MutualInclusionUsesOnlyExtension",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.MutualInclusionUsesOnlyExtension",
+      "readable_alias": null,
+      "purpose": "Exact source occurrence list contains only Extension.",
+      "lean_file": "Halmos/NaiveSetTheory/Section01/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.FalseEqualityCondition",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.FalseEqualityCondition",
+      "readable_alias": null,
+      "purpose": "Encoded condition x unequal to x for empty-set Specification.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptySpecification",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptySpecification",
+      "readable_alias": null,
+      "purpose": "The exact Specification instance used to obtain an empty set.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptyExistsStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptyExistsStatement",
+      "readable_alias": null,
+      "purpose": "Independent source formula for EmptyExists.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptyExistsMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptyExistsMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic bridge for EmptyExists.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptySpecificationRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptySpecificationRegistered",
+      "readable_alias": null,
+      "purpose": "The empty-set instance satisfies the source free-variable convention.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptyFiber",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptyFiber",
+      "readable_alias": null,
+      "purpose": "Independently expanded result of applying empty-set Specification.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptyFiberHasNoMembers",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptyFiberHasNoMembers",
+      "readable_alias": null,
+      "purpose": "Any set obtained by this Specification instance has no members.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptyFiberWitness",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptyFiberWitness",
+      "readable_alias": null,
+      "purpose": "Existential introduction using the specified empty fiber.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptyExistsUsesSpecification",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptyExistsUsesSpecification",
+      "readable_alias": null,
+      "purpose": "Exact source occurrence list contains one empty-set Specification instance.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptyExistsSourcesRegistered",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptyExistsSourcesRegistered",
+      "readable_alias": null,
+      "purpose": "The source instance used by empty-set existence is registered.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptyUniqueStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptyUniqueStatement",
+      "readable_alias": null,
+      "purpose": "Independent source formula for EmptyUnique.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptyUniqueMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptyUniqueMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic bridge for EmptyUnique.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "source-helper.Halmos.NaiveSetTheory.Section03.EmptyUniqueUsesOnlyExtension",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.EmptyUniqueUsesOnlyExtension",
+      "readable_alias": null,
+      "purpose": "Exact source occurrence list contains only Extension.",
+      "lean_file": "Halmos/NaiveSetTheory/Section03/Empty.lean",
       "status": "verified",
       "dependencies": []
     }

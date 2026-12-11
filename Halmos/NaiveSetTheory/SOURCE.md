@@ -49,8 +49,8 @@ The page-by-page audit now covers all 112 PDF pages, including all 25 body
 sections, front matter and index. PDF 9 and 15 were text-reviewed; all other
 pages were checked against images. `coverage/page_audits.json` records scope,
 fingerprints, item IDs, and excluded candidate IDs for each completed page.
-There are 858 reviewed items (839 inventoried and 19 verified), with no remaining
-located/prose candidates. Verified source entries include six theorem
+There are 858 reviewed items (836 inventoried and 22 verified), with no remaining
+located/prose candidates. Verified source entries include nine theorem
 derivations; axioms and definitions are counted separately in PROGRESS.md.
 
 The natural power-law exercise now has an explicit project-selected finite
