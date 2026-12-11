@@ -1,0 +1,312 @@
+{
+  "S01.primitive.P010L010": {
+    "kind": "primitive",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.Membership",
+    "summary": "Membership is the primitive binary relation on sets; elements are themselves sets.",
+    "dependencies": [],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.notation.P010L026": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.SetEquality",
+    "summary": "Set equality and inequality use ordinary logical equality and its negation.",
+    "dependencies": [],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.axiom.P010L035": {
+    "kind": "axiom",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.Extension",
+    "summary": "Two sets are equal exactly when their members coincide.",
+    "dependencies": [
+      "S01.primitive.P010L010",
+      "S01.notation.P010L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.prose-candidate.P011L014": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.Subset",
+    "summary": "Inclusion means that every member of the first set belongs to the second.",
+    "dependencies": [
+      "S01.primitive.P010L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.prose-candidate.P011L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.SubsetIsReflexive",
+    "summary": "Every set is included in itself.",
+    "dependencies": [
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.theorem.P011L024": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.EqualityIsReflexive",
+    "summary": "Every set is equal to itself.",
+    "dependencies": [
+      "S01.notation.P010L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.theorem.P011L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.SubsetIsTransitive",
+    "summary": "Inclusion of A in B and B in C implies inclusion of A in C.",
+    "dependencies": [
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.theorem.P011L027": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.EqualityIsTransitive",
+    "summary": "Equality is transitive.",
+    "dependencies": [
+      "S01.notation.P010L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.theorem.P011L028": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.SubsetIsAntisymmetric",
+    "summary": "Mutual inclusion implies equality.",
+    "dependencies": [
+      "S01.prose-candidate.P011L014",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.theorem.P011L031": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.EqualityIsSymmetric",
+    "summary": "Equality is symmetric.",
+    "dependencies": [
+      "S01.notation.P010L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.theorem.P011L033": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.EqualityIffMutualInclusion",
+    "summary": "Equality is equivalent to inclusion in both directions.",
+    "dependencies": [
+      "S01.prose-candidate.P011L014",
+      "S01.theorem.P011L028",
+      "S01.notation.P010L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.axiom.P014L013": {
+    "kind": "axiom",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.Specification",
+    "summary": "For each set and sentence with a free element variable, the members satisfying that sentence form a set. Preserve the sentence-based scheme.",
+    "dependencies": [
+      "S01.primitive.P010L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.theorem.P014L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.SpecificationIsUnique",
+    "summary": "Extensionality makes the set specified by a condition unique.",
+    "dependencies": [
+      "S02.axiom.P014L013",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.notation.P014L026": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.Nonmembership",
+    "summary": "Nonmembership denotes the negation of membership.",
+    "dependencies": [
+      "S01.primitive.P010L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P014L030": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.RussellSubset",
+    "summary": "Within A, specify the members that are not members of themselves.",
+    "dependencies": [
+      "S02.axiom.P014L013",
+      "S02.notation.P014L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P014L034": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.RussellSubsetIsOutside",
+    "summary": "The Russell subset of A does not belong to A.",
+    "dependencies": [
+      "S02.prose-candidate.P014L030"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P014L038": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.NoUniversalSet",
+    "summary": "For every set there is a set that is not its member.",
+    "dependencies": [
+      "S02.prose-candidate.P014L034"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.axiom.P016L004": {
+    "kind": "axiom",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.ThereExistsASet",
+    "summary": "Temporary existence assumption: at least one set exists; infinity later supplies this.",
+    "dependencies": [],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P016L008": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.EmptySetExists",
+    "summary": "Specify an always false equality condition within an existing set to obtain a set with no members.",
+    "dependencies": [
+      "S03.axiom.P016L004",
+      "S02.axiom.P014L013",
+      "S01.notation.P010L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P016L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.EmptySetIsUnique",
+    "summary": "Any two sets with no members are equal.",
+    "dependencies": [
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P016L018": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.EmptySet",
+    "summary": "The empty set is the unique set with no members.",
+    "dependencies": [
+      "S03.prose-candidate.P016L008",
+      "S03.prose-candidate.P016L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P016L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.EmptySetIsSubset",
+    "summary": "The empty set is included in every set.",
+    "dependencies": [
+      "S03.prose-candidate.P016L018",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.axiom.P017L013": {
+    "kind": "axiom",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.Pairing",
+    "summary": "For every two sets a containing set exists; exact membership is a later consequence.",
+    "dependencies": [
+      "S01.primitive.P010L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P017L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.ExactPairExists",
+    "summary": "Specification refines a containing set to one with exactly the two given members.",
+    "dependencies": [
+      "S03.axiom.P017L013",
+      "S02.axiom.P014L013",
+      "S01.notation.P010L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P017L029": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.ExactPairIsUnique",
+    "summary": "Extensionality makes the exact pair unique.",
+    "dependencies": [
+      "S03.theorem.P017L022",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P017L032": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.UnorderedPair",
+    "summary": "The unordered pair is the unique set whose members are the two given sets.",
+    "dependencies": [
+      "S03.theorem.P017L022",
+      "S03.prose-candidate.P017L029"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.definition.P018L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.Singleton",
+    "summary": "The singleton of a is the pair of a with itself, with a as its sole member.",
+    "dependencies": [
+      "S03.prose-candidate.P017L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P018L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.EmptySetDiffersFromItsSingleton",
+    "summary": "The empty set and the singleton of the empty set are distinct.",
+    "dependencies": [
+      "S03.prose-candidate.P016L018",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P018L018": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.MembershipIffSingletonSubset",
+    "summary": "Membership of a in A is equivalent to inclusion of the singleton of a in A.",
+    "dependencies": [
+      "S03.definition.P018L013",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P018L020": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.EverySetBelongsToASet",
+    "summary": "Pairing guarantees that every set is a member of some set.",
+    "dependencies": [
+      "S03.axiom.P017L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  }
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "untyped-set-representation",
+    "status": "open",
+    "source": {"pdf_page": 9, "printed_page": "1", "line_start": 18},
+    "issue": "Pure sets and same-domain membership cannot be replaced silently by typed predicates.",
+    "next_action": "Choose an iterative set model or explicit first-order formalization, account for universes, and establish the required bridges."
+  },
+  {
+    "id": "sentence-schemes",
+    "status": "open",
+    "source": {"pdf_page": 14, "printed_page": "6", "line_start": 13},
+    "related_pdf_pages": [13, 83],
+    "issue": "Specification and substitution are sentence-based schemes; unrestricted predicates change their scope.",
+    "next_action": "Represent syntax and satisfaction or explicitly justify the stronger semantic realization."
+  },
+  {
+    "id": "continuum-hypotheses",
+    "status": "open",
+    "source": {"pdf_page": 110, "printed_page": "102", "line_start": 15},
+    "issue": "CH and GCH are stated as conjectures; the consistency discussion is metamathematical, not a theorem of elementary set arithmetic.",
+    "next_action": "Classify the propositions, definitions, and historical claims separately during the final-section audit. Do not assume CH or GCH."
+  },
+  {
+    "id": "index-body-boundary",
+    "status": "resolved",
+    "source": {"pdf_page": 110, "printed_page": "102", "line_start": 31},
+    "issue": "Librarian's index contents range starts on PDF 111, but its extraction includes the index on PDF 110.",
+    "resolution": "Stop body candidate extraction at line 31 on PDF 110; retain fingerprints and review states for all 112 pages."
+  }
+]
