@@ -19,5 +19,16 @@
       "1.2.prose-candidate.P022L009",
       "1.2.definition.P018L006O01"
     ]
+  },
+  {
+    "id": "support:SubsetsOf",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetsOf",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean",
+    "status": "verified",
+    "purpose": "Carrier of subsets of a fixed set, retaining the inclusion proof.",
+    "dependencies": [
+      "1.1.prose-candidate.P016L032"
+    ]
   }
 ]

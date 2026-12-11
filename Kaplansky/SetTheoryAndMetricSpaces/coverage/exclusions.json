@@ -14,5 +14,14 @@
   "1.2.prose-candidate.P020L024": "Reviewed against PDF: repeated notation, motivation, proof prose, or cross-reference; mathematical content covered by the curated items in the same source span. See opening_audit.json.",
   "1.2.prose-candidate.P021L032": "Reviewed against PDF: repeated notation, motivation, proof prose, or cross-reference; mathematical content covered by the curated items in the same source span. See opening_audit.json.",
   "1.2.prose-candidate.P022L005": "Reviewed against PDF: repeated notation, motivation, proof prose, or cross-reference; mathematical content covered by the curated items in the same source span. See opening_audit.json.",
-  "1.2.prose-candidate.P022L028": "Reviewed against PDF: repeated notation, motivation, proof prose, or cross-reference; mathematical content covered by the curated items in the same source span. See opening_audit.json."
+  "1.2.prose-candidate.P022L028": "Reviewed against PDF: repeated notation, motivation, proof prose, or cross-reference; mathematical content covered by the curated items in the same source span. See opening_audit.json.",
+  "1.3.prose-candidate.P023L035": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+  "1.3.prose-candidate.P023L038": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+  "1.3.prose-candidate.P023L045": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+  "1.3.prose-candidate.P025L020": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+  "1.3.prose-candidate.P025L023": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+  "1.3.prose-candidate.P025L039": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+  "1.3.prose-candidate.P026L043": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+  "1.3.prose-candidate.P027L027": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+  "1.3.prose-candidate.P028L011": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries."
 }

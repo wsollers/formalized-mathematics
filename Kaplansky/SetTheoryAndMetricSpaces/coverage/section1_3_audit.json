@@ -1,0 +1,30 @@
+{
+  "section": "1.3",
+  "source_span": {
+    "start": [
+      23,
+      20
+    ],
+    "end": [
+      28,
+      36
+    ]
+  },
+  "review": "complete",
+  "evidence": "Librarian text compared with PDF images 23-28, including Figures 4-6. All definitions, defining properties, mathematical examples, claims and 16 exercises are inventoried.",
+  "paragraph_accounting": {
+    "23:20-46": "Partial order and its three defining properties; strict and reversed comparison. Motivation and notation remarks add no further mathematical claim.",
+    "24": "Chain and totally unordered definitions; equality, real and induced orders; finite-chain extrema/order type; two- and three-element classifications; covers; powerset order. Figure 4 gives the five isomorphism types.",
+    "25": "Figure 5 illustrates powersets from Section 1.1 exercises. Four bounds definitions, uniqueness, endpoints, whole-carrier bounds, unbounded reals, extended real completeness; rational counterexample begins.",
+    "26": "Rational and four-point counterexamples; lattice, join, meet, finite nonempty bounds, completeness, distributivity and equivalence of its laws, complements; powerset complete complemented distributive result.",
+    "27": "Boolean algebra and representation claims, including failure of the infinite full-powerset representation; Exercises 1-9. Biography is historical context.",
+    "28:1-36": "Exercises 10-16; conditional completeness, lower/upper segments, convexity, antichains/subchains; final remark asserts the infinite finite-width extension."
+  },
+  "domain_decisions": [
+    "Finite extrema and binary-lattice finite bounds require nonempty subsets.",
+    "Exercise 2 requires only nonempty subsets to have extrema.",
+    "Conditional completeness concerns nonempty bounded subsets; complete lattices concern every subset.",
+    "Finite classifications are up to order isomorphism.",
+    "Boolean algebra set representations preserve finite, not arbitrary, unions and intersections. The one-element Boolean algebra is allowed."
+  ]
+}

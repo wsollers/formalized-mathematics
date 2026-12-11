@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 61,
-  "checked_constants_including_aliases": 120,
+  "checked_declarations": 91,
+  "checked_constants_including_aliases": 179,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_1": [
       "propext",
@@ -88,6 +88,16 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IndexedSetIdentities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PowerSetChainIffAtMostOneElement": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -328,6 +338,14 @@
       "propext",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.powerSetPartialOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PowerSetPartialOrder": [
+      "propext",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusion": [],
@@ -346,6 +364,20 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.TripleIntersection": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.indexedIntersection": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IndexedIntersection": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PartialOrderData": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PartiallyOrderedSet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chain": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Chain": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.inducedPartialOrder": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InducedPartialOrder": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.upperBound": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.UpperBound": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.bottomElement": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BottomElement": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_1": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.StrictOrderGivesPartialOrder": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.upperSegment": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.UpperSegment": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
@@ -372,14 +404,56 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.FiniteIntersection": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.symmetricDifference": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.SymmetricDifference": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderReflexivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.OrderReflexivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderAntisymmetry": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.OrderAntisymmetry": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderTransitivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.OrderTransitivity": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.strictComparison": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.StrictComparison": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.reversedComparison": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ReversedComparison": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.totallyUnordered": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TotallyUnordered": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.equalityPartialOrder": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.EqualityPartialOrder": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetInheritsChain": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.SubsetInheritsChain": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.directlyAbove": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.DirectlyAbove": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.leastUpperBound": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LeastUpperBound": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lowerBound": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LowerBound": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.greatestLowerBound": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.GreatestLowerBound": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.leastUpperBoundUnique": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LeastUpperBoundUnique": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.greatestLowerBoundUnique": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.GreatestLowerBoundUnique": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.topElement": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TopElement": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.wholeSetUpperBoundIffTop": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.WholeSetUpperBoundIffTop": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subchain": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Subchain": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lowerSegment": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LowerSegment": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.convexSubset": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConvexSubset": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainSubset": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.AntichainSubset": [],
     "Kaplansky.SetTheoryAndMetricSpaces.SetOf": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.boundedIndexedIntersection": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.boundedIndexedIntersection": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetsOf": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "f75db24b70bbdb5c6bd5b6415892d8cc4b0b41f772d14b063f6a0db8ecaa7c26",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/IndexedOperations.lean": "0202ba09ff00bae453ffba1d80b5432b0b9de4d830faadadfd898cf2a77250e8",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean": "d32bac7b61f2122548e28891f741c754117b761f614eb6cc875142a6a4568e4b",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "3b85ec95671f001839af65ee5141e195855af5c2135c4b969f2573dfd9f1994e",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean": "a498f44f133e521cadcc71c092f485c0a0a3bb88fe5e82b2fa07e2ed8a9751b6",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "f2405e54c471b4d7003002568cd3c98d22c1f0c6189f9f2f1bfc0b1d853c5c4b",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

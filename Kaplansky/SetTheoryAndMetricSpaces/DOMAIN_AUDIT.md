@@ -94,3 +94,36 @@ empty, its intersection must be taken inside U for the De Morgan laws to hold.
 These decisions resolve the recorded metric nonemptiness issue and the opening
 complement conventions. They are not a declaration that every domain issue in
 the remaining book has been discovered or resolved.
+
+## Section 1.3: empty subsets in orders and lattices
+
+Images PDF 23-28 were checked. Keep partial orders and binary lattices valid on
+empty carriers. A complete lattice, however, must supply extrema for the empty
+subset as well and therefore has both a bottom and a top.
+
+- PDF 24 lines 18-21: a finite chain has a smallest member only if nonempty.
+  The order-isomorphism with an n-element standard chain still covers n = 0.
+- PDF 26 lines 34-35: binary joins and meets give bounds for every **nonempty**
+  finite subset. They do not give endpoints for the empty subset. For example,
+  the integers form a lattice but have neither a bottom nor a top.
+- Exercise 2, PDF 27 lines 29-30: replace every subset with every **nonempty**
+  subset. The empty subset cannot have a member serving as its greatest or
+  least member; taking the literal wording would make the hypothesis impossible
+  and the exercise vacuous. The meaningful conclusion remains a finite chain,
+  including the empty carrier as a possible finite chain.
+- Exercises 11-12, PDF 28 lines 8-17: conditional completeness concerns
+  **nonempty** bounded subsets. The literal Exercise 11 is false if empty
+  subsets are included: the naturally ordered natural numbers have a supremum
+  for every bounded subset (including supremum 0 of the empty set), but the
+  empty subset has no infimum because there is no greatest natural number.
+  The nonempty convention also matches the real-line usage later in the book.
+- Exercise 10, PDF 28 lines 3-6: its hypothesis that every subset has a supremum
+  can be retained literally. It implies a bottom from the empty supremum, so
+  the separately stated bottom hypothesis is redundant, not inconsistent.
+  Preserve that hypothesis in the numbered exercise; a stronger helper may
+  prove the result without it.
+
+Finite classifications and representation statements are understood up to
+order isomorphism. The infinite Boolean representation on PDF 27 preserves
+binary/finite unions and intersections; demanding arbitrary-union closure
+would falsely strengthen it. The one-element Boolean algebra is allowed.

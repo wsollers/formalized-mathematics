@@ -710,69 +710,13 @@
         "printed_page": "9",
         "line_start": 27
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.definition_P023L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "1.3.prose-candidate.P023L035",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 23,
-        "printed_page": "9",
-        "line_start": 35
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P023L035",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "1.3.prose-candidate.P023L038",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 23,
-        "printed_page": "9",
-        "line_start": 38
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P023L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "1.3.prose-candidate.P023L045",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 23,
-        "printed_page": "9",
-        "line_start": 45
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P023L045",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PartialOrderData",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PartiallyOrderedSet",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean",
+      "summary": "A carrier with a binary relation satisfying reflexivity, antisymmetry and transitivity."
     },
     {
       "id": "1.3.definition.P024L003",
@@ -786,16 +730,19 @@
         "printed_page": "10",
         "line_start": 3
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.definition_P024L003",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chain",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Chain",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean",
+      "summary": "A partial order in which any two elements are comparable."
     },
     {
       "id": "1.3.prose-candidate.P024L013",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.3",
@@ -805,12 +752,15 @@
         "printed_page": "10",
         "line_start": 13
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P024L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.inducedPartialOrder",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InducedPartialOrder",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean",
+      "summary": "A subset inherits the relation restricted to its elements."
     },
     {
       "id": "1.3.definition.P025L019",
@@ -824,54 +774,19 @@
         "printed_page": "11",
         "line_start": 19
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.definition_P025L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "1.3.prose-candidate.P025L020",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 25,
-        "printed_page": "11",
-        "line_start": 20
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P025L020",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "1.3.prose-candidate.P025L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 25,
-        "printed_page": "11",
-        "line_start": 23
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P025L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.upperBound",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.UpperBound",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean",
+      "summary": "u is an upper bound of S when each member of S lies below u; u need not belong to S."
     },
     {
       "id": "1.3.prose-candidate.P025L033",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.3",
@@ -881,35 +796,19 @@
         "printed_page": "11",
         "line_start": 33
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P025L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "1.3.prose-candidate.P025L039",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 25,
-        "printed_page": "11",
-        "line_start": 39
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P025L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.bottomElement",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BottomElement",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean",
+      "summary": "A bottom element is below every element of its carrier."
     },
     {
       "id": "1.3.prose-candidate.P025L043",
-      "kind": "prose-candidate",
+      "kind": "example",
       "original_identifier": null,
       "original_number": null,
       "section": "1.3",
@@ -919,12 +818,17 @@
         "printed_page": "11",
         "line_start": 43
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P025L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealCompleteness",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ExtendedRealCompleteness",
+      "dependencies": [
+        "1.3.definition.P025L041O01",
+        "1.3.definition.P025L021O01",
+        "1.3.definition.P025L022O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every subset of the extended real chain has a least upper and greatest lower bound, including the empty subset."
     },
     {
       "id": "1.3.definition.P026L029",
@@ -938,16 +842,20 @@
         "printed_page": "12",
         "line_start": 29
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.definition_P026L029",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lattice",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Lattice",
+      "dependencies": [
+        "1.3.definition.P025L021O01",
+        "1.3.definition.P025L022O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every pair in the partial order has a least upper bound and a greatest lower bound."
     },
     {
       "id": "1.3.prose-candidate.P026L039",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.3",
@@ -957,35 +865,20 @@
         "printed_page": "12",
         "line_start": 39
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P026L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "1.3.prose-candidate.P026L043",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 26,
-        "printed_page": "12",
-        "line_start": 43
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P026L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.distributiveLattice",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.DistributiveLattice",
+      "dependencies": [
+        "1.3.definition.P026L031O01",
+        "1.3.definition.P026L031O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A lattice satisfying both meet-over-join and join-over-meet distributivity."
     },
     {
       "id": "1.3.prose-candidate.P026L044",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.3",
@@ -995,12 +888,18 @@
         "printed_page": "12",
         "line_start": 44
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P026L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.complementOfElement",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ComplementOfElement",
+      "dependencies": [
+        "1.3.definition.P026L031O01",
+        "1.3.definition.P026L031O02",
+        "1.3.prose-candidate.P025L033",
+        "1.3.definition.P025L031O01"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Relative to a chosen bottom and top, b complements a when their meet is bottom and their join is top."
     },
     {
       "id": "1.3.definition.P027L006",
@@ -1014,12 +913,16 @@
         "printed_page": "13",
         "line_start": 6
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.definition_P027L006",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.booleanAlgebra",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BooleanAlgebra",
+      "dependencies": [
+        "1.3.definition.P026L044O01",
+        "1.3.prose-candidate.P026L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A complemented distributive lattice, allowing the one-element case."
     },
     {
       "id": "1.3.exercise-1",
@@ -1034,30 +937,14 @@
         "line_start": 26
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "1.3.prose-candidate.P027L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 27,
-        "printed_page": "13",
-        "line_start": 27
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P027L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.StrictOrderGivesPartialOrder",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean",
+      "summary": "An irreflexive transitive relation becomes a partial order by adding equality."
     },
     {
       "id": "1.3.exercise-2",
@@ -1072,11 +959,19 @@
         "line_start": 29
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.SubsetExtremaForceFiniteChain",
+      "dependencies": [
+        "1.3.definition.P024L003",
+        "1.3.definition.P025L031O01",
+        "1.3.prose-candidate.P025L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If every nonempty subset has a greatest and least member, the partial order is a finite chain. Empty subsets must be excluded to avoid an inconsistent hypothesis.",
+      "domain_issue": "order-empty-subsets",
+      "domain_audit": "DOMAIN_AUDIT.md",
+      "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
     },
     {
       "id": "1.3.exercise-3",
@@ -1091,11 +986,14 @@
         "line_start": 31
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.CompletenessOfPositiveIntegerChain",
+      "dependencies": [
+        "1.3.definition.P026L036O01"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The positive-integer chain is not complete; adjoining a greatest element makes it complete."
     },
     {
       "id": "1.3.exercise-4",
@@ -1110,11 +1008,15 @@
         "line_start": 33
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PositiveDivisibilityLattice",
+      "dependencies": [
+        "1.3.definition.P026L029",
+        "1.3.definition.P026L036O01"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Divisibility orders the positive integers as a lattice (gcd and lcm), but not as a complete lattice."
     },
     {
       "id": "1.3.exercise-5",
@@ -1129,11 +1031,16 @@
         "line_start": 35
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PowerSetChainIffAtMostOneElement",
+      "dependencies": [
+        "1.3.example.P024L031O01",
+        "1.3.definition.P024L003",
+        "1.1.definition.P016L024O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean",
+      "summary": "The powerset is a chain exactly when the underlying set has at most one element."
     },
     {
       "id": "1.3.exercise-6",
@@ -1148,11 +1055,16 @@
         "line_start": 37
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ChainIsDistributiveLattice",
+      "dependencies": [
+        "1.3.definition.P024L003",
+        "1.3.definition.P026L029",
+        "1.3.prose-candidate.P026L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every chain has pair joins and meets and satisfies both distributive identities, even when its carrier is empty."
     },
     {
       "id": "1.3.exercise-7",
@@ -1167,11 +1079,15 @@
         "line_start": 38
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourElementPosetClassification",
+      "dependencies": [
+        "1.3.definition.P023L027",
+        "1.3.definition.P026L029"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Classify the order-isomorphism types of four-element partial orders and identify which are lattices."
     },
     {
       "id": "1.3.exercise-8",
@@ -1186,11 +1102,15 @@
         "line_start": 40
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiveElementLatticeClassification",
+      "dependencies": [
+        "1.3.definition.P026L029",
+        "1.3.prose-candidate.P026L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Classify the five five-element lattices up to isomorphism and identify the two nondistributive types."
     },
     {
       "id": "1.3.exercise-9",
@@ -1205,11 +1125,15 @@
         "line_start": 42
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ComplementIsUniqueInDistributiveLattice",
+      "dependencies": [
+        "1.3.prose-candidate.P026L039",
+        "1.3.prose-candidate.P026L044"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "In a distributive lattice with endpoints, any two complements of an element are equal."
     },
     {
       "id": "1.3.exercise-10",
@@ -1224,11 +1148,17 @@
         "line_start": 3
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.AllSupremaGiveCompleteness",
+      "dependencies": [
+        "1.3.definition.P025L021O01",
+        "1.3.definition.P025L022O02",
+        "1.3.prose-candidate.P025L033",
+        "1.3.definition.P026L036O01"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A partial order with a bottom and a supremum for every subset has an infimum for every subset, hence is complete."
     },
     {
       "id": "1.3.exercise-11",
@@ -1243,30 +1173,17 @@
         "line_start": 8
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_11",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "1.3.prose-candidate.P028L011",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 28,
-        "printed_page": "14",
-        "line_start": 11
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P028L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConditionalSupremaGiveInfima",
+      "dependencies": [
+        "1.3.definition.P028L010O01"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If all nonempty bounded-above subsets have suprema, all nonempty bounded-below subsets have infima.",
+      "domain_issue": "order-empty-subsets",
+      "domain_audit": "DOMAIN_AUDIT.md",
+      "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
     },
     {
       "id": "1.3.exercise-12",
@@ -1281,11 +1198,18 @@
         "line_start": 13
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_12",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConditionalCompletenessIffSegmentEndpoints",
+      "dependencies": [
+        "1.3.definition.P028L010O01",
+        "1.3.definition.P028L013O10"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A chain is conditionally complete iff every proper nonempty lower segment is an open or closed initial interval with an endpoint in the chain.",
+      "domain_issue": "order-empty-subsets",
+      "domain_audit": "DOMAIN_AUDIT.md",
+      "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
     },
     {
       "id": "1.3.exercise-13",
@@ -1300,15 +1224,20 @@
         "line_start": 19
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_13",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConvexSubsetIsIntersectionOfSegments",
+      "dependencies": [
+        "1.3.definition.P028L019O10",
+        "1.3.definition.P028L013O10",
+        "1.3.prose-candidate.P028L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A convex subset of a chain is the intersection of a lower and an upper segment, including the empty subset."
     },
     {
       "id": "1.3.prose-candidate.P028L022",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.3",
@@ -1318,12 +1247,16 @@
         "printed_page": "14",
         "line_start": 22
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.prose_candidate_P028L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.upperSegment",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.UpperSegment",
+      "dependencies": [
+        "1.3.definition.P023L037O01",
+        "1.3.definition.P024L003"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean",
+      "summary": "A subset closed under passing to strictly larger elements of the ambient chain."
     },
     {
       "id": "1.3.exercise-14",
@@ -1338,11 +1271,15 @@
         "line_start": 25
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_14",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteChainOrAntichain",
+      "dependencies": [
+        "1.3.definition.P028L025O10",
+        "1.3.definition.P028L025O01"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every infinite partial order contains an infinite chain or infinite antichain."
     },
     {
       "id": "1.3.exercise-15",
@@ -1357,11 +1294,15 @@
         "line_start": 28
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_15",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteHeightAntichainDecomposition",
+      "dependencies": [
+        "1.3.definition.P028L025O10",
+        "1.3.definition.P028L025O01"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A partial order whose maximum chain cardinality is finite n partitions into n antichains, and fewer cannot cover it."
     },
     {
       "id": "1.3.exercise-16",
@@ -1376,11 +1317,15 @@
         "line_start": 32
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_16",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteWidthChainDecomposition",
+      "dependencies": [
+        "1.3.definition.P028L025O10",
+        "1.3.definition.P028L025O01"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A finite partial order whose maximum antichain cardinality is n partitions into n chains."
     },
     {
       "id": "1.4.prose-candidate.P028L043",
@@ -12413,6 +12358,996 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_5_double_prime",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.ComplementsOfDistributiveExpressionsAgree",
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/IndexedOperations.lean"
+    },
+    {
+      "id": "1.3.defining-property.P023L031O01",
+      "kind": "defining-property",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 23,
+        "printed_page": "9",
+        "line_start": 31
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "Every element is related to itself.",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderReflexivity",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.OrderReflexivity",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.defining-property.P023L032O01",
+      "kind": "defining-property",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 23,
+        "printed_page": "9",
+        "line_start": 32
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "Mutual comparison implies equality.",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderAntisymmetry",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.OrderAntisymmetry",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.defining-property.P023L033O01",
+      "kind": "defining-property",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 23,
+        "printed_page": "9",
+        "line_start": 33
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "Two successive comparisons compose.",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderTransitivity",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.OrderTransitivity",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.definition.P023L037O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 23,
+        "printed_page": "9",
+        "line_start": 37
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "a is strictly below b when a is below b and a differs from b.",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.strictComparison",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.StrictComparison",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.definition.P023L037O02",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 23,
+        "printed_page": "9",
+        "line_start": 37
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "a is above b when b is below a.",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.reversedComparison",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ReversedComparison",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.definition.P024L008O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 8
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "A partial order whose comparisons hold exactly between equal elements.",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.totallyUnordered",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TotallyUnordered",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.example.P024L008O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 8
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "Equality on any carrier defines a partial order.",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.equalityPartialOrder",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.EqualityPartialOrder",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.example.P024L012O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 12
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "The ordinary real order is a chain; its numeric order structure is background.",
+      "dependencies": [
+        "1.3.definition.P024L003"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realNumbersFormChain",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealNumbersFormChain",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.theorem.P024L015O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 15
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "A subset of a chain is a chain in the restricted relation.",
+      "dependencies": [
+        "1.3.prose-candidate.P024L013",
+        "1.3.definition.P024L003"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetInheritsChain",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.SubsetInheritsChain",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.example.P024L015O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 15
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "Real subsets, including rational and integral subsets, inherit chain structure.",
+      "dependencies": [
+        "1.3.example.P024L012O01",
+        "1.3.theorem.P024L015O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realSubsetsAreChains",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealSubsetsAreChains",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.theorem.P024L018O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 18
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "A nonempty finite chain has a smallest element; the nonempty hypothesis is an explicit correction.",
+      "dependencies": [
+        "1.3.definition.P024L003"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainHasSmallestElement",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteChainHasSmallestElement",
+      "lean_file": null,
+      "domain_issue": "order-empty-subsets",
+      "domain_audit": "DOMAIN_AUDIT.md",
+      "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
+    },
+    {
+      "id": "1.3.theorem.P024L019O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 19
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "A chain with n elements is order-isomorphic to the naturally ordered n-element chain, including n=0.",
+      "dependencies": [
+        "1.3.definition.P024L003"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainOrderType",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteChainOrderType",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.example.P024L023O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 23
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "Up to order isomorphism, a two-element partial order is either an antichain or a chain.",
+      "dependencies": [
+        "1.3.definition.P023L027",
+        "1.3.definition.P024L008O01",
+        "1.3.definition.P024L003"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoElementPartialOrders",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TwoElementPartialOrders",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.example.P024L024O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 24
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "There are five order-isomorphism types of three-element partial orders, as in Figure 4.",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeElementPartialOrders",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ThreeElementPartialOrders",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.definition.P024L026O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 26
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "b lies directly above a if a is strictly below b and no element lies strictly between.",
+      "dependencies": [
+        "1.3.definition.P023L037O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.directlyAbove",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.DirectlyAbove",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.example.P024L031O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 31
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "Subsets of a fixed set form a partial order under inclusion.",
+      "dependencies": [
+        "1.3.definition.P023L027",
+        "1.1.prose-candidate.P016L032",
+        "1.1.theorem.P017L012O02",
+        "1.1.theorem.P016L042O01",
+        "1.1.theorem.P017L009O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.powerSetPartialOrder",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PowerSetPartialOrder",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.definition.P025L021O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 25,
+        "printed_page": "11",
+        "line_start": 21
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "u bounds S above and lies below every upper bound of S.",
+      "dependencies": [
+        "1.3.definition.P025L019"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.leastUpperBound",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LeastUpperBound",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.definition.P025L022O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 25,
+        "printed_page": "11",
+        "line_start": 22
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "u is a lower bound of S when u lies below each member of S.",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lowerBound",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LowerBound",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.definition.P025L022O02",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 25,
+        "printed_page": "11",
+        "line_start": 22
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "u bounds S below and lies above every lower bound of S.",
+      "dependencies": [
+        "1.3.definition.P025L022O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.greatestLowerBound",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.GreatestLowerBound",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.theorem.P025L025O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 25,
+        "printed_page": "11",
+        "line_start": 25
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "Any two least upper bounds of the same subset coincide.",
+      "dependencies": [
+        "1.3.definition.P025L021O01",
+        "1.3.defining-property.P023L032O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.leastUpperBoundUnique",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LeastUpperBoundUnique",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.theorem.P025L027O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 25,
+        "printed_page": "11",
+        "line_start": 27
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "Any two greatest lower bounds of the same subset coincide.",
+      "dependencies": [
+        "1.3.definition.P025L022O02",
+        "1.3.defining-property.P023L032O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.greatestLowerBoundUnique",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.GreatestLowerBoundUnique",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.definition.P025L031O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 25,
+        "printed_page": "11",
+        "line_start": 31
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "A top element is above every element of its carrier.",
+      "dependencies": [
+        "1.3.definition.P023L027"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.topElement",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TopElement",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.theorem.P025L037O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 25,
+        "printed_page": "11",
+        "line_start": 37
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "An upper bound of the whole carrier is exactly a top element.",
+      "dependencies": [
+        "1.3.definition.P025L019",
+        "1.3.definition.P025L031O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.wholeSetUpperBoundIffTop",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.WholeSetUpperBoundIffTop",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.example.P025L040O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 25,
+        "printed_page": "11",
+        "line_start": 40
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "The entire real chain has no upper bound.",
+      "dependencies": [
+        "1.3.example.P024L012O01",
+        "1.3.definition.P025L019"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realChainHasNoUpperBound",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealChainHasNoUpperBound",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.definition.P025L041O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 25,
+        "printed_page": "11",
+        "line_start": 41
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "Adjoin a new greatest and a new least element to the real chain.",
+      "dependencies": [
+        "1.3.example.P024L012O01",
+        "1.3.definition.P025L031O01",
+        "1.3.prose-candidate.P025L033"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealNumbers",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ExtendedRealNumbers",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.example.P025L047O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 25,
+        "printed_page": "11",
+        "line_start": 47
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "The rational interval from zero to two has endpoints, but its elements with square less than two have no rational least upper bound.",
+      "dependencies": [
+        "1.3.definition.P025L021O01",
+        "1.3.definition.P025L031O01",
+        "1.3.prose-candidate.P025L033"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.boundedRationalIntervalNotComplete",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BoundedRationalIntervalNotComplete",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.example.P026L006O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 26,
+        "printed_page": "12",
+        "line_start": 6
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "In Figure 6, both upper points bound the pair of lower points, but no least upper bound exists.",
+      "dependencies": [
+        "1.3.definition.P023L027",
+        "1.3.definition.P025L021O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourPointSetWithoutLeastUpperBound",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourPointSetWithoutLeastUpperBound",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.definition.P026L031O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 26,
+        "printed_page": "12",
+        "line_start": 31
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "The join of a and b is their pair least upper bound.",
+      "dependencies": [
+        "1.3.definition.P026L029",
+        "1.3.definition.P025L021O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.join",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Join",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.definition.P026L031O02",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 26,
+        "printed_page": "12",
+        "line_start": 31
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "The meet of a and b is their pair greatest lower bound.",
+      "dependencies": [
+        "1.3.definition.P026L029",
+        "1.3.definition.P025L022O02"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.meet",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Meet",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.theorem.P026L034O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 26,
+        "printed_page": "12",
+        "line_start": 34
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "Every nonempty finite subset of a lattice has a least upper and greatest lower bound; the empty case requires endpoints.",
+      "dependencies": [
+        "1.3.definition.P026L029"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.nonemptyFiniteSubsetHasBounds",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.NonemptyFiniteSubsetHasBounds",
+      "lean_file": null,
+      "domain_issue": "order-empty-subsets",
+      "domain_audit": "DOMAIN_AUDIT.md",
+      "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
+    },
+    {
+      "id": "1.3.definition.P026L036O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 26,
+        "printed_page": "12",
+        "line_start": 36
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "A lattice in which every subset, including the empty subset, has both bounds.",
+      "dependencies": [
+        "1.3.definition.P026L029",
+        "1.3.definition.P025L021O01",
+        "1.3.definition.P025L022O02"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.completeLattice",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.CompleteLattice",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.theorem.P026L040O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 26,
+        "printed_page": "12",
+        "line_start": 40
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "In any lattice either distributive identity implies the other.",
+      "dependencies": [
+        "1.3.definition.P026L031O01",
+        "1.3.definition.P026L031O02"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.distributiveLawsEquivalent",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.DistributiveLawsEquivalent",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.definition.P026L044O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 26,
+        "printed_page": "12",
+        "line_start": 44
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "A lattice has a bottom and top and every element has a complement; uniqueness is not part of the definition.",
+      "dependencies": [
+        "1.3.prose-candidate.P026L044"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.complementedLattice",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ComplementedLattice",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.theorem.P026L049O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 26,
+        "printed_page": "12",
+        "line_start": 49
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "The powerset of any set, ordered by inclusion, is a complete complemented distributive lattice.",
+      "dependencies": [
+        "1.3.example.P024L031O01",
+        "1.3.definition.P026L036O01",
+        "1.3.prose-candidate.P026L039",
+        "1.3.definition.P026L044O01",
+        "1.2.definition.P022L011O01",
+        "1.2.prose-candidate.P022L009",
+        "1.2.prose-candidate.P020L038"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.powerSetCompleteComplementedDistributive",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PowerSetCompleteComplementedDistributive",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.theorem.P027L012O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 27,
+        "printed_page": "13",
+        "line_start": 12
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "Every finite Boolean algebra is isomorphic to the full powerset algebra of a finite set.",
+      "dependencies": [
+        "1.3.definition.P027L006"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteBooleanAlgebraRepresentation",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteBooleanAlgebraRepresentation",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.theorem.P027L015O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 27,
+        "printed_page": "13",
+        "line_start": 15
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "Every Boolean algebra embeds as a family of subsets containing the empty and full sets and closed under finite unions, finite intersections and complements.",
+      "dependencies": [
+        "1.3.definition.P027L006"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.booleanAlgebraSetRepresentation",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BooleanAlgebraSetRepresentation",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.theorem.P027L015O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 27,
+        "printed_page": "13",
+        "line_start": 15
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "The finite full-powerset representation need not extend to infinite Boolean algebras.",
+      "dependencies": [
+        "1.3.definition.P027L006",
+        "1.3.definition.P026L036O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteBooleanAlgebraNeedNotBePowerSet",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteBooleanAlgebraNeedNotBePowerSet",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.definition.P028L010O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 28,
+        "printed_page": "14",
+        "line_start": 10
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "A lattice where every nonempty bounded-above subset has a least upper bound and every nonempty bounded-below subset has a greatest lower bound.",
+      "dependencies": [
+        "1.3.definition.P026L029",
+        "1.3.definition.P025L021O01",
+        "1.3.definition.P025L022O02"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.conditionallyCompleteLattice",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConditionallyCompleteLattice",
+      "lean_file": null,
+      "domain_issue": "order-empty-subsets",
+      "domain_audit": "DOMAIN_AUDIT.md",
+      "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
+    },
+    {
+      "id": "1.3.definition.P028L025O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 28,
+        "printed_page": "14",
+        "line_start": 25
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "A subset whose induced order is a chain.",
+      "dependencies": [
+        "1.3.theorem.P024L015O01",
+        "1.3.prose-candidate.P024L013"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subchain",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Subchain",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.theorem.P028L035O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 28,
+        "printed_page": "14",
+        "line_start": 35
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "summary": "The finite-width chain decomposition extends to infinite partial orders of finite width; transfinite methods are deferred.",
+      "dependencies": [
+        "1.3.definition.P028L025O10",
+        "1.3.definition.P028L025O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteFiniteWidthChainDecomposition",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteFiniteWidthChainDecomposition",
+      "lean_file": null
+    },
+    {
+      "id": "1.3.definition.P028L013O10",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 28,
+        "printed_page": "14",
+        "line_start": 13
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "A subset closed under passing to strictly smaller elements of the ambient chain.",
+      "dependencies": [
+        "1.3.definition.P023L037O01",
+        "1.3.definition.P024L003"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lowerSegment",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LowerSegment",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.definition.P028L019O10",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 28,
+        "printed_page": "14",
+        "line_start": 19
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "A subset contains every element strictly between two of its elements.",
+      "dependencies": [
+        "1.3.definition.P023L037O01"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.convexSubset",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConvexSubset",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
+    },
+    {
+      "id": "1.3.definition.P028L025O10",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 28,
+        "printed_page": "14",
+        "line_start": 25
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "summary": "A subset whose induced order compares only equal elements.",
+      "dependencies": [
+        "1.3.definition.P024L008O01",
+        "1.3.prose-candidate.P024L013"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainSubset",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.AntichainSubset",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean"
     }
   ],
   "excluded_candidates": {
@@ -12431,7 +13366,16 @@
     "1.2.prose-candidate.P020L024": "Reviewed against PDF: repeated notation, motivation, proof prose, or cross-reference; mathematical content covered by the curated items in the same source span. See opening_audit.json.",
     "1.2.prose-candidate.P021L032": "Reviewed against PDF: repeated notation, motivation, proof prose, or cross-reference; mathematical content covered by the curated items in the same source span. See opening_audit.json.",
     "1.2.prose-candidate.P022L005": "Reviewed against PDF: repeated notation, motivation, proof prose, or cross-reference; mathematical content covered by the curated items in the same source span. See opening_audit.json.",
-    "1.2.prose-candidate.P022L028": "Reviewed against PDF: repeated notation, motivation, proof prose, or cross-reference; mathematical content covered by the curated items in the same source span. See opening_audit.json."
+    "1.2.prose-candidate.P022L028": "Reviewed against PDF: repeated notation, motivation, proof prose, or cross-reference; mathematical content covered by the curated items in the same source span. See opening_audit.json.",
+    "1.3.prose-candidate.P023L035": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+    "1.3.prose-candidate.P023L038": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+    "1.3.prose-candidate.P023L045": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+    "1.3.prose-candidate.P025L020": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+    "1.3.prose-candidate.P025L023": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+    "1.3.prose-candidate.P025L039": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+    "1.3.prose-candidate.P026L043": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+    "1.3.prose-candidate.P027L027": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+    "1.3.prose-candidate.P028L011": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries."
   },
   "supporting_declarations": [
     {
@@ -12453,6 +13397,17 @@
       "dependencies": [
         "1.2.prose-candidate.P022L009",
         "1.2.definition.P018L006O01"
+      ]
+    },
+    {
+      "id": "support:SubsetsOf",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetsOf",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean",
+      "status": "verified",
+      "purpose": "Carrier of subsets of a fixed set, retaining the inclusion proof.",
+      "dependencies": [
+        "1.1.prose-candidate.P016L032"
       ]
     }
   ],
@@ -12616,42 +13571,42 @@
       "printed_page": "9",
       "librarian_printed_page": "9",
       "librarian_text_sha256": "7e2e64bf5a9fa023cba94b6cbbc56b7af2f6641fed85636fa723d3c12b8befa8",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 24,
       "printed_page": "10",
       "librarian_printed_page": "10",
       "librarian_text_sha256": "1b12de8c219cf3068df4a04c362052fae777ff3293500ef05babf1d38224583a",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 25,
       "printed_page": "11",
       "librarian_printed_page": "11",
       "librarian_text_sha256": "54b5cb34410cbc4c598cc1f1f427c8e7d134580eb38a9f2009c5f85d34c6a654",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 26,
       "printed_page": "12",
       "librarian_printed_page": "12",
       "librarian_text_sha256": "b0c64d80d2a7011f96b149e33543f7615f630cc4744a1482a6f7436401c2bc4f",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 27,
       "printed_page": "13",
       "librarian_printed_page": "13",
       "librarian_text_sha256": "262b5faf507d8c8de371629bb8ad236408377046500bf73847a547ddfc4dcf3f",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 28,
       "printed_page": "14",
       "librarian_printed_page": "14",
       "librarian_text_sha256": "fdd73ebaf4ed26ef784042422bda9eb06c545afc01b2a0e6ee693a630f33742a",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 29,

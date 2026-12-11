@@ -29,5 +29,42 @@
     "review": "PDF images 82, 113, 114, 121, 122 and 126 checked; surrounding definitions and proof continuation read through Librarian.",
     "problem": "The metric-space definition does not exclude the empty set. The empty complete metric space has no fixed point and is a countable union of nowhere dense sets. Thus the literal unrestricted statements of Theorems 77 and 79 fail. Attained extrema and product converses also need domain review.",
     "resolution": "Explicit source corrections in DOMAIN_AUDIT.md: retain empty metric spaces; finite diameter and boundedness unconditional, attainment conditional on nonemptiness; Theorem 76 equivalences for nonempty factors; Theorems 77 and 79 require nonempty space. Preserve real k < 1 in Theorem 77 via max(k,0). Resolution is a statement contract, not a completed proof."
+  },
+  {
+    "id": "order-empty-subsets",
+    "status": "resolved",
+    "affected_items": [
+      "1.3.theorem.P024L018O01",
+      "1.3.theorem.P026L034O01",
+      "1.3.exercise-2",
+      "1.3.definition.P028L010O01",
+      "1.3.exercise-11",
+      "1.3.exercise-12"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 24,
+        "printed_page": "10",
+        "line_start": 18
+      },
+      {
+        "pdf_page": 26,
+        "printed_page": "12",
+        "line_start": 34
+      },
+      {
+        "pdf_page": 27,
+        "printed_page": "13",
+        "line_start": 29
+      },
+      {
+        "pdf_page": 28,
+        "printed_page": "14",
+        "line_start": 8
+      }
+    ],
+    "review": "PDF images checked.",
+    "problem": "Finite bounds, subset extrema and conditional completeness require nonemptiness qualifications omitted in print.",
+    "resolution": "Use nonempty finite subsets for extrema and binary-lattice bounds; nonempty subsets for Exercise 2; nonempty bounded subsets for conditional completeness. Complete lattices still quantify over every subset. See DOMAIN_AUDIT.md."
   }
 ]

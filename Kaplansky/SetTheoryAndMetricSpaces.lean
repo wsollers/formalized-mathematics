@@ -1,1 +1,1 @@
-import Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IndexedOperations
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Order
