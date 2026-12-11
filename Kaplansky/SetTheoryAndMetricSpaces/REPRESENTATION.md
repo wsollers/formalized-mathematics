@@ -251,3 +251,23 @@ then give the numbered exercise, including minimality.
 
 Only finiteness of the carrier is used in this induction. The separately
 inventoried infinite finite-width extension is still unproved.
+
+## Finite Boolean-algebra representation
+
+The finite Boolean representation uses the existing partial-order, lattice,
+and complemented distributive definitions. An atom is a nonzero element
+with no smaller nonzero element. A finite-list minimality argument supplies
+an atom below each nonzero element. If a is not below b, distributivity and
+a complement of b show that a meets that complement nontrivially; an atom
+below the meet separates a from b. Thus subsets of atoms reflect the order.
+
+The map sends a to all atoms below a. Atoms are prime for finite joins, so
+joining exactly a chosen subset of the finite atom set represents that subset.
+This proves surjectivity onto the full powerset, rather than merely an
+embedding into a family of subsets. The result is an order isomorphism, the
+representation convention recorded in DOMAIN_AUDIT.md. The atom carrier has
+an explicit exhaustive finite list. The empty join is zero, and the argument
+also covers the one-element algebra, represented by the powerset of no atoms.
+
+The general infinite Boolean representation and the counterexample to full
+powerset representation in the infinite case remain separate unproved entries.

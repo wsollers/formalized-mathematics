@@ -1703,7 +1703,7 @@
   },
   "1.3.theorem.P027L012O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every finite Boolean algebra is isomorphic to the full powerset algebra of a finite set.",
     "dependencies": [
@@ -1711,7 +1711,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteBooleanAlgebraRepresentation",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteBooleanAlgebraRepresentation",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean"
   },
   "1.3.theorem.P027L015O01": {
     "kind": "theorem",

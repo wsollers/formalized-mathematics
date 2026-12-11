@@ -1362,5 +1362,113 @@
     "status": "verified",
     "purpose": "A finite order with antichain lengths at most n admits a cover by n chains.",
     "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.latticeAtom",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.latticeAtom",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "A nonzero element with no strictly smaller nonzero element.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteAtomBelow",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteAtomBelow",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "Every nonzero element of a finite partial order has an atom below it.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.atomMeetZeroOrSelf",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.atomMeetZeroOrSelf",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "The meet of an atom with another element is zero or the atom.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.atomBelowJoin",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.atomBelowJoin",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "Distributivity makes atoms prime for binary joins.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.nonzeroComplementMeet",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.nonzeroComplementMeet",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "If a is not below b, meeting a with a complement of b is nonzero.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteAtomsSeparate",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteAtomsSeparate",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "Atoms in a finite Boolean algebra separate every failed order comparison.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteLatticeJoin",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteLatticeJoin",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "A finite join with zero as the empty join.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.atomBelowFiniteJoin",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.atomBelowFiniteJoin",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "An atom is below a finite join exactly when it is below one of the listed elements.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.atomRepresentation",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.atomRepresentation",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "Associate each element with the subset of atoms below it.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteAtomOrderReflection",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteAtomOrderReflection",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "Containment between atom subsets is equivalent to the original order comparison.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteAtomRepresentationSurjective",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteAtomRepresentationSurjective",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "Joining any selected subset of the finitely many atoms represents exactly that subset.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteBooleanAtomIsomorphism",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteBooleanAtomIsomorphism",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanAtoms.lean",
+    "status": "verified",
+    "purpose": "The atom map gives an order isomorphism to the full powerset of the atom carrier.",
+    "dependencies": []
   }
 ]

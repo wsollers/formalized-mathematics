@@ -8,7 +8,7 @@ following the user-authorized incremental workflow.
 
 All **70 source entries** are inventoried, including 16 exercises, defining
 order properties, examples, representation claims and explicit domain corrections.
-**60 are verified; 10 remain inventoried but unproved.**
+**61 are verified; 9 remain inventoried but unproved.**
 
 Verified work includes:
 
@@ -19,6 +19,9 @@ Verified work includes:
   Boolean algebras; equivalence with chosen-operation representations.
 - Equivalence of the two distributive laws; explicit construction of the
   powerset as a complete complemented distributive lattice.
+- Every finite Boolean algebra is order-isomorphic to the full powerset of
+  its finite atom set. Atom separation and finite joins prove both directions;
+  the one-element algebra is included.
 - Bounds for nonempty finite subsets and a smallest member of a finite
   nonempty chain; the exact four-point counterexample from Figure 6.
 - Every finite chain is order-isomorphic to the natural order on `Fin n`,
@@ -63,13 +66,13 @@ positive-integer Exercises 3 and 4. `f66259c` proves Exercise 2.
 five-element lattices and their distributivity in Exercise 8. `333762e` proves
 the infinite chain-or-antichain theorem, Exercise 14. `f2c22d6` supplies the
 chain-cover lower bound and finite optima; `92b1401` supplies the decomposition
-and joining lemmas. The current increment completes the finite induction and
-Exercise 16, proving equality of minimum chain-cover size and maximum antichain size.
+and joining lemmas. `49ccc75` completes Exercise 16 and the finite induction.
+The current increment proves the finite Boolean-algebra powerset representation.
 
 ## Overall coverage
 
-- **119 verified source entries, 151 helpers; 389 constants checked with aliases.**
-- Manifest: 669 entries, of which 119 are verified, 35 inventoried and 515 located.
+- **120 verified source entries, 163 helpers; 403 constants checked with aliases.**
+- Manifest: 669 entries, of which 120 are verified, 34 inventoried and 515 located.
 - Thirteen pages (PDF 15-27) completely audited; PDF 28 through line 36 audited.
 - Numbered book theorem coverage remains **0/79**. The opening material uses
   unnumbered claims, local equation labels and exercises.
@@ -77,9 +80,9 @@ Exercise 16, proving equality of minimum chain-cover size and maximum antichain 
 
 ## Remaining work
 
-Section 1.3 still needs the real, extended-real and rational examples, Boolean
-representation results, and the infinite finite-width chain-decomposition
-extension. These ten entries are tracked explicitly and are not counted as
+Section 1.3 still needs the real, extended-real and rational examples, the
+general Boolean representation and infinite counterexample, and the infinite
+finite-width chain-decomposition extension. These nine entries are tracked explicitly and are not counted as
 verified. The finite Exercise 16 does not establish its infinite extension.
 
 The earlier Section 1.1-1.2 cardinality examples, numerical exercises and Boolean
@@ -90,7 +93,7 @@ issues; statement resolution does not count as a proof.
 ## Validation
 
 - Kaplansky target build and declaration/alias/transitive-axiom audit passed
-  for all 270 source and supporting declarations (389 constants with aliases).
+  for all 283 source and supporting declarations (403 constants with aliases).
 - All nine Kaplansky and 13 shared/Landau checker regression tests passed.
 - Four-element order and five-element lattice tables and SVGs regenerate
   byte-for-byte; diagrams
@@ -98,7 +101,7 @@ issues; statement resolution does not count as a proof.
 - Source dependency graph has no cycles.
 - No proof placeholders or custom axioms. Only standard propext, Quot.sound
   and Classical.choice occur, as explained in REPRESENTATION.md.
-- Full-book acceptance must fail: 550 source entries are not verified, the
+- Full-book acceptance must fail: 549 source entries are not verified, the
   whole-book page audit is unfinished, and prose candidates remain unclassified.
 - Concurrent edits to other books are excluded from these commits and from
   the Kaplansky audit; no whole-repository verification is claimed.
