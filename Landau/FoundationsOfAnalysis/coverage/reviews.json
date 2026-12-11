@@ -2742,7 +2742,11 @@
       "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
     ],
     "summary": "The real numbers consist of positive cuts, a distinct zero, and a disjoint negative copy of the cuts.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterIV.IsNegative",
+      "Landau.FoundationsOfAnalysis.ChapterIV.IsPositive"
+    ]
   },
   "theorem-163": {
     "source_review": "image-reviewed",
@@ -3474,7 +3478,10 @@
       "theorem-204"
     ],
     "summary": "The quotient by a nonzero real is the unique solution of the corresponding multiplication equation.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec"
+    ]
   },
   "theorem-205": {
     "source_review": "image-reviewed",
@@ -3495,7 +3502,11 @@
       "theorem-183"
     ],
     "summary": "Every division of all reals into two nonempty separated classes has exactly one real boundary, below which all numbers lie in the first class and above which all lie in the second.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary"
+    ]
   },
   "definition-57": {
     "source_review": "image-reviewed",

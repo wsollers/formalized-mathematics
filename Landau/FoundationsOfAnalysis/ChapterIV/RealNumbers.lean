@@ -40,6 +40,14 @@ abbrev RealEqualityIsTransitive := @theorem_165
 
 namespace Section1
 
+/-- Equality is identity in the newly constructed real-number domain. -/
+def unnumbered_definition_p083_l030_o01 (Ξ Η : RealNumber) : Prop := Ξ = Η
+abbrev RealNumberEquality := unnumbered_definition_p083_l030_o01
+
+/-- Inequality is the negation of real-number identity. -/
+def unnumbered_definition_p083_l030_o02 (Ξ Η : RealNumber) : Prop := Ξ ≠ Η
+abbrev RealNumberInequality := unnumbered_definition_p083_l030_o02
+
 /-- The equality dichotomy stated immediately before Theorem 163. -/
 theorem unnumbered_supporting_result_p083_l031_o01 (Ξ Η : RealNumber) :
     (Ξ = Η ∨ Ξ ≠ Η) ∧ ¬(Ξ = Η ∧ Ξ ≠ Η) := by

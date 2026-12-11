@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 814,
-  "checked_constants_including_aliases": 1344,
+  "checked_declarations": 829,
+  "checked_constants_including_aliases": 1374,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -4634,6 +4634,140 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section1.unnumbered_definition_p083_l030_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section1.RealNumberEquality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section1.unnumbered_definition_p083_l030_o02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section1.RealNumberInequality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p090_l041_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section3.RealNegationAgreesWithNegativeCopy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p092_l027_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section3.RealNegationIsSurjective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p093_l058_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section3.PositiveFourSummandRearrangement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p103_l023_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindClosedFirstClass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p103_l024_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindOpenFirstClass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p103_l048_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindConstructionLowerClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p103_l052_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindConstructionUpperClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p104_l031_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ConstructedPositiveDedekindBoundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_supporting_result_p104_l032_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ConstructedPositiveRealIsDedekindBoundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p105_l018_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ReflectedDedekindFirstClass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_supporting_result_p105_l024_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ReflectedClassesFormDedekindPartition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p105_l048_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ReflectedDedekindBoundary": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_supporting_result_p105_l055_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ReflectionTransfersDedekindBoundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -5995,12 +6129,14 @@
     "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean": "57d14935bda351dd3a2b70cb877cc6a1e9e4d4892e035912bd8c946ec038193f",
     "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean": "72c2ce9a6bbcc351d99fc2f55f1d4d530bd14cccdc50296621df98e11e29026b",
     "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean": "2e99801b2dc920483a8174c5e49f29b10d4634f65fa213687d483b8eb5de8136",
+    "Landau/FoundationsOfAnalysis/ChapterIV/AdditiveProofObjects.lean": "ba97efa0de2d8f0d147bd2329249659bc98686d327abbf0fda42ca6242c703e5",
     "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean": "cfddf732cae9f22da3fb261489f42e5a4406626f87c984d578d16102d7638b11",
+    "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean": "83aac8edebe90d9ac1c4f21bf7dbb0db621085433b992310a8c22135683e28b1",
     "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean": "6b24c78d912a11bd35916549bd18821de3fc6554b857aab21b7743858dc4ea5f",
     "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean": "48d22d4c486d6666b5a33be13ea229303271a898429795d2acd4eebb2317f9f4",
     "Landau/FoundationsOfAnalysis/ChapterIV/NumberClasses.lean": "cac6a9e2ba0442870c8f19d30ae29b8d707f1b7c0b609b79f3554106bf13dca4",
     "Landau/FoundationsOfAnalysis/ChapterIV/Order.lean": "df224d607d2162998b5a04d7ae6f88412b1537d059392df639a57912f8d61280",
-    "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean": "7f2ebb7d419355bfd677636e75f181aed200d39e3d1334c73a3697a66fd1a914",
+    "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean": "9a4478e9d14569d71f312c4b5db4b1ea03a9844d11be7d0d88cd4df2dbe888c9",
     "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean": "7d890eb505df198aa60fd320a7622f4e4f0f327148401599b264d52638a3eded",
     "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean": "9f11ffb8aaf738bb0ecdef0b12c1f120457631af06d75a657fb6793691de23a9",
     "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean": "5e820385fc6b918637af6ff5fdcbc85a0b6746884814dc138113f09b7cf0d788",
@@ -6020,6 +6156,6 @@
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean": "085ff251f3ea1c92a2f215fd106f247b11a651bf10a23c5d709bb8db84ebfd96",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "6fa2cde6ace390b76197803c03db53e0bac23877a8d57f3973528874b60bde06"
+    "Landau.lean": "dbf103fe039d0e1834f907585ed3ba77cbacfb38f8ca81dbc1a312120135fd95"
   }
 }

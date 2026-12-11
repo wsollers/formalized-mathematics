@@ -163,7 +163,7 @@
     "summary": "Chained equality denotes conjunction of adjacent equalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
       "representation": "Consecutive equalities are a conjunction of adjacent equalities. Lean represents the premises separately or with `And`; `calc` expresses an equality chain. The mathematical transitivity consequences are separately proved in `ChainedEqualityConsequences`."
     }
   },
@@ -216,7 +216,7 @@
     "summary": "Parentheses delimit the argument of successor and later operations.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
       "representation": "Parentheses delimit arguments and subexpressions in Lean syntax. Successor is a function application, with parentheses around compound arguments when needed. The associated mathematical congruence assertion is separately proved as `SuccessorRespectsEquality`."
     }
   },
@@ -269,7 +269,7 @@
     "summary": "Meaning of chained mixed strict and non-strict inequalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
       "representation": "Mixed comparison chains mean the conjunction of their adjacent comparisons. The Lean statements use separate hypotheses or conjunctions. The additional nonadjacent comparisons are proved in `ChainedInequalityConsequences`."
     }
   },
@@ -406,7 +406,7 @@
     "summary": "Operands of fraction addition are summands.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
       "representation": "Summands names the two operands of fraction addition (Definition 13). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -437,7 +437,7 @@
     "summary": "Operands of fraction multiplication are factors.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
       "representation": "Factors names the operands of fraction multiplication (Definition 15). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -723,7 +723,7 @@
     "summary": "The bound index in sums and products may be renamed.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
       "representation": "The bound index of a finite fold may be renamed. Lean functions bind their index explicitly, and alpha-renaming a bound variable does not change the function. This does not assert a permutation theorem; the actual reindexing theorem is Theorem 283."
     }
   },
@@ -831,7 +831,7 @@
     "summary": "Ellipsis notation for finite sums and products.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
       "representation": "The source ellipsis is an informal spelling of the finite sum or product over the specified interval. Lean uses Definitions 69 and 70, including their finite domains and nonempty-interval hypotheses, instead of introducing a parser for ellipses."
     }
   },
@@ -863,7 +863,7 @@
     "summary": "A string of additions is interpreted by left association.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
       "representation": "An unparenthesized string of additions is grouped to the left. The Lean fold recursion explicitly adds each next term to the previous partial sum. Associativity and index independence are mathematical results, already proved separately."
     }
   },
@@ -895,7 +895,7 @@
     "summary": "A string of multiplications is interpreted by repeated multiplication.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
       "representation": "A string of factors is evaluated by repeated multiplication, with grouping supplied by the finite-fold recursion. The source letters in the displayed long product are dummy operands, not new constants."
     }
   },
@@ -927,7 +927,7 @@
     "summary": "Mixed addition and subtraction notation.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27",
       "representation": "Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention."
     }
   },
@@ -2846,7 +2846,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
     }
   },
   {
@@ -3443,7 +3443,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
     }
   },
   {
@@ -3473,7 +3473,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
     }
   },
   {
@@ -3504,7 +3504,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
     }
   },
   {
@@ -3810,7 +3810,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Small Greek letters denote cuts unless otherwise specified. Lean binds these variables with type `Cut`; later changes of domain use their corresponding explicit types.",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
     }
   },
   {
@@ -4018,7 +4018,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "A capital italic letter with an asterisk denotes the cut of positive rational numbers below that rational. Lean uses `definition_37 R : Cut`, so this notation changes the type from `Rational` to `Cut`.",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
     }
   },
   {
@@ -4414,7 +4414,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Small italic letters with asterisks denote integral cuts. Lean uses the IntegralCut subtype and integralCutOfNatural embedding, retaining the distinction from positive integers.",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
     }
   },
   {
@@ -4445,7 +4445,406 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Rational and integer names are transferred to their corresponding cuts. Lean retains the old types for membership in cuts and uses definition_41 explicitly. RationalCutStructuralCorrespondence supplies the bijection and preservation of comparison and arithmetic; Theorem 156 supplies the integral-cut Peano structure.",
-      "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
     }
+  },
+  {
+    "id": "IV.S1.definition.P083L030O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 83,
+      "printed_page": "69",
+      "line_start": 30
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section1.unnumbered_definition_p083_l030_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section1.RealNumberEquality",
+    "dependencies": [
+      "definition-43"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean",
+    "summary": "Equality of real numbers is identity in the newly constructed signed domain."
+  },
+  {
+    "id": "IV.S1.definition.P083L030O02",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 83,
+      "printed_page": "69",
+      "line_start": 30
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section1.unnumbered_definition_p083_l030_o02",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section1.RealNumberInequality",
+    "dependencies": [
+      "definition-43"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean",
+    "summary": "Inequality of real numbers is the negation of identity."
+  },
+  {
+    "id": "IV.S1.convention.P083L029O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 83,
+      "printed_page": "69",
+      "line_start": 29
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [
+      "definition-43"
+    ],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "Capital Greek letters denote real numbers unless otherwise specified. Lean binds these variables with type RealNumber; small Greek letters continue to denote positive cuts when used as magnitudes.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "Capital Greek letters denote real numbers unless otherwise specified. Lean binds these variables with type RealNumber; small Greek letters continue to denote positive cuts when used as magnitudes.",
+      "sha256": "1dc80aacba9f0f4966192be4d6ab0033ddf58f593c259776fba8e67a51917b27"
+    }
+  },
+  {
+    "id": "IV.S3.supporting-result.P090L041O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 90,
+      "printed_page": "76",
+      "line_start": 41
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p090_l041_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.RealNegationAgreesWithNegativeCopy",
+    "dependencies": [
+      "definition-43",
+      "definition-53"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditiveProofObjects.lean",
+    "summary": "Extended negation agrees with the negative-copy constructor on positive numbers."
+  },
+  {
+    "id": "IV.S3.supporting-result.P092L027O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 92,
+      "printed_page": "78",
+      "line_start": 27
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p092_l027_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.RealNegationIsSurjective",
+    "dependencies": [
+      "theorem-177"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditiveProofObjects.lean",
+    "summary": "Every real number occurs as the negative of a real number."
+  },
+  {
+    "id": "IV.S3.supporting-result.P093L058O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 93,
+      "printed_page": "79",
+      "line_start": 58
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p093_l058_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.PositiveFourSummandRearrangement",
+    "dependencies": [
+      "theorem-130",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_add_left_comm"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditiveProofObjects.lean",
+    "summary": "Rearrangement of four positive summands used in the first case of Theorem 185."
+  },
+  {
+    "id": "IV.S5.definition.P103L023O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 103,
+      "printed_page": "89",
+      "line_start": 23
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p103_l023_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindClosedFirstClass",
+    "dependencies": [
+      "definition-48"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
+    "summary": "The first division in the preliminary remark, including the boundary in its first class."
+  },
+  {
+    "id": "IV.S5.definition.P103L024O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 103,
+      "printed_page": "89",
+      "line_start": 24
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p103_l024_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindOpenFirstClass",
+    "dependencies": [
+      "definition-46"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
+    "summary": "The second division in the preliminary remark, placing the boundary in its second class."
+  },
+  {
+    "id": "IV.S5.definition.P103L048O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 103,
+      "printed_page": "89",
+      "line_start": 48
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p103_l048_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindConstructionLowerClass",
+    "dependencies": [
+      "definition-41",
+      "definition-19"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
+    "summary": "Positive rational first-class members with any greatest member removed."
+  },
+  {
+    "id": "IV.S5.definition.P103L052O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 103,
+      "printed_page": "89",
+      "line_start": 52
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p103_l052_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindConstructionUpperClass",
+    "dependencies": [
+      "IV.S5.definition.P103L048O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
+    "summary": "All remaining positive rational numbers form the upper class."
+  },
+  {
+    "id": "IV.S5.definition.P104L031O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 104,
+      "printed_page": "90",
+      "line_start": 31
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p104_l031_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ConstructedPositiveDedekindBoundary",
+    "dependencies": [
+      "IV.S5.definition.P103L048O01",
+      "IV.S5.supporting-result.P103L048O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
+    "summary": "The positive real obtained from the literal rational lower class."
+  },
+  {
+    "id": "IV.S5.supporting-result.P104L032O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 104,
+      "printed_page": "90",
+      "line_start": 32
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_supporting_result_p104_l032_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ConstructedPositiveRealIsDedekindBoundary",
+    "dependencies": [
+      "IV.S5.definition.P104L031O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.positive_partition_boundary"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
+    "summary": "The literal constructed positive real satisfies both boundary conditions."
+  },
+  {
+    "id": "IV.S5.definition.P105L018O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 105,
+      "printed_page": "91",
+      "line_start": 18
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p105_l018_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ReflectedDedekindFirstClass",
+    "dependencies": [
+      "definition-53"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
+    "summary": "The first class of the reflected division consists of numbers whose negatives were in the original second class; its complement is the new second class."
+  },
+  {
+    "id": "IV.S5.supporting-result.P105L024O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 105,
+      "printed_page": "91",
+      "line_start": 24
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_supporting_result_p105_l024_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ReflectedClassesFormDedekindPartition",
+    "dependencies": [
+      "IV.S5.definition.P105L018O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.reflected_real_partition"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
+    "summary": "The reflected classes are nonempty and strictly separated."
+  },
+  {
+    "id": "IV.S5.definition.P105L048O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 105,
+      "printed_page": "91",
+      "line_start": 48
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_definition_p105_l048_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ReflectedDedekindBoundary",
+    "dependencies": [
+      "definition-53"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
+    "summary": "The original boundary candidate is the negative of the reflected boundary."
+  },
+  {
+    "id": "IV.S5.supporting-result.P105L055O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 105,
+      "printed_page": "91",
+      "line_start": 55
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_supporting_result_p105_l055_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.ReflectionTransfersDedekindBoundary",
+    "dependencies": [
+      "IV.S5.definition.P105L048O01",
+      "IV.S5.definition.P105L018O01",
+      "theorem-177",
+      "theorem-183"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/DedekindProofObjects.lean",
+    "summary": "Negating a reflected boundary gives a boundary of the original division."
   }
 ]

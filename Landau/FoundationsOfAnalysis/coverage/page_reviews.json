@@ -1008,5 +1008,314 @@
       "theorem-162"
     ],
     "coverage_notes": "Theorem 162 conclusion reviewed. The named positive difference t=y-u has its own definition. The displayed algebra derives a smaller denominator under the contradiction assumption; it is part of Theorem 162, whose Lean proof instead uses positive-denominator parity descent. No additional numbered heading is present: the running header refers to the next page."
+  },
+  {
+    "pdf_page": 83,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "e11b88233114cd1487ed089f256f81ec2c87624faa924919dfad961157ccc8eb",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S1.convention.P083L029O01",
+      "IV.S1.definition.P083L030O01",
+      "IV.S1.definition.P083L030O02",
+      "IV.S1.supporting-result.P083L031O01",
+      "definition-43",
+      "theorem-163",
+      "theorem-164",
+      "theorem-165"
+    ],
+    "coverage_notes": "Definition 43 and Theorems 163-165 reviewed. The positive, zero and negative constructors implement the disjoint domains; sign predicates are linked components. Explicit equality/inequality definitions and capital-Greek convention are separately inventoried."
+  },
+  {
+    "pdf_page": 84,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "e814bab09ec0746ee730d1b675ada645350efe982a218e6fa9349ca0cf0ed42e",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S2.supporting-result.P084L046O01",
+      "definition-44",
+      "definition-45",
+      "definition-46",
+      "theorem-166",
+      "theorem-167"
+    ],
+    "coverage_notes": "Definitions 44-46 and Theorems 166-167 reviewed. Absolute value and signed comparison retain the old positive cases. The unnumbered agreement of less-than with cut order is already proved. Verbal readings of the comparison symbols belong to the numbered definitions. Theorem 167 continues on PDF 85."
+  },
+  {
+    "pdf_page": 85,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "458bbe93892e4f8735bc1a5ff6adf072b903b36edd53e55ac32fbd625bc84e3e",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-47",
+      "definition-48",
+      "theorem-167",
+      "theorem-168"
+    ],
+    "coverage_notes": "Theorem 167 continuation, Definitions 47-48 and Theorem 168 reviewed. The sign cases are parts of the trichotomy proof, with no additional defined objects. The definitions include their verbal readings."
+  },
+  {
+    "pdf_page": 86,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "1063f7150a2743e886c0fbfdcbe63ba2fcc90aaae55dc3bcca2222ec45e4e65b",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-169",
+      "theorem-170",
+      "theorem-171"
+    ],
+    "coverage_notes": "Theorems 169-171 reviewed. Positivity and negativity are identified with strict comparison to zero. The transitivity proof is a sign case split and continues on PDF 87; no additional named construction is introduced."
+  },
+  {
+    "pdf_page": 87,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "8eacc9f0cb2d60abebf262a81384a241e961644a43495ce7c795fd3247a1fea1",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S2.supporting-result.P087L053O01",
+      "definition-49",
+      "definition-50",
+      "definition-51",
+      "theorem-171",
+      "theorem-172",
+      "theorem-173"
+    ],
+    "coverage_notes": "Theorem 171 conclusion, Theorems 172-173 and Definitions 49-51 reviewed. The parenthetical irrational-translate assertion is separately proved for both signs. Rational, irrational and integral classifications include the inherited positive cases. The intervening descriptions restate these numbered classifications."
+  },
+  {
+    "pdf_page": 88,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "b5311d227999b72cf87de03c09e47e8f94de7f369c841ea88e9bec39cd58c5bf",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-51",
+      "theorem-174"
+    ],
+    "coverage_notes": "Theorem 174 and the conclusion of Definition 51 reviewed. Zero and negative integers are explicitly included. No further unnumbered definition or supporting assertion occurs on this page."
+  },
+  {
+    "pdf_page": 89,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "d365e39783606d720e193a43c0de4334aa8a38e2647c846adc0c137b55ae3016",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S3.supporting-result.P089L033O01",
+      "IV.S3.supporting-result.P089L041O01",
+      "definition-52",
+      "theorem-175"
+    ],
+    "coverage_notes": "Definition 52 and Theorem 175 reviewed. Positive addition agreement and overlapping zero cases are separately proved. The references to earlier branches describe the numbered piecewise operation; no new object is introduced."
+  },
+  {
+    "pdf_page": 90,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "457cbfca21599a49baa1203a6306023b779de4d4c7ba325b876ec29f602fec7f",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S3.supporting-result.P090L041O01",
+      "definition-53",
+      "theorem-175",
+      "theorem-176",
+      "theorem-177",
+      "theorem-178",
+      "theorem-179",
+      "theorem-180"
+    ],
+    "coverage_notes": "Theorem 175 conclusion, Definition 53 and Theorems 176-180 reviewed. Agreement of extended negation with the earlier negative-copy constructor is separately recorded. Theorem 180 continues on PDF 91."
+  },
+  {
+    "pdf_page": 91,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "6eb624bee4937bafe8b70821115bacd1c56947af5ff90c04d234b625d6457417",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-180"
+    ],
+    "coverage_notes": "Theorem 180 continuation reviewed. The proof reduces by symmetry and splits by signs and magnitude comparisons; no auxiliary definition or separately stated general identity is introduced."
+  },
+  {
+    "pdf_page": 92,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "2f5fa0f37b9332d22145139599db21e8f41390c3b3659e9a0cbe109061ec233f",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S3.supporting-result.P092L009O01",
+      "IV.S3.supporting-result.P092L027O01",
+      "definition-54",
+      "theorem-181",
+      "theorem-182",
+      "theorem-183"
+    ],
+    "coverage_notes": "Definition 54 and Theorems 181-183 reviewed. Positive subtraction agreement is already a separate proved record. Surjectivity of negation, used to substitute an arbitrary negated variable, is now separately proved. Theorem 183 continues on PDF 93."
+  },
+  {
+    "pdf_page": 93,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "1e592f6fbf757e6f1d2ff10d7dc63e22af78e01a78c86b8d80fb8be0e2d9eb6d",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S3.supporting-result.P093L058O01",
+      "theorem-183",
+      "theorem-184",
+      "theorem-185"
+    ],
+    "coverage_notes": "Theorem 183 conclusion and Theorems 184-185 reviewed. The positive-difference representations in Theorem 184 are bound witnesses. The general four-positive-summand rearrangement in Theorem 185 is separately proved."
+  },
+  {
+    "pdf_page": 94,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "dbd85fbd1188750d098a54b509f3737cf43a2d35a8bf90211e02e643887d8857",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-185"
+    ],
+    "coverage_notes": "Theorem 185 continuation reviewed, including both-negative and mixed-sign cases. All displayed expressions concern the variables of the numbered theorem; no new class or function is defined."
+  },
+  {
+    "pdf_page": 95,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "9c776b3d4e89b748ed55b603a9752d87545aa1f04ee5b1e5a1852864572dd7d3",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-185",
+      "theorem-186",
+      "theorem-187"
+    ],
+    "coverage_notes": "Theorem 185 conclusion and Theorems 186-187 reviewed. Positive-difference witnesses in the associativity proof come from Theorem 184. Theorem 187 continues on PDF 96."
+  },
+  {
+    "pdf_page": 96,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "25e77b4e7e8f93da0ba7d8ddff8f93344b8066f409a39f9e15a8bd507aadf929",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-187",
+      "theorem-188",
+      "theorem-189"
+    ],
+    "coverage_notes": "Theorem 187 conclusion and Theorems 188-189 reviewed. The subtraction witness is the existing Definition 54. The cancellation calculation is part of the numbered comparison-preservation proof."
+  },
+  {
+    "pdf_page": 97,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "a43b4ceb437eda4f035642b9a37b6a8a48b801c5ae218726da0e4ba3f356804e",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-190",
+      "theorem-191"
+    ],
+    "coverage_notes": "Theorems 190-191 reviewed. Their strict/non-strict hypotheses and conclusions match the signed real domain. No additional unnumbered definition or supporting assertion occurs."
+  },
+  {
+    "pdf_page": 98,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "3b275943b45601363c4c0bc3097ab42fb6c9d35638094c8cdfc3827b40df3664",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S4.supporting-result.P098L019O01",
+      "definition-55",
+      "theorem-192",
+      "theorem-193",
+      "theorem-194",
+      "theorem-195",
+      "theorem-196"
+    ],
+    "coverage_notes": "Definition 55 and Theorems 192-196 reviewed. Positive multiplication agreement is separately proved; verbal product notation is included in Definition 55. The zero and sign cases introduce no auxiliary objects."
+  },
+  {
+    "pdf_page": 99,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "0a907844a193e9e0c9b2f9b19dc69b15ef3e8b7694a257ef1b6879e01073897b",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-196",
+      "theorem-197",
+      "theorem-198",
+      "theorem-199",
+      "theorem-200"
+    ],
+    "coverage_notes": "Theorems 196-200 reviewed. The sign and magnitude arguments are part of the numbered proofs. Theorem 200 concerns positive factors but allows either order or equality of the subtracted magnitudes, as in Lean; it continues on PDF 100."
+  },
+  {
+    "pdf_page": 100,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "48fa8078bd312ab170311f836243aad208903e76b6ddcfddd49a3a357691c8fc",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-200",
+      "theorem-201",
+      "theorem-202",
+      "theorem-203"
+    ],
+    "coverage_notes": "Theorem 200 conclusion and Theorems 201-203 reviewed. Positive-difference witnesses in the distributivity proof are bound witnesses supplied by Theorem 184. Theorem 203 continues on PDF 101."
+  },
+  {
+    "pdf_page": 101,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "5fb9d87ef65f98eb7d810d6e259554683a4688565e08876a771fb6446b0b174f",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-203",
+      "theorem-204"
+    ],
+    "coverage_notes": "Theorem 203 conclusion and Theorem 204 reviewed. Division requires a nonzero divisor. The reciprocal product is an existence witness for the same quotient subsequently named by Definition 56, whose solution specification is registered as a component; no distinct auxiliary function is named."
+  },
+  {
+    "pdf_page": 102,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "4f545d658c14105cc00a47cbd908d6fafe08e42093e085f3a922231979ae7c9e",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S4.supporting-result.P102L025O01",
+      "definition-56",
+      "theorem-204"
+    ],
+    "coverage_notes": "Theorem 204 conclusion and Definition 56 reviewed. The negative-divisor witness and positive-quotient agreement preserve the nonzero divisor domain. The latter agreement is already a separate supporting result."
+  },
+  {
+    "pdf_page": 103,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "2644c9d846ec14a815805ce8b887f38239893929f22d15129e08d6cd3133c246",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S5.definition.P103L023O01",
+      "IV.S5.definition.P103L024O01",
+      "IV.S5.definition.P103L048O01",
+      "IV.S5.definition.P103L052O01",
+      "IV.S5.supporting-result.P103L018O01",
+      "IV.S5.supporting-result.P103L021O01",
+      "IV.S5.supporting-result.P103L048O01",
+      "theorem-205"
+    ],
+    "coverage_notes": "Theorem 205, its equivalent class bounds, and preliminary remark reviewed. Both preliminary first-class predicates are explicitly defined, with complementary second classes. The rational lower class removing a greatest member and its complementary upper class have separate definitions. The midpoint is a bound uniqueness witness; the existing proof uses an equivalent density witness."
+  },
+  {
+    "pdf_page": 104,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "04c1caa572d2ba9c36153eb5ba44f88ec46d0b89cd2391768f3a4fc9e078d52d",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S5.definition.P103L048O01",
+      "IV.S5.definition.P103L052O01",
+      "IV.S5.definition.P104L031O01",
+      "IV.S5.supporting-result.P103L048O01",
+      "IV.S5.supporting-result.P104L032O01",
+      "theorem-205"
+    ],
+    "coverage_notes": "Theorem 205 positive-boundary construction reviewed. Its lower-class cut assertion is already proved; the literal constructed real and its boundary property are now separate records connected to the union implementation by a proved equivalence. Rational density choices are bound witnesses."
+  },
+  {
+    "pdf_page": 105,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "f85b3e649053b438390bd3d1d3b37f7b7fb892f3c060c12e14fee548fd913b5f",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "IV.S5.definition.P105L018O01",
+      "IV.S5.definition.P105L048O01",
+      "IV.S5.supporting-result.P105L024O01",
+      "IV.S5.supporting-result.P105L055O01",
+      "theorem-205"
+    ],
+    "coverage_notes": "Theorem 205 conclusion reviewed. Zero is the boundary in the two middle cases. The reflected partition, its validity, the negated boundary candidate, and transfer of both boundary conditions have separate records. This concludes Chapter IV."
   }
 ]

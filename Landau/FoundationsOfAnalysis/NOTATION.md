@@ -111,3 +111,9 @@ Small italic letters with asterisks denote integral cuts. Lean uses the Integral
 SRC-000372, printed p. 63, PDF 77, Librarian line 50.
 
 Rational and integer names are transferred to their corresponding cuts. Lean retains the old types for membership in cuts and uses definition_41 explicitly. RationalCutStructuralCorrespondence supplies the bijection and preservation of comparison and arithmetic; Theorem 156 supplies the integral-cut Peano structure.
+
+## IV.S1.convention.P083L029O01
+
+SRC-000372, printed p. 69, PDF 83, Librarian line 29.
+
+Capital Greek letters denote real numbers unless otherwise specified. Lean binds these variables with type RealNumber; small Greek letters continue to denote positive cuts when used as magnitudes.

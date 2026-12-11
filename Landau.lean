@@ -5,3 +5,5 @@ import Landau.FoundationsOfAnalysis.ChapterIII.AdditiveProofObjects
 import Landau.FoundationsOfAnalysis.ChapterIII.MultiplicativeProofObjects
 import Landau.FoundationsOfAnalysis.ChapterIII.IdentificationProofObjects
 import Landau.FoundationsOfAnalysis.ChapterIII.SquareRootProofObjects
+import Landau.FoundationsOfAnalysis.ChapterIV.AdditiveProofObjects
+import Landau.FoundationsOfAnalysis.ChapterIV.DedekindProofObjects
