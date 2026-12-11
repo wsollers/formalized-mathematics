@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 486,
-  "checked_constants_including_aliases": 972,
+  "checked_declarations": 490,
+  "checked_constants_including_aliases": 980,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -1970,6 +1970,46 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ThreeMetricTransforms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.SquaredMetricCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.CombiningMetrics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.RealIsometriesFixingPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -3793,9 +3833,12 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean": "e2c2854f9902f87e03933434020249596f027a3f7378d6d5f07a659eab07f492",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean": "1c018e3c6b7e6f4f53c3984faf1f6d505dc1edb22337dadc823fe4bc88ea7c9d",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean": "2e31ba053aae3142e73e49c586d4993e7f50fb5dcc128116089dfba118307d6e",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Combinations.lean": "fb67b75ac10ace84f1f544d92ae8145cf6ad84bbd2c6b5d21790ad4a2c2a98dc",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean": "78a3dd3eb8d53bd769803734d09630571b47377c07b7c1f03269a2e38051ddec",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Exercises.lean": "573203e409ddb13a5c8d44ac137a8ebf314bfab769fa8cea64c207439e2cc01d",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "ca69cda563b274135be219cd70fbe00a75fb75bc5446f3db9f51169d855592f0",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/RealIsometries.lean": "4a8fde0438e38e22f6646bc349bb17e6bf653fd1b73a3b8664ae020b49144b9a",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Transforms.lean": "41e32d896fa15ef0cb0552adac14bdf31aca7a1802d369ee1c18df0b28ffdc1a",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "49171cbc1c95b409785b05adca90602db0fdb623dfc23213d2af065e1ec50e6c",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

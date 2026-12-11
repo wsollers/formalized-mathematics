@@ -31,3 +31,6 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section3_3.Exercises
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_4.Continuum
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Definitions
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Exercises
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Transforms
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Combinations
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.RealIsometries

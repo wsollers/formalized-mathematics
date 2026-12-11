@@ -52,7 +52,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 3.2 | 32 | 32 | 18 | 14 | 0 |
 | 3.3 | 27 | 27 | 9 | 18 | 0 |
 | 3.4 | 12 | 12 | 4 | 8 | 0 |
-| 4.1 | 39 | 27 | 12 | 15 | 12 |
+| 4.1 | 39 | 31 | 12 | 19 | 8 |
 | 4.2 | 25 | 0 | 0 | 0 | 25 |
 | 4.3 | 40 | 0 | 0 | 0 | 40 |
 | 4.4 | 25 | 0 | 0 | 0 | 25 |
@@ -139,3 +139,5 @@ Section 3.3 is complete: both numbered lemmas, all choice formulations and suppo
 Section 3.3 was committed as `cf59977`. Section 3.4 completes Chapter 3: twelve items, including all five starred exercises, are verified. CH and GCH are propositions with an explicit type argument fixing their universe. The GCH exercises use explicit hypotheses; the historical consistency and independence survey is recorded as external context in the page audit. No exercises are deferred. The build and checker verified 458 source items and one supporting theorem (918 declarations and aliases).
 
 Chapter 3 was completed in `0252b8f`. Section 4.1 is fully audited (39 items); its definitions, Theorem 26, remaining claims, all introductory examples, and Exercises 1–8 are verified. The concave-transform argument derives subadditivity and constructs an ordinary Mathlib metric. Exercises 9–20 remain in progress. The build and checker verified 485 source items and one supporting theorem (972 declarations and aliases).
+
+Section 4.1’s first increment was committed as `a944442`. Exercises 9–12 are now verified: three metric transforms; the squared-distance counterexample; metric sums and maxima with a three-point minimum counterexample; and the exact two real-line isometries fixing a point. The build and checker verified 489 source items and one supporting theorem (980 declarations and aliases).
