@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 805,
-  "checked_constants_including_aliases": 1610,
+  "checked_declarations": 808,
+  "checked_constants_including_aliases": 1616,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -4018,6 +4018,16 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.circleArcMetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.CircleArcMetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -6510,6 +6520,26 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.continuousIntegralNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.ContinuousIntegralNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.continuousSquareIntegralNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.ContinuousSquareIntegralNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.boundedFunctionNorm": [
       "propext",
       "Classical.choice",
@@ -6805,6 +6835,8 @@
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/BoundedFunctions.lean": "84cd3a86682d2352d1c04878aae874c7035655bc577d56986eab2652365e0760",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/CircleMetric.lean": "f1a125a05b5ad264f8c3a4b9fed279d858d9365da2459f3eb0d8ad263f2eec1c",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/IntegralNorms.lean": "1fbd1c25ed5478eb6e9e19a0b46f224bfc60d744458435990dea1dcae11568b2",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/LpExamples.lean": "c7dc817b952dc0e0702952e82fed976f03a66e1dc939cd6334daa62d0cdd37ac",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/NormedGroups.lean": "bfbe8d98c8b4a7a3728d1e9a5e4fbb7abe9b570b372e55e6a87f5ea2e969ce38",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -6927,7 +6959,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExamples.lean": "356af336b7dd9e00edddb8be7ada387111cf746281aee953d78ad8ffee613393",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExercises.lean": "2f2786e2b49c6f40f0a8ced822c578c05eb674b2753605ac72973734bd4f6260",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/MazurGame.lean": "7dfc18184dd531819c1aa07c893af02a8bf157cc90d56e1322a39a4e14e46094",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "2f210c5d32f93874be9024d4e5b9eec5ceee2a08f48d903c50fa912a6a54a35f",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "9574d7d6682467212e999822f04d11bce8c809422bfe54e9c241e2fa83b2eb8f",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

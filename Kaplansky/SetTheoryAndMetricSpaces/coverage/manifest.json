@@ -10982,9 +10982,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.circleArcMetric",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.CircleArcMetric",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/CircleMetric.lean",
       "summary": "Example 13: the circle with shortest-arc distance is Mathlib AddCircle of period 2*pi; its distance for angles 0<=theta<=phi<2*pi is phi-theta if that is <=pi, and 2*pi-(phi-theta) otherwise.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -18978,8 +18978,8 @@
         "printed_page": "120",
         "line_start": 12
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/IntegralNorms.lean",
       "source_review": "image-reviewed",
       "summary": "Example 9(b): continuous real functions on the closed unit interval acquire a normed additive group structure with norm equal to the integral of the absolute value, using Mathlib Lp and its injective continuous-function inclusion.",
       "dependencies": [],
@@ -19000,8 +19000,8 @@
         "printed_page": "120",
         "line_start": 13
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/IntegralNorms.lean",
       "source_review": "image-reviewed",
       "summary": "Example 9(c): continuous real functions on the closed unit interval acquire the L2 norm sqrt(integral of square), using Mathlib Lp.",
       "dependencies": [],

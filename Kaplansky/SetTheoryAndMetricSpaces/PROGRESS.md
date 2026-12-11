@@ -62,15 +62,15 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 6.1 | 17 | 17 | 6 | 11 | 0 |
 | 6.2 | 16 | 16 | 4 | 12 | 0 |
 | 6.3 | 25 | 25 | 6 | 19 | 0 |
-| A1 | 27 | 21 | 6 | 15 | 6 |
+| A1 | 27 | 24 | 6 | 18 | 3 |
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
 Numbered theorems verified: **79/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 804 source
-declarations, one supporting theorem, and their 805 direct aliases pass the
-transitive axiom audit (1610 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 807 source
+declarations, one supporting theorem, and their 808 direct aliases pass the
+transitive axiom audit (1616 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -181,3 +181,5 @@ Section 6.3 core was committed as `92bf3d0`. Seven further items are verified: t
 Section 6.3 examples were committed as `07c3e6f`. All 25 items are now verified, including all nine numbered exercises and starred Exercise 9. The infinite isolated-point result uses Baire density of singleton interiors, and the irrational-set argument retains the real closed-set convention. Chapter 6 is complete, with no new deferrals. The build and checker verified 783 source items plus one supporting theorem (1568 declarations and aliases). Appendix 1 PDF images 131–135 have been reviewed.
 
 Chapter 6 was completed in `765011a`. Appendix 1 is fully audited (27 items); 21 normed-group, finite-dimensional, sequence-space and bounded-function items are verified. The sequence Hilbert space is proved complete, separable and infinite-dimensional, and the infinite inner product includes absolute summability. The audit preserves the base-2 prime-adic normalization and the shortest-arc circle metric. Six Appendix 1 examples and the earlier completion discussion remain in progress. The build and checker verified 804 source items plus one supporting theorem (1610 declarations and aliases).
+
+Appendix 1 normed-group and sequence-space results were committed as `b3f7e28`. Three further examples are verified: the integral absolute-value and square-integral norms on continuous functions, preserving pointwise addition, and the exact shortest-arc distance formula. Positivity of Lebesgue measure on nonempty relatively open subsets of the unit interval establishes injectivity into Lp. The build and checker verified 807 source items plus one supporting theorem (1616 declarations and aliases). The prime-adic examples, antipodal quotient, and completion discussion remain in progress.

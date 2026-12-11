@@ -105,3 +105,5 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CategoryExercises
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.NormedGroups
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.LpExamples
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.BoundedFunctions
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.IntegralNorms
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.CircleMetric
