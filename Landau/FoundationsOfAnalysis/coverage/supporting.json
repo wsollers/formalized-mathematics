@@ -2340,5 +2340,84 @@
       "definition-64",
       "theorem-229"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_add_left_comm",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_add_left_comm",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Reorder nested complex sums using associativity and commutativity.",
+    "dependencies": [
+      "definition-57",
+      "definition-60",
+      "theorem-209",
+      "theorem-211"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove a product of two nonzero complex numbers is nonzero.",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "theorem-221"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_quotient_ne_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_quotient_ne_zero",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove a quotient is nonzero when its numerator and denominator are nonzero.",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-64",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_zero"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_comm",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_comm",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Reorder nested complex products using associativity and commutativity.",
+    "dependencies": [
+      "definition-57",
+      "definition-63",
+      "theorem-220",
+      "theorem-226"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_mul_quotient",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_product_mul_quotient",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Cancel the divisor in a product of a quotient with two factors.",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "definition-64",
+      "theorem-220",
+      "theorem-226",
+      "theorem-240"
+    ]
   }
 ]

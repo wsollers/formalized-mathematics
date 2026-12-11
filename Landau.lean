@@ -1,1 +1,1 @@
-import Landau.FoundationsOfAnalysis.ChapterV.Division
+import Landau.FoundationsOfAnalysis.ChapterV.QuotientLaws

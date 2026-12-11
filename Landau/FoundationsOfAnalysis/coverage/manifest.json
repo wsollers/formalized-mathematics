@@ -7766,11 +7766,18 @@
         "line_start": 7
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_230",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSubtractThenAddCancels",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-61",
+        "theorem-209",
+        "theorem-212"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "summary": "Subtracting and then adding the same complex number recovers the input."
     },
     {
       "id": "theorem-231",
@@ -7786,11 +7793,18 @@
         "line_start": 12
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_231",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAddThenSubtractCancels",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-61",
+        "theorem-209",
+        "theorem-212"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "summary": "Adding and then subtracting the same complex number recovers the input."
     },
     {
       "id": "theorem-232",
@@ -7806,11 +7820,17 @@
         "line_start": 20
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_232",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSubtractingDifferenceRecoversSubtrahend",
+      "dependencies": [
+        "definition-57",
+        "definition-61",
+        "theorem-212",
+        "theorem-230"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "summary": "Subtracting a complex difference from its minuend recovers the subtrahend."
     },
     {
       "id": "theorem-233",
@@ -7826,11 +7846,19 @@
         "line_start": 28
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_233",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSuccessiveSubtractionsCombine",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-61",
+        "theorem-211",
+        "theorem-217",
+        "theorem-218"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "summary": "Successive complex subtractions combine into subtraction of a sum."
     },
     {
       "id": "theorem-234",
@@ -7846,11 +7874,18 @@
         "line_start": 33
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_234",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSumMinusThirdReassociates",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-61",
+        "theorem-211",
+        "theorem-218"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "summary": "Subtraction from a complex sum reassociates to the second summand."
     },
     {
       "id": "theorem-235",
@@ -7866,11 +7901,20 @@
         "line_start": 37
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_235",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexAddingToDifferenceReassociates",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-61",
+        "theorem-211",
+        "theorem-215",
+        "theorem-217",
+        "theorem-218"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "summary": "Adding to a complex difference is subtraction of a difference."
     },
     {
       "id": "theorem-236",
@@ -7886,11 +7930,17 @@
         "line_start": 42
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_236",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexDifferenceCancelsCommonSummand",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-61",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifference_add_cancel"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "summary": "A common summand cancels from a complex difference."
     },
     {
       "id": "theorem-237",
@@ -7906,11 +7956,20 @@
         "line_start": 45
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_237",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSumOfDifferences",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-61",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_add_left_comm",
+        "theorem-211",
+        "theorem-217",
+        "theorem-218"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "summary": "The sum of two complex differences is the difference of their respective sums."
     },
     {
       "id": "theorem-238",
@@ -7926,11 +7985,22 @@
         "line_start": 51
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_238",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexDifferenceOfDifferences",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-61",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_add_left_comm",
+        "theorem-209",
+        "theorem-211",
+        "theorem-215",
+        "theorem-217",
+        "theorem-218"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "summary": "The difference of two complex differences is the difference of their cross sums."
     },
     {
       "id": "theorem-239",
@@ -7946,11 +8016,18 @@
         "line_start": 57
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_239",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexEqualDifferencesHaveEqualCrossSums",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-61",
+        "theorem-213",
+        "theorem-238"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "summary": "Two complex differences are equal exactly when the corresponding cross sums are equal."
     },
     {
       "id": "theorem-240",
@@ -7966,11 +8043,19 @@
         "line_start": 7
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_240",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexDivideThenMultiplyCancels",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "theorem-220"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Dividing and then multiplying by a nonzero complex number recovers the input."
     },
     {
       "id": "theorem-241",
@@ -7986,11 +8071,19 @@
         "line_start": 26
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_241",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplyThenDivideCancels",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "theorem-220"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Multiplying and then dividing by a nonzero complex number recovers the input."
     },
     {
       "id": "theorem-242",
@@ -8006,11 +8099,19 @@
         "line_start": 39
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_242",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexDividingByQuotientRecoversDivisor",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_quotient_ne_zero",
+        "theorem-240"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Dividing a nonzero complex number by its quotient recovers the original nonzero divisor."
     },
     {
       "id": "theorem-243",
@@ -8026,11 +8127,20 @@
         "line_start": 53
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_243",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSuccessiveDivisionsCombine",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+        "theorem-226"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Successive divisions by nonzero complex numbers combine into division by their product."
     },
     {
       "id": "theorem-244",
@@ -8046,11 +8156,19 @@
         "line_start": 78
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_244",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductDividedByThirdReassociates",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_comm"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Division of a product by a nonzero complex number reassociates to the second factor."
     },
     {
       "id": "theorem-245",
@@ -8066,11 +8184,21 @@
         "line_start": 6
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_245",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexMultiplyingQuotientReassociates",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_comm",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_quotient_ne_zero",
+        "theorem-240"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Multiplying a complex quotient equals division by a quotient, with the original two divisors nonzero."
     },
     {
       "id": "theorem-246",
@@ -8086,11 +8214,20 @@
         "line_start": 18
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_246",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexQuotientCancelsCommonFactor",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_mul_quotient",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "A common nonzero factor cancels from a complex quotient."
     },
     {
       "id": "theorem-247",
@@ -8106,11 +8243,21 @@
         "line_start": 32
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_247",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexProductOfQuotients",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_comm",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+        "theorem-226"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "A product of complex quotients is the quotient of the corresponding products."
     },
     {
       "id": "theorem-248",
@@ -8126,11 +8273,25 @@
         "line_start": 53
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_248",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexQuotientOfQuotients",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_comm",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_quotient_ne_zero",
+        "theorem-220",
+        "theorem-226",
+        "theorem-246",
+        "theorem-247"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "A quotient of complex quotients is the quotient of the cross products, with all three required divisors nonzero."
     },
     {
       "id": "theorem-249",
@@ -8146,11 +8307,18 @@
         "line_start": 71
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_249",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexZeroDividedByNonzeroIsZero",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_zero"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Zero divided by a nonzero complex number is zero."
     },
     {
       "id": "theorem-250",
@@ -8166,11 +8334,19 @@
         "line_start": 16
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_250",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSelfQuotientIsOne",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-59",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "theorem-222"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "A nonzero complex number divided by itself is one."
     },
     {
       "id": "theorem-251",
@@ -8186,11 +8362,20 @@
         "line_start": 29
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_251",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexQuotientIsOneExactlyWhenEqual",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-59",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "theorem-222",
+        "theorem-250"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "A complex quotient with nonzero denominator is one exactly when numerator and denominator are equal."
     },
     {
       "id": "theorem-252",
@@ -8206,11 +8391,22 @@
         "line_start": 76
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_252",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexEqualQuotientsHaveEqualCrossProducts",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_cancel",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_mul_quotient",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+        "theorem-226"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Two complex quotients with nonzero denominators are equal exactly when their cross products are equal."
     },
     {
       "id": "theorem-253",
@@ -8226,11 +8422,19 @@
         "line_start": 5
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_253",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSumOfQuotientsWithCommonDenominator",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-60",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "theorem-227"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Complex quotients with a common nonzero denominator add by adding numerators."
     },
     {
       "id": "theorem-254",
@@ -8246,11 +8450,23 @@
         "line_start": 27
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_254",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexSumOfQuotients",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-60",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_mul_quotient",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+        "theorem-226",
+        "theorem-227"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Two complex quotients add by the common-denominator cross-product formula."
     },
     {
       "id": "theorem-255",
@@ -8266,11 +8482,19 @@
         "line_start": 41
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_255",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexDifferenceOfQuotientsWithCommonDenominator",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-61",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "theorem-228"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Complex quotients with a common nonzero denominator subtract by subtracting numerators."
     },
     {
       "id": "theorem-256",
@@ -8286,11 +8510,23 @@
         "line_start": 53
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_256",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexDifferenceOfQuotients",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-61",
+        "definition-63",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_mul_quotient",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+        "theorem-226",
+        "theorem-228"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "summary": "Two complex quotients subtract by the common-denominator cross-product formula."
     },
     {
       "id": "definition-65",
@@ -13709,6 +13945,85 @@
         "definition-63",
         "definition-64",
         "theorem-229"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_add_left_comm",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_add_left_comm",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Reorder nested complex sums using associativity and commutativity.",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "theorem-209",
+        "theorem-211"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove a product of two nonzero complex numbers is nonzero.",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "theorem-221"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_quotient_ne_zero",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_quotient_ne_zero",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove a quotient is nonzero when its numerator and denominator are nonzero.",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-64",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_zero"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_comm",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_comm",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Reorder nested complex products using associativity and commutativity.",
+      "dependencies": [
+        "definition-57",
+        "definition-63",
+        "theorem-220",
+        "theorem-226"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_mul_quotient",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_product_mul_quotient",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Cancel the divisor in a product of a quotient with two factors.",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-63",
+        "definition-64",
+        "theorem-220",
+        "theorem-226",
+        "theorem-240"
       ]
     }
   ],

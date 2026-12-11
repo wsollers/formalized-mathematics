@@ -279,3 +279,8 @@ H2 divided by D, where D is the sum of their squares. Nonvanishing of D is prove
 from the nonzero complex input; both inverse coordinates are checked by real
 cancellation. Definition 64 requires a nonzero denominator and selects the
 unique multiplication solution.
+
+Theorems 230-256 derive the subtraction and quotient identities from the unique
+addition and multiplication solutions. Quotients remain dependent on explicit
+nonzero proofs; product and quotient nonvanishing are proved before they are
+used as nested denominators. No totalized division-by-zero operation is added.
