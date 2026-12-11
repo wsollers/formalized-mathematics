@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 660,
-  "checked_constants_including_aliases": 1086,
+  "checked_declarations": 739,
+  "checked_constants_including_aliases": 1194,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -3246,6 +3246,184 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_287": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.FiniteTriangleInequalityWithAbsoluteValueSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_288": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.AbsoluteValueOfFiniteProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_289": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.FiniteProductIsZeroExactlyWhenAFactorIsZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_71": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_290": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerPowerOfNonzeroBaseIsNonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_291": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerPowerWithExponentOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_292": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerPowerPreservesMultiplication": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_293": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerPowerOfOneIsOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_294": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.MultiplicationOfIntegerPowersAddsExponents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_295": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.DivisionOfIntegerPowersSubtractsExponents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_296": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ReciprocalOfIntegerPowerNegatesExponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_297": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerPowerOfIntegerPowerMultipliesExponents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_298": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.RealEmbeddingPreservesArithmeticAndAbsoluteValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_299": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.PositiveIntegralComplexNumbersSatisfyThePeanoAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_72": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.RealNumberAsComplex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_73": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ImaginaryUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_300": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ImaginaryUnitSquaredIsNegativeOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_301": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexNumbersHaveUniqueCartesianRepresentations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -3378,6 +3556,46 @@
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterV.Section8.FoldDefinitionsAgree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p147_l038_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.CanonicalAddition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p147_l039_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.CanonicalSubtraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p147_l040_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.CanonicalMultiplication": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p148_l005_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.CanonicalDivision": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -3750,6 +3968,60 @@
     ],
     "Landau.FoundationsOfAnalysis.ChapterV.Section8.ReindexedComplexSequence": [
       "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_supporting_result_p140_l020_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.IntegerPowerDomainExcludesExactlyNonpositivePowersOfZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_supporting_result_p140_l023_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.NegativePowerDenominatorIsNonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_supporting_result_p141_l015_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.ProductPowerExpressionsAreDefined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_definition_p146_l036_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.EmbeddedRealGreaterThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_definition_p146_l037_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.EmbeddedRealLessThan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p147_l033_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.CanonicalRepresentationPreservesAndReflectsEquality": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
@@ -4802,6 +5074,243 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.prefixSum_absolute_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.prefixProduct_absolute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.prefixProduct_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complex_one_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.naturalPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_is_finiteProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.PowerDomain": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.powerDomain_negative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.productPower_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.factorPower_domain_left": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.factorPower_domain_right": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complex_divide_by_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerPower_as_quotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerPower_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_left": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_right": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_nested": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerPower_naturalPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.nestedPower_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.multipliedPower_domain": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.real_pair_ne_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.real_pair_absolute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complexNatural_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural_ofNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor_ofNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IsRealComplex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IsIntegralComplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IsRationalComplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IsIrrationalComplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IsPositiveComplex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IsNegativeComplex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complex_cartesian_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.RealComplex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.canonicalForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_eq_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.sumSquares_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.complex_divide_by_real_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -4824,6 +5333,8 @@
     "Landau.FoundationsOfAnalysis.ChapterV.Section8.Correspondence": [],
     "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p134_l042_o01": [],
     "Landau.FoundationsOfAnalysis.ChapterV.Section8.SignedIntegerEndpoints": [],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_convention_p140_l007_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.SignedIntegerExponents": [],
     "Landau.FoundationsOfAnalysis.UniqueExists": [],
     "Landau.FoundationsOfAnalysis.ExactlyOneOfThree": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Natural": [],
@@ -4868,9 +5379,11 @@
     "Landau/FoundationsOfAnalysis/ChapterIV/RealNumbers.lean": "7f2ebb7d419355bfd677636e75f181aed200d39e3d1334c73a3697a66fd1a914",
     "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean": "7d890eb505df198aa60fd320a7622f4e4f0f327148401599b264d52638a3eded",
     "Landau/FoundationsOfAnalysis/ChapterV/Addition.lean": "9f11ffb8aaf738bb0ecdef0b12c1f120457631af06d75a657fb6793691de23a9",
+    "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean": "5e820385fc6b918637af6ff5fdcbc85a0b6746884814dc138113f09b7cf0d788",
     "Landau/FoundationsOfAnalysis/ChapterV/ComplexNumbers.lean": "c96b2d11b39fa9dfe7b64abdcf29d72fc44a42c7fb6a1c4faa5fccea8ea62a28",
     "Landau/FoundationsOfAnalysis/ChapterV/Conjugation.lean": "91059357985bbccd181536114e2843530202a4bdc904ee53198b1e034951929a",
     "Landau/FoundationsOfAnalysis/ChapterV/Division.lean": "e108b0eb6fc012cd0a28053591c1185c0d2c9d0350963fab00a68134e5c1175c",
+    "Landau/FoundationsOfAnalysis/ChapterV/FiniteAbsoluteValues.lean": "502f1bc3ab1543b162668129d95623dd746a1fdda2bd982f0202dfe4a960b77d",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean": "09cb2f98a30008b8cc9f69c7b3c768990bc7d65f3851fe9720659a3253a12343",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean": "d19b7fc5e65a629d738552489a4a2eda47ce99d11d7d52ad202cad218ffd5a3f",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean": "565c741f3b6787b1e2f96f20701a18645006e2443417bf8c7bdf6ba489a9e274",
@@ -4878,8 +5391,11 @@
     "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean": "794cfc02fa691942ecb34a4c925ab02ed31988ca17a507ee072167ee059cf247",
     "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean": "c13ba1b3c0f1965d9e9f923f3ae75af855882c2d32f1243d851f16f824a87cbd",
     "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean": "cc4b85c24cf74fdaca3eec0b3bb89a272c0dbe8c74c8d66cb0592a077b9dda07",
+    "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean": "d3936576395c4c9f3dd0aa296d61962ce1fa9d0bc985578f97a16d57ec9f81cd",
+    "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean": "032aa068943500d28d7870ba799e5e28534703ba531fb36ef25a43f8283674fa",
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
+    "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean": "085ff251f3ea1c92a2f215fd106f247b11a651bf10a23c5d709bb8db84ebfd96",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "27e9ee298eda40551d434146e57f158cd70490ee41b751432853d0f0a72393a2"
+    "Landau.lean": "2fbabd896ae62569382badef185a3cf3191b0baecce4abd880ed1bf61ffc887a"
   }
 }

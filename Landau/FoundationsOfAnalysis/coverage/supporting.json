@@ -3576,5 +3576,791 @@
       "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.prefixSum_absolute_bound",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.prefixSum_absolute_bound",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "prefix Sum absolute bound.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-48",
+      "definition-52",
+      "definition-57",
+      "definition-60",
+      "definition-68",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_add_le_right",
+      "theorem-173",
+      "theorem-271"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteAbsoluteValues.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.prefixProduct_absolute",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.prefixProduct_absolute",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "prefix Product absolute.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-57",
+      "definition-63",
+      "definition-68",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_mul",
+      "theorem-268"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteAbsoluteValues.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.prefixProduct_zero_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.prefixProduct_zero_iff",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "prefix Product zero iff.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+      "theorem-221"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteAbsoluteValues.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_one_ne_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_one_ne_zero",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex one ne zero.",
+    "status": "verified",
+    "dependencies": [
+      "definition-58",
+      "definition-59"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "natural Power.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-59",
+      "definition-63"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_one",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_one",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "natural Power one.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-59",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+      "theorem-220",
+      "theorem-222"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_prefix",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_prefix",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "natural Power prefix.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.foldNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_one"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_is_finiteProduct",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_is_finiteProduct",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "natural Power is finite Product.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_foldNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_prefix"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_ne_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_ne_zero",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "natural Power ne zero.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_one_ne_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.PowerDomain",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "Power Domain.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.powerDomain_negative",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.powerDomain_negative",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "power Domain negative.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_mul",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_mul",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "natural Power mul.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_interchange",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+      "theorem-222"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.productPower_domain",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.productPower_domain",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "product Power domain.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.factorPower_domain_left",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.factorPower_domain_left",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "factor Power domain left.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.factorPower_domain_right",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.factorPower_domain_right",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "factor Power domain right.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_add",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_add",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "natural Power add.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+      "theorem-222",
+      "theorem-226"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_divide_by_one",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_divide_by_one",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex divide by one.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-59",
+      "definition-64",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_one_ne_zero",
+      "theorem-220",
+      "theorem-222"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerPower_as_quotient",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerPower_as_quotient",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "integer Power as quotient.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-64",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_divide_by_one",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_ne_zero"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerPower_nonnegative",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerPower_nonnegative",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "integer Power nonnegative.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_left",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_left",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "add Power domain left.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_right",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_right",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "add Power domain right.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_sum",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_sum",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "add Power domain sum.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_nested",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.naturalPower_nested",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "natural Power nested.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_add"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerPower_naturalPower",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerPower_naturalPower",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "integer Power natural Power.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+      "theorem-294"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.nestedPower_domain",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.nestedPower_domain",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "nested Power domain.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_left",
+      "theorem-290"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.multipliedPower_domain",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.multipliedPower_domain",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "multiplied Power domain.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_ne_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_pair_ne_zero",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "real pair ne zero.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-58"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_absolute",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.real_pair_absolute",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "real pair absolute.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-44",
+      "definition-52",
+      "definition-55",
+      "definition-68",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_nonnegative",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_absolute_square",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_absolute_square",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_nonnegative_square_injective",
+      "theorem-170"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "Complex Natural.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "complex Natural Of Natural.",
+    "status": "verified",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexNatural_cases",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexNatural_cases",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex Natural cases.",
+    "status": "verified",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural_injective",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural_injective",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex Natural Of Natural injective.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalCut_injective"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "complex Natural To Natural.",
+    "status": "verified",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNatural_cases"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural_spec",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural_spec",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex Natural To Natural spec.",
+    "status": "verified",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNatural_cases"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural_ofNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural_ofNatural",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex Natural To Natural of Natural.",
+    "status": "verified",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural_injective",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural_spec"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "complex Natural Successor.",
+    "status": "verified",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor_ofNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor_ofNatural",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex Natural Successor of Natural.",
+    "status": "verified",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural_ofNatural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.IsRealComplex",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsRealComplex",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Real Complex.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-72"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean",
+    "source_component_of": "definition-72"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.IsIntegralComplex",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsIntegralComplex",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Integral Complex.",
+    "status": "verified",
+    "dependencies": [
+      "definition-51",
+      "definition-57",
+      "definition-72"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean",
+    "source_component_of": "definition-72"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.IsRationalComplex",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsRationalComplex",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Rational Complex.",
+    "status": "verified",
+    "dependencies": [
+      "definition-49",
+      "definition-57",
+      "definition-72"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean",
+    "source_component_of": "definition-72"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.IsIrrationalComplex",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsIrrationalComplex",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Irrational Complex.",
+    "status": "verified",
+    "dependencies": [
+      "definition-50",
+      "definition-57",
+      "definition-72"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean",
+    "source_component_of": "definition-72"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.IsPositiveComplex",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsPositiveComplex",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Positive Complex.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-72",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.IsPositive"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean",
+    "source_component_of": "definition-72"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.IsNegativeComplex",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsNegativeComplex",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Negative Complex.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-72",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.IsNegative"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean",
+    "source_component_of": "definition-72"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_cartesian_form",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_cartesian_form",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex cartesian form.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-52",
+      "definition-54",
+      "definition-55",
+      "definition-60",
+      "definition-63",
+      "definition-72",
+      "definition-73",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+      "theorem-175",
+      "theorem-195"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.RealComplex",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.RealComplex",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "Real Complex.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.IsRealComplex"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.canonicalForm",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "canonical Form.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-57",
+      "definition-60",
+      "definition-63",
+      "definition-72",
+      "definition-73"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_eq_pair",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_eq_pair",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "canonical Form eq pair.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_cartesian_form"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_ne_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_ne_zero",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "canonical Form ne zero.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-58",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_eq_pair"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.sumSquares_ne_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.sumSquares_ne_zero",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "sum Squares ne zero.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-52",
+      "definition-55",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_sum_squares_eq_zero"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complex_divide_by_real_pair",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complex_divide_by_real_pair",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex divide by real pair.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-52",
+      "definition-55",
+      "definition-56",
+      "definition-64",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_ne_zero"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
   }
 ]

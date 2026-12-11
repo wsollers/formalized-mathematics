@@ -1,1 +1,1 @@
-import Landau.FoundationsOfAnalysis.ChapterV.IntervalFolds
+import Landau.FoundationsOfAnalysis.ChapterV.CanonicalArithmetic

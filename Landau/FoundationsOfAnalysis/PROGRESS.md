@@ -3,8 +3,8 @@
 **The whole-book formalization is incomplete.** All numbered results in
 Chapters I-II, through Theorem 115 and Definition 27, are verified. Chapter III now has
 Theorems 116-162 and Definitions 28-42 verified. Chapter IV has Theorems
-163-205 and Definitions 43-56 verified. Chapter V has Theorems 206-286
-and Definitions 57-70 verified. The
+163-205 and Definitions 43-56 verified. Chapter V has Theorems 206-301
+and Definitions 57-73 verified. The
 unnumbered and notation-convention audits remain open, so no claim of complete
 chapter or book coverage is made.
 
@@ -14,26 +14,26 @@ chapter or book coverage is made.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 82; exhaustive total still unknown |
-| Numbered theorems verified | 286 / 301 |
-| Numbered definitions verified | 70 / 73 |
+| Unnumbered candidates recorded | 89; exhaustive total still unknown |
+| Numbered theorems verified | 301 / 301 |
+| Numbered definitions verified | 73 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 65 |
-| Implementation helpers and instances checked separately | 234 |
+| Unnumbered mathematical definitions/results verified | 76 |
+| Implementation helpers and instances checked separately | 284 |
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
 Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and
 Chapter III sections 1-5, Theorems 116-162 and Definitions 28-42; and Chapter IV
 sections 1-5, Theorems 163-205 and Definitions 43-56; and Chapter V
-sections 1-8 (partial), Theorems 206-286 and Definitions 57-70.
-There are 426 verified source records, 234 checked implementation helpers, and
-35 located source records still awaiting further work.
+sections 1-10, Theorems 206-301 and Definitions 57-73.
+There are 455 verified source records, 284 checked implementation helpers, and
+13 located source records still awaiting further work.
 
 Validation:
 
 - `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
 - `python scripts/test_coverage.py`: all 13 regression tests passed.
-- `python scripts/check_coverage.py --build`: checked 660 declarations plus their
+- `python scripts/check_coverage.py --build`: checked 739 declarations plus their
   source aliases, with no proof placeholders or custom axioms.
 - The compiler axiom report and Lean-source hashes are in
   `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.
@@ -43,9 +43,9 @@ Validation:
 
 1. Continue gathering and reviewing the remaining source statements, including
    unnumbered content, before formalizing each affected dependency group.
-2. Continue with Theorem 287 in Chapter V section 8 and the remaining complex-number results. Chapters I-II have all their numbered results verified,
-   including the positive-integer identification, but the unnumbered audit
-   is still open. This is not complete chapter coverage.
+2. Audit every page for unnumbered definitions, supporting assertions, and
+   notation conventions. All numbered results are verified; that is not
+   exhaustive chapter or whole-book coverage.
 3. Complete the notation-convention audit without assigning vacuous propositions
    to typographic rules. Continue filling unresolved aliases and dependencies.
 4. Compile and commit coherent verified increments; run strict full-book
@@ -173,3 +173,12 @@ has exactly Definition 51 as its range, and preserves order, negation, and
 addition. Three unnumbered source records are now checked: the signed endpoint
 convention, shifted-index bounds, and agreement with Definition 69. The build
 and 660-declaration audit pass; full-book acceptance remains incomplete.
+
+The remaining numbered increment verifies Theorems 287–301 and Definitions
+71–73. This includes finite absolute-value laws, integer powers with the exact
+source domain restrictions, real-number incorporation, and the unique Cartesian
+representation. The concluding unnumbered addition, subtraction, multiplication,
+and division formulas are also proved. All 301 numbered theorems, all 73
+numbered definitions, and all five realized Peano axioms now pass the declaration
+and alias audit. Thirteen already recorded unnumbered candidates and the
+exhaustive page review remain open. This is not whole-book completion.

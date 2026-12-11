@@ -333,3 +333,24 @@ one is required by Definition 70. Its length is the positive natural
 `(x + 1 - y).toNat`; explicit inverse conversions to `Fin` justify the shift
 from source index `n` to `(n + y) - 1`. Restriction, translation, and bijective
 reindexing retain the full finite domains. No empty-fold convention is added.
+
+## Powers and final real incorporation
+
+Definition 71 takes explicit evidence of its domain: the exponent is positive
+or the base is nonzero. The internal natural recursion has an identity base
+case for proving the laws, but the source power operation does not admit
+zero to exponent zero or to a negative exponent. Its positive branch is proved
+equal to Definition 69; its negative branch is the specified reciprocal.
+Theorems 292, 294, and 297 retain their alternative hypotheses rather than
+assuming every base nonzero.
+
+Theorem 298 includes all six arithmetic/absolute-value correspondences.
+Theorem 299 realizes the five Peano properties on the actual subtype of
+positive integral complex pairs. Definition 72 keeps the real embedding
+explicit and includes separate classification clauses for real, integral,
+rational, irrational, positive, and negative complex numbers; these clauses
+are listed in the coverage review as components of Definition 72. Order is
+defined on the embedded-real subtype only. Theorem 301 includes both the
+Cartesian formula and existence and uniqueness of its real-coordinate pair.
+The unnumbered final division formula retains the requirement that the two
+denominator coordinates are not both zero.

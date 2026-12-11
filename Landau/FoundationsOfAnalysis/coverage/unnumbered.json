@@ -937,10 +937,17 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p147_l038_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section10.CanonicalAddition",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "pending",
-    "lean_file": null,
+    "dependencies": [
+      "V.S10.supporting-result.P147L038O01",
+      "definition-43",
+      "definition-52",
+      "definition-60",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_eq_pair"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean",
     "summary": "Addition formula for canonical complex representations."
   },
   {
@@ -960,10 +967,17 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p147_l039_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section10.CanonicalSubtraction",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "pending",
-    "lean_file": null,
+    "dependencies": [
+      "V.S10.supporting-result.P147L039O01",
+      "definition-43",
+      "definition-54",
+      "definition-61",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_eq_pair"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean",
     "summary": "Subtraction formula for canonical complex representations."
   },
   {
@@ -983,10 +997,19 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p147_l040_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section10.CanonicalMultiplication",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "pending",
-    "lean_file": null,
+    "dependencies": [
+      "V.S10.supporting-result.P147L040O01",
+      "definition-43",
+      "definition-52",
+      "definition-54",
+      "definition-55",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_eq_pair"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean",
     "summary": "Multiplication formula for canonical complex representations."
   },
   {
@@ -1006,10 +1029,32 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p148_l005_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section10.CanonicalDivision",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "pending",
-    "lean_file": null,
+    "dependencies": [
+      "V.S10.supporting-result.P148L005O01",
+      "definition-43",
+      "definition-52",
+      "definition-53",
+      "definition-54",
+      "definition-55",
+      "definition-56",
+      "definition-58",
+      "definition-63",
+      "definition-64",
+      "definition-65",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_eq_pair",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_ne_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_divide_by_real_pair",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_conjugate",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.sumSquares_ne_zero",
+      "theorem-177",
+      "theorem-197",
+      "theorem-246",
+      "theorem-258"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean",
     "summary": "Division formula for canonical complex representations with nonzero denominator."
   },
   {
@@ -2119,5 +2164,187 @@
       "support:Landau.FoundationsOfAnalysis.ChapterI.Natural"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
+  },
+  {
+    "id": "V.S9.convention.P140L007O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 9,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 140,
+      "printed_page": "126",
+      "line_start": 7
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_convention_p140_l007_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section9.SignedIntegerExponents",
+    "source_review": "image-reviewed",
+    "summary": "Signed Integer Exponents.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "V.S9.supporting-result.P140L020O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 9,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 140,
+      "printed_page": "126",
+      "line_start": 20
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_supporting_result_p140_l020_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section9.IntegerPowerDomainExcludesExactlyNonpositivePowersOfZero",
+    "source_review": "image-reviewed",
+    "summary": "Integer Power Domain Excludes Exactly Nonpositive Powers Of Zero.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "V.S9.supporting-result.P140L023O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 9,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 140,
+      "printed_page": "126",
+      "line_start": 23
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_supporting_result_p140_l023_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section9.NegativePowerDenominatorIsNonzero",
+    "source_review": "image-reviewed",
+    "summary": "Negative Power Denominator Is Nonzero.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-71",
+      "theorem-290"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "V.S9.supporting-result.P141L015O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 9,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 141,
+      "printed_page": "127",
+      "line_start": 15
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_supporting_result_p141_l015_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section9.ProductPowerExpressionsAreDefined",
+    "source_review": "image-reviewed",
+    "summary": "Product Power Expressions Are Defined.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_product_ne_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.factorPower_domain_left",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.factorPower_domain_right",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.productPower_domain"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  {
+    "id": "V.S10.definition.P146L036O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 10,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 146,
+      "printed_page": "132",
+      "line_start": 36
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_definition_p146_l036_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section10.EmbeddedRealGreaterThan",
+    "source_review": "image-reviewed",
+    "summary": "Embedded Real Greater Than.",
+    "status": "verified",
+    "dependencies": [
+      "definition-45",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.RealComplex"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
+  },
+  {
+    "id": "V.S10.definition.P146L037O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 10,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 146,
+      "printed_page": "132",
+      "line_start": 37
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_definition_p146_l037_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section10.EmbeddedRealLessThan",
+    "source_review": "image-reviewed",
+    "summary": "Embedded Real Less Than.",
+    "status": "verified",
+    "dependencies": [
+      "definition-46",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.RealComplex"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
+  },
+  {
+    "id": "V.S10.supporting-result.P147L033O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 10,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 147,
+      "printed_page": "133",
+      "line_start": 33
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p147_l033_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section10.CanonicalRepresentationPreservesAndReflectsEquality",
+    "source_review": "image-reviewed",
+    "summary": "Canonical Representation Preserves And Reflects Equality.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.canonicalForm_eq_pair"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
   }
 ]

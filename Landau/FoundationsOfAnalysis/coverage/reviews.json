@@ -4894,5 +4894,320 @@
       "theorem-283"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+  },
+  "theorem-287": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteTriangleInequalityWithAbsoluteValueSum",
+    "summary": "Finite Triangle Inequality With Absolute Value Sum.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-48",
+      "definition-57",
+      "definition-68",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixSum_absolute_bound"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteAbsoluteValues.lean"
+  },
+  "theorem-288": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.AbsoluteValueOfFiniteProduct",
+    "summary": "Absolute Value Of Finite Product.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-57",
+      "definition-68",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixProduct_absolute"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteAbsoluteValues.lean"
+  },
+  "theorem-289": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteProductIsZeroExactlyWhenAFactorIsZero",
+    "summary": "Finite Product Is Zero Exactly When AFactor Is Zero.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixProduct_zero_iff"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteAbsoluteValues.lean"
+  },
+  "definition-71": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerPower",
+    "summary": "Integer Power.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-59",
+      "definition-64",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.PowerDomain",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_ne_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.powerDomain_negative"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  "theorem-290": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerPowerOfNonzeroBaseIsNonzero",
+    "summary": "Integer Power Of Nonzero Base Is Nonzero.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_one_ne_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_quotient_ne_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_ne_zero"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  "theorem-291": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerPowerWithExponentOne",
+    "summary": "Integer Power With Exponent One.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_one"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  "theorem-292": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerPowerPreservesMultiplication",
+    "summary": "Integer Power Preserves Multiplication.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.factorPower_domain_left",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.factorPower_domain_right",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_mul",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.productPower_domain",
+      "theorem-222",
+      "theorem-247"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  "theorem-293": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerPowerOfOneIsOne",
+    "summary": "Integer Power Of One Is One.",
+    "status": "verified",
+    "dependencies": [
+      "definition-59",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_mul_left_cancel",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_one_ne_zero",
+      "theorem-222",
+      "theorem-290",
+      "theorem-292"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean"
+  },
+  "theorem-294": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.MultiplicationOfIntegerPowersAddsExponents",
+    "summary": "Multiplication Of Integer Powers Adds Exponents.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-63",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_left",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_right",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_sum",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.integerPower_as_quotient",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.integerPower_nonnegative",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_add",
+      "theorem-247",
+      "theorem-252"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  "theorem-295": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.DivisionOfIntegerPowersSubtractsExponents",
+    "summary": "Division Of Integer Powers Subtracts Exponents.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-64",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+      "theorem-290",
+      "theorem-294"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  "theorem-296": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ReciprocalOfIntegerPowerNegatesExponent",
+    "summary": "Reciprocal Of Integer Power Negates Exponent.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-59",
+      "definition-64",
+      "definition-71",
+      "theorem-290",
+      "theorem-295"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  "theorem-297": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerPowerOfIntegerPowerMultipliesExponents",
+    "summary": "Integer Power Of Integer Power Multiplies Exponents.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-59",
+      "definition-64",
+      "definition-71",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.addPower_domain_left",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.integerPower_naturalPower",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.integerPower_nonnegative",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.multipliedPower_domain",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_ne_zero",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.naturalPower_nested",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.nestedPower_domain",
+      "theorem-290",
+      "theorem-296"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean"
+  },
+  "theorem-298": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.RealEmbeddingPreservesArithmeticAndAbsoluteValue",
+    "summary": "Real Embedding Preserves Arithmetic And Absolute Value.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-44",
+      "definition-52",
+      "definition-53",
+      "definition-54",
+      "definition-55",
+      "definition-56",
+      "definition-60",
+      "definition-61",
+      "definition-62",
+      "definition-63",
+      "definition-64",
+      "definition-68",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_absolute",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_mul",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_ne_zero"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  "theorem-299": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.PositiveIntegralComplexNumbersSatisfyThePeanoAxioms",
+    "summary": "Positive Integral Complex Numbers Satisfy The Peano Axioms.",
+    "status": "verified",
+    "dependencies": [
+      "axiom-3",
+      "axiom-4",
+      "axiom-5",
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural_injective",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor_ofNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural_spec",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  "definition-72": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.RealNumberAsComplex",
+    "summary": "Real Number As Complex.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-57"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterV.IsRealComplex",
+      "Landau.FoundationsOfAnalysis.ChapterV.IsIntegralComplex",
+      "Landau.FoundationsOfAnalysis.ChapterV.IsRationalComplex",
+      "Landau.FoundationsOfAnalysis.ChapterV.IsIrrationalComplex",
+      "Landau.FoundationsOfAnalysis.ChapterV.IsPositiveComplex",
+      "Landau.FoundationsOfAnalysis.ChapterV.IsNegativeComplex"
+    ]
+  },
+  "definition-73": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ImaginaryUnit",
+    "summary": "Imaginary Unit.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  "theorem-300": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ImaginaryUnitSquaredIsNegativeOne",
+    "summary": "Imaginary Unit Squared Is Negative One.",
+    "status": "verified",
+    "dependencies": [
+      "definition-53",
+      "definition-54",
+      "definition-55",
+      "definition-59",
+      "definition-62",
+      "definition-63",
+      "definition-73",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_mul_zero",
+      "theorem-195"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+  },
+  "theorem-301": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.ComplexNumbersHaveUniqueCartesianRepresentations",
+    "summary": "Complex Numbers Have Unique Cartesian Representations.",
+    "status": "verified",
+    "dependencies": [
+      "definition-43",
+      "definition-57",
+      "definition-60",
+      "definition-63",
+      "definition-72",
+      "definition-73",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complex_cartesian_form",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
   }
 }
