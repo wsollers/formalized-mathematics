@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 135,
-  "checked_constants_including_aliases": 262,
+  "checked_declarations": 158,
+  "checked_constants_including_aliases": 308,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -201,6 +201,22 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section05.PowerSetGeneralIntersection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.prose_candidate_P031L028": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.OrderedPairEquality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.exercise_P033L031": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.ProductDistributesOverUnion": [
       "propext",
       "Quot.sound"
     ],
@@ -786,6 +802,114 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section06.theorem_P030L029": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.FourPointOrderRecoveredFromPrefixes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.exercise_P031L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.CharacterizeOrderPrefixFamilies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.definition_P031L022": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.OrderedPair": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.theorem_P031L029": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.OrderedPairIsSingletonIffCoordinatesEqual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.theorem_P031L034": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.DistinctCoordinatePairMembers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.theorem_P031L040": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.OrderedPairsHaveDoublePowerSetBound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.theorem_P032L010": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.CartesianProductExistsUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.theorem_P032L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.PairSetHasProductBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.theorem_P032L031": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.CoordinatesBelongToDoubleUnion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.theorem_P033L019": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.UnorderedPairBelongsToOrderedPair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.exercise_P033L037": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.ProductIntersection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.exercise_P033L041": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.ProductDifference": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.theorem_P033L042": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section06.ProductEmptyIffFactorEmpty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -854,6 +978,8 @@
     "Halmos.NaiveSetTheory.Section05.PowerSet": [],
     "Halmos.NaiveSetTheory.Section05.prose_candidate_P028L030": [],
     "Halmos.NaiveSetTheory.Section05.ComplementFamilyUnionAndIntersection": [],
+    "Halmos.NaiveSetTheory.Section06.prose_candidate_P032L012": [],
+    "Halmos.NaiveSetTheory.Section06.CartesianProduct": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -899,7 +1025,21 @@
     "Halmos.NaiveSetTheory.Section05.exercise_P028L052": [],
     "Halmos.NaiveSetTheory.Section05.PowerSetGeneralUnionInclusion": [],
     "Halmos.NaiveSetTheory.Section05.theorem_P029L011": [],
-    "Halmos.NaiveSetTheory.Section05.PowerSetMonotone": []
+    "Halmos.NaiveSetTheory.Section05.PowerSetMonotone": [],
+    "Halmos.NaiveSetTheory.Section06.definition_P030L011": [],
+    "Halmos.NaiveSetTheory.Section06.FourPointPrefixFamily": [],
+    "Halmos.NaiveSetTheory.Section06.theorem_P032L016": [],
+    "Halmos.NaiveSetTheory.Section06.ProductSubsetsContainOrderedPairs": [],
+    "Halmos.NaiveSetTheory.Section06.definition_P032L036": [],
+    "Halmos.NaiveSetTheory.Section06.FirstCoordinateProjectionSet": [],
+    "Halmos.NaiveSetTheory.Section06.definition_P032L038": [],
+    "Halmos.NaiveSetTheory.Section06.SecondCoordinateProjectionSet": [],
+    "Halmos.NaiveSetTheory.Section06.theorem_P032L033": [],
+    "Halmos.NaiveSetTheory.Section06.CoordinateProjectionsAreLeastProductBounds": [],
+    "Halmos.NaiveSetTheory.Section06.theorem_P033L043": [],
+    "Halmos.NaiveSetTheory.Section06.ProductMonotone": [],
+    "Halmos.NaiveSetTheory.Section06.theorem_P033L043O02": [],
+    "Halmos.NaiveSetTheory.Section06.NonemptyProductInclusionReflectsFactors": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
@@ -908,9 +1048,11 @@
     "Halmos/NaiveSetTheory/Section04/Unions.lean": "e1de7b54b23f541c7fb3da6a83896d7e24c694dd7f76939c5ba760ceda24d357",
     "Halmos/NaiveSetTheory/Section05/Complements.lean": "082263a5ffd666bce8ebb0d5a9e7c1b548c228d249306eab76f995215728d0af",
     "Halmos/NaiveSetTheory/Section05/Powers.lean": "37092d29f0e59837d2b09390837c5ee4d240156545fc10078b1510e7f0e577e2",
-    "Halmos/NaiveSetTheory.lean": "901d5bd450e7d49c714be1513f87d2fa8a5d1181e5172382b489ef91d3c41765",
+    "Halmos/NaiveSetTheory/Section06/Prefixes.lean": "f86950e68389d8080d2055ecc482f206b3b314c92c06c537dc3a7cb85577f069",
+    "Halmos/NaiveSetTheory/Section06/Products.lean": "47b17726a4d0adccf3bcbc7e00db49b38c00649b0e70d1385837c30c93c04392",
+    "Halmos/NaiveSetTheory.lean": "0fa3987f9312f3fbde653941f612a3f60b15bc53f8d3186f7313ab77482a4da6",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "640486854ed73c864819295fee34722f9c35183de0459bae05bcc7c92ac7f396"
+  "manifest_sha256": "e8d350e5d5b18f7f2086f4f58562e48d11ee49ce1323fbc3a860d0b43ccff77b"
 }

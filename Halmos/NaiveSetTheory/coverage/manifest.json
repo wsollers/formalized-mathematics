@@ -1235,10 +1235,12 @@
         "S06.definition.P031L022",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Ordered pairs are equal exactly when their respective first and second coordinates are equal."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "Ordered pairs are equal exactly when their respective first and second coordinates are equal.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.pair_inj"
     },
     {
       "id": "S06.prose-candidate.P032L012",
@@ -1259,10 +1261,12 @@
         "S06.theorem.P032L010",
         "S06.definition.P031L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The Cartesian product of A,B consists exactly of ordered pairs with first coordinate in A and second coordinate in B."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "The Cartesian product of A,B consists exactly of ordered pairs with first coordinate in A and second coordinate in B.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.prod"
     },
     {
       "id": "S06.exercise.P033L031",
@@ -1283,11 +1287,13 @@
         "S06.prose-candidate.P032L012",
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
       "summary": "The product of A union B with X equals the union of A times X and B times X; source exercise part (i).",
-      "original_subpart": "i"
+      "original_subpart": "i",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.union_prod"
     },
     {
       "id": "S07.prose-candidate.P034L027",
@@ -8521,10 +8527,12 @@
       "dependencies": [
         "S04.definition.P022L023"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For distinct a,b,c,d ordered c,b,d,a, form the family with members {c}, {c,b}, {c,b,d}, {c,b,d,a}."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Prefixes.lean",
+      "summary": "For distinct a,b,c,d ordered c,b,d,a, form the family with members {c}, {c,b}, {c,b,d}, {c,b,d,a}.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.insert, Set.singleton"
     },
     {
       "id": "S06.theorem.P030L029",
@@ -8546,10 +8554,11 @@
         "S01.prose-candidate.P011L014",
         "S05.definition.P025L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For four distinct entries the family of successive prefixes uniquely recovers their order by inclusion and successive differences."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Prefixes.lean",
+      "summary": "For four distinct entries the family of successive prefixes uniquely recovers their order by inclusion and successive differences.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S06.exercise.P031L014",
@@ -8574,10 +8583,12 @@
         "S08.definition.P040L032",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Characterize the families F of principal weak initial segments of a total order on A, the reading suggested by the source finite ordered list. Intrinsic criterion: F is an inclusion chain covering A; every a in A has a least member P(a) of F containing it; and a mapping to P(a) is a bijection from A onto F. Recover a<=b iff P(a) is included in P(b), equivalently a belongs to P(b). Covers empty A with empty F. This explicit formal scope resolves the source unofficial wording; arbitrary chains do not suffice."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Prefixes.lean",
+      "summary": "Characterize the families F of principal weak initial segments of a total order on A, the reading suggested by the source finite ordered list. Intrinsic criterion: F is an inclusion chain covering A; every a in A has a least member P(a) of F containing it; and a mapping to P(a) is a bijection from A onto F. Recover a<=b iff P(a) is included in P(b), equivalently a belongs to P(b). Covers empty A with empty F. This explicit formal scope resolves the source unofficial wording; arbitrary chains do not suffice.",
+      "proof_method": "proved_here",
+      "representation_note": "The carrier is an arbitrary type alpha; use the subtype of a source set A to recover the statement for A. IsLinearOrder is Mathlib total-order structure on a relation. The criterion includes the inclusion chain, covering, and a bijective least-prefix assignment; it also handles an empty carrier."
     },
     {
       "id": "S06.definition.P031L022",
@@ -8598,10 +8609,12 @@
         "S03.prose-candidate.P017L032",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The ordered pair of a and b is the unordered pair whose members are the singleton of a and the unordered pair of a and b; a,b are its first and second coordinates."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "The ordered pair of a and b is the unordered pair whose members are the singleton of a and the unordered pair of a and b; a,b are its first and second coordinates.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.pair"
     },
     {
       "id": "S06.theorem.P031L029",
@@ -8622,10 +8635,11 @@
         "S06.definition.P031L022",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The ordered pair of a,b is a singleton exactly when a equals b; in that case it is the singleton of the singleton of a."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "The ordered pair of a,b is a singleton exactly when a equals b; in that case it is the singleton of the singleton of a.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S06.theorem.P031L034",
@@ -8647,10 +8661,11 @@
         "S03.definition.P018L013",
         "S03.prose-candidate.P017L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If a differs from b, the pair has exactly one singleton member, {a}, and exactly one nonsingleton member, {a,b}."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "If a differs from b, the pair has exactly one singleton member, {a}, and exactly one nonsingleton member, {a,b}.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S06.theorem.P031L040",
@@ -8672,10 +8687,11 @@
         "S05.prose-candidate.P027L042",
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If a belongs to A and b belongs to B, their ordered pair belongs to the power set of the power set of A union B."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "If a belongs to A and b belongs to B, their ordered pair belongs to the power set of the power set of A union B.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S06.theorem.P032L010",
@@ -8697,10 +8713,12 @@
         "S02.axiom.P014L013",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Specification in the double power-set bound and extension produce a unique set consisting of exactly the ordered pairs from A and B."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "Specification in the double power-set bound and extension produce a unique set consisting of exactly the ordered pairs from A and B.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.prod, Set.ext"
     },
     {
       "id": "S06.theorem.P032L016",
@@ -8721,10 +8739,11 @@
         "S06.prose-candidate.P032L012",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every member of a Cartesian product and of any subset of it is an ordered pair."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "Every member of a Cartesian product and of any subset of it is an ordered pair.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S06.theorem.P032L019",
@@ -8746,10 +8765,12 @@
         "S04.prose-candidate.P020L024",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set of ordered pairs is included in a Cartesian product; both factors may be the union of the union of that set."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "Every set of ordered pairs is included in a Cartesian product; both factors may be the union of the union of that set.",
+      "proof_method": "proved_here",
+      "representation_note": "The double-union membership statement depends on Kuratowski encoding and therefore uses ZFSet; coordinate projections elsewhere use typed pairs."
     },
     {
       "id": "S06.theorem.P032L031",
@@ -8770,10 +8791,12 @@
         "S06.definition.P031L022",
         "S04.prose-candidate.P020L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Both coordinates of each ordered pair in R belong to the union of the union of R."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "Both coordinates of each ordered pair in R belong to the union of the union of R.",
+      "proof_method": "proved_here",
+      "representation_note": "The double-union membership statement depends on Kuratowski encoding and therefore uses ZFSet; coordinate projections elsewhere use typed pairs."
     },
     {
       "id": "S06.definition.P032L036",
@@ -8794,10 +8817,13 @@
         "S06.theorem.P032L031",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The first projection of R consists of a such that some pair (a,b) belongs to R, bounded by its double union."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "The first projection of R consists of a such that some pair (a,b) belongs to R, bounded by its double union.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.image, Prod.fst",
+      "representation_note": "Uses Mathlib image of the typed coordinate map. The encoding-dependent double-union bound is verified separately."
     },
     {
       "id": "S06.definition.P032L038",
@@ -8818,10 +8844,13 @@
         "S06.theorem.P032L031",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The second projection of R consists of b such that some pair (a,b) belongs to R, bounded by its double union."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "The second projection of R consists of b such that some pair (a,b) belongs to R, bounded by its double union.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.image, Prod.snd",
+      "representation_note": "Uses Mathlib image of the typed coordinate map. The encoding-dependent double-union bound is verified separately."
     },
     {
       "id": "S06.theorem.P032L033",
@@ -8843,10 +8872,11 @@
         "S06.definition.P032L038",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A pair set is included in the product of its coordinate projections, and any containing product includes these projections in its respective factors."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "A pair set is included in the product of its coordinate projections, and any containing product includes these projections in its respective factors.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S06.theorem.P033L019",
@@ -8867,10 +8897,11 @@
         "S06.definition.P031L022",
         "S03.prose-candidate.P017L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The unordered pair of a,b is a member of their ordered pair; this is an encoding-dependent property."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "The unordered pair of a,b is a member of their ordered pair; this is an encoding-dependent property.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S06.exercise.P033L037",
@@ -8891,11 +8922,13 @@
         "S06.prose-candidate.P032L012",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
       "summary": "The product of A intersect B with X intersect Y equals the intersection of A times X and B times Y; source part (ii).",
-      "original_subpart": "ii"
+      "original_subpart": "ii",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.prod_inter_prod"
     },
     {
       "id": "S06.exercise.P033L041",
@@ -8916,11 +8949,12 @@
         "S06.prose-candidate.P032L012",
         "S05.definition.P025L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
       "summary": "The product of A minus B with X equals A times X minus B times X; source part (iii).",
-      "original_subpart": "iii"
+      "original_subpart": "iii",
+      "proof_method": "proved_here"
     },
     {
       "id": "S06.theorem.P033L042",
@@ -8941,10 +8975,12 @@
         "S06.prose-candidate.P032L012",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A Cartesian product is empty exactly when at least one factor is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "A Cartesian product is empty exactly when at least one factor is empty.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.prod_eq_empty_iff"
     },
     {
       "id": "S06.theorem.P033L043",
@@ -8965,10 +9001,12 @@
         "S06.prose-candidate.P032L012",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Inclusion in both factors implies inclusion of the Cartesian products."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "Inclusion in both factors implies inclusion of the Cartesian products.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.prod_mono"
     },
     {
       "id": "S06.theorem.P033L043O02",
@@ -8990,10 +9028,11 @@
         "S01.prose-candidate.P011L014",
         "S06.theorem.P033L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If A times B is nonempty, its inclusion in X times Y implies A included in X and B included in Y."
+      "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+      "summary": "If A times B is nonempty, its inclusion in X times Y implies A included in X and B included in Y.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S07.notation.P035L008",

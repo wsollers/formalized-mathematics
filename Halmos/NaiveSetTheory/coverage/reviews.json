@@ -1824,9 +1824,11 @@
     "dependencies": [
       "S04.definition.P022L023"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Prefixes.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.insert, Set.singleton"
   },
   "S06.theorem.P030L029": {
     "kind": "theorem",
@@ -1837,9 +1839,10 @@
       "S01.prose-candidate.P011L014",
       "S05.definition.P025L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Prefixes.lean",
+    "proof_method": "proved_here"
   },
   "S06.exercise.P031L014": {
     "kind": "exercise",
@@ -1853,9 +1856,11 @@
       "S08.definition.P040L032",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Prefixes.lean",
+    "proof_method": "proved_here",
+    "representation_note": "The carrier is an arbitrary type alpha; use the subtype of a source set A to recover the statement for A. IsLinearOrder is Mathlib total-order structure on a relation. The criterion includes the inclusion chain, covering, and a bijective least-prefix assignment; it also handles an empty carrier."
   },
   "S06.definition.P031L022": {
     "kind": "definition",
@@ -1865,9 +1870,11 @@
       "S03.prose-candidate.P017L032",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.pair"
   },
   "S06.prose-candidate.P031L028": {
     "kind": "theorem",
@@ -1877,9 +1884,11 @@
       "S06.definition.P031L022",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.pair_inj"
   },
   "S06.theorem.P031L029": {
     "kind": "theorem",
@@ -1889,9 +1898,10 @@
       "S06.definition.P031L022",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "proved_here"
   },
   "S06.theorem.P031L034": {
     "kind": "theorem",
@@ -1902,9 +1912,10 @@
       "S03.definition.P018L013",
       "S03.prose-candidate.P017L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "proved_here"
   },
   "S06.theorem.P031L040": {
     "kind": "theorem",
@@ -1915,9 +1926,10 @@
       "S05.prose-candidate.P027L042",
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "proved_here"
   },
   "S06.theorem.P032L010": {
     "kind": "theorem",
@@ -1928,9 +1940,11 @@
       "S02.axiom.P014L013",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.prod, Set.ext"
   },
   "S06.prose-candidate.P032L012": {
     "kind": "definition",
@@ -1940,9 +1954,11 @@
       "S06.theorem.P032L010",
       "S06.definition.P031L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.prod"
   },
   "S06.theorem.P032L016": {
     "kind": "theorem",
@@ -1952,9 +1968,10 @@
       "S06.prose-candidate.P032L012",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "proved_here"
   },
   "S06.theorem.P032L019": {
     "kind": "theorem",
@@ -1965,9 +1982,11 @@
       "S04.prose-candidate.P020L024",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "proved_here",
+    "representation_note": "The double-union membership statement depends on Kuratowski encoding and therefore uses ZFSet; coordinate projections elsewhere use typed pairs."
   },
   "S06.theorem.P032L031": {
     "kind": "theorem",
@@ -1977,9 +1996,11 @@
       "S06.definition.P031L022",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "proved_here",
+    "representation_note": "The double-union membership statement depends on Kuratowski encoding and therefore uses ZFSet; coordinate projections elsewhere use typed pairs."
   },
   "S06.definition.P032L036": {
     "kind": "definition",
@@ -1989,9 +2010,12 @@
       "S06.theorem.P032L031",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image, Prod.fst",
+    "representation_note": "Uses Mathlib image of the typed coordinate map. The encoding-dependent double-union bound is verified separately."
   },
   "S06.definition.P032L038": {
     "kind": "definition",
@@ -2001,9 +2025,12 @@
       "S06.theorem.P032L031",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image, Prod.snd",
+    "representation_note": "Uses Mathlib image of the typed coordinate map. The encoding-dependent double-union bound is verified separately."
   },
   "S06.theorem.P032L033": {
     "kind": "theorem",
@@ -2014,9 +2041,10 @@
       "S06.definition.P032L038",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "proved_here"
   },
   "S06.theorem.P033L019": {
     "kind": "theorem",
@@ -2026,9 +2054,10 @@
       "S06.definition.P031L022",
       "S03.prose-candidate.P017L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "proved_here"
   },
   "S06.exercise.P033L031": {
     "kind": "exercise",
@@ -2038,10 +2067,12 @@
       "S06.prose-candidate.P032L012",
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "i",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.union_prod"
   },
   "S06.exercise.P033L037": {
     "kind": "exercise",
@@ -2051,10 +2082,12 @@
       "S06.prose-candidate.P032L012",
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "ii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.prod_inter_prod"
   },
   "S06.exercise.P033L041": {
     "kind": "exercise",
@@ -2064,10 +2097,11 @@
       "S06.prose-candidate.P032L012",
       "S05.definition.P025L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "iii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "proved_here"
   },
   "S06.theorem.P033L042": {
     "kind": "theorem",
@@ -2077,9 +2111,11 @@
       "S06.prose-candidate.P032L012",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.prod_eq_empty_iff"
   },
   "S06.theorem.P033L043": {
     "kind": "theorem",
@@ -2089,9 +2125,11 @@
       "S06.prose-candidate.P032L012",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.prod_mono"
   },
   "S06.theorem.P033L043O02": {
     "kind": "theorem",
@@ -2102,9 +2140,10 @@
       "S01.prose-candidate.P011L014",
       "S06.theorem.P033L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section06/Products.lean",
+    "proof_method": "proved_here"
   },
   "S07.prose-candidate.P034L027": {
     "kind": "definition",
