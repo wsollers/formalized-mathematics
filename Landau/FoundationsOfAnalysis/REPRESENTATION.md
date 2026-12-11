@@ -60,8 +60,8 @@ The remaining convention records describe book typography: chained equality,
 parenthesized arguments, and chained inequalities. Lean expresses their
 mathematical content with separate hypotheses and explicit parentheses. These
 records have not been counted as proved theorems or implemented definitions.
-The full page audit remains open rather than marking these records verified
-with unrelated or vacuous declarations.
+The completed page audit keeps these records documented separately; it does
+not assign them unrelated or vacuous declarations.
 
 ## Chapter II: fractions and ordering
 
@@ -87,7 +87,8 @@ Fractions must remain ordered pairs of positive natural numbers until their
 equivalence classes are introduced. Cuts must be over positive rationals.
 Signed reals and complex pairs are subsequent constructions. The whole book
 must not be collapsed into a single ambient field without constructing and
-verifying the required identifications. Their implementation remains in progress.
+verifying the required identifications. These successive constructions and
+identifications are implemented and verified.
 
 ## Fraction addition and subtraction
 
@@ -354,3 +355,18 @@ defined on the embedded-real subtype only. Theorem 301 includes both the
 Cartesian formula and existence and uniqueness of its real-coordinate pair.
 The unnumbered final division formula retains the requirement that the two
 denominator coordinates are not both zero.
+
+## Final proof-local constructions
+
+The section 8 audit includes the explicit partial-fold extension and its
+recursion proof, all four permutation maps in Theorem 283, both composition
+identities, and restrictions at fixed endpoints. Transpositions are verified
+for arbitrary bijections, without assuming the contradictory size hypothesis
+of the pigeonhole reductio. Their source instances preserve Landau's indices
+through the proved positive-index/Fin equivalence.
+
+Induction sets are predicates with the source parameters fixed and all stated
+sequence quantifiers retained. Defining these predicates does not assume their
+universal truth; the numbered theorems prove the corresponding conclusions.
+`RealComplexStructuralCorrespondence` explicitly proves the final bijection,
+arithmetic preservation, and order correspondence on embedded real numbers.

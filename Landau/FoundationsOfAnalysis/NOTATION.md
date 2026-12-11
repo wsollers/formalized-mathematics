@@ -123,3 +123,27 @@ Capital Greek letters denote real numbers unless otherwise specified. Lean binds
 SRC-000372, printed p. 92, PDF 106, Librarian lines 25 and 59.
 
 Small German letters denote complex numbers. The letters n and e are reserved for the complex zero and one introduced in Definitions 58 and 59. Lean uses ComplexNumber, definition_58, and definition_59 rather than relying on typography to distinguish these domains.
+
+## V.S8.convention.P137L021O01
+
+SRC-000372, printed p. 123, PDF 137, Librarian line 21.
+
+After the signed interval formulas, small italic letters again denote positive integers for the remainder of section 8. Theorems 287–289 and their induction sets use ChapterI.Natural.
+
+## V.S10.convention.P146L043O01
+
+SRC-000372, printed p. 132, PDF 146, Librarian line 43.
+
+Real numbers are identified with their corresponding complex pairs. Lean retains RealNumber as the coordinate type and uses definition_72 explicitly. RealComplexStructuralCorrespondence proves the required bijection and preservation laws; Definition 72 transfers all six classifications. The complex zero and one retain the names definition_58 and definition_59, corresponding to the source replacement of n and e by 0 and 1.
+
+## V.S10.convention.P147L003O01
+
+SRC-000372, printed p. 133, PDF 147, Librarian line 3.
+
+Complex numbers may now be denoted by letters of any alphabet. Lean uses typed ComplexNumber variables; the distinguished imaginary unit is definition_73.
+
+## V.S10.convention.P147L031O01
+
+SRC-000372, printed p. 133, PDF 147, Librarian line 31.
+
+The pair brackets may be replaced by canonical notation u+v i. Lean uses canonicalForm; Theorem 301 proves existence and uniqueness, and the concluding unnumbered formulas verify equality and arithmetic in that notation.

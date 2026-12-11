@@ -1,70 +1,57 @@
 # Progress - 2026-12-10
 
-**The whole-book formalization is incomplete.** All numbered results in
-Chapters I-II, through Theorem 115 and Definition 27, are verified. Chapter III now has
-Theorems 116-162 and Definitions 28-42 verified. Chapter IV has Theorems
-163-205 and Definitions 43-56 verified. Chapter V has Theorems 206-301
-and Definitions 57-73 verified. The
-unnumbered and notation-convention audit for Chapter V remains open.
-Chapters I–IV have completed page audits; the whole book remains incomplete.
+**The requested main-text formalization is complete and verified.** All 134
+printed main-text pages (PDF 15–148) have image-and-text source audits against
+Librarian SRC-000372. The user excluded the prefaces; the index is reference
+material. The strict full-book acceptance command now passes.
 
 | Accounting category | Current result |
 |---|---:|
 | Librarian pages retrieved | 150 / 150 |
-| Numbered theorem headings located | 301 / 301 |
-| Numbered definition headings located | 73 / 73 |
-| Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 219; exhaustive total still unknown |
+| Main-text pages audited | 134 / 134 |
 | Numbered theorems verified | 301 / 301 |
 | Numbered definitions verified | 73 / 73 |
-| Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 199 |
-| Notation/terminology items documented separately | 20 |
+| Peano axioms realized and checked | 5 / 5 |
+| Unnumbered mathematical definitions/results verified | 213 |
+| Notation/terminology items documented separately | 24 |
+| Total unnumbered source records | 237 |
+| Verified mathematical source records | 592 |
 | Implementation helpers and instances checked separately | 289 |
-| Exhaustive main-text page audits recorded | 120 / 134 |
+| Declarations checked | 881 |
+| Constants checked, including source aliases | 1473 |
 
-Latest increment: printed pages 116–120 (PDF 130–134), Chapter V section 8,
-audited against page images and Librarian text. Added 21 source records for
-the induction sets and explicit permutation constructions in Theorem 283,
-including both factorizations, fixed indices, and restrictions at fixed
-endpoints. Three transfer helpers are checked separately. Chapter V's remaining
-14 pages still require exhaustive audit; whole-book completion is not claimed.
+The final increment covers printed pages 121–134 (PDF 135–148): interval
+translation, finite absolute-value constructions, power induction sets, and
+the final real-to-complex identification. Four additional conventions are
+recorded as documentation, not propositions. Definition 72's six classification
+clauses are checked components of that numbered definition.
 
-Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
-Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and
-Chapter III sections 1-5, Theorems 116-162 and Definitions 28-42; and Chapter IV
-sections 1-5, Theorems 163-205 and Definitions 43-56; and Chapter V
-sections 1-10, Theorems 206-301 and Definitions 57-73.
-There are 578 verified source records, 289 checked implementation helpers, and
-20 separately documented notation/terminology records. Every currently recorded
-in-scope candidate has a disposition, but the exhaustive page audit remains open
-and may add further items.
+Validation on Lean `leanprover/lean4:v4.32.1`, matching AdventuresInMathematics:
 
-Validation:
-
-- `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
+- `python scripts/check_coverage.py --require-complete --build`: passed;
+  reports `Full book complete: YES`, with 881 declarations checked.
 - `python scripts/test_coverage.py`: all 24 regression tests passed.
-- `python scripts/check_coverage.py --build`: checked 867 declarations plus their
-  source aliases, with no proof placeholders or custom axioms.
-- The compiler axiom report and Lean-source hashes are in
-  `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.
-- Full-book acceptance remains intentionally failing.
+- Direct source aliases and their equality to the numbered declarations passed.
+- No proof placeholders, custom axioms, or unregistered authored declarations
+  were found. Standard Lean logical axioms are reported per constant in
+  `coverage/verification.json` and explained in `REPRESENTATION.md`.
+- Root `README.md` is empty. No book PDF or extracted book text is tracked.
+- No mathlib dependency is used.
 
-## Remaining work
+No required source item or unresolved source ambiguity remains in the agreed
+scope. Source fidelity and exhaustive inventory are supported by the recorded
+page reviews; the compiler checks the formal statements and proofs, rather
+than independently certifying their correspondence with the printed book.
 
-1. Continue gathering and reviewing the remaining source statements, including
-   unnumbered content, before formalizing each affected dependency group.
-2. Audit every page for unnumbered definitions, supporting assertions, and
-   notation conventions. All numbered results are verified; that is not
-   exhaustive chapter or whole-book coverage.
-3. Complete the notation-convention audit without assigning vacuous propositions
-   to typographic rules. Continue filling unresolved aliases and dependencies.
-4. Compile and commit coherent verified increments; run strict full-book
-   acceptance only when every source item is accounted for.
+Reproduce acceptance using `scripts/check.ps1 -RequireComplete`, optionally
+supplying `-Python` as described in `BUILD.md`. The source manifest and review
+records retain original numbering, synthetic unnumbered identifiers, printed
+and PDF pages, dependencies, aliases, and verification status.
 
-No external blocker is established. The REST service was unreachable, but
-Librarian's read-only local operations and the authoritative PDF are accessible.
-Remaining review and proof work is unfinished work, not a source-access blocker.
+## Historical increment notes
+
+The notes below record earlier partial states and are superseded by the
+completed accounting above.
 
 Commits: `a7ef1da` contains the first verified Chapter I increment; the next
 increment `0487a0c` contains fraction equivalence and ordering through Theorem 55.

@@ -5216,12 +5216,16 @@
       "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalToNatural_spec",
       "support:Landau.FoundationsOfAnalysis.UniqueExists"
     ],
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor",
+      "Landau.FoundationsOfAnalysis.ChapterV.complexNaturalSuccessor_ofNatural"
+    ]
   },
   "definition-72": {
     "source_review": "image-reviewed",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.RealNumberAsComplex",
-    "summary": "Real Number As Complex.",
+    "summary": "Embed real numbers as complex pairs and transfer the real, integral, rational, irrational, positive, and negative classifications.",
     "status": "verified",
     "dependencies": [
       "definition-43",

@@ -12,7 +12,7 @@ Run from the repository root, with Python 3.10 or newer and the pinned Lean
 toolchain installed:
 
 ```powershell
-lake build
+lake build Landau
 python scripts/test_coverage.py
 python scripts/check_coverage.py --build
 ```
@@ -27,10 +27,11 @@ For full-book acceptance:
 python scripts/check_coverage.py --build --require-complete
 ```
 
-This command **must fail in the current repository**. A successful incremental
-check reports the number of source and supporting declarations actually checked
-and explicitly reports that the book is incomplete. A successful build alone
-does not establish complete source coverage.
+This command passes for the completed main-text inventory: 134 reviewed pages,
+592 mathematical source records, 24 documented conventions, and 289 checked
+implementation helpers. It fails if any required page, disposition, declaration,
+alias, or source issue is missing. A successful build alone does not establish
+complete source coverage.
 
 The checks validate numbered-heading coverage, unique identifiers and names,
 source locations, review metadata, dependency references, the empty root README,
@@ -54,8 +55,8 @@ Regression tests use temporary Lake projects under
 placeholders, and invented axioms. These fixtures are not book formalizations.
 
 The checks cannot determine whether a Lean proposition faithfully expresses the
-source. That requires source review. They also cannot certify that the open
-unnumbered inventory is exhaustive. Never promote status solely because a
+source. That requires source review. They also cannot independently certify that the
+unnumbered inventory is exhaustive; the completed page reviews supply that audit. Never promote status solely because a
 heading detector found a number or a trivial proposition compiled.
 
 Unnumbered notation and terminology may have `documented` status rather than a

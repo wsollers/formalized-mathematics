@@ -12,3 +12,6 @@ import Landau.FoundationsOfAnalysis.ChapterV.FiniteFoldProofObjects
 import Landau.FoundationsOfAnalysis.ChapterV.FinitePermutationProofObjects
 import Landau.FoundationsOfAnalysis.ChapterV.FiniteReindexingProofObjects
 import Landau.FoundationsOfAnalysis.ChapterV.RestrictedCorrespondences
+import Landau.FoundationsOfAnalysis.ChapterV.IntervalAbsoluteProofObjects
+import Landau.FoundationsOfAnalysis.ChapterV.PowerProofObjects
+import Landau.FoundationsOfAnalysis.ChapterV.IdentificationProofObjects

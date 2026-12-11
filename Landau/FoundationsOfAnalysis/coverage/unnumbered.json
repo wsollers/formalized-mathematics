@@ -163,7 +163,7 @@
     "summary": "Chained equality denotes conjunction of adjacent equalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f",
       "representation": "Consecutive equalities are a conjunction of adjacent equalities. Lean represents the premises separately or with `And`; `calc` expresses an equality chain. The mathematical transitivity consequences are separately proved in `ChainedEqualityConsequences`."
     }
   },
@@ -216,7 +216,7 @@
     "summary": "Parentheses delimit the argument of successor and later operations.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f",
       "representation": "Parentheses delimit arguments and subexpressions in Lean syntax. Successor is a function application, with parentheses around compound arguments when needed. The associated mathematical congruence assertion is separately proved as `SuccessorRespectsEquality`."
     }
   },
@@ -269,7 +269,7 @@
     "summary": "Meaning of chained mixed strict and non-strict inequalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f",
       "representation": "Mixed comparison chains mean the conjunction of their adjacent comparisons. The Lean statements use separate hypotheses or conjunctions. The additional nonadjacent comparisons are proved in `ChainedInequalityConsequences`."
     }
   },
@@ -406,7 +406,7 @@
     "summary": "Operands of fraction addition are summands.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f",
       "representation": "Summands names the two operands of fraction addition (Definition 13). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -437,7 +437,7 @@
     "summary": "Operands of fraction multiplication are factors.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f",
       "representation": "Factors names the operands of fraction multiplication (Definition 15). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -723,7 +723,7 @@
     "summary": "The bound index in sums and products may be renamed.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f",
       "representation": "The bound index of a finite fold may be renamed. Lean functions bind their index explicitly, and alpha-renaming a bound variable does not change the function. This does not assert a permutation theorem; the actual reindexing theorem is Theorem 283."
     }
   },
@@ -831,7 +831,7 @@
     "summary": "Ellipsis notation for finite sums and products.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f",
       "representation": "The source ellipsis is an informal spelling of the finite sum or product over the specified interval. Lean uses Definitions 69 and 70, including their finite domains and nonempty-interval hypotheses, instead of introducing a parser for ellipses."
     }
   },
@@ -863,7 +863,7 @@
     "summary": "A string of additions is interpreted by left association.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f",
       "representation": "An unparenthesized string of additions is grouped to the left. The Lean fold recursion explicitly adds each next term to the previous partial sum. Associativity and index independence are mathematical results, already proved separately."
     }
   },
@@ -895,7 +895,7 @@
     "summary": "A string of multiplications is interpreted by repeated multiplication.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f",
       "representation": "A string of factors is evaluated by repeated multiplication, with grouping supplied by the finite-fold recursion. The source letters in the displayed long product are dummy operands, not new constants."
     }
   },
@@ -927,7 +927,7 @@
     "summary": "Mixed addition and subtraction notation.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f",
       "representation": "Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention."
     }
   },
@@ -2846,7 +2846,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
     }
   },
   {
@@ -3443,7 +3443,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
     }
   },
   {
@@ -3473,7 +3473,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
     }
   },
   {
@@ -3504,7 +3504,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
     }
   },
   {
@@ -3810,7 +3810,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Small Greek letters denote cuts unless otherwise specified. Lean binds these variables with type `Cut`; later changes of domain use their corresponding explicit types.",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
     }
   },
   {
@@ -4018,7 +4018,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "A capital italic letter with an asterisk denotes the cut of positive rational numbers below that rational. Lean uses `definition_37 R : Cut`, so this notation changes the type from `Rational` to `Cut`.",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
     }
   },
   {
@@ -4414,7 +4414,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Small italic letters with asterisks denote integral cuts. Lean uses the IntegralCut subtype and integralCutOfNatural embedding, retaining the distinction from positive integers.",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
     }
   },
   {
@@ -4445,7 +4445,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Rational and integer names are transferred to their corresponding cuts. Lean retains the old types for membership in cuts and uses definition_41 explicitly. RationalCutStructuralCorrespondence supplies the bijection and preservation of comparison and arithmetic; Theorem 156 supplies the integral-cut Peano structure.",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
     }
   },
   {
@@ -4522,7 +4522,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Capital Greek letters denote real numbers unless otherwise specified. Lean binds these variables with type RealNumber; small Greek letters continue to denote positive cuts when used as magnitudes.",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
     }
   },
   {
@@ -4957,7 +4957,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Small German letters denote complex numbers. The letters n and e are reserved for the complex zero and one introduced in Definitions 58 and 59. Lean uses ComplexNumber, definition_58, and definition_59 rather than relying on typography to distinguish these domains.",
-      "sha256": "9165e8efacce1dc2fda4b70e6c684a58b0bbac17ce899b3aaf3163a2dfcf275a"
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
     }
   },
   {
@@ -5708,5 +5708,484 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RestrictedCorrespondences.lean",
     "summary": "Fixing the first index makes the shifted map a correspondence (PDF 132, lines 27\u201328)."
+  },
+  {
+    "id": "V.S8.supporting-result.P135L079O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 135,
+      "printed_page": "121",
+      "line_start": 79
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p135_l079_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.TranslatedIntervalBounds",
+    "dependencies": [],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalAbsoluteProofObjects.lean",
+    "summary": "Translation preserves the interval bounds (PDF 135, lines 79\u201380)."
+  },
+  {
+    "id": "V.S8.definition.P136L028O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 136,
+      "printed_page": "122",
+      "line_start": 28
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p136_l028_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.TranslateIntervalPermutation",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalLength",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalAbsoluteProofObjects.lean",
+    "summary": "The translated permutation in Theorem 286 (PDF 136, line 28). On positive indices this is `s((n+y)-1)-(y-1)`; subtracting one from both input and output indices gives the zero-based formula below."
+  },
+  {
+    "id": "V.S8.supporting-result.P136L029O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 136,
+      "printed_page": "122",
+      "line_start": 29
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p136_l029_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.TranslatedIntervalPermutationIsCorrespondence",
+    "dependencies": [
+      "V.S8.definition.P136L028O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin_toFin",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin_ofFin"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalAbsoluteProofObjects.lean",
+    "summary": "Translation gives a correspondence of positive initial segments (PDF 136, lines 29\u201331)."
+  },
+  {
+    "id": "V.S8.definition.P137L019O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 137,
+      "printed_page": "123",
+      "line_start": 19
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p137_l019_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ThreeTermSignedSequence",
+    "dependencies": [
+      "definition-62"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalAbsoluteProofObjects.lean",
+    "summary": "The three-term function explaining `a-b+c` (PDF 137, line 19)."
+  },
+  {
+    "id": "V.S8.definition.P137L027O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 137,
+      "printed_page": "123",
+      "line_start": 27
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p137_l027_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.FiniteTriangleInductionSet",
+    "dependencies": [
+      "definition-43",
+      "definition-48",
+      "definition-68",
+      "definition-69"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalAbsoluteProofObjects.lean",
+    "summary": "The induction set for the finite triangle inequality (PDF 137, line 27)."
+  },
+  {
+    "id": "V.S8.definition.P137L038O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 137,
+      "printed_page": "123",
+      "line_start": 38
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p137_l038_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.InitialAbsoluteSumBound",
+    "dependencies": [
+      "definition-68"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalAbsoluteProofObjects.lean",
+    "summary": "The initial bound for a one-term sum (PDF 137, line 38)."
+  },
+  {
+    "id": "V.S8.definition.P138L012O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 138,
+      "printed_page": "124",
+      "line_start": 12
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p138_l012_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SuccessorAbsoluteSumBound",
+    "dependencies": [
+      "definition-52",
+      "definition-68"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalAbsoluteProofObjects.lean",
+    "summary": "The successor bound chosen in Theorem 287 (PDF 138, line 12)."
+  },
+  {
+    "id": "V.S8.definition.P138L028O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 138,
+      "printed_page": "124",
+      "line_start": 28
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p138_l028_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ProductAbsoluteValueInductionSet",
+    "dependencies": [
+      "definition-43",
+      "definition-68",
+      "definition-69"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalAbsoluteProofObjects.lean",
+    "summary": "The induction set for multiplicativity of finite-product modulus (PDF 138, line 28)."
+  },
+  {
+    "id": "V.S8.definition.P139L007O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 139,
+      "printed_page": "125",
+      "line_start": 7
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p139_l007_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ZeroProductInductionSet",
+    "dependencies": [
+      "definition-58",
+      "definition-69"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalAbsoluteProofObjects.lean",
+    "summary": "The induction set for the zero-product criterion (PDF 139, line 7)."
+  },
+  {
+    "id": "V.S9.definition.P141L019O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 9,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 141,
+      "printed_page": "127",
+      "line_start": 19
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_definition_p141_l019_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section9.ProductPowerInductionSet",
+    "dependencies": [
+      "definition-63",
+      "definition-71"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerProofObjects.lean",
+    "summary": "The positive-exponent induction set for powers of products (PDF 141, line 19)."
+  },
+  {
+    "id": "V.S9.definition.P144L011O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 9,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 144,
+      "printed_page": "130",
+      "line_start": 11
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_definition_p144_l011_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section9.NestedPowerInductionSet",
+    "dependencies": [
+      "definition-58",
+      "definition-71"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/PowerProofObjects.lean",
+    "summary": "The positive outer-exponent induction set, with nonzero base and fixed signed inner exponent (PDF 144, line 11)."
+  },
+  {
+    "id": "V.S10.definition.P145L042O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 10,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 145,
+      "printed_page": "131",
+      "line_start": 42
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_definition_p145_l042_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section10.PositiveIntegralComplexDomain",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IdentificationProofObjects.lean",
+    "summary": "The set `[Z]` of positive integral complex numbers (PDF 145, line 42)."
+  },
+  {
+    "id": "V.S10.definition.P146L024O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 10,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 146,
+      "printed_page": "132",
+      "line_start": 24
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_definition_p146_l024_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section10.ComplexNaturalInductionPullback",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ComplexNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexNaturalOfNatural"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IdentificationProofObjects.lean",
+    "summary": "The set pulled back along the natural embedding in the induction proof of Theorem 299 (PDF 146, lines 24\u201326)."
+  },
+  {
+    "id": "V.S10.supporting-result.P146L030O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 10,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 146,
+      "printed_page": "132",
+      "line_start": 30
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p146_l030_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section10.RealComplexStructuralCorrespondence",
+    "dependencies": [
+      "V.S10.definition.P146L036O01",
+      "V.S10.definition.P146L037O01",
+      "definition-44",
+      "definition-45",
+      "definition-46",
+      "definition-52",
+      "definition-53",
+      "definition-54",
+      "definition-55",
+      "definition-56",
+      "definition-60",
+      "definition-61",
+      "definition-62",
+      "definition-63",
+      "definition-64",
+      "definition-68",
+      "definition-72",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.IsRealComplex",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_ne_zero",
+      "theorem-298"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IdentificationProofObjects.lean",
+    "summary": "The structural correspondence used to identify real numbers with their complex images (PDF 146, lines 30\u201342). The six arithmetic clauses are written out, and comparison is restricted to the real complex subtype."
+  },
+  {
+    "id": "V.S8.convention.P137L021O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 137,
+      "printed_page": "123",
+      "line_start": 21
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "After the signed interval formulas, small italic letters again denote positive integers for the remainder of section 8. Theorems 287\u2013289 and their induction sets use ChapterI.Natural.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "After the signed interval formulas, small italic letters again denote positive integers for the remainder of section 8. Theorems 287\u2013289 and their induction sets use ChapterI.Natural.",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
+    }
+  },
+  {
+    "id": "V.S10.convention.P146L043O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 10,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 146,
+      "printed_page": "132",
+      "line_start": 43
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "Real numbers are identified with their corresponding complex pairs. Lean retains RealNumber as the coordinate type and uses definition_72 explicitly. RealComplexStructuralCorrespondence proves the required bijection and preservation laws; Definition 72 transfers all six classifications. The complex zero and one retain the names definition_58 and definition_59, corresponding to the source replacement of n and e by 0 and 1.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "Real numbers are identified with their corresponding complex pairs. Lean retains RealNumber as the coordinate type and uses definition_72 explicitly. RealComplexStructuralCorrespondence proves the required bijection and preservation laws; Definition 72 transfers all six classifications. The complex zero and one retain the names definition_58 and definition_59, corresponding to the source replacement of n and e by 0 and 1.",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
+    }
+  },
+  {
+    "id": "V.S10.convention.P147L003O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 10,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 147,
+      "printed_page": "133",
+      "line_start": 3
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "Complex numbers may now be denoted by letters of any alphabet. Lean uses typed ComplexNumber variables; the distinguished imaginary unit is definition_73.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "Complex numbers may now be denoted by letters of any alphabet. Lean uses typed ComplexNumber variables; the distinguished imaginary unit is definition_73.",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
+    }
+  },
+  {
+    "id": "V.S10.convention.P147L031O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 10,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 147,
+      "printed_page": "133",
+      "line_start": 31
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "The pair brackets may be replaced by canonical notation u+v i. Lean uses canonicalForm; Theorem 301 proves existence and uniqueness, and the concluding unnumbered formulas verify equality and arithmetic in that notation.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "The pair brackets may be replaced by canonical notation u+v i. Lean uses canonicalForm; Theorem 301 proves existence and uniqueness, and the concluding unnumbered formulas verify equality and arithmetic in that notation.",
+      "sha256": "aab2b18d8e62ba6ff8c42ffb53b56551cbc8580cb34a12dfa159048deb813f8f"
+    }
   }
 ]

@@ -51,7 +51,7 @@ strings, including Roman numerals.
 Numbered declaration names preserve the original number, for example
 `Landau.FoundationsOfAnalysis.ChapterI.theorem_6`. Readable names are separate
 PascalCase aliases. They must be implemented as direct `abbrev` references to
-the numbered declaration. The proposed name for Theorem 6 is
+the numbered declaration. The alias for Theorem 6 is
 `Landau.FoundationsOfAnalysis.ChapterI.AdditionIsCommutative`.
 
 Unnumbered items have explicitly synthetic identifiers such as
@@ -60,11 +60,11 @@ and order within that line. They remain stable when an earlier omitted item is
 discovered. They are not Landau numbering. Local list labels such as `1)` on
 printed page 1 are retained separately and are not promoted to numbered theorems.
 
-`coverage/unnumbered.json` is an **open candidate inventory**, including
-definitions embedded in prose, notation conventions, terminology, and supporting
-claims. Its current entries do not establish exhaustive unnumbered coverage.
-Definitions embedded inside a numbered definition may require subentries where
-they introduce separately used concepts. The user explicitly set the required
+`coverage/unnumbered.json` contains the completed main-text inventory: 213
+mathematical records and 24 documented conventions, including definitions
+embedded in prose, terminology, and supporting claims. Every main-text page
+has a corresponding image-and-text audit. Components embedded inside a
+numbered definition are also registered and linked from its review. The user explicitly set the required
 scope to begin at printed page 1 on 2026-12-10. The prefaces are excluded, as
 recorded in `coverage/scope.json`; the index is reference material. No preface
 exercise, metatheoretic remark, or external calculus reference is counted as a
@@ -89,9 +89,9 @@ Status meanings:
 | verified | Implementation passed a recorded Lean check; rerun before relying on it |
 | documented | Unnumbered syntax/terminology explained in a hash-checked documentation section; not a proof |
 
-The full-source completion flag stays false until every in-scope page has been audited
-for unnumbered material and all statement ambiguities are resolved. The current
-numbered-heading completion flag does not assert this stronger property.
+The full-source completion flag is derived from every in-scope page audit and
+resolution of all statement ambiguities. It is now true. The separate
+numbered-heading completion flag alone does not assert this stronger property.
 
 ### Page audit evidence
 
@@ -127,6 +127,6 @@ reported extraction quality. Do not translate these formulas from OCR alone.
 | PDF 113, printed 99, lines 5 and 18 | Theorems 227 and 228 merge into preceding formulas | Both headings confirmed on PDF image |
 | PDF 147, printed 133 | Last theorem and definition | Image confirms Definition 73 and Theorems 300–301 |
 
-Pending: review the remaining statement formulas, domain restrictions, cases,
-existence/uniqueness clauses, proof dependencies, and unnumbered content against
-the source. This is remaining work, not an unavailable-source blocker.
+All main-text statement formulas, domain restrictions, cases, existence and
+uniqueness clauses, proof dependencies, and unnumbered content have recorded
+source review. No unresolved interpretation issue remains in the agreed scope.

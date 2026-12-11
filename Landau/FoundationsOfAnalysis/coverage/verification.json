@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 867,
-  "checked_constants_including_aliases": 1445,
+  "checked_declarations": 881,
+  "checked_constants_including_aliases": 1473,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -5050,6 +5050,142 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p135_l079_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.TranslatedIntervalBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p136_l028_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.TranslateIntervalPermutation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p136_l029_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.TranslatedIntervalPermutationIsCorrespondence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p137_l019_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ThreeTermSignedSequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p137_l027_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.FiniteTriangleInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p137_l038_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.InitialAbsoluteSumBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p138_l012_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.SuccessorAbsoluteSumBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p138_l028_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ProductAbsoluteValueInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p139_l007_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ZeroProductInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_definition_p141_l019_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.ProductPowerInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.unnumbered_definition_p144_l011_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section9.NestedPowerInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_definition_p145_l042_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.PositiveIntegralComplexDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_definition_p146_l024_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.ComplexNaturalInductionPullback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.unnumbered_supporting_result_p146_l030_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section10.RealComplexStructuralCorrespondence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -6450,16 +6586,19 @@
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean": "565c741f3b6787b1e2f96f20701a18645006e2443417bf8c7bdf6ba489a9e274",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean": "2116ebc283520cbfbc1ed05013ceb521ce044bfd24b6cc5dfcd91b7a0518fe09",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean": "c0806c909c76ded9813e2a972381024ff444956b47b0e6d7bc5cbaaea4691dc0",
+    "Landau/FoundationsOfAnalysis/ChapterV/IdentificationProofObjects.lean": "3dcf0aef59de14b8c148d14baf6712813efa283bc14495d8b54f75804e7de579",
     "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean": "794cfc02fa691942ecb34a4c925ab02ed31988ca17a507ee072167ee059cf247",
+    "Landau/FoundationsOfAnalysis/ChapterV/IntervalAbsoluteProofObjects.lean": "26bc67fe3983b2ea98857a01cd267b9358c4649bd0f8fbc105f23c6a061abc52",
     "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean": "c13ba1b3c0f1965d9e9f923f3ae75af855882c2d32f1243d851f16f824a87cbd",
     "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean": "cc4b85c24cf74fdaca3eec0b3bb89a272c0dbe8c74c8d66cb0592a077b9dda07",
     "Landau/FoundationsOfAnalysis/ChapterV/MultiplicativeProofObjects.lean": "316b53357834249e247b93024bf0944d4bbcaa78ef3963eaebfa88f3d64a969b",
     "Landau/FoundationsOfAnalysis/ChapterV/PowerLaws.lean": "d3936576395c4c9f3dd0aa296d61962ce1fa9d0bc985578f97a16d57ec9f81cd",
+    "Landau/FoundationsOfAnalysis/ChapterV/PowerProofObjects.lean": "e41d84560ade7ba354f5b5e171ec717abc0e95ae74f680e976199830d4ddf997",
     "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean": "032aa068943500d28d7870ba799e5e28534703ba531fb36ef25a43f8283674fa",
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean": "085ff251f3ea1c92a2f215fd106f247b11a651bf10a23c5d709bb8db84ebfd96",
     "Landau/FoundationsOfAnalysis/ChapterV/RestrictedCorrespondences.lean": "3947d7841b225042481170c332a962be16aab689983ef931911f4d699b0f6972",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "0671076b063825a343595dde70cbeaf22a7db8216e24144f529fa3f08ab825c3"
+    "Landau.lean": "cc496f495d050147f1e8e400d285bb5974e45e2564e19e700121d36d07fceefc"
   }
 }

@@ -1738,5 +1738,192 @@
       "V.S8.supporting-result.P134L005O01"
     ],
     "coverage_notes": "Theorem 283 conclusion, Definition 70, and the opening hypotheses of Theorem 284 reviewed. The endpoint-fixed map is proved bijective. Signed integer endpoints, shifted index bounds, and agreement of Definitions 69 and 70 are already separately recorded; no additional unnumbered item occurs."
+  },
+  {
+    "pdf_page": 135,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "5c98c26f4c2540de28e46d87de94093ed225d560be5056e52fd57afb14062886",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-284",
+      "theorem-285",
+      "V.S8.supporting-result.P135L079O01"
+    ],
+    "coverage_notes": "Theorems 284 and 285 reviewed, with signed nonempty intervals and the strict split point retained. The translated interval bounds are separately recorded. Theorem 285 proof continues on PDF 136."
+  },
+  {
+    "pdf_page": 136,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "21bc9567d6d62d092bbb60053522ef143ecbc339f34af50eff067110ab6fee98",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-285",
+      "theorem-286",
+      "V.S8.convention.P136L041O01",
+      "V.S8.convention.P136L062O01",
+      "V.S8.convention.P136L066O01",
+      "V.S8.definition.P136L028O01",
+      "V.S8.supporting-result.P136L029O01"
+    ],
+    "coverage_notes": "Theorem 285 conclusion and Theorem 286 reviewed. The translated permutation and its bijectivity are separately recorded. Ellipsis, left association, and repeated multiplication conventions are already recorded separately."
+  },
+  {
+    "pdf_page": 137,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "bd4ad7b2f7ac2cb7e93a0df7743744d8ba22e037ef715dd1734e2c117410465e",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-287",
+      "V.S8.convention.P137L005O01",
+      "V.S8.definition.P137L019O01",
+      "V.S8.definition.P137L027O01",
+      "V.S8.definition.P137L038O01",
+      "V.S8.convention.P137L021O01"
+    ],
+    "coverage_notes": "Mixed addition/subtraction notation, its explicit three-term function, return to positive integer indices, and Theorem 287 reviewed. The induction set and initial modulus bound are separately recorded. The successor step continues on PDF 138."
+  },
+  {
+    "pdf_page": 138,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "050f9626b0b7081b7ad1fee7e015f641b50728bcdd2d59aa1c82cad2e81bf3c7",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-287",
+      "theorem-288",
+      "theorem-289",
+      "V.S8.definition.P138L012O01",
+      "V.S8.definition.P138L028O01"
+    ],
+    "coverage_notes": "Theorem 287 successor bound and conclusion, Theorem 288 and its induction set, and the opening of Theorem 289 reviewed. The bound is real and its embedding equals the sum of the modulus pairs, as in the source."
+  },
+  {
+    "pdf_page": 139,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "ec5c45b207f36087e50e308775fd57889cf6a160d64d7e788465f88289023258",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-289",
+      "V.S8.definition.P139L007O01"
+    ],
+    "coverage_notes": "Theorem 289 statement conclusion and proof reviewed. The induction set records the zero-product equivalence over all bounded complex sequences; zero factors are allowed."
+  },
+  {
+    "pdf_page": 140,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "06929932e9f1ec4cf68a0931ee9091b2b31dc3385229ab25a990d07f384258ae",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-71",
+      "theorem-290",
+      "theorem-291",
+      "theorem-292",
+      "V.S9.convention.P140L007O01",
+      "V.S9.supporting-result.P140L020O01",
+      "V.S9.supporting-result.P140L023O01"
+    ],
+    "coverage_notes": "Definition 71 and Theorems 290-292 reviewed. Signed exponents and the precise power domain, including exclusion of zero to a nonpositive exponent, are separately recorded. Nonzero denominators in negative powers are proved."
+  },
+  {
+    "pdf_page": 141,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "5356117b4cb66cddda54d73c488364dceffde732d70c084340955ea83d5503b2",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-292",
+      "theorem-293",
+      "V.S9.supporting-result.P141L015O01",
+      "V.S9.definition.P141L019O01"
+    ],
+    "coverage_notes": "Theorem 292 conclusion and Theorem 293 reviewed. The positive-exponent induction set and the assertion that the product-power formula is defined on its stated domain are separately recorded. The zero and negative exponent cases introduce no further definitions."
+  },
+  {
+    "pdf_page": 142,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "6b1ba19130d90141ce4212d54a7c1784e6f802edbb8af00d8d633f8cf7e689ec",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-294"
+    ],
+    "coverage_notes": "Theorem 294 and its positive, negative, and mixed-sign exponent cases reviewed against the image. The source allows a zero base only when both exponents are positive. Displayed algebraic case calculations introduce no further definition."
+  },
+  {
+    "pdf_page": 143,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "2bec23e1c5fc0c954f340bc14142ebd4c0a0876f6fb8b1c9759a9cf44a2d22d7",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-294",
+      "theorem-295",
+      "theorem-296",
+      "theorem-297"
+    ],
+    "coverage_notes": "Theorem 294 conclusion and Theorems 295-297 reviewed against the image. Quotient and negative-power identities require a nonzero base. Theorem 297 retains the positive-exponent alternative for a possibly zero base and continues on PDF 144."
+  },
+  {
+    "pdf_page": 144,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "cb794296facaf5a0803dfe09ac108caee0c765b5ae2b3d5bcc75be7abb49868c",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-297",
+      "V.S9.definition.P144L011O01"
+    ],
+    "coverage_notes": "Theorem 297 conclusion reviewed. The induction set has a fixed nonzero complex base and fixed arbitrary signed inner exponent, with a positive outer induction variable. Zero and negative outer cases introduce no additional definition."
+  },
+  {
+    "pdf_page": 145,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "d753891f70e96b030edc956f4102dfeac19e3b4b9b00883b148241ce9176543b",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-298",
+      "theorem-299",
+      "V.S10.definition.P145L042O01"
+    ],
+    "coverage_notes": "Theorem 298 and the opening of Theorem 299 reviewed. All six arithmetic/absolute-value clauses are proved. The positive integral complex domain is separately recorded, and the successor construction is attached as a component of Theorem 299."
+  },
+  {
+    "pdf_page": 146,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "4151528d509ddbe19160bdd071c560b412ed3768e66953112f81bb2c8a9c1166",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-299",
+      "definition-72",
+      "V.S10.definition.P146L036O01",
+      "V.S10.definition.P146L037O01",
+      "V.S10.definition.P146L024O01",
+      "V.S10.supporting-result.P146L030O01",
+      "V.S10.convention.P146L043O01"
+    ],
+    "coverage_notes": "Theorem 299 conclusion, real embedding identification, comparison definitions, and Definition 72 reviewed. The induction pullback and structural correspondence are recorded. Definition 72 has checked components for real, integral, rational, irrational, positive, and negative classifications. Replacement and zero/one notation are documented without new axioms."
+  },
+  {
+    "pdf_page": 147,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "81381f0dbe6c1951138c94a739bb3d337c29d82ef5e068b04b37b0711ee42397",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-73",
+      "theorem-300",
+      "theorem-301",
+      "V.S10.supporting-result.P147L038O01",
+      "V.S10.supporting-result.P147L039O01",
+      "V.S10.supporting-result.P147L040O01",
+      "V.S10.supporting-result.P147L033O01",
+      "V.S10.convention.P147L003O01",
+      "V.S10.convention.P147L031O01"
+    ],
+    "coverage_notes": "Alphabet and canonical-notation conventions, Definition 73, Theorems 300-301, and the concluding equality, addition, subtraction, and multiplication formulas reviewed. The formulas are separately recorded and verified; Theorem 301 includes both the coordinate identity and uniqueness."
+  },
+  {
+    "pdf_page": 148,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "58be6d99c303131b788969a358fe9ea1b8d2c15676af0284a00a5a5e963b76fb",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "V.S10.supporting-result.P148L005O01"
+    ],
+    "coverage_notes": "The final canonical division formula reviewed. Its denominator is nonzero precisely under the source condition that the divisor coordinates are not both zero. The formula and its domain proof are already registered; no additional definition or theorem occurs on this final main-text page."
   }
 ]
