@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 677,
-  "checked_constants_including_aliases": 1354,
+  "checked_declarations": 687,
+  "checked_constants_including_aliases": 1374,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -3160,6 +3160,106 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableSubspaces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.CountableUnionSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.ContinuousImagesSeparableNotComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableIffDisjointOpenCollectionsCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.DescendingClosedFamilyMinimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.DensityBaseCoverCardinalEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableClosure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.CompleteUncountableCardinalCorrection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.BoundedRealSequencesNotSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableIffCountableClosedIntersectionProperty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -5619,9 +5719,16 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/RealUniform.lean": "b00e18723ee65f0b856984f8964267aa5b362f7ef6c0aa8825bd3f1b6b7cf18c",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/ReciprocalSpace.lean": "0c866781bc089949e7eca7ead24e9403983b7342b11fbedcba35cf10aaa73a8c",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Subsequences.lean": "6be0f2e6575e9538b8037372019ccbcad12b575704f93d5e313fcf6233ab3976",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/BoundedSequences.lean": "e24b54ab48b3898b86c6742d52a103838bffd6a91b770f9c62eba7d4eda1a9a9",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/CardinalDensity.lean": "7410b2165f4a8f45c261c81f2b2da61f095f935a19383beaced5fcc0d704e91a",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/ClosedIntersection.lean": "233fbe5bbe5a7bc1bb07afa1a9f56c5f26a1ce0b664cc9da90c8532bb77cbf50",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/DisjointOpenSets.lean": "04da4d6a4a9b81fa6accc518bc0b4c2e236b12bb7039b80eb4212a4beff34c6c",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/MinimalClosedFamily.lean": "0b374700b49e6f4232e690c7f17a9d22e46440d9b01e74512eea0f1137548882",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/Separability.lean": "e527de75c6dc6fb8df00e8950fe4df4b589f90a66624ee5cb8e85f362e8aafe9",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean": "72183a6b6dd8cf9190b1fda382f9ab7898e4616e488b2b8fc11a494fe4708d79",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "56fe7fb261b2ce7af0e47c4376e255b619ca51ebbb4f97ea400d954306be7526",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableClosureCardinality.lean": "ef010e1c6777488a9a754760bfe7f67421e7349d47bf3cfcc8a110e7c694bd08",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableExercises.lean": "08e6e6b4fdb37f98550c0bfcc5d409f9c71495fa03559d9daac3bd1557dced28",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "b58b99f05076482f3aca5c1bdf161bc9b95848a19076fcf76a515245be4a537b",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
