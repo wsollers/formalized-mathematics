@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 329,
-  "checked_constants_including_aliases": 573,
+  "checked_declarations": 341,
+  "checked_constants_including_aliases": 589,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -1750,6 +1750,36 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_161": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.PositiveCutHasUniqueSquareRoot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.definition_42": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.IsIrrationalCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.theorem_162": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.IrrationalCutExists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -2012,6 +2042,16 @@
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterIII.Section5.CutTimesReciprocalEqualsOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_supporting_result_p079_l064_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section5.RationalsWhoseSquaresAreBelowCutFormCut": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -2356,6 +2396,43 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.rational_common_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.rational_square_expansion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.rational_square_can_increase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.squareRootLowerClass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.squareRoot_class_is_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.nat_square_ne_twice_square": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -2383,6 +2460,8 @@
     "Landau.FoundationsOfAnalysis.ChapterI.one_val": []
   },
   "lean_source_sha256": {
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "bf81842e8d02855b0b36f7949825da9699af8b3e6c69cb125e4a477672858b00",
+    "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff",
     "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean": "619f3727896ba7a6cc02ca47fd5fd001493b8773495d5304cbe97d1f6f0cc31f",
     "Landau/FoundationsOfAnalysis/ChapterI/Basic.lean": "6351b02fd4b6ffe72f0c707a82ce5878901b5ad7f9d718793bb4fd1a61eed8fd",
     "Landau/FoundationsOfAnalysis/ChapterI/Multiplication.lean": "8952ce8a3ace8f60fecf6224edf0cccb282b758c2054274290ef2b3bde83f383",
@@ -2397,13 +2476,15 @@
     "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean": "e7cbd418fe09786a223932680d6ca71782d69594888dd2ac5144c068777c580b",
     "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean": "e3bf6a02519eb56d5bc5731979c6b62d363c4cb694b9a66e701acfcc80643f8d",
     "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean": "4f887eac16a6e064c7f243a3940d41c45ea9ba73a424d8a71229f1b76c5f4699",
+    "Landau/FoundationsOfAnalysis/ChapterIII/Irrationality.lean": "dbe2c466f655759fbea73b4f10f066370ff63f14c2e2b19e3de7c7c7d51d5907",
     "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean": "2bd0949309dee8bd489b904bf4df40f93e86d0335d7fd2ee5948f3dbea637389",
     "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean": "cd722a36f7b9b86cce8822d2c85461471417afa359e454c58b2ea878761a49c1",
     "Landau/FoundationsOfAnalysis/ChapterIII/Order.lean": "ee58a0ef446f1d2da84d5fd7ae19d97a5d0440a41b6c0feba5705d53a2d68a6d",
     "Landau/FoundationsOfAnalysis/ChapterIII/RationalCuts.lean": "8659405ff335127f985a9a218a132205222c5b14516f2c871564e4f915235506",
     "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean": "9dcc566540f812b6d51a6e82632dc939ec10736fce0faab1387d583fb071c781",
     "Landau/FoundationsOfAnalysis/ChapterIII/Reciprocals.lean": "0f3b30420fe6c1b46faa8f1ea4b2ad3415675d0b1b2c6d782414531021948dc5",
+    "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean": "212ad58126c500f08331742008d076d535338ac029c3ee402aec7aec8ab4fa4b",
     "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean": "57d14935bda351dd3a2b70cb877cc6a1e9e4d4892e035912bd8c946ec038193f",
-    "Landau.lean": "09510ae86341b68f3af74f9c4e6114e670bb6180a90db014a9211b39d1b2fecc"
+    "Landau.lean": "ce6772de6c6105e67ea128081e83d89f0a5f21fada0b08427228e9cedc6a4806"
   }
 }

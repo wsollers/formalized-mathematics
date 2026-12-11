@@ -5329,11 +5329,20 @@
         "line_start": 49
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_161",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.PositiveCutHasUniqueSquareRoot",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut_square",
+        "support:Landau.FoundationsOfAnalysis.UniqueExists",
+        "theorem-122",
+        "theorem-123",
+        "theorem-147"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+      "summary": "Every positive cut has exactly one positive square root."
     },
     {
       "id": "definition-42",
@@ -5349,11 +5358,15 @@
         "line_start": 23
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.definition_42",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.IsIrrationalCut",
+      "dependencies": [
+        "definition-39",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Irrationality.lean",
+      "summary": "An irrational number is a cut which is not rational."
     },
     {
       "id": "theorem-162",
@@ -5369,11 +5382,27 @@
         "line_start": 26
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.theorem_162",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.IrrationalCutExists",
+      "dependencies": [
+        "definition-24",
+        "definition-26",
+        "definition-41",
+        "definition-42",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_cases",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.nat_square_ne_twice_square",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_mul",
+        "theorem-154",
+        "theorem-161"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Irrationality.lean",
+      "summary": "There exists an irrational positive cut, witnessed by the square root of two."
     },
     {
       "id": "definition-43",
@@ -10321,6 +10350,35 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
       "summary": "The reciprocal identity in the transferred rational-cut notation after Definition 41."
+    },
+    {
+      "id": "III.S5.supporting-result.P079L064O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 79,
+        "printed_page": "65",
+        "line_start": 64
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_supporting_result_p079_l064_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.RationalsWhoseSquaresAreBelowCutFormCut",
+      "dependencies": [
+        "definition-28",
+        "definition-41",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootLowerClass",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRoot_class_is_cut",
+        "theorem-158"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+      "summary": "The rationals whose squares are below a given cut constitute a cut."
     }
   ],
   "supporting_declarations": [
@@ -11509,6 +11567,148 @@
         "theorem-82",
         "theorem-83"
       ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_common_lower",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.rational_common_lower",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Find a positive rational below two given positive rationals.",
+      "dependencies": [
+        "theorem-81",
+        "theorem-82",
+        "theorem-86",
+        "theorem-90"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_square_expansion",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.rational_square_expansion",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Expand a rational square for a positive increment estimate.",
+      "dependencies": [
+        "theorem-102",
+        "theorem-104",
+        "theorem-93"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_square_can_increase",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.rational_square_can_increase",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Increase a rational while keeping its square below a larger rational.",
+      "dependencies": [
+        "definition-23",
+        "definition-26",
+        "definition-27",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_common_lower",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_square_expansion",
+        "theorem-102",
+        "theorem-105",
+        "theorem-82",
+        "theorem-83",
+        "theorem-86",
+        "theorem-92",
+        "theorem-94",
+        "theorem-96"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootLowerClass",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.squareRootLowerClass",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Define the square-root lower class using rational squares.",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRoot_class_is_cut",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.squareRoot_class_is_cut",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Verify all cut conditions for the square-root lower class.",
+      "dependencies": [
+        "II.S5.supporting-result.P056L014O01",
+        "III.S1.supporting-result.P058L019O01",
+        "definition-26",
+        "definition-28",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_common_lower",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.rational_square_can_increase",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootLowerClass",
+        "theorem-102",
+        "theorem-105",
+        "theorem-107",
+        "theorem-119",
+        "theorem-120",
+        "theorem-82",
+        "theorem-83",
+        "theorem-86",
+        "theorem-92",
+        "theorem-94"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Construct the square root as an actual cut.",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootLowerClass",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRoot_class_is_cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut_square",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut_square",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove that the constructed square-root cut squares to the original cut.",
+      "dependencies": [
+        "III.S1.supporting-result.P058L019O01",
+        "definition-41",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut",
+        "theorem-102",
+        "theorem-105",
+        "theorem-120",
+        "theorem-158",
+        "theorem-160",
+        "theorem-81",
+        "theorem-82"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIII.nat_square_ne_twice_square",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.nat_square_ne_twice_square",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Irrationality.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Exclude a square equal to twice a positive square by parity and strong-induction descent.",
+      "dependencies": []
     }
   ],
   "pages": [

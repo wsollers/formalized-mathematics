@@ -2628,5 +2628,55 @@
     ],
     "summary": "Any rational Z strictly above a product of cuts can be expressed as a product XY of rationals whose rational cuts are at least the respective factors.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean"
+  },
+  "theorem-161": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.PositiveCutHasUniqueSquareRoot",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut_square",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists",
+      "theorem-122",
+      "theorem-123",
+      "theorem-147"
+    ],
+    "summary": "Every positive cut has exactly one positive square root.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean"
+  },
+  "definition-42": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.IsIrrationalCut",
+    "dependencies": [
+      "definition-39",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "summary": "An irrational number is a cut which is not rational.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Irrationality.lean"
+  },
+  "theorem-162": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.IrrationalCutExists",
+    "dependencies": [
+      "definition-24",
+      "definition-26",
+      "definition-41",
+      "definition-42",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_cases",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_mul_ofFraction",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.nat_square_ne_twice_square",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_mul",
+      "theorem-154",
+      "theorem-161"
+    ],
+    "summary": "There exists an irrational positive cut, witnessed by the square root of two.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Irrationality.lean"
   }
 }

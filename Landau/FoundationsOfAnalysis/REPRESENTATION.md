@@ -179,3 +179,19 @@ of old rational numbers from comparison of their images as cuts. Theorem
 160 uses division and rational-cut density to find strict upper rational
 factors, which imply the source’s required non-strict comparisons. This
 replaces the source’s product-error estimate without changing its statement.
+
+## Square roots and irrationality
+
+Theorem 161 constructs a cut whose lower rationals have squares in the given
+cut. A positive increment estimate proves the absence of a greatest lower
+rational. The product equality uses rational upper factors from Theorem 160;
+strict product monotonicity proves uniqueness. The source construction assertion
+is separately tracked at printed p. 65 (PDF 79, line 64).
+
+Definition 42 is precisely the negation of rationality from Definition 39.
+Theorem 162 uses the constructed square root of the positive integer two. A
+rational representation would yield x squared equal to twice y squared, with
+y positive. Parity and strong induction produce an impossible smaller positive
+denominator. This replaces Landau’s subtraction descent without changing the
+statement or using ambient real numbers, rational square-root axioms, or a
+pre-existing irrationality theorem.

@@ -1545,5 +1545,34 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean",
     "summary": "The reciprocal identity in the transferred rational-cut notation after Definition 41."
+  },
+  {
+    "id": "III.S5.supporting-result.P079L064O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 79,
+      "printed_page": "65",
+      "line_start": 64
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_supporting_result_p079_l064_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.RationalsWhoseSquaresAreBelowCutFormCut",
+    "dependencies": [
+      "definition-28",
+      "definition-41",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootLowerClass",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRoot_class_is_cut",
+      "theorem-158"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+    "summary": "The rationals whose squares are below a given cut constitute a cut."
   }
 ]
