@@ -5200,9 +5200,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.naturalOrdinals",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.NaturalOrdinals",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "summary": "The empty order has ordinal zero, finite n-element chains have ordinal n and cardinal n, and the natural order has type omega, initial for aleph-zero.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -5222,9 +5222,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.omegaSuccessor",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OmegaSuccessor",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "summary": "The natural order with a last point has type omega+1; this differs from omega while both have cardinal aleph-zero.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -5244,9 +5244,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.epsilonZero",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.EpsilonZero",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "summary": "The supremum of the finite omega-exponentiation towers is epsilon-zero; its cardinal remains aleph-zero.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -5266,12 +5266,12 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.transfiniteInduction",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.TransfiniteInduction",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "summary": "If a predicate holds at each ordinal whenever it holds at all predecessors, it holds everywhere. The stated base case is redundant.",
-      "mathlib_reference": null,
-      "proof_origin": "local"
+      "mathlib_reference": "WellFoundedLT.induction",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.2.exercise-1",
@@ -5288,12 +5288,12 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_1",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlephOneToAlephZero",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Exercises.lean",
       "summary": "Aleph-one to the power aleph-zero equals the continuum.",
-      "mathlib_reference": null,
-      "proof_origin": "local"
+      "mathlib_reference": "Cardinal.power_aleph0_of_le_continuum",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.2.exercise-2",
@@ -5310,9 +5310,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_2",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrdinalAdditionLaws",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Exercises.lean",
       "summary": "Order sums represent addition and are well-ordered; addition is not commutative, is left-cancellative, and is not right-cancellative, with explicit omega examples.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -5332,9 +5332,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_3",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlephTwoToAlephZero",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Exercises.lean",
       "summary": "Aleph-two to the power aleph-zero equals the maximum of aleph-two and the continuum.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -5354,9 +5354,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_4",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.WellOrderExtension",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Exercises.lean",
       "summary": "A partial order with the descending chain condition extends to a well-founded linear order.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -16212,8 +16212,8 @@
         "printed_page": "56",
         "line_start": 20
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "Order-isomorphic well-orders have equal cardinals; ordinal.card is surjective but not injective.",
       "dependencies": [],
@@ -16234,8 +16234,8 @@
         "printed_page": "56",
         "line_start": 43
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "Positive limit ordinals are positive left multiples of omega: omega is first, omega*2 second; the supremum of omega*n for natural n is omega^2.",
       "dependencies": [],
@@ -16256,8 +16256,8 @@
         "printed_page": "57",
         "line_start": 3
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "Positive finite powers of omega and omega^omega remain countably infinite; omega^omega is the supremum of the finite powers.",
       "dependencies": [],
@@ -16278,15 +16278,15 @@
         "printed_page": "57",
         "line_start": 23
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "The aleph function is strictly increasing and enumerates exactly the infinite cardinals.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.alephEnumerationProperties",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlephEnumerationProperties",
-      "mathlib_reference": null,
-      "proof_origin": "local"
+      "mathlib_reference": "Cardinal.range_aleph",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.2.claim.P071L026",
@@ -16300,8 +16300,8 @@
         "printed_page": "57",
         "line_start": 26
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "The first three positive limit cardinals are aleph-zero, aleph-omega and aleph-(omega*2).",
       "dependencies": [],
@@ -16322,8 +16322,8 @@
         "printed_page": "57",
         "line_start": 29
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "The first uncountable ordinal is initial for aleph-one; its predecessors are exactly the finite or countably infinite ordinals, and there are aleph-one countably infinite predecessors.",
       "dependencies": [],
@@ -16344,8 +16344,8 @@
         "printed_page": "57",
         "line_start": 34
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "The iteration starting at zero and sending an ordinal to the initial ordinal of its aleph is strictly increasing, beginning zero, omega, omega indexed by omega.",
       "dependencies": [],
@@ -16366,15 +16366,15 @@
         "printed_page": "57",
         "line_start": 49
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "An ordinal-indexed dependent construction from all earlier values has a function satisfying its recursion equation.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.transfiniteConstruction",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.TransfiniteConstruction",
-      "mathlib_reference": null,
-      "proof_origin": "local"
+      "mathlib_reference": "WellFoundedLT.fix_eq",
+      "proof_origin": "mathlib"
     }
   ],
   "excluded_candidates": {

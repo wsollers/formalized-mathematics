@@ -200,3 +200,8 @@ include the ordinal examples, aleph and limit-cardinal observations, induction,
 recursion, and all four exercises. The first sixteen entries, including
 Theorems 24–25, are verified. The universe lift and source notation
 conventions are explicit in DOMAIN_AUDIT.
+
+Section 3.2 is complete: all 32 items and all four exercises are verified.
+The epsilon-zero tower limit and countability, positive limit ordinals and
+cardinals, first uncountable ordinal, transfinite recursion, and all three
+starred exercises are included without deferral.

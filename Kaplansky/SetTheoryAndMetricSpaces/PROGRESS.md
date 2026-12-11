@@ -49,7 +49,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 2.5 | 9 | 9 | 5 | 4 | 0 |
 | 2.6 | 30 | 30 | 15 | 15 | 0 |
 | 3.1 | 27 | 27 | 10 | 17 | 0 |
-| 3.2 | 32 | 16 | 14 | 2 | 16 |
+| 3.2 | 32 | 32 | 18 | 14 | 0 |
 | 3.3 | 17 | 0 | 0 | 0 | 17 |
 | 3.4 | 6 | 0 | 0 | 0 | 6 |
 | 4.1 | 35 | 0 | 0 | 0 | 35 |
@@ -68,9 +68,9 @@ or tactics, including the concrete examples. Every cited name is recorded in
 
 Numbered theorems verified: **25/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 403 source
-declarations, one supporting theorem, and their 404 direct aliases pass the
-transitive axiom audit (808 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 419 source
+declarations, one supporting theorem, and their 420 direct aliases pass the
+transitive axiom audit (840 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -126,7 +126,10 @@ Section 3.1 is complete: all 27 entries, including all eleven exercises and
 all four starred exercises. Permutations supply the lower bound for the
 number of orders; relations supply the upper bound. Exercise 11 separates
 the accessible initial part from the reverse-well-founded final part.
-No starred exercise has been deferred. Section 3.2 is audited: 32 retained entries. Its ten definitions,
-Theorems 24–25, order-type equivalences, Burali–Forti universe formulation,
-and least initial ordinal are verified. Sixteen claims/examples/exercises remain.
+No starred exercise has been deferred. Section 3.2 is complete: all 32 entries and all four exercises, including
+three starred exercises. The ordinal examples include the limit enumerations,
+countability of epsilon-zero, the first uncountable ordinal, and transfinite
+recursion. The aleph-two exponent calculation uses regularity to bound each
+countable map inside a smaller initial segment. No exercise is deferred.
+Next: Section 3.3, whose page images have been reviewed.
 The rest of the book remains open; a successful build is not full coverage.

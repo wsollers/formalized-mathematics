@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 404,
-  "checked_constants_including_aliases": 808,
+  "checked_declarations": 420,
+  "checked_constants_including_aliases": 840,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -1568,6 +1568,86 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.naturalOrdinals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.NaturalOrdinals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.omegaSuccessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OmegaSuccessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.epsilonZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.EpsilonZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.transfiniteInduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.TransfiniteInduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlephOneToAlephZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrdinalAdditionLaws": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlephTwoToAlephZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.WellOrderExtension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -2728,6 +2808,86 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.ordinalCardinalMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrdinalCardinalMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.limitOrdinalExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.LimitOrdinalExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.countableOrdinalPowers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.CountableOrdinalPowers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.alephEnumerationProperties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlephEnumerationProperties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.limitCardinalExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.LimitCardinalExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.firstUncountableProperties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.FirstUncountableProperties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.alternatingAlephOrd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlternatingAlephOrd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.transfiniteConstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.TransfiniteConstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -3006,8 +3166,10 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/Exercises.lean": "265274646862449bcd95b795618b45790a643b60e48483617357e71b09e82939",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/OrderCounts.lean": "7e8673b22a479f0591f46470f982e28322f754a2d7aa6ea8fefc611a6eb366e8",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean": "3ac41d7194bb0f189cf7f40c28a8b754b42a951414436e9e7096f12f2f809dd7",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Examples.lean": "6dafad4e1bb882de50038b9d999ec745e80a08694ddd1b4de0bb32f7adcc9e32",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Exercises.lean": "06113a864e396262e14dfd6faed932d40c72be6e032b17674cea6a540f6e57ed",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean": "0077b4625bcefbf4199edb0ac7110363c999faf803c853bc9f6b91bb5220080b",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "fa9757ef1da10d8f723303a972b808a655feb3c17251ddeddd2ea2c0d30678d3",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "f3f7e538826f3261f7e4456320a88b0580ce2a519c3d4b5296891e347567e2ab",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

@@ -24,3 +24,5 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.Exercises
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.OrderCounts
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.Decomposition
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_2.Ordinals
+import Kaplansky.SetTheoryAndMetricSpaces.Section3_2.Examples
+import Kaplansky.SetTheoryAndMetricSpaces.Section3_2.Exercises
