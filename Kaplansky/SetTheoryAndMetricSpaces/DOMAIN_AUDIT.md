@@ -270,3 +270,9 @@ PDF images 122–125 were inspected. Theorem 77 and Exercises 1(c), 2 and 3 requ
 The image of printed page 109 says AK<1, despite the cached transcription AL<1. The correct contraction condition is AL<1; AK<=B controls the self-map. Page 110 also uses K in place of L in its difference estimate and contraction factor. Equation (26) fails for x<0 because its right side is an oriented integral of a nonnegative function. The formal estimates use an absolute integral or the unordered interval, giving the factor |x|L and then AL.
 
 The ODE theorem concerns solutions staying inside the specified rectangle. Endpoint derivatives are taken within the interval, since no extension of the field beyond the rectangle is assumed. Both the differential and integral formulations are retained.
+
+## Section 6.3: category and Mazur's game
+
+PDF images 125–128 were inspected, including the blank page 128. Theorem 79 requires a nonempty complete space and asserts that its whole space is not meagre. Ball criteria use strictly positive radii. Isolation means isolation in the ambient space. The rational and convergent-sequence examples are interpreted in the relative topology of [0,1].
+
+Mazur's game as printed permits degenerate intervals: the first player with target {x} can choose [x,x], after which every legal nested interval and the outcome equal x. This refutes the stated meagre-target strategy claim. The corrected game requires every move to have positive length, as well as the printed upper length bound. Its response strategy avoids successive nowhere dense pieces, and nested intervals of shrinking length still determine a unique point.

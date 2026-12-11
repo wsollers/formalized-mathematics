@@ -10404,17 +10404,19 @@
         "printed_page": "111",
         "line_start": 15
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.definition_P125L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.nowhereDense",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.NowhereDense",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryBasics.lean",
+      "summary": "Nowhere dense means Mathlib IsNowhereDense.",
+      "mathlib_reference": "IsNowhereDense",
+      "proof_origin": "mathlib"
     },
     {
       "id": "6.3.prose-candidate.P125L023",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "6.3",
@@ -10424,17 +10426,19 @@
         "printed_page": "111",
         "line_start": 23
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.prose_candidate_P125L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.singletonNowhereDense",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.SingletonNowhereDense",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A singleton is nowhere dense iff its point is not isolated, where isolation means its singleton is open.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.prose-candidate.P125L038",
-      "kind": "prose-candidate",
+      "kind": "example",
       "original_identifier": null,
       "original_number": null,
       "section": "6.3",
@@ -10444,13 +10448,15 @@
         "printed_page": "111",
         "line_start": 38
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.prose_candidate_P125L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.cantorSetProperties",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CantorSetProperties",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The middle-thirds Cantor set is a closed subset of the unit interval, has cardinality continuum, and is nowhere dense in that interval.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.definition.P125L042",
@@ -10464,13 +10470,15 @@
         "printed_page": "111",
         "line_start": 42
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.definition_P125L042",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.firstCategory",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.FirstCategory",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryBasics.lean",
+      "summary": "First category means Mathlib IsMeagre.",
+      "mathlib_reference": "IsMeagre",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-78",
@@ -10486,11 +10494,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.theorem_78",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.NowhereDenseSetAvoidsBallInNonemptyOpenSet",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryBasics.lean",
+      "summary": "For a nowhere dense set A and a nonempty open U, there is a closed ball of positive radius contained in U and disjoint from A. This implies the open-ball version.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-79",
@@ -10506,14 +10516,16 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.theorem_79",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CompleteMetricSpaceIsSecondCategory",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryBasics.lean",
       "domain_correction": "Require a nonempty complete space; conclusion is second category, not merely the Baire property.",
       "domain_audit": "DOMAIN_AUDIT.md",
       "domain_issue": "metric-nonempty",
-      "mathlib_reference": null
+      "summary": "A nonempty complete metric space is of second category: its whole space is not meagre.",
+      "mathlib_reference": "not_isMeagre_of_isOpen",
+      "proof_origin": "mathlib"
     },
     {
       "id": "6.3.exercise-1",
@@ -10528,12 +10540,14 @@
         "line_start": 41
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.FiniteUnionNowhereDense",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A finite union of nowhere dense sets is nowhere dense.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.exercise-2",
@@ -10548,12 +10562,14 @@
         "line_start": 44
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CategoryMonotonicity",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Subsets of meagre sets are meagre; supersets of nonmeagre sets are nonmeagre.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.exercise-3",
@@ -10568,12 +10584,14 @@
         "line_start": 3
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.NowhereDenseNoIsolatedPoints",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A nowhere dense set contains no point isolated in the ambient metric space.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.exercise-4",
@@ -10588,12 +10606,14 @@
         "line_start": 4
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CountableMeagreIffNoIsolatedPoints",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A countable metric space is meagre in itself iff it has no isolated points.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.exercise-5",
@@ -10608,12 +10628,14 @@
         "line_start": 6
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CountableCompleteInfinitelyManyIsolatedPoints",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A countably infinite complete metric space has infinitely many isolated points.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.exercise-6",
@@ -10628,12 +10650,14 @@
         "line_start": 8
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CountableDenseOpenIntersection",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A countable intersection of dense open subsets of a complete metric space is dense.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.exercise-7",
@@ -10648,12 +10672,14 @@
         "line_start": 10
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.ProductNowhereDense",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The product of two nowhere dense subsets is nowhere dense.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.exercise-8",
@@ -10668,12 +10694,14 @@
         "line_start": 13
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.ProductFirstCategory",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The product of two metric spaces meagre in themselves is meagre in itself.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.exercise-9",
@@ -10688,12 +10716,14 @@
         "line_start": 15
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.IrrationalsNotCountableUnionClosed",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The irrational real numbers are not a countable union of closed real sets.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "A1.definition.P131L013",
@@ -18513,6 +18543,226 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.PicardUniqueSolution",
       "mathlib_reference": null,
       "proof_origin": "local"
+    },
+    {
+      "id": "6.3.definition.P125L043O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 125,
+        "printed_page": "111",
+        "line_start": 43
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "Second category is the negation of Mathlib IsMeagre.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.secondCategory",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.SecondCategory",
+      "mathlib_reference": "IsMeagre",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "6.3.theorem.P125L015O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 125,
+        "printed_page": "111",
+        "line_start": 15
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "A set is nowhere dense iff its closure contains no nonempty open subset.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.nowhereDenseCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.NowhereDenseCriterion",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.3.theorem.P125L018O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 125,
+        "printed_page": "111",
+        "line_start": 18
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "A set is nowhere dense iff its closure contains no open ball of positive radius, equivalently no closed ball of positive radius. Positive radii are required; empty ambient spaces remain allowed.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.nowhereDenseBallCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.NowhereDenseBallCriterion",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.3.theorem.P125L042O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 125,
+        "printed_page": "111",
+        "line_start": 42
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "A set is meagre iff it equals a countable union of nowhere dense subsets, matching the book wording rather than merely being contained in a union.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.firstCategoryCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.FirstCategoryCriterion",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.3.theorem.P125L025O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 125,
+        "printed_page": "111",
+        "line_start": 25
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "In a metric space with no isolated points, every finite set is nowhere dense.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.finiteNowhereDense",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.FiniteNowhereDense",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.3.example.P125L027O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 125,
+        "printed_page": "111",
+        "line_start": 27
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The rational points of the closed unit interval are countable and dense, and are not nowhere dense.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.rationalIntervalDense",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.RationalIntervalDense",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.3.example.P125L029O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 125,
+        "printed_page": "111",
+        "line_start": 29
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The range of a convergent sequence in the closed unit interval, with or without its limit, is nowhere dense.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.convergentSequenceNowhereDense",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.ConvergentSequenceNowhereDense",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.3.definition.P125L035O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 125,
+        "printed_page": "111",
+        "line_start": 35
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "The middle-thirds set is Mathlib cantorSet.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.cantorSetDefinition",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CantorSetDefinition",
+      "mathlib_reference": "cantorSet",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "6.3.theorem.P126L033O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 126,
+        "printed_page": "112",
+        "line_start": 33
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "Nested nonempty closed real intervals whose lengths tend to zero have a unique common point; this supplies the outcome of Mazur's game.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.nestedIntervalsUniquePoint",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.NestedIntervalsUniquePoint",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.3.exercise.P126L036O01",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 126,
+        "printed_page": "112",
+        "line_start": 36
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "For a meagre target in the unit interval, choose after each opponent move a positive-length closed subinterval of prescribed small length avoiding the next nowhere dense piece. Every shrinking nested play following these responses has its unique limit outside the target. Require all legal intervals to have positive length; the printed version allowing singleton moves is false.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.mazurAvoidanceStrategy",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.MazurAvoidanceStrategy",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -19516,28 +19766,28 @@
       "printed_page": "111",
       "librarian_printed_page": "111",
       "librarian_text_sha256": "67ad7c037eff80138a1497f30ed013858471ee9c2a0f796e1f0a2f51b720e832",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 126,
       "printed_page": "112",
       "librarian_printed_page": "112",
       "librarian_text_sha256": "910896353ba03b5723e284b1039126434c8c43674d754af1ac6803c171cc3dc0",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 127,
       "printed_page": "113",
       "librarian_printed_page": "113",
       "librarian_text_sha256": "4ada306976f7dd56a6f815c7d05e7e45b41e40c97e0a2906171ec944acf8e932",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 128,
       "printed_page": "114",
       "librarian_printed_page": "114",
       "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 129,

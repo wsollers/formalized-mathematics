@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 759,
-  "checked_constants_including_aliases": 1518,
+  "checked_declarations": 768,
+  "checked_constants_including_aliases": 1536,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -3768,6 +3768,46 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.nowhereDense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.NowhereDense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.firstCategory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.FirstCategory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.theorem_78": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.NowhereDenseSetAvoidsBallInNonemptyOpenSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.theorem_79": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CompleteMetricSpaceIsSecondCategory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -6070,6 +6110,56 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.secondCategory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.SecondCategory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.nowhereDenseCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.NowhereDenseCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.nowhereDenseBallCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.NowhereDenseBallCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.firstCategoryCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.FirstCategoryCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.cantorSetDefinition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CantorSetDefinition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -6459,7 +6549,8 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/FixedPointExercises.lean": "bdf2d8d556f6625d8b3070fe0fdc26b374c03d5cf5c5d8a085c036b23ee8be6c",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/FixedPoints.lean": "f90a45cf6c0cc2e2a5f09d1325ecda2c6ede4458d26c942d00421bd102970f2f",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean": "1972f3adab9b45ae17ace1178945cb7e64a5c316aa057129cde2ebf42ed12d7b",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "68178908fabe66954c666cb2f2212546745c8ac82117eaa2e676248ba8074b89",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryBasics.lean": "f3130378115b24dab15b7f7393d95b6c4e65a19bb5f271797b37803244491196",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "eb34862b13340a439a52895913b9a5a445b3f5ec90503d088b2079480d336fe9",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

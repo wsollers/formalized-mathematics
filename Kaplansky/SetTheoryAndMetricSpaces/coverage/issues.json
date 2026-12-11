@@ -273,5 +273,21 @@
     "review": "PDF images 123–124 inspected; image also corrects the cached text at page 123 line 38.",
     "problem": "The printed contraction bound incorrectly uses K instead of the Lipschitz constant L. Equation (26) uses an oriented integral of a nonnegative integrand for negative endpoints and can have a negative right side.",
     "resolution": "State the corrected factor A*L and hypothesis A*L<1, retaining A*K<=B for the self-map. Use absolute interval length or the unordered interval in integral estimates."
+  },
+  {
+    "id": "section6-3-mazur-game",
+    "status": "resolved",
+    "affected_items": [
+      "6.3.exercise.P126L036O01"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 126,
+        "line_start": 30
+      }
+    ],
+    "review": "PDF image 126 inspected.",
+    "problem": "The printed length upper bounds allow singleton moves. A player whose target is the meagre singleton {x} can choose [x,x] first and force x as the outcome, contradicting the informal exercise.",
+    "resolution": "Require every legal interval to have strictly positive length. Formalize the response rule avoiding successive nowhere dense pieces and its winning guarantee for shrinking nested play."
   }
 ]

@@ -61,12 +61,12 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 5.3 | 39 | 39 | 16 | 23 | 0 |
 | 6.1 | 17 | 17 | 6 | 11 | 0 |
 | 6.2 | 16 | 16 | 4 | 12 | 0 |
-| 6.3 | 15 | 0 | 0 | 0 | 15 |
+| 6.3 | 25 | 9 | 5 | 4 | 16 |
 | A1 | 13 | 0 | 0 | 0 | 13 |
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **77/79**.
+Numbered theorems verified: **79/79**.
 
 Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 419 source
 declarations, one supporting theorem, and their 420 direct aliases pass the
@@ -173,3 +173,5 @@ Section 6.1 core was committed as `405c4bb`. All 17 items are now verified, incl
 Section 6.1 was completed in `e37a3a9`. Section 6.2 is fully audited (16 items); its four definitions, Theorem 77 and seven ODE claims are verified. The contraction theorem retains real k<1, including negative constants. The full Picard argument includes completeness, self-mapping, the differential/integral equivalence, the corrected AL estimate, and existence and uniqueness in the rectangle, with endpoint derivatives taken within the interval. Four exercises remain in progress. The build and checker verified 754 source items plus one supporting theorem (1510 declarations and aliases).
 
 Section 6.2 core was committed as `5227d61`. All 16 items are now verified, including all four exercises and both starred exercises. Edelstein's theorem follows from minimizing displacement; uniform convergence of the maps gives convergence of their fixed points using only the limiting map's contraction constant. No new deferrals. The build and checker verified 758 source items plus one supporting theorem (1518 declarations and aliases). Section 6.3 PDF images 125–128 have been reviewed, including the blank final page.
+
+Section 6.2 was completed in `a2c1cd5`. Section 6.3 is fully audited (25 items), including the recovered Mazur game claim and informal exercise. Its four definitions, three category bridges and Theorems 78–79 are verified. All 79 numbered theorems and both numbered lemmas are now verified; this is not full-book completion, because Section 6.3 examples/exercises and the appendixes remain. The build and checker verified 767 source items plus one supporting theorem (1536 declarations and aliases).

@@ -1,0 +1,33 @@
+{
+  "section": "6.3",
+  "source_span": {
+    "start": [
+      125,
+      9
+    ],
+    "end": [
+      127,
+      16
+    ]
+  },
+  "review": "complete",
+  "evidence": "PDF images 125–128 inspected, including blank page 128, alongside cached text.",
+  "paragraph_accounting": {
+    "125:11-19": "Nowhere-dense definition, open-subset bridge and positive-radius open/closed-ball criterion retained.",
+    "125:21-31": "Singleton criterion, finite-set claim and both rational/sequence examples in the unit interval retained.",
+    "125:33-40": "Middle-thirds definition and all three Cantor-set properties retained.",
+    "125:42-44": "First and second category definitions and the countable-union bridge retained.",
+    "126:3-26": "Theorems 78 and 79 retained; nested-ball construction is proof-local. Nonempty-space correction for Theorem 79 retained.",
+    "126:28-37": "Mazur game unique-outcome claim and informal strategy exercise recovered as separate items. Positive-length legal intervals required; singleton-move counterexample recorded.",
+    "126:41-127:16": "All nine exercises retained, including starred Exercise 9.",
+    "128": "Blank page confirmed."
+  },
+  "domain_decisions": [
+    "Theorem 79 needs nonemptiness; the empty complete space is meagre.",
+    "Ball criteria and Theorem 78 use positive radii.",
+    "Isolated points mean isolation in the ambient space, not in the subset.",
+    "Rational and convergent-sequence examples use the relative topology of the closed unit interval.",
+    "Mazur game moves must be nondegenerate: a first move [x,x] with x in a singleton meagre target defeats the printed claim. Corrected response intervals have positive length and the prescribed upper length bound.",
+    "The second-category assertion is not replaced by only a BaireSpace instance."
+  ]
+}
