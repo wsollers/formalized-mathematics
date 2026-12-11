@@ -8096,9 +8096,12 @@
       "S17.prose-candidate.P074L006",
       "S14.definition.P064L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Continuation.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "PrincipalSeg",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.theorem.P075L035": {
     "kind": "theorem",
@@ -8109,9 +8112,11 @@
       "S14.definition.P064L020",
       "S17.theorem.P074L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Continuation.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.theorem.P075L037": {
     "kind": "theorem",
@@ -8122,9 +8127,11 @@
       "S17.theorem.P074L009",
       "S14.definition.P064L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Continuation.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.theorem.P076L011": {
     "kind": "theorem",
@@ -8136,9 +8143,11 @@
       "S17.prose-candidate.P074L006",
       "S17.theorem.P074L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Unions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.theorem.P076L012": {
     "kind": "theorem",
@@ -8148,9 +8157,11 @@
       "S17.theorem.P076L011",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Unions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.theorem.P076L018": {
     "kind": "theorem",
@@ -8162,9 +8173,11 @@
       "S17.theorem.P074L012",
       "S17.prose-candidate.P074L006"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Unions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.prose-candidate.P076L033": {
     "kind": "theorem",
@@ -8175,9 +8188,11 @@
       "S17.prose-candidate.P074L006",
       "S14.prose-candidate.P064L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Unions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.exercise.P076L034": {
     "kind": "definition",
@@ -8187,9 +8202,12 @@
       "S14.definition.P063L018",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Cofinal.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsCofinal",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.prose-candidate.P076L036": {
     "kind": "exercise",
@@ -8202,9 +8220,11 @@
       "S16.theorem.P070L009",
       "S17.theorem.P076L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Cofinal.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.definition.P077L013": {
     "kind": "definition",
@@ -8217,9 +8237,12 @@
       "S06.prose-candidate.P032L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Sigma, IsWellOrder",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.theorem.P077L015": {
     "kind": "theorem",
@@ -8230,9 +8253,11 @@
       "S17.definition.P075L033",
       "S14.definition.P062L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.theorem.P077L016": {
     "kind": "theorem",
@@ -8244,9 +8269,11 @@
       "S03.definition.P018L013",
       "S06.definition.P031L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.prose-candidate.P077L020": {
     "kind": "theorem",
@@ -8257,9 +8284,11 @@
       "S17.theorem.P076L011",
       "S14.definition.P065L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialUnions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.exercise.P077L024": {
     "kind": "exercise",
@@ -8273,9 +8302,11 @@
       "S03.definition.P018L013",
       "S06.definition.P031L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/AppendTop.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.theorem.P077L022": {
     "kind": "theorem",
@@ -8286,9 +8317,11 @@
       "S14.definition.P065L010",
       "S17.exercise.P077L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/AppendTop.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.theorem.P076L041": {
     "kind": "theorem",
@@ -8300,9 +8333,12 @@
       "S17.prose-candidate.P077L020",
       "S17.theorem.P077L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/AppendTop.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "WellOrderingRel.isWellOrder",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.exercise.P077L026": {
     "kind": "exercise",
@@ -8313,9 +8349,11 @@
       "S17.prose-candidate.P074L006",
       "S14.definition.P064L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.prose-candidate.P077L028": {
     "kind": "exercise",
@@ -8327,9 +8365,11 @@
       "S07.definition.P035L015",
       "S08.definition.P040L046"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.exercise.P077L028O02": {
     "kind": "exercise",
@@ -8341,9 +8381,11 @@
       "S14.prose-candidate.P064L033",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S17.prose-candidate.P077L029": {
     "kind": "exercise",
@@ -8356,9 +8398,12 @@
       "S05.prose-candidate.P027L042",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "extend_partialOrder",
+    "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
   },
   "S18.definition.P078L011": {
     "kind": "definition",

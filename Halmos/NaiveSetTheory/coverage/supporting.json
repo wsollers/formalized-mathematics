@@ -592,5 +592,149 @@
     "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.ContinuationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.ContinuationBridge",
+    "readable_alias": null,
+    "purpose": "The image of a principal-segment embedding is exactly a proper strict initial segment.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Continuation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ContinuationIrreflexive",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.ContinuationIrreflexive",
+    "readable_alias": null,
+    "purpose": "No well order is a strict continuation of itself.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Continuation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ContinuationUnionRelationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.ContinuationUnionRelationBridge",
+    "readable_alias": null,
+    "purpose": "The common relation on a nested union is precisely the union of its restrictions.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Unions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderExtension",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderExtension",
+    "readable_alias": null,
+    "purpose": "Initial-segment embeddings of partial well orders preserving the ambient elements.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderContinuation",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderContinuation",
+    "readable_alias": null,
+    "purpose": "Principal-segment embeddings of partial well orders preserving the ambient elements.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderEqOfSurjective",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderEqOfSurjective",
+    "readable_alias": null,
+    "purpose": "A surjective ambient-preserving initial embedding identifies the subset and its well-order relation.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderExtensionRefl",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderExtensionRefl",
+    "readable_alias": null,
+    "purpose": "Identity gives an ambient-preserving initial embedding.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderExtensionTrans",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderExtensionTrans",
+    "readable_alias": null,
+    "purpose": "Composition preserves the initial-segment and ambient-element conditions.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderExtensionAntisymm",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderExtensionAntisymm",
+    "readable_alias": null,
+    "purpose": "Mutual ambient-preserving initial embeddings give equality of the partial well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderContinuationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderContinuationBridge",
+    "readable_alias": null,
+    "purpose": "Initial extension is equality or strict continuation for these fixed-carrier partial well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderOrder",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderOrder",
+    "readable_alias": null,
+    "purpose": "Mathlib partial order on the partial well orders using the proved extension laws.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderExtensionSubset",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderExtensionSubset",
+    "readable_alias": null,
+    "purpose": "An ambient-preserving extension includes the earlier carrier.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialUnions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderRestriction",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderRestriction",
+    "readable_alias": null,
+    "purpose": "An extension preserves and reflects the earlier well-order relation.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialUnions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialWellOrderUnionRelation",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderUnionRelation",
+    "readable_alias": null,
+    "purpose": "The ordinary union of the strict relations of a collection of partial well orders.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/PartialUnions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.WellOrderedSegments",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.WellOrderedSegments",
+    "readable_alias": null,
+    "purpose": "Strict segments inherit well ordering even before assuming an ambient total order.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.WellOrderingStatement",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.WellOrderingStatement",
+    "readable_alias": null,
+    "purpose": "The ordinary universally quantified well-ordering proposition.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

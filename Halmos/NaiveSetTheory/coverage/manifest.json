@@ -4101,10 +4101,12 @@
         "S17.prose-candidate.P074L006",
         "S14.prose-candidate.P064L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For nonempty E in the union U of a continuation chain, a least point of E intersect a member that meets E is least in E. The source says first element of U, which must be corrected to first element of E."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Unions.lean",
+      "summary": "For nonempty E in the union U of a continuation chain, a least point of E intersect a member that meets E is least in E. The source says first element of U, which must be corrected to first element of E.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.exercise.P076L034",
@@ -4125,10 +4127,13 @@
         "S14.definition.P063L018",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A subset A of poset X is cofinal iff for every x in X some a in A satisfies x<=a."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Cofinal.lean",
+      "summary": "A subset A of poset X is cofinal iff for every x in X some a in A satisfies x<=a.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsCofinal",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.prose-candidate.P076L036",
@@ -4152,10 +4157,12 @@
         "S16.theorem.P070L009",
         "S17.theorem.P076L011"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every totally ordered set has a cofinal subset well ordered by the inherited order; this is not an arbitrary new well ordering of that subset. Empty X has empty witness. Prove using choice/Zorn."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Cofinal.lean",
+      "summary": "Every totally ordered set has a cofinal subset well ordered by the inherited order; this is not an arbitrary new well ordering of that subset. Empty X has empty witness. Prove using choice/Zorn.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.theorem.P076L041",
@@ -4178,10 +4185,13 @@
         "S17.prose-candidate.P077L020",
         "S17.theorem.P077L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set X admits a well ordering with domain X, including empty X; no compatibility with an existing order or other structure is promised."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/AppendTop.lean",
+      "summary": "Every set X admits a well ordering with domain X, including empty X; no compatibility with an existing order or other structure is promised.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "WellOrderingRel.isWellOrder",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.prose-candidate.P077L020",
@@ -4203,10 +4213,12 @@
         "S17.theorem.P076L011",
         "S14.definition.P065L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every chain of partial well orders under equality or continuation has an upper bound given by the union of its order relations, including the empty chain."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialUnions.lean",
+      "summary": "Every chain of partial well orders under equality or continuation has an upper bound given by the union of its order relations, including the empty chain.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.exercise.P077L026",
@@ -4228,10 +4240,12 @@
         "S17.prose-candidate.P074L006",
         "S14.definition.P064L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A totally ordered set is well ordered iff each strict principal initial segment is well ordered by its inherited order."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+      "summary": "A totally ordered set is well ordered iff each strict principal initial segment is well ordered by its inherited order.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.prose-candidate.P077L028",
@@ -4254,10 +4268,12 @@
         "S07.definition.P035L015",
         "S08.definition.P040L046"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The preceding criterion fails for arbitrary posets: a two-element antichain has empty, hence well ordered, strict segments but is not well ordered. The forward implication remains valid."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+      "summary": "The preceding criterion fails for arbitrary posets: a two-element antichain has empty, hence well ordered, strict segments but is not well ordered. The forward implication remains valid.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.prose-candidate.P077L029",
@@ -4281,10 +4297,13 @@
         "S05.prose-candidate.P027L042",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every partial order R on X, there is a total order S on the same X with R included in S. Prove the extension principle using the available choice/Zorn framework, not by claiming an arbitrary well order extends R."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+      "summary": "For every partial order R on X, there is a total order S on the same X with R included in S. Prove the extension principle using the available choice/Zorn framework, not by claiming an arbitrary well order extends R.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "extend_partialOrder",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S18.theorem.P078L023",
@@ -17100,10 +17119,13 @@
         "S17.prose-candidate.P074L006",
         "S14.definition.P064L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Well ordered A continues well ordered B iff B is a proper principal strict initial segment of A with its inherited order. Equality is not strict continuation."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Continuation.lean",
+      "summary": "Well ordered A continues well ordered B iff B is a proper principal strict initial segment of A with its inherited order. Equality is not strict continuation.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "PrincipalSeg",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.theorem.P075L035",
@@ -17125,10 +17147,12 @@
         "S14.definition.P064L020",
         "S17.theorem.P074L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For b<a in well ordered X, s(a) continues s(b), and X continues both segments."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Continuation.lean",
+      "summary": "For b<a in well ordered X, s(a) continues s(b), and X continues both segments.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.theorem.P075L037",
@@ -17150,10 +17174,12 @@
         "S17.theorem.P074L009",
         "S14.definition.P064L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Any collection of strict initial segments of a well order is linearly ordered by equality or continuation."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Continuation.lean",
+      "summary": "Any collection of strict initial segments of a well order is linearly ordered by equality or continuation.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.theorem.P076L011",
@@ -17176,10 +17202,12 @@
         "S17.prose-candidate.P074L006",
         "S17.theorem.P074L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A set-indexed chain of well ordered structures under equality or continuation has a well ordering on the union of carriers, obtained by union of order relations. It extends every member order and continues every member whose carrier is smaller; include the empty chain."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Unions.lean",
+      "summary": "A set-indexed chain of well ordered structures under equality or continuation has a well ordering on the union of carriers, obtained by union of order relations. It extends every member order and continues every member whose carrier is smaller; include the empty chain.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.theorem.P076L012",
@@ -17200,10 +17228,12 @@
         "S17.theorem.P076L011",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union order is the unique order extending every member order of the continuation chain. Include agreement with a member whose carrier equals the union; the distinct-from-union proviso alone would be insufficient for uniqueness."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Unions.lean",
+      "summary": "The union order is the unique order extending every member order of the continuation chain. Include agreement with a member whose carrier equals the union; the distinct-from-union proviso alone would be insufficient for uniqueness.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.theorem.P076L018",
@@ -17226,10 +17256,12 @@
         "S17.theorem.P074L012",
         "S17.prose-candidate.P074L006"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A chain merely under order-preserving inclusion can have a union that is not well ordered. Witness finite natural initial segments with reverse magnitude order, whose union is reverse Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Unions.lean",
+      "summary": "A chain merely under order-preserving inclusion can have a union that is not well ordered. Witness finite natural initial segments with reverse magnitude order, whose union is reverse Omega.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.definition.P077L013",
@@ -17253,10 +17285,13 @@
         "S06.prose-candidate.P032L012",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For fixed X, the partial well orders form a set: use relations R included in X times X that well order their recovered domain, equivalently pairs of a subset and its well order. Bound the relation encoding by PowerSet(X times X)."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "summary": "For fixed X, the partial well orders form a set: use relations R included in X times X that well order their recovered domain, equivalently pairs of a subset and its well order. Bound the relation encoding by PowerSet(X times X).",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Sigma, IsWellOrder",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.theorem.P077L015",
@@ -17278,10 +17313,12 @@
         "S17.definition.P075L033",
         "S14.definition.P062L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Equality or continuation is a partial order on the well orders of subsets of fixed X; strict continuation alone is not reflexive."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "summary": "Equality or continuation is a partial order on the well orders of subsets of fixed X; strict continuation alone is not reflexive.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.theorem.P077L016",
@@ -17304,10 +17341,12 @@
         "S03.definition.P018L013",
         "S06.definition.P031L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The empty relation, representing the empty well ordered carrier, belongs to the collection of partial well orders of X. For x in X, {(x,x)} is a singleton-carrier example."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "summary": "The empty relation, representing the empty well ordered carrier, belongs to the collection of partial well orders of X. For x in X, {(x,x)} is a singleton-carrier example.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.exercise.P077L024",
@@ -17332,10 +17371,12 @@
         "S03.definition.P018L013",
         "S06.definition.P031L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a well order R on M and x outside M, define the order on M union {x} by R union (M times {x}) union {(x,x)}. Prove this is a well ordering continuing M."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/AppendTop.lean",
+      "summary": "For a well order R on M and x outside M, define the order on M union {x} by R union (M times {x}) union {(x,x)}. Prove this is a well ordering continuing M.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.theorem.P077L022",
@@ -17357,10 +17398,12 @@
         "S14.definition.P065L010",
         "S17.exercise.P077L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A maximal partial well order of X has domain X: otherwise append an outside point as a new greatest element."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/AppendTop.lean",
+      "summary": "A maximal partial well order of X has domain X: otherwise append an outside point as a new greatest element.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S17.exercise.P077L028O02",
@@ -17383,10 +17426,12 @@
         "S14.prose-candidate.P064L033",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Over the source base excluding Choice, the well-ordering principle implies choice by selecting least elements, and is equivalent to Choice and Zorn via the preceding derivations."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+      "summary": "Over the source base excluding Choice, the well-ordering principle implies choice by selecting least elements, and is equivalent to Choice and Zorn via the preceding derivations.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed Mathlib well-order relations and principal-segment embeddings. A continuation identifies the earlier carrier with the embedding image; for partial well orders in a fixed carrier, the embeddings explicitly preserve underlying elements. Union relations are the unions of compatible restrictions, as proved by ContinuationUnionRelationBridge and PartialWellOrderChainsHaveBounds."
     },
     {
       "id": "S18.definition.P078L011",
@@ -23407,6 +23452,150 @@
       "readable_alias": null,
       "purpose": "Every point strictly above the base of the dyadic upper ray has a smaller point still above the base.",
       "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ContinuationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.ContinuationBridge",
+      "readable_alias": null,
+      "purpose": "The image of a principal-segment embedding is exactly a proper strict initial segment.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Continuation.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ContinuationIrreflexive",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.ContinuationIrreflexive",
+      "readable_alias": null,
+      "purpose": "No well order is a strict continuation of itself.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Continuation.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ContinuationUnionRelationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.ContinuationUnionRelationBridge",
+      "readable_alias": null,
+      "purpose": "The common relation on a nested union is precisely the union of its restrictions.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Unions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderExtension",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderExtension",
+      "readable_alias": null,
+      "purpose": "Initial-segment embeddings of partial well orders preserving the ambient elements.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderContinuation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderContinuation",
+      "readable_alias": null,
+      "purpose": "Principal-segment embeddings of partial well orders preserving the ambient elements.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderEqOfSurjective",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderEqOfSurjective",
+      "readable_alias": null,
+      "purpose": "A surjective ambient-preserving initial embedding identifies the subset and its well-order relation.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderExtensionRefl",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderExtensionRefl",
+      "readable_alias": null,
+      "purpose": "Identity gives an ambient-preserving initial embedding.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderExtensionTrans",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderExtensionTrans",
+      "readable_alias": null,
+      "purpose": "Composition preserves the initial-segment and ambient-element conditions.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderExtensionAntisymm",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderExtensionAntisymm",
+      "readable_alias": null,
+      "purpose": "Mutual ambient-preserving initial embeddings give equality of the partial well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderContinuationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderContinuationBridge",
+      "readable_alias": null,
+      "purpose": "Initial extension is equality or strict continuation for these fixed-carrier partial well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderOrder",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderOrder",
+      "readable_alias": null,
+      "purpose": "Mathlib partial order on the partial well orders using the proved extension laws.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialOrders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderExtensionSubset",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderExtensionSubset",
+      "readable_alias": null,
+      "purpose": "An ambient-preserving extension includes the earlier carrier.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialUnions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderRestriction",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderRestriction",
+      "readable_alias": null,
+      "purpose": "An extension preserves and reflects the earlier well-order relation.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialUnions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialWellOrderUnionRelation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.PartialWellOrderUnionRelation",
+      "readable_alias": null,
+      "purpose": "The ordinary union of the strict relations of a collection of partial well orders.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/PartialUnions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.WellOrderedSegments",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.WellOrderedSegments",
+      "readable_alias": null,
+      "purpose": "Strict segments inherit well ordering even before assuming an ambient total order.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.WellOrderingStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.WellOrderingStatement",
+      "readable_alias": null,
+      "purpose": "The ordinary universally quantified well-ordering proposition.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
       "status": "verified",
       "dependencies": []
     }
