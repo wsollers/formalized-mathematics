@@ -19607,14 +19607,19 @@
         "printed_page": "124",
         "line_start": 6
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/NoMaximalExamples.lean",
       "source_review": "image-reviewed",
       "summary": "There exists a nonunital commutative ring with no maximal proper two-sided ideal.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.nonunitalRingWithoutMaximalIdeal",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.NonunitalRingWithoutMaximalIdeal",
-      "mathlib_reference": null,
+      "mathlib_reference": [
+        "QuotientAddGroup.comapMk'OrderIso",
+        "IsSimpleAddGroup.prime_card",
+        "card_nsmul_eq_zero'",
+        "TwoSidedIdeal.mk'"
+      ],
       "proof_origin": "local"
     },
     {
@@ -19629,14 +19634,19 @@
         "printed_page": "124",
         "line_start": 8
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/NoMaximalExamples.lean",
       "source_review": "image-reviewed",
       "summary": "There exists an abelian group with no maximal proper subgroup.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.groupWithoutMaximalSubgroup",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.GroupWithoutMaximalSubgroup",
-      "mathlib_reference": null,
+      "mathlib_reference": [
+        "QuotientAddGroup.comapMk'OrderIso",
+        "IsSimpleAddGroup.prime_card",
+        "card_nsmul_eq_zero'",
+        "TwoSidedIdeal.mk'"
+      ],
       "proof_origin": "local"
     },
     {
