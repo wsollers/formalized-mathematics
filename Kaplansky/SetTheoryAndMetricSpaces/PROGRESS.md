@@ -56,7 +56,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 4.2 | 31 | 31 | 17 | 14 | 0 |
 | 4.3 | 47 | 47 | 21 | 26 | 0 |
 | 4.4 | 24 | 24 | 14 | 10 | 0 |
-| 5.1 | 58 | 39 | 25 | 14 | 19 |
+| 5.1 | 58 | 56 | 31 | 25 | 2 |
 | 5.2 | 19 | 0 | 0 | 0 | 19 |
 | 5.3 | 40 | 0 | 0 | 0 | 40 |
 | 6.1 | 9 | 0 | 0 | 0 | 9 |
@@ -155,3 +155,5 @@ Section 4.3 was completed in `a1b18f4`. Section 4.4 is fully audited and verifie
 Section 4.4 was committed as `1e03bb6`. Section 5.1 is audited (58 items). Its nine definitions, Theorems 43–57 and five bridge/diameter claims are verified. The extension theorem retains uniqueness, uniform continuity and isometry; the bounded-function embedding has the stated distance-difference formula. Empty spaces remain allowed. The remaining examples and eighteen exercises are in progress; the forward-referenced Appendix 1 completion claims remain explicitly inventoried. The build and checker verified 629 source items and one supporting theorem (1260 declarations and aliases).
 
 Section 5.1 core was committed as `6c3fd3e`. Ten further claims/examples are verified: both interleaved subsequences, the rational Cauchy counterexample, monotone convergence and subsequences with repetitions, uniform continuity implying continuity, both bounded-function metric bridges, and the discrete reciprocal-space alternating counterexample. The build and checker verified 639 source items and one supporting theorem (1280 declarations and aliases). Eighteen exercises and the tracked Appendix 1 completion discussion remain open in this section.
+
+Section 5.1 examples were committed as `aa75f15`. Seventeen exercises are now verified, including the complete metric on any open subspace, the real uniform-continuity examples, and completeness tests via countable closed subsets and closed balls. Starred Exercise 17 is deferred with the missing nested-segment chain-bound lemma documented in coverage/issues.json. The Appendix 1 completion discussion also remains inventoried for its later source audit. Section 5.1 has 56/58 verified items; numbered theorems remain 57/79. The build and checker verified 656 source items and one supporting theorem (1314 declarations and aliases). Next: Section 5.2, whose PDF images 108–111 have been reviewed.

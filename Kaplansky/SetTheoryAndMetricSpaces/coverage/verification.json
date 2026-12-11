@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 640,
-  "checked_constants_including_aliases": 1280,
+  "checked_declarations": 657,
+  "checked_constants_including_aliases": 1314,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -2932,6 +2932,176 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedRealSequencesComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.DenseCauchyLimitsImplyComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompletionPreservesUltrametric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteViaUniformInverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CountableClosedSubsetsDetectComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ClosedBallsDetectComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteUnionAndIntersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.PointDistanceUniformlyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.SetDistanceUniformlyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteDiscreteEquivalences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.DescendingClosedEmptyIntersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.RealUniformContinuityExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedDerivativeUniformContinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.NonconvergentSubsequenceOutsideNeighborhood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.SubsequenceCriterionForConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.OpenSubspaceCompletelyMetrizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.exercise_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteSpacesEveryCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -5262,14 +5432,20 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/MapCardinality.lean": "723a8318d657445460a5bdb04eb3c623d8fda684b7867bd209ff57088ca9a215",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/OpenClosedMaps.lean": "459a0471e2c8a517cf144b284e69c1671725faa54fd0d766eb3c47057e483b2b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Pasting.lean": "5b82181174d4e842927b99ebeeffbc06d385b8627e2300b0b8a15e9d4c8f1377",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompleteDiscrete.lean": "a1167a8a131197ee578a8998df95d35f55d268d420f09164826043a3d9d2ae44",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompleteExercises.lean": "2b0fe3ad98309d2554c08fb728312742b21c20c9dd9816d22111b2c4c6ffe018",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompleteMetrics.lean": "66a87825e3d94e92c0e9effe92b7927e1885c8616247730021f1e110d283d203",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean": "4454f24a37092ff5fe3c14e555aa13eeb57727bc0e8d7d43d7313aba4bab0e12",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompletenessExamples.lean": "c69422661924178c9aea6d678eb3525d6c7e47fb2247df4e2f8c3ae63e5140e9",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompleteSubsets.lean": "1cd1b32a86a3f1cbba82a93a755fb71e924b4abdf4cd6b496acbe297ed0a7325",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Extensions.lean": "e4368ded44f3ed9fc0d60d75b8014e7362449d99485b1bb31f8132267e854a96",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/FunctionSpaces.lean": "63e72a3abdb9e8ab4e35203803040f3d80408761c126f9405581cedbfd20bb8f",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/NestedSets.lean": "39f73b2cf942b5683587d38d947a7caf8c2d50673d59e0738b58fef7e94acbec",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/RationalCauchy.lean": "a89a00eea6c42bb9b92499da17b2aabfb05ebfdcf6dcd9d53cb2561e52b613b0",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/RealUniform.lean": "b00e18723ee65f0b856984f8964267aa5b362f7ef6c0aa8825bd3f1b6b7cf18c",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/ReciprocalSpace.lean": "0c866781bc089949e7eca7ead24e9403983b7342b11fbedcba35cf10aaa73a8c",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "57b6070dcd1edb3dcd1234f57747db9f031ffa4f5d652bc0fce4ebfe1ba640a0",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Subsequences.lean": "6be0f2e6575e9538b8037372019ccbcad12b575704f93d5e313fcf6233ab3976",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "e5c14b376b6f8f8ed785e94d9a4cbe0455fafa10ea7b6b0e0b81c55172dc04a1",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
