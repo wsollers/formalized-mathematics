@@ -2152,9 +2152,11 @@
     "dependencies": [
       "S06.definition.P031L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set, Prod"
   },
   "S07.notation.P035L008": {
     "kind": "notation",
@@ -2164,9 +2166,11 @@
       "S07.prose-candidate.P034L027",
       "S06.definition.P031L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Membership.mem"
   },
   "S07.prose-candidate.P035L012": {
     "kind": "theorem",
@@ -2176,9 +2180,10 @@
       "S07.prose-candidate.P034L027",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "proved_here"
   },
   "S07.theorem.P035L014": {
     "kind": "theorem",
@@ -2188,9 +2193,10 @@
       "S07.prose-candidate.P034L027",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "proved_here"
   },
   "S07.definition.P035L015": {
     "kind": "definition",
@@ -2201,9 +2207,11 @@
       "S02.axiom.P014L013",
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image"
   },
   "S07.definition.P035L019": {
     "kind": "definition",
@@ -2215,9 +2223,10 @@
       "S02.axiom.P014L013",
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "proved_here"
   },
   "S07.definition.P035L026": {
     "kind": "definition",
@@ -2227,9 +2236,11 @@
       "S07.prose-candidate.P034L027",
       "S06.definition.P032L036"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image, Prod.fst"
   },
   "S07.definition.P035L026O02": {
     "kind": "definition",
@@ -2239,9 +2250,11 @@
       "S07.prose-candidate.P034L027",
       "S06.definition.P032L038"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image, Prod.snd"
   },
   "S07.theorem.P035L038": {
     "kind": "theorem",
@@ -2252,9 +2265,11 @@
       "S07.definition.P035L026O02",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image_empty"
   },
   "S07.theorem.P035L038O02": {
     "kind": "theorem",
@@ -2265,9 +2280,11 @@
       "S06.prose-candidate.P032L012",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.fst_image_prod"
   },
   "S07.theorem.P035L039": {
     "kind": "theorem",
@@ -2278,9 +2295,11 @@
       "S06.prose-candidate.P032L012",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.snd_image_prod"
   },
   "S07.theorem.P035L039O02": {
     "kind": "theorem",
@@ -2291,9 +2310,10 @@
       "S07.definition.P035L026",
       "S07.definition.P035L026O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "proved_here"
   },
   "S07.theorem.P035L040": {
     "kind": "theorem",
@@ -2308,9 +2328,10 @@
       "S03.definition.P018L013",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "proved_here"
   },
   "S07.definition.P035L044": {
     "kind": "definition",
@@ -2321,9 +2342,11 @@
       "S06.prose-candidate.P032L012",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Subset, Set.prod"
   },
   "S07.theorem.P035L044O02": {
     "kind": "theorem",
@@ -2334,9 +2357,10 @@
       "S07.definition.P035L026O02",
       "S06.theorem.P032L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "proved_here"
   },
   "S07.definition.P035L049": {
     "kind": "definition",
@@ -2346,9 +2370,12 @@
       "S07.definition.P035L044",
       "S07.notation.P035L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Std.Refl",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.prose-candidate.P035L050": {
     "kind": "definition",
@@ -2357,9 +2384,12 @@
     "dependencies": [
       "S07.notation.P035L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Std.Symm",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.definition.P035L050O02": {
     "kind": "definition",
@@ -2368,9 +2398,12 @@
     "dependencies": [
       "S07.notation.P035L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsTrans",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.exercise.P035L051": {
     "kind": "exercise",
@@ -2382,9 +2415,10 @@
       "S07.definition.P035L050O02",
       "S07.prose-candidate.P035L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "proved_here"
   },
   "S07.exercise.P035L051O02": {
     "kind": "exercise",
@@ -2397,9 +2431,10 @@
       "S06.definition.P031L022",
       "S03.prose-candidate.P017L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "proved_here"
   },
   "S07.exercise.P035L051O03": {
     "kind": "exercise",
@@ -2411,9 +2446,10 @@
       "S07.definition.P035L050O02",
       "S04.prose-candidate.P022L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "proof_method": "proved_here"
   },
   "S07.definition.P036L007": {
     "kind": "definition",
@@ -2424,9 +2460,12 @@
       "S07.prose-candidate.P035L050",
       "S07.definition.P035L050O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.theorem.P036L008": {
     "kind": "theorem",
@@ -2437,9 +2476,12 @@
       "S07.definition.P036L007",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.iseqv, bot_le",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.theorem.P036L009": {
     "kind": "theorem",
@@ -2450,9 +2492,12 @@
       "S07.definition.P036L007",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.iseqv, le_top",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.prose-candidate.P036L011": {
     "kind": "definition",
@@ -2464,9 +2509,12 @@
       "S04.prose-candidate.P020L024",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.IsPartition",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.definition.P036L013": {
     "kind": "definition",
@@ -2477,9 +2525,12 @@
       "S02.axiom.P014L013",
       "S07.notation.P035L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "setOf, Setoid.classes",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.theorem.P036L016": {
     "kind": "theorem",
@@ -2490,9 +2541,12 @@
       "S07.definition.P035L015",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.theorem.P036L017": {
     "kind": "theorem",
@@ -2503,9 +2557,11 @@
       "S06.prose-candidate.P032L012",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.prose-candidate.P036L019": {
     "kind": "definition",
@@ -2516,9 +2572,12 @@
       "S05.prose-candidate.P027L042",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.classes",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.exercise.P036L021": {
     "kind": "exercise",
@@ -2529,9 +2588,11 @@
       "S05.prose-candidate.P027L042",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.prose-candidate.P036L024": {
     "kind": "definition",
@@ -2542,9 +2603,12 @@
       "S06.prose-candidate.P032L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.mkClasses",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.theorem.P036L033": {
     "kind": "theorem",
@@ -2555,9 +2619,12 @@
       "S07.definition.P036L007",
       "S07.prose-candidate.P036L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.isPartition_classes",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.theorem.P036L033O02": {
     "kind": "theorem",
@@ -2567,9 +2634,12 @@
       "S07.theorem.P036L033",
       "S07.prose-candidate.P036L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.mkClasses_classes",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.theorem.P036L034": {
     "kind": "theorem",
@@ -2579,9 +2649,12 @@
       "S07.prose-candidate.P036L024",
       "S07.definition.P036L007"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.iseqv",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.theorem.P036L034O02": {
     "kind": "theorem",
@@ -2592,9 +2665,12 @@
       "S07.theorem.P036L034",
       "S07.prose-candidate.P036L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.classes_mkClasses",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.theorem.P036L037": {
     "kind": "theorem",
@@ -2604,9 +2680,12 @@
       "S07.definition.P036L013",
       "S07.definition.P035L049"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.refl'",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.prose-candidate.P036L039": {
     "kind": "theorem",
@@ -2617,9 +2696,12 @@
       "S07.definition.P036L007",
       "S04.definition.P023L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.eq_of_mem_classes, Setoid.IsPartition.pairwiseDisjoint",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S07.theorem.P037L014": {
     "kind": "theorem",
@@ -2630,9 +2712,12 @@
       "S07.definition.P036L013",
       "S07.prose-candidate.P036L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.eqv_class_mem",
+    "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
   },
   "S08.definition.P038L004": {
     "kind": "definition",

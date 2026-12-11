@@ -1313,10 +1313,12 @@
       "dependencies": [
         "S06.definition.P031L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A binary relation is a set all of whose members are ordered pairs."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "A binary relation is a set all of whose members are ordered pairs.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set, Prod"
     },
     {
       "id": "S07.prose-candidate.P035L012",
@@ -1337,10 +1339,11 @@
         "S07.prose-candidate.P034L027",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The empty set is a binary relation."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "The empty set is a binary relation.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S07.prose-candidate.P035L050",
@@ -1360,10 +1363,13 @@
       "dependencies": [
         "S07.notation.P035L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A relation is symmetric when x R y implies y R x."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "A relation is symmetric when x R y implies y R x.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Std.Symm",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.prose-candidate.P036L011",
@@ -1386,10 +1392,13 @@
         "S04.prose-candidate.P020L024",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A partition of X is a pairwise disjoint collection of nonempty subsets of X whose union is X."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "A partition of X is a pairwise disjoint collection of nonempty subsets of X whose union is X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.IsPartition",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.prose-candidate.P036L019",
@@ -1411,10 +1420,13 @@
         "S05.prose-candidate.P027L042",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "X/R is the collection of equivalence classes of members of X."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "X/R is the collection of equivalence classes of members of X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.classes",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.prose-candidate.P036L024",
@@ -1436,10 +1448,13 @@
         "S06.prose-candidate.P032L012",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a partition C of X, x and y are related exactly when they belong to one common member of C."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "For a partition C of X, x and y are related exactly when they belong to one common member of C.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.mkClasses",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.prose-candidate.P036L039",
@@ -1461,10 +1476,13 @@
         "S07.definition.P036L007",
         "S04.definition.P023L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Equivalence classes with a common member are equal; distinct classes are disjoint."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "Equivalence classes with a common member are equal; distinct classes are disjoint.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.eq_of_mem_classes, Setoid.IsPartition.pairwiseDisjoint",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S08.prose-candidate.P039L012",
@@ -9053,10 +9071,12 @@
         "S07.prose-candidate.P034L027",
         "S06.definition.P031L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Write x R y for membership of the ordered pair (x,y) in R."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "Write x R y for membership of the ordered pair (x,y) in R.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Membership.mem"
     },
     {
       "id": "S07.theorem.P035L014",
@@ -9077,10 +9097,11 @@
         "S07.prose-candidate.P034L027",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every Cartesian product is a binary relation."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "Every Cartesian product is a binary relation.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S07.definition.P035L015",
@@ -9102,10 +9123,12 @@
         "S02.axiom.P014L013",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "On X, specify the pairs in X times X whose coordinates are equal."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "On X, specify the pairs in X times X whose coordinates are equal.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.image"
     },
     {
       "id": "S07.definition.P035L019",
@@ -9128,10 +9151,11 @@
         "S02.axiom.P014L013",
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Specify the pairs (x,A) in X times PowerSet(X) for which x belongs to A; this is bounded membership, not a global membership set."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "Specify the pairs (x,A) in X times PowerSet(X) for which x belongs to A; this is bounded membership, not a global membership set.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S07.definition.P035L026",
@@ -9152,10 +9176,12 @@
         "S07.prose-candidate.P034L027",
         "S06.definition.P032L036"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The domain of a relation is its first coordinate projection."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "The domain of a relation is its first coordinate projection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.image, Prod.fst"
     },
     {
       "id": "S07.definition.P035L026O02",
@@ -9176,10 +9202,12 @@
         "S07.prose-candidate.P034L027",
         "S06.definition.P032L038"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The range of a relation is its second coordinate projection."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "The range of a relation is its second coordinate projection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.image, Prod.snd"
     },
     {
       "id": "S07.theorem.P035L038",
@@ -9201,10 +9229,12 @@
         "S07.definition.P035L026O02",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The domain and range of the empty relation are both empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "The domain and range of the empty relation are both empty.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.image_empty"
     },
     {
       "id": "S07.theorem.P035L038O02",
@@ -9226,10 +9256,12 @@
         "S06.prose-candidate.P032L012",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The domain of X times Y is X when Y is nonempty and is empty when Y is empty. This corrects the source's unqualified equality."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "The domain of X times Y is X when Y is nonempty and is empty when Y is empty. This corrects the source's unqualified equality.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.fst_image_prod"
     },
     {
       "id": "S07.theorem.P035L039",
@@ -9251,10 +9283,12 @@
         "S06.prose-candidate.P032L012",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The range of X times Y is Y when X is nonempty and is empty when X is empty. This corrects the source's unqualified equality."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "The range of X times Y is Y when X is nonempty and is empty when X is empty. This corrects the source's unqualified equality.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.snd_image_prod"
     },
     {
       "id": "S07.theorem.P035L039O02",
@@ -9276,10 +9310,11 @@
         "S07.definition.P035L026",
         "S07.definition.P035L026O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Both the domain and range of equality on X are X, including empty X."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "Both the domain and range of equality on X are X, including empty X.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S07.theorem.P035L040",
@@ -9305,10 +9340,11 @@
         "S03.definition.P018L013",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The domain of bounded membership on X is X and its range is PowerSet(X) minus the singleton of empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "The domain of bounded membership on X is X and its range is PowerSet(X) minus the singleton of empty.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S07.definition.P035L044",
@@ -9330,10 +9366,12 @@
         "S06.prose-candidate.P032L012",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A relation from X to Y is a subset of X times Y; a relation in X is a relation from X to X."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "A relation from X to Y is a subset of X times Y; a relation in X is a relation from X to X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Subset, Set.prod"
     },
     {
       "id": "S07.theorem.P035L044O02",
@@ -9355,10 +9393,11 @@
         "S07.definition.P035L026O02",
         "S06.theorem.P032L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A relation included in X times Y has domain included in X and range included in Y."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "A relation included in X times Y has domain included in X and range included in Y.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S07.definition.P035L049",
@@ -9379,10 +9418,13 @@
         "S07.definition.P035L044",
         "S07.notation.P035L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A relation in X is reflexive when every x in X relates to itself."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "A relation in X is reflexive when every x in X relates to itself.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Std.Refl",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.definition.P035L050O02",
@@ -9402,10 +9444,13 @@
       "dependencies": [
         "S07.notation.P035L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A relation is transitive when x R y and y R z imply x R z."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "A relation is transitive when x R y and y R z imply x R z.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsTrans",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.exercise.P035L051",
@@ -9428,10 +9473,11 @@
         "S07.definition.P035L050O02",
         "S07.prose-candidate.P035L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Exhibit a symmetric transitive relation that is not reflexive on its specified carrier, for example empty on a nonempty carrier."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "Exhibit a symmetric transitive relation that is not reflexive on its specified carrier, for example empty on a nonempty carrier.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S07.exercise.P035L051O02",
@@ -9455,10 +9501,11 @@
         "S06.definition.P031L022",
         "S03.prose-candidate.P017L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Exhibit a reflexive transitive relation that is not symmetric, using a two-element carrier with both loops and one directed edge."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "Exhibit a reflexive transitive relation that is not symmetric, using a two-element carrier with both loops and one directed edge.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S07.exercise.P035L051O03",
@@ -9481,10 +9528,11 @@
         "S07.definition.P035L050O02",
         "S04.prose-candidate.P022L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Exhibit a reflexive symmetric relation that is not transitive, using a three-element carrier with loops and two adjacent undirected edges."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "summary": "Exhibit a reflexive symmetric relation that is not transitive, using a three-element carrier with loops and two adjacent undirected edges.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S07.definition.P036L007",
@@ -9506,10 +9554,13 @@
         "S07.prose-candidate.P035L050",
         "S07.definition.P035L050O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "An equivalence relation in X is reflexive, symmetric and transitive."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "An equivalence relation in X is reflexive, symmetric and transitive.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.theorem.P036L008",
@@ -9531,10 +9582,13 @@
         "S07.definition.P036L007",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Equality is an equivalence relation on X and is included in every equivalence relation on X."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "Equality is an equivalence relation on X and is included in every equivalence relation on X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.iseqv, bot_le",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.theorem.P036L009",
@@ -9556,10 +9610,13 @@
         "S07.definition.P036L007",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "X times X is an equivalence relation on X and includes every equivalence relation on X."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "X times X is an equivalence relation on X and includes every equivalence relation on X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.iseqv, le_top",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.definition.P036L013",
@@ -9581,10 +9638,13 @@
         "S02.axiom.P014L013",
         "S07.notation.P035L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For x in X and an equivalence relation R on X, the class x/R consists of y in X with x R y."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "For x in X and an equivalence relation R on X, the class x/R consists of y in X with x R y.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "setOf, Setoid.classes",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.theorem.P036L016",
@@ -9606,10 +9666,13 @@
         "S07.definition.P035L015",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The equivalence class of x under equality on X is the singleton of x."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "The equivalence class of x under equality on X is the singleton of x.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.theorem.P036L017",
@@ -9631,10 +9694,12 @@
         "S06.prose-candidate.P032L012",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For x in X, its class under X times X is X. There is exactly one class when X is nonempty; none when X is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "For x in X, its class under X times X is X. There is exactly one class when X is nonempty; none when X is empty.",
+      "proof_method": "proved_here",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.exercise.P036L021",
@@ -9656,10 +9721,12 @@
         "S05.prose-candidate.P027L042",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Specify within PowerSet(X) the sets equal to x/R for some x in X; this constructs X/R."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "Specify within PowerSet(X) the sets equal to x/R for some x in X; this constructs X/R.",
+      "proof_method": "proved_here",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.theorem.P036L033",
@@ -9681,10 +9748,13 @@
         "S07.definition.P036L007",
         "S07.prose-candidate.P036L011"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The classes of an equivalence relation on X form a partition of X."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "The classes of an equivalence relation on X form a partition of X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.isPartition_classes",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.theorem.P036L033O02",
@@ -9705,10 +9775,13 @@
         "S07.theorem.P036L033",
         "S07.prose-candidate.P036L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The relation induced by the partition X/R is R."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "The relation induced by the partition X/R is R.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.mkClasses_classes",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.theorem.P036L034",
@@ -9729,10 +9802,13 @@
         "S07.prose-candidate.P036L024",
         "S07.definition.P036L007"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The relation induced by any partition of X is an equivalence relation on X."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "The relation induced by any partition of X is an equivalence relation on X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.iseqv",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.theorem.P036L034O02",
@@ -9754,10 +9830,13 @@
         "S07.theorem.P036L034",
         "S07.prose-candidate.P036L019"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The quotient of X by the relation induced by its partition C is exactly C."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "The quotient of X by the relation induced by its partition C is exactly C.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.classes_mkClasses",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.theorem.P036L037",
@@ -9778,10 +9857,13 @@
         "S07.definition.P036L013",
         "S07.definition.P035L049"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Each x in X belongs to its own equivalence class."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "Each x in X belongs to its own equivalence class.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.refl'",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S07.theorem.P037L014",
@@ -9803,10 +9885,13 @@
         "S07.definition.P036L013",
         "S07.prose-candidate.P036L011"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For x in X, its class under the induced relation is the unique block of the partition containing x."
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "summary": "For x in X, its class under the induced relation is the unique block of the partition containing x.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.eqv_class_mem",
+      "representation_note": "The relation carrier is alpha; for a source subset X use its subtype. Mathlib Setoid supplies equivalence relations, and Setoid.IsPartition supplies partitions of the carrier. Empty carriers are allowed."
     },
     {
       "id": "S08.definition.P038L004",
@@ -21999,6 +22084,51 @@
       "readable_alias": null,
       "purpose": "The image under relative complement agrees with the source inverse-membership definition for subsets of E.",
       "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.EqualityRelationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.EqualityRelationBridge",
+      "readable_alias": null,
+      "purpose": "The diagonal image is equality restricted to X times X.",
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.EquivalenceRelationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge",
+      "readable_alias": null,
+      "purpose": "Bundled Mathlib Setoid is equivalent to a relation with the three equivalence properties.",
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartitionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.PartitionBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib partition agrees with nonempty blocks, pairwise disjointness, and covering.",
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.EquivalenceClassBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge",
+      "readable_alias": null,
+      "purpose": "The symmetric equivalence relation reconciles the source and Mathlib orientations.",
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartitionInducedRelationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section07.PartitionInducedRelationBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib induced relation agrees with membership in a common partition block.",
+      "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
       "status": "verified",
       "dependencies": []
     }

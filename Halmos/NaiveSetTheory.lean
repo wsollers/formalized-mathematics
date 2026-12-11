@@ -6,5 +6,7 @@ import Halmos.NaiveSetTheory.Section05.Complements
 import Halmos.NaiveSetTheory.Section05.Powers
 import Halmos.NaiveSetTheory.Section06.Prefixes
 import Halmos.NaiveSetTheory.Section06.Products
+import Halmos.NaiveSetTheory.Section07.Relations
+import Halmos.NaiveSetTheory.Section07.Partitions
 
 /-! Ordinary Mathlib formalization following Halmos/PROMPT.md. -/

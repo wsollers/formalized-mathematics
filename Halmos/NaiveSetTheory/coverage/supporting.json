@@ -70,5 +70,50 @@
     "lean_file": "Halmos/NaiveSetTheory/Section05/Powers.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.EqualityRelationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section07.EqualityRelationBridge",
+    "readable_alias": null,
+    "purpose": "The diagonal image is equality restricted to X times X.",
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Relations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EquivalenceRelationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge",
+    "readable_alias": null,
+    "purpose": "Bundled Mathlib Setoid is equivalent to a relation with the three equivalence properties.",
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartitionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section07.PartitionBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib partition agrees with nonempty blocks, pairwise disjointness, and covering.",
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EquivalenceClassBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge",
+    "readable_alias": null,
+    "purpose": "The symmetric equivalence relation reconciles the source and Mathlib orientations.",
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartitionInducedRelationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section07.PartitionInducedRelationBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib induced relation agrees with membership in a common partition block.",
+    "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

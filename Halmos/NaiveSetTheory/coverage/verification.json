@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 158,
-  "checked_constants_including_aliases": 308,
+  "checked_declarations": 201,
+  "checked_constants_including_aliases": 389,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -218,6 +218,16 @@
     ],
     "Halmos.NaiveSetTheory.Section06.ProductDistributesOverUnion": [
       "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.prose_candidate_P036L039": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.IntersectingClassesAreEqual": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.primitive_P010L010": [
@@ -910,6 +920,146 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P035L038": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.EmptyRelationDomainAndRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P035L038O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.ProductRelationDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P035L039": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.ProductRelationRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P035L039O02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.EqualityRelationDomainAndRange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P035L040": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.MembershipRelationDomainAndRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.exercise_P035L051": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section07.ReflexivityIndependent": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section07.exercise_P035L051O02": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section07.SymmetryIndependent": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section07.exercise_P035L051O03": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section07.TransitivityIndependent": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P036L008": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.EqualityIsLeastEquivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P036L009": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.ProductIsGreatestEquivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P036L016": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.EqualityClassesAreSingletons": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P036L017": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.FullRelationClass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.exercise_P036L021": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.QuotientSetExists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P036L033": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.ClassesPartitionCarrier": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P036L033O02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.ClassPartitionInducesOriginalRelation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P036L034O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.InducedClassesRecoverPartition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.theorem_P037L014": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.InducedClassIsPartitionBlock": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -948,6 +1098,21 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section07.EqualityRelationBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.PartitionBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section07.PartitionInducedRelationBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
     "Halmos.NaiveSetTheory.Section01.PureSets": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
@@ -980,6 +1145,18 @@
     "Halmos.NaiveSetTheory.Section05.ComplementFamilyUnionAndIntersection": [],
     "Halmos.NaiveSetTheory.Section06.prose_candidate_P032L012": [],
     "Halmos.NaiveSetTheory.Section06.CartesianProduct": [],
+    "Halmos.NaiveSetTheory.Section07.prose_candidate_P034L027": [],
+    "Halmos.NaiveSetTheory.Section07.BinaryRelation": [],
+    "Halmos.NaiveSetTheory.Section07.prose_candidate_P035L012": [],
+    "Halmos.NaiveSetTheory.Section07.EmptyIsRelation": [],
+    "Halmos.NaiveSetTheory.Section07.prose_candidate_P035L050": [],
+    "Halmos.NaiveSetTheory.Section07.SymmetricRelation": [],
+    "Halmos.NaiveSetTheory.Section07.prose_candidate_P036L011": [],
+    "Halmos.NaiveSetTheory.Section07.Partition": [],
+    "Halmos.NaiveSetTheory.Section07.prose_candidate_P036L019": [],
+    "Halmos.NaiveSetTheory.Section07.QuotientSet": [],
+    "Halmos.NaiveSetTheory.Section07.prose_candidate_P036L024": [],
+    "Halmos.NaiveSetTheory.Section07.PartitionInducedRelation": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -1039,7 +1216,37 @@
     "Halmos.NaiveSetTheory.Section06.theorem_P033L043": [],
     "Halmos.NaiveSetTheory.Section06.ProductMonotone": [],
     "Halmos.NaiveSetTheory.Section06.theorem_P033L043O02": [],
-    "Halmos.NaiveSetTheory.Section06.NonemptyProductInclusionReflectsFactors": []
+    "Halmos.NaiveSetTheory.Section06.NonemptyProductInclusionReflectsFactors": [],
+    "Halmos.NaiveSetTheory.Section07.notation_P035L008": [],
+    "Halmos.NaiveSetTheory.Section07.Relates": [],
+    "Halmos.NaiveSetTheory.Section07.theorem_P035L014": [],
+    "Halmos.NaiveSetTheory.Section07.ProductIsRelation": [],
+    "Halmos.NaiveSetTheory.Section07.definition_P035L015": [],
+    "Halmos.NaiveSetTheory.Section07.EqualityRelation": [],
+    "Halmos.NaiveSetTheory.Section07.definition_P035L019": [],
+    "Halmos.NaiveSetTheory.Section07.BoundedMembershipRelation": [],
+    "Halmos.NaiveSetTheory.Section07.definition_P035L026": [],
+    "Halmos.NaiveSetTheory.Section07.RelationDomain": [],
+    "Halmos.NaiveSetTheory.Section07.definition_P035L026O02": [],
+    "Halmos.NaiveSetTheory.Section07.RelationRange": [],
+    "Halmos.NaiveSetTheory.Section07.definition_P035L044": [],
+    "Halmos.NaiveSetTheory.Section07.RelationFromTo": [],
+    "Halmos.NaiveSetTheory.Section07.theorem_P035L044O02": [],
+    "Halmos.NaiveSetTheory.Section07.RelationBoundsItsDomainAndRange": [],
+    "Halmos.NaiveSetTheory.Section07.definition_P035L049": [],
+    "Halmos.NaiveSetTheory.Section07.ReflexiveRelation": [],
+    "Halmos.NaiveSetTheory.Section07.definition_P035L050O02": [],
+    "Halmos.NaiveSetTheory.Section07.TransitiveRelation": [],
+    "Halmos.NaiveSetTheory.Section07.definition_P036L007": [],
+    "Halmos.NaiveSetTheory.Section07.EquivalenceRelation": [],
+    "Halmos.NaiveSetTheory.Section07.definition_P036L013": [],
+    "Halmos.NaiveSetTheory.Section07.EquivalenceClass": [],
+    "Halmos.NaiveSetTheory.Section07.theorem_P036L034": [],
+    "Halmos.NaiveSetTheory.Section07.PartitionInducesEquivalence": [],
+    "Halmos.NaiveSetTheory.Section07.theorem_P036L037": [],
+    "Halmos.NaiveSetTheory.Section07.MemberBelongsToItsClass": [],
+    "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge": [],
+    "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
@@ -1050,9 +1257,11 @@
     "Halmos/NaiveSetTheory/Section05/Powers.lean": "37092d29f0e59837d2b09390837c5ee4d240156545fc10078b1510e7f0e577e2",
     "Halmos/NaiveSetTheory/Section06/Prefixes.lean": "f86950e68389d8080d2055ecc482f206b3b314c92c06c537dc3a7cb85577f069",
     "Halmos/NaiveSetTheory/Section06/Products.lean": "47b17726a4d0adccf3bcbc7e00db49b38c00649b0e70d1385837c30c93c04392",
-    "Halmos/NaiveSetTheory.lean": "0fa3987f9312f3fbde653941f612a3f60b15bc53f8d3186f7313ab77482a4da6",
+    "Halmos/NaiveSetTheory/Section07/Partitions.lean": "180927e4c4b31786a41a819b66a13fd90a81cdf6b76e96443d47e491bc7fab86",
+    "Halmos/NaiveSetTheory/Section07/Relations.lean": "9334831c8fdd6c88de303ccf0f25213419d9bf5a3ddea5178deea2e0955aa673",
+    "Halmos/NaiveSetTheory.lean": "0bc42a9b98a84c27efb8f332a421eeb67319071a70f039ed6efa9ef1946c8ae8",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "e8d350e5d5b18f7f2086f4f58562e48d11ee49ce1323fbc3a860d0b43ccff77b"
+  "manifest_sha256": "439e4ab60c9fb3a71d752b65ee477d39d42fdf971a03dd55808f83916ebe4b0d"
 }
