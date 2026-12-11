@@ -32,6 +32,7 @@ python scripts/inventory_halmos.py C:\external-cache\SRC-000486.json
 ```
 
 The first script rejects destinations within the repository. The second
-preserves curated reviews, additions, and supporting declaration records.
+preserves curated reviews, additions, exclusions, page audit evidence, and
+supporting declaration records.
 The library virtual environment at `F:\repos\librarian\.venv\Scripts\python.exe`
 can run these commands. Keep the root README empty.

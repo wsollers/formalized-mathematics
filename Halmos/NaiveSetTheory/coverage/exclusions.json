@@ -1,0 +1,431 @@
+{
+  "S01.prose-candidate.P009L013": {
+    "reason": "Analogy with primitive points and lines, not an additional set definition.",
+    "covered_by": [
+      "S01.prose-candidate.P009L012"
+    ],
+    "source_review": "text-reviewed"
+  },
+  "S01.prose-candidate.P010L015": {
+    "reason": "Typographical conventions for epsilon; membership is already registered.",
+    "covered_by": [
+      "S01.primitive.P010L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S01.prose-candidate.P010L016": {
+    "reason": "Typographical conventions for epsilon; membership is already registered.",
+    "covered_by": [
+      "S01.primitive.P010L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S01.prose-candidate.P010L022": {
+    "reason": "Informal letter and font conventions do not impose typed levels or introduce definitions.",
+    "covered_by": [
+      "S01.prose-candidate.P009L012",
+      "S01.primitive.P010L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S01.prose-candidate.P010L023": {
+    "reason": "Informal letter and font conventions do not impose typed levels or introduce definitions.",
+    "covered_by": [
+      "S01.prose-candidate.P009L012",
+      "S01.primitive.P010L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S01.prose-candidate.P010L024": {
+    "reason": "Informal letter and font conventions do not impose typed levels or introduce definitions.",
+    "covered_by": [
+      "S01.prose-candidate.P009L012",
+      "S01.primitive.P010L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S01.prose-candidate.P010L034": {
+    "reason": "Transition into the extension axiom.",
+    "covered_by": [
+      "S01.axiom.P010L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S01.prose-candidate.P011L009": {
+    "reason": "Human-ancestry analogy illustrating why extension is substantive, outside the pure-set theory.",
+    "covered_by": [
+      "S01.axiom.P010L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S01.prose-candidate.P011L015": {
+    "reason": "Continuation of the inclusion definition.",
+    "covered_by": [
+      "S01.prose-candidate.P011L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P013L018": {
+    "reason": "Continuation of the sentence definition.",
+    "covered_by": [
+      "S02.prose-candidate.P013L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P013L023": {
+    "reason": "Individual entries in the seven-operator list registered together.",
+    "covered_by": [
+      "S02.definition.P013L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P013L024": {
+    "reason": "Individual entries in the seven-operator list registered together.",
+    "covered_by": [
+      "S02.definition.P013L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P013L025": {
+    "reason": "Individual entries in the seven-operator list registered together.",
+    "covered_by": [
+      "S02.definition.P013L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P013L031": {
+    "reason": "Parentheses and punctuation conventions for the formation rules.",
+    "covered_by": [
+      "S02.prose-candidate.P013L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P013L034": {
+    "reason": "Remaining connective and quantifier formation clauses of the registered definition.",
+    "covered_by": [
+      "S02.prose-candidate.P013L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P014L009": {
+    "reason": "Continuation of the variable-renaming observation.",
+    "covered_by": [
+      "S02.prose-candidate.P014L008"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P014L032": {
+    "reason": "Displayed membership characterization of the registered Russell subset.",
+    "covered_by": [
+      "S02.prose-candidate.P014L030"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P016L006": {
+    "reason": "Continuation of the explicit existence assumption.",
+    "covered_by": [
+      "S03.axiom.P016L004"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P016L020": {
+    "reason": "Proof and pedagogical discussion of vacuous inclusion.",
+    "covered_by": [
+      "S03.theorem.P016L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P016L023": {
+    "reason": "Proof and pedagogical discussion of vacuous inclusion.",
+    "covered_by": [
+      "S03.theorem.P016L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P016L024": {
+    "reason": "Proof and pedagogical discussion of vacuous inclusion.",
+    "covered_by": [
+      "S03.theorem.P016L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P017L018": {
+    "reason": "Distinguishes informal counting words from later natural-number definitions; no new mathematical item.",
+    "covered_by": [],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P017L021": {
+    "reason": "Expansion of the containing-set pairing axiom.",
+    "covered_by": [
+      "S03.axiom.P017L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P017L023": {
+    "reason": "Continuation of the exact-pair existence statement.",
+    "covered_by": [
+      "S03.theorem.P017L022"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P017L034": {
+    "reason": "Equivalent set-builder description of the exact pair.",
+    "covered_by": [
+      "S03.theorem.P017L022",
+      "S03.prose-candidate.P017L032"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P017L040": {
+    "reason": "Equivalent set-builder description of the exact pair.",
+    "covered_by": [
+      "S03.theorem.P017L022",
+      "S03.prose-candidate.P017L032"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P017L049": {
+    "reason": "Repeated bounded specification pattern for comparison with pairing.",
+    "covered_by": [
+      "S02.axiom.P014L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P018L010": {
+    "reason": "General explanation that a containing bound plus specification gives an exact set; covered by bounded comprehension.",
+    "covered_by": [
+      "S02.axiom.P014L013",
+      "S03.prose-candidate.P018L034"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P018L039": {
+    "reason": "Continuation of the permitted set-builder notation.",
+    "covered_by": [
+      "S03.prose-candidate.P018L034"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P020L010": {
+    "reason": "Restatement of the containing-set union axiom.",
+    "covered_by": [
+      "S04.axiom.P020L008"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P020L018": {
+    "reason": "Logical expansion in the construction of exact union.",
+    "covered_by": [
+      "S04.theorem.P020L015",
+      "S04.prose-candidate.P020L024"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P021L041": {
+    "reason": "Continuation of the binary-union membership characterization.",
+    "covered_by": [
+      "S04.prose-candidate.P021L040"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P022L007": {
+    "reason": "Instruction to prove the individually registered displayed laws.",
+    "covered_by": [
+      "S04.theorem.P021L045",
+      "S04.theorem.P021L047",
+      "S04.theorem.P021L048",
+      "S04.theorem.P021L049",
+      "S04.prose-candidate.P021L051"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P022L017": {
+    "reason": "Proof introduction and existence/uniqueness commentary for the triple.",
+    "covered_by": [
+      "S04.prose-candidate.P022L012",
+      "S04.theorem.P022L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P022L020": {
+    "reason": "Proof introduction and existence/uniqueness commentary for the triple.",
+    "covered_by": [
+      "S04.prose-candidate.P022L012",
+      "S04.theorem.P022L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P022L027": {
+    "reason": "Lead-in to the formula defining intersection.",
+    "covered_by": [
+      "S04.definition.P022L024"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P022L033": {
+    "reason": "Continuation of the membership characterization.",
+    "covered_by": [
+      "S04.prose-candidate.P022L032"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P023L010": {
+    "reason": "Continuation of the disjointness definition.",
+    "covered_by": [
+      "S04.definition.P023L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P023L017": {
+    "reason": "Collective name for the two individually registered distributive laws.",
+    "covered_by": [
+      "S04.theorem.P023L014",
+      "S04.theorem.P023L015"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P023L018": {
+    "reason": "Proof steps for the already registered distributive law.",
+    "covered_by": [
+      "S04.theorem.P023L015"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P023L021": {
+    "reason": "Proof steps for the already registered distributive law.",
+    "covered_by": [
+      "S04.theorem.P023L015"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P023L022": {
+    "reason": "Proof steps for the already registered distributive law.",
+    "covered_by": [
+      "S04.theorem.P023L015"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P023L029": {
+    "reason": "Continuation and proof of the nonempty intersection existence result.",
+    "covered_by": [
+      "S04.theorem.P023L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P023L031": {
+    "reason": "Continuation and proof of the nonempty intersection existence result.",
+    "covered_by": [
+      "S04.theorem.P023L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P023L032": {
+    "reason": "Continuation and proof of the nonempty intersection existence result.",
+    "covered_by": [
+      "S04.theorem.P023L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P023L036": {
+    "reason": "Logical expansion within the intersection construction.",
+    "covered_by": [
+      "S04.theorem.P023L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P025L005": {
+    "reason": "Continuation and explicit absence of a containment requirement in difference.",
+    "covered_by": [
+      "S05.definition.P025L004"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P025L009": {
+    "reason": "Continuation and explicit absence of a containment requirement in difference.",
+    "covered_by": [
+      "S05.definition.P025L004"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P025L015": {
+    "reason": "Introduction to the individually registered complement laws.",
+    "covered_by": [
+      "S05.definition.P025L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P025L024": {
+    "reason": "Name of the two De Morgan laws, each registered separately.",
+    "covered_by": [
+      "S05.theorem.P025L027",
+      "S05.theorem.P025L029"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P026L025": {
+    "reason": "Continuation of the symmetric-difference definition.",
+    "covered_by": [
+      "S05.definition.P026L023"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P026L036": {
+    "reason": "Continuation of the empty unrestricted intersection obstruction.",
+    "covered_by": [
+      "S05.prose-candidate.P026L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P027L014": {
+    "reason": "Continuation of the bounded intersection definition.",
+    "covered_by": [
+      "S05.definition.P027L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P027L032": {
+    "reason": "Restatement of the containing-collection power axiom.",
+    "covered_by": [
+      "S05.axiom.P027L030"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P027L039": {
+    "reason": "Continuation of the exact power-set construction.",
+    "covered_by": [
+      "S05.theorem.P027L034",
+      "S05.prose-candidate.P027L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P028L013": {
+    "reason": "Transition from the three-element example to the finite-cardinality exercise.",
+    "covered_by": [
+      "S05.theorem.P028L012",
+      "S05.exercise.P028L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P028L022": {
+    "reason": "Explanation of the expanded sentence defining the complement collection.",
+    "covered_by": [
+      "S05.prose-candidate.P028L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P028L027": {
+    "reason": "Commentary on expansion of defined abbreviations; no new set operation.",
+    "covered_by": [
+      "S05.prose-candidate.P028L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P029L007": {
+    "reason": "Continuation of the two preceding exercises and their requested interpretation.",
+    "covered_by": [
+      "S05.exercise.P028L047",
+      "S05.exercise.P028L052"
+    ],
+    "source_review": "image-reviewed"
+  }
+}

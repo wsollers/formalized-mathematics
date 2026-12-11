@@ -1,6 +1,6 @@
 # Halmos: Naive Set Theory
 
-Source-inventory checkpoint, 2026-12-10. **The book is not formalized.**
+Sections 1-5 source-audit checkpoint, 2026-12-10. **The book is not formalized.**
 
 | Measure | Count |
 |---|---:|
@@ -9,51 +9,63 @@ Source-inventory checkpoint, 2026-12-10. **The book is not formalized.**
 | Named source axioms located | 8 |
 | Additional temporary set-existence assumption | 1 |
 | Named results located | 7 |
-| Total inventory entries, including heuristic candidates | 656 |
-| Reviewed items | 31 |
-| Remaining entries with located status | 625 |
-| Unclassified prose candidates | 584 |
-| Exhaustively audited pages | 0 / 112 |
+| Active inventory entries, including remaining candidates | 670 |
+| Reviewed mathematical items | 132 |
+| Remaining entries with located status | 538 |
+| Unclassified prose candidates | 502 |
+| Excluded duplicate/explanatory candidates, with reasons | 59 |
+| Completed source page audits | 21 / 112 |
 | Implemented book declarations | 0 |
 | Verified book declarations | 0 |
 
-The 31 opening reviews cover primitive membership, equality, extension,
-inclusion and its properties, specification, the Russell subset argument,
-the temporary existence assumption, the empty set, pairing, and singletons.
-They have source locations, proposed declaration/alias names, and dependency
-IDs. Six source pages have an in-progress audit. This is neither a complete
-audit of sections 1-3 nor an exhaustive count of all mathematical statements.
+Sections 1-5 (printed 1-21, PDF 9-29) now have a page-by-page inventory of
+statements, definitions, axioms, notation and exercises. This adds the logical
+syntax discussion, set-builder conventions, all displayed union/intersection
+laws, complements, symmetric difference, powers and their exercises to the
+opening reviews. The three-element cardinality assertion has an explicit
+distinctness qualification; empty-family domains are preserved. A displayed
+power-set intersection identity absent from the text extraction was recovered
+from the page image.
 
-The 656 entries include broad keyword matches, duplicates, and passages needing
-splitting; the number must not be interpreted as 656 distinct theorems.
-Many displayed formulas are still absent. No globally numbered theorem series
-has been invented. The source text and PDF stay outside Git.
+Page audits retain extraction fingerprints, item lists, candidate exclusions,
+and narrative scope. The 59 exclusions retain their provenance and links to
+curated items; they do not count as verified mathematics. Forward dependencies
+for finite cardinality and exponentiation remain open until their later source
+definitions are audited. Completed page audits certify source accounting, not
+proof completion or complete dependency analysis.
+
+The chosen representation is explicit first-order syntax and derivations from
+the registered source axioms. It preserves untyped membership and sentence
+schemes without adding Foundation or unrestricted comprehension. The calculus,
+substitution lemmas, conservative definition extensions, and soundness proof
+remain unimplemented. See REPRESENTATION.md for the concrete proof obligations.
 
 ## Validation
 
 - Lean 4.32.1 repository build and Halmos import audit passed.
-- All 13 Halmos checker regression tests passed.
-- All 13 shared checker tests and 8 Kaplansky checker tests passed.
-- Full-book acceptance correctly fails: the inventory, page audit, source
-  issues, classification, and implementations are incomplete.
-- Root README remains empty.
+- All 21 Halmos checker regression tests passed, including new tests for missing
+  page evidence, stale fingerprints, dropped audited items/exclusions, invalid
+  exclusion targets, source-line bounds, and excluded named source axioms.
+- Full-book acceptance correctly fails for the unfinished source audit,
+  classifications, source issues, and implementations.
+- Root README remains empty; source text and PDF images remain outside Git.
+- No Landau or Kaplansky files were changed by this increment.
 
-The compiler audit verifies zero book declarations at this checkpoint. Its
-successful build demonstrates only the entry point and checking infrastructure.
-See BUILD.md for exact reproduction commands.
+The compiler audit verifies zero book declarations. Its success demonstrates
+only the entry point and checking infrastructure. The verification checkpoint
+also records the current manifest hash. See BUILD.md for reproduction commands.
 
-## Remaining work
+## Next work
 
-1. Audit every page, splitting definitions, claims, exercises, and subparts;
-   reconcile candidates and add displayed/implicit statements. Preserve
-   original names, section numbers, and printed/PDF/line references.
-2. Complete the representation and sentence-scheme decisions recorded in
-   REPRESENTATION.md and coverage/issues.json. Review CH/GCH and the historical
-   consistency discussion without inventing a theorem or assuming a conjecture.
-3. Implement in dependency order after the complete source inventory. Prove
-   representation bridges, compile each increment, check aliases and axiom
-   dependencies, and update honest coverage counts.
-4. Run full-book acceptance only after all source and implementation work.
+1. Continue the page-by-page audit at section 6, ordered pairs (printed 22,
+   PDF 30), then relations and functions. Preserve source names and distinguish
+   source numbering from synthetic IDs.
+2. Resolve later finite-cardinality dependencies and the final-section CH/GCH
+   classification. The full inventory remains a prerequisite to book proofs.
+3. Implement and verify the selected first-order calculus and soundness theorem,
+   then formalize the source in dependency order, including definitions and
+   conservative encoding bridges. Maintain both Lean and source-axiom audits.
+4. Run full-book acceptance only after all source and proof work is complete.
 
 There is no established external blocker. Substantial source audit and proof
-work remains. Concurrent Landau and Kaplansky edits belong to their own chats.
+work remains; this checkpoint does not claim complete coverage of the book.

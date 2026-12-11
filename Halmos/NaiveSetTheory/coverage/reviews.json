@@ -114,7 +114,9 @@
     "readable_alias": "Halmos.NaiveSetTheory.Section02.Specification",
     "summary": "For each set and sentence with a free element variable, the members satisfying that sentence form a set. Preserve the sentence-based scheme.",
     "dependencies": [
-      "S01.primitive.P010L010"
+      "S01.primitive.P010L010",
+      "S02.prose-candidate.P013L010",
+      "S02.prose-candidate.P014L017"
     ],
     "status": "inventoried",
     "source_review": "image-reviewed"
@@ -236,7 +238,7 @@
   "S03.theorem.P017L022": {
     "kind": "theorem",
     "readable_alias": "Halmos.NaiveSetTheory.Section03.ExactPairExists",
-    "summary": "Specification refines a containing set to one with exactly the two given members.",
+    "summary": "Pairing and specification give a set containing exactly two given sets; conversely, exact-pair existence implies the containing-set pairing principle.",
     "dependencies": [
       "S03.axiom.P017L013",
       "S02.axiom.P014L013",
@@ -305,6 +307,1130 @@
     "summary": "Pairing guarantees that every set is a member of some set.",
     "dependencies": [
       "S03.axiom.P017L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S01.prose-candidate.P009L012": {
+    "kind": "primitive",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.PureSets",
+    "summary": "Sets are primitive objects; all members in the theory are sets. Collection is a synonym, and physical-object examples are illustrative only.",
+    "dependencies": [],
+    "status": "inventoried",
+    "source_review": "text-reviewed"
+  },
+  "S01.theorem.P011L043": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section01.MembershipIsNotTransitive",
+    "summary": "There exist pure sets a,b,c with a in b and b in c but a not in c; inclusion and membership are distinct relations.",
+    "dependencies": [
+      "S03.prose-candidate.P016L018",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P013L010": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.Sentence",
+    "summary": "Sentences are finite expressions generated from atomic membership and equality by the listed connectives and quantifiers; the book allows free variables in what it calls sentences.",
+    "dependencies": [
+      "S01.primitive.P010L010",
+      "S01.notation.P010L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.definition.P013L019": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.LogicalOperators",
+    "summary": "The seven logical operators are conjunction, inclusive disjunction, negation, implication, equivalence, existential quantification and universal quantification.",
+    "dependencies": [
+      "S02.prose-candidate.P013L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P013L028": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.SentenceConstruction",
+    "summary": "Formation rules apply the five connectives and bind a variable with either quantifier; parentheses disambiguate the expression.",
+    "dependencies": [
+      "S02.prose-candidate.P013L010",
+      "S02.definition.P013L019"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P013L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.UnusedExistentialVariable",
+    "summary": "In a nonempty domain, existential quantification over a variable absent from a formula does not change its truth value.",
+    "dependencies": [
+      "S02.prose-candidate.P013L028"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P014L008": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.BoundVariableRenaming",
+    "summary": "Capture-avoiding renaming of a bound variable preserves meaning, illustrated by existential membership.",
+    "dependencies": [
+      "S02.prose-candidate.P013L028"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.prose-candidate.P014L017": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.FreeVariable",
+    "summary": "A free occurrence is one not bound by a quantifier on that variable; a condition is a sentence with the indicated variable free.",
+    "dependencies": [
+      "S02.prose-candidate.P013L028"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S02.definition.P015L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section02.UniversalSet",
+    "summary": "A universal set would contain every set in the domain of discourse.",
+    "dependencies": [
+      "S01.primitive.P010L010"
+    ],
+    "status": "inventoried",
+    "source_review": "text-reviewed"
+  },
+  "S03.exercise.P018L028": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.PairConstructionsCanRepeat",
+    "summary": "The nested singleton chain from the empty set gives distinct sets, but the full family of pair constructions can repeat: the pair of the empty set with itself is its singleton. Record both aspects of the question.",
+    "dependencies": [
+      "S03.prose-candidate.P016L018",
+      "S03.prose-candidate.P017L032",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.prose-candidate.P018L034": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.SetBuilder",
+    "summary": "The notation for all x satisfying a condition is permitted only after its extension has been shown to be a set.",
+    "dependencies": [
+      "S02.prose-candidate.P013L010",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P018L036": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.PairByComprehension",
+    "summary": "The sets equal to a or b form exactly the unordered pair of a and b.",
+    "dependencies": [
+      "S03.prose-candidate.P018L034",
+      "S03.prose-candidate.P017L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P018L044": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.MembershipComprehension",
+    "summary": "The sets belonging to A form exactly A.",
+    "dependencies": [
+      "S03.prose-candidate.P018L034",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P019L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.BoundedComprehension",
+    "summary": "Unbounded notation with the condition x in A and S(x) denotes the same set as specification inside A.",
+    "dependencies": [
+      "S03.prose-candidate.P018L034",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P019L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.FalseComprehension",
+    "summary": "The extension of x unequal to itself is the empty set.",
+    "dependencies": [
+      "S03.prose-candidate.P018L034",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P019L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.EqualityComprehension",
+    "summary": "The extension of x equal to a is the singleton of a.",
+    "dependencies": [
+      "S03.prose-candidate.P018L034",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P019L015": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.RussellClassIsNotASet",
+    "summary": "No set has precisely the sets not belonging to themselves as its members.",
+    "dependencies": [
+      "S01.primitive.P010L010",
+      "S02.notation.P014L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.theorem.P019L015O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.UniversalClassIsNotASet",
+    "summary": "The extension of x equal to itself cannot be a set.",
+    "dependencies": [
+      "S02.prose-candidate.P014L038",
+      "S01.notation.P010L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S03.definition.P019L022": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section03.DefinableClass",
+    "summary": "A class here is an informal extension of a sentence, not necessarily represented by a set; no additional class theory is assumed.",
+    "dependencies": [
+      "S02.prose-candidate.P013L010",
+      "S03.prose-candidate.P018L034"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P020L015": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.ExactUnionExists",
+    "summary": "Specification restricts a union bound to exactly those x belonging to some member of the collection.",
+    "dependencies": [
+      "S04.axiom.P020L008",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P020L024": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.Union",
+    "summary": "The union of a collection consists exactly of members of some set in that collection.",
+    "dependencies": [
+      "S04.theorem.P020L015",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P021L007": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionIsUnique",
+    "summary": "The union membership condition determines a unique set by extension.",
+    "dependencies": [
+      "S04.prose-candidate.P020L024",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P021L023": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionOfEmpty",
+    "summary": "The union of the empty collection is empty.",
+    "dependencies": [
+      "S04.prose-candidate.P020L024",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P021L026": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionOfSingleton",
+    "summary": "The union of the singleton of A is A.",
+    "dependencies": [
+      "S04.prose-candidate.P020L024",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.definition.P021L039": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.BinaryUnion",
+    "summary": "The binary union of A and B is the union of their unordered pair.",
+    "dependencies": [
+      "S04.prose-candidate.P020L024",
+      "S03.prose-candidate.P017L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P021L040": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.BinaryUnionMembership",
+    "summary": "Membership in a binary union is equivalent to membership in at least one operand.",
+    "dependencies": [
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P021L045": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionEmpty",
+    "summary": "Union with the empty set leaves the set unchanged.",
+    "dependencies": [
+      "S04.definition.P021L039",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P021L047": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionCommutative",
+    "summary": "Binary union is commutative.",
+    "dependencies": [
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P021L048": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionAssociative",
+    "summary": "Binary union is associative.",
+    "dependencies": [
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P021L049": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionIdempotent",
+    "summary": "The union of a set with itself is itself.",
+    "dependencies": [
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P021L051": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.SubsetIffUnionEqualsRight",
+    "summary": "A is included in B exactly when the union of A and B equals B.",
+    "dependencies": [
+      "S04.definition.P021L039",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P022L010": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionSingletons",
+    "summary": "The union of the singletons of a and b is their unordered pair.",
+    "dependencies": [
+      "S04.definition.P021L039",
+      "S03.definition.P018L013",
+      "S03.prose-candidate.P017L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P022L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnorderedTriple",
+    "summary": "The triple of a,b,c is the union of their three singletons, with association immaterial.",
+    "dependencies": [
+      "S04.definition.P021L039",
+      "S03.definition.P018L013",
+      "S04.theorem.P021L048"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P022L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.TripleMembership",
+    "summary": "A member of the triple is exactly one of its three specified entries.",
+    "dependencies": [
+      "S04.prose-candidate.P022L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.definition.P022L023": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.FiniteUnorderedCollection",
+    "summary": "Extend the triple notation to quadruples and arbitrary finite lists by repeated unions of singletons; repetitions are permitted.",
+    "dependencies": [
+      "S04.prose-candidate.P022L012",
+      "S04.definition.P021L039",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.definition.P022L024": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.BinaryIntersection",
+    "summary": "Intersection of A and B is specification inside A by membership in B.",
+    "dependencies": [
+      "S02.axiom.P014L013",
+      "S01.primitive.P010L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P022L029": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionSpecificationSymmetric",
+    "summary": "Specifying members of B by membership in A gives the same intersection.",
+    "dependencies": [
+      "S04.definition.P022L024",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P022L032": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.BinaryIntersectionMembership",
+    "summary": "Membership in an intersection means membership in both operands.",
+    "dependencies": [
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P022L038": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionEmpty",
+    "summary": "Intersection with the empty set is empty.",
+    "dependencies": [
+      "S04.definition.P022L024",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P022L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionCommutative",
+    "summary": "Binary intersection is commutative.",
+    "dependencies": [
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P022L041": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionAssociative",
+    "summary": "Binary intersection is associative.",
+    "dependencies": [
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P022L043": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionIdempotent",
+    "summary": "The intersection of a set with itself is itself.",
+    "dependencies": [
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P022L044": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.SubsetIffIntersectionEqualsLeft",
+    "summary": "A is included in B exactly when their intersection equals A.",
+    "dependencies": [
+      "S04.definition.P022L024",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.definition.P023L009": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.Disjoint",
+    "summary": "Two sets are disjoint when their intersection is empty.",
+    "dependencies": [
+      "S04.definition.P022L024",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.definition.P023L011": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.PairwiseDisjoint",
+    "summary": "A collection is pairwise disjoint when distinct member sets are disjoint.",
+    "dependencies": [
+      "S04.definition.P023L009"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P023L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionDistributesOverUnion",
+    "summary": "Intersection distributes over binary union.",
+    "dependencies": [
+      "S04.definition.P022L024",
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P023L015": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionDistributesOverIntersection",
+    "summary": "Union distributes over binary intersection.",
+    "dependencies": [
+      "S04.definition.P022L024",
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P023L028": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.NonemptyIntersectionExists",
+    "summary": "For a nonempty collection, specification inside any one member gives exactly the common members of every member set.",
+    "dependencies": [
+      "S02.axiom.P014L013",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.theorem.P023L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionIndependentOfChosenMember",
+    "summary": "The common-member set does not depend on the chosen member used to bound specification.",
+    "dependencies": [
+      "S04.theorem.P023L028",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.prose-candidate.P023L040": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.NonemptyIntersection",
+    "summary": "Intersection of a nonempty collection is its unique set of common members.",
+    "dependencies": [
+      "S04.theorem.P023L028",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.exercise.P024L016": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionIntersectionExchangeIffSubset",
+    "summary": "The equality (A intersect B) union C = A intersect (B union C) holds exactly when C is included in A.",
+    "dependencies": [
+      "S04.definition.P022L024",
+      "S04.definition.P021L039",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.definition.P025L004": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.Difference",
+    "summary": "A minus B is specification inside A by nonmembership in B; B need not be a subset of A.",
+    "dependencies": [
+      "S02.axiom.P014L013",
+      "S02.notation.P014L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.definition.P025L014": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.RelativeComplement",
+    "summary": "With all sets included in a fixed set E, the complement of A is E minus A.",
+    "dependencies": [
+      "S05.definition.P025L004",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P025L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementInvolutive",
+    "summary": "For A included in E, taking the complement relative to E twice returns A.",
+    "dependencies": [
+      "S05.definition.P025L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P025L018": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementEmpty",
+    "summary": "The complement of the empty set relative to E is E.",
+    "dependencies": [
+      "S05.definition.P025L014",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P025L018O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementAmbient",
+    "summary": "The complement of E relative to E is empty.",
+    "dependencies": [
+      "S05.definition.P025L014",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P025L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.IntersectionComplement",
+    "summary": "The intersection of A with its complement is empty.",
+    "dependencies": [
+      "S05.definition.P025L014",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P025L021": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.UnionComplement",
+    "summary": "For A included in E, union with its complement is E.",
+    "dependencies": [
+      "S05.definition.P025L014",
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P025L023": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementReversesInclusion",
+    "summary": "For subsets A,B of E, A is included in B exactly when the complement of B is included in that of A.",
+    "dependencies": [
+      "S05.definition.P025L014",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P025L027": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementUnion",
+    "summary": "The complement of a binary union is the intersection of the complements, all relative to E.",
+    "dependencies": [
+      "S05.definition.P025L014",
+      "S04.definition.P021L039",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P025L029": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementIntersection",
+    "summary": "The complement of a binary intersection is the union of the complements, all relative to E.",
+    "dependencies": [
+      "S05.definition.P025L014",
+      "S04.definition.P021L039",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.metatheorem.P026L007": {
+    "kind": "metatheorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.SetDuality",
+    "summary": "Complementation transports equations and inclusions of bounded sets, interchanging union and intersection and reversing inclusion. Formalize on the syntax of Boolean set expressions.",
+    "dependencies": [
+      "S05.theorem.P025L016",
+      "S05.prose-candidate.P025L023",
+      "S05.theorem.P025L027",
+      "S05.theorem.P025L029"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P026L014": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.DifferenceAsIntersectionComplement",
+    "summary": "For subsets of E, A minus B is A intersect the complement of B.",
+    "dependencies": [
+      "S05.definition.P025L004",
+      "S05.definition.P025L014",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P026L015": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.SubsetIffDifferenceEmpty",
+    "summary": "A is included in B exactly when A minus B is empty.",
+    "dependencies": [
+      "S05.definition.P025L004",
+      "S01.prose-candidate.P011L014",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P026L016": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.DifferenceDifference",
+    "summary": "A minus (A minus B) equals A intersect B.",
+    "dependencies": [
+      "S05.definition.P025L004",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P026L017": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.IntersectionDifference",
+    "summary": "A intersect (B minus C) equals (A intersect B) minus (A intersect C).",
+    "dependencies": [
+      "S05.definition.P025L004",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P026L020": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.IntersectionSubsetComplementSplit",
+    "summary": "A intersect B is included in (A intersect C) union (B intersect the complement of C), for subsets of E.",
+    "dependencies": [
+      "S04.definition.P022L024",
+      "S04.definition.P021L039",
+      "S05.definition.P025L014",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P026L021": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementSplitSubsetUnion",
+    "summary": "(A union C) intersect (B union the complement of C) is included in A union B, for subsets of E.",
+    "dependencies": [
+      "S04.definition.P022L024",
+      "S04.definition.P021L039",
+      "S05.definition.P025L014",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.definition.P026L023": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.SymmetricDifference",
+    "summary": "The symmetric difference or Boolean sum is the union of the two directed differences.",
+    "dependencies": [
+      "S05.definition.P025L004",
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P026L030": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceCommutative",
+    "summary": "Symmetric difference is commutative.",
+    "dependencies": [
+      "S05.definition.P026L023"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P026L030O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceAssociative",
+    "summary": "Symmetric difference is associative.",
+    "dependencies": [
+      "S05.definition.P026L023"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P026L031": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceEmpty",
+    "summary": "The symmetric difference of A and empty is A.",
+    "dependencies": [
+      "S05.definition.P026L023",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P026L031O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceSelf",
+    "summary": "The symmetric difference of a set with itself is empty.",
+    "dependencies": [
+      "S05.definition.P026L023",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P026L035": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.UnrestrictedEmptyIntersectionDoesNotExist",
+    "summary": "No set consists of all sets satisfying membership in every member of the empty collection, since every set satisfies that condition.",
+    "dependencies": [
+      "S03.prose-candidate.P016L018",
+      "S02.prose-candidate.P014L038"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.definition.P027L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.BoundedIntersection",
+    "summary": "For a collection of subsets of E, form the elements of E belonging to every member set; this includes the empty collection.",
+    "dependencies": [
+      "S02.axiom.P014L013",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P027L017": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.BoundedIntersectionAgreesWhenNonempty",
+    "summary": "For a nonempty collection of subsets of E, bounded and unrestricted intersection agree.",
+    "dependencies": [
+      "S05.definition.P027L012",
+      "S04.prose-candidate.P023L040"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P027L021": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.BoundedEmptyIntersection",
+    "summary": "The intersection bounded by E of the empty collection equals E.",
+    "dependencies": [
+      "S05.definition.P027L012",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P027L023": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.BoundedIntersectionByAdjoiningAmbient",
+    "summary": "Intersection bounded by E equals the unrestricted intersection after adjoining E to the collection.",
+    "dependencies": [
+      "S05.definition.P027L012",
+      "S04.prose-candidate.P023L040",
+      "S04.definition.P021L039",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P027L034": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ExactPowerSetExists",
+    "summary": "Specification of the subsets inside a power bound gives exactly all subsets.",
+    "dependencies": [
+      "S05.axiom.P027L030",
+      "S02.axiom.P014L013",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P027L042": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSet",
+    "summary": "The power set of E consists exactly of its subsets.",
+    "dependencies": [
+      "S05.theorem.P027L034",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P027L042O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetUnique",
+    "summary": "Extension makes the collection of exactly all subsets of E unique.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P027L045": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetEmpty",
+    "summary": "The power set of the empty set is the singleton containing the empty set.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S03.prose-candidate.P016L018",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P028L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetSingleton",
+    "summary": "The power set of a singleton consists of the empty set and that singleton.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S03.prose-candidate.P016L018",
+      "S03.definition.P018L013",
+      "S03.prose-candidate.P017L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P028L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetPair",
+    "summary": "The power set of a pair consists of empty, the two singletons and the pair; this equality permits coincident entries.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S03.prose-candidate.P016L018",
+      "S03.definition.P018L013",
+      "S03.prose-candidate.P017L032",
+      "S04.definition.P022L023"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P028L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetTripleCardinality",
+    "summary": "For three distinct entries the power set of their triple has eight elements. The intended three-element-set reading is recorded explicitly.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S04.prose-candidate.P022L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P028L014": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.FinitePowerSetCardinality",
+    "summary": "A finite set of n elements has a power set with 2^n elements. Finiteness and exponentiation are used in advance of their later definitions.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.definition.P028L019": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementCollection",
+    "summary": "For a collection of subsets of E, collect the subsets of E whose complements belong to the original collection.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013",
+      "S05.definition.P025L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P028L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementCollectionFormula",
+    "summary": "Expand membership in the complement collection into an existential quantifier and the primitive membership characterization of relative complement.",
+    "dependencies": [
+      "S05.definition.P028L019",
+      "S02.prose-candidate.P013L010",
+      "S05.definition.P025L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P028L030": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementFamilyUnionAndIntersection",
+    "summary": "Union and intersection over the complements mean union and E-bounded intersection of the complement collection.",
+    "dependencies": [
+      "S05.definition.P028L019",
+      "S04.prose-candidate.P020L024",
+      "S05.definition.P027L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P028L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementGeneralUnion",
+    "summary": "Complement relative to E of a union equals the E-bounded intersection of complements; also valid for the empty family.",
+    "dependencies": [
+      "S05.definition.P028L019",
+      "S04.prose-candidate.P020L024",
+      "S05.definition.P027L012",
+      "S05.definition.P025L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P028L041": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementGeneralIntersection",
+    "summary": "Complement of the E-bounded intersection equals the union of complements; also valid for the empty family.",
+    "dependencies": [
+      "S05.definition.P028L019",
+      "S04.prose-candidate.P020L024",
+      "S05.definition.P027L012",
+      "S05.definition.P025L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.prose-candidate.P028L044": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetIntersection",
+    "summary": "Intersection of the power sets of E,F equals the power set of their intersection.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P028L044O02": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetUnionInclusion",
+    "summary": "Union of the power sets of E,F is included in the power set of their union.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S04.definition.P021L039",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P028L047": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetGeneralIntersection",
+    "summary": "For a collection of subsets of E, intersection of their power sets bounded by the power set of E equals the power set of their E-bounded intersection, including the empty collection.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S05.definition.P027L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P028L052": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetGeneralUnionInclusion",
+    "summary": "Union of the power sets of members of a collection is included in the power set of their union, including the empty collection.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S04.prose-candidate.P020L024",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P029L008": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.IntersectionOfPowerSet",
+    "summary": "The unrestricted intersection of all subsets of E is empty; the power set is nonempty since it contains empty. The displayed formula is missing from Librarian text.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S04.prose-candidate.P023L040",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.theorem.P029L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetMonotone",
+    "summary": "Inclusion of E in F implies inclusion of their power sets.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P029L014": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.UnionOfPowerSet",
+    "summary": "The union of the power set of E equals E.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S04.prose-candidate.P020L024",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.exercise.P029L015": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.SubsetPowerSetOfUnion",
+    "summary": "E is included in the power set of its union; strictness is possible, for example E empty.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S04.prose-candidate.P020L024",
+      "S01.prose-candidate.P011L014",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S04.axiom.P020L008": {
+    "kind": "axiom",
+    "readable_alias": "Halmos.NaiveSetTheory.Section04.Unions",
+    "summary": "Every collection has a set containing all members of its members.",
+    "dependencies": [
+      "S01.primitive.P010L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S05.axiom.P027L030": {
+    "kind": "axiom",
+    "readable_alias": "Halmos.NaiveSetTheory.Section05.Powers",
+    "summary": "Every set has a containing collection of all its subsets.",
+    "dependencies": [
+      "S01.prose-candidate.P011L014"
     ],
     "status": "inventoried",
     "source_review": "image-reviewed"

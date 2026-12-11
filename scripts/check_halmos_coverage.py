@@ -32,6 +32,7 @@ def validate_manifest(manifest):
         errors.append("Page accounting is incomplete")
     names = []
     page_map = {p["pdf_page"]: p["printed_page"] for p in pages}
+    page_details = {p["pdf_page"]: p for p in pages}
     for row in items + helpers:
         label = row["id"]
         if row.get("status") not in shared.STATES:
@@ -56,6 +57,8 @@ def validate_manifest(manifest):
             errors.append(f"{label}: invented source numbering")
         src = row["source"]
         pdf, line = src.get("pdf_page", 0), src.get("line_start", 0)
+        if line > page_details.get(pdf, {}).get("line_count", 0):
+            errors.append(f"{label}: source line exceeds page")
         if not 9 <= pdf <= 110 or (pdf == 110 and line >= 31):
             errors.append(f"{label}: source is outside book body")
         elif row.get("section") != section_at(pdf):
@@ -80,6 +83,39 @@ def validate_manifest(manifest):
             errors.append(f"Page {page['pdf_page']}: missing source fingerprint")
         if page.get("unnumbered_review") not in ("pending", "in-progress", "complete"):
             errors.append(f"Page {page['pdf_page']}: invalid review status")
+        if page.get("unnumbered_review") == "complete":
+            audit = manifest.get("page_audits", {}).get(str(page["pdf_page"]), {})
+            if (audit.get("method") not in ("image-reviewed", "text-reviewed")
+                    or not audit.get("scope_note")
+                    or audit.get("librarian_text_sha256") != page["librarian_text_sha256"]):
+                errors.append(f"Page {page['pdf_page']}: missing matching audit evidence")
+            actual = {i["id"] for i in items if i["source"]["pdf_page"] == page["pdf_page"]}
+            if set(audit.get("item_ids", [])) != actual:
+                errors.append(f"Page {page['pdf_page']}: audit item accounting mismatch")
+            if any(i["status"] == "located" or i["kind"] == "prose-candidate"
+                   for i in items if i["id"] in actual):
+                errors.append(f"Page {page['pdf_page']}: incomplete items on completed page")
+    excluded_ids = set()
+    for excluded in manifest.get("excluded_candidates", []):
+        key = excluded["id"]
+        if key in ids or key in excluded_ids:
+            errors.append(f"{key}: overlapping exclusion")
+        excluded_ids.add(key)
+        src = excluded.get("source", {})
+        if src.get("source_id") != SOURCE_ID or src.get("pdf_page") not in page_map:
+            errors.append(f"{key}: invalid exclusion source")
+        if not excluded.get("reason") or excluded.get("source_review") not in ("image-reviewed", "text-reviewed"):
+            errors.append(f"{key}: exclusion lacks reviewed rationale")
+        for target in excluded.get("covered_by", []):
+            if target not in ids:
+                errors.append(f"{key}: exclusion references missing item {target}")
+    for page in pages:
+        if page.get("unnumbered_review") == "complete":
+            audit = manifest.get("page_audits", {}).get(str(page["pdf_page"]), {})
+            actual = {e["id"] for e in manifest.get("excluded_candidates", [])
+                      if e["source"]["pdf_page"] == page["pdf_page"]}
+            if set(audit.get("excluded_ids", [])) != actual:
+                errors.append(f"Page {page['pdf_page']}: audit exclusion accounting mismatch")
     return errors
 
 

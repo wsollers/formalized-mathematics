@@ -1,31 +1,96 @@
 [
   {
     "id": "untyped-set-representation",
-    "status": "open",
-    "source": {"pdf_page": 9, "printed_page": "1", "line_start": 18},
+    "status": "resolved",
+    "source": {
+      "pdf_page": 9,
+      "printed_page": "1",
+      "line_start": 18
+    },
     "issue": "Pure sets and same-domain membership cannot be replaced silently by typed predicates.",
-    "next_action": "Choose an iterative set model or explicit first-order formalization, account for universes, and establish the required bridges."
+    "next_action": "Choose an iterative set model or explicit first-order formalization, account for universes, and establish the required bridges.",
+    "resolution": "Use explicit one-sorted first-order syntax with equality and binary membership, and derive source statements in a checked deductive calculus from the registered source axioms. Do not replace sets by Set alpha or add Foundation. This is a design decision; the calculus and soundness proof remain unimplemented."
   },
   {
     "id": "sentence-schemes",
-    "status": "open",
-    "source": {"pdf_page": 14, "printed_page": "6", "line_start": 13},
-    "related_pdf_pages": [13, 83],
+    "status": "resolved",
+    "source": {
+      "pdf_page": 14,
+      "printed_page": "6",
+      "line_start": 13
+    },
+    "related_pdf_pages": [
+      13,
+      83
+    ],
     "issue": "Specification and substitution are sentence-based schemes; unrestricted predicates change their scope.",
-    "next_action": "Represent syntax and satisfaction or explicitly justify the stronger semantic realization."
+    "next_action": "Represent syntax and satisfaction or explicitly justify the stronger semantic realization.",
+    "resolution": "Specification and substitution are schemes over encoded first-order formulas with explicit parameters and capture-avoiding binding/substitution. Arbitrary Lean predicates are used only in semantics of encoded formulas, never as new source scheme instances. Soundness and substitution lemmas remain proof obligations."
   },
   {
     "id": "continuum-hypotheses",
     "status": "open",
-    "source": {"pdf_page": 110, "printed_page": "102", "line_start": 15},
+    "source": {
+      "pdf_page": 110,
+      "printed_page": "102",
+      "line_start": 15
+    },
     "issue": "CH and GCH are stated as conjectures; the consistency discussion is metamathematical, not a theorem of elementary set arithmetic.",
     "next_action": "Classify the propositions, definitions, and historical claims separately during the final-section audit. Do not assume CH or GCH."
   },
   {
     "id": "index-body-boundary",
     "status": "resolved",
-    "source": {"pdf_page": 110, "printed_page": "102", "line_start": 31},
+    "source": {
+      "pdf_page": 110,
+      "printed_page": "102",
+      "line_start": 31
+    },
     "issue": "Librarian's index contents range starts on PDF 111, but its extraction includes the index on PDF 110.",
     "resolution": "Stop body candidate extraction at line 31 on PDF 110; retain fingerprints and review states for all 112 pages."
+  },
+  {
+    "id": "triple-cardinality-distinctness",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 28,
+      "printed_page": "20",
+      "line_start": 12
+    },
+    "issue": "The statement that a triple has eight subsets requires three distinct entries, whereas the triple construction permits repetitions.",
+    "resolution": "Preserve the exact power-set formula for pairs without distinctness. State the eight-subset cardinality result for a three-element set, explicitly requiring pairwise distinct triple entries. Record the correction alongside the source; no proof is yet claimed."
+  },
+  {
+    "id": "power-set-empty-family-domains",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 28,
+      "printed_page": "20",
+      "line_start": 47
+    },
+    "issue": "The generalized intersection exercise asks for a reasonable interpretation; unrestricted empty intersection is unavailable.",
+    "resolution": "For a family of subsets of E, bound its intersection by E and the intersection of its power sets by PowerSet(E). This proves the intended equation even for the empty family. The unrestricted version follows for nonempty families; the union inclusion permits empty families."
+  },
+  {
+    "id": "omitted-power-set-intersection-formula",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 29,
+      "printed_page": "21",
+      "line_start": 8
+    },
+    "issue": "The displayed formula between Further elementary facts and and is absent from the Librarian text layer.",
+    "resolution": "PDF image confirms intersection of all members of PowerSet(E) equals empty. Registered as IntersectionOfPowerSet with an image-reviewed source anchor at the preceding line."
+  },
+  {
+    "id": "finite-cardinality-forward-dependencies",
+    "status": "open",
+    "source": {
+      "pdf_page": 28,
+      "printed_page": "20",
+      "line_start": 14
+    },
+    "issue": "The finite-power-set exercise uses finiteness, cardinality and exponentiation before their official definitions. Current dependency lists cover opening constructions but not yet the later source definitions.",
+    "next_action": "During sections 11-13 and 24-25 audit, bind the forward dependencies to their exact source IDs; prove the cardinality exercises after those definitions."
   }
 ]

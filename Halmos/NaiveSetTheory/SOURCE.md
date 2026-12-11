@@ -45,8 +45,22 @@ descriptive PascalCase alias name and explicit dependency IDs.
 
 Statuses distinguish `located`, `inventoried`, `implemented`, and `verified`.
 Retrieval does not constitute review, and an inventory entry is not a proof.
-Opening items were reviewed against PDF images 10, 11, 14, 16, 17, and 18.
-These pages remain in progress: no exhaustive page audit is claimed.
+The audit now covers sections 1-5 (PDF 9-29, printed 1-21), including implicit
+exercises and displayed formulas. PDF 9 and 15 were text-reviewed; the rest
+were checked against images. `coverage/page_audits.json` records scope,
+fingerprints, item IDs, and excluded candidate IDs for each completed page.
+Finite-cardinality forward dependencies remain open despite the statements
+themselves being inventoried.
+
+`coverage/exclusions.json` retains 59 duplicate or explanatory candidate
+dispositions with reasons and links to the curated items. Exclusions are not
+verified statements. The generator rejects exclusions of named axioms/results
+and reviewed statements; the checker rejects completed pages lacking matching
+audit evidence or still containing candidates.
+
+The formula asserting that the intersection of the power set is empty on
+printed page 21 is absent from the text layer. Its image-reviewed entry uses
+the preceding line as its source anchor and explains the omission.
 
 The full source audit precedes book formalization, following the earlier
 Landau and Kaplansky workflow. See REPRESENTATION.md for domain constraints.

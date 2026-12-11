@@ -1,0 +1,377 @@
+{
+  "9": {
+    "method": "text-reviewed",
+    "librarian_text_sha256": "346d0c44a0df0e5ff34f0aa25ccac307dc4700f8188e8e8f2ee439158a423348",
+    "scope_note": "Primitive pure-set domain and collection terminology are recorded. Wolves, grapes, lines and geometry are analogies, not additional set-theoretic assumptions.",
+    "item_ids": [
+      "S01.prose-candidate.P009L012"
+    ],
+    "excluded_ids": [
+      "S01.prose-candidate.P009L013"
+    ]
+  },
+  "10": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "f9a58739cd92e8c7fb3c642795862594457ef90c1fda9977ce2396d7f6753918",
+    "scope_note": "Membership, equality and extension recorded. Letter/font conventions and the ancestry analogy are commentary.",
+    "item_ids": [
+      "S01.axiom.P010L035",
+      "S01.primitive.P010L010",
+      "S01.notation.P010L026"
+    ],
+    "excluded_ids": [
+      "S01.prose-candidate.P010L015",
+      "S01.prose-candidate.P010L016",
+      "S01.prose-candidate.P010L022",
+      "S01.prose-candidate.P010L023",
+      "S01.prose-candidate.P010L024",
+      "S01.prose-candidate.P010L034"
+    ]
+  },
+  "11": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "b5653a9ac8a60e3f109ae52c4c45fa0602683bf9b30f5b53bbfeb3b6a7db0269",
+    "scope_note": "Inclusion, proper inclusion, equality and inclusion laws, and failure of membership transitivity recorded. The question about self-membership is not an assertion of Foundation or a global irreflexivity theorem.",
+    "item_ids": [
+      "S01.prose-candidate.P011L014",
+      "S01.prose-candidate.P011L022",
+      "S01.theorem.P011L024",
+      "S01.definition.P011L024O02",
+      "S01.theorem.P011L025",
+      "S01.theorem.P011L027",
+      "S01.theorem.P011L028",
+      "S01.theorem.P011L031",
+      "S01.theorem.P011L033",
+      "S01.theorem.P011L043"
+    ],
+    "excluded_ids": [
+      "S01.prose-candidate.P011L009",
+      "S01.prose-candidate.P011L015"
+    ]
+  },
+  "12": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "9a01f8e2ba048d06c404d676da5f7ffd854819f8df76c94896956a3c3eb9aef7",
+    "scope_note": "Heuristic marriage and biblical-family examples illustrate specification, stated on PDF 14. The warning distinguishes objects from singleton sets; it does not assert a global no-self-membership axiom.",
+    "item_ids": [],
+    "excluded_ids": []
+  },
+  "13": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "74d04fb3d09958dda54d3adcf39bda2355b8c354341d3315bb6e66a613e0a334",
+    "scope_note": "Sentence formation, seven operators, binding rules and unused existential variables recorded; nonempty-domain semantics is explicit. Parenthesis conventions are commentary.",
+    "item_ids": [
+      "S02.prose-candidate.P013L010",
+      "S02.prose-candidate.P013L028",
+      "S02.prose-candidate.P013L039",
+      "S02.definition.P013L019"
+    ],
+    "excluded_ids": [
+      "S02.prose-candidate.P013L018",
+      "S02.prose-candidate.P013L023",
+      "S02.prose-candidate.P013L024",
+      "S02.prose-candidate.P013L025",
+      "S02.prose-candidate.P013L031",
+      "S02.prose-candidate.P013L034"
+    ]
+  },
+  "14": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "9ac674e034716eaf1d2110f6213fbf82ad9dcd95a85f9fa12c04f29f797167bc",
+    "scope_note": "Bound-variable renaming, free variables, specification and uniqueness, nonmembership, Russell subset and the no-universal-set proof are recorded.",
+    "item_ids": [
+      "S02.prose-candidate.P014L008",
+      "S02.axiom.P014L013",
+      "S02.prose-candidate.P014L017",
+      "S02.prose-candidate.P014L030",
+      "S02.prose-candidate.P014L034",
+      "S02.prose-candidate.P014L038",
+      "S02.theorem.P014L019",
+      "S02.notation.P014L026"
+    ],
+    "excluded_ids": [
+      "S02.prose-candidate.P014L009",
+      "S02.prose-candidate.P014L032"
+    ]
+  },
+  "15": {
+    "method": "text-reviewed",
+    "librarian_text_sha256": "c46621b0a855eccf44aba1fda6bae0ca4671a224f4e6d2ecf649c7e96861f7be",
+    "scope_note": "Universe terminology recorded; no-universal-set statement is the continuation of PDF 14. Russell paradox history and the warning against unrestricted comprehension introduce no new source axiom.",
+    "item_ids": [
+      "S02.definition.P015L012"
+    ],
+    "excluded_ids": []
+  },
+  "16": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "107227350125634a96b7416b0747e4e0127cc7f84cd4d5d03fbe27ed349dbefd",
+    "scope_note": "Temporary existence, empty-set existence/uniqueness/definition and inclusion are recorded. Vacuity discussion is the proof of inclusion.",
+    "item_ids": [
+      "S03.prose-candidate.P016L008",
+      "S03.prose-candidate.P016L012",
+      "S03.prose-candidate.P016L018",
+      "S03.axiom.P016L004",
+      "S03.theorem.P016L019"
+    ],
+    "excluded_ids": [
+      "S03.prose-candidate.P016L006",
+      "S03.prose-candidate.P016L020",
+      "S03.prose-candidate.P016L023",
+      "S03.prose-candidate.P016L024"
+    ]
+  },
+  "17": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "aa9a2a1042127a1457b651fcb32d3df3a549cc44de9036255c869f56f7a9f75b",
+    "scope_note": "Containing-set pairing, exact-pair existence/uniqueness and definition are recorded. The reverse implication from exact pairs to containing pairs is immediate and belongs to the equivalent-formulation item.",
+    "item_ids": [
+      "S03.axiom.P017L013",
+      "S03.prose-candidate.P017L029",
+      "S03.prose-candidate.P017L032",
+      "S03.theorem.P017L022"
+    ],
+    "excluded_ids": [
+      "S03.prose-candidate.P017L018",
+      "S03.prose-candidate.P017L021",
+      "S03.prose-candidate.P017L023",
+      "S03.prose-candidate.P017L034",
+      "S03.prose-candidate.P017L040",
+      "S03.prose-candidate.P017L049"
+    ]
+  },
+  "18": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "b9d80d503b8aef0ad8ef92ba12218679e3960db1f5c8484896dcaa36fb770229",
+    "scope_note": "Singletons, membership/inclusion equivalence, containers, the repeated-construction exercise and set-builder equalities recorded. The exercise distinguishes iterated singletons from all pair expressions.",
+    "item_ids": [
+      "S03.prose-candidate.P018L016",
+      "S03.exercise.P018L028",
+      "S03.prose-candidate.P018L034",
+      "S03.definition.P018L013",
+      "S03.theorem.P018L018",
+      "S03.theorem.P018L020",
+      "S03.theorem.P018L036",
+      "S03.theorem.P018L044"
+    ],
+    "excluded_ids": [
+      "S03.prose-candidate.P018L010",
+      "S03.prose-candidate.P018L039"
+    ]
+  },
+  "19": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "2581e05d08162adb462a8d4619e0c9de633845c4f6f604d220eeacf67233edda",
+    "scope_note": "Bounded, false and equality comprehension, the two non-set classes, and the informal definition of a definable class are recorded.",
+    "item_ids": [
+      "S03.theorem.P019L009",
+      "S03.theorem.P019L011",
+      "S03.theorem.P019L014",
+      "S03.theorem.P019L015",
+      "S03.theorem.P019L015O02",
+      "S03.definition.P019L022"
+    ],
+    "excluded_ids": []
+  },
+  "20": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "80799189ea16956c96d44c778aac19afabf27b06c06a4753f8a00312e4fbbdd6",
+    "scope_note": "Union bound axiom, exact union existence and definition recorded. Proof continuation and uniqueness on PDF 21 accounted for.",
+    "item_ids": [
+      "S04.axiom.P020L008",
+      "S04.prose-candidate.P020L024",
+      "S04.theorem.P020L015"
+    ],
+    "excluded_ids": [
+      "S04.prose-candidate.P020L010",
+      "S04.prose-candidate.P020L018"
+    ]
+  },
+  "21": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "b4df706dd66ba09bb7aa09c851471e8d151c17fb9418343314bb0b24f4b43587",
+    "scope_note": "Union uniqueness, empty/singleton unions, binary union and all five displayed laws recorded separately.",
+    "item_ids": [
+      "S04.prose-candidate.P021L040",
+      "S04.prose-candidate.P021L051",
+      "S04.theorem.P021L007",
+      "S04.theorem.P021L023",
+      "S04.theorem.P021L026",
+      "S04.definition.P021L039",
+      "S04.theorem.P021L045",
+      "S04.theorem.P021L047",
+      "S04.theorem.P021L048",
+      "S04.theorem.P021L049"
+    ],
+    "excluded_ids": [
+      "S04.prose-candidate.P021L041"
+    ]
+  },
+  "22": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "6c9e8f2b3a4a6e6d70ce96f919b38dabef4d972da3cab2f8196733bc9a6e4dcc",
+    "scope_note": "Union of singletons, triple and finite-list notation, triple membership, binary intersection and all five displayed laws recorded separately.",
+    "item_ids": [
+      "S04.prose-candidate.P022L012",
+      "S04.prose-candidate.P022L029",
+      "S04.prose-candidate.P022L032",
+      "S04.prose-candidate.P022L044",
+      "S04.theorem.P022L010",
+      "S04.theorem.P022L019",
+      "S04.definition.P022L023",
+      "S04.definition.P022L024",
+      "S04.theorem.P022L038",
+      "S04.theorem.P022L039",
+      "S04.theorem.P022L041",
+      "S04.theorem.P022L043"
+    ],
+    "excluded_ids": [
+      "S04.prose-candidate.P022L007",
+      "S04.prose-candidate.P022L017",
+      "S04.prose-candidate.P022L020",
+      "S04.prose-candidate.P022L027",
+      "S04.prose-candidate.P022L033"
+    ]
+  },
+  "23": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "e43c89a77a740b0a9f1f372de85132e3a0224b83e45ef57a7e21fdc5bf386ba5",
+    "scope_note": "Disjointness and pairwise disjointness, both distributive laws, nonempty intersection existence, independence of chosen member, and definition/uniqueness recorded.",
+    "item_ids": [
+      "S04.prose-candidate.P023L040",
+      "S04.definition.P023L009",
+      "S04.definition.P023L011",
+      "S04.theorem.P023L014",
+      "S04.theorem.P023L015",
+      "S04.theorem.P023L028",
+      "S04.theorem.P023L037"
+    ],
+    "excluded_ids": [
+      "S04.prose-candidate.P023L010",
+      "S04.prose-candidate.P023L017",
+      "S04.prose-candidate.P023L018",
+      "S04.prose-candidate.P023L021",
+      "S04.prose-candidate.P023L022",
+      "S04.prose-candidate.P023L029",
+      "S04.prose-candidate.P023L031",
+      "S04.prose-candidate.P023L032",
+      "S04.prose-candidate.P023L036"
+    ]
+  },
+  "24": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "57ae45fa33c5b8467e5a5cbfbbf20beda4518ee3c1201e093450f5de0e5c955a",
+    "scope_note": "Alternative notation for the registered nonempty intersection and the exchange-law exercise; the condition is C included in A, independent of B.",
+    "item_ids": [
+      "S04.exercise.P024L016"
+    ],
+    "excluded_ids": []
+  },
+  "25": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "26960c1434b59ddb2fbf73e7c356a5e821a0990c487ef6202751b9cf27af7bf1",
+    "scope_note": "Difference and E-relative complement; all eight complement identities/order laws recorded. No assumption B included in A for difference; ambient containment retained for complement laws.",
+    "item_ids": [
+      "S05.prose-candidate.P025L023",
+      "S05.definition.P025L004",
+      "S05.definition.P025L014",
+      "S05.theorem.P025L016",
+      "S05.theorem.P025L018",
+      "S05.theorem.P025L018O02",
+      "S05.theorem.P025L019",
+      "S05.theorem.P025L021",
+      "S05.theorem.P025L027",
+      "S05.theorem.P025L029"
+    ],
+    "excluded_ids": [
+      "S05.prose-candidate.P025L005",
+      "S05.prose-candidate.P025L009",
+      "S05.prose-candidate.P025L015",
+      "S05.prose-candidate.P025L024"
+    ]
+  },
+  "26": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "dc2db9ebc502613c62da80e7a1107eaf5581cd3c0aabe4ee9aef022808a1c66f",
+    "scope_note": "Duality, all six difference exercises, symmetric difference and its four laws, and nonexistence of unrestricted empty intersection recorded.",
+    "item_ids": [
+      "S05.prose-candidate.P026L015",
+      "S05.prose-candidate.P026L035",
+      "S05.metatheorem.P026L007",
+      "S05.exercise.P026L014",
+      "S05.exercise.P026L016",
+      "S05.exercise.P026L017",
+      "S05.exercise.P026L020",
+      "S05.exercise.P026L021",
+      "S05.definition.P026L023",
+      "S05.theorem.P026L030",
+      "S05.theorem.P026L030O02",
+      "S05.theorem.P026L031",
+      "S05.theorem.P026L031O02"
+    ],
+    "excluded_ids": [
+      "S05.prose-candidate.P026L025",
+      "S05.prose-candidate.P026L036"
+    ]
+  },
+  "27": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "4b30c66fc8db97a992f05b00d1965da384781866ffdf6b45d9a29e133f0b9232",
+    "scope_note": "Bounded intersection and its three comparison laws, containing powers axiom, exact power-set construction/uniqueness and empty power set recorded.",
+    "item_ids": [
+      "S05.prose-candidate.P027L023",
+      "S05.axiom.P027L030",
+      "S05.prose-candidate.P027L042",
+      "S05.definition.P027L012",
+      "S05.theorem.P027L017",
+      "S05.theorem.P027L021",
+      "S05.theorem.P027L034",
+      "S05.theorem.P027L042O02",
+      "S05.theorem.P027L045"
+    ],
+    "excluded_ids": [
+      "S05.prose-candidate.P027L014",
+      "S05.prose-candidate.P027L032",
+      "S05.prose-candidate.P027L039"
+    ]
+  },
+  "28": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "14c6ad621686ed1fc52dd28aa1c4bf0bb4cb1fde3eb0ad3c99fb85cc4f13ac23",
+    "scope_note": "Power sets of singleton/pair, triple and finite cardinalities, complement collection and its sentence expansion, both general De Morgan laws and all four power-set exercises recorded. Distinctness and forward use of finiteness explicitly flagged.",
+    "item_ids": [
+      "S05.prose-candidate.P028L025",
+      "S05.prose-candidate.P028L030",
+      "S05.prose-candidate.P028L044",
+      "S05.exercise.P028L047",
+      "S05.theorem.P028L009",
+      "S05.theorem.P028L011",
+      "S05.theorem.P028L012",
+      "S05.exercise.P028L014",
+      "S05.definition.P028L019",
+      "S05.theorem.P028L039",
+      "S05.theorem.P028L041",
+      "S05.exercise.P028L044O02",
+      "S05.exercise.P028L052"
+    ],
+    "excluded_ids": [
+      "S05.prose-candidate.P028L013",
+      "S05.prose-candidate.P028L022",
+      "S05.prose-candidate.P028L027"
+    ]
+  },
+  "29": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "27d149c8bd50c200ad4632d65ac66d63bb44180acc80caefd3b11431bb3c097c",
+    "scope_note": "Continuation of general power-set exercises, intersection of the power set (omitted from text extraction), monotonicity, union of power set and inclusion in power set of union recorded.",
+    "item_ids": [
+      "S05.theorem.P029L008",
+      "S05.theorem.P029L011",
+      "S05.exercise.P029L014",
+      "S05.exercise.P029L015"
+    ],
+    "excluded_ids": [
+      "S05.prose-candidate.P029L007"
+    ]
+  }
+}

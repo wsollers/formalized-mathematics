@@ -49,12 +49,13 @@ def printed_page(pdf):
     return str(pdf - 8) if pdf >= 9 else {6: "v", 7: "vi", 8: "vii"}.get(pdf)
 
 
-def generate(source, reviews=None, additions=None, page_reviews=None):
+def generate(source, reviews=None, additions=None, page_reviews=None, exclusions=None, page_audits=None):
     if source["source_id"] != SOURCE_ID or source["book"]["sha256"] != SOURCE_SHA:
         raise ValueError("Wrong source identity")
     if [p["pdf_page"] for p in source["pages"]] != list(range(1, 113)):
         raise ValueError("Expected all 112 pages in order")
     reviews, additions, page_reviews = reviews or {}, additions or [], page_reviews or {}
+    exclusions, page_audits = exclusions or {}, page_audits or {}
     rows = []
     found_named = set()
     for page in source["pages"][8:110]:
@@ -94,21 +95,40 @@ def generate(source, reviews=None, additions=None, page_reviews=None):
         raise ValueError("Duplicate IDs")
     if reviews.keys() - set(ids):
         raise ValueError("Orphaned reviews")
+    if exclusions.keys() - set(ids):
+        raise ValueError("Orphaned exclusions")
+    if exclusions.keys() & reviews.keys():
+        raise ValueError("A candidate cannot be both reviewed and excluded")
+    excluded = []
+    for row in rows:
+        if row["id"] not in exclusions:
+            continue
+        decision = exclusions[row["id"]]
+        if set(decision) - {"reason", "covered_by", "source_review"}:
+            raise ValueError("Exclusion cannot overwrite candidate identity")
+        if row["kind"] != "prose-candidate" or row["status"] != "located":
+            raise ValueError("Only unreviewed prose candidates can be excluded")
+        if not decision.get("reason", "").strip():
+            raise ValueError("Exclusion requires a reason")
+        excluded.append({"id": row["id"], "source": row["source"], **decision})
+    rows = [r for r in rows if r["id"] not in exclusions]
     for row in rows:
         overlay = reviews.get(row["id"], {})
         if set(overlay) & {"id", "source", "original_identifier", "original_number", "section", "synthetic_identifier"}:
             raise ValueError("Review cannot overwrite source identity")
         row.update(overlay)
     return {
-        "schema_version": 1, "source_id": SOURCE_ID, "source_sha256": SOURCE_SHA,
+        "schema_version": 2, "source_id": SOURCE_ID, "source_sha256": SOURCE_SHA,
         "pdf_pages": 112, "full_source_inventory_complete": False,
         "note": "Known named headings and heuristic prose candidates; not an exhaustive statement inventory.",
         "sections": [{"number": n, "pdf_page": p, "printed_page": printed_page(p)}
                      for n, p in enumerate(SECTION_STARTS, 1)],
-        "items": rows, "supporting_declarations": [],
+        "items": rows, "supporting_declarations": [], "excluded_candidates": excluded,
+        "page_audits": page_audits,
         "pages": [{"pdf_page": p["pdf_page"], "printed_page": printed_page(p["pdf_page"]),
                    "librarian_printed_page": p["printed_page"],
                    "librarian_text_sha256": hashlib.sha256(p["text"].encode()).hexdigest(),
+                   "line_count": max(int(line.split("|", 1)[0]) for line in p["text"].splitlines()),
                    "unnumbered_review": page_reviews.get(str(p["pdf_page"]), "pending")}
                   for p in source["pages"]],
     }
@@ -122,7 +142,8 @@ def main():
         path = DEST / name
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
     manifest = generate(json.loads(args.source.read_text(encoding="utf-8")),
-                        read("reviews.json", {}), read("additions.json", []), read("page_reviews.json", {}))
+                        read("reviews.json", {}), read("additions.json", []), read("page_reviews.json", {}),
+                        read("exclusions.json", {}), read("page_audits.json", {}))
     manifest["supporting_declarations"] = read("supporting.json", [])
     DEST.mkdir(parents=True, exist_ok=True)
     (DEST / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

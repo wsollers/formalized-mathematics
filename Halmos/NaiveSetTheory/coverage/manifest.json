@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source_id": "SRC-000486",
   "source_sha256": "2104a182955cd30a1662346eb9d7e86c45199995d75fdd67a06242b8f37a7bbe",
   "pdf_pages": 112,
@@ -135,7 +135,7 @@
   "items": [
     {
       "id": "S01.prose-candidate.P009L012",
-      "kind": "prose-candidate",
+      "kind": "primitive",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -147,151 +147,12 @@
         "line_start": 12
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S01.prose-candidate.P009L013",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 1,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 9,
-        "printed_page": "1",
-        "line_start": 13
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S01.prose-candidate.P010L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 1,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 10,
-        "printed_page": "2",
-        "line_start": 15
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P010L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S01.prose-candidate.P010L016",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 1,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 10,
-        "printed_page": "2",
-        "line_start": 16
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P010L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S01.prose-candidate.P010L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 1,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 10,
-        "printed_page": "2",
-        "line_start": 22
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P010L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S01.prose-candidate.P010L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 1,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 10,
-        "printed_page": "2",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P010L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S01.prose-candidate.P010L024",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 1,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 10,
-        "printed_page": "2",
-        "line_start": 24
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P010L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S01.prose-candidate.P010L034",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 1,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 10,
-        "printed_page": "2",
-        "line_start": 34
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P010L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section01.PureSets",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "text-reviewed",
+      "lean_file": null,
+      "summary": "Sets are primitive objects; all members in the theory are sets. Collection is a synonym, and physical-object examples are illustrative only."
     },
     {
       "id": "S01.axiom.P010L035",
@@ -318,26 +179,6 @@
       "summary": "Two sets are equal exactly when their members coincide."
     },
     {
-      "id": "S01.prose-candidate.P011L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 1,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 11,
-        "printed_page": "3",
-        "line_start": 9
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
       "id": "S01.prose-candidate.P011L014",
       "kind": "definition",
       "original_identifier": null,
@@ -359,26 +200,6 @@
       "source_review": "image-reviewed",
       "lean_file": null,
       "summary": "Inclusion means that every member of the first set belongs to the second."
-    },
-    {
-      "id": "S01.prose-candidate.P011L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 1,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 11,
-        "printed_page": "3",
-        "line_start": 15
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
     },
     {
       "id": "S01.prose-candidate.P011L022",
@@ -405,7 +226,7 @@
     },
     {
       "id": "S02.prose-candidate.P013L010",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -417,95 +238,19 @@
         "line_start": 10
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S02.prose-candidate.P013L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 2,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 13,
-        "printed_page": "5",
-        "line_start": 18
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S02.prose-candidate.P013L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 2,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 13,
-        "printed_page": "5",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S02.prose-candidate.P013L024",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 2,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 13,
-        "printed_page": "5",
-        "line_start": 24
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S02.prose-candidate.P013L025",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 2,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 13,
-        "printed_page": "5",
-        "line_start": 25
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L025",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section02.Sentence",
+      "dependencies": [
+        "S01.primitive.P010L010",
+        "S01.notation.P010L026"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Sentences are finite expressions generated from atomic membership and equality by the listed connectives and quantifiers; the book allows free variables in what it calls sentences."
     },
     {
       "id": "S02.prose-candidate.P013L028",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -517,55 +262,19 @@
         "line_start": 28
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S02.prose-candidate.P013L031",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 2,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 13,
-        "printed_page": "5",
-        "line_start": 31
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S02.prose-candidate.P013L034",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 2,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 13,
-        "printed_page": "5",
-        "line_start": 34
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section02.SentenceConstruction",
+      "dependencies": [
+        "S02.prose-candidate.P013L010",
+        "S02.definition.P013L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Formation rules apply the five connectives and bind a variable with either quantifier; parentheses disambiguate the expression."
     },
     {
       "id": "S02.prose-candidate.P013L039",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -577,15 +286,18 @@
         "line_start": 39
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section02.UnusedExistentialVariable",
+      "dependencies": [
+        "S02.prose-candidate.P013L028"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "In a nonempty domain, existential quantification over a variable absent from a formula does not change its truth value."
     },
     {
       "id": "S02.prose-candidate.P014L008",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -597,31 +309,14 @@
         "line_start": 8
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S02.prose-candidate.P014L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 2,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 14,
-        "printed_page": "6",
-        "line_start": 9
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section02.BoundVariableRenaming",
+      "dependencies": [
+        "S02.prose-candidate.P013L028"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Capture-avoiding renaming of a bound variable preserves meaning, illustrated by existential membership."
     },
     {
       "id": "S02.axiom.P014L013",
@@ -639,7 +334,9 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section02.axiom_P014L013",
       "readable_alias": "Halmos.NaiveSetTheory.Section02.Specification",
       "dependencies": [
-        "S01.primitive.P010L010"
+        "S01.primitive.P010L010",
+        "S02.prose-candidate.P013L010",
+        "S02.prose-candidate.P014L017"
       ],
       "status": "inventoried",
       "source_review": "image-reviewed",
@@ -648,7 +345,7 @@
     },
     {
       "id": "S02.prose-candidate.P014L017",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -660,11 +357,14 @@
         "line_start": 17
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section02.FreeVariable",
+      "dependencies": [
+        "S02.prose-candidate.P013L028"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A free occurrence is one not bound by a quantifier on that variable; a condition is a sentence with the indicated variable free."
     },
     {
       "id": "S02.prose-candidate.P014L030",
@@ -689,26 +389,6 @@
       "source_review": "image-reviewed",
       "lean_file": null,
       "summary": "Within A, specify the members that are not members of themselves."
-    },
-    {
-      "id": "S02.prose-candidate.P014L032",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 2,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 14,
-        "printed_page": "6",
-        "line_start": 32
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L032",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
     },
     {
       "id": "S02.prose-candidate.P014L034",
@@ -755,26 +435,6 @@
       "source_review": "image-reviewed",
       "lean_file": null,
       "summary": "For every set there is a set that is not its member."
-    },
-    {
-      "id": "S03.prose-candidate.P016L006",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 16,
-        "printed_page": "8",
-        "line_start": 6
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P016L006",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
     },
     {
       "id": "S03.prose-candidate.P016L008",
@@ -849,66 +509,6 @@
       "summary": "The empty set is the unique set with no members."
     },
     {
-      "id": "S03.prose-candidate.P016L020",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 16,
-        "printed_page": "8",
-        "line_start": 20
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P016L020",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S03.prose-candidate.P016L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 16,
-        "printed_page": "8",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P016L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S03.prose-candidate.P016L024",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 16,
-        "printed_page": "8",
-        "line_start": 24
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P016L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
       "id": "S03.axiom.P017L013",
       "kind": "axiom",
       "original_identifier": "Axiom of pairing",
@@ -930,66 +530,6 @@
       "source_review": "image-reviewed",
       "lean_file": null,
       "summary": "For every two sets a containing set exists; exact membership is a later consequence."
-    },
-    {
-      "id": "S03.prose-candidate.P017L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 17,
-        "printed_page": "9",
-        "line_start": 18
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P017L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S03.prose-candidate.P017L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 17,
-        "printed_page": "9",
-        "line_start": 21
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P017L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S03.prose-candidate.P017L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 17,
-        "printed_page": "9",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P017L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
     },
     {
       "id": "S03.prose-candidate.P017L029",
@@ -1040,86 +580,6 @@
       "summary": "The unordered pair is the unique set whose members are the two given sets."
     },
     {
-      "id": "S03.prose-candidate.P017L034",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 17,
-        "printed_page": "9",
-        "line_start": 34
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P017L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S03.prose-candidate.P017L040",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 17,
-        "printed_page": "9",
-        "line_start": 40
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P017L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S03.prose-candidate.P017L049",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 17,
-        "printed_page": "9",
-        "line_start": 49
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P017L049",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S03.prose-candidate.P018L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 18,
-        "printed_page": "10",
-        "line_start": 10
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P018L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
       "id": "S03.prose-candidate.P018L016",
       "kind": "theorem",
       "original_identifier": null,
@@ -1157,15 +617,20 @@
         "line_start": 28
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section03.exercise_P018L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section03.PairConstructionsCanRepeat",
+      "dependencies": [
+        "S03.prose-candidate.P016L018",
+        "S03.prose-candidate.P017L032",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The nested singleton chain from the empty set gives distinct sets, but the full family of pair constructions can repeat: the pair of the empty set with itself is its singleton. Record both aspects of the question."
     },
     {
       "id": "S03.prose-candidate.P018L034",
-      "kind": "prose-candidate",
+      "kind": "notation",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1177,31 +642,15 @@
         "line_start": 34
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P018L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S03.prose-candidate.P018L039",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 3,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 18,
-        "printed_page": "10",
-        "line_start": 39
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section03.prose_candidate_P018L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section03.SetBuilder",
+      "dependencies": [
+        "S02.prose-candidate.P013L010",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The notation for all x satisfying a condition is permitted only after its extension has been shown to be a set."
     },
     {
       "id": "S04.axiom.P020L008",
@@ -1218,54 +667,17 @@
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section04.axiom_P020L008",
       "readable_alias": "Halmos.NaiveSetTheory.Section04.Unions",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P020L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 20,
-        "printed_page": "12",
-        "line_start": 10
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P020L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P020L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 20,
-        "printed_page": "12",
-        "line_start": 18
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P020L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "dependencies": [
+        "S01.primitive.P010L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every collection has a set containing all members of its members."
     },
     {
       "id": "S04.prose-candidate.P020L024",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1277,15 +689,19 @@
         "line_start": 24
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P020L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.Union",
+      "dependencies": [
+        "S04.theorem.P020L015",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union of a collection consists exactly of members of some set in that collection."
     },
     {
       "id": "S04.prose-candidate.P021L040",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1297,35 +713,18 @@
         "line_start": 40
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P021L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P021L041",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 21,
-        "printed_page": "13",
-        "line_start": 41
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P021L041",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.BinaryUnionMembership",
+      "dependencies": [
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Membership in a binary union is equivalent to membership in at least one operand."
     },
     {
       "id": "S04.prose-candidate.P021L051",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1337,35 +736,19 @@
         "line_start": 51
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P021L051",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P022L007",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 22,
-        "printed_page": "14",
-        "line_start": 7
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.SubsetIffUnionEqualsRight",
+      "dependencies": [
+        "S04.definition.P021L039",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A is included in B exactly when the union of A and B equals B."
     },
     {
       "id": "S04.prose-candidate.P022L012",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1377,75 +760,20 @@
         "line_start": 12
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P022L017",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 22,
-        "printed_page": "14",
-        "line_start": 17
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P022L020",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 22,
-        "printed_page": "14",
-        "line_start": 20
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L020",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P022L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 22,
-        "printed_page": "14",
-        "line_start": 27
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnorderedTriple",
+      "dependencies": [
+        "S04.definition.P021L039",
+        "S03.definition.P018L013",
+        "S04.theorem.P021L048"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The triple of a,b,c is the union of their three singletons, with association immaterial."
     },
     {
       "id": "S04.prose-candidate.P022L029",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1457,15 +785,19 @@
         "line_start": 29
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L029",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionSpecificationSymmetric",
+      "dependencies": [
+        "S04.definition.P022L024",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Specifying members of B by membership in A gives the same intersection."
     },
     {
       "id": "S04.prose-candidate.P022L032",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1477,35 +809,18 @@
         "line_start": 32
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L032",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P022L033",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 22,
-        "printed_page": "14",
-        "line_start": 33
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.BinaryIntersectionMembership",
+      "dependencies": [
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Membership in an intersection means membership in both operands."
     },
     {
       "id": "S04.prose-candidate.P022L044",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1517,195 +832,19 @@
         "line_start": 44
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P023L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 23,
-        "printed_page": "15",
-        "line_start": 10
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P023L017",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 23,
-        "printed_page": "15",
-        "line_start": 17
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P023L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 23,
-        "printed_page": "15",
-        "line_start": 18
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P023L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 23,
-        "printed_page": "15",
-        "line_start": 21
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P023L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 23,
-        "printed_page": "15",
-        "line_start": 22
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P023L029",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 23,
-        "printed_page": "15",
-        "line_start": 29
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L029",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P023L031",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 23,
-        "printed_page": "15",
-        "line_start": 31
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P023L032",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 23,
-        "printed_page": "15",
-        "line_start": 32
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L032",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S04.prose-candidate.P023L036",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 4,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 23,
-        "printed_page": "15",
-        "line_start": 36
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L036",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.SubsetIffIntersectionEqualsLeft",
+      "dependencies": [
+        "S04.definition.P022L024",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A is included in B exactly when their intersection equals A."
     },
     {
       "id": "S04.prose-candidate.P023L040",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1717,11 +856,15 @@
         "line_start": 40
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.NonemptyIntersection",
+      "dependencies": [
+        "S04.theorem.P023L028",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Intersection of a nonempty collection is its unique set of common members."
     },
     {
       "id": "S04.exercise.P024L016",
@@ -1737,75 +880,20 @@
         "line_start": 16
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section04.exercise_P024L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P025L005",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 25,
-        "printed_page": "17",
-        "line_start": 5
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P025L005",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P025L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 25,
-        "printed_page": "17",
-        "line_start": 9
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P025L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P025L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 25,
-        "printed_page": "17",
-        "line_start": 15
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P025L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionIntersectionExchangeIffSubset",
+      "dependencies": [
+        "S04.definition.P022L024",
+        "S04.definition.P021L039",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The equality (A intersect B) union C = A intersect (B union C) holds exactly when C is included in A."
     },
     {
       "id": "S05.prose-candidate.P025L023",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1817,35 +905,19 @@
         "line_start": 23
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P025L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P025L024",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 25,
-        "printed_page": "17",
-        "line_start": 24
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P025L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementReversesInclusion",
+      "dependencies": [
+        "S05.definition.P025L014",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For subsets A,B of E, A is included in B exactly when the complement of B is included in that of A."
     },
     {
       "id": "S05.prose-candidate.P026L015",
-      "kind": "prose-candidate",
+      "kind": "exercise",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1857,35 +929,20 @@
         "line_start": 15
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P026L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P026L025",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 26,
-        "printed_page": "18",
-        "line_start": 25
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P026L025",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.SubsetIffDifferenceEmpty",
+      "dependencies": [
+        "S05.definition.P025L004",
+        "S01.prose-candidate.P011L014",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A is included in B exactly when A minus B is empty."
     },
     {
       "id": "S05.prose-candidate.P026L035",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1897,55 +954,19 @@
         "line_start": 35
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P026L035",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P026L036",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 26,
-        "printed_page": "18",
-        "line_start": 36
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P026L036",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P027L014",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 27,
-        "printed_page": "19",
-        "line_start": 14
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P027L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.UnrestrictedEmptyIntersectionDoesNotExist",
+      "dependencies": [
+        "S03.prose-candidate.P016L018",
+        "S02.prose-candidate.P014L038"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "No set consists of all sets satisfying membership in every member of the empty collection, since every set satisfies that condition."
     },
     {
       "id": "S05.prose-candidate.P027L023",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -1957,11 +978,17 @@
         "line_start": 23
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P027L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.BoundedIntersectionByAdjoiningAmbient",
+      "dependencies": [
+        "S05.definition.P027L012",
+        "S04.prose-candidate.P023L040",
+        "S04.definition.P021L039",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Intersection bounded by E equals the unrestricted intersection after adjoining E to the collection."
     },
     {
       "id": "S05.axiom.P027L030",
@@ -1978,54 +1005,17 @@
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section05.axiom_P027L030",
       "readable_alias": "Halmos.NaiveSetTheory.Section05.Powers",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P027L032",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 27,
-        "printed_page": "19",
-        "line_start": 32
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P027L032",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P027L039",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 27,
-        "printed_page": "19",
-        "line_start": 39
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P027L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "dependencies": [
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every set has a containing collection of all its subsets."
     },
     {
       "id": "S05.prose-candidate.P027L042",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2037,55 +1027,19 @@
         "line_start": 42
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P027L042",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P028L013",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 28,
-        "printed_page": "20",
-        "line_start": 13
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P028L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P028L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 28,
-        "printed_page": "20",
-        "line_start": 22
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P028L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSet",
+      "dependencies": [
+        "S05.theorem.P027L034",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The power set of E consists exactly of its subsets."
     },
     {
       "id": "S05.prose-candidate.P028L025",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2097,35 +1051,20 @@
         "line_start": 25
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P028L025",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P028L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 28,
-        "printed_page": "20",
-        "line_start": 27
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P028L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementCollectionFormula",
+      "dependencies": [
+        "S05.definition.P028L019",
+        "S02.prose-candidate.P013L010",
+        "S05.definition.P025L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Expand membership in the complement collection into an existential quantifier and the primitive membership characterization of relative complement."
     },
     {
       "id": "S05.prose-candidate.P028L030",
-      "kind": "prose-candidate",
+      "kind": "notation",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2137,15 +1076,20 @@
         "line_start": 30
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P028L030",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementFamilyUnionAndIntersection",
+      "dependencies": [
+        "S05.definition.P028L019",
+        "S04.prose-candidate.P020L024",
+        "S05.definition.P027L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Union and intersection over the complements mean union and E-bounded intersection of the complement collection."
     },
     {
       "id": "S05.prose-candidate.P028L044",
-      "kind": "prose-candidate",
+      "kind": "exercise",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2157,11 +1101,15 @@
         "line_start": 44
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P028L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetIntersection",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Intersection of the power sets of E,F equals the power set of their intersection."
     },
     {
       "id": "S05.exercise.P028L047",
@@ -2177,31 +1125,15 @@
         "line_start": 47
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P028L047",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S05.prose-candidate.P029L007",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 5,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 29,
-        "printed_page": "21",
-        "line_start": 7
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section05.prose_candidate_P029L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetGeneralIntersection",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S05.definition.P027L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a collection of subsets of E, intersection of their power sets bounded by the power set of E equals the power set of their E-bounded intersection, including the empty collection."
     },
     {
       "id": "S06.prose-candidate.P030L009",
@@ -13285,7 +12217,7 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Specification refines a containing set to one with exactly the two given members."
+      "summary": "Pairing and specification give a set containing exactly two given sets; conversely, exact-pair existence implies the containing-set pairing principle."
     },
     {
       "id": "S03.definition.P018L013",
@@ -13356,15 +12288,3004 @@
       "source_review": "image-reviewed",
       "lean_file": null,
       "summary": "Pairing guarantees that every set is a member of some set."
+    },
+    {
+      "id": "S01.theorem.P011L043",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 1,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 11,
+        "printed_page": "3",
+        "line_start": 43
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section01.theorem_P011L043",
+      "readable_alias": "Halmos.NaiveSetTheory.Section01.MembershipIsNotTransitive",
+      "dependencies": [
+        "S03.prose-candidate.P016L018",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "There exist pure sets a,b,c with a in b and b in c but a not in c; inclusion and membership are distinct relations."
+    },
+    {
+      "id": "S02.definition.P013L019",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 2,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 13,
+        "printed_page": "5",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section02.definition_P013L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section02.LogicalOperators",
+      "dependencies": [
+        "S02.prose-candidate.P013L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The seven logical operators are conjunction, inclusive disjunction, negation, implication, equivalence, existential quantification and universal quantification."
+    },
+    {
+      "id": "S02.definition.P015L012",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 2,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 15,
+        "printed_page": "7",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section02.definition_P015L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section02.UniversalSet",
+      "dependencies": [
+        "S01.primitive.P010L010"
+      ],
+      "status": "inventoried",
+      "source_review": "text-reviewed",
+      "lean_file": null,
+      "summary": "A universal set would contain every set in the domain of discourse."
+    },
+    {
+      "id": "S03.theorem.P018L036",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 18,
+        "printed_page": "10",
+        "line_start": 36
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.theorem_P018L036",
+      "readable_alias": "Halmos.NaiveSetTheory.Section03.PairByComprehension",
+      "dependencies": [
+        "S03.prose-candidate.P018L034",
+        "S03.prose-candidate.P017L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The sets equal to a or b form exactly the unordered pair of a and b."
+    },
+    {
+      "id": "S03.theorem.P018L044",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 18,
+        "printed_page": "10",
+        "line_start": 44
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.theorem_P018L044",
+      "readable_alias": "Halmos.NaiveSetTheory.Section03.MembershipComprehension",
+      "dependencies": [
+        "S03.prose-candidate.P018L034",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The sets belonging to A form exactly A."
+    },
+    {
+      "id": "S03.theorem.P019L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 19,
+        "printed_page": "11",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.theorem_P019L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section03.BoundedComprehension",
+      "dependencies": [
+        "S03.prose-candidate.P018L034",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Unbounded notation with the condition x in A and S(x) denotes the same set as specification inside A."
+    },
+    {
+      "id": "S03.theorem.P019L011",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 19,
+        "printed_page": "11",
+        "line_start": 11
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.theorem_P019L011",
+      "readable_alias": "Halmos.NaiveSetTheory.Section03.FalseComprehension",
+      "dependencies": [
+        "S03.prose-candidate.P018L034",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The extension of x unequal to itself is the empty set."
+    },
+    {
+      "id": "S03.theorem.P019L014",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 19,
+        "printed_page": "11",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.theorem_P019L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section03.EqualityComprehension",
+      "dependencies": [
+        "S03.prose-candidate.P018L034",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The extension of x equal to a is the singleton of a."
+    },
+    {
+      "id": "S03.theorem.P019L015",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 19,
+        "printed_page": "11",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.theorem_P019L015",
+      "readable_alias": "Halmos.NaiveSetTheory.Section03.RussellClassIsNotASet",
+      "dependencies": [
+        "S01.primitive.P010L010",
+        "S02.notation.P014L026"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "No set has precisely the sets not belonging to themselves as its members."
+    },
+    {
+      "id": "S03.theorem.P019L015O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 19,
+        "printed_page": "11",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.theorem_P019L015O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section03.UniversalClassIsNotASet",
+      "dependencies": [
+        "S02.prose-candidate.P014L038",
+        "S01.notation.P010L026"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The extension of x equal to itself cannot be a set."
+    },
+    {
+      "id": "S03.definition.P019L022",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 19,
+        "printed_page": "11",
+        "line_start": 22
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section03.definition_P019L022",
+      "readable_alias": "Halmos.NaiveSetTheory.Section03.DefinableClass",
+      "dependencies": [
+        "S02.prose-candidate.P013L010",
+        "S03.prose-candidate.P018L034"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A class here is an informal extension of a sentence, not necessarily represented by a set; no additional class theory is assumed."
+    },
+    {
+      "id": "S04.theorem.P020L015",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 20,
+        "printed_page": "12",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P020L015",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.ExactUnionExists",
+      "dependencies": [
+        "S04.axiom.P020L008",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Specification restricts a union bound to exactly those x belonging to some member of the collection."
+    },
+    {
+      "id": "S04.theorem.P021L007",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 21,
+        "printed_page": "13",
+        "line_start": 7
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P021L007",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionIsUnique",
+      "dependencies": [
+        "S04.prose-candidate.P020L024",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union membership condition determines a unique set by extension."
+    },
+    {
+      "id": "S04.theorem.P021L023",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 21,
+        "printed_page": "13",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P021L023",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionOfEmpty",
+      "dependencies": [
+        "S04.prose-candidate.P020L024",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union of the empty collection is empty."
+    },
+    {
+      "id": "S04.theorem.P021L026",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 21,
+        "printed_page": "13",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P021L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionOfSingleton",
+      "dependencies": [
+        "S04.prose-candidate.P020L024",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union of the singleton of A is A."
+    },
+    {
+      "id": "S04.definition.P021L039",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 21,
+        "printed_page": "13",
+        "line_start": 39
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.definition_P021L039",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.BinaryUnion",
+      "dependencies": [
+        "S04.prose-candidate.P020L024",
+        "S03.prose-candidate.P017L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The binary union of A and B is the union of their unordered pair."
+    },
+    {
+      "id": "S04.theorem.P021L045",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 21,
+        "printed_page": "13",
+        "line_start": 45
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P021L045",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionEmpty",
+      "dependencies": [
+        "S04.definition.P021L039",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Union with the empty set leaves the set unchanged."
+    },
+    {
+      "id": "S04.theorem.P021L047",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 21,
+        "printed_page": "13",
+        "line_start": 47
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P021L047",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionCommutative",
+      "dependencies": [
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Binary union is commutative."
+    },
+    {
+      "id": "S04.theorem.P021L048",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 21,
+        "printed_page": "13",
+        "line_start": 48
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P021L048",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionAssociative",
+      "dependencies": [
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Binary union is associative."
+    },
+    {
+      "id": "S04.theorem.P021L049",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 21,
+        "printed_page": "13",
+        "line_start": 49
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P021L049",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionIdempotent",
+      "dependencies": [
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union of a set with itself is itself."
+    },
+    {
+      "id": "S04.theorem.P022L010",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P022L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionSingletons",
+      "dependencies": [
+        "S04.definition.P021L039",
+        "S03.definition.P018L013",
+        "S03.prose-candidate.P017L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union of the singletons of a and b is their unordered pair."
+    },
+    {
+      "id": "S04.theorem.P022L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P022L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.TripleMembership",
+      "dependencies": [
+        "S04.prose-candidate.P022L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A member of the triple is exactly one of its three specified entries."
+    },
+    {
+      "id": "S04.definition.P022L023",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.definition_P022L023",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.FiniteUnorderedCollection",
+      "dependencies": [
+        "S04.prose-candidate.P022L012",
+        "S04.definition.P021L039",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Extend the triple notation to quadruples and arbitrary finite lists by repeated unions of singletons; repetitions are permitted."
+    },
+    {
+      "id": "S04.definition.P022L024",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 24
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.definition_P022L024",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.BinaryIntersection",
+      "dependencies": [
+        "S02.axiom.P014L013",
+        "S01.primitive.P010L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Intersection of A and B is specification inside A by membership in B."
+    },
+    {
+      "id": "S04.theorem.P022L038",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 38
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P022L038",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionEmpty",
+      "dependencies": [
+        "S04.definition.P022L024",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Intersection with the empty set is empty."
+    },
+    {
+      "id": "S04.theorem.P022L039",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 39
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P022L039",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionCommutative",
+      "dependencies": [
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Binary intersection is commutative."
+    },
+    {
+      "id": "S04.theorem.P022L041",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 41
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P022L041",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionAssociative",
+      "dependencies": [
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Binary intersection is associative."
+    },
+    {
+      "id": "S04.theorem.P022L043",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 43
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P022L043",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionIdempotent",
+      "dependencies": [
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The intersection of a set with itself is itself."
+    },
+    {
+      "id": "S04.definition.P023L009",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.definition_P023L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.Disjoint",
+      "dependencies": [
+        "S04.definition.P022L024",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Two sets are disjoint when their intersection is empty."
+    },
+    {
+      "id": "S04.definition.P023L011",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 11
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.definition_P023L011",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.PairwiseDisjoint",
+      "dependencies": [
+        "S04.definition.P023L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A collection is pairwise disjoint when distinct member sets are disjoint."
+    },
+    {
+      "id": "S04.theorem.P023L014",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P023L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionDistributesOverUnion",
+      "dependencies": [
+        "S04.definition.P022L024",
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Intersection distributes over binary union."
+    },
+    {
+      "id": "S04.theorem.P023L015",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P023L015",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.UnionDistributesOverIntersection",
+      "dependencies": [
+        "S04.definition.P022L024",
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Union distributes over binary intersection."
+    },
+    {
+      "id": "S04.theorem.P023L028",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 28
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P023L028",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.NonemptyIntersectionExists",
+      "dependencies": [
+        "S02.axiom.P014L013",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a nonempty collection, specification inside any one member gives exactly the common members of every member set."
+    },
+    {
+      "id": "S04.theorem.P023L037",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 37
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.theorem_P023L037",
+      "readable_alias": "Halmos.NaiveSetTheory.Section04.IntersectionIndependentOfChosenMember",
+      "dependencies": [
+        "S04.theorem.P023L028",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The common-member set does not depend on the chosen member used to bound specification."
+    },
+    {
+      "id": "S05.definition.P025L004",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 4
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.definition_P025L004",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.Difference",
+      "dependencies": [
+        "S02.axiom.P014L013",
+        "S02.notation.P014L026"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A minus B is specification inside A by nonmembership in B; B need not be a subset of A."
+    },
+    {
+      "id": "S05.definition.P025L014",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.definition_P025L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.RelativeComplement",
+      "dependencies": [
+        "S05.definition.P025L004",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "With all sets included in a fixed set E, the complement of A is E minus A."
+    },
+    {
+      "id": "S05.theorem.P025L016",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P025L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementInvolutive",
+      "dependencies": [
+        "S05.definition.P025L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For A included in E, taking the complement relative to E twice returns A."
+    },
+    {
+      "id": "S05.theorem.P025L018",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P025L018",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementEmpty",
+      "dependencies": [
+        "S05.definition.P025L014",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The complement of the empty set relative to E is E."
+    },
+    {
+      "id": "S05.theorem.P025L018O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P025L018O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementAmbient",
+      "dependencies": [
+        "S05.definition.P025L014",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The complement of E relative to E is empty."
+    },
+    {
+      "id": "S05.theorem.P025L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P025L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.IntersectionComplement",
+      "dependencies": [
+        "S05.definition.P025L014",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The intersection of A with its complement is empty."
+    },
+    {
+      "id": "S05.theorem.P025L021",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 21
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P025L021",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.UnionComplement",
+      "dependencies": [
+        "S05.definition.P025L014",
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For A included in E, union with its complement is E."
+    },
+    {
+      "id": "S05.theorem.P025L027",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 27
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P025L027",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementUnion",
+      "dependencies": [
+        "S05.definition.P025L014",
+        "S04.definition.P021L039",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The complement of a binary union is the intersection of the complements, all relative to E."
+    },
+    {
+      "id": "S05.theorem.P025L029",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 29
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P025L029",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementIntersection",
+      "dependencies": [
+        "S05.definition.P025L014",
+        "S04.definition.P021L039",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The complement of a binary intersection is the union of the complements, all relative to E."
+    },
+    {
+      "id": "S05.metatheorem.P026L007",
+      "kind": "metatheorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 7
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.metatheorem_P026L007",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.SetDuality",
+      "dependencies": [
+        "S05.theorem.P025L016",
+        "S05.prose-candidate.P025L023",
+        "S05.theorem.P025L027",
+        "S05.theorem.P025L029"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Complementation transports equations and inclusions of bounded sets, interchanging union and intersection and reversing inclusion. Formalize on the syntax of Boolean set expressions."
+    },
+    {
+      "id": "S05.exercise.P026L014",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P026L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.DifferenceAsIntersectionComplement",
+      "dependencies": [
+        "S05.definition.P025L004",
+        "S05.definition.P025L014",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For subsets of E, A minus B is A intersect the complement of B."
+    },
+    {
+      "id": "S05.exercise.P026L016",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P026L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.DifferenceDifference",
+      "dependencies": [
+        "S05.definition.P025L004",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A minus (A minus B) equals A intersect B."
+    },
+    {
+      "id": "S05.exercise.P026L017",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P026L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.IntersectionDifference",
+      "dependencies": [
+        "S05.definition.P025L004",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A intersect (B minus C) equals (A intersect B) minus (A intersect C)."
+    },
+    {
+      "id": "S05.exercise.P026L020",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P026L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.IntersectionSubsetComplementSplit",
+      "dependencies": [
+        "S04.definition.P022L024",
+        "S04.definition.P021L039",
+        "S05.definition.P025L014",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A intersect B is included in (A intersect C) union (B intersect the complement of C), for subsets of E."
+    },
+    {
+      "id": "S05.exercise.P026L021",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 21
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P026L021",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementSplitSubsetUnion",
+      "dependencies": [
+        "S04.definition.P022L024",
+        "S04.definition.P021L039",
+        "S05.definition.P025L014",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "(A union C) intersect (B union the complement of C) is included in A union B, for subsets of E."
+    },
+    {
+      "id": "S05.definition.P026L023",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.definition_P026L023",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.SymmetricDifference",
+      "dependencies": [
+        "S05.definition.P025L004",
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The symmetric difference or Boolean sum is the union of the two directed differences."
+    },
+    {
+      "id": "S05.theorem.P026L030",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 30
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P026L030",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceCommutative",
+      "dependencies": [
+        "S05.definition.P026L023"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Symmetric difference is commutative."
+    },
+    {
+      "id": "S05.theorem.P026L030O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 30
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P026L030O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceAssociative",
+      "dependencies": [
+        "S05.definition.P026L023"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Symmetric difference is associative."
+    },
+    {
+      "id": "S05.theorem.P026L031",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 31
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P026L031",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceEmpty",
+      "dependencies": [
+        "S05.definition.P026L023",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The symmetric difference of A and empty is A."
+    },
+    {
+      "id": "S05.theorem.P026L031O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 31
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P026L031O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.SymmetricDifferenceSelf",
+      "dependencies": [
+        "S05.definition.P026L023",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The symmetric difference of a set with itself is empty."
+    },
+    {
+      "id": "S05.definition.P027L012",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 27,
+        "printed_page": "19",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.definition_P027L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.BoundedIntersection",
+      "dependencies": [
+        "S02.axiom.P014L013",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a collection of subsets of E, form the elements of E belonging to every member set; this includes the empty collection."
+    },
+    {
+      "id": "S05.theorem.P027L017",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 27,
+        "printed_page": "19",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P027L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.BoundedIntersectionAgreesWhenNonempty",
+      "dependencies": [
+        "S05.definition.P027L012",
+        "S04.prose-candidate.P023L040"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a nonempty collection of subsets of E, bounded and unrestricted intersection agree."
+    },
+    {
+      "id": "S05.theorem.P027L021",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 27,
+        "printed_page": "19",
+        "line_start": 21
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P027L021",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.BoundedEmptyIntersection",
+      "dependencies": [
+        "S05.definition.P027L012",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The intersection bounded by E of the empty collection equals E."
+    },
+    {
+      "id": "S05.theorem.P027L034",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 27,
+        "printed_page": "19",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P027L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ExactPowerSetExists",
+      "dependencies": [
+        "S05.axiom.P027L030",
+        "S02.axiom.P014L013",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Specification of the subsets inside a power bound gives exactly all subsets."
+    },
+    {
+      "id": "S05.theorem.P027L042O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 27,
+        "printed_page": "19",
+        "line_start": 42
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P027L042O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetUnique",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Extension makes the collection of exactly all subsets of E unique."
+    },
+    {
+      "id": "S05.theorem.P027L045",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 27,
+        "printed_page": "19",
+        "line_start": 45
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P027L045",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetEmpty",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S03.prose-candidate.P016L018",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The power set of the empty set is the singleton containing the empty set."
+    },
+    {
+      "id": "S05.theorem.P028L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P028L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetSingleton",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S03.prose-candidate.P016L018",
+        "S03.definition.P018L013",
+        "S03.prose-candidate.P017L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The power set of a singleton consists of the empty set and that singleton."
+    },
+    {
+      "id": "S05.theorem.P028L011",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 11
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P028L011",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetPair",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S03.prose-candidate.P016L018",
+        "S03.definition.P018L013",
+        "S03.prose-candidate.P017L032",
+        "S04.definition.P022L023"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The power set of a pair consists of empty, the two singletons and the pair; this equality permits coincident entries."
+    },
+    {
+      "id": "S05.theorem.P028L012",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P028L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetTripleCardinality",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S04.prose-candidate.P022L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For three distinct entries the power set of their triple has eight elements. The intended three-element-set reading is recorded explicitly."
+    },
+    {
+      "id": "S05.exercise.P028L014",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P028L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.FinitePowerSetCardinality",
+      "dependencies": [
+        "S05.prose-candidate.P027L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A finite set of n elements has a power set with 2^n elements. Finiteness and exponentiation are used in advance of their later definitions."
+    },
+    {
+      "id": "S05.definition.P028L019",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.definition_P028L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementCollection",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S02.axiom.P014L013",
+        "S05.definition.P025L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a collection of subsets of E, collect the subsets of E whose complements belong to the original collection."
+    },
+    {
+      "id": "S05.theorem.P028L039",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 39
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P028L039",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementGeneralUnion",
+      "dependencies": [
+        "S05.definition.P028L019",
+        "S04.prose-candidate.P020L024",
+        "S05.definition.P027L012",
+        "S05.definition.P025L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Complement relative to E of a union equals the E-bounded intersection of complements; also valid for the empty family."
+    },
+    {
+      "id": "S05.theorem.P028L041",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 41
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P028L041",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.ComplementGeneralIntersection",
+      "dependencies": [
+        "S05.definition.P028L019",
+        "S04.prose-candidate.P020L024",
+        "S05.definition.P027L012",
+        "S05.definition.P025L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Complement of the E-bounded intersection equals the union of complements; also valid for the empty family."
+    },
+    {
+      "id": "S05.exercise.P028L044O02",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 44
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P028L044O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetUnionInclusion",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S04.definition.P021L039",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Union of the power sets of E,F is included in the power set of their union."
+    },
+    {
+      "id": "S05.exercise.P028L052",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 52
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P028L052",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetGeneralUnionInclusion",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S04.prose-candidate.P020L024",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Union of the power sets of members of a collection is included in the power set of their union, including the empty collection."
+    },
+    {
+      "id": "S05.theorem.P029L008",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 29,
+        "printed_page": "21",
+        "line_start": 8
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P029L008",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.IntersectionOfPowerSet",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S04.prose-candidate.P023L040",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The unrestricted intersection of all subsets of E is empty; the power set is nonempty since it contains empty. The displayed formula is missing from Librarian text."
+    },
+    {
+      "id": "S05.theorem.P029L011",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 29,
+        "printed_page": "21",
+        "line_start": 11
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.theorem_P029L011",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.PowerSetMonotone",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Inclusion of E in F implies inclusion of their power sets."
+    },
+    {
+      "id": "S05.exercise.P029L014",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 29,
+        "printed_page": "21",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P029L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.UnionOfPowerSet",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S04.prose-candidate.P020L024",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union of the power set of E equals E."
+    },
+    {
+      "id": "S05.exercise.P029L015",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 29,
+        "printed_page": "21",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section05.exercise_P029L015",
+      "readable_alias": "Halmos.NaiveSetTheory.Section05.SubsetPowerSetOfUnion",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S04.prose-candidate.P020L024",
+        "S01.prose-candidate.P011L014",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "E is included in the power set of its union; strictness is possible, for example E empty."
     }
   ],
   "supporting_declarations": [],
+  "excluded_candidates": [
+    {
+      "id": "S01.prose-candidate.P009L013",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 9,
+        "printed_page": "1",
+        "line_start": 13
+      },
+      "reason": "Analogy with primitive points and lines, not an additional set definition.",
+      "covered_by": [
+        "S01.prose-candidate.P009L012"
+      ],
+      "source_review": "text-reviewed"
+    },
+    {
+      "id": "S01.prose-candidate.P010L015",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 10,
+        "printed_page": "2",
+        "line_start": 15
+      },
+      "reason": "Typographical conventions for epsilon; membership is already registered.",
+      "covered_by": [
+        "S01.primitive.P010L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S01.prose-candidate.P010L016",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 10,
+        "printed_page": "2",
+        "line_start": 16
+      },
+      "reason": "Typographical conventions for epsilon; membership is already registered.",
+      "covered_by": [
+        "S01.primitive.P010L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S01.prose-candidate.P010L022",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 10,
+        "printed_page": "2",
+        "line_start": 22
+      },
+      "reason": "Informal letter and font conventions do not impose typed levels or introduce definitions.",
+      "covered_by": [
+        "S01.prose-candidate.P009L012",
+        "S01.primitive.P010L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S01.prose-candidate.P010L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 10,
+        "printed_page": "2",
+        "line_start": 23
+      },
+      "reason": "Informal letter and font conventions do not impose typed levels or introduce definitions.",
+      "covered_by": [
+        "S01.prose-candidate.P009L012",
+        "S01.primitive.P010L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S01.prose-candidate.P010L024",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 10,
+        "printed_page": "2",
+        "line_start": 24
+      },
+      "reason": "Informal letter and font conventions do not impose typed levels or introduce definitions.",
+      "covered_by": [
+        "S01.prose-candidate.P009L012",
+        "S01.primitive.P010L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S01.prose-candidate.P010L034",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 10,
+        "printed_page": "2",
+        "line_start": 34
+      },
+      "reason": "Transition into the extension axiom.",
+      "covered_by": [
+        "S01.axiom.P010L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S01.prose-candidate.P011L009",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 11,
+        "printed_page": "3",
+        "line_start": 9
+      },
+      "reason": "Human-ancestry analogy illustrating why extension is substantive, outside the pure-set theory.",
+      "covered_by": [
+        "S01.axiom.P010L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S01.prose-candidate.P011L015",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 11,
+        "printed_page": "3",
+        "line_start": 15
+      },
+      "reason": "Continuation of the inclusion definition.",
+      "covered_by": [
+        "S01.prose-candidate.P011L014"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S02.prose-candidate.P013L018",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 13,
+        "printed_page": "5",
+        "line_start": 18
+      },
+      "reason": "Continuation of the sentence definition.",
+      "covered_by": [
+        "S02.prose-candidate.P013L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S02.prose-candidate.P013L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 13,
+        "printed_page": "5",
+        "line_start": 23
+      },
+      "reason": "Individual entries in the seven-operator list registered together.",
+      "covered_by": [
+        "S02.definition.P013L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S02.prose-candidate.P013L024",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 13,
+        "printed_page": "5",
+        "line_start": 24
+      },
+      "reason": "Individual entries in the seven-operator list registered together.",
+      "covered_by": [
+        "S02.definition.P013L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S02.prose-candidate.P013L025",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 13,
+        "printed_page": "5",
+        "line_start": 25
+      },
+      "reason": "Individual entries in the seven-operator list registered together.",
+      "covered_by": [
+        "S02.definition.P013L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S02.prose-candidate.P013L031",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 13,
+        "printed_page": "5",
+        "line_start": 31
+      },
+      "reason": "Parentheses and punctuation conventions for the formation rules.",
+      "covered_by": [
+        "S02.prose-candidate.P013L028"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S02.prose-candidate.P013L034",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 13,
+        "printed_page": "5",
+        "line_start": 34
+      },
+      "reason": "Remaining connective and quantifier formation clauses of the registered definition.",
+      "covered_by": [
+        "S02.prose-candidate.P013L028"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S02.prose-candidate.P014L009",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 14,
+        "printed_page": "6",
+        "line_start": 9
+      },
+      "reason": "Continuation of the variable-renaming observation.",
+      "covered_by": [
+        "S02.prose-candidate.P014L008"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S02.prose-candidate.P014L032",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 14,
+        "printed_page": "6",
+        "line_start": 32
+      },
+      "reason": "Displayed membership characterization of the registered Russell subset.",
+      "covered_by": [
+        "S02.prose-candidate.P014L030"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P016L006",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 16,
+        "printed_page": "8",
+        "line_start": 6
+      },
+      "reason": "Continuation of the explicit existence assumption.",
+      "covered_by": [
+        "S03.axiom.P016L004"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P016L020",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 16,
+        "printed_page": "8",
+        "line_start": 20
+      },
+      "reason": "Proof and pedagogical discussion of vacuous inclusion.",
+      "covered_by": [
+        "S03.theorem.P016L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P016L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 16,
+        "printed_page": "8",
+        "line_start": 23
+      },
+      "reason": "Proof and pedagogical discussion of vacuous inclusion.",
+      "covered_by": [
+        "S03.theorem.P016L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P016L024",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 16,
+        "printed_page": "8",
+        "line_start": 24
+      },
+      "reason": "Proof and pedagogical discussion of vacuous inclusion.",
+      "covered_by": [
+        "S03.theorem.P016L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P017L018",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 17,
+        "printed_page": "9",
+        "line_start": 18
+      },
+      "reason": "Distinguishes informal counting words from later natural-number definitions; no new mathematical item.",
+      "covered_by": [],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P017L021",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 17,
+        "printed_page": "9",
+        "line_start": 21
+      },
+      "reason": "Expansion of the containing-set pairing axiom.",
+      "covered_by": [
+        "S03.axiom.P017L013"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P017L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 17,
+        "printed_page": "9",
+        "line_start": 23
+      },
+      "reason": "Continuation of the exact-pair existence statement.",
+      "covered_by": [
+        "S03.theorem.P017L022"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P017L034",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 17,
+        "printed_page": "9",
+        "line_start": 34
+      },
+      "reason": "Equivalent set-builder description of the exact pair.",
+      "covered_by": [
+        "S03.theorem.P017L022",
+        "S03.prose-candidate.P017L032"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P017L040",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 17,
+        "printed_page": "9",
+        "line_start": 40
+      },
+      "reason": "Equivalent set-builder description of the exact pair.",
+      "covered_by": [
+        "S03.theorem.P017L022",
+        "S03.prose-candidate.P017L032"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P017L049",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 17,
+        "printed_page": "9",
+        "line_start": 49
+      },
+      "reason": "Repeated bounded specification pattern for comparison with pairing.",
+      "covered_by": [
+        "S02.axiom.P014L013"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P018L010",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 18,
+        "printed_page": "10",
+        "line_start": 10
+      },
+      "reason": "General explanation that a containing bound plus specification gives an exact set; covered by bounded comprehension.",
+      "covered_by": [
+        "S02.axiom.P014L013",
+        "S03.prose-candidate.P018L034"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S03.prose-candidate.P018L039",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 18,
+        "printed_page": "10",
+        "line_start": 39
+      },
+      "reason": "Continuation of the permitted set-builder notation.",
+      "covered_by": [
+        "S03.prose-candidate.P018L034"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P020L010",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 20,
+        "printed_page": "12",
+        "line_start": 10
+      },
+      "reason": "Restatement of the containing-set union axiom.",
+      "covered_by": [
+        "S04.axiom.P020L008"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P020L018",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 20,
+        "printed_page": "12",
+        "line_start": 18
+      },
+      "reason": "Logical expansion in the construction of exact union.",
+      "covered_by": [
+        "S04.theorem.P020L015",
+        "S04.prose-candidate.P020L024"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P021L041",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 21,
+        "printed_page": "13",
+        "line_start": 41
+      },
+      "reason": "Continuation of the binary-union membership characterization.",
+      "covered_by": [
+        "S04.prose-candidate.P021L040"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P022L007",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 7
+      },
+      "reason": "Instruction to prove the individually registered displayed laws.",
+      "covered_by": [
+        "S04.theorem.P021L045",
+        "S04.theorem.P021L047",
+        "S04.theorem.P021L048",
+        "S04.theorem.P021L049",
+        "S04.prose-candidate.P021L051"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P022L017",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 17
+      },
+      "reason": "Proof introduction and existence/uniqueness commentary for the triple.",
+      "covered_by": [
+        "S04.prose-candidate.P022L012",
+        "S04.theorem.P022L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P022L020",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 20
+      },
+      "reason": "Proof introduction and existence/uniqueness commentary for the triple.",
+      "covered_by": [
+        "S04.prose-candidate.P022L012",
+        "S04.theorem.P022L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P022L027",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 27
+      },
+      "reason": "Lead-in to the formula defining intersection.",
+      "covered_by": [
+        "S04.definition.P022L024"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P022L033",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 22,
+        "printed_page": "14",
+        "line_start": 33
+      },
+      "reason": "Continuation of the membership characterization.",
+      "covered_by": [
+        "S04.prose-candidate.P022L032"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P023L010",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 10
+      },
+      "reason": "Continuation of the disjointness definition.",
+      "covered_by": [
+        "S04.definition.P023L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P023L017",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 17
+      },
+      "reason": "Collective name for the two individually registered distributive laws.",
+      "covered_by": [
+        "S04.theorem.P023L014",
+        "S04.theorem.P023L015"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P023L018",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 18
+      },
+      "reason": "Proof steps for the already registered distributive law.",
+      "covered_by": [
+        "S04.theorem.P023L015"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P023L021",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 21
+      },
+      "reason": "Proof steps for the already registered distributive law.",
+      "covered_by": [
+        "S04.theorem.P023L015"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P023L022",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 22
+      },
+      "reason": "Proof steps for the already registered distributive law.",
+      "covered_by": [
+        "S04.theorem.P023L015"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P023L029",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 29
+      },
+      "reason": "Continuation and proof of the nonempty intersection existence result.",
+      "covered_by": [
+        "S04.theorem.P023L028"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P023L031",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 31
+      },
+      "reason": "Continuation and proof of the nonempty intersection existence result.",
+      "covered_by": [
+        "S04.theorem.P023L028"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P023L032",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 32
+      },
+      "reason": "Continuation and proof of the nonempty intersection existence result.",
+      "covered_by": [
+        "S04.theorem.P023L028"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S04.prose-candidate.P023L036",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 23,
+        "printed_page": "15",
+        "line_start": 36
+      },
+      "reason": "Logical expansion within the intersection construction.",
+      "covered_by": [
+        "S04.theorem.P023L037"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P025L005",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 5
+      },
+      "reason": "Continuation and explicit absence of a containment requirement in difference.",
+      "covered_by": [
+        "S05.definition.P025L004"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P025L009",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 9
+      },
+      "reason": "Continuation and explicit absence of a containment requirement in difference.",
+      "covered_by": [
+        "S05.definition.P025L004"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P025L015",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 15
+      },
+      "reason": "Introduction to the individually registered complement laws.",
+      "covered_by": [
+        "S05.definition.P025L014"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P025L024",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 25,
+        "printed_page": "17",
+        "line_start": 24
+      },
+      "reason": "Name of the two De Morgan laws, each registered separately.",
+      "covered_by": [
+        "S05.theorem.P025L027",
+        "S05.theorem.P025L029"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P026L025",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 25
+      },
+      "reason": "Continuation of the symmetric-difference definition.",
+      "covered_by": [
+        "S05.definition.P026L023"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P026L036",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 26,
+        "printed_page": "18",
+        "line_start": 36
+      },
+      "reason": "Continuation of the empty unrestricted intersection obstruction.",
+      "covered_by": [
+        "S05.prose-candidate.P026L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P027L014",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 27,
+        "printed_page": "19",
+        "line_start": 14
+      },
+      "reason": "Continuation of the bounded intersection definition.",
+      "covered_by": [
+        "S05.definition.P027L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P027L032",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 27,
+        "printed_page": "19",
+        "line_start": 32
+      },
+      "reason": "Restatement of the containing-collection power axiom.",
+      "covered_by": [
+        "S05.axiom.P027L030"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P027L039",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 27,
+        "printed_page": "19",
+        "line_start": 39
+      },
+      "reason": "Continuation of the exact power-set construction.",
+      "covered_by": [
+        "S05.theorem.P027L034",
+        "S05.prose-candidate.P027L042"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P028L013",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 13
+      },
+      "reason": "Transition from the three-element example to the finite-cardinality exercise.",
+      "covered_by": [
+        "S05.theorem.P028L012",
+        "S05.exercise.P028L014"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P028L022",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 22
+      },
+      "reason": "Explanation of the expanded sentence defining the complement collection.",
+      "covered_by": [
+        "S05.prose-candidate.P028L025"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P028L027",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 28,
+        "printed_page": "20",
+        "line_start": 27
+      },
+      "reason": "Commentary on expansion of defined abbreviations; no new set operation.",
+      "covered_by": [
+        "S05.prose-candidate.P028L025"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S05.prose-candidate.P029L007",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 29,
+        "printed_page": "21",
+        "line_start": 7
+      },
+      "reason": "Continuation of the two preceding exercises and their requested interpretation.",
+      "covered_by": [
+        "S05.exercise.P028L047",
+        "S05.exercise.P028L052"
+      ],
+      "source_review": "image-reviewed"
+    }
+  ],
+  "page_audits": {
+    "9": {
+      "method": "text-reviewed",
+      "librarian_text_sha256": "346d0c44a0df0e5ff34f0aa25ccac307dc4700f8188e8e8f2ee439158a423348",
+      "scope_note": "Primitive pure-set domain and collection terminology are recorded. Wolves, grapes, lines and geometry are analogies, not additional set-theoretic assumptions.",
+      "item_ids": [
+        "S01.prose-candidate.P009L012"
+      ],
+      "excluded_ids": [
+        "S01.prose-candidate.P009L013"
+      ]
+    },
+    "10": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "f9a58739cd92e8c7fb3c642795862594457ef90c1fda9977ce2396d7f6753918",
+      "scope_note": "Membership, equality and extension recorded. Letter/font conventions and the ancestry analogy are commentary.",
+      "item_ids": [
+        "S01.axiom.P010L035",
+        "S01.primitive.P010L010",
+        "S01.notation.P010L026"
+      ],
+      "excluded_ids": [
+        "S01.prose-candidate.P010L015",
+        "S01.prose-candidate.P010L016",
+        "S01.prose-candidate.P010L022",
+        "S01.prose-candidate.P010L023",
+        "S01.prose-candidate.P010L024",
+        "S01.prose-candidate.P010L034"
+      ]
+    },
+    "11": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "b5653a9ac8a60e3f109ae52c4c45fa0602683bf9b30f5b53bbfeb3b6a7db0269",
+      "scope_note": "Inclusion, proper inclusion, equality and inclusion laws, and failure of membership transitivity recorded. The question about self-membership is not an assertion of Foundation or a global irreflexivity theorem.",
+      "item_ids": [
+        "S01.prose-candidate.P011L014",
+        "S01.prose-candidate.P011L022",
+        "S01.theorem.P011L024",
+        "S01.definition.P011L024O02",
+        "S01.theorem.P011L025",
+        "S01.theorem.P011L027",
+        "S01.theorem.P011L028",
+        "S01.theorem.P011L031",
+        "S01.theorem.P011L033",
+        "S01.theorem.P011L043"
+      ],
+      "excluded_ids": [
+        "S01.prose-candidate.P011L009",
+        "S01.prose-candidate.P011L015"
+      ]
+    },
+    "12": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "9a01f8e2ba048d06c404d676da5f7ffd854819f8df76c94896956a3c3eb9aef7",
+      "scope_note": "Heuristic marriage and biblical-family examples illustrate specification, stated on PDF 14. The warning distinguishes objects from singleton sets; it does not assert a global no-self-membership axiom.",
+      "item_ids": [],
+      "excluded_ids": []
+    },
+    "13": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "74d04fb3d09958dda54d3adcf39bda2355b8c354341d3315bb6e66a613e0a334",
+      "scope_note": "Sentence formation, seven operators, binding rules and unused existential variables recorded; nonempty-domain semantics is explicit. Parenthesis conventions are commentary.",
+      "item_ids": [
+        "S02.prose-candidate.P013L010",
+        "S02.prose-candidate.P013L028",
+        "S02.prose-candidate.P013L039",
+        "S02.definition.P013L019"
+      ],
+      "excluded_ids": [
+        "S02.prose-candidate.P013L018",
+        "S02.prose-candidate.P013L023",
+        "S02.prose-candidate.P013L024",
+        "S02.prose-candidate.P013L025",
+        "S02.prose-candidate.P013L031",
+        "S02.prose-candidate.P013L034"
+      ]
+    },
+    "14": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "9ac674e034716eaf1d2110f6213fbf82ad9dcd95a85f9fa12c04f29f797167bc",
+      "scope_note": "Bound-variable renaming, free variables, specification and uniqueness, nonmembership, Russell subset and the no-universal-set proof are recorded.",
+      "item_ids": [
+        "S02.prose-candidate.P014L008",
+        "S02.axiom.P014L013",
+        "S02.prose-candidate.P014L017",
+        "S02.prose-candidate.P014L030",
+        "S02.prose-candidate.P014L034",
+        "S02.prose-candidate.P014L038",
+        "S02.theorem.P014L019",
+        "S02.notation.P014L026"
+      ],
+      "excluded_ids": [
+        "S02.prose-candidate.P014L009",
+        "S02.prose-candidate.P014L032"
+      ]
+    },
+    "15": {
+      "method": "text-reviewed",
+      "librarian_text_sha256": "c46621b0a855eccf44aba1fda6bae0ca4671a224f4e6d2ecf649c7e96861f7be",
+      "scope_note": "Universe terminology recorded; no-universal-set statement is the continuation of PDF 14. Russell paradox history and the warning against unrestricted comprehension introduce no new source axiom.",
+      "item_ids": [
+        "S02.definition.P015L012"
+      ],
+      "excluded_ids": []
+    },
+    "16": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "107227350125634a96b7416b0747e4e0127cc7f84cd4d5d03fbe27ed349dbefd",
+      "scope_note": "Temporary existence, empty-set existence/uniqueness/definition and inclusion are recorded. Vacuity discussion is the proof of inclusion.",
+      "item_ids": [
+        "S03.prose-candidate.P016L008",
+        "S03.prose-candidate.P016L012",
+        "S03.prose-candidate.P016L018",
+        "S03.axiom.P016L004",
+        "S03.theorem.P016L019"
+      ],
+      "excluded_ids": [
+        "S03.prose-candidate.P016L006",
+        "S03.prose-candidate.P016L020",
+        "S03.prose-candidate.P016L023",
+        "S03.prose-candidate.P016L024"
+      ]
+    },
+    "17": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "aa9a2a1042127a1457b651fcb32d3df3a549cc44de9036255c869f56f7a9f75b",
+      "scope_note": "Containing-set pairing, exact-pair existence/uniqueness and definition are recorded. The reverse implication from exact pairs to containing pairs is immediate and belongs to the equivalent-formulation item.",
+      "item_ids": [
+        "S03.axiom.P017L013",
+        "S03.prose-candidate.P017L029",
+        "S03.prose-candidate.P017L032",
+        "S03.theorem.P017L022"
+      ],
+      "excluded_ids": [
+        "S03.prose-candidate.P017L018",
+        "S03.prose-candidate.P017L021",
+        "S03.prose-candidate.P017L023",
+        "S03.prose-candidate.P017L034",
+        "S03.prose-candidate.P017L040",
+        "S03.prose-candidate.P017L049"
+      ]
+    },
+    "18": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "b9d80d503b8aef0ad8ef92ba12218679e3960db1f5c8484896dcaa36fb770229",
+      "scope_note": "Singletons, membership/inclusion equivalence, containers, the repeated-construction exercise and set-builder equalities recorded. The exercise distinguishes iterated singletons from all pair expressions.",
+      "item_ids": [
+        "S03.prose-candidate.P018L016",
+        "S03.exercise.P018L028",
+        "S03.prose-candidate.P018L034",
+        "S03.definition.P018L013",
+        "S03.theorem.P018L018",
+        "S03.theorem.P018L020",
+        "S03.theorem.P018L036",
+        "S03.theorem.P018L044"
+      ],
+      "excluded_ids": [
+        "S03.prose-candidate.P018L010",
+        "S03.prose-candidate.P018L039"
+      ]
+    },
+    "19": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "2581e05d08162adb462a8d4619e0c9de633845c4f6f604d220eeacf67233edda",
+      "scope_note": "Bounded, false and equality comprehension, the two non-set classes, and the informal definition of a definable class are recorded.",
+      "item_ids": [
+        "S03.theorem.P019L009",
+        "S03.theorem.P019L011",
+        "S03.theorem.P019L014",
+        "S03.theorem.P019L015",
+        "S03.theorem.P019L015O02",
+        "S03.definition.P019L022"
+      ],
+      "excluded_ids": []
+    },
+    "20": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "80799189ea16956c96d44c778aac19afabf27b06c06a4753f8a00312e4fbbdd6",
+      "scope_note": "Union bound axiom, exact union existence and definition recorded. Proof continuation and uniqueness on PDF 21 accounted for.",
+      "item_ids": [
+        "S04.axiom.P020L008",
+        "S04.prose-candidate.P020L024",
+        "S04.theorem.P020L015"
+      ],
+      "excluded_ids": [
+        "S04.prose-candidate.P020L010",
+        "S04.prose-candidate.P020L018"
+      ]
+    },
+    "21": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "b4df706dd66ba09bb7aa09c851471e8d151c17fb9418343314bb0b24f4b43587",
+      "scope_note": "Union uniqueness, empty/singleton unions, binary union and all five displayed laws recorded separately.",
+      "item_ids": [
+        "S04.prose-candidate.P021L040",
+        "S04.prose-candidate.P021L051",
+        "S04.theorem.P021L007",
+        "S04.theorem.P021L023",
+        "S04.theorem.P021L026",
+        "S04.definition.P021L039",
+        "S04.theorem.P021L045",
+        "S04.theorem.P021L047",
+        "S04.theorem.P021L048",
+        "S04.theorem.P021L049"
+      ],
+      "excluded_ids": [
+        "S04.prose-candidate.P021L041"
+      ]
+    },
+    "22": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "6c9e8f2b3a4a6e6d70ce96f919b38dabef4d972da3cab2f8196733bc9a6e4dcc",
+      "scope_note": "Union of singletons, triple and finite-list notation, triple membership, binary intersection and all five displayed laws recorded separately.",
+      "item_ids": [
+        "S04.prose-candidate.P022L012",
+        "S04.prose-candidate.P022L029",
+        "S04.prose-candidate.P022L032",
+        "S04.prose-candidate.P022L044",
+        "S04.theorem.P022L010",
+        "S04.theorem.P022L019",
+        "S04.definition.P022L023",
+        "S04.definition.P022L024",
+        "S04.theorem.P022L038",
+        "S04.theorem.P022L039",
+        "S04.theorem.P022L041",
+        "S04.theorem.P022L043"
+      ],
+      "excluded_ids": [
+        "S04.prose-candidate.P022L007",
+        "S04.prose-candidate.P022L017",
+        "S04.prose-candidate.P022L020",
+        "S04.prose-candidate.P022L027",
+        "S04.prose-candidate.P022L033"
+      ]
+    },
+    "23": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "e43c89a77a740b0a9f1f372de85132e3a0224b83e45ef57a7e21fdc5bf386ba5",
+      "scope_note": "Disjointness and pairwise disjointness, both distributive laws, nonempty intersection existence, independence of chosen member, and definition/uniqueness recorded.",
+      "item_ids": [
+        "S04.prose-candidate.P023L040",
+        "S04.definition.P023L009",
+        "S04.definition.P023L011",
+        "S04.theorem.P023L014",
+        "S04.theorem.P023L015",
+        "S04.theorem.P023L028",
+        "S04.theorem.P023L037"
+      ],
+      "excluded_ids": [
+        "S04.prose-candidate.P023L010",
+        "S04.prose-candidate.P023L017",
+        "S04.prose-candidate.P023L018",
+        "S04.prose-candidate.P023L021",
+        "S04.prose-candidate.P023L022",
+        "S04.prose-candidate.P023L029",
+        "S04.prose-candidate.P023L031",
+        "S04.prose-candidate.P023L032",
+        "S04.prose-candidate.P023L036"
+      ]
+    },
+    "24": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "57ae45fa33c5b8467e5a5cbfbbf20beda4518ee3c1201e093450f5de0e5c955a",
+      "scope_note": "Alternative notation for the registered nonempty intersection and the exchange-law exercise; the condition is C included in A, independent of B.",
+      "item_ids": [
+        "S04.exercise.P024L016"
+      ],
+      "excluded_ids": []
+    },
+    "25": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "26960c1434b59ddb2fbf73e7c356a5e821a0990c487ef6202751b9cf27af7bf1",
+      "scope_note": "Difference and E-relative complement; all eight complement identities/order laws recorded. No assumption B included in A for difference; ambient containment retained for complement laws.",
+      "item_ids": [
+        "S05.prose-candidate.P025L023",
+        "S05.definition.P025L004",
+        "S05.definition.P025L014",
+        "S05.theorem.P025L016",
+        "S05.theorem.P025L018",
+        "S05.theorem.P025L018O02",
+        "S05.theorem.P025L019",
+        "S05.theorem.P025L021",
+        "S05.theorem.P025L027",
+        "S05.theorem.P025L029"
+      ],
+      "excluded_ids": [
+        "S05.prose-candidate.P025L005",
+        "S05.prose-candidate.P025L009",
+        "S05.prose-candidate.P025L015",
+        "S05.prose-candidate.P025L024"
+      ]
+    },
+    "26": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "dc2db9ebc502613c62da80e7a1107eaf5581cd3c0aabe4ee9aef022808a1c66f",
+      "scope_note": "Duality, all six difference exercises, symmetric difference and its four laws, and nonexistence of unrestricted empty intersection recorded.",
+      "item_ids": [
+        "S05.prose-candidate.P026L015",
+        "S05.prose-candidate.P026L035",
+        "S05.metatheorem.P026L007",
+        "S05.exercise.P026L014",
+        "S05.exercise.P026L016",
+        "S05.exercise.P026L017",
+        "S05.exercise.P026L020",
+        "S05.exercise.P026L021",
+        "S05.definition.P026L023",
+        "S05.theorem.P026L030",
+        "S05.theorem.P026L030O02",
+        "S05.theorem.P026L031",
+        "S05.theorem.P026L031O02"
+      ],
+      "excluded_ids": [
+        "S05.prose-candidate.P026L025",
+        "S05.prose-candidate.P026L036"
+      ]
+    },
+    "27": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "4b30c66fc8db97a992f05b00d1965da384781866ffdf6b45d9a29e133f0b9232",
+      "scope_note": "Bounded intersection and its three comparison laws, containing powers axiom, exact power-set construction/uniqueness and empty power set recorded.",
+      "item_ids": [
+        "S05.prose-candidate.P027L023",
+        "S05.axiom.P027L030",
+        "S05.prose-candidate.P027L042",
+        "S05.definition.P027L012",
+        "S05.theorem.P027L017",
+        "S05.theorem.P027L021",
+        "S05.theorem.P027L034",
+        "S05.theorem.P027L042O02",
+        "S05.theorem.P027L045"
+      ],
+      "excluded_ids": [
+        "S05.prose-candidate.P027L014",
+        "S05.prose-candidate.P027L032",
+        "S05.prose-candidate.P027L039"
+      ]
+    },
+    "28": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "14c6ad621686ed1fc52dd28aa1c4bf0bb4cb1fde3eb0ad3c99fb85cc4f13ac23",
+      "scope_note": "Power sets of singleton/pair, triple and finite cardinalities, complement collection and its sentence expansion, both general De Morgan laws and all four power-set exercises recorded. Distinctness and forward use of finiteness explicitly flagged.",
+      "item_ids": [
+        "S05.prose-candidate.P028L025",
+        "S05.prose-candidate.P028L030",
+        "S05.prose-candidate.P028L044",
+        "S05.exercise.P028L047",
+        "S05.theorem.P028L009",
+        "S05.theorem.P028L011",
+        "S05.theorem.P028L012",
+        "S05.exercise.P028L014",
+        "S05.definition.P028L019",
+        "S05.theorem.P028L039",
+        "S05.theorem.P028L041",
+        "S05.exercise.P028L044O02",
+        "S05.exercise.P028L052"
+      ],
+      "excluded_ids": [
+        "S05.prose-candidate.P028L013",
+        "S05.prose-candidate.P028L022",
+        "S05.prose-candidate.P028L027"
+      ]
+    },
+    "29": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "27d149c8bd50c200ad4632d65ac66d63bb44180acc80caefd3b11431bb3c097c",
+      "scope_note": "Continuation of general power-set exercises, intersection of the power set (omitted from text extraction), monotonicity, union of power set and inclusion in power set of union recorded.",
+      "item_ids": [
+        "S05.theorem.P029L008",
+        "S05.theorem.P029L011",
+        "S05.exercise.P029L014",
+        "S05.exercise.P029L015"
+      ],
+      "excluded_ids": [
+        "S05.prose-candidate.P029L007"
+      ]
+    }
+  },
   "pages": [
     {
       "pdf_page": 1,
       "printed_page": null,
       "librarian_printed_page": null,
       "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
+      "line_count": 1,
       "unnumbered_review": "pending"
     },
     {
@@ -13372,6 +15293,7 @@
       "printed_page": null,
       "librarian_printed_page": null,
       "librarian_text_sha256": "4dd3b05967f2e6e9cae62131113f38e080c30a93ca5a778e088e36395a7ec64d",
+      "line_count": 6,
       "unnumbered_review": "pending"
     },
     {
@@ -13379,6 +15301,7 @@
       "printed_page": null,
       "librarian_printed_page": null,
       "librarian_text_sha256": "8dae1efcf36d7ca76c47d78fefa2fc61566fac83dd6a36878f30120a07a26009",
+      "line_count": 2,
       "unnumbered_review": "pending"
     },
     {
@@ -13386,6 +15309,7 @@
       "printed_page": null,
       "librarian_printed_page": null,
       "librarian_text_sha256": "ff25309dd6a8c7663de1bb1e27959e4d8a4ef75529d54de2f825104f007b715c",
+      "line_count": 5,
       "unnumbered_review": "pending"
     },
     {
@@ -13393,6 +15317,7 @@
       "printed_page": null,
       "librarian_printed_page": null,
       "librarian_text_sha256": "00e6cf680fe5425a6759be849d9c7e816abcdcb47453a33f64526a7d84645f01",
+      "line_count": 54,
       "unnumbered_review": "pending"
     },
     {
@@ -13400,6 +15325,7 @@
       "printed_page": "v",
       "librarian_printed_page": null,
       "librarian_text_sha256": "cfbe79fd937edc68f5810249def7b4899c59f55bf6cc83ca4ef0af26ea84f219",
+      "line_count": 32,
       "unnumbered_review": "pending"
     },
     {
@@ -13407,6 +15333,7 @@
       "printed_page": "vi",
       "librarian_printed_page": null,
       "librarian_text_sha256": "163ebf3084cd647ce2ec520f2c3c25f957e9d6d6c4ff7eee0ef8830d33abe8d3",
+      "line_count": 30,
       "unnumbered_review": "pending"
     },
     {
@@ -13414,6 +15341,7 @@
       "printed_page": "vii",
       "librarian_printed_page": null,
       "librarian_text_sha256": "61cf3be948f7fc1b638908a18c6347519fad742b6008ab0057eabce90c8df2e2",
+      "line_count": 99,
       "unnumbered_review": "pending"
     },
     {
@@ -13421,153 +15349,175 @@
       "printed_page": "1",
       "librarian_printed_page": "1",
       "librarian_text_sha256": "346d0c44a0df0e5ff34f0aa25ccac307dc4700f8188e8e8f2ee439158a423348",
-      "unnumbered_review": "pending"
+      "line_count": 27,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 10,
       "printed_page": "2",
       "librarian_printed_page": "2",
       "librarian_text_sha256": "f9a58739cd92e8c7fb3c642795862594457ef90c1fda9977ce2396d7f6753918",
-      "unnumbered_review": "in-progress"
+      "line_count": 43,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 11,
       "printed_page": "3",
       "librarian_printed_page": "3",
       "librarian_text_sha256": "b5653a9ac8a60e3f109ae52c4c45fa0602683bf9b30f5b53bbfeb3b6a7db0269",
-      "unnumbered_review": "in-progress"
+      "line_count": 45,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 12,
       "printed_page": "4",
       "librarian_printed_page": "4",
       "librarian_text_sha256": "9a01f8e2ba048d06c404d676da5f7ffd854819f8df76c94896956a3c3eb9aef7",
-      "unnumbered_review": "pending"
+      "line_count": 30,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 13,
       "printed_page": "5",
       "librarian_printed_page": "5",
       "librarian_text_sha256": "74d04fb3d09958dda54d3adcf39bda2355b8c354341d3315bb6e66a613e0a334",
-      "unnumbered_review": "pending"
+      "line_count": 40,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 14,
       "printed_page": "6",
       "librarian_printed_page": "6",
       "librarian_text_sha256": "9ac674e034716eaf1d2110f6213fbf82ad9dcd95a85f9fa12c04f29f797167bc",
-      "unnumbered_review": "in-progress"
+      "line_count": 42,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 15,
       "printed_page": "7",
       "librarian_printed_page": "7",
       "librarian_text_sha256": "c46621b0a855eccf44aba1fda6bae0ca4671a224f4e6d2ecf649c7e96861f7be",
-      "unnumbered_review": "pending"
+      "line_count": 20,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 16,
       "printed_page": "8",
       "librarian_printed_page": "8",
       "librarian_text_sha256": "107227350125634a96b7416b0747e4e0127cc7f84cd4d5d03fbe27ed349dbefd",
-      "unnumbered_review": "in-progress"
+      "line_count": 28,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 17,
       "printed_page": "9",
       "librarian_printed_page": "9",
       "librarian_text_sha256": "aa9a2a1042127a1457b651fcb32d3df3a549cc44de9036255c869f56f7a9f75b",
-      "unnumbered_review": "in-progress"
+      "line_count": 50,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 18,
       "printed_page": "10",
       "librarian_printed_page": "10",
       "librarian_text_sha256": "b9d80d503b8aef0ad8ef92ba12218679e3960db1f5c8484896dcaa36fb770229",
-      "unnumbered_review": "in-progress"
+      "line_count": 45,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 19,
       "printed_page": "11",
       "librarian_printed_page": "11",
       "librarian_text_sha256": "2581e05d08162adb462a8d4619e0c9de633845c4f6f604d220eeacf67233edda",
-      "unnumbered_review": "pending"
+      "line_count": 26,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 20,
       "printed_page": "12",
       "librarian_printed_page": "12",
       "librarian_text_sha256": "80799189ea16956c96d44c778aac19afabf27b06c06a4753f8a00312e4fbbdd6",
-      "unnumbered_review": "pending"
+      "line_count": 26,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 21,
       "printed_page": "13",
       "librarian_printed_page": "13",
       "librarian_text_sha256": "b4df706dd66ba09bb7aa09c851471e8d151c17fb9418343314bb0b24f4b43587",
-      "unnumbered_review": "pending"
+      "line_count": 52,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 22,
       "printed_page": "14",
       "librarian_printed_page": "14",
       "librarian_text_sha256": "6c9e8f2b3a4a6e6d70ce96f919b38dabef4d972da3cab2f8196733bc9a6e4dcc",
-      "unnumbered_review": "pending"
+      "line_count": 49,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 23,
       "printed_page": "15",
       "librarian_printed_page": "15",
       "librarian_text_sha256": "e43c89a77a740b0a9f1f372de85132e3a0224b83e45ef57a7e21fdc5bf386ba5",
-      "unnumbered_review": "pending"
+      "line_count": 43,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 24,
       "printed_page": "16",
       "librarian_printed_page": "16",
       "librarian_text_sha256": "57ae45fa33c5b8467e5a5cbfbbf20beda4518ee3c1201e093450f5de0e5c955a",
-      "unnumbered_review": "pending"
+      "line_count": 26,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 25,
       "printed_page": "17",
       "librarian_printed_page": "17",
       "librarian_text_sha256": "26960c1434b59ddb2fbf73e7c356a5e821a0990c487ef6202751b9cf27af7bf1",
-      "unnumbered_review": "pending"
+      "line_count": 34,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 26,
       "printed_page": "18",
       "librarian_printed_page": "18",
       "librarian_text_sha256": "dc2db9ebc502613c62da80e7a1107eaf5581cd3c0aabe4ee9aef022808a1c66f",
-      "unnumbered_review": "pending"
+      "line_count": 46,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 27,
       "printed_page": "19",
       "librarian_printed_page": "19",
       "librarian_text_sha256": "4b30c66fc8db97a992f05b00d1965da384781866ffdf6b45d9a29e133f0b9232",
-      "unnumbered_review": "pending"
+      "line_count": 46,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 28,
       "printed_page": "20",
       "librarian_printed_page": "20",
       "librarian_text_sha256": "14c6ad621686ed1fc52dd28aa1c4bf0bb4cb1fde3eb0ad3c99fb85cc4f13ac23",
-      "unnumbered_review": "pending"
+      "line_count": 53,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 29,
       "printed_page": "21",
       "librarian_printed_page": "21",
       "librarian_text_sha256": "27d149c8bd50c200ad4632d65ac66d63bb44180acc80caefd3b11431bb3c097c",
-      "unnumbered_review": "pending"
+      "line_count": 17,
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 30,
       "printed_page": "22",
       "librarian_printed_page": "22",
       "librarian_text_sha256": "c117ab0d10694a48617cabb9e19f1553709b9f53b36f1f4aa68c8783092708b8",
+      "line_count": 37,
       "unnumbered_review": "pending"
     },
     {
@@ -13575,6 +15525,7 @@
       "printed_page": "23",
       "librarian_printed_page": "23",
       "librarian_text_sha256": "0b305bfc498b05a4233fb03452f74a005e58c52b6d96a9bbc4bf8980e0323293",
+      "line_count": 43,
       "unnumbered_review": "pending"
     },
     {
@@ -13582,6 +15533,7 @@
       "printed_page": "24",
       "librarian_printed_page": "24",
       "librarian_text_sha256": "8109fa592f485743b1dad942e42f62524bdefd059eb9f74b01d9f979504d5b7c",
+      "line_count": 45,
       "unnumbered_review": "pending"
     },
     {
@@ -13589,6 +15541,7 @@
       "printed_page": "25",
       "librarian_printed_page": "25",
       "librarian_text_sha256": "b23eb2020a726038bf0a53b802e53ba0ad850ec3ea2990fc1e41bb271db660db",
+      "line_count": 45,
       "unnumbered_review": "pending"
     },
     {
@@ -13596,6 +15549,7 @@
       "printed_page": "26",
       "librarian_printed_page": "26",
       "librarian_text_sha256": "7571b676c26d3a76d2abc6832c8978e4ae4803367134e3ea41ff911067c115fc",
+      "line_count": 28,
       "unnumbered_review": "pending"
     },
     {
@@ -13603,6 +15557,7 @@
       "printed_page": "27",
       "librarian_printed_page": "27",
       "librarian_text_sha256": "b90daee658225489a77752baf3e8d02de9d12b7407d7314784c69d48e979b4ba",
+      "line_count": 53,
       "unnumbered_review": "pending"
     },
     {
@@ -13610,6 +15565,7 @@
       "printed_page": "28",
       "librarian_printed_page": "28",
       "librarian_text_sha256": "300281715ef250043228947abfa1e9701f0b06a64a77e8a2e3f8d58922bb773c",
+      "line_count": 43,
       "unnumbered_review": "pending"
     },
     {
@@ -13617,6 +15573,7 @@
       "printed_page": "29",
       "librarian_printed_page": "29",
       "librarian_text_sha256": "7ddaffb86f5acec19b74811934a0f71d98c44dcf5275bc041f465004a25bdf85",
+      "line_count": 16,
       "unnumbered_review": "pending"
     },
     {
@@ -13624,6 +15581,7 @@
       "printed_page": "30",
       "librarian_printed_page": "30",
       "librarian_text_sha256": "074f567ff690239800826f5533d5dd0f788177ec5e53053b8cb50277ddcb6bc8",
+      "line_count": 30,
       "unnumbered_review": "pending"
     },
     {
@@ -13631,6 +15589,7 @@
       "printed_page": "31",
       "librarian_printed_page": "31",
       "librarian_text_sha256": "56ce1f0efd713dda1c23560993829f7e84f164196af68a3867779c8bc758a242",
+      "line_count": 41,
       "unnumbered_review": "pending"
     },
     {
@@ -13638,6 +15597,7 @@
       "printed_page": "32",
       "librarian_printed_page": "32",
       "librarian_text_sha256": "1f9a6dde85ee312622d582cd77e9187d5561a99cf3363602912fe4e7257aba87",
+      "line_count": 49,
       "unnumbered_review": "pending"
     },
     {
@@ -13645,6 +15605,7 @@
       "printed_page": "33",
       "librarian_printed_page": "33",
       "librarian_text_sha256": "6d00dfe396834813268b5f1fae9a492f2ca73b0850c8e564314bced198b99811",
+      "line_count": 24,
       "unnumbered_review": "pending"
     },
     {
@@ -13652,6 +15613,7 @@
       "printed_page": "34",
       "librarian_printed_page": "34",
       "librarian_text_sha256": "21d954d3204f54a9fd04fb93190c00c189557295af37daffb6a68dda7a571013",
+      "line_count": 33,
       "unnumbered_review": "pending"
     },
     {
@@ -13659,6 +15621,7 @@
       "printed_page": "35",
       "librarian_printed_page": "35",
       "librarian_text_sha256": "d578f80ae162ab6ee5fbe46db05242c5b3b8c3f11b441ed05f43e7f78c23a682",
+      "line_count": 47,
       "unnumbered_review": "pending"
     },
     {
@@ -13666,6 +15629,7 @@
       "printed_page": "36",
       "librarian_printed_page": "36",
       "librarian_text_sha256": "3f694f0437cf9b1d523cd9947f73a9e90387f4d2850f231e0c9958596a57dca4",
+      "line_count": 45,
       "unnumbered_review": "pending"
     },
     {
@@ -13673,6 +15637,7 @@
       "printed_page": "37",
       "librarian_printed_page": "37",
       "librarian_text_sha256": "4ad0957cbf0ad7a9936d6f65370395e92b84c98ad9c148eea0e2bcd5dbca10b7",
+      "line_count": 19,
       "unnumbered_review": "pending"
     },
     {
@@ -13680,6 +15645,7 @@
       "printed_page": "38",
       "librarian_printed_page": "38",
       "librarian_text_sha256": "5bed84a9d3d87de2c630f25b379a887a6c8c84b2941e0a144bd5bd303e826349",
+      "line_count": 29,
       "unnumbered_review": "pending"
     },
     {
@@ -13687,6 +15653,7 @@
       "printed_page": "39",
       "librarian_printed_page": "39",
       "librarian_text_sha256": "007ff41191a9395424fffda58e24c485a733a093f83514699f5d124b72472cad",
+      "line_count": 47,
       "unnumbered_review": "pending"
     },
     {
@@ -13694,6 +15661,7 @@
       "printed_page": "40",
       "librarian_printed_page": "40",
       "librarian_text_sha256": "2f1bf94bae8a446991d16744768003fe2e29930b8bd811dab2df08905cf5b27a",
+      "line_count": 42,
       "unnumbered_review": "pending"
     },
     {
@@ -13701,6 +15669,7 @@
       "printed_page": "41",
       "librarian_printed_page": "41",
       "librarian_text_sha256": "4bdc79ab5c2c99fadeff9788c4bb10eb41366af92074de2494308458f7ff3df6",
+      "line_count": 35,
       "unnumbered_review": "pending"
     },
     {
@@ -13708,6 +15677,7 @@
       "printed_page": "42",
       "librarian_printed_page": "42",
       "librarian_text_sha256": "a4c7a880b3e7ff3db24b2e7ba83546ae8be6ada6311606d5455f1e6bc7bedb76",
+      "line_count": 29,
       "unnumbered_review": "pending"
     },
     {
@@ -13715,6 +15685,7 @@
       "printed_page": "43",
       "librarian_printed_page": "43",
       "librarian_text_sha256": "df51d0a57298fee991bbc68526fa17287151ad1d17a78f1ff2c6caf6ae3c7aea",
+      "line_count": 44,
       "unnumbered_review": "pending"
     },
     {
@@ -13722,6 +15693,7 @@
       "printed_page": "44",
       "librarian_printed_page": "44",
       "librarian_text_sha256": "2305d5eabb441b15b8b4e9990f2a3f0fbf6117692bdbeccd93ca799184bcad69",
+      "line_count": 46,
       "unnumbered_review": "pending"
     },
     {
@@ -13729,6 +15701,7 @@
       "printed_page": "45",
       "librarian_printed_page": "45",
       "librarian_text_sha256": "dd23a90c4c167268b00791667e3e6574b6e0f226a930d9037422c4d570f72ce0",
+      "line_count": 48,
       "unnumbered_review": "pending"
     },
     {
@@ -13736,6 +15709,7 @@
       "printed_page": "46",
       "librarian_printed_page": "46",
       "librarian_text_sha256": "fa99a902d904f7f46f5a0ffab195f9da758d52ef4e1e27ff7f189785c0370d7f",
+      "line_count": 43,
       "unnumbered_review": "pending"
     },
     {
@@ -13743,6 +15717,7 @@
       "printed_page": "47",
       "librarian_printed_page": "47",
       "librarian_text_sha256": "0b736f64f3cc93ce978b25ace6c0f06a7e0347c246dad0c4dc22949da671c2b9",
+      "line_count": 42,
       "unnumbered_review": "pending"
     },
     {
@@ -13750,6 +15725,7 @@
       "printed_page": "48",
       "librarian_printed_page": "48",
       "librarian_text_sha256": "6689647f11e76d13c74bfa0670a09f3c91216a6f4883e1c7fb08d85dff484399",
+      "line_count": 42,
       "unnumbered_review": "pending"
     },
     {
@@ -13757,6 +15733,7 @@
       "printed_page": "49",
       "librarian_printed_page": "49",
       "librarian_text_sha256": "80f8d607db09c624792d45bd6ed10001d35fb522989b45296803852f4f0af935",
+      "line_count": 29,
       "unnumbered_review": "pending"
     },
     {
@@ -13764,6 +15741,7 @@
       "printed_page": "50",
       "librarian_printed_page": "50",
       "librarian_text_sha256": "8c0355e0b91794a2e026f8138ccdae5fe5889cece7c947c16c5193158f5710ae",
+      "line_count": 90,
       "unnumbered_review": "pending"
     },
     {
@@ -13771,6 +15749,7 @@
       "printed_page": "51",
       "librarian_printed_page": "51",
       "librarian_text_sha256": "60e91872dabd127fb8cbf9eddfbc2a61d140c42ef2f50d6aa81628cedfe83d21",
+      "line_count": 43,
       "unnumbered_review": "pending"
     },
     {
@@ -13778,6 +15757,7 @@
       "printed_page": "52",
       "librarian_printed_page": "52",
       "librarian_text_sha256": "58de993714d9b98156bef9dac9d1b73710d9faac88d0b4e14037c8eb95af6e6e",
+      "line_count": 45,
       "unnumbered_review": "pending"
     },
     {
@@ -13785,6 +15765,7 @@
       "printed_page": "53",
       "librarian_printed_page": "53",
       "librarian_text_sha256": "f5a07e7f72abedff29809d0e92c13d66d90fc603ab498d97e116f2072d66be41",
+      "line_count": 50,
       "unnumbered_review": "pending"
     },
     {
@@ -13792,6 +15773,7 @@
       "printed_page": "54",
       "librarian_printed_page": "54",
       "librarian_text_sha256": "15b468db8aa0d278d8b9324977db68c3883b198d22d7345813a082c916bf06f6",
+      "line_count": 29,
       "unnumbered_review": "pending"
     },
     {
@@ -13799,6 +15781,7 @@
       "printed_page": "55",
       "librarian_printed_page": "55",
       "librarian_text_sha256": "9cbd803ef939cd0b76015df92c4828f0a6f6e8b5a6f2aac2c4ac28c0ea12f181",
+      "line_count": 36,
       "unnumbered_review": "pending"
     },
     {
@@ -13806,6 +15789,7 @@
       "printed_page": "56",
       "librarian_printed_page": "56",
       "librarian_text_sha256": "a323eb4bde0939ccd37fac513cf05f7e69c96d8690c7a232a44267c612c9a6d3",
+      "line_count": 44,
       "unnumbered_review": "pending"
     },
     {
@@ -13813,6 +15797,7 @@
       "printed_page": "57",
       "librarian_printed_page": "57",
       "librarian_text_sha256": "9a7db6966b2dfe0bd5f260b1406b35bac87c25f4c9467507cfc27ce442f065b1",
+      "line_count": 48,
       "unnumbered_review": "pending"
     },
     {
@@ -13820,6 +15805,7 @@
       "printed_page": "58",
       "librarian_printed_page": "58",
       "librarian_text_sha256": "bedd501c84e70c6199cf13b1df426763f50a7da3994e7dfd6be929b4f2ed7fa3",
+      "line_count": 12,
       "unnumbered_review": "pending"
     },
     {
@@ -13827,6 +15813,7 @@
       "printed_page": "59",
       "librarian_printed_page": "59",
       "librarian_text_sha256": "ae8a71856f963475db48e270458f6b7c523d049bf0914072e304bea0a1876d65",
+      "line_count": 29,
       "unnumbered_review": "pending"
     },
     {
@@ -13834,6 +15821,7 @@
       "printed_page": "60",
       "librarian_printed_page": "60",
       "librarian_text_sha256": "8bdd06ad9e0a74e7e0c3918d21b71540f7813dd8c8951e5e2ab04aa6635454bc",
+      "line_count": 45,
       "unnumbered_review": "pending"
     },
     {
@@ -13841,6 +15829,7 @@
       "printed_page": "61",
       "librarian_printed_page": "61",
       "librarian_text_sha256": "34b637b264a782183c86459c4577b01b244d27a1f3c0f604fa7a74f2aa1d167d",
+      "line_count": 40,
       "unnumbered_review": "pending"
     },
     {
@@ -13848,6 +15837,7 @@
       "printed_page": "62",
       "librarian_printed_page": "62",
       "librarian_text_sha256": "6e8f3fbe9a27f5fe4532217f523340930a153b49ba6d127bb6550df8c85d01f5",
+      "line_count": 31,
       "unnumbered_review": "pending"
     },
     {
@@ -13855,6 +15845,7 @@
       "printed_page": "63",
       "librarian_printed_page": "63",
       "librarian_text_sha256": "09351ca67865fb24a26e272462591fc17695274d023f76c98c91b1b66f430e07",
+      "line_count": 40,
       "unnumbered_review": "pending"
     },
     {
@@ -13862,6 +15853,7 @@
       "printed_page": "64",
       "librarian_printed_page": "64",
       "librarian_text_sha256": "13c085af5f08c56885a49e5a371b7c77447c2df7ba78a16e9324c9ce5d0b8029",
+      "line_count": 46,
       "unnumbered_review": "pending"
     },
     {
@@ -13869,6 +15861,7 @@
       "printed_page": "65",
       "librarian_printed_page": "65",
       "librarian_text_sha256": "8d51da3f9c0707031066d4e89f485c7e6f3d88dcb1784e2a4422f9b2a8e29c7f",
+      "line_count": 28,
       "unnumbered_review": "pending"
     },
     {
@@ -13876,6 +15869,7 @@
       "printed_page": "66",
       "librarian_printed_page": "66",
       "librarian_text_sha256": "66bbd88eb27b627847183b9a1d20cc7f0bd569d9c18ff9cf326b3062d3613f08",
+      "line_count": 31,
       "unnumbered_review": "pending"
     },
     {
@@ -13883,6 +15877,7 @@
       "printed_page": "67",
       "librarian_printed_page": "67",
       "librarian_text_sha256": "3c4dfc1d0e40b3c91dc88af608c19ceb7d458c6c92b9d845a0421b288e25a3e3",
+      "line_count": 39,
       "unnumbered_review": "pending"
     },
     {
@@ -13890,6 +15885,7 @@
       "printed_page": "68",
       "librarian_printed_page": "68",
       "librarian_text_sha256": "bbf8e5e979cc5bf58e31839f10ffbb95bd006e62d8d6249bed660a45aaa8fce6",
+      "line_count": 45,
       "unnumbered_review": "pending"
     },
     {
@@ -13897,6 +15893,7 @@
       "printed_page": "69",
       "librarian_printed_page": "69",
       "librarian_text_sha256": "69bba5ee81036a695bc84cb07c4aeaf2634219f450589c64f08e2a5d37b77533",
+      "line_count": 33,
       "unnumbered_review": "pending"
     },
     {
@@ -13904,6 +15901,7 @@
       "printed_page": "70",
       "librarian_printed_page": "70",
       "librarian_text_sha256": "a7c862c9f8740ea0377a391af6f1675fc89aabd552bb48467c5ffce5071b4a2b",
+      "line_count": 27,
       "unnumbered_review": "pending"
     },
     {
@@ -13911,6 +15909,7 @@
       "printed_page": "71",
       "librarian_printed_page": "71",
       "librarian_text_sha256": "0b8566ce25d757d2d578f7526d24d8f1d1eccb63a93dcb02e280fc95923210ed",
+      "line_count": 47,
       "unnumbered_review": "pending"
     },
     {
@@ -13918,6 +15917,7 @@
       "printed_page": "72",
       "librarian_printed_page": "72",
       "librarian_text_sha256": "3600c87d130babb68089ea4693b82ddaedf83713a800febda9fcba85f2a45bfe",
+      "line_count": 41,
       "unnumbered_review": "pending"
     },
     {
@@ -13925,6 +15925,7 @@
       "printed_page": "73",
       "librarian_printed_page": "73",
       "librarian_text_sha256": "6b7985cc44fe00ebc16b062886581d5fd6e3dfa8a2f445ee34c9775ceb4b821d",
+      "line_count": 39,
       "unnumbered_review": "pending"
     },
     {
@@ -13932,6 +15933,7 @@
       "printed_page": "74",
       "librarian_printed_page": "74",
       "librarian_text_sha256": "df96a6e941e9819a1483ff0afaf4f6beea7b522624a8a7599643671437718946",
+      "line_count": 26,
       "unnumbered_review": "pending"
     },
     {
@@ -13939,6 +15941,7 @@
       "printed_page": "75",
       "librarian_printed_page": "75",
       "librarian_text_sha256": "20dee009aaab45f9f2a13c1dfaca3206539cf9380f156abf648413098b8b71a1",
+      "line_count": 45,
       "unnumbered_review": "pending"
     },
     {
@@ -13946,6 +15949,7 @@
       "printed_page": "76",
       "librarian_printed_page": "76",
       "librarian_text_sha256": "beb7cff9c727164a30e12b1884200cd7d0a021582025418d07a40baf2711b9a8",
+      "line_count": 42,
       "unnumbered_review": "pending"
     },
     {
@@ -13953,6 +15957,7 @@
       "printed_page": "77",
       "librarian_printed_page": "77",
       "librarian_text_sha256": "710d15670038f3821ba58aedfec3326d036cb1727d93177a5617b39164566f2a",
+      "line_count": 16,
       "unnumbered_review": "pending"
     },
     {
@@ -13960,6 +15965,7 @@
       "printed_page": "78",
       "librarian_printed_page": "78",
       "librarian_text_sha256": "f5137892528b80907855143344d0a3c3c627a56834e115fc96119ded35667de8",
+      "line_count": 41,
       "unnumbered_review": "pending"
     },
     {
@@ -13967,6 +15973,7 @@
       "printed_page": "79",
       "librarian_printed_page": "79",
       "librarian_text_sha256": "419224a61d5689bbca1335e27d1c26c692d8f9b033820b393e6659b22862db87",
+      "line_count": 45,
       "unnumbered_review": "pending"
     },
     {
@@ -13974,6 +15981,7 @@
       "printed_page": "80",
       "librarian_printed_page": "80",
       "librarian_text_sha256": "c97a7d1ff7ee7c9779f8b5d3d282e0d555bfe60f3ec534040ff61b1d1150db38",
+      "line_count": 39,
       "unnumbered_review": "pending"
     },
     {
@@ -13981,6 +15989,7 @@
       "printed_page": "81",
       "librarian_printed_page": "81",
       "librarian_text_sha256": "b61107218f849f4918a3f8fbb30905c24cdb07cc4963088aa66325192ece88c2",
+      "line_count": 39,
       "unnumbered_review": "pending"
     },
     {
@@ -13988,6 +15997,7 @@
       "printed_page": "82",
       "librarian_printed_page": "82",
       "librarian_text_sha256": "49d694e616eb784964c22bc63b269e43e4a11bc961acac002361fe860da69d9b",
+      "line_count": 55,
       "unnumbered_review": "pending"
     },
     {
@@ -13995,6 +16005,7 @@
       "printed_page": "83",
       "librarian_printed_page": "83",
       "librarian_text_sha256": "644dd186d7eb193fc196f8b6a6d4e3e345df3b0e898b1641fa7c89b1cfd0b45a",
+      "line_count": 44,
       "unnumbered_review": "pending"
     },
     {
@@ -14002,6 +16013,7 @@
       "printed_page": "84",
       "librarian_printed_page": "84",
       "librarian_text_sha256": "bd9b0be7059cdcc775e1833d1da930c07e3e969a5aad33052c382a9ff18ad258",
+      "line_count": 55,
       "unnumbered_review": "pending"
     },
     {
@@ -14009,6 +16021,7 @@
       "printed_page": "85",
       "librarian_printed_page": "85",
       "librarian_text_sha256": "7519e1485d158eae390a902a3ed3ae557b841e5462b3a7803eed989d2d0e76bf",
+      "line_count": 17,
       "unnumbered_review": "pending"
     },
     {
@@ -14016,6 +16029,7 @@
       "printed_page": "86",
       "librarian_printed_page": "86",
       "librarian_text_sha256": "772cd04105d2f51e57f8de8f055235b01c8fb6785b69433f86ffd280941b90cb",
+      "line_count": 26,
       "unnumbered_review": "pending"
     },
     {
@@ -14023,6 +16037,7 @@
       "printed_page": "87",
       "librarian_printed_page": "87",
       "librarian_text_sha256": "1f79c65ee482bac34a540dc8765eeaa3de1846d7c2c2331f8e005aa75fa5132e",
+      "line_count": 42,
       "unnumbered_review": "pending"
     },
     {
@@ -14030,6 +16045,7 @@
       "printed_page": "88",
       "librarian_printed_page": "88",
       "librarian_text_sha256": "f0bfa34ec78bc684444e3835d5ec3e6e77682a9d1459596e5f6280b523aa4b30",
+      "line_count": 43,
       "unnumbered_review": "pending"
     },
     {
@@ -14037,6 +16053,7 @@
       "printed_page": "89",
       "librarian_printed_page": "89",
       "librarian_text_sha256": "77468adb232e0b1a564c0fb801de18a63154ad7a506ee293bfe9807dcd6d52da",
+      "line_count": 29,
       "unnumbered_review": "pending"
     },
     {
@@ -14044,6 +16061,7 @@
       "printed_page": "90",
       "librarian_printed_page": "90",
       "librarian_text_sha256": "61e71118ca2c2b952a87c9bc265d40dbbb09e5a107612c8c8b639d5a6abe28f6",
+      "line_count": 29,
       "unnumbered_review": "pending"
     },
     {
@@ -14051,6 +16069,7 @@
       "printed_page": "91",
       "librarian_printed_page": "91",
       "librarian_text_sha256": "adca401a3c9b51ec3dcd1b6ae5975470ea92dc39b0912d94ff49405ab59e1212",
+      "line_count": 44,
       "unnumbered_review": "pending"
     },
     {
@@ -14058,6 +16077,7 @@
       "printed_page": "92",
       "librarian_printed_page": "92",
       "librarian_text_sha256": "b1620e20260fb7dee9f6c6b44ff4bf0a761c49cf6bb1822572167b6226dcc24e",
+      "line_count": 66,
       "unnumbered_review": "pending"
     },
     {
@@ -14065,6 +16085,7 @@
       "printed_page": "93",
       "librarian_printed_page": "93",
       "librarian_text_sha256": "28c2d32fb20667ced379fddfb42eacb2e7318684e17b92e831170e13439b2961",
+      "line_count": 31,
       "unnumbered_review": "pending"
     },
     {
@@ -14072,6 +16093,7 @@
       "printed_page": "94",
       "librarian_printed_page": "94",
       "librarian_text_sha256": "b1ba943cbfaf93b309f340d152059c5c286a8c906f90f0afa3bdd0dab32d3de0",
+      "line_count": 28,
       "unnumbered_review": "pending"
     },
     {
@@ -14079,6 +16101,7 @@
       "printed_page": "95",
       "librarian_printed_page": "95",
       "librarian_text_sha256": "71f4c6a3e7c3e18dbfe2dec94d5d8035d0716406d984bf931be7f733cf915335",
+      "line_count": 51,
       "unnumbered_review": "pending"
     },
     {
@@ -14086,6 +16109,7 @@
       "printed_page": "96",
       "librarian_printed_page": "96",
       "librarian_text_sha256": "ad560974b8987d93fd46deeec9d409a6ad0e5fef0e250d6935fedefc41c17174",
+      "line_count": 51,
       "unnumbered_review": "pending"
     },
     {
@@ -14093,6 +16117,7 @@
       "printed_page": "97",
       "librarian_printed_page": "97",
       "librarian_text_sha256": "35ec7095c75f20c8608ddfc5308fad6bc5468bd0c36a9ac54fa527780fa9e6f1",
+      "line_count": 52,
       "unnumbered_review": "pending"
     },
     {
@@ -14100,6 +16125,7 @@
       "printed_page": "98",
       "librarian_printed_page": "98",
       "librarian_text_sha256": "9f174e5234368adcc8fa2a5e25fdbc26686d0434c2c93567abba34f5f952cb57",
+      "line_count": 17,
       "unnumbered_review": "pending"
     },
     {
@@ -14107,6 +16133,7 @@
       "printed_page": "99",
       "librarian_printed_page": "99",
       "librarian_text_sha256": "f1738eff0788839de457975852f09ed3996bbf54a50c1358b15789f41e72583f",
+      "line_count": 30,
       "unnumbered_review": "pending"
     },
     {
@@ -14114,6 +16141,7 @@
       "printed_page": "100",
       "librarian_printed_page": "100",
       "librarian_text_sha256": "7febfb2e29658029100cf96873eaffa5a467f0eea0ecc3f966a5faf0eaf85f35",
+      "line_count": 43,
       "unnumbered_review": "pending"
     },
     {
@@ -14121,6 +16149,7 @@
       "printed_page": "101",
       "librarian_printed_page": "101",
       "librarian_text_sha256": "1238510d819e21202d5ae16d15242f126833b9d9284bd8f4227bce639e668d1b",
+      "line_count": 40,
       "unnumbered_review": "pending"
     },
     {
@@ -14128,6 +16157,7 @@
       "printed_page": "102",
       "librarian_printed_page": "102",
       "librarian_text_sha256": "9ee95f1b195f31d4fa6c2021c400e3d72ca80e852ec97cd14d8b635f3a4b1efd",
+      "line_count": 54,
       "unnumbered_review": "pending"
     },
     {
@@ -14135,6 +16165,7 @@
       "printed_page": "103",
       "librarian_printed_page": "103",
       "librarian_text_sha256": "6b0accf6566f22699f5c29e5a3aabdad71eb297edbbea97414a227ffa5e2fdd4",
+      "line_count": 95,
       "unnumbered_review": "pending"
     },
     {
@@ -14142,6 +16173,7 @@
       "printed_page": "104",
       "librarian_printed_page": "104",
       "librarian_text_sha256": "d595a9e1f0edebf33cbf1f3a0313df3bf06e7aacd2ade1006c470a2db8d3655e",
+      "line_count": 92,
       "unnumbered_review": "pending"
     }
   ]
