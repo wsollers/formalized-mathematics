@@ -60,5 +60,7 @@
   "3.1.prose-candidate.P065L021": "Continuation of that recalled definition, not a new assertion.",
   "3.1.prose-candidate.P065L044": "Proof-local sets I,J and matching map for Theorem 21; accounted for by that theorem.",
   "3.1.prose-candidate.P066L032": "Proof-local union of a chain of compatible well-orders for Theorem 22.",
-  "3.1.prose-candidate.P066L043": "Continuation of the same chain-union proof; not a separate globally stated result."
+  "3.1.prose-candidate.P066L043": "Continuation of the same chain-union proof; not a separate globally stated result.",
+  "3.2.prose-candidate.P070L015": "Foundational caution and historical context, with the mathematical Burali-Forti claim separately retained at P070L011.",
+  "3.2.prose-candidate.P070L029": "Explanation of reused finite-cardinal notation; mathematical content retained in naturalOrdinals at P070L026."
 }

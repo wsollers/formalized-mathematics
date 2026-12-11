@@ -1,0 +1,30 @@
+{
+  "section": "3.2",
+  "source_span": {
+    "start": [
+      69,
+      18
+    ],
+    "end": [
+      72,
+      27
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 69–72 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "69:21-46": "Ordinal type and equality, order representation, Theorems 24–25 retained. Proof-local representative matching is part of Theorem 24.",
+    "69:47-70:19": "Burali-Forti retained as a universe-smallness impossibility; biography and caution are context.",
+    "70:20-25": "Cardinal map, surjectivity, noninjectivity, initial ordinal and least property retained.",
+    "70:26-71:17": "Finite ordinals, omega and its successor, book countable convention, limit ordinals, their enumeration, powers and epsilon-zero all retained. Ordinal multiplication convention translated explicitly.",
+    "71:19-38": "Aleph enumeration, limit cardinals, first uncountable ordinal and cardinality of its countable predecessors retained. Alternating aleph/initial-ordinal construction retained.",
+    "71:39-72:4": "Transfinite induction and dependent recursion retained. Appendix 2 application is a forward reference.",
+    "72:8-27": "All four exercises retained, including sum representation and all three parts of Exercise 2."
+  },
+  "domain_decisions": [
+    "The source n*omega denotes n successive copies of omega: use Mathlib omega*n.",
+    "Countable ordinal in this source means cardinal exactly aleph-zero; this is narrower than Mathlib Countable.",
+    "Limit cardinal examples implicitly require positivity: zero also has no immediate predecessor but is not a positive limit.",
+    "Burali-Forti is expressed by not Small at the same universe; ordinal intervals have lifted order type, not a contradictory same-universe set of all ordinals."
+  ]
+}

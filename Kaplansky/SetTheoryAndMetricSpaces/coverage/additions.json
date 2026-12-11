@@ -2683,5 +2683,290 @@
     },
     "status": "located",
     "lean_file": null
+  },
+  {
+    "id": "3.2.definition.P069L021",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 69,
+      "printed_page": "55",
+      "line_start": 21
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.definition.P069L024",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 69,
+      "printed_page": "55",
+      "line_start": 24
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.definition.P069L027",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 69,
+      "printed_page": "55",
+      "line_start": 27
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.definition.P070L025",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 70,
+      "printed_page": "56",
+      "line_start": 25
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.definition.P070L039",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 70,
+      "printed_page": "56",
+      "line_start": 39
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.definition.P070L042",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 70,
+      "printed_page": "56",
+      "line_start": 42
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.definition.P071L019",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 19
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.definition.P071L025",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 25
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.definition.P071L028",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 28
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.definition.P072L010",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 72,
+      "printed_page": "58",
+      "line_start": 10
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.claim.P070L011",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 70,
+      "printed_page": "56",
+      "line_start": 11
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.claim.P070L020",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 70,
+      "printed_page": "56",
+      "line_start": 20
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.claim.P070L043",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 70,
+      "printed_page": "56",
+      "line_start": 43
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.claim.P071L003",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 3
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.claim.P071L023",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 23
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.claim.P071L026",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 26
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.claim.P071L029",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 29
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.example.P071L034",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 34
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.2.principle.P071L049",
+    "kind": "principle",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 71,
+      "printed_page": "57",
+      "line_start": 49
+    },
+    "status": "located",
+    "lean_file": null
   }
 ]

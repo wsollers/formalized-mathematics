@@ -194,3 +194,9 @@ counterexample. The two remaining starred exercises are still in progress.
 
 Section 3.1 is complete: all 27 items, Theorems 17–23 and all eleven
 exercises are verified. All four starred exercises have proofs.
+
+Section 3.2 is image-audited through PDF 72 line 27. Its 32 retained items
+include the ordinal examples, aleph and limit-cardinal observations, induction,
+recursion, and all four exercises. The first sixteen entries, including
+Theorems 24–25, are verified. The universe lift and source notation
+conventions are explicit in DOMAIN_AUDIT.

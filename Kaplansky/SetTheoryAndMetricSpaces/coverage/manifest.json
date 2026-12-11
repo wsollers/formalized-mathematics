@@ -5077,7 +5077,7 @@
     },
     {
       "id": "3.2.prose-candidate.P069L025",
-      "kind": "prose-candidate",
+      "kind": "claim",
       "original_identifier": null,
       "original_number": null,
       "section": "3.2",
@@ -5087,17 +5087,19 @@
         "printed_page": "55",
         "line_start": 25
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.prose_candidate_P069L025",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.orderTypeEquality",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrderTypeEquality",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "summary": "Two well-orders have equal ordinal type exactly when they are order-isomorphic.",
+      "mathlib_reference": "Ordinal.type_eq",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.2.prose-candidate.P069L028",
-      "kind": "prose-candidate",
+      "kind": "claim",
       "original_identifier": null,
       "original_number": null,
       "section": "3.2",
@@ -5107,13 +5109,15 @@
         "printed_page": "55",
         "line_start": 28
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.prose_candidate_P069L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.ordinalOrderRepresentation",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrdinalOrderRepresentation",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "summary": "The ordinal comparison is well-defined and equivalent to an initial-segment embedding between representatives.",
+      "mathlib_reference": "Ordinal.type_le_iff",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-24",
@@ -5129,11 +5133,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.theorem_24",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrdinalsBelowAnOrdinalHaveItsOrderType",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "summary": "The strict initial interval below an ordinal is well-ordered and has its ordinal type, with the necessary universe lift.",
+      "mathlib_reference": "Ordinal.type_lt_Iio",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-25",
@@ -5149,35 +5155,17 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.theorem_25",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.SetsOfOrdinalsAreWellOrdered",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.2.prose-candidate.P070L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.2",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 70,
-        "printed_page": "56",
-        "line_start": 15
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.prose_candidate_P070L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "summary": "Every set of ordinals is well-ordered in the inherited order.",
+      "mathlib_reference": "wellFounded_lt",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.2.prose-candidate.P070L024",
-      "kind": "prose-candidate",
+      "kind": "claim",
       "original_identifier": null,
       "original_number": null,
       "section": "3.2",
@@ -5187,17 +5175,19 @@
         "printed_page": "56",
         "line_start": 24
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.prose_candidate_P070L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.initialOrdinalIsLeast",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.InitialOrdinalIsLeast",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "summary": "Each cardinal has a unique least representing ordinal, namely its initial ordinal.",
+      "mathlib_reference": "Cardinal.ord_le",
+      "proof_origin": "local"
     },
     {
       "id": "3.2.prose-candidate.P070L026",
-      "kind": "prose-candidate",
+      "kind": "example",
       "original_identifier": null,
       "original_number": null,
       "section": "3.2",
@@ -5207,37 +5197,19 @@
         "printed_page": "56",
         "line_start": 26
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.prose_candidate_P070L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.naturalOrdinals",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.NaturalOrdinals",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "3.2.prose-candidate.P070L029",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "3.2",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 70,
-        "printed_page": "56",
-        "line_start": 29
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.prose_candidate_P070L029",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The empty order has ordinal zero, finite n-element chains have ordinal n and cardinal n, and the natural order has type omega, initial for aleph-zero.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.2.prose-candidate.P070L035",
-      "kind": "prose-candidate",
+      "kind": "example",
       "original_identifier": null,
       "original_number": null,
       "section": "3.2",
@@ -5247,17 +5219,19 @@
         "printed_page": "56",
         "line_start": 35
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.prose_candidate_P070L035",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.omegaSuccessor",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OmegaSuccessor",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The natural order with a last point has type omega+1; this differs from omega while both have cardinal aleph-zero.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.2.prose-candidate.P071L011",
-      "kind": "prose-candidate",
+      "kind": "example",
       "original_identifier": null,
       "original_number": null,
       "section": "3.2",
@@ -5267,17 +5241,19 @@
         "printed_page": "57",
         "line_start": 11
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.prose_candidate_P071L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.epsilonZero",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.EpsilonZero",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The supremum of the finite omega-exponentiation towers is epsilon-zero; its cardinal remains aleph-zero.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.2.prose-candidate.P071L044",
-      "kind": "prose-candidate",
+      "kind": "principle",
       "original_identifier": null,
       "original_number": null,
       "section": "3.2",
@@ -5287,13 +5263,15 @@
         "printed_page": "57",
         "line_start": 44
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.prose_candidate_P071L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.transfiniteInduction",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.TransfiniteInduction",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "If a predicate holds at each ordinal whenever it holds at all predecessors, it holds everywhere. The stated base case is redundant.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.2.exercise-1",
@@ -5308,12 +5286,14 @@
         "line_start": 8
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlephOneToAlephZero",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Aleph-one to the power aleph-zero equals the continuum.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.2.exercise-2",
@@ -5328,12 +5308,14 @@
         "line_start": 10
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrdinalAdditionLaws",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Order sums represent addition and are well-ordered; addition is not commutative, is left-cancellative, and is not right-cancellative, with explicit omega examples.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.2.exercise-3",
@@ -5348,12 +5330,14 @@
         "line_start": 18
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlephTwoToAlephZero",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Aleph-two to the power aleph-zero equals the maximum of aleph-two and the continuum.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.2.exercise-4",
@@ -5368,12 +5352,14 @@
         "line_start": 24
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.WellOrderExtension",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A partial order with the descending chain condition extends to a well-founded linear order.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.3.principle.P072L041",
@@ -15971,6 +15957,424 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.FiniteWellOrderCount",
       "mathlib_reference": null,
       "proof_origin": "local"
+    },
+    {
+      "id": "3.2.definition.P069L021",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 69,
+        "printed_page": "55",
+        "line_start": 21
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "Ordinal numbers are Mathlib ordinals.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.ordinalNumber",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrdinalNumber",
+      "mathlib_reference": "Ordinal",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.2.definition.P069L024",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 69,
+        "printed_page": "55",
+        "line_start": 24
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "Assign a well-order its ordinal type.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.ordinalType",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrderTypeOfWellOrder",
+      "mathlib_reference": "Ordinal.type",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.2.definition.P069L027",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 69,
+        "printed_page": "55",
+        "line_start": 27
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "Ordinal comparison is the ordinary Mathlib ordering.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.ordinalComparison",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrdinalComparison",
+      "mathlib_reference": "Ordinal.instLinearOrder",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.2.definition.P070L025",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 70,
+        "printed_page": "56",
+        "line_start": 25
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "The initial ordinal of a cardinal is Cardinal.ord.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.initialOrdinal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.InitialOrdinal",
+      "mathlib_reference": "Cardinal.ord",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.2.definition.P070L039",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 70,
+        "printed_page": "56",
+        "line_start": 39
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "The book calls an ordinal countable when its cardinal is exactly aleph-zero; finite ordinals are excluded by this wording.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.countablyInfiniteOrdinal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.CountablyInfiniteOrdinal",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.2.definition.P070L042",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 70,
+        "printed_page": "56",
+        "line_start": 42
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "A nonzero ordinal with no immediate predecessor is IsSuccLimit.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.limitOrdinal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.LimitOrdinal",
+      "mathlib_reference": "Order.IsSuccLimit",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.2.definition.P071L019",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 71,
+        "printed_page": "57",
+        "line_start": 19
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "The infinite cardinals are indexed by ordinals using Cardinal.aleph.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.aleph",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlephEnumeration",
+      "mathlib_reference": "Cardinal.aleph",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.2.definition.P071L025",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 71,
+        "printed_page": "57",
+        "line_start": 25
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "A positive cardinal without an immediate predecessor is IsSuccLimit; the source examples implicitly exclude zero.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.limitCardinal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.LimitCardinal",
+      "mathlib_reference": "Order.IsSuccLimit",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.2.definition.P071L028",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 71,
+        "printed_page": "57",
+        "line_start": 28
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "Capital omega is the initial ordinal of aleph-one, Mathlib omega 1.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.firstUncountableOrdinal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.FirstUncountableOrdinal",
+      "mathlib_reference": "Ordinal.omega",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.2.definition.P072L010",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 72,
+        "printed_page": "58",
+        "line_start": 10
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "Ordinal addition is the order sum with the first block preceding the second.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.ordinalAddition",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrdinalAddition",
+      "mathlib_reference": "Ordinal.add",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.2.claim.P070L011",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 70,
+        "printed_page": "56",
+        "line_start": 11
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_2/Ordinals.lean",
+      "source_review": "image-reviewed",
+      "summary": "The collection of all universe-u ordinals is not small in universe u; this is the type-theoretic Burali-Forti contradiction.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.buraliForti",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.BuraliFortiParadox",
+      "mathlib_reference": "not_small_ordinal",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.2.claim.P070L020",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 70,
+        "printed_page": "56",
+        "line_start": 20
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "Order-isomorphic well-orders have equal cardinals; ordinal.card is surjective but not injective.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.ordinalCardinalMap",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.OrdinalCardinalMap",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.2.claim.P070L043",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 70,
+        "printed_page": "56",
+        "line_start": 43
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "Positive limit ordinals are positive left multiples of omega: omega is first, omega*2 second; the supremum of omega*n for natural n is omega^2.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.limitOrdinalExamples",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.LimitOrdinalExamples",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.2.claim.P071L003",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 71,
+        "printed_page": "57",
+        "line_start": 3
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "Positive finite powers of omega and omega^omega remain countably infinite; omega^omega is the supremum of the finite powers.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.countableOrdinalPowers",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.CountableOrdinalPowers",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.2.claim.P071L023",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 71,
+        "printed_page": "57",
+        "line_start": 23
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The aleph function is strictly increasing and enumerates exactly the infinite cardinals.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.alephEnumerationProperties",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlephEnumerationProperties",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.2.claim.P071L026",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 71,
+        "printed_page": "57",
+        "line_start": 26
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The first three positive limit cardinals are aleph-zero, aleph-omega and aleph-(omega*2).",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.limitCardinalExamples",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.LimitCardinalExamples",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.2.claim.P071L029",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 71,
+        "printed_page": "57",
+        "line_start": 29
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The first uncountable ordinal is initial for aleph-one; its predecessors are exactly the finite or countably infinite ordinals, and there are aleph-one countably infinite predecessors.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.firstUncountableProperties",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.FirstUncountableProperties",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.2.example.P071L034",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 71,
+        "printed_page": "57",
+        "line_start": 34
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The iteration starting at zero and sending an ordinal to the initial ordinal of its aleph is strictly increasing, beginning zero, omega, omega indexed by omega.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.alternatingAlephOrd",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.AlternatingAlephOrd",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.2.principle.P071L049",
+      "kind": "principle",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 71,
+        "printed_page": "57",
+        "line_start": 49
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "An ordinal-indexed dependent construction from all earlier values has a function satisfying its recursion equation.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.transfiniteConstruction",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_2.TransfiniteConstruction",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -16035,7 +16439,9 @@
     "3.1.prose-candidate.P065L021": "Continuation of that recalled definition, not a new assertion.",
     "3.1.prose-candidate.P065L044": "Proof-local sets I,J and matching map for Theorem 21; accounted for by that theorem.",
     "3.1.prose-candidate.P066L032": "Proof-local union of a chain of compatible well-orders for Theorem 22.",
-    "3.1.prose-candidate.P066L043": "Continuation of the same chain-union proof; not a separate globally stated result."
+    "3.1.prose-candidate.P066L043": "Continuation of the same chain-union proof; not a separate globally stated result.",
+    "3.2.prose-candidate.P070L015": "Foundational caution and historical context, with the mathematical Burali-Forti claim separately retained at P070L011.",
+    "3.2.prose-candidate.P070L029": "Explanation of reused finite-cardinal notation; mathematical content retained in naturalOrdinals at P070L026."
   },
   "supporting_declarations": [
     {
@@ -16536,28 +16942,28 @@
       "printed_page": "55",
       "librarian_printed_page": "55",
       "librarian_text_sha256": "3ed35750fbeca4c0424662771c206c2cdee700e2f29734b6f2a8b326e3471c78",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 70,
       "printed_page": "56",
       "librarian_printed_page": "56",
       "librarian_text_sha256": "3c524b65350abd1fb0e07f66fd494fd0acb1283340991de7f4b5bb357fbd108f",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 71,
       "printed_page": "57",
       "librarian_printed_page": "57",
       "librarian_text_sha256": "6eabf4fed46b70f3c39fe5c2fd94bdca011d920ccf9593a4afcd9dc7908bfe81",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 72,
       "printed_page": "58",
       "librarian_printed_page": "58",
       "librarian_text_sha256": "f415a478de57beca2cc7a083c750931747a86aeb0544d4ee9a424dffbdf4b540",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 73,

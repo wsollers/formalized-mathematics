@@ -202,3 +202,9 @@ correctly (both sides zero when E is infinite).
 The DCC remark (PDF 64, lines 17–20) needs “every nonempty subset”; the empty subset has no minimal element. Exercise 8 (PDF 68, lines 41–43) needs a nonempty collection C: C = ∅ satisfies the ascending-union condition vacuously but has no maximal member. Exercise 11 (PDF 69, lines 12–15) must quantify nonempty subsets: ∅ has neither a top nor a bottom. These corrections are explicit in the formal statements.
 
 Theorem 22 remains valid on an empty type, although its proof using nonempty subsets must treat that case separately. Mathlib handles it. PDF 67 line 6 should cite Theorem 19, not 18. An ideal here is IsLowerSet, not Mathlib’s directed Order.Ideal.
+
+## Section 3.2: ordinal conventions and universes
+
+The displayed 2ω, 3ω, etc. mean successive copies of the natural order; Mathlib writes ω * 2, ω * 3. The source explicitly calls an ordinal countable when its cardinal is exactly ℵ₀ (PDF 70, lines 38–39); the formal predicate preserves this and does not silently include finite ordinals.
+
+The limit-cardinal definition (PDF 71, lines 25–26) needs positivity for its statement that ℵ₀ is first: zero has no immediate predecessor too. Use IsSuccLimit, which excludes zero. Burali–Forti is formalized as the failure of Small.{u} Ordinal.{u}; the type of all universe-u ordinals lives in a larger universe. Theorem 24 therefore includes the corresponding lift in the order type of Iio.
