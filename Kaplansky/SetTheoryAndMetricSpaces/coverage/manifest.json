@@ -5715,7 +5715,7 @@
     },
     {
       "id": "4.1.prose-candidate.P081L016",
-      "kind": "prose-candidate",
+      "kind": "claim",
       "original_identifier": null,
       "original_number": null,
       "section": "4.1",
@@ -5725,17 +5725,22 @@
         "printed_page": "67",
         "line_start": 16
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P081L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.realConditionalCompleteness",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.RealConditionalCompleteness",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "summary": "Every nonempty bounded-above real set has a supremum, and dually for infima.",
+      "mathlib_reference": [
+        "isLUB_csSup",
+        "isGLB_csInf"
+      ],
+      "proof_origin": "local"
     },
     {
       "id": "4.1.prose-candidate.P081L017",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "4.1",
@@ -5745,37 +5750,19 @@
         "printed_page": "67",
         "line_start": 17
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P081L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.1.prose-candidate.P081L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 81,
-        "printed_page": "67",
-        "line_start": 19
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P081L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.supremum",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Supremum",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "summary": "Real supremum uses sSup; its LUB property needs nonempty and bounded above.",
+      "mathlib_reference": "sSup",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.1.prose-candidate.P081L020",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "4.1",
@@ -5785,33 +5772,15 @@
         "printed_page": "67",
         "line_start": 20
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P081L020",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.1.prose-candidate.P081L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 81,
-        "printed_page": "67",
-        "line_start": 21
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P081L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.extendedSupremum",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ExtendedSupremum",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "summary": "Extended supremum is the EReal supremum of the coerced real set, allowing infinity.",
+      "mathlib_reference": "sSup",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.1.definition.P082L008",
@@ -5825,17 +5794,19 @@
         "printed_page": "68",
         "line_start": 8
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.definition_P082L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.metricSpace",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.MetricSpaceDefinition",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "summary": "A metric space is Mathlib MetricSpace.",
+      "mathlib_reference": "MetricSpace",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.1.prose-candidate.P082L009",
-      "kind": "prose-candidate",
+      "kind": "claim",
       "original_identifier": null,
       "original_number": null,
       "section": "4.1",
@@ -5845,13 +5816,20 @@
         "printed_page": "68",
         "line_start": 9
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P082L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.metricAxioms",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.MetricAxioms",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "summary": "Mathlib metric spaces satisfy all four displayed source distance axioms.",
+      "mathlib_reference": [
+        "dist_self",
+        "dist_pos",
+        "dist_comm",
+        "dist_triangle"
+      ],
+      "proof_origin": "local"
     },
     {
       "id": "theorem-26",
@@ -5867,11 +5845,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.theorem_26",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ReverseTriangleInequality",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "summary": "Absolute difference of distances from c is bounded by dist a b.",
+      "mathlib_reference": "abs_dist_sub_le",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.1.definition.P083L021",
@@ -5885,17 +5865,19 @@
         "printed_page": "69",
         "line_start": 21
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.definition_P083L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.diameter",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Diameter",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "summary": "Diameter is Metric.ediam, allowing infinity and assigning zero to the empty set.",
+      "mathlib_reference": "Metric.ediam",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.1.prose-candidate.P083L023",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "4.1",
@@ -5905,13 +5887,15 @@
         "printed_page": "69",
         "line_start": 23
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P083L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.finiteDiameter",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.FiniteDiameter",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "summary": "Finite diameter is Bornology.IsBounded.",
+      "mathlib_reference": "Bornology.IsBounded",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.1.definition.P083L031",
@@ -5925,33 +5909,15 @@
         "printed_page": "69",
         "line_start": 31
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.definition_P083L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.1.prose-candidate.P083L036",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 83,
-        "printed_page": "69",
-        "line_start": 36
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P083L036",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.isometry",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.IsometryDefinition",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "summary": "Isometry preserves distances and need not be onto.",
+      "mathlib_reference": "Isometry",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.1.exercise-1",
@@ -5966,12 +5932,14 @@
         "line_start": 5
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.TwoPointMetric",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Exercises.lean",
+      "summary": "Every positive r defines the metric with off-diagonal distance r on two points.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-2",
@@ -5986,32 +5954,14 @@
         "line_start": 9
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.1.prose-candidate.P084L012",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 84,
-        "printed_page": "70",
-        "line_start": 12
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P084L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ThreePointMetricCriterion",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Exercises.lean",
+      "summary": "Three positive ordered distances r\u2264s\u2264t on three points define a metric exactly when t\u2264r+s.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-3",
@@ -6026,12 +5976,14 @@
         "line_start": 14
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.DistancesBetweenOneAndTwo",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Exercises.lean",
+      "summary": "A symmetric function vanishing on the diagonal with off-diagonal values in [1,2] defines a metric.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-4",
@@ -6046,12 +5998,14 @@
         "line_start": 18
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.CyclicTriangleAxioms",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Exercises.lean",
+      "summary": "Zero diagonal, nonzero off-diagonal values, and the cyclic triangle inequality imply all metric axioms, including symmetry and positivity.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-5",
@@ -6066,12 +6020,14 @@
         "line_start": 23
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.PolygonalTriangleInequality",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Exercises.lean",
+      "summary": "Distance between endpoints of a finite path is at most the sum of edge distances.",
+      "mathlib_reference": "dist_le_range_sum_dist",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.1.exercise-6",
@@ -6086,12 +6042,14 @@
         "line_start": 26
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.DiscreteUltrametricAndRealCounterexample",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Exercises.lean",
+      "summary": "The discrete metric is ultrametric; the real line is not.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-7",
@@ -6106,12 +6064,14 @@
         "line_start": 30
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ConcaveMetricTransform",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Exercises.lean",
+      "summary": "A concave monotone function on nonnegative reals, zero at zero and positive elsewhere, transforms every metric into a metric.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-8",
@@ -6126,12 +6086,14 @@
         "line_start": 39
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.NonpositiveSecondDerivativeConcavity",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Exercises.lean",
+      "summary": "A twice differentiable real function with nonpositive second derivative is concave.",
+      "mathlib_reference": "concaveOn_univ_of_deriv2_nonpos",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.1.exercise-9",
@@ -6146,12 +6108,14 @@
         "line_start": 42
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ThreeMetricTransforms",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Square root, x/(1+x), and min(x,1) transform metrics into metrics.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-10",
@@ -6166,12 +6130,14 @@
         "line_start": 45
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.SquaredMetricCounterexample",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Squaring a metric need not preserve the triangle inequality; use three real points.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-11",
@@ -6186,12 +6152,14 @@
         "line_start": 47
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_11",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.CombiningMetrics",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The sum and maximum of two metrics are metrics; the minimum need not be.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-12",
@@ -6206,12 +6174,14 @@
         "line_start": 50
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_12",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.RealIsometriesFixingPoint",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Exactly identity and reflection about x0 are isometries of the real line fixing x0.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-13",
@@ -6226,12 +6196,14 @@
         "line_start": 53
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_13",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.DegenerateTrianglesAndRealEmbedding",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Real subsets have degenerate triangles. Conversely any metric space of at least five points with all triangles degenerate embeds isometrically in the real line; give a four-point counterexample.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-14",
@@ -6246,32 +6218,14 @@
         "line_start": 9
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_14",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ZeroOneThreeEquivalence",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.1.prose-candidate.P085L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 85,
-        "printed_page": "71",
-        "line_start": 10
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P085L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "summary": "For a metric with distances in {0,1,3}, dist\u22641 is an equivalence relation and determines the metric.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-15",
@@ -6286,12 +6240,14 @@
         "line_start": 13
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_15",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.PrescribedPositiveDistances",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Every set A of positive reals is exactly the nonzero-distance set of some metric space, including empty A.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-16",
@@ -6306,12 +6262,14 @@
         "line_start": 16
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_16",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.AntimetricSubsingleton",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Symmetry, diagonal zero, positivity and the reverse triangle inequality force a subsingleton.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-17",
@@ -6326,12 +6284,14 @@
         "line_start": 23
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_17",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.IsometryIntoProperSubset",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A metric space can be isometric to a proper subset of itself.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-18",
@@ -6346,12 +6306,14 @@
         "line_start": 26
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_18",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ExtendRealSubsetIsometry",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Any isometry between subsets of the real line extends to a surjective isometry of the line, including empty subsets.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-19",
@@ -6366,32 +6328,14 @@
         "line_start": 29
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_19",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.PseudometricQuotient",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.1.prose-candidate.P085L031",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 85,
-        "printed_page": "71",
-        "line_start": 31
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.prose_candidate_P085L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Zero distance is an equivalence relation in a pseudometric space, and the separation quotient carries the induced metric.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.1.exercise-20",
@@ -6406,12 +6350,14 @@
         "line_start": 35
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_20",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.FiniteUnionsHaveFiniteDiameter",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Bounded sets are closed under binary and finite unions; intersecting sets have union diameter at most the sum of diameters.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.2.definition.P085L049",
@@ -16773,6 +16719,232 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.GchNoIntermediate",
       "mathlib_reference": "Cardinal.cantor",
       "proof_origin": "local"
+    },
+    {
+      "id": "4.1.infimum",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 81,
+        "printed_page": "67",
+        "line_start": 24
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "Real infimum uses sInf; its GLB property needs nonempty and bounded below.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.infimum",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Infimum",
+      "mathlib_reference": "sInf",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.1.realMetric",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 82,
+        "printed_page": "68",
+        "line_start": 23
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "Real distance is absolute difference.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.realMetric",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.RealMetric",
+      "mathlib_reference": "Real.dist_eq",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.1.subspaceMetric",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 82,
+        "printed_page": "68",
+        "line_start": 25
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "A subset inherits exactly the ambient distance.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.subspaceMetric",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.SubspaceMetric",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.1.euclideanPlane",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 82,
+        "printed_page": "68",
+        "line_start": 31
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The Euclidean plane distance is the square root of the sum of squared coordinate differences.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.euclideanPlane",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.EuclideanPlane",
+      "mathlib_reference": "EuclideanSpace.dist_eq",
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.1.maximumPlane",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 82,
+        "printed_page": "68",
+        "line_start": 36
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The product real-plane metric is the maximum of coordinate distances.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.maximumPlane",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.MaximumPlane",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.1.taxicabPlane",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 82,
+        "printed_page": "68",
+        "line_start": 37
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The L1 plane metric is the sum of coordinate distances.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.taxicabPlane",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.TaxicabPlane",
+      "mathlib_reference": "WithLp.prod_dist_eq_add",
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.1.discreteMetric",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 82,
+        "printed_page": "68",
+        "line_start": 41
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "Any set admits the zero-one discrete metric.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.discreteMetric",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.DiscreteMetric",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.1.unboundedSupremum",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 81,
+        "printed_page": "67",
+        "line_start": 20
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "An unbounded-above real set has extended supremum top.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.unboundedSupremum",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.UnboundedSupremum",
+      "mathlib_reference": [
+        "sSup_eq_top",
+        "not_bddAbove_iff"
+      ],
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.1.diameterConventions",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 83,
+        "printed_page": "69",
+        "line_start": 21
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The empty diameter is zero; boundedness is equivalent to extended diameter being finite.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.diameterConventions",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.DiameterConventions",
+      "mathlib_reference": [
+        "Metric.ediam_empty",
+        "Metric.isBounded_iff_ediam_ne_top"
+      ],
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.1.isometryDistanceCriterion",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 83,
+        "printed_page": "69",
+        "line_start": 31
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "Mathlib Isometry is equivalent to preserving real distances in metric spaces.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.isometryDistanceCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.IsometryDistanceCriterion",
+      "mathlib_reference": "isometry_iff_dist_eq",
+      "proof_origin": "mathlib"
     }
   ],
   "excluded_candidates": {
@@ -16846,7 +17018,13 @@
     "3.3.prose-candidate.P076L041": "Proof-local choice map for AC to ZL-prime, accounted for by the retained principles and equivalence.",
     "3.3.prose-candidate.P077L010": "Proof-local choice function in the second AC-to-Zorn proof.",
     "3.3.prose-candidate.P077L012": "Continuation defining the proof-local strict upper-bound selector.",
-    "3.3.prose-candidate.P077L013": "Continuation of that selector definition; the underlying upper-bound-outside-chain claim is retained at P077L007."
+    "3.3.prose-candidate.P077L013": "Continuation of that selector definition; the underlying upper-bound-outside-chain claim is retained at P077L007.",
+    "4.1.prose-candidate.P081L019": "Continuation of the retained supremum definition.",
+    "4.1.prose-candidate.P081L021": "Indexed sup notation, covered by retained supremum aliases.",
+    "4.1.prose-candidate.P083L036": "Notation convention for two metric spaces, not a mathematical claim.",
+    "4.1.prose-candidate.P084L012": "Continuation of Exercise 2, retained in full there.",
+    "4.1.prose-candidate.P085L010": "Relation definition inside Exercise 14, retained with its equivalence and metric-recovery conclusions.",
+    "4.1.prose-candidate.P085L031": "Continuation of Exercise 19, retained with its quotient construction."
   },
   "supporting_declarations": [
     {
@@ -17431,35 +17609,35 @@
       "printed_page": "67",
       "librarian_printed_page": "67",
       "librarian_text_sha256": "b3ebf958cc6b7e2d9d639c18e3dfc9af293d82fb66fc195f59533ce7c8bd5a02",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 82,
       "printed_page": "68",
       "librarian_printed_page": "68",
       "librarian_text_sha256": "e53a2c66270b74db7ed7508178703e671c0db1d67545b2db3517c6a7ae61c9f1",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 83,
       "printed_page": "69",
       "librarian_printed_page": "69",
       "librarian_text_sha256": "c8f8cf3b4d062d78f4e892757f439915f37e26df34a78885ee6d8f5ca3349dee",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 84,
       "printed_page": "70",
       "librarian_printed_page": "70",
       "librarian_text_sha256": "a6f84a437e4843c82ff7c2cbd27a75f444a8d0ad5eb6459c00cc5fc983b160f1",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 85,
       "printed_page": "71",
       "librarian_printed_page": "71",
       "librarian_text_sha256": "fc2a7a04348f71f36352acfd5a2133ccc5df8a88e2895d6af791b57834f201f6",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 86,

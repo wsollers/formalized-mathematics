@@ -29,3 +29,5 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section3_2.Exercises
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_3.Principles
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_3.Exercises
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_4.Continuum
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Definitions
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Exercises

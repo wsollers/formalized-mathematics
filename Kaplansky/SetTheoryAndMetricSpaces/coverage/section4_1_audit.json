@@ -1,0 +1,31 @@
+{
+  "section": "4.1",
+  "source_span": {
+    "start": [
+      81,
+      6
+    ],
+    "end": [
+      85,
+      39
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 81–85 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "81:8-24": "Conditional completeness and sup/inf/extended-sup notation retained. Finite maximum/minimum wording is notation for extrema already covered in Section 1.3.",
+    "81:25-82:22": "Motivation and notation context; metric definition and four axioms retained.",
+    "82:23-83:5": "All four examples retained, splitting the three plane metrics. Figure 10 illustrates their unit spheres and is accounted for by the coordinate distance formulas.",
+    "83:7-17": "Theorem 26 retained; displayed equation (15) is its statement, not an extra item.",
+    "83:19-37": "Diameter, boundedness and isometry retained; notation remarks excluded.",
+    "84:5-85:39": "All twenty exercises retained, including every multipart conclusion and requested counterexample."
+  },
+  "domain_decisions": [
+    "The real conditional completeness statement requires nonempty sets: the empty set has no real LUB or GLB.",
+    "Use EReal for the unbounded supremum convention, not the totalized real sSup value.",
+    "Metric.ediam assigns zero to the empty set, and empty metric spaces remain allowed.",
+    "Exercise 8 explicitly assumes differentiability of f and its derivative: Lean’s totalized deriv alone cannot express existence of a second derivative.",
+    "Exercise 13 keeps the at-least-five-points hypothesis and the four-point counterexample.",
+    "Exercises 15 and 18 include empty sets."
+  ]
+}

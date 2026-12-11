@@ -52,7 +52,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 3.2 | 32 | 32 | 18 | 14 | 0 |
 | 3.3 | 27 | 27 | 9 | 18 | 0 |
 | 3.4 | 12 | 12 | 4 | 8 | 0 |
-| 4.1 | 35 | 0 | 0 | 0 | 35 |
+| 4.1 | 39 | 27 | 12 | 15 | 12 |
 | 4.2 | 25 | 0 | 0 | 0 | 25 |
 | 4.3 | 40 | 0 | 0 | 0 | 40 |
 | 4.4 | 25 | 0 | 0 | 0 | 25 |
@@ -66,7 +66,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **25/79**.
+Numbered theorems verified: **26/79**.
 
 Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 419 source
 declarations, one supporting theorem, and their 420 direct aliases pass the
@@ -137,3 +137,5 @@ The rest of the book remains open; a successful build is not full coverage.
 Section 3.3 is complete: both numbered lemmas, all choice formulations and supporting claims, and all six exercises are verified. The Bourbaki–Witt arguments preserve the existential chain-LUB hypotheses. The converse inner-inverse exercise explicitly recovers a selector from tagged points. No exercises are deferred. Both numbered lemmas are now verified (2/2); numbered theorems remain 25/79. The build and checker verified 446 source items plus one supporting theorem (894 declarations and aliases).
 
 Section 3.3 was committed as `cf59977`. Section 3.4 completes Chapter 3: twelve items, including all five starred exercises, are verified. CH and GCH are propositions with an explicit type argument fixing their universe. The GCH exercises use explicit hypotheses; the historical consistency and independence survey is recorded as external context in the page audit. No exercises are deferred. The build and checker verified 458 source items and one supporting theorem (918 declarations and aliases).
+
+Chapter 3 was completed in `0252b8f`. Section 4.1 is fully audited (39 items); its definitions, Theorem 26, remaining claims, all introductory examples, and Exercises 1–8 are verified. The concave-transform argument derives subadditivity and constructs an ordinary Mathlib metric. Exercises 9–20 remain in progress. The build and checker verified 485 source items and one supporting theorem (972 declarations and aliases).

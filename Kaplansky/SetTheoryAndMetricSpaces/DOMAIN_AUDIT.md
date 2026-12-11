@@ -212,3 +212,7 @@ The limit-cardinal definition (PDF 71, lines 25–26) needs positivity for its s
 ## Section 3.3: empty chains and choice formulations
 
 Both numbered lemmas quantify every chain, including the empty chain. Their existential LUB hypothesis therefore already implies a nonempty carrier. Tower admissibility includes the empty-chain LUB. Exercise 5 handles empty types explicitly. Exercise 6 constructs its selector from the assumed inner inverse on tagged sets and elements. The equivalences of choice principles are theorems in Lean’s classical foundations, not claims of independence or elimination of Classical.choice.
+
+## Section 4.1: supremum, derivatives, and empty sets
+
+The opening real conditional-completeness statement requires nonempty sets: the empty real set has no real least upper or greatest lower bound. Unbounded suprema use EReal; real sSup is not infinity. The diameter is Metric.ediam, including zero on the empty set. Exercise 8 assumes differentiability of f and its derivative, making existence of the second derivative explicit rather than relying on Lean’s totalized deriv. Exercises 15 and 18 retain the empty-set cases.

@@ -3313,5 +3313,155 @@
     },
     "status": "located",
     "lean_file": null
+  },
+  {
+    "id": "4.1.infimum",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 81,
+      "printed_page": "67",
+      "line_start": 24
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.1.realMetric",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 82,
+      "printed_page": "68",
+      "line_start": 23
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.1.subspaceMetric",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 82,
+      "printed_page": "68",
+      "line_start": 25
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.1.euclideanPlane",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 82,
+      "printed_page": "68",
+      "line_start": 31
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.1.maximumPlane",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 82,
+      "printed_page": "68",
+      "line_start": 36
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.1.taxicabPlane",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 82,
+      "printed_page": "68",
+      "line_start": 37
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.1.discreteMetric",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 82,
+      "printed_page": "68",
+      "line_start": 41
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.1.unboundedSupremum",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 81,
+      "printed_page": "67",
+      "line_start": 20
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.1.diameterConventions",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 83,
+      "printed_page": "69",
+      "line_start": 21
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.1.isometryDistanceCriterion",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 83,
+      "printed_page": "69",
+      "line_start": 31
+    },
+    "status": "located",
+    "lean_file": null
   }
 ]
