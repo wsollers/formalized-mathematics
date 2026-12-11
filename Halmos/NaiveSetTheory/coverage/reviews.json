@@ -9862,9 +9862,12 @@
       "S13.prose-candidate.P058L008",
       "S13.prose-candidate.P061L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "Set.ncard_union_eq"
   },
   "S21.definition.P089L026": {
     "kind": "definition",
@@ -9876,9 +9879,12 @@
       "S08.definition.P040L044",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "Set.prod"
   },
   "S21.theorem.P089L028": {
     "kind": "theorem",
@@ -9890,9 +9896,11 @@
       "S08.theorem.P041L007",
       "S04.definition.P023L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
   },
   "S21.theorem.P089L030": {
     "kind": "theorem",
@@ -9904,9 +9912,11 @@
       "S08.definition.P040L032",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
   },
   "S21.theorem.P090L009": {
     "kind": "theorem",
@@ -9919,9 +9929,11 @@
       "S14.definition.P062L014",
       "S14.prose-candidate.P062L021"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
   },
   "S21.definition.P090L018": {
     "kind": "definition",
@@ -9933,9 +9945,12 @@
       "S03.definition.P018L013",
       "S19.axiom.P083L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "Set.prod"
   },
   "S21.theorem.P090L019": {
     "kind": "theorem",
@@ -9947,9 +9962,11 @@
       "S04.definition.P023L011",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
   },
   "S21.definition.P090L025": {
     "kind": "definition",
@@ -9960,9 +9977,12 @@
       "S04.definition.P021L039",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "Sum.Lex"
   },
   "S21.prose-candidate.P090L026": {
     "kind": "theorem",
@@ -9973,9 +9993,12 @@
       "S17.prose-candidate.P074L006",
       "S14.prose-candidate.P064L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "Sum.lex_wf"
   },
   "S21.definition.P090L031": {
     "kind": "definition",
@@ -9987,9 +10010,12 @@
       "S09.definition.P042L017",
       "S04.definition.P023L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "Sigma.Lex"
   },
   "S21.theorem.P090L034": {
     "kind": "theorem",
@@ -10000,9 +10026,11 @@
       "S17.prose-candidate.P074L006",
       "S14.prose-candidate.P064L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
   },
   "S21.definition.P090L036": {
     "kind": "definition",
@@ -10012,9 +10040,12 @@
       "S20.theorem.P088L024",
       "S18.prose-candidate.P079L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "Ordinal.type"
   },
   "S21.prose-candidate.P090L037": {
     "kind": "theorem",
@@ -10026,9 +10057,12 @@
       "S13.prose-candidate.P061L025",
       "S13.theorem.P061L015"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "Ordinal.type_fintype"
   },
   "S21.prose-candidate.P090L039": {
     "kind": "definition",
@@ -10040,9 +10074,12 @@
       "S21.theorem.P090L009",
       "S21.prose-candidate.P090L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "HAdd.hAdd"
   },
   "S21.theorem.P090L042": {
     "kind": "theorem",
@@ -10054,9 +10091,12 @@
       "S20.prose-candidate.P086L019",
       "S21.definition.P090L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "RelIso.sumLexCongr"
   },
   "S21.prose-candidate.P090L049": {
     "kind": "definition",
@@ -10068,9 +10108,11 @@
       "S21.theorem.P090L019",
       "S21.theorem.P090L034"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
   },
   "S21.theorem.P091L007": {
     "kind": "theorem",
@@ -10083,9 +10125,11 @@
       "S18.prose-candidate.P079L041",
       "S20.prose-candidate.P086L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
   },
   "S21.theorem.P091L012": {
     "kind": "theorem",
@@ -10096,9 +10140,12 @@
       "S08.definition.P040L042",
       "S21.definition.P090L036"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "add_zero"
   },
   "S21.theorem.P091L013": {
     "kind": "theorem",
@@ -10109,9 +10156,12 @@
       "S08.definition.P040L042",
       "S21.definition.P090L036"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "zero_add"
   },
   "S21.theorem.P091L018": {
     "kind": "theorem",
@@ -10123,9 +10173,12 @@
       "S08.definition.P040L044",
       "S17.exercise.P077L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "Ordinal.toZFSet_add_one"
   },
   "S21.theorem.P091L020": {
     "kind": "theorem",
@@ -10136,9 +10189,12 @@
       "S21.theorem.P090L042",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "add_assoc"
   },
   "S21.prose-candidate.P091L021": {
     "kind": "theorem",
@@ -10150,9 +10206,11 @@
       "S20.theorem.P088L024",
       "S20.theorem.P087L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
   },
   "S21.theorem.P091L025": {
     "kind": "theorem",
@@ -10164,9 +10222,12 @@
       "S12.prose-candidate.P057L024",
       "S12.theorem.P054L037"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+    "mathlib_reference": "Ordinal.one_add_omega0"
   },
   "S21.theorem.P091L026": {
     "kind": "theorem",
@@ -10177,9 +10238,11 @@
       "S21.theorem.P091L018",
       "S20.prose-candidate.P088L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
   },
   "S21.definition.P091L037": {
     "kind": "definition",

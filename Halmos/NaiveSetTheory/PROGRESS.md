@@ -4,6 +4,7 @@ Mathlib formalization under Halmos/PROMPT.md. Purged the withdrawn encoding
 on 2026-12-10 (7c1c748). Mathlib v4.32.1 binaries are installed.
 Sections 1 through 20 have been processed in book order. Four syntax-only
 section 2 entries remain inventoried under section 9 of the owner prompt.
+Section 21 has 24 verified items; ordinal products and powers are in progress.
 
 | Section | Items | Verified | Cited from Mathlib | Proved here | Documented | Open |
 |---|---:|---:|---:|---:|---:|---:|
@@ -27,12 +28,12 @@ section 2 entries remain inventoried under section 9 of the owner prompt.
 | 18 | 33 | 33 | 12 | 21 | 0 | 0 |
 | 19 | 28 | 27 | 13 | 14 | 1 | 0 |
 | 20 | 29 | 29 | 7 | 22 | 0 | 0 |
-| 21 | 53 | 0 | 0 | 0 | 0 | 53 |
+| 21 | 53 | 24 | 15 | 9 | 0 | 29 |
 | 22 | 27 | 0 | 0 | 0 | 0 | 27 |
 | 23 | 41 | 0 | 0 | 0 | 0 | 41 |
 | 24 | 39 | 0 | 0 | 0 | 0 | 39 |
 | 25 | 46 | 0 | 0 | 0 | 0 | 46 |
 
 Validation: lake build Halmos, Halmos coverage/axiom audit, and 25 checker tests.
-Current total: 646 verified, 2 documented, 210 open. Next: section 21.
+Current total: 670 verified, 2 documented, 186 open. Next: section 21 products and powers.
 The book remains incomplete.

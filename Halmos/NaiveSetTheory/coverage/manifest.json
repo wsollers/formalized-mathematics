@@ -5189,10 +5189,13 @@
         "S17.prose-candidate.P074L006",
         "S14.prose-candidate.P064L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The binary ordinal sum of disjoint well ordered sets is well ordered, including empty summands."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "The binary ordinal sum of disjoint well ordered sets is well ordered, including empty summands.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "Sum.lex_wf"
     },
     {
       "id": "S21.prose-candidate.P090L037",
@@ -5215,10 +5218,13 @@
         "S13.prose-candidate.P061L025",
         "S13.theorem.P061L015"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a finite well ordered X, ord(X) equals its finite cardinality, independently of its particular well order."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For a finite well ordered X, ord(X) equals its finite cardinality, independently of its particular well order.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "Ordinal.type_fintype"
     },
     {
       "id": "S21.prose-candidate.P090L039",
@@ -5241,10 +5247,13 @@
         "S21.theorem.P090L009",
         "S21.prose-candidate.P090L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta, take disjoint well ordered copies A,B of these types and define alpha+beta as the ordinal of their binary ordinal sum. Canonical tagged copies provide witnesses without a choice axiom."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For ordinals alpha,beta, take disjoint well ordered copies A,B of these types and define alpha+beta as the ordinal of their binary ordinal sum. Canonical tagged copies provide witnesses without a choice axiom.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "HAdd.hAdd"
     },
     {
       "id": "S21.prose-candidate.P090L049",
@@ -5267,10 +5276,12 @@
         "S21.theorem.P090L019",
         "S21.theorem.P090L034"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a family of ordinals indexed by a well ordered set I, its indexed sum is the order type of the tagged family sum. The indexed family need not be increasing in ordinal magnitude."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For a family of ordinals indexed by a well ordered set I, its indexed sum is the order type of the tagged family sum. The indexed family need not be increasing in ordinal magnitude.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
     },
     {
       "id": "S21.prose-candidate.P091L021",
@@ -5293,10 +5304,12 @@
         "S20.theorem.P088L024",
         "S20.theorem.P087L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta, alpha<beta iff there is a nonzero ordinal gamma with beta=alpha+gamma. The summand is on the right; no commutative cancellation is assumed."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For ordinals alpha,beta, alpha<beta iff there is a nonzero ordinal gamma with beta=alpha+gamma. The summand is on the right; no commutative cancellation is assumed.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
     },
     {
       "id": "S21.prose-candidate.P091L036",
@@ -19192,10 +19205,13 @@
         "S13.prose-candidate.P058L008",
         "S13.prose-candidate.P061L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For disjoint finite E,F with cardinalities m,n, the cardinality of their union is the previously defined natural sum m+n; this permits an equivalent definition independent of representatives."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+      "summary": "For disjoint finite E,F with cardinalities m,n, the cardinality of their union is the previously defined natural sum m+n; this permits an equivalent definition independent of representatives.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "Set.ncard_union_eq"
     },
     {
       "id": "S21.definition.P089L026",
@@ -19218,10 +19234,13 @@
         "S08.definition.P040L044",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For arbitrary E,F, form E times {0} and F times {1} as tagged copies."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+      "summary": "For arbitrary E,F, form E times {0} and F times {1} as tagged copies.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "Set.prod"
     },
     {
       "id": "S21.theorem.P089L028",
@@ -19244,10 +19263,12 @@
         "S08.theorem.P041L007",
         "S04.definition.P023L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The two tagged copies are disjoint because zero and one differ."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+      "summary": "The two tagged copies are disjoint because zero and one differ.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
     },
     {
       "id": "S21.theorem.P089L030",
@@ -19270,10 +19291,12 @@
         "S08.definition.P040L032",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The maps x -> (x,0) and x -> (x,1) are bijections onto the corresponding tagged copies, including empty carriers."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+      "summary": "The maps x -> (x,0) and x -> (x,1) are bijections onto the corresponding tagged copies, including empty carriers.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
     },
     {
       "id": "S21.theorem.P090L009",
@@ -19297,10 +19320,12 @@
         "S14.definition.P062L014",
         "S14.prose-candidate.P062L021"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Transfer a given order to each tagged copy through its tagging bijection. Partial, total and well ordering are preserved by this similarity, so disjoint representatives can be chosen canonically."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+      "summary": "Transfer a given order to each tagged copy through its tagging bijection. Partial, total and well ordering are preserved by this similarity, so disjoint representatives can be chosen canonically.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
     },
     {
       "id": "S21.definition.P090L018",
@@ -19323,10 +19348,13 @@
         "S03.definition.P018L013",
         "S19.axiom.P083L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For an indexed family E_i, define the ith tagged set as E_i times {i}. Construct the family as a set-valued function with explicit bounds or substitution."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+      "summary": "For an indexed family E_i, define the ith tagged set as E_i times {i}. Construct the family as a set-valued function with explicit bounds or substitution.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "Set.prod"
     },
     {
       "id": "S21.theorem.P090L019",
@@ -19349,10 +19377,12 @@
         "S04.definition.P023L011",
         "S18.prose-candidate.P079L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Tagged sets for distinct indices are disjoint; each is bijective with its original set by x -> (x,i), and inherited order is transported by similarity."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+      "summary": "Tagged sets for distinct indices are disjoint; each is bijective with its original set by x -> (x,i), and inherited order is transported by similarity.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
     },
     {
       "id": "S21.definition.P090L025",
@@ -19374,10 +19404,13 @@
         "S04.definition.P021L039",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For disjoint well orders R on E and S on F, order E union F by R union S union (E times F), retaining each weak order and putting every E-element strictly before every F-element."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For disjoint well orders R on E and S on F, order E union F by R union S union (E times F), retaining each weak order and putting every E-element strictly before every F-element.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "Sum.Lex"
     },
     {
       "id": "S21.definition.P090L031",
@@ -19400,10 +19433,13 @@
         "S09.definition.P042L017",
         "S04.definition.P023L011"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a pairwise disjoint family of well ordered sets E_i indexed by well ordered I, order the union by index first and then by the order inside the unique summand. Empty index and empty summands are allowed."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For a pairwise disjoint family of well ordered sets E_i indexed by well ordered I, order the union by index first and then by the order inside the unique summand. Empty index and empty summands are allowed.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "Sigma.Lex"
     },
     {
       "id": "S21.theorem.P090L034",
@@ -19425,10 +19461,12 @@
         "S17.prose-candidate.P074L006",
         "S14.prose-candidate.P064L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The family sum is well ordered: first choose the least occupied index of a nonempty subset and then its least element within that summand."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "The family sum is well ordered: first choose the least occupied index of a nonempty subset and then its least element within that summand.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
     },
     {
       "id": "S21.definition.P090L036",
@@ -19449,10 +19487,13 @@
         "S20.theorem.P088L024",
         "S18.prose-candidate.P079L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a well ordered X, ord(X) is its unique similar ordinal, supplied by the counting theorem. It depends on the order as well as the carrier."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For a well ordered X, ord(X) is its unique similar ordinal, supplied by the counting theorem. It depends on the order as well as the carrier.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "Ordinal.type"
     },
     {
       "id": "S21.theorem.P090L042",
@@ -19475,10 +19516,13 @@
         "S20.prose-candidate.P086L019",
         "S21.definition.P090L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The ordinal sum does not depend on the disjoint representatives A,B: component similarities combine into a similarity of their sums."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "The ordinal sum does not depend on the disjoint representatives A,B: component similarities combine into a similarity of their sums.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "RelIso.sumLexCongr"
     },
     {
       "id": "S21.theorem.P091L007",
@@ -19502,10 +19546,12 @@
         "S18.prose-candidate.P079L041",
         "S20.prose-candidate.P086L019"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Replacing the summands by other disjoint well ordered representatives with the same ordinal types leaves the indexed sum unchanged. Their unique similarities can be collected by substitution; no arbitrary family of choices is needed."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "Replacing the summands by other disjoint well ordered representatives with the same ordinal types leaves the indexed sum unchanged. Their unique similarities can be collected by substitution; no arbitrary family of choices is needed.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
     },
     {
       "id": "S21.theorem.P091L012",
@@ -19527,10 +19573,13 @@
         "S08.definition.P040L042",
         "S21.definition.P090L036"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every ordinal alpha, alpha+0=alpha."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For every ordinal alpha, alpha+0=alpha.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "add_zero"
     },
     {
       "id": "S21.theorem.P091L013",
@@ -19552,10 +19601,13 @@
         "S08.definition.P040L042",
         "S21.definition.P090L036"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every ordinal alpha, 0+alpha=alpha."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For every ordinal alpha, 0+alpha=alpha.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "zero_add"
     },
     {
       "id": "S21.theorem.P091L018",
@@ -19578,10 +19630,13 @@
         "S08.definition.P040L044",
         "S17.exercise.P077L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every ordinal alpha, alpha+1 is its set successor alpha+."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For every ordinal alpha, alpha+1 is its set successor alpha+.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "Ordinal.toZFSet_add_one"
     },
     {
       "id": "S21.theorem.P091L020",
@@ -19603,10 +19658,13 @@
         "S21.theorem.P090L042",
         "S18.prose-candidate.P079L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta,gamma, alpha+(beta+gamma)=(alpha+beta)+gamma."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "For ordinals alpha,beta,gamma, alpha+(beta+gamma)=(alpha+beta)+gamma.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "add_assoc"
     },
     {
       "id": "S21.theorem.P091L025",
@@ -19629,10 +19687,13 @@
         "S12.prose-candidate.P057L024",
         "S12.theorem.P054L037"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The ordinal sum 1+Omega equals Omega, as adjoining a new first point to the natural sequence preserves its order type."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "The ordinal sum 1+Omega equals Omega, as adjoining a new first point to the natural sequence preserves its order type.",
+      "proof_method": "mathlib",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands.",
+      "mathlib_reference": "Ordinal.one_add_omega0"
     },
     {
       "id": "S21.theorem.P091L026",
@@ -19654,10 +19715,12 @@
         "S21.theorem.P091L018",
         "S20.prose-candidate.P088L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega+1 differs from Omega, whereas 1+Omega=Omega; these witness noncommutativity."
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "summary": "Omega+1 differs from Omega, whereas 1+Omega=Omega; these witness noncommutativity.",
+      "proof_method": "proved_here",
+      "representation_note": "Mathlib tagged products, lexicographic disjoint sums, and ordinal order types. BinarySumBridge recovers the source weak order; FamilySumCarrierBridge and FamilySumOrderBridge identify the disjoint union with its sigma carrier and its index-first order. Indexed sums allow empty index types and empty summands."
     },
     {
       "id": "S21.definition.P091L037",
@@ -24203,6 +24266,69 @@
       "readable_alias": null,
       "purpose": "Bridge for intrinsic ordinal comparisons, source limit convention, or counting by pure-set ordinals.",
       "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.BinarySumBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.BinarySumBridge",
+      "readable_alias": null,
+      "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FamilySumCarrierBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.FamilySumCarrierBridge",
+      "readable_alias": null,
+      "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FamilySumOrderBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.FamilySumOrderBridge",
+      "readable_alias": null,
+      "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OrdinalAdditionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.OrdinalAdditionBridge",
+      "readable_alias": null,
+      "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SigmaLexCongr",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.SigmaLexCongr",
+      "readable_alias": null,
+      "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TaggingBijOn",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.TaggingBijOn",
+      "readable_alias": null,
+      "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TaggedOrderIso",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section21.TaggedOrderIso",
+      "readable_alias": null,
+      "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+      "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
       "status": "verified",
       "dependencies": []
     }

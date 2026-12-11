@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 772,
-  "checked_constants_including_aliases": 1418,
+  "checked_declarations": 803,
+  "checked_constants_including_aliases": 1473,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -960,6 +960,56 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section20.OrdinalRepresentativesCollectOnSegment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L026": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.WellOrderBinarySumWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L037": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.FiniteOrderTypeEqualsCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L039": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalAddition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P090L049": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalIndexedSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.prose_candidate_P091L021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalLessIffNonzeroRightSummand": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -3702,6 +3752,144 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P089L010": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.NaturalAdditionByDisjointCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P089L028": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.TwoTaggedCopiesDisjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P090L009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.TaggingTransportsOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P090L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.TaggedFamilyPairwiseDisjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P090L034": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.WellOrderedFamilySumWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.definition_P090L036": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrderTypeOrdinal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P090L042": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalAdditionIndependentOfRepresentatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P091L007": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalIndexedSumIndependentOfRepresentatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P091L012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalAddZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P091L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalZeroAdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P091L018": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalAddOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P091L020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalAdditionAssociative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P091L025": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OneAddOmega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.theorem_P091L026": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalAdditionNotCommutative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -4187,6 +4375,29 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section21.BinarySumBridge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.FamilySumCarrierBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.OrdinalAdditionBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.SigmaLexCongr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section21.TaggedOrderIso": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
     "Halmos.NaiveSetTheory.Section01.PureSets": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
@@ -4649,6 +4860,16 @@
     "Halmos.NaiveSetTheory.Section18.SequenceRuleClosedRelation": [],
     "Halmos.NaiveSetTheory.Section18.definition_P079L013": [],
     "Halmos.NaiveSetTheory.Section18.LeastSequenceRuleClosedRelation": [],
+    "Halmos.NaiveSetTheory.Section21.definition_P089L026": [],
+    "Halmos.NaiveSetTheory.Section21.TwoTaggedCopies": [],
+    "Halmos.NaiveSetTheory.Section21.theorem_P089L030": [],
+    "Halmos.NaiveSetTheory.Section21.TaggingBijections": [],
+    "Halmos.NaiveSetTheory.Section21.definition_P090L018": [],
+    "Halmos.NaiveSetTheory.Section21.TaggedFamily": [],
+    "Halmos.NaiveSetTheory.Section21.definition_P090L025": [],
+    "Halmos.NaiveSetTheory.Section21.WellOrderBinarySum": [],
+    "Halmos.NaiveSetTheory.Section21.definition_P090L031": [],
+    "Halmos.NaiveSetTheory.Section21.WellOrderedFamilySum": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": [],
     "Halmos.NaiveSetTheory.Section09.FamilyUnionBridge": [],
@@ -4668,7 +4889,9 @@
     "Halmos.NaiveSetTheory.Section17.WellOrderingStatement": [],
     "Halmos.NaiveSetTheory.Section18.SequenceGraph": [],
     "Halmos.NaiveSetTheory.Section18.RecursionSolution": [],
-    "Halmos.NaiveSetTheory.Section18.RecursionSolutionEquation": []
+    "Halmos.NaiveSetTheory.Section18.RecursionSolutionEquation": [],
+    "Halmos.NaiveSetTheory.Section21.FamilySumOrderBridge": [],
+    "Halmos.NaiveSetTheory.Section21.TaggingBijOn": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
@@ -4720,9 +4943,11 @@
     "Halmos/NaiveSetTheory/Section19/Ordinals.lean": "78a7e576ba5b82d2ebccbd8ffd5832078fd6c3e5df27f4224082478606e204ad",
     "Halmos/NaiveSetTheory/Section20/Counting.lean": "82340d30cc2d5f5bf41fb6f434d88282155b0a617fcc80323a999be24188424f",
     "Halmos/NaiveSetTheory/Section20/Ordinals.lean": "87c85ef2e4595927abd831c2db3c1bff07d280a89653458376d6c9feb09702d9",
-    "Halmos/NaiveSetTheory.lean": "fef8ebc063ab0775052317e6c1dc691db0b9593c409f16b56663effd8b30019b",
+    "Halmos/NaiveSetTheory/Section21/Sums.lean": "794875e90030427c642b8540c6fb20c8c1219d052b1fc76621a4a0f9a3c9d472",
+    "Halmos/NaiveSetTheory/Section21/Tags.lean": "642ad6763c0578d005d2b0bf96dd613655384df4d584cdde9386d625a631a205",
+    "Halmos/NaiveSetTheory.lean": "5a072f057b37fc4bcda6374f68cbe135237364114b2e8a5cbdf9ad69cbd63a83",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "aa66a8912af850282fdc46f757dde2baab416e60b3b145a3e6f4392e64473a46"
+  "manifest_sha256": "5a1ebc18400f81221c0375e966f30119e4db16df90beaaad57f2d3cf3ac2ed65"
 }

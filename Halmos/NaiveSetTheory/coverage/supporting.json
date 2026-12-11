@@ -1132,5 +1132,68 @@
     "lean_file": "Halmos/NaiveSetTheory/Section20/Ordinals.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.BinarySumBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.BinarySumBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FamilySumCarrierBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.FamilySumCarrierBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FamilySumOrderBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.FamilySumOrderBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalAdditionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.OrdinalAdditionBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SigmaLexCongr",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.SigmaLexCongr",
+    "readable_alias": null,
+    "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Sums.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TaggingBijOn",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.TaggingBijOn",
+    "readable_alias": null,
+    "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TaggedOrderIso",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section21.TaggedOrderIso",
+    "readable_alias": null,
+    "purpose": "Bridge for tagged copies, lexicographic source sum orders, or independence of representatives.",
+    "lean_file": "Halmos/NaiveSetTheory/Section21/Tags.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]
