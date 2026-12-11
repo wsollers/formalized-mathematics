@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 313,
-  "checked_constants_including_aliases": 626,
+  "checked_declarations": 322,
+  "checked_constants_including_aliases": 644,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -1090,6 +1090,44 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.cardinalAdd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.CardinalAddition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.theorem_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.InfiniteSetPartitionsIntoCountablyInfiniteSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.theorem_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.InfiniteSetSplitsIntoTwoEquinumerousParts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.theorem_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.InfiniteCardinalAbsorbsSmallerSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -1922,6 +1960,56 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.disjointUnionCardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.DisjointUnionCardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.finiteCardinalAddition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.FiniteCardinalAddition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.disjointRepresentatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.DisjointRepresentatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.CardinalSubtractionSolutions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.ContinuumPlusContinuum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -2177,7 +2265,8 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Exercises.lean": "0d76723f88e611fdb266252316bfa75b34e7a0df269e8399abe1e2c9186e6fea",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/GeneralCycles.lean": "9176632ff6aea47c7e5d7e8825603bd4d6f881333dc6739bff3c283d47bfdb21",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/InjectionCycles.lean": "ea7e135d9638e48e33d355646de4471f6fa2fd140a8af1af54c52cc934280d01",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "2fe96edd608476f70a2394a21a042b070338052571dbf49f4a0e34b5dfb77326",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_4/Addition.lean": "19c22d8e842a173e1a32aa97b46a7260c7e09a7c370381d0cba9482b57543c45",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "862f3adec0c0289b6271f792f582d264a72ffef3fb2f944e50d14c12b997ea74",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

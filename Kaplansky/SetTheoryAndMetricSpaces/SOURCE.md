@@ -163,3 +163,8 @@ uses the generated equivalence relation and Mathlib partitions. Exercise 1
 combines the positive translation cases in one theorem quantified over every
 positive step, treats signed integer steps including zero, and gives the
 odd-part conjugacy for doubling. All starred exercises are proved.
+
+Section 2.4 is audited against images 54–55 and fully verified (nine entries).
+The audit recovered both exercises missing from the initial inventory.
+Theorem 12 partitions by fibers of a product equivalence; Exercise 2 uses
+real half-lines independently of Theorems 13 and 14.

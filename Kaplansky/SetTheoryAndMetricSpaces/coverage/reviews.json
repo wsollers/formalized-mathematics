@@ -4594,5 +4594,124 @@
     "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_3/Comparison.lean",
     "mathlib_reference": "IsAntichain.eq",
     "proof_origin": "local"
+  },
+  "2.4.prose-candidate.P054L023": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Cardinal addition is Mathlib addition of cardinals, represented by disjoint union.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.cardinalAdd",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.CardinalAddition",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_4/Addition.lean",
+    "mathlib_reference": "Cardinal.mk_sum",
+    "proof_origin": "mathlib"
+  },
+  "theorem-12": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Every infinite type has a partition into countably infinite subsets.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.theorem_12",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.InfiniteSetPartitionsIntoCountablyInfiniteSets",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_4/Addition.lean",
+    "mathlib_reference": "Cardinal.mk_mul_aleph0_eq",
+    "proof_origin": "local"
+  },
+  "theorem-13": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Every infinite type is the disjoint union of two subsets each equinumerous with the whole type.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.theorem_13",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.InfiniteSetSplitsIntoTwoEquinumerousParts",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_4/Addition.lean",
+    "mathlib_reference": "Cardinal.add_eq_self",
+    "proof_origin": "local"
+  },
+  "theorem-14": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "If d is at most infinite e, then d+e=e.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.theorem_14",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.InfiniteCardinalAbsorbsSmallerSum",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_4/Addition.lean",
+    "mathlib_reference": "Cardinal.add_eq_right",
+    "proof_origin": "mathlib"
+  },
+  "2.4.theorem.P054L025": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The cardinal of a disjoint union equals the sum of the cardinalities; hence addition is independent of representatives.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.disjointUnionCardinal",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.DisjointUnionCardinal",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_4/Addition.lean",
+    "mathlib_reference": "Cardinal.mk_union_of_disjoint",
+    "proof_origin": "mathlib"
+  },
+  "2.4.theorem.P054L026": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Finite cardinal addition agrees with natural-number addition.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.finiteCardinalAddition",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.FiniteCardinalAddition",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_4/Addition.lean",
+    "mathlib_reference": "Nat.cast_add",
+    "proof_origin": "mathlib"
+  },
+  "2.4.theorem.P054L028": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Any two types admit disjoint tagged representatives of the same respective cardinalities.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.disjointRepresentatives",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.DisjointRepresentatives",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_4/Addition.lean",
+    "mathlib_reference": "Equiv.ofInjective",
+    "proof_origin": "local"
+  },
+  "2.4.exercise-1": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For d+x=e: if e<d there is no solution; if d=e is infinite exactly x≤d solve it; if d<e and e is infinite the unique solution is x=e.",
+    "dependencies": [
+      "theorem-14"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.exercise_1",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.CardinalSubtractionSolutions",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_4/Addition.lean",
+    "mathlib_reference": [
+      "Cardinal.add_eq_left",
+      "Cardinal.eq_of_add_eq_of_aleph0_le"
+    ],
+    "proof_origin": "local"
+  },
+  "2.4.exercise-2": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The continuum plus itself equals the continuum, using real half-lines without Theorems 13 or 14.",
+    "dependencies": [
+      "2.2.exercise-1"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.exercise_2",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_4.ContinuumPlusContinuum",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_4/Addition.lean",
+    "mathlib_reference": [
+      "Cardinal.mk_sum_compl",
+      "Cardinal.mk_Ioi_real",
+      "Cardinal.mk_Iic_real"
+    ],
+    "proof_origin": "local"
   }
 }

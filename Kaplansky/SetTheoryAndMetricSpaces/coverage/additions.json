@@ -2293,5 +2293,80 @@
     },
     "status": "located",
     "lean_file": null
+  },
+  {
+    "id": "2.4.theorem.P054L025",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 54,
+      "printed_page": "40",
+      "line_start": 25
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.4.theorem.P054L026",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 54,
+      "printed_page": "40",
+      "line_start": 26
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.4.theorem.P054L028",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 54,
+      "printed_page": "40",
+      "line_start": 28
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.4.exercise-1",
+    "kind": "exercise",
+    "original_identifier": "Exercise 1",
+    "original_number": 1,
+    "section": "2.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 55,
+      "printed_page": "41",
+      "line_start": 24
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.4.exercise-2",
+    "kind": "exercise",
+    "original_identifier": "Exercise 2",
+    "original_number": 2,
+    "section": "2.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 55,
+      "printed_page": "41",
+      "line_start": 29
+    },
+    "status": "located",
+    "lean_file": null
   }
 ]

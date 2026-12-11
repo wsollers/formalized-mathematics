@@ -1,0 +1,26 @@
+{
+  "section": "2.4",
+  "source_span": {
+    "start": [
+      54,
+      21
+    ],
+    "end": [
+      55,
+      31
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 54–55 inspected.",
+  "paragraph_accounting": {
+    "54:23-34": "Addition definition, disjoint-union cardinality, finite agreement, and tagged disjoint representatives. Forward reference to infinite absorption is Theorem 14.",
+    "54:36-55:5": "Theorem 12; maximal family and finite remainder absorption are steps of its proof.",
+    "55:7-20": "Theorems 13 and 14 and their proofs.",
+    "55:24-31": "Two exercises missed by the initial heading inventory are added, including all three subtraction cases and the independent continuum argument."
+  },
+  "domain_decisions": [
+    "Infinite types are nonempty as a consequence of Infinite, not an additional assumption.",
+    "Empty finite summands allowed.",
+    "The subtraction exercise is not asserted to cover the omitted finite-equal case."
+  ]
+}

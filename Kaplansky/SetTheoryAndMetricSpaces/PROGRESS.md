@@ -45,7 +45,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 2.1 | 34 | 34 | 21 | 13 | 0 |
 | 2.2 | 27 | 27 | 9 | 18 | 0 |
 | 2.3 | 34 | 34 | 14 | 20 | 0 |
-| 2.4 | 4 | 0 | 0 | 0 | 4 |
+| 2.4 | 9 | 9 | 4 | 5 | 0 |
 | 2.5 | 5 | 0 | 0 | 0 | 5 |
 | 2.6 | 21 | 0 | 0 | 0 | 21 |
 | 3.1 | 29 | 0 | 0 | 0 | 29 |
@@ -66,11 +66,11 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **11/79**.
+Numbered theorems verified: **14/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 312 source
-declarations, one supporting theorem, and their 313 direct aliases pass the
-transitive axiom audit (626 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 321 source
+declarations, one supporting theorem, and their 322 direct aliases pass the
+transitive axiom audit (644 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -105,5 +105,10 @@ the fixed-point proof includes the piecewise bijection. Chain completeness is
 proved from chain bounds over an ordinary lattice, including empty chains.
 No starred exercise was deferred.
 
-Next: Section 2.4; its page images have been reviewed.
+Section 2.4 is complete: nine verified entries, Theorems 12–14, and both
+exercises recovered by the image audit. The countably infinite partition,
+equinumerous two-part split, subtraction cases and independent real-half-line
+proof of continuum absorption are included.
+
+Next: Section 2.5; its page images have been reviewed.
 The rest of the book remains open; a successful build is not full coverage.
