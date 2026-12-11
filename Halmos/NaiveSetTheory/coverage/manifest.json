@@ -1503,10 +1503,13 @@
         "S08.definition.P038L004",
         "S07.definition.P035L026O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A function from X to Y is onto when its range equals Y."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "A function from X to Y is onto when its range equals Y.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Function.Surjective",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.prose-candidate.P039L024",
@@ -1529,10 +1532,13 @@
         "S06.prose-candidate.P032L012",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For X included in Y, the inclusion map is the equality graph in X times Y and takes each x to itself."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "For X included in Y, the inclusion map is the equality graph in X times Y and takes each x to itself.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inclusion",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.prose-candidate.P039L034",
@@ -1553,10 +1559,13 @@
         "S08.prose-candidate.P039L024",
         "S07.definition.P035L015"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The identity on X is the inclusion map of X into itself, equal to the equality relation on X."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "The identity on X is the inclusion map of X into itself, equal to the equality relation on X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "id",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.prose-candidate.P040L013",
@@ -1578,10 +1587,13 @@
         "S06.prose-candidate.P032L012",
         "S06.prose-candidate.P031L028"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The first-coordinate function from X times Y to X sends (x,y) to x; it exists for all sets X,Y."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "The first-coordinate function from X times Y to X sends (x,y) to x; it exists for all sets X,Y.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Prod.fst",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.prose-candidate.P040L022",
@@ -1603,10 +1615,13 @@
         "S07.prose-candidate.P036L019",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The canonical map sends each x in X to its equivalence class x/R."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "The canonical map sends each x in X to its equivalence class x/R.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Quotient.mk",
+      "representation_note": "Uses Mathlib Quotient.mk. CanonicalQuotientMapBridge identifies its value with the corresponding equivalence class through Mathlib quotientEquivClasses."
     },
     {
       "id": "S08.prose-candidate.P040L033",
@@ -1627,10 +1642,13 @@
         "S08.prose-candidate.P039L024",
         "S08.definition.P040L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every inclusion map is one-to-one."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "Every inclusion map is one-to-one.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inclusion_injective",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.exercise.P041L022",
@@ -1652,11 +1670,13 @@
         "S03.prose-candidate.P016L018",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
       "summary": "For any Y, the set of functions from empty to Y is the singleton containing the empty graph; source exercise (i).",
-      "original_subpart": "i"
+      "original_subpart": "i",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S09.prose-candidate.P042L026",
@@ -9913,10 +9933,12 @@
         "S07.definition.P035L044",
         "S07.definition.P035L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A function from X to Y is a globally single-valued relation contained in X times Y with domain X. The global uniqueness sentence and subsequent graph bounds fix the intended scope."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "A function from X to Y is a globally single-valued relation contained in X times Y with domain X. The global uniqueness sentence and subsequent graph bounds fix the intended scope.",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.notation.P038L010",
@@ -9937,10 +9959,13 @@
         "S08.definition.P038L004",
         "S07.notation.P035L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For x in the domain, f(x) denotes the unique y related to x; distinguish evaluation from the direct image of a subset."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "For x in the domain, f(x) denotes the unique y related to x; distinguish evaluation from the direct image of a subset.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Function.eval",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.definition.P038L020",
@@ -9963,10 +9988,12 @@
         "S06.prose-candidate.P032L012",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Y to the power X is the set of all function graphs from X to Y, specified inside PowerSet(X times Y)."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "Y to the power X is the set of all function graphs from X to Y, specified inside PowerSet(X times Y).",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.notation.P038L024",
@@ -9986,10 +10013,13 @@
       "dependencies": [
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "In this book the function is its graph; alternative active-function vocabulary does not create a second object."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "In this book the function is its graph; alternative active-function vocabulary does not create a second object.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.graphOn",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.definition.P039L013",
@@ -10012,10 +10042,13 @@
         "S02.axiom.P014L013",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For A included in X and f from X to Y, the direct image is the set of y in Y attained at an argument in A."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "For A included in X and f from X to Y, the direct image is the set of y in Y attained at an argument in A.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.image",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P039L022",
@@ -10037,10 +10070,13 @@
         "S07.definition.P035L026O02",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The direct image of a function's domain is its range; onto is equivalent to this image being Y."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "The direct image of a function's domain is its range; onto is equivalent to this image being Y.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.image_univ, Set.range_eq_univ",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P039L028",
@@ -10061,10 +10097,12 @@
         "S08.prose-candidate.P039L024",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For X included in Y there is exactly one function from X to Y taking each x to itself."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "For X included in Y there is exactly one function from X to Y taking each x to itself.",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.definition.P039L039",
@@ -10086,10 +10124,13 @@
         "S08.notation.P038L010",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For f from Y to Z and X included in Y, restrict its graph to first coordinates in X, preserving its values; f is an extension of the restricted function."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "For f from Y to Z and X included in Y, restrict its graph to first coordinates in X, preserving its values; f is an extension of the restricted function.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.restrict",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P040L009",
@@ -10111,10 +10152,13 @@
         "S07.definition.P035L026O02",
         "S08.definition.P039L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The range of the restriction of f to X is the direct image of X."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "The range of the restriction of f to X is the direct image of X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.range_restrict",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P040L010",
@@ -10136,10 +10180,12 @@
         "S08.prose-candidate.P039L034",
         "S08.prose-candidate.P039L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Inclusion of X into Y is the restriction of the identity on Y to X."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "Inclusion of X into Y is the restriction of the identity on Y to X.",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.definition.P040L016",
@@ -10161,10 +10207,13 @@
         "S06.prose-candidate.P032L012",
         "S06.prose-candidate.P031L028"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The second-coordinate function from X times Y to Y sends (x,y) to y; it exists for all sets X,Y."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "The second-coordinate function from X times Y to Y sends (x,y) to y; it exists for all sets X,Y.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Prod.snd",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P040L013O02",
@@ -10186,10 +10235,12 @@
         "S08.prose-candidate.P039L012",
         "S07.theorem.P035L038O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The first projection is onto X exactly when X is empty or Y is nonempty; the printed unqualified onto claim requires this correction."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "The first projection is onto X exactly when X is empty or Y is nonempty; the printed unqualified onto claim requires this correction.",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P040L017",
@@ -10211,10 +10262,12 @@
         "S08.prose-candidate.P039L012",
         "S07.theorem.P035L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The second projection is onto Y exactly when Y is empty or X is nonempty."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "The second projection is onto Y exactly when Y is empty or X is nonempty.",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P040L018",
@@ -10238,10 +10291,13 @@
         "S06.definition.P032L038",
         "S07.definition.P035L026O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The ranges of coordinate projection maps equal the corresponding coordinate projection sets of the product."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "summary": "The ranges of coordinate projection maps equal the corresponding coordinate projection sets of the product.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.image_univ",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P040L022O02",
@@ -10263,10 +10319,12 @@
         "S08.prose-candidate.P039L012",
         "S07.prose-candidate.P036L019"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The canonical map from X to X/R is onto, including when X is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "The canonical map from X to X/R is onto, including when X is empty.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib Quotient.mk. CanonicalQuotientMapBridge identifies its value with the corresponding equivalence class through Mathlib quotientEquivClasses."
     },
     {
       "id": "S08.definition.P040L024",
@@ -10289,10 +10347,13 @@
         "S06.prose-candidate.P032L012",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For an onto function f from X to Y, relate a,b in X exactly when f(a) equals f(b). The construction also makes sense without onto, but the source paragraph assumes onto."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "For an onto function f from X to Y, relate a,b in X exactly when f(a) equals f(b). The construction also makes sense without onto, but the source paragraph assumes onto.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.ker",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P040L025",
@@ -10313,10 +10374,13 @@
         "S08.definition.P040L024",
         "S07.definition.P036L007"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For an onto function f from X to Y, equality of function values defines an equivalence relation on X."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "For an onto function f from X to Y, equality of function values defines an equivalence relation on X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Setoid.iseqv",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.definition.P040L026",
@@ -10338,10 +10402,13 @@
         "S08.definition.P038L004",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For y in the codomain, its fiber is the set of domain elements x with f(x)=y."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "For y in the codomain, its fiber is the set of domain elements x with f(x)=y.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.preimage",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P040L028",
@@ -10364,10 +10431,12 @@
         "S07.definition.P036L013",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For an onto function, each codomain fiber is a nonempty class of the kernel relation."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "For an onto function, each codomain fiber is a nonempty class of the kernel relation.",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P040L029",
@@ -10390,10 +10459,12 @@
         "S07.prose-candidate.P036L019",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For an onto function from X to Y, assigning to y its fiber is an onto function from Y to the kernel quotient X/R."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "For an onto function from X to Y, assigning to y its fiber is an onto function from Y to the kernel quotient X/R.",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.theorem.P040L030",
@@ -10414,10 +10485,12 @@
         "S08.definition.P040L026",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Distinct codomain elements of an onto function have distinct fibers."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "Distinct codomain elements of an onto function have distinct fibers.",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.definition.P040L032",
@@ -10438,10 +10511,13 @@
         "S08.definition.P038L004",
         "S08.notation.P038L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A function is one-to-one when distinct domain elements have distinct values."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "A function is one-to-one when distinct domain elements have distinct values.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Function.Injective",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.exercise.P040L034",
@@ -10464,10 +10540,12 @@
         "S08.definition.P040L032",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The first projection is injective iff X is empty or Y has at most one element; the second iff Y is empty or X has at most one element."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "summary": "The first projection is injective iff X is empty or Y has at most one element; the second iff Y is empty or X has at most one element.",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.definition.P040L042",
@@ -10487,10 +10565,13 @@
       "dependencies": [
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Zero is the empty set."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+      "summary": "Zero is the empty set.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.empty",
+      "representation_note": "Uses ZFSet for the literal empty set, its singleton, and their unordered pair. These are source previews, not a new construction of natural numbers."
     },
     {
       "id": "S08.definition.P040L044",
@@ -10511,10 +10592,13 @@
         "S08.definition.P040L042",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "One is the singleton of zero."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+      "summary": "One is the singleton of zero.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Singleton.singleton",
+      "representation_note": "Uses ZFSet for the literal empty set, its singleton, and their unordered pair. These are source previews, not a new construction of natural numbers."
     },
     {
       "id": "S08.definition.P040L046",
@@ -10536,10 +10620,13 @@
         "S08.definition.P040L044",
         "S03.prose-candidate.P017L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Two is the unordered pair of zero and one."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+      "summary": "Two is the unordered pair of zero and one.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Insert.insert, Singleton.singleton",
+      "representation_note": "Uses ZFSet for the literal empty set, its singleton, and their unordered pair. These are source previews, not a new construction of natural numbers."
     },
     {
       "id": "S08.theorem.P041L007",
@@ -10562,10 +10649,12 @@
         "S08.definition.P040L046",
         "S03.prose-candidate.P018L016"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Zero has no elements, one has exactly one, and two has exactly two distinct elements."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+      "summary": "Zero has no elements, one has exactly one, and two has exactly two distinct elements.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses ZFSet for the literal empty set, its singleton, and their unordered pair. These are source previews, not a new construction of natural numbers."
     },
     {
       "id": "S08.definition.P041L010",
@@ -10589,10 +10678,13 @@
         "S08.definition.P040L046",
         "S05.definition.P025L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For A included in X, its characteristic function from X to Two takes value One on A and Zero on its complement in X."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+      "summary": "For A included in X, its characteristic function from X to Two takes value One on A and Zero on its complement in X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.piecewise",
+      "representation_note": "Uses Mathlib piecewise with Bool values. TwoAsBoolBridge proves Bool equivalent to the members of the source Two, mapping false to Zero and true to One; alpha can be the subtype of X."
     },
     {
       "id": "S08.theorem.P041L013",
@@ -10616,10 +10708,12 @@
         "S08.definition.P040L032",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The assignment taking A to its characteristic function is a bijection from PowerSet(X) to the function set Two to the power X."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+      "summary": "The assignment taking A to its characteristic function is a bijection from PowerSet(X) to the function set Two to the power X.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib piecewise with Bool values. TwoAsBoolBridge proves Bool equivalent to the members of the source Two, mapping false to Zero and true to One; alpha can be the subtype of X."
     },
     {
       "id": "S08.notation.P041L017",
@@ -10640,10 +10734,13 @@
         "S08.notation.P038L010",
         "S08.notation.P038L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Arrow notation describes the function by assigning a value to each argument; it denotes the corresponding graph."
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+      "summary": "Arrow notation describes the function by assigning a value to each argument; it denotes the corresponding graph.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "id",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S08.exercise.P041L023",
@@ -10664,11 +10761,13 @@
         "S08.definition.P038L020",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
       "summary": "For nonempty X there is no function from X to empty; source exercise (ii).",
-      "original_subpart": "ii"
+      "original_subpart": "ii",
+      "proof_method": "proved_here",
+      "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
     },
     {
       "id": "S09.definition.P042L005",
@@ -22129,6 +22228,33 @@
       "readable_alias": null,
       "purpose": "Mathlib induced relation agrees with membership in a common partition block.",
       "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FunctionGraphBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.FunctionGraphBridge",
+      "readable_alias": null,
+      "purpose": "Typed functions are equivalent to relations with a unique value at every argument.",
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CanonicalQuotientMapBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.CanonicalQuotientMapBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib quotient points correspond to the source equivalence classes.",
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TwoAsBoolBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section08.TwoAsBoolBridge",
+      "readable_alias": null,
+      "purpose": "Bool is equivalent to the two source sets Zero and One.",
+      "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
       "status": "verified",
       "dependencies": []
     }

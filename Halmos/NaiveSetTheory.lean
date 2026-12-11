@@ -8,5 +8,8 @@ import Halmos.NaiveSetTheory.Section06.Prefixes
 import Halmos.NaiveSetTheory.Section06.Products
 import Halmos.NaiveSetTheory.Section07.Relations
 import Halmos.NaiveSetTheory.Section07.Partitions
+import Halmos.NaiveSetTheory.Section08.Functions
+import Halmos.NaiveSetTheory.Section08.Fibers
+import Halmos.NaiveSetTheory.Section08.Characteristic
 
 /-! Ordinary Mathlib formalization following Halmos/PROMPT.md. -/

@@ -115,5 +115,32 @@
     "lean_file": "Halmos/NaiveSetTheory/Section07/Partitions.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.FunctionGraphBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section08.FunctionGraphBridge",
+    "readable_alias": null,
+    "purpose": "Typed functions are equivalent to relations with a unique value at every argument.",
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CanonicalQuotientMapBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section08.CanonicalQuotientMapBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib quotient points correspond to the source equivalence classes.",
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TwoAsBoolBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section08.TwoAsBoolBridge",
+    "readable_alias": null,
+    "purpose": "Bool is equivalent to the two source sets Zero and One.",
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

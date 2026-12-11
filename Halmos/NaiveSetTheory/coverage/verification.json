@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 201,
-  "checked_constants_including_aliases": 389,
+  "checked_declarations": 242,
+  "checked_constants_including_aliases": 468,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -228,6 +228,14 @@
     "Halmos.NaiveSetTheory.Section07.IntersectingClassesAreEqual": [
       "propext",
       "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.exercise_P041L022": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.FunctionsFromEmpty": [
+      "propext",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.primitive_P010L010": [
@@ -1060,6 +1068,112 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section08.theorem_P039L022": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.ImageOfDomainIsRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.theorem_P039L028": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.InclusionMapExistsUnique": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.theorem_P040L009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.RestrictionRangeIsImage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.theorem_P040L013O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.FirstProjectionOntoIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.theorem_P040L017": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.SecondProjectionOntoIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.theorem_P040L018": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.ProjectionMapRangesEqualCoordinateSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.exercise_P040L034": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.ProjectionOneToOneCases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.definition_P040L044": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.One": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.definition_P040L046": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.Two": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.theorem_P041L007": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.ZeroOneTwoSizes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.definition_P041L010": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.CharacteristicFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.theorem_P041L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.CharacteristicFunctionsCorrespondToSubsets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -1113,6 +1227,19 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section08.FunctionGraphBridge": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section08.CanonicalQuotientMapBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section08.TwoAsBoolBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
     "Halmos.NaiveSetTheory.Section01.PureSets": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
@@ -1157,6 +1284,18 @@
     "Halmos.NaiveSetTheory.Section07.QuotientSet": [],
     "Halmos.NaiveSetTheory.Section07.prose_candidate_P036L024": [],
     "Halmos.NaiveSetTheory.Section07.PartitionInducedRelation": [],
+    "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L012": [],
+    "Halmos.NaiveSetTheory.Section08.OntoFunction": [],
+    "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L024": [],
+    "Halmos.NaiveSetTheory.Section08.InclusionMap": [],
+    "Halmos.NaiveSetTheory.Section08.prose_candidate_P039L034": [],
+    "Halmos.NaiveSetTheory.Section08.IdentityMap": [],
+    "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L013": [],
+    "Halmos.NaiveSetTheory.Section08.FirstProjectionMap": [],
+    "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L022": [],
+    "Halmos.NaiveSetTheory.Section08.CanonicalQuotientMap": [],
+    "Halmos.NaiveSetTheory.Section08.prose_candidate_P040L033": [],
+    "Halmos.NaiveSetTheory.Section08.InclusionIsOneToOne": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -1245,6 +1384,44 @@
     "Halmos.NaiveSetTheory.Section07.PartitionInducesEquivalence": [],
     "Halmos.NaiveSetTheory.Section07.theorem_P036L037": [],
     "Halmos.NaiveSetTheory.Section07.MemberBelongsToItsClass": [],
+    "Halmos.NaiveSetTheory.Section08.definition_P038L004": [],
+    "Halmos.NaiveSetTheory.Section08.FunctionFromTo": [],
+    "Halmos.NaiveSetTheory.Section08.notation_P038L010": [],
+    "Halmos.NaiveSetTheory.Section08.FunctionValue": [],
+    "Halmos.NaiveSetTheory.Section08.definition_P038L020": [],
+    "Halmos.NaiveSetTheory.Section08.FunctionSet": [],
+    "Halmos.NaiveSetTheory.Section08.notation_P038L024": [],
+    "Halmos.NaiveSetTheory.Section08.FunctionGraph": [],
+    "Halmos.NaiveSetTheory.Section08.definition_P039L013": [],
+    "Halmos.NaiveSetTheory.Section08.DirectImage": [],
+    "Halmos.NaiveSetTheory.Section08.definition_P039L039": [],
+    "Halmos.NaiveSetTheory.Section08.FunctionRestriction": [],
+    "Halmos.NaiveSetTheory.Section08.theorem_P040L010": [],
+    "Halmos.NaiveSetTheory.Section08.InclusionIsRestrictedIdentity": [],
+    "Halmos.NaiveSetTheory.Section08.definition_P040L016": [],
+    "Halmos.NaiveSetTheory.Section08.SecondProjectionMap": [],
+    "Halmos.NaiveSetTheory.Section08.theorem_P040L022O02": [],
+    "Halmos.NaiveSetTheory.Section08.CanonicalQuotientMapOnto": [],
+    "Halmos.NaiveSetTheory.Section08.definition_P040L024": [],
+    "Halmos.NaiveSetTheory.Section08.FunctionKernelRelation": [],
+    "Halmos.NaiveSetTheory.Section08.theorem_P040L025": [],
+    "Halmos.NaiveSetTheory.Section08.FunctionKernelIsEquivalence": [],
+    "Halmos.NaiveSetTheory.Section08.definition_P040L026": [],
+    "Halmos.NaiveSetTheory.Section08.FunctionFiber": [],
+    "Halmos.NaiveSetTheory.Section08.theorem_P040L028": [],
+    "Halmos.NaiveSetTheory.Section08.OntoFibersAreClasses": [],
+    "Halmos.NaiveSetTheory.Section08.theorem_P040L029": [],
+    "Halmos.NaiveSetTheory.Section08.FiberMapOntoQuotient": [],
+    "Halmos.NaiveSetTheory.Section08.theorem_P040L030": [],
+    "Halmos.NaiveSetTheory.Section08.DistinctFibersOfOntoFunction": [],
+    "Halmos.NaiveSetTheory.Section08.definition_P040L032": [],
+    "Halmos.NaiveSetTheory.Section08.OneToOneFunction": [],
+    "Halmos.NaiveSetTheory.Section08.definition_P040L042": [],
+    "Halmos.NaiveSetTheory.Section08.Zero": [],
+    "Halmos.NaiveSetTheory.Section08.notation_P041L017": [],
+    "Halmos.NaiveSetTheory.Section08.FunctionAssignmentNotation": [],
+    "Halmos.NaiveSetTheory.Section08.exercise_P041L023": [],
+    "Halmos.NaiveSetTheory.Section08.NoFunctionsToEmptyFromNonempty": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": []
   },
@@ -1259,9 +1436,12 @@
     "Halmos/NaiveSetTheory/Section06/Products.lean": "47b17726a4d0adccf3bcbc7e00db49b38c00649b0e70d1385837c30c93c04392",
     "Halmos/NaiveSetTheory/Section07/Partitions.lean": "180927e4c4b31786a41a819b66a13fd90a81cdf6b76e96443d47e491bc7fab86",
     "Halmos/NaiveSetTheory/Section07/Relations.lean": "9334831c8fdd6c88de303ccf0f25213419d9bf5a3ddea5178deea2e0955aa673",
-    "Halmos/NaiveSetTheory.lean": "0bc42a9b98a84c27efb8f332a421eeb67319071a70f039ed6efa9ef1946c8ae8",
+    "Halmos/NaiveSetTheory/Section08/Characteristic.lean": "4a2ffb438db6990c38229750c2e9ed8d52934ff2956f675c6481d82af826bec9",
+    "Halmos/NaiveSetTheory/Section08/Fibers.lean": "a09193ab03c2514becd6adcf4e10f15e02fecf2aaad83574e4c8cb76066bdfac",
+    "Halmos/NaiveSetTheory/Section08/Functions.lean": "bbe12d42cd153f38b4b44ac5bdfbaa35128effa21fd510b36bc192394372f506",
+    "Halmos/NaiveSetTheory.lean": "4fa8af87d8007801ecbf4088545dfdf1a52338c2b0a4566bc1f9ae4a673d1882",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "439e4ab60c9fb3a71d752b65ee477d39d42fdf971a03dd55808f83916ebe4b0d"
+  "manifest_sha256": "9d4872bd09d0179bf5d1145c0a509021e4a8811c015e65317258b5d1cdabb19b"
 }

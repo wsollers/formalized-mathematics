@@ -2728,9 +2728,11 @@
       "S07.definition.P035L044",
       "S07.definition.P035L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.notation.P038L010": {
     "kind": "notation",
@@ -2740,9 +2742,12 @@
       "S08.definition.P038L004",
       "S07.notation.P035L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.eval",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.definition.P038L020": {
     "kind": "definition",
@@ -2754,9 +2759,11 @@
       "S06.prose-candidate.P032L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.notation.P038L024": {
     "kind": "notation",
@@ -2765,9 +2772,12 @@
     "dependencies": [
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.graphOn",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.prose-candidate.P039L012": {
     "kind": "definition",
@@ -2777,9 +2787,12 @@
       "S08.definition.P038L004",
       "S07.definition.P035L026O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.Surjective",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.definition.P039L013": {
     "kind": "definition",
@@ -2791,9 +2804,12 @@
       "S02.axiom.P014L013",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P039L022": {
     "kind": "theorem",
@@ -2804,9 +2820,12 @@
       "S07.definition.P035L026O02",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image_univ, Set.range_eq_univ",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.prose-candidate.P039L024": {
     "kind": "definition",
@@ -2818,9 +2837,12 @@
       "S06.prose-candidate.P032L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inclusion",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P039L028": {
     "kind": "theorem",
@@ -2830,9 +2852,11 @@
       "S08.prose-candidate.P039L024",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.prose-candidate.P039L034": {
     "kind": "definition",
@@ -2842,9 +2866,12 @@
       "S08.prose-candidate.P039L024",
       "S07.definition.P035L015"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "id",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.definition.P039L039": {
     "kind": "definition",
@@ -2855,9 +2882,12 @@
       "S08.notation.P038L010",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.restrict",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P040L009": {
     "kind": "theorem",
@@ -2868,9 +2898,12 @@
       "S07.definition.P035L026O02",
       "S08.definition.P039L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.range_restrict",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P040L010": {
     "kind": "theorem",
@@ -2881,9 +2914,11 @@
       "S08.prose-candidate.P039L034",
       "S08.prose-candidate.P039L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.prose-candidate.P040L013": {
     "kind": "definition",
@@ -2894,9 +2929,12 @@
       "S06.prose-candidate.P032L012",
       "S06.prose-candidate.P031L028"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Prod.fst",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.definition.P040L016": {
     "kind": "definition",
@@ -2907,9 +2945,12 @@
       "S06.prose-candidate.P032L012",
       "S06.prose-candidate.P031L028"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Prod.snd",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P040L013O02": {
     "kind": "theorem",
@@ -2920,9 +2961,11 @@
       "S08.prose-candidate.P039L012",
       "S07.theorem.P035L038O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P040L017": {
     "kind": "theorem",
@@ -2933,9 +2976,11 @@
       "S08.prose-candidate.P039L012",
       "S07.theorem.P035L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P040L018": {
     "kind": "theorem",
@@ -2948,9 +2993,12 @@
       "S06.definition.P032L038",
       "S07.definition.P035L026O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Functions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.image_univ",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.prose-candidate.P040L022": {
     "kind": "definition",
@@ -2961,9 +3009,12 @@
       "S07.prose-candidate.P036L019",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Quotient.mk",
+    "representation_note": "Uses Mathlib Quotient.mk. CanonicalQuotientMapBridge identifies its value with the corresponding equivalence class through Mathlib quotientEquivClasses."
   },
   "S08.theorem.P040L022O02": {
     "kind": "theorem",
@@ -2974,9 +3025,11 @@
       "S08.prose-candidate.P039L012",
       "S07.prose-candidate.P036L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib Quotient.mk. CanonicalQuotientMapBridge identifies its value with the corresponding equivalence class through Mathlib quotientEquivClasses."
   },
   "S08.definition.P040L024": {
     "kind": "definition",
@@ -2988,9 +3041,12 @@
       "S06.prose-candidate.P032L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.ker",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P040L025": {
     "kind": "theorem",
@@ -3000,9 +3056,12 @@
       "S08.definition.P040L024",
       "S07.definition.P036L007"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Setoid.iseqv",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.definition.P040L026": {
     "kind": "definition",
@@ -3013,9 +3072,12 @@
       "S08.definition.P038L004",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.preimage",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P040L028": {
     "kind": "theorem",
@@ -3027,9 +3089,11 @@
       "S07.definition.P036L013",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P040L029": {
     "kind": "theorem",
@@ -3041,9 +3105,11 @@
       "S07.prose-candidate.P036L019",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.theorem.P040L030": {
     "kind": "theorem",
@@ -3053,9 +3119,11 @@
       "S08.definition.P040L026",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.definition.P040L032": {
     "kind": "definition",
@@ -3065,9 +3133,12 @@
       "S08.definition.P038L004",
       "S08.notation.P038L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.Injective",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.prose-candidate.P040L033": {
     "kind": "theorem",
@@ -3077,9 +3148,12 @@
       "S08.prose-candidate.P039L024",
       "S08.definition.P040L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inclusion_injective",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.exercise.P040L034": {
     "kind": "exercise",
@@ -3091,9 +3165,11 @@
       "S08.definition.P040L032",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Fibers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.definition.P040L042": {
     "kind": "definition",
@@ -3102,9 +3178,12 @@
     "dependencies": [
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.empty",
+    "representation_note": "Uses ZFSet for the literal empty set, its singleton, and their unordered pair. These are source previews, not a new construction of natural numbers."
   },
   "S08.definition.P040L044": {
     "kind": "definition",
@@ -3114,9 +3193,12 @@
       "S08.definition.P040L042",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Singleton.singleton",
+    "representation_note": "Uses ZFSet for the literal empty set, its singleton, and their unordered pair. These are source previews, not a new construction of natural numbers."
   },
   "S08.definition.P040L046": {
     "kind": "definition",
@@ -3127,9 +3209,12 @@
       "S08.definition.P040L044",
       "S03.prose-candidate.P017L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Insert.insert, Singleton.singleton",
+    "representation_note": "Uses ZFSet for the literal empty set, its singleton, and their unordered pair. These are source previews, not a new construction of natural numbers."
   },
   "S08.theorem.P041L007": {
     "kind": "theorem",
@@ -3141,9 +3226,11 @@
       "S08.definition.P040L046",
       "S03.prose-candidate.P018L016"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses ZFSet for the literal empty set, its singleton, and their unordered pair. These are source previews, not a new construction of natural numbers."
   },
   "S08.definition.P041L010": {
     "kind": "definition",
@@ -3156,9 +3243,12 @@
       "S08.definition.P040L046",
       "S05.definition.P025L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.piecewise",
+    "representation_note": "Uses Mathlib piecewise with Bool values. TwoAsBoolBridge proves Bool equivalent to the members of the source Two, mapping false to Zero and true to One; alpha can be the subtype of X."
   },
   "S08.theorem.P041L013": {
     "kind": "theorem",
@@ -3171,9 +3261,11 @@
       "S08.definition.P040L032",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib piecewise with Bool values. TwoAsBoolBridge proves Bool equivalent to the members of the source Two, mapping false to Zero and true to One; alpha can be the subtype of X."
   },
   "S08.notation.P041L017": {
     "kind": "notation",
@@ -3183,9 +3275,12 @@
       "S08.notation.P038L010",
       "S08.notation.P038L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "id",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.exercise.P041L022": {
     "kind": "exercise",
@@ -3196,10 +3291,12 @@
       "S03.prose-candidate.P016L018",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "i",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S08.exercise.P041L023": {
     "kind": "exercise",
@@ -3209,10 +3306,12 @@
       "S08.definition.P038L020",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "ii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section08/Characteristic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Functions use typed carriers; source sets X and Y may be represented by their subtypes. The function/graph bridge proves the total unique-value characterization."
   },
   "S09.definition.P042L005": {
     "kind": "definition",

@@ -2,7 +2,7 @@
 
 Mathlib formalization under Halmos/PROMPT.md. Purged the withdrawn encoding
 on 2026-12-10 (7c1c748). Mathlib v4.32.1 binaries are installed.
-Sections 1 through 7 have been processed in book order. Four syntax-only
+Sections 1 through 8 have been processed in book order. Four syntax-only
 section 2 entries remain inventoried under section 9 of the owner prompt.
 
 | Section | Items | Verified | Cited from Mathlib | Proved here | Documented | Open |
@@ -14,7 +14,7 @@ section 2 entries remain inventoried under section 9 of the owner prompt.
 | 05 | 49 | 48 | 30 | 18 | 1 | 0 |
 | 06 | 23 | 23 | 11 | 12 | 0 | 0 |
 | 07 | 38 | 38 | 27 | 11 | 0 | 0 |
-| 08 | 38 | 0 | 0 | 0 | 0 | 38 |
+| 08 | 38 | 38 | 23 | 15 | 0 | 0 |
 | 09 | 35 | 0 | 0 | 0 | 0 | 35 |
 | 10 | 41 | 0 | 0 | 0 | 0 | 41 |
 | 11 | 19 | 0 | 0 | 0 | 0 | 19 |
@@ -34,5 +34,5 @@ section 2 entries remain inventoried under section 9 of the owner prompt.
 | 25 | 46 | 0 | 0 | 0 | 0 | 46 |
 
 Validation: lake build Halmos, Halmos coverage/axiom audit, and 25 checker tests.
-Current total: 188 verified, 1 documented, 669 open. Next: section 8.
+Current total: 226 verified, 1 documented, 631 open. Next: section 9.
 The book remains incomplete.
