@@ -14,28 +14,28 @@ Chapters I–IV have completed page audits; the whole book remains incomplete.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 198; exhaustive total still unknown |
+| Unnumbered candidates recorded | 219; exhaustive total still unknown |
 | Numbered theorems verified | 301 / 301 |
 | Numbered definitions verified | 73 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 178 |
+| Unnumbered mathematical definitions/results verified | 199 |
 | Notation/terminology items documented separately | 20 |
-| Implementation helpers and instances checked separately | 286 |
-| Exhaustive main-text page audits recorded | 115 / 134 |
+| Implementation helpers and instances checked separately | 289 |
+| Exhaustive main-text page audits recorded | 120 / 134 |
 
-Latest increment: printed pages 112–115 (PDF 126–129), opening Chapter V
-section 8, audited against page images and Librarian text. Added eight source
-records for induction sets, the partial-fold extension and its recursion proof,
-and the modified correspondence and its bijectivity proof. Two generic swap
-helpers are checked separately. Chapter V's remaining 19 pages still require
-exhaustive audit; whole-book completion is not claimed.
+Latest increment: printed pages 116–120 (PDF 130–134), Chapter V section 8,
+audited against page images and Librarian text. Added 21 source records for
+the induction sets and explicit permutation constructions in Theorem 283,
+including both factorizations, fixed indices, and restrictions at fixed
+endpoints. Three transfer helpers are checked separately. Chapter V's remaining
+14 pages still require exhaustive audit; whole-book completion is not claimed.
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
 Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and
 Chapter III sections 1-5, Theorems 116-162 and Definitions 28-42; and Chapter IV
 sections 1-5, Theorems 163-205 and Definitions 43-56; and Chapter V
 sections 1-10, Theorems 206-301 and Definitions 57-73.
-There are 557 verified source records, 286 checked implementation helpers, and
+There are 578 verified source records, 289 checked implementation helpers, and
 20 separately documented notation/terminology records. Every currently recorded
 in-scope candidate has a disposition, but the exhaustive page audit remains open
 and may add further items.
@@ -44,7 +44,7 @@ Validation:
 
 - `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
 - `python scripts/test_coverage.py`: all 24 regression tests passed.
-- `python scripts/check_coverage.py --build`: checked 843 declarations plus their
+- `python scripts/check_coverage.py --build`: checked 867 declarations plus their
   source aliases, with no proof placeholders or custom axioms.
 - The compiler axiom report and Lean-source hashes are in
   `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.

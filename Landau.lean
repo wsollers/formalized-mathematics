@@ -10,3 +10,5 @@ import Landau.FoundationsOfAnalysis.ChapterIV.DedekindProofObjects
 import Landau.FoundationsOfAnalysis.ChapterV.MultiplicativeProofObjects
 import Landau.FoundationsOfAnalysis.ChapterV.FiniteFoldProofObjects
 import Landau.FoundationsOfAnalysis.ChapterV.FinitePermutationProofObjects
+import Landau.FoundationsOfAnalysis.ChapterV.FiniteReindexingProofObjects
+import Landau.FoundationsOfAnalysis.ChapterV.RestrictedCorrespondences

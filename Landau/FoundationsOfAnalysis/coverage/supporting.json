@@ -4380,5 +4380,32 @@
     "kind": "theorem",
     "status": "verified",
     "purpose": "Generic transposition and involution law used to verify the source modified correspondences."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex_correspondence",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.swapIndex_correspondence",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Transfer or transposition lemma used to verify the source endpoint restrictions and permutation factorizations."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.permutationFixingFirst_eq_swap",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.permutationFixingFirst_eq_swap",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Transfer or transposition lemma used to verify the source endpoint restrictions and permutation factorizations."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.shiftedCorrespondence_positive",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.shiftedCorrespondence_positive",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RestrictedCorrespondences.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Transfer or transposition lemma used to verify the source endpoint restrictions and permutation factorizations."
   }
 ]

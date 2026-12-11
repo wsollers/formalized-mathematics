@@ -1657,5 +1657,86 @@
       "V.S8.definition.P129L053O01"
     ],
     "coverage_notes": "Theorem 276 proof, Definition 69, and Theorems 277-279 reviewed. The fixed-constant induction set and bound-index renaming convention are separately recorded. The initial function case in Theorem 275 is already its specified base case, not an additional definition."
+  },
+  {
+    "pdf_page": 130,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "29668d36ee894938b7185c6827cfdeb47a71eb18c7d235d9a43275666f4da26b",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-280",
+      "theorem-281",
+      "theorem-282",
+      "V.S8.definition.P130L028O01",
+      "V.S8.definition.P130L071O01"
+    ],
+    "coverage_notes": "Theorems 280-282 reviewed. The split-fold and termwise-combination induction sets are separately recorded. The operation parameter is held fixed while induction ranges over all admissible sequences."
+  },
+  {
+    "pdf_page": 131,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "4bccca7971d720aa8a20d232aa51d27b4e6e01400946a49d4e0fe45f5e42ba9a",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-282",
+      "theorem-283",
+      "V.S8.supporting-result.P131L006O01",
+      "V.S8.definition.P131L044O01",
+      "V.S8.definition.P131L046O01"
+    ],
+    "coverage_notes": "Theorem 282 conclusion and Theorem 283 statement and initial proof reviewed. The four-term interchange, reindexed sequence, and universally quantified reindexing induction set are separately recorded."
+  },
+  {
+    "pdf_page": 132,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "5ad7e164c46599595781413dc7259bc30c95f088549ab1da785aab4b63e0ccd9",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-283",
+      "V.S8.definition.P132L051O01",
+      "V.S8.definition.P132L053O01",
+      "V.S8.supporting-result.P132L055O01",
+      "V.S8.definition.P132L069O01",
+      "V.S8.definition.P132L076O01",
+      "V.S8.supporting-result.P132L081O01",
+      "V.S8.supporting-result.P132L059O01",
+      "V.S8.supporting-result.P132L005O01",
+      "V.S8.definition.P132L027O01",
+      "V.S8.supporting-result.P132L028O01"
+    ],
+    "coverage_notes": "Theorem 283 cases 1, 2, and 3(a) reviewed. Restriction at a fixed last index, the shifted correspondence at a fixed first index, named image and preimage, and the first two factor maps are recorded with bijectivity and preimage specifications."
+  },
+  {
+    "pdf_page": 133,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "d92d3ec22a5062abd2cb942ea38e7e18611ca580a21f12037d3401fffd63b024",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-283",
+      "V.S8.definition.P133L032O01",
+      "V.S8.definition.P133L076O01",
+      "V.S8.supporting-result.P133L005O01",
+      "V.S8.supporting-result.P133L035O01",
+      "V.S8.supporting-result.P133L037O01",
+      "V.S8.supporting-result.P133L012O01",
+      "V.S8.supporting-result.P133L044O01"
+    ],
+    "coverage_notes": "Theorem 283 cases 3(a)-(c) reviewed. Both composition identities, the fixed-point conditions, the preimage transposition, and the endpoint-fixed map are recorded. The endpoint-fixed bijectivity assertion continues on PDF 134."
+  },
+  {
+    "pdf_page": 134,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "1f9aad28741532ad17c15c2cbad9961e28629c5774f06f473732d5b48d2b9653",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-283",
+      "definition-70",
+      "theorem-284",
+      "V.S8.convention.P134L042O01",
+      "V.S8.supporting-result.P134L066O01",
+      "V.S8.supporting-result.P134L069O01",
+      "V.S8.supporting-result.P134L005O01"
+    ],
+    "coverage_notes": "Theorem 283 conclusion, Definition 70, and the opening hypotheses of Theorem 284 reviewed. The endpoint-fixed map is proved bijective. Signed integer endpoints, shifted index bounds, and agreement of Definitions 69 and 70 are already separately recorded; no additional unnumbered item occurs."
   }
 ]

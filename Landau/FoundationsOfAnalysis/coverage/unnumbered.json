@@ -5177,5 +5177,536 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFoldProofObjects.lean",
     "summary": "For a fixed complex constant, the induction set consists of positive bounds where its finite sum is the constant times the embedded positive integer."
+  },
+  {
+    "id": "V.S8.definition.P130L028O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 130,
+      "printed_page": "116",
+      "line_start": 28
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p130_l028_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SplitFoldInductionSet",
+    "dependencies": [
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.firstSequence",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.lastSequence"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The split-fold induction set, with the first block length fixed (PDF 130, line 28)."
+  },
+  {
+    "id": "V.S8.definition.P130L071O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 130,
+      "printed_page": "116",
+      "line_start": 71
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p130_l071_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.TermwiseFoldInductionSet",
+    "dependencies": [
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The termwise-combination induction set (PDF 130, line 71)."
+  },
+  {
+    "id": "V.S8.definition.P131L046O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 131,
+      "printed_page": "117",
+      "line_start": 46
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p131_l046_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ReindexingInductionSet",
+    "dependencies": [
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The reindexing induction set quantifies over all admissible maps and sequences, exactly as stipulated in PDF 131, lines 46\u201357."
+  },
+  {
+    "id": "V.S8.definition.P132L051O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 132,
+      "printed_page": "118",
+      "line_start": 51
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p132_l051_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.FirstIndexImage",
+    "dependencies": [
+      "V.S8.definition.P126L014O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The named image `a = s(1)` (PDF 132, line 51)."
+  },
+  {
+    "id": "V.S8.definition.P132L053O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 132,
+      "printed_page": "118",
+      "line_start": 53
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p132_l053_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.FirstIndexPreimage",
+    "dependencies": [
+      "V.S8.definition.P126L014O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The uniquely determined inverse image `b` of the first index (PDF 132, lines 53\u201355). Surjectivity supplies it; injectivity makes the choice unique."
+  },
+  {
+    "id": "V.S8.supporting-result.P132L055O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 132,
+      "printed_page": "118",
+      "line_start": 55
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p132_l055_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.FirstIndexPreimageSpecification",
+    "dependencies": [
+      "V.S8.definition.P132L053O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The named preimage is unique (PDF 132, lines 53\u201355)."
+  },
+  {
+    "id": "V.S8.definition.P132L069O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 132,
+      "printed_page": "118",
+      "line_start": 69
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p132_l069_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.PermutationFixingFirstIndex",
+    "dependencies": [
+      "V.S8.definition.P126L014O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "Landau's map `s\u2081`, fixing the first index (PDF 132, lines 67\u201371). The parameter `b` is the inverse image chosen immediately above."
+  },
+  {
+    "id": "V.S8.definition.P132L076O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 132,
+      "printed_page": "118",
+      "line_start": 76
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p132_l076_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SwapFirstIndexWithImage",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "Landau's `s\u2082` interchanges the first index and its image (PDF 132, lines 74\u201380)."
+  },
+  {
+    "id": "V.S8.definition.P133L032O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 133,
+      "printed_page": "119",
+      "line_start": 32
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p133_l032_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SwapFirstIndexWithPreimage",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "Landau's `s\u2083` interchanges the first index and its preimage (PDF 133, lines 30\u201334)."
+  },
+  {
+    "id": "V.S8.definition.P133L076O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 133,
+      "printed_page": "119",
+      "line_start": 76
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p133_l076_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.PermutationFixingBothEndpoints",
+    "dependencies": [
+      "V.S8.definition.P126L014O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "Landau's `s\u2084` fixes both endpoints and retains the interior map (PDF 133, lines 74\u201377)."
+  },
+  {
+    "id": "V.S8.supporting-result.P132L081O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 132,
+      "printed_page": "118",
+      "line_start": 81
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p132_l081_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.FirstIndexFactorMapsAreCorrespondences",
+    "dependencies": [
+      "V.S8.definition.P132L069O01",
+      "V.S8.definition.P132L076O01",
+      "V.S8.supporting-result.P126L047O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.permutationFixingFirst_eq_swap",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex_correspondence"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "Both maps in case 3(a) are correspondences (PDF 132, line 81)."
+  },
+  {
+    "id": "V.S8.supporting-result.P133L005O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 133,
+      "printed_page": "119",
+      "line_start": 5
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p133_l005_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.PermutationFactorsThroughImageSwap",
+    "dependencies": [
+      "V.S8.definition.P132L069O01",
+      "V.S8.definition.P132L076O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The first factorization `s = s\u2082 \u2218 s\u2081` (PDF 133, line 5)."
+  },
+  {
+    "id": "V.S8.supporting-result.P133L035O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 133,
+      "printed_page": "119",
+      "line_start": 35
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p133_l035_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.PreimageSwapIsCorrespondence",
+    "dependencies": [
+      "V.S8.definition.P133L032O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex_correspondence"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The third map is a correspondence (PDF 133, line 35)."
+  },
+  {
+    "id": "V.S8.supporting-result.P133L037O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 133,
+      "printed_page": "119",
+      "line_start": 37
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p133_l037_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.PermutationFactorsThroughPreimageSwap",
+    "dependencies": [
+      "V.S8.definition.P126L041O01",
+      "V.S8.definition.P132L069O01",
+      "V.S8.definition.P133L032O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.permutationFixingFirst_eq_swap",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex_involutive"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The second factorization `s = s\u2081 \u2218 s\u2083` (PDF 133, line 37)."
+  },
+  {
+    "id": "V.S8.supporting-result.P134L005O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 134,
+      "printed_page": "120",
+      "line_start": 5
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p134_l005_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.EndpointFixedMapIsCorrespondence",
+    "dependencies": [
+      "V.S8.definition.P126L041O01",
+      "V.S8.definition.P133L076O01",
+      "V.S8.supporting-result.P126L047O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The endpoint-fixed fourth map is a correspondence (PDF 134, line 5)."
+  },
+  {
+    "id": "V.S8.supporting-result.P133L012O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 133,
+      "printed_page": "119",
+      "line_start": 12
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p133_l012_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.FirstFactorizationFixesRequiredIndices",
+    "dependencies": [
+      "V.S8.definition.P132L069O01",
+      "V.S8.definition.P132L076O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The fixed indices used in the first factorization (PDF 133, line 12)."
+  },
+  {
+    "id": "V.S8.supporting-result.P133L044O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 133,
+      "printed_page": "119",
+      "line_start": 44
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p133_l044_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.PreimageSwapFixesLastIndex",
+    "dependencies": [
+      "V.S8.definition.P133L032O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The preimage transposition fixes the last index in case 3(b) (PDF 133, line 44)."
+  },
+  {
+    "id": "V.S8.supporting-result.P132L059O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 132,
+      "printed_page": "118",
+      "line_start": 59
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p132_l059_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ImageAndPreimageExceedFirstIndex",
+    "dependencies": [
+      "V.S8.definition.P132L051O01",
+      "V.S8.definition.P132L053O01",
+      "V.S8.supporting-result.P132L055O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean",
+    "summary": "The named image and preimage both exceed the first index in case 3 (PDF 132, line 59)."
+  },
+  {
+    "id": "V.S8.supporting-result.P132L005O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 132,
+      "printed_page": "118",
+      "line_start": 5
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p132_l005_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.LastFixedCorrespondenceRestricts",
+    "dependencies": [
+      "V.S8.definition.P126L014O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RestrictedCorrespondences.lean",
+    "summary": "A permutation fixing the last index restricts to the shorter segment (PDF 132, line 5)."
+  },
+  {
+    "id": "V.S8.definition.P132L027O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 132,
+      "printed_page": "118",
+      "line_start": 27
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p132_l027_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ShiftCorrespondencePastFirstIndex",
+    "dependencies": [
+      "V.S8.definition.P126L014O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RestrictedCorrespondences.lean",
+    "summary": "The shifted correspondence `s(1+n)-1` (PDF 132, line 27)."
+  },
+  {
+    "id": "V.S8.supporting-result.P132L028O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 132,
+      "printed_page": "118",
+      "line_start": 28
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p132_l028_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ShiftedFirstFixedMapIsCorrespondence",
+    "dependencies": [
+      "V.S8.definition.P132L027O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.shiftedCorrespondence_positive"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/RestrictedCorrespondences.lean",
+    "summary": "Fixing the first index makes the shifted map a correspondence (PDF 132, lines 27\u201328)."
   }
 ]

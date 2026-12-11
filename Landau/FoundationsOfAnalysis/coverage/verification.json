@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 843,
-  "checked_constants_including_aliases": 1400,
+  "checked_declarations": 867,
+  "checked_constants_including_aliases": 1445,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -4870,6 +4870,186 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p130_l028_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.SplitFoldInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p130_l071_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.TermwiseFoldInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p131_l046_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ReindexingInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p132_l051_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.FirstIndexImage": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p132_l053_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.FirstIndexPreimage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p132_l055_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.FirstIndexPreimageSpecification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p132_l069_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.PermutationFixingFirstIndex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p132_l076_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.SwapFirstIndexWithImage": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p133_l032_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.SwapFirstIndexWithPreimage": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p133_l076_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.PermutationFixingBothEndpoints": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p132_l081_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.FirstIndexFactorMapsAreCorrespondences": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p133_l005_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.PermutationFactorsThroughImageSwap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p133_l035_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.PreimageSwapIsCorrespondence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p133_l037_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.PermutationFactorsThroughPreimageSwap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p134_l005_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.EndpointFixedMapIsCorrespondence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p133_l012_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.FirstFactorizationFixesRequiredIndices": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p133_l044_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.PreimageSwapFixesLastIndex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p132_l059_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ImageAndPreimageExceedFirstIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p132_l005_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.LastFixedCorrespondenceRestricts": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p132_l027_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ShiftCorrespondencePastFirstIndex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p132_l028_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ShiftedFirstFixedMapIsCorrespondence": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -6160,6 +6340,17 @@
     "Landau.FoundationsOfAnalysis.ChapterV.swapIndex_involutive": [
       "propext"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.swapIndex_correspondence": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.permutationFixingFirst_eq_swap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.shiftedCorrespondence_positive": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -6257,6 +6448,7 @@
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean": "d19b7fc5e65a629d738552489a4a2eda47ce99d11d7d52ad202cad218ffd5a3f",
     "Landau/FoundationsOfAnalysis/ChapterV/FinitePermutationProofObjects.lean": "448da0673b2e5a5327469a9c89389c3f460b67f1b64836d3dc7a86efac3a7b0f",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean": "565c741f3b6787b1e2f96f20701a18645006e2443417bf8c7bdf6ba489a9e274",
+    "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexingProofObjects.lean": "2116ebc283520cbfbc1ed05013ceb521ce044bfd24b6cc5dfcd91b7a0518fe09",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean": "c0806c909c76ded9813e2a972381024ff444956b47b0e6d7bc5cbaaea4691dc0",
     "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean": "794cfc02fa691942ecb34a4c925ab02ed31988ca17a507ee072167ee059cf247",
     "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean": "c13ba1b3c0f1965d9e9f923f3ae75af855882c2d32f1243d851f16f824a87cbd",
@@ -6266,7 +6458,8 @@
     "Landau/FoundationsOfAnalysis/ChapterV/Powers.lean": "032aa068943500d28d7870ba799e5e28534703ba531fb36ef25a43f8283674fa",
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean": "085ff251f3ea1c92a2f215fd106f247b11a651bf10a23c5d709bb8db84ebfd96",
+    "Landau/FoundationsOfAnalysis/ChapterV/RestrictedCorrespondences.lean": "3947d7841b225042481170c332a962be16aab689983ef931911f4d699b0f6972",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "d2960526e4ed4933913f066fecfaaed62821565c9c61ae6980b583c2e6176508"
+    "Landau.lean": "0671076b063825a343595dde70cbeaf22a7db8216e24144f529fa3f08ab825c3"
   }
 }
