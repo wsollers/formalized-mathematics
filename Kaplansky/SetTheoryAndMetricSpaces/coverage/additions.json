@@ -4378,5 +4378,95 @@
     },
     "status": "located",
     "lean_file": null
+  },
+  {
+    "id": "5.3.theorem.P113L010O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "5.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 113,
+      "printed_page": "99",
+      "line_start": 10
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "5.3.theorem.P113L034O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "5.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 113,
+      "printed_page": "99",
+      "line_start": 34
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "5.3.theorem.P114L007O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "5.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 114,
+      "printed_page": "100",
+      "line_start": 7
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "5.3.definition.P117L008O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "5.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 117,
+      "printed_page": "103",
+      "line_start": 8
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "5.3.definition.P118L013O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "5.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 118,
+      "printed_page": "104",
+      "line_start": 13
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "5.3.theorem.P118L014O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "5.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 118,
+      "printed_page": "104",
+      "line_start": 14
+    },
+    "status": "located",
+    "lean_file": null
   }
 ]

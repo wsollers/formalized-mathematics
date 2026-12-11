@@ -76,3 +76,6 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section5_2.CardinalDensity
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableClosureCardinality
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_2.BoundedSequences
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_2.ClosedIntersection
+import Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactBasics
+import Kaplansky.SetTheoryAndMetricSpaces.Section5_3.Precompactness
+import Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactClaims

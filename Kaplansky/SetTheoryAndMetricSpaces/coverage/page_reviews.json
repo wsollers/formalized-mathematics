@@ -11,8 +11,8 @@
   "21": "complete",
   "22": "complete",
   "23": "complete",
-  "113": "in-progress",
-  "114": "in-progress",
+  "113": "complete",
+  "114": "complete",
   "121": "in-progress",
   "24": "complete",
   "25": "complete",
@@ -101,5 +101,10 @@
   "109": "complete",
   "110": "complete",
   "111": "complete",
-  "112": "in-progress"
+  "112": "complete",
+  "115": "complete",
+  "116": "complete",
+  "117": "complete",
+  "118": "complete",
+  "119": "complete"
 }

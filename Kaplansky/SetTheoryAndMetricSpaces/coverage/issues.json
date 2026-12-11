@@ -222,5 +222,34 @@
     "review": "PDF images 111–112 inspected.",
     "problem": "Exercise 5 fails for an empty family. Exercise 8 does not follow in ZFC: under failure of CH the discrete complete space of cardinality aleph one is smaller than the continuum. Exercise 10 needs a convention for empty countable subfamilies.",
     "resolution": "Require a nonempty family in Exercise 5; explicitly state the CH-conditioned correction and the counterexample under failure of CH for Exercise 8; include the empty subfamily in Exercise 10. These are statement contracts; verification follows the corresponding proofs."
+  },
+  {
+    "id": "section5-3-domains",
+    "status": "resolved",
+    "affected_items": [
+      "theorem-68",
+      "theorem-69",
+      "theorem-75",
+      "5.3.exercise-4",
+      "5.3.exercise-6",
+      "5.3.exercise-10"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 117,
+        "line_start": 15
+      },
+      {
+        "pdf_page": 118,
+        "line_start": 7
+      },
+      {
+        "pdf_page": 118,
+        "line_start": 26
+      }
+    ],
+    "review": "PDF images 112–119 inspected.",
+    "problem": "Attainment and supremum membership need nonemptiness. The empty cover of the empty space has no Lebesgue number under the printed definition. Exercise 4(b) names the wrong implication. The empty function family on the empty space refutes Exercise 10.",
+    "resolution": "Separate unconditional boundedness from nonempty attainment, add nonempty cover to Theorem 75 and nonempty family to Exercise 10, and retain both implications and the counterexample for the corrected direction in Exercise 4."
   }
 ]

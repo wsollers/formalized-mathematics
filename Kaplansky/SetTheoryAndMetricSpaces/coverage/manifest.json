@@ -9278,11 +9278,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_63",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ClosurePointOutsideRangeIsSubsequenceLimit",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "A point in the closure of the range of an injective sequence but outside its range is the limit of a subsequence.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-64",
@@ -9298,11 +9300,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_64",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.SequentialCompactnessIffLimitPointCompactness",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "Every sequence has a convergent subsequence iff every infinite subset has an accumulation point.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.definition.P113L009",
@@ -9316,13 +9320,15 @@
         "printed_page": "99",
         "line_start": 9
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.definition_P113L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.compact",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.Compact",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "Compactness uses Mathlib CompactSpace, with a bridge to the book sequential criterion.",
+      "mathlib_reference": "CompactSpace",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-65",
@@ -9338,11 +9344,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_65",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ClosedRealIntervalsAreCompact",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "Every closed real interval is compact, including the empty interval.",
+      "mathlib_reference": "isCompact_Icc",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-66",
@@ -9358,11 +9366,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_66",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ClosedSubsetOfCompactSpaceIsCompact",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "Every closed subset of a compact metric space is compact.",
+      "mathlib_reference": "IsClosed.isCompact",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-67",
@@ -9378,11 +9388,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_67",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactMetricSpaceIsComplete",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "Every compact metric space is complete.",
+      "mathlib_reference": "complete_of_compact",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-68",
@@ -9398,38 +9410,17 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_68",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactSpaceHasFiniteAttainedDiameter",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "domain_correction": "Retain finite diameter for all compact spaces; require nonemptiness only for diameter attainment.",
-      "domain_audit": "DOMAIN_AUDIT.md",
-      "domain_issue": "metric-nonempty",
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.3.prose-candidate.P113L044",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 113,
-        "printed_page": "99",
-        "line_start": 44
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.prose_candidate_P113L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "A compact metric space has finite extended diameter; if it is nonempty the diameter is attained.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.prose-candidate.P114L004",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "5.3",
@@ -9439,13 +9430,15 @@
         "printed_page": "100",
         "line_start": 4
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.prose_candidate_P114L004",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.realCompactCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.RealCompactCriterion",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactClaims.lean",
+      "summary": "A subset of the real line is compact iff it is closed and bounded.",
+      "mathlib_reference": "Metric.isCompact_iff_isClosed_bounded",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-69",
@@ -9461,14 +9454,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_69",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ContinuousRealFunctionAttainsBoundsOnCompactSpace",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "domain_correction": "Retain boundedness for all compact domains; require nonemptiness only for minimum and maximum attainment.",
-      "domain_audit": "DOMAIN_AUDIT.md",
-      "domain_issue": "metric-nonempty",
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "A continuous real function on a compact metric space is bounded; if the space is nonempty it attains both extrema.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-70",
@@ -9484,11 +9476,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_70",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactMetricSpaceIsSeparable",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "Every compact metric space is separable.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-71",
@@ -9504,11 +9498,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_71",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactnessIffNestedClosedIntersectionProperty",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "A metric space is compact iff every descending sequence of nonempty closed subsets has nonempty intersection.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-72",
@@ -9524,11 +9520,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_72",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactnessOpenCoverAndFiniteIntersectionEquivalence",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "Compactness, the finite open subcover property and the closed finite-intersection property are equivalent. Finite subfamilies include the empty one.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-73",
@@ -9544,31 +9542,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_73",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ContinuousMapOnCompactSpaceIsUniformlyContinuous",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.3.prose-candidate.P115L031",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 115,
-        "printed_page": "101",
-        "line_start": 31
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.prose_candidate_P115L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "A continuous map from a compact metric space to a metric space is uniformly continuous.",
+      "mathlib_reference": "CompactSpace.uniformContinuous_of_continuous",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-74",
@@ -9584,51 +9564,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_74",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.PrecompactnessCharacterizations",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.3.prose-candidate.P116L038",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 116,
-        "printed_page": "102",
-        "line_start": 38
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.prose_candidate_P116L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.3.prose-candidate.P116L044",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 116,
-        "printed_page": "102",
-        "line_start": 44
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.prose_candidate_P116L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/Precompactness.lean",
+      "summary": "Compact completion, Cauchy subsequences for every sequence, finite epsilon nets, finite covers by sets of diameter less than epsilon, and infinite small-diameter subsets of every infinite subset are equivalent.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.definition.P117L015",
@@ -9642,13 +9584,15 @@
         "printed_page": "103",
         "line_start": 15
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.definition_P117L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.lebesgueNumber",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.LebesgueNumber",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "summary": "A positive real epsilon such that every subset of extended diameter less than epsilon lies in one cover member.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-75",
@@ -9664,31 +9608,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.theorem_75",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactOpenCoverHasLebesgueNumber",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.3.prose-candidate.P117L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 117,
-        "printed_page": "103",
-        "line_start": 27
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.prose_candidate_P117L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactClaims.lean",
+      "summary": "Every nonempty open cover of a compact metric space has a positive Lebesgue number. Nonemptiness of the cover is required for the empty ambient space.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-1",
@@ -9703,12 +9629,14 @@
         "line_start": 41
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ContinuousImageCompact",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A continuous image of a compact metric space is compact.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-2",
@@ -9723,12 +9651,14 @@
         "line_start": 42
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ContinuousCompactMapClosed",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A continuous map from a compact metric space to a metric space is closed.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-3",
@@ -9743,12 +9673,14 @@
         "line_start": 44
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ContinuousCompactBijectionInverse",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A continuous bijection from a compact metric space has continuous inverse.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-4",
@@ -9763,32 +9695,14 @@
         "line_start": 3
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.UniformConvergenceDiagonalCriterion",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.3.prose-candidate.P118L004",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 118,
-        "printed_page": "104",
-        "line_start": 4
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.prose_candidate_P118L004",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "summary": "For continuous real functions on a compact metric space, uniform convergence is equivalent to convergence along every convergent sequence of arguments. Without compactness the reverse implication fails, as witnessed by moving indicators on the discrete naturals; the source incorrectly calls this the only-if direction.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-5",
@@ -9803,12 +9717,14 @@
         "line_start": 9
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ClosedCompactPositiveDistance",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Disjoint closed and compact sets have positive extended set distance, including empty sets.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-6",
@@ -9823,12 +9739,14 @@
         "line_start": 13
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.UpperSemicontinuousAttainsMaximum",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "An upper semicontinuous real function on a compact metric space is bounded above and, if the space is nonempty, attains its maximum.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-7",
@@ -9843,12 +9761,14 @@
         "line_start": 17
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.PointwiseLimitIsometries",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A pointwise limit of self-isometries is an isometry; on a compact space the convergence is uniform.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-8",
@@ -9863,12 +9783,14 @@
         "line_start": 21
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.DiniUniformConvergence",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A decreasing sequence of continuous real functions on a compact space converging pointwise to a continuous function converges uniformly.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-9",
@@ -9883,12 +9805,14 @@
         "line_start": 24
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ClosedIffCompactIntersectionsClosed",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A metric subspace is closed iff its intersection with every compact set is closed.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-10",
@@ -9903,12 +9827,14 @@
         "line_start": 26
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.LocalVanishingProductZero",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A nonempty multiplicatively closed family of real functions on a compact space, containing a function vanishing near each point, contains the zero function. Nonempty family corrects the empty-space counterexample.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-11",
@@ -9923,12 +9849,14 @@
         "line_start": 31
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_11",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ClosedSetSumCriterion",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The sum of two closed real sets need not be closed; it is closed if one of the two is bounded.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-12",
@@ -9943,32 +9871,14 @@
         "line_start": 34
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_12",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ExpandingCompactSelfMapIsometry",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.3.prose-candidate.P118L036",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 118,
-        "printed_page": "104",
-        "line_start": 36
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.prose_candidate_P118L036",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A distance-expanding compact metric self-map is a surjective isometry.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-13",
@@ -9983,12 +9893,14 @@
         "line_start": 42
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_13",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.NonexpandingCompactBijectionIsometry",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A nonexpanding bijective compact metric self-map is an isometry.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-14",
@@ -10003,12 +9915,14 @@
         "line_start": 45
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_14",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ReciprocalCoverNoLebesgueNumber",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The space of positive reciprocal naturals has an open cover with no Lebesgue number.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-15",
@@ -10023,12 +9937,14 @@
         "line_start": 3
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_15",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.UniformContinuityViaLebesgueNumber",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The Lebesgue-number theorem proves uniform continuity of continuous maps from compact metric spaces.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-16",
@@ -10043,12 +9959,14 @@
         "line_start": 8
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_16",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactIffInfiniteCoverRedundant",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A metric space is compact iff every infinite collection of open sets covering it has a proper subcollection still covering it.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.3.exercise-17",
@@ -10063,12 +9981,14 @@
         "line_start": 14
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.exercise_17",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactUnion",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The union of two compact metric subspaces is compact.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.1.prose-candidate.P121L010",
@@ -18135,6 +18055,138 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.AllBallsBase",
       "mathlib_reference": null,
       "proof_origin": "local"
+    },
+    {
+      "id": "5.3.theorem.P113L010O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 113,
+        "printed_page": "99",
+        "line_start": 10
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "CompactSpace is equivalent to every sequence having a convergent subsequence.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.compactSequenceCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactSequenceCriterion",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.3.theorem.P113L034O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 113,
+        "printed_page": "99",
+        "line_start": 34
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactClaims.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every compact metric subspace is closed.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.compactSubsetClosed",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.CompactSubsetClosed",
+      "mathlib_reference": "IsCompact.isClosed",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.3.theorem.P114L007O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 114,
+        "printed_page": "100",
+        "line_start": 7
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactClaims.lean",
+      "source_review": "image-reviewed",
+      "summary": "A nonempty closed bounded-above real set contains its supremum; nonemptiness corrects the source.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.closedContainsSupremum",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.ClosedContainsSupremum",
+      "mathlib_reference": "IsClosed.csSup_mem",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.3.definition.P117L008O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 117,
+        "printed_page": "103",
+        "line_start": 8
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "Total boundedness or precompactness means Mathlib TotallyBounded of the whole space.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.totallyBounded",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.TotallyBoundedSpace",
+      "mathlib_reference": "TotallyBounded",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.3.definition.P118L013O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 118,
+        "printed_page": "104",
+        "line_start": 13
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "Upper semicontinuity uses Mathlib UpperSemicontinuous.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.upperSemicontinuous",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.UpperSemicontinuousFunction",
+      "mathlib_reference": "UpperSemicontinuous",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.3.theorem.P118L014O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 118,
+        "printed_page": "104",
+        "line_start": 14
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/CompactClaims.lean",
+      "source_review": "image-reviewed",
+      "summary": "Upper semicontinuity of a real function is equivalent to closed superlevel sets.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.upperSemicontinuousCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.UpperSemicontinuousCriterion",
+      "mathlib_reference": "upperSemicontinuous_iff_isClosed_preimage",
+      "proof_origin": "mathlib"
     }
   ],
   "excluded_candidates": {
@@ -18236,7 +18288,14 @@
     "5.1.prose-candidate.P104L004": "Proof-local distance equality, covered by the isometry conclusion of Theorem 52.",
     "5.1.prose-candidate.P104L012": "Transition to the immediately following completion definition.",
     "5.1.prose-candidate.P104L046": "Continuation of the uniform-convergence definition, retained at P104L045 and its metric bridge.",
-    "5.2.prose-candidate.P108L044": "Continuation of the open-base definition, retained at P108L043 with the open-union equivalence bridge."
+    "5.2.prose-candidate.P108L044": "Continuation of the open-base definition, retained at P108L043 with the open-union equivalence bridge.",
+    "5.3.prose-candidate.P113L044": "Proof-local subsequence selection in Theorem 68, not an independent assertion.",
+    "5.3.prose-candidate.P115L031": "Proof-local convergent subsequence argument in Theorem 73.",
+    "5.3.prose-candidate.P116L038": "Proof-local subsequence construction in Theorem 74; formulas (19) and (20) are notation for these subsequences.",
+    "5.3.prose-candidate.P116L044": "Continuation of Theorem 74 proof-local diagonal construction.",
+    "5.3.prose-candidate.P117L027": "Proof-local subsequence argument in Theorem 75.",
+    "5.3.prose-candidate.P118L004": "Continuation of Exercise 4(a), retained with both exercise parts.",
+    "5.3.prose-candidate.P118L036": "Hint for Exercise 12, retained as part of that exercise."
   },
   "supporting_declarations": [
     {
@@ -19038,56 +19097,56 @@
       "printed_page": "98",
       "librarian_printed_page": "98",
       "librarian_text_sha256": "c3de439e943227523964e33f51500aa2e3d970579bda61aff5d33ab96e770f6b",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 113,
       "printed_page": "99",
       "librarian_printed_page": "99",
       "librarian_text_sha256": "b31e9c470f9f33a568303fdf21dbe29db8f89ce7ee30061bad761fcc812916e7",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 114,
       "printed_page": "100",
       "librarian_printed_page": "100",
       "librarian_text_sha256": "341a63be17205477b0b4d556d220990fe8736459747d77ba92935f8b96ff33f6",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 115,
       "printed_page": "101",
       "librarian_printed_page": "101",
       "librarian_text_sha256": "c306f8cc944605ea38d59f46ef226cb918e9a3ac081dd619977e52e966ab2567",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 116,
       "printed_page": "102",
       "librarian_printed_page": "102",
       "librarian_text_sha256": "6617f4fb15be7af66051d3d813aaa3523195bb66fcdd78584f755e5637cc024a",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 117,
       "printed_page": "103",
       "librarian_printed_page": "103",
       "librarian_text_sha256": "02986d303a914927a82b4d0c9d5a3273435bd35380ee23f83d46b1addb49bdf5",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 118,
       "printed_page": "104",
       "librarian_printed_page": "104",
       "librarian_text_sha256": "a16b4a4cb74523ffc6b45ae92cd60778a89c9e395d4a537b31b9ab7d8fa1d8dd",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 119,
       "printed_page": "105",
       "librarian_printed_page": "105",
       "librarian_text_sha256": "108e35c2b482c32b62a112b1df2118ba9d22e2d4530b1705d404995019115eb9",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 120,

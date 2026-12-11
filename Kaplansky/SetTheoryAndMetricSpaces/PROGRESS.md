@@ -58,7 +58,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 4.4 | 24 | 24 | 14 | 10 | 0 |
 | 5.1 | 58 | 56 | 31 | 25 | 2 |
 | 5.2 | 30 | 30 | 9 | 21 | 0 |
-| 5.3 | 40 | 0 | 0 | 0 | 40 |
+| 5.3 | 39 | 22 | 11 | 11 | 17 |
 | 6.1 | 9 | 0 | 0 | 0 | 9 |
 | 6.2 | 11 | 0 | 0 | 0 | 11 |
 | 6.3 | 15 | 0 | 0 | 0 | 15 |
@@ -66,7 +66,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **62/79**.
+Numbered theorems verified: **75/79**.
 
 Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 419 source
 declarations, one supporting theorem, and their 420 direct aliases pass the
@@ -161,3 +161,5 @@ Section 5.1 examples were committed as `aa75f15`. Seventeen exercises are now ve
 Section 5.1 exercises were committed as `9c68077`. Section 5.2 is fully audited (30 items), with twenty definitions, bridges, examples and Theorems 58–62 verified. Rational coordinates are explicitly dense in Euclidean space. The audit corrects Exercise 5 by requiring a nonempty family and records the failure-of-CH discrete counterexample to Exercise 8. All ten exercises remain in progress. The build and checker verified 676 source items and one supporting theorem (1354 declarations and aliases).
 
 Section 5.2 core was committed as `dabc618`. All thirty items are now verified, including all ten exercises and both starred arguments: minimal closed families and the cardinal density/base/subcover equivalence. Exercise 8 includes the explicit CH-conditioned result and failure-of-CH complete discrete counterexample. The build and checker verified 686 source items and one supporting theorem (1374 declarations and aliases). No new deferrals. Section 5.3 PDF images 112–119 have now been reviewed.
+
+Section 5.2 was completed in `b3d79f8`. Section 5.3 is fully audited (39 items); all thirteen numbered theorems, four definitions and five bridges/claims are verified. Theorem 74 retains all five equivalent conditions, including the infinite-subset condition. Theorem 75 explicitly requires a nonempty cover to handle empty spaces correctly. The exercise audit records the reversed direction in Exercise 4(b) and the empty-family correction in Exercise 10. Seventeen exercises remain. The build and checker verified 708 source items plus one supporting theorem (1418 declarations and aliases); all recorded Mathlib references in this increment were checked by Lean.

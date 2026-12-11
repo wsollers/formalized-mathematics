@@ -242,3 +242,15 @@ Exercise 5 must require a nonempty family: the empty collection is vacuously clo
 Exercise 8, as printed, is false when CH fails. A discrete space of cardinality aleph one is complete, and if aleph one is strictly less than the continuum its cardinality contradicts the claimed lower bound. The corrected statement explicitly assumes CH; the failure-of-CH counterexample is also retained. No separability assumption is silently added. Theorem 62 itself correctly assumes separability and is unaffected.
 
 Exercise 10 quantifies over all countable subfamilies, including the empty one. Their intersection is the whole ambient space; this convention preserves the equivalence for the empty space without an extra nonemptiness assumption.
+
+## Section 5.3: compactness
+
+PDF images 112–119 were inspected. Empty spaces remain allowed. Theorems 68 and 69 separate unconditional diameter finiteness/boundedness from attainment under nonemptiness. The closed real set containing its supremum and Exercise 6 maximum attainment likewise need nonemptiness.
+
+Theorem 75 needs a nonempty open cover under the printed Lebesgue-number definition: the empty cover covers the empty space, but no cover member contains its empty subset (whose diameter is zero). A nonempty cover handles this while leaving empty spaces allowed.
+
+Exercise 4(b) incorrectly asks for failure of the “only if” direction without compactness. Uniform convergence to a continuous function implies the diagonal limit on any metric space. The converse fails on discrete naturals: the moving singleton indicators converge along every convergent sequence but not uniformly. Both the equivalence and this corrected counterexample are retained.
+
+Exercise 10 needs a nonempty family of functions. On the empty space the empty family satisfies multiplication closure and the local condition vacuously but has no zero function. For nonempty spaces, the local condition already forces the family nonempty.
+
+Theorem 72 includes the empty finite subfamily. Theorem 74(e) quantifies every positive epsilon; its (c)-to-(d) proof needs balls of radius epsilon/3, since epsilon/2 gives only a non-strict diameter bound. Exercise 5 retains extended set distance, so empty sets have infinite distance and satisfy positivity.

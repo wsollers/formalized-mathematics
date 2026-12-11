@@ -1,0 +1,34 @@
+{
+  "section": "5.3",
+  "source_span": {
+    "start": [
+      112,
+      24
+    ],
+    "end": [
+      119,
+      15
+    ]
+  },
+  "review": "complete",
+  "evidence": "PDF images 112–119 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "112:27-113:10": "Introductory context, Theorems 63–64 and compactness alias with sequential bridge.",
+    "113:12-114:24": "Theorems 65–70, compact subsets closed, real compactness criterion and closed-set supremum membership retained.",
+    "114:26-115:35": "Theorems 71–73 retained. Proof arguments are not separate source items.",
+    "115:37-117:10": "All five parts of Theorem 74 and total-boundedness alias retained. Formulas 19–20 and diagonal array are proof-local.",
+    "117:12-37": "Lebesgue number definition and Theorem 75 retained. Algebraic topology reference is motivational only.",
+    "117:41-119:15": "All seventeen exercises, including every subpart and five starred exercises, retained; Exercise 6 definition and superlevel-set bridge added."
+  },
+  "domain_decisions": [
+    "Empty spaces remain permitted. Diameter finiteness and boundedness do not require nonemptiness; attainment does (Theorems 68–69 and Exercise 6).",
+    "The closed bounded-above real set must be nonempty to contain its supremum.",
+    "Theorems 71–72 retain all sequence and family quantifiers; the empty finite family is included.",
+    "In Theorem 74(e), epsilon is universally quantified over positive reals as in (c) and (d). The proof of (c) to (d) needs smaller balls than epsilon/2 to establish strictly smaller diameter; epsilon/3 works.",
+    "Theorem 75 needs a nonempty cover: an empty cover of an empty space cannot contain the empty subset in a member.",
+    "Exercise 4(b) reverses the direction label: uniform convergence implies the diagonal limit on arbitrary metric spaces; the converse requires compactness.",
+    "Exercise 5 uses extended distance and so includes empty sets.",
+    "Exercise 10 requires a nonempty function family; otherwise an empty family on an empty space is a counterexample.",
+    "Exercise 16 concerns a collection of sets, not an index family with duplicates."
+  ]
+}
