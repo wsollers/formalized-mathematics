@@ -86,4 +86,3 @@ abbrev ZeroProductInductionSet := unnumbered_definition_p139_l007_o01
 
 end Section8
 end Landau.FoundationsOfAnalysis.ChapterV
-
