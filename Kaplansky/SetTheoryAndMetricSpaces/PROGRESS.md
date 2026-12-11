@@ -60,7 +60,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 5.2 | 30 | 30 | 9 | 21 | 0 |
 | 5.3 | 39 | 39 | 16 | 23 | 0 |
 | 6.1 | 17 | 17 | 6 | 11 | 0 |
-| 6.2 | 16 | 12 | 4 | 8 | 4 |
+| 6.2 | 16 | 16 | 4 | 12 | 0 |
 | 6.3 | 15 | 0 | 0 | 0 | 15 |
 | A1 | 13 | 0 | 0 | 0 | 13 |
 | A2 | 4 | 0 | 0 | 0 | 4 |
@@ -171,3 +171,5 @@ Section 5.3 was completed in `af1e88a`. Section 6.1 is fully audited (17 items);
 Section 6.1 core was committed as `405c4bb`. All 17 items are now verified, including the four exercises. Compactness is characterized by closedness of every second projection, with the stronger real-line test proved explicitly. The closed-graph converse retains compactness of the codomain and includes the discontinuous reciprocal counterexample. No new deferrals. The build and checker verified 742 source items plus one supporting theorem (1486 declarations and aliases). Section 6.2 PDF images 122–125 have been reviewed.
 
 Section 6.1 was completed in `e37a3a9`. Section 6.2 is fully audited (16 items); its four definitions, Theorem 77 and seven ODE claims are verified. The contraction theorem retains real k<1, including negative constants. The full Picard argument includes completeness, self-mapping, the differential/integral equivalence, the corrected AL estimate, and existence and uniqueness in the rectangle, with endpoint derivatives taken within the interval. Four exercises remain in progress. The build and checker verified 754 source items plus one supporting theorem (1510 declarations and aliases).
+
+Section 6.2 core was committed as `5227d61`. All 16 items are now verified, including all four exercises and both starred exercises. Edelstein's theorem follows from minimizing displacement; uniform convergence of the maps gives convergence of their fixed points using only the limiting map's contraction constant. No new deferrals. The build and checker verified 758 source items plus one supporting theorem (1518 declarations and aliases). Section 6.3 PDF images 125–128 have been reviewed, including the blank final page.
