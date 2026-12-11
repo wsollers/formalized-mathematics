@@ -671,9 +671,11 @@
       "S04.axiom.P020L008",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.mem_sUnion"
   },
   "S04.prose-candidate.P020L024": {
     "kind": "definition",
@@ -683,9 +685,11 @@
       "S04.theorem.P020L015",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.sUnion"
   },
   "S04.theorem.P021L007": {
     "kind": "theorem",
@@ -695,9 +699,11 @@
       "S04.prose-candidate.P020L024",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.ext"
   },
   "S04.theorem.P021L023": {
     "kind": "theorem",
@@ -707,9 +713,11 @@
       "S04.prose-candidate.P020L024",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.sUnion_empty"
   },
   "S04.theorem.P021L026": {
     "kind": "theorem",
@@ -719,9 +727,11 @@
       "S04.prose-candidate.P020L024",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.sUnion_singleton"
   },
   "S04.definition.P021L039": {
     "kind": "definition",
@@ -731,9 +741,11 @@
       "S04.prose-candidate.P020L024",
       "S03.prose-candidate.P017L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.union"
   },
   "S04.prose-candidate.P021L040": {
     "kind": "theorem",
@@ -742,9 +754,11 @@
     "dependencies": [
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.mem_union"
   },
   "S04.theorem.P021L045": {
     "kind": "theorem",
@@ -754,9 +768,11 @@
       "S04.definition.P021L039",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.union_empty"
   },
   "S04.theorem.P021L047": {
     "kind": "theorem",
@@ -765,9 +781,11 @@
     "dependencies": [
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.union_comm"
   },
   "S04.theorem.P021L048": {
     "kind": "theorem",
@@ -776,9 +794,11 @@
     "dependencies": [
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.union_assoc"
   },
   "S04.theorem.P021L049": {
     "kind": "theorem",
@@ -787,9 +807,11 @@
     "dependencies": [
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.union_self"
   },
   "S04.prose-candidate.P021L051": {
     "kind": "theorem",
@@ -799,9 +821,11 @@
       "S04.definition.P021L039",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.union_eq_right"
   },
   "S04.theorem.P022L010": {
     "kind": "theorem",
@@ -812,9 +836,10 @@
       "S03.definition.P018L013",
       "S03.prose-candidate.P017L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "proved_here"
   },
   "S04.prose-candidate.P022L012": {
     "kind": "definition",
@@ -825,9 +850,11 @@
       "S03.definition.P018L013",
       "S04.theorem.P021L048"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.insert, Set.singleton"
   },
   "S04.theorem.P022L019": {
     "kind": "theorem",
@@ -836,9 +863,10 @@
     "dependencies": [
       "S04.prose-candidate.P022L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "proved_here"
   },
   "S04.definition.P022L023": {
     "kind": "definition",
@@ -849,9 +877,12 @@
       "S04.definition.P021L039",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "List.toFinset",
+    "representation_note": "A list coerced through Mathlib List.toFinset supplies a typed set; repeated entries have no effect. Decidable equality is available classically for every type."
   },
   "S04.definition.P022L024": {
     "kind": "definition",
@@ -861,9 +892,11 @@
       "S02.axiom.P014L013",
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inter"
   },
   "S04.prose-candidate.P022L029": {
     "kind": "theorem",
@@ -873,9 +906,11 @@
       "S04.definition.P022L024",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inter_comm"
   },
   "S04.prose-candidate.P022L032": {
     "kind": "theorem",
@@ -884,9 +919,11 @@
     "dependencies": [
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.mem_inter_iff"
   },
   "S04.theorem.P022L038": {
     "kind": "theorem",
@@ -896,9 +933,11 @@
       "S04.definition.P022L024",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inter_empty"
   },
   "S04.theorem.P022L039": {
     "kind": "theorem",
@@ -907,9 +946,11 @@
     "dependencies": [
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inter_comm"
   },
   "S04.theorem.P022L041": {
     "kind": "theorem",
@@ -918,9 +959,11 @@
     "dependencies": [
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inter_assoc"
   },
   "S04.theorem.P022L043": {
     "kind": "theorem",
@@ -929,9 +972,11 @@
     "dependencies": [
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inter_self"
   },
   "S04.prose-candidate.P022L044": {
     "kind": "theorem",
@@ -941,9 +986,11 @@
       "S04.definition.P022L024",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inter_eq_left"
   },
   "S04.definition.P023L009": {
     "kind": "definition",
@@ -953,9 +1000,11 @@
       "S04.definition.P022L024",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Disjoint"
   },
   "S04.definition.P023L011": {
     "kind": "definition",
@@ -964,9 +1013,11 @@
     "dependencies": [
       "S04.definition.P023L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.PairwiseDisjoint"
   },
   "S04.theorem.P023L014": {
     "kind": "theorem",
@@ -976,9 +1027,11 @@
       "S04.definition.P022L024",
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.inter_union_distrib_left"
   },
   "S04.theorem.P023L015": {
     "kind": "theorem",
@@ -988,9 +1041,11 @@
       "S04.definition.P022L024",
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.union_inter_distrib_left"
   },
   "S04.theorem.P023L028": {
     "kind": "theorem",
@@ -1000,9 +1055,11 @@
       "S02.axiom.P014L013",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.sInter_subset_of_mem, Set.mem_sInter"
   },
   "S04.theorem.P023L037": {
     "kind": "theorem",
@@ -1012,9 +1069,10 @@
       "S04.theorem.P023L028",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "proved_here"
   },
   "S04.prose-candidate.P023L040": {
     "kind": "definition",
@@ -1024,9 +1082,11 @@
       "S04.theorem.P023L028",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.sInter"
   },
   "S04.exercise.P024L016": {
     "kind": "exercise",
@@ -1037,9 +1097,10 @@
       "S04.definition.P021L039",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "proved_here"
   },
   "S05.definition.P025L004": {
     "kind": "definition",
@@ -1658,9 +1719,11 @@
     "dependencies": [
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.sUnion, ZFSet.mem_sUnion_of_mem"
   },
   "S05.axiom.P027L030": {
     "kind": "axiom",

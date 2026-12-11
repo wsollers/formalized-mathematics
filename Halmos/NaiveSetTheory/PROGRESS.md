@@ -10,7 +10,7 @@ bridge; all compiler axiom checks pass. The book remains incomplete.
 | 01 | 14 | 14 | 13 | 1 | 0 | 0 |
 | 02 | 13 | 9 | 6 | 3 | 0 | 4 |
 | 03 | 23 | 23 | 15 | 8 | 0 | 0 |
-| 04 | 33 | 0 | 0 | 0 | 0 | 33 |
+| 04 | 33 | 33 | 29 | 4 | 0 | 0 |
 | 05 | 49 | 0 | 0 | 0 | 0 | 49 |
 | 06 | 23 | 0 | 0 | 0 | 0 | 23 |
 | 07 | 38 | 0 | 0 | 0 | 0 | 38 |
@@ -35,4 +35,4 @@ bridge; all compiler axiom checks pass. The book remains incomplete.
 
 Validation: lake build Halmos, Halmos coverage/axiom audit, and checker tests.
 Section 2: nine items verified; four syntax-only entries remain inventoried with
-issues under PROMPT.md section 9. Section 3: all 23 items verified. Next: section 4.
+issues under PROMPT.md section 9. Section 3: all 23 items verified. Section 4: all 33 items verified. Next: section 5.

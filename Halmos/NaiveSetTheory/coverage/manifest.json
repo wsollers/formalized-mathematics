@@ -716,10 +716,12 @@
       "dependencies": [
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every collection has a set containing all members of its members."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Every collection has a set containing all members of its members.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.sUnion, ZFSet.mem_sUnion_of_mem"
     },
     {
       "id": "S04.prose-candidate.P020L024",
@@ -740,10 +742,12 @@
         "S04.theorem.P020L015",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of a collection consists exactly of members of some set in that collection."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The union of a collection consists exactly of members of some set in that collection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.sUnion"
     },
     {
       "id": "S04.prose-candidate.P021L040",
@@ -763,10 +767,12 @@
       "dependencies": [
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Membership in a binary union is equivalent to membership in at least one operand."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Membership in a binary union is equivalent to membership in at least one operand.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.mem_union"
     },
     {
       "id": "S04.prose-candidate.P021L051",
@@ -787,10 +793,12 @@
         "S04.definition.P021L039",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A is included in B exactly when the union of A and B equals B."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "A is included in B exactly when the union of A and B equals B.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.union_eq_right"
     },
     {
       "id": "S04.prose-candidate.P022L012",
@@ -812,10 +820,12 @@
         "S03.definition.P018L013",
         "S04.theorem.P021L048"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The triple of a,b,c is the union of their three singletons, with association immaterial."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The triple of a,b,c is the union of their three singletons, with association immaterial.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.insert, Set.singleton"
     },
     {
       "id": "S04.prose-candidate.P022L029",
@@ -836,10 +846,12 @@
         "S04.definition.P022L024",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Specifying members of B by membership in A gives the same intersection."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Specifying members of B by membership in A gives the same intersection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter_comm"
     },
     {
       "id": "S04.prose-candidate.P022L032",
@@ -859,10 +871,12 @@
       "dependencies": [
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Membership in an intersection means membership in both operands."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Membership in an intersection means membership in both operands.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.mem_inter_iff"
     },
     {
       "id": "S04.prose-candidate.P022L044",
@@ -883,10 +897,12 @@
         "S04.definition.P022L024",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A is included in B exactly when their intersection equals A."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "A is included in B exactly when their intersection equals A.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter_eq_left"
     },
     {
       "id": "S04.prose-candidate.P023L040",
@@ -907,10 +923,12 @@
         "S04.theorem.P023L028",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Intersection of a nonempty collection is its unique set of common members."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Intersection of a nonempty collection is its unique set of common members.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.sInter"
     },
     {
       "id": "S04.exercise.P024L016",
@@ -932,10 +950,11 @@
         "S04.definition.P021L039",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The equality (A intersect B) union C = A intersect (B union C) holds exactly when C is included in A."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The equality (A intersect B) union C = A intersect (B union C) holds exactly when C is included in A.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.prose-candidate.P025L023",
@@ -6867,10 +6886,12 @@
         "S04.axiom.P020L008",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Specification restricts a union bound to exactly those x belonging to some member of the collection."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Specification restricts a union bound to exactly those x belonging to some member of the collection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.mem_sUnion"
     },
     {
       "id": "S04.theorem.P021L007",
@@ -6891,10 +6912,12 @@
         "S04.prose-candidate.P020L024",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union membership condition determines a unique set by extension."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The union membership condition determines a unique set by extension.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.ext"
     },
     {
       "id": "S04.theorem.P021L023",
@@ -6915,10 +6938,12 @@
         "S04.prose-candidate.P020L024",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of the empty collection is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The union of the empty collection is empty.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.sUnion_empty"
     },
     {
       "id": "S04.theorem.P021L026",
@@ -6939,10 +6964,12 @@
         "S04.prose-candidate.P020L024",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of the singleton of A is A."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The union of the singleton of A is A.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.sUnion_singleton"
     },
     {
       "id": "S04.definition.P021L039",
@@ -6963,10 +6990,12 @@
         "S04.prose-candidate.P020L024",
         "S03.prose-candidate.P017L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The binary union of A and B is the union of their unordered pair."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The binary union of A and B is the union of their unordered pair.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.union"
     },
     {
       "id": "S04.theorem.P021L045",
@@ -6987,10 +7016,12 @@
         "S04.definition.P021L039",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Union with the empty set leaves the set unchanged."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Union with the empty set leaves the set unchanged.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.union_empty"
     },
     {
       "id": "S04.theorem.P021L047",
@@ -7010,10 +7041,12 @@
       "dependencies": [
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Binary union is commutative."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Binary union is commutative.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.union_comm"
     },
     {
       "id": "S04.theorem.P021L048",
@@ -7033,10 +7066,12 @@
       "dependencies": [
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Binary union is associative."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Binary union is associative.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.union_assoc"
     },
     {
       "id": "S04.theorem.P021L049",
@@ -7056,10 +7091,12 @@
       "dependencies": [
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of a set with itself is itself."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The union of a set with itself is itself.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.union_self"
     },
     {
       "id": "S04.theorem.P022L010",
@@ -7081,10 +7118,11 @@
         "S03.definition.P018L013",
         "S03.prose-candidate.P017L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of the singletons of a and b is their unordered pair."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The union of the singletons of a and b is their unordered pair.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S04.theorem.P022L019",
@@ -7104,10 +7142,11 @@
       "dependencies": [
         "S04.prose-candidate.P022L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A member of the triple is exactly one of its three specified entries."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "A member of the triple is exactly one of its three specified entries.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S04.definition.P022L023",
@@ -7129,10 +7168,13 @@
         "S04.definition.P021L039",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Extend the triple notation to quadruples and arbitrary finite lists by repeated unions of singletons; repetitions are permitted."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Extend the triple notation to quadruples and arbitrary finite lists by repeated unions of singletons; repetitions are permitted.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "List.toFinset",
+      "representation_note": "A list coerced through Mathlib List.toFinset supplies a typed set; repeated entries have no effect. Decidable equality is available classically for every type."
     },
     {
       "id": "S04.definition.P022L024",
@@ -7153,10 +7195,12 @@
         "S02.axiom.P014L013",
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Intersection of A and B is specification inside A by membership in B."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Intersection of A and B is specification inside A by membership in B.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter"
     },
     {
       "id": "S04.theorem.P022L038",
@@ -7177,10 +7221,12 @@
         "S04.definition.P022L024",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Intersection with the empty set is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Intersection with the empty set is empty.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter_empty"
     },
     {
       "id": "S04.theorem.P022L039",
@@ -7200,10 +7246,12 @@
       "dependencies": [
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Binary intersection is commutative."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Binary intersection is commutative.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter_comm"
     },
     {
       "id": "S04.theorem.P022L041",
@@ -7223,10 +7271,12 @@
       "dependencies": [
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Binary intersection is associative."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Binary intersection is associative.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter_assoc"
     },
     {
       "id": "S04.theorem.P022L043",
@@ -7246,10 +7296,12 @@
       "dependencies": [
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The intersection of a set with itself is itself."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The intersection of a set with itself is itself.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter_self"
     },
     {
       "id": "S04.definition.P023L009",
@@ -7270,10 +7322,12 @@
         "S04.definition.P022L024",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Two sets are disjoint when their intersection is empty."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Two sets are disjoint when their intersection is empty.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Disjoint"
     },
     {
       "id": "S04.definition.P023L011",
@@ -7293,10 +7347,12 @@
       "dependencies": [
         "S04.definition.P023L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A collection is pairwise disjoint when distinct member sets are disjoint."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "A collection is pairwise disjoint when distinct member sets are disjoint.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.PairwiseDisjoint"
     },
     {
       "id": "S04.theorem.P023L014",
@@ -7317,10 +7373,12 @@
         "S04.definition.P022L024",
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Intersection distributes over binary union."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Intersection distributes over binary union.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.inter_union_distrib_left"
     },
     {
       "id": "S04.theorem.P023L015",
@@ -7341,10 +7399,12 @@
         "S04.definition.P022L024",
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Union distributes over binary intersection."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "Union distributes over binary intersection.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.union_inter_distrib_left"
     },
     {
       "id": "S04.theorem.P023L028",
@@ -7365,10 +7425,12 @@
         "S02.axiom.P014L013",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a nonempty collection, specification inside any one member gives exactly the common members of every member set."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "For a nonempty collection, specification inside any one member gives exactly the common members of every member set.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.sInter_subset_of_mem, Set.mem_sInter"
     },
     {
       "id": "S04.theorem.P023L037",
@@ -7389,10 +7451,11 @@
         "S04.theorem.P023L028",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The common-member set does not depend on the chosen member used to bound specification."
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "summary": "The common-member set does not depend on the chosen member used to bound specification.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S05.definition.P025L004",
@@ -21762,6 +21825,42 @@
       "readable_alias": null,
       "purpose": "The source pair of an element with itself equals Mathlib singleton.",
       "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.BinaryUnionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.BinaryUnionBridge",
+      "readable_alias": null,
+      "purpose": "Union of the unordered pair agrees with binary union.",
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TripleBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.TripleBridge",
+      "readable_alias": null,
+      "purpose": "The three singleton unions agree with triple notation.",
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FiniteCollectionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.FiniteCollectionBridge",
+      "readable_alias": null,
+      "purpose": "List-to-finset membership is exactly occurrence in the source finite list.",
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DisjointBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section04.DisjointBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib disjointness agrees with empty intersection.",
+      "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
       "status": "verified",
       "dependencies": []
     }

@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 48,
-  "checked_constants_including_aliases": 94,
+  "checked_declarations": 85,
+  "checked_constants_including_aliases": 164,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -91,6 +91,46 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section03.PairConstructionsCanRepeat": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.axiom_P020L008": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.Unions": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.prose_candidate_P021L051": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.SubsetIffUnionEqualsRight": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L029": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.IntersectionSpecificationSymmetric": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L044": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.SubsetIffIntersectionEqualsLeft": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.exercise_P024L016": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.UnionIntersectionExchangeIffSubset": [
       "propext",
       "Quot.sound"
     ],
@@ -220,6 +260,176 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P021L007": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.UnionIsUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P021L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.UnionOfEmpty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P021L026": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.UnionOfSingleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P021L045": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.UnionEmpty": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P021L047": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.UnionCommutative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P021L048": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.UnionAssociative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P021L049": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.UnionIdempotent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P022L010": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.UnionSingletons": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P022L019": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section04.TripleMembership": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section04.definition_P022L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.FiniteUnorderedCollection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P022L038": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.IntersectionEmpty": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P022L039": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.IntersectionCommutative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P022L041": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.IntersectionAssociative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P022L043": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.IntersectionIdempotent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.definition_P023L009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.Disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.definition_P023L011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.PairwiseDisjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P023L014": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.IntersectionDistributesOverUnion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P023L015": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.UnionDistributesOverIntersection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P023L028": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.NonemptyIntersectionExists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.theorem_P023L037": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.IntersectionIndependentOfChosenMember": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -227,6 +437,25 @@
     ],
     "Halmos.NaiveSetTheory.Section03.SingletonBridge": [
       "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.BinaryUnionBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.TripleBridge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.FiniteCollectionBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section04.DisjointBridge": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
@@ -245,6 +474,16 @@
     "Halmos.NaiveSetTheory.Section03.UnorderedPair": [],
     "Halmos.NaiveSetTheory.Section03.prose_candidate_P018L034": [],
     "Halmos.NaiveSetTheory.Section03.SetBuilder": [],
+    "Halmos.NaiveSetTheory.Section04.prose_candidate_P020L024": [],
+    "Halmos.NaiveSetTheory.Section04.Union": [],
+    "Halmos.NaiveSetTheory.Section04.prose_candidate_P021L040": [],
+    "Halmos.NaiveSetTheory.Section04.BinaryUnionMembership": [],
+    "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L012": [],
+    "Halmos.NaiveSetTheory.Section04.UnorderedTriple": [],
+    "Halmos.NaiveSetTheory.Section04.prose_candidate_P022L032": [],
+    "Halmos.NaiveSetTheory.Section04.BinaryIntersectionMembership": [],
+    "Halmos.NaiveSetTheory.Section04.prose_candidate_P023L040": [],
+    "Halmos.NaiveSetTheory.Section04.NonemptyIntersection": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -268,15 +507,22 @@
     "Halmos.NaiveSetTheory.Section03.theorem_P019L014": [],
     "Halmos.NaiveSetTheory.Section03.EqualityComprehension": [],
     "Halmos.NaiveSetTheory.Section03.definition_P019L022": [],
-    "Halmos.NaiveSetTheory.Section03.DefinableClass": []
+    "Halmos.NaiveSetTheory.Section03.DefinableClass": [],
+    "Halmos.NaiveSetTheory.Section04.theorem_P020L015": [],
+    "Halmos.NaiveSetTheory.Section04.ExactUnionExists": [],
+    "Halmos.NaiveSetTheory.Section04.definition_P021L039": [],
+    "Halmos.NaiveSetTheory.Section04.BinaryUnion": [],
+    "Halmos.NaiveSetTheory.Section04.definition_P022L024": [],
+    "Halmos.NaiveSetTheory.Section04.BinaryIntersection": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
     "Halmos/NaiveSetTheory/Section02/Specification.lean": "d78dd7e487d59bdd7a48cc14a1c43732be0ce82e03c82a2e5bc0664159e45b37",
     "Halmos/NaiveSetTheory/Section03/Pairs.lean": "9041db3d7195f5e8965cac6c398389d81605e7760ba2ac2bf08b68156ff3de27",
-    "Halmos/NaiveSetTheory.lean": "c6582bb5265f583a966f3ea54ba596856e764c0caf2a05e06699c695192b904d",
+    "Halmos/NaiveSetTheory/Section04/Unions.lean": "e1de7b54b23f541c7fb3da6a83896d7e24c694dd7f76939c5ba760ceda24d357",
+    "Halmos/NaiveSetTheory.lean": "55613a6dcea5d02ef049e986094c643e29d32271521b1220305744912a8a78d1",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "0df796ea68db70886d394f10f51f286b3a3e35a6015bfe89fcc4b37ab3717e25"
+  "manifest_sha256": "a591e8f7c7db1487965b3c9fda406a1ffcc3cd1f5650d8477996674650c3e231"
 }

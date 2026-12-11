@@ -16,5 +16,41 @@
     "lean_file": "Halmos/NaiveSetTheory/Section03/Pairs.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.BinaryUnionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section04.BinaryUnionBridge",
+    "readable_alias": null,
+    "purpose": "Union of the unordered pair agrees with binary union.",
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TripleBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section04.TripleBridge",
+    "readable_alias": null,
+    "purpose": "The three singleton unions agree with triple notation.",
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FiniteCollectionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section04.FiniteCollectionBridge",
+    "readable_alias": null,
+    "purpose": "List-to-finset membership is exactly occurrence in the source finite list.",
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DisjointBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section04.DisjointBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib disjointness agrees with empty intersection.",
+    "lean_file": "Halmos/NaiveSetTheory/Section04/Unions.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]
