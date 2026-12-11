@@ -369,5 +369,82 @@
     },
     "issue": "Text extraction drops hats and least-tower subscripts; an unrestricted empty intersection would also be invalid.",
     "resolution": "Image confirms hat(A) as the adjunction set and A in T0 at line 26. The family of towers is a nonempty subset of PowerSet(K), since K is a tower. Use a nonempty intersection for T0, or an intersection explicitly bounded by K for arbitrary tower collections."
+  },
+  {
+    "id": "continuation-strict-versus-reflexive",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 75,
+      "printed_page": "67",
+      "line_start": 33
+    },
+    "issue": "Continuation is defined using a strict principal initial segment, but later used to partially order the collection of partial well orders.",
+    "resolution": "Retain strict continuation as defined; use equality or continuation as the reflexive partial order for Zorn. Chain members carry their orders, and union is taken on both carriers and order graphs."
+  },
+  {
+    "id": "continuation-union-extension-and-minimum",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 76,
+      "printed_page": "68",
+      "line_start": 12
+    },
+    "issue": "The union theorem omits explicit agreement for a member equal to the union, and its proof calls the chosen point the first element of U rather than of the subset being tested.",
+    "resolution": "Require the union order to extend every member order, even one on the whole union carrier; otherwise a one-member chain would make the stated continuation condition vacuous and uniqueness false. For nonempty E included in U, the least point of E intersect one chain member is least in E, not necessarily in U. Order-preserving inclusion alone is insufficient: increasing finite sets with reverse natural order have non-well-ordered union reverse Omega."
+  },
+  {
+    "id": "partial-well-order-representation",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 77,
+      "printed_page": "69",
+      "line_start": 13
+    },
+    "issue": "The source moves between structured well orders and relation encodings, writing the empty relation and singleton diagonal as elements of W.",
+    "resolution": "Represent W by well-order relations included in X times X, recovering each carrier by its domain. Relate this to the earlier ordered-pair representation via PartialOrderRecoversCarrier. This keeps W bounded by PowerSet(X times X) without treating the same subset with different orders as one structure."
+  },
+  {
+    "id": "transfinite-recursion-exactly-one-induction",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 79,
+      "printed_page": "71",
+      "line_start": 19
+    },
+    "issue": "The proof changes at most one predecessor value into a unique predecessor value without establishing existence.",
+    "resolution": "Use transfinite induction on exactly one value. Unique predecessor values define the graph t by specification inside s(a) times X. Closedness yields (a,f(t)); deleting any additional pair preserves closedness, because any predecessor sequence at a agrees with t by the induction hypothesis. This establishes totality and single-valuedness together, without Choice or a circular appeal to global recursion uniqueness."
+  },
+  {
+    "id": "similarity-reflects-order",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 79,
+      "printed_page": "71",
+      "line_start": 35
+    },
+    "issue": "The informal phrase order-preserving bijection can omit reflection on arbitrary posets, and the similarity glyph is flattened to the same symbol as equinumerosity.",
+    "resolution": "Use the explicit iff in lines 39-40. The strict-order characterization likewise requires a<b iff f(a)<f(b). Identity from a two-point antichain to a two-point chain is a monotone bijection but not a similarity. Keep distinct semantic predicates and alias names for similarity and equinumerosity."
+  },
+  {
+    "id": "comparison-recursion-surjectivity",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 81,
+      "printed_page": "73",
+      "line_start": 25
+    },
+    "issue": "Mapping each strict segment onto the segment at its image does not by itself assert that the full range is all of Y. The construction also needs a fallback value for arbitrary input sequences.",
+    "resolution": "Assume nonempty X,Y and neither similar to an initial segment of the other, as the source does. A failure to find a strict upper bound at stage a would make Y similar to s(a); a proper downward-closed final range would make X similar to an initial segment of Y. Both contradict the assumptions. Record segment matching and final surjectivity separately; handle empty carriers before the recursive construction."
+  },
+  {
+    "id": "partial-order-local-well-order-test",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 77,
+      "printed_page": "69",
+      "line_start": 28
+    },
+    "issue": "The exercise asks whether well-ordered strict predecessor sets characterize well ordering for partial orders.",
+    "resolution": "Totality is essential. A two-element antichain has empty, well-ordered strict segments, but the pair itself has no least element. Record this negative answer and retain the valid forward implication."
   }
 ]

@@ -1,4 +1,4 @@
-# Domain audit: sections 6-16
+# Domain audit: sections 6-18
 
 These are reviewed statement specifications and counterexamples, not completed
 Lean proofs. Authoritative source: SRC-000486; all pages below were checked
@@ -190,3 +190,65 @@ cannot mean surjective here. For X={x} and K=PowerSet(X), both empty and {x}
 belong to T0 and are comparable, while g sends both to {x}. Empty has no
 preimage. Only preservation is required to show the comparable members form
 a tower, which makes T0 a chain and its union a fixed point of g.
+
+## Continuation and well ordering (printed 66-69, PDF 74-77)
+
+Continuation makes the smaller well order a strict principal initial segment
+of the larger. Use equality or continuation for the reflexive partial order
+required by Zorn. Partial well orders on subsets of X can be encoded as order
+relations inside PowerSet(X times X); recovering the carrier from the domain
+connects this encoding to the earlier structured-pair definition.
+
+A union of a continuation chain inherits every member order. That agreement is
+required even if one member already has the whole union carrier: the condition
+about continuation of smaller members alone would then fail to determine a
+unique order. In proving well ordering, the least point of E intersect a chain
+member is least in E, not necessarily in the full union U as the text says.
+
+Ordinary order-preserving inclusion is insufficient. Increasing finite natural
+initial segments, each ordered by reverse magnitude, are well ordered, but
+their union is reverse Omega, which has no least element. The continuation
+condition excludes these inclusions.
+
+The local criterion using well-ordered strict initial segments requires a total
+order. A two-element antichain has empty, well-ordered strict segments, but is
+not well ordered. A well ordering supplied by the well-ordering theorem also
+need not extend a given partial order; the order-extension exercise is a
+separate assertion.
+
+## Transfinite recursion (printed 70-71, PDF 78-79)
+
+Sequences of type a are functions on the strict segment s(a) of the specified
+well order W. The sequence-function domain is bounded by PowerSet(W times X).
+This avoids an unrestricted collection of functions or an implicit use of the
+later substitution axiom. Empty W gives the empty solution. If W is nonempty,
+existence of a sequence function into X already forces X to be nonempty,
+because the empty predecessor sequence at the least element is in its domain.
+
+The source's induction shifts from at most one value to a unique value without
+justifying existence. The registered repair proves exactly one value at each
+stage. Unique predecessor values form a graph t by specification; f-closedness
+supplies (a,f(t)). Removing any extra pair preserves closedness: at index a,
+all predecessor sequences in the remaining relation agree with t by the
+induction hypothesis; at other indices the removed pair is irrelevant. This
+proves totality and single-valuedness together, with no arbitrary selections
+and no circular use of the theorem's global uniqueness assertion.
+
+## Similarity and comparison (printed 71-73, PDF 79-81)
+
+Similarity requires a bijection with a<=b iff f(a)<=f(b). The strict-order
+exercise also requires both directions. The identity from a two-point antichain
+to a two-point chain is a monotone bijection, but not a similarity. Similarity
+and equinumerosity remain distinct predicates despite their flattened text-layer
+symbols. A similarity into a subset means an isomorphism onto its range; it
+need not be onto the entire ambient set.
+
+The comparison construction uses nonempty X,Y and assumes neither is similar
+to a principal initial segment of the other. Its sequence rule uses the least
+strict upper bound when possible and otherwise the least point of Y. During
+the constructed recursion, failure to find a strict upper bound would identify
+Y with a strict segment of X. At the end, a proper downward-closed range would
+identify X with a strict segment of Y. These contradictions supply the omitted
+existence and surjectivity steps. Empty carriers are handled before this
+construction. The alternative proof by matching initial segments is recorded
+separately and does not depend on transfinite recursion.

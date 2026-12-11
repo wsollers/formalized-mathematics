@@ -6187,5 +6187,862 @@
     "status": "inventoried",
     "source_review": "image-reviewed",
     "original_subpart": "iii"
+  },
+  "S17.prose-candidate.P074L006": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.WellOrderedSet",
+    "summary": "A poset is well ordered iff every nonempty subset has a least element under the restricted order; the empty poset is allowed.",
+    "dependencies": [
+      "S14.definition.P063L018",
+      "S14.prose-candidate.P064L033"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P074L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.WellOrderIsTotal",
+    "summary": "Every well ordered set is totally ordered, by applying the least-element property to each pair.",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S14.prose-candidate.P062L021",
+      "S03.prose-candidate.P017L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P074L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.NaturalOrdinalWellOrdered",
+    "summary": "Each natural number n, with inherited magnitude order on its members, is well ordered.",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S12.prose-candidate.P057L025",
+      "S14.theorem.P063L007"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P074L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.OmegaWellOrdered",
+    "summary": "Omega with its usual order is well ordered.",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S13.exercise.P060L022O02",
+      "S14.theorem.P063L007"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P074L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.DyadicPairOrderHasNoLeast",
+    "summary": "In the dyadic-pair order, (a,b+1) is strictly below (a,b); hence the carrier has no least element and is not well ordered.",
+    "dependencies": [
+      "S14.prose-candidate.P065L037",
+      "S14.theorem.P065L034",
+      "S13.prose-candidate.P059L013",
+      "S13.prose-candidate.P058L008",
+      "S14.prose-candidate.P064L033",
+      "S17.prose-candidate.P074L006"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.definition.P074L019": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.DyadicUpperRay",
+    "summary": "E is the subset of dyadic pairs at or above (1,1).",
+    "dependencies": [
+      "S14.prose-candidate.P065L037",
+      "S02.axiom.P014L013",
+      "S08.definition.P040L044"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P074L020": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.DyadicUpperRayLeast",
+    "summary": "The dyadic upper ray E has least element (1,1).",
+    "dependencies": [
+      "S17.definition.P074L019",
+      "S14.prose-candidate.P064L033",
+      "S14.theorem.P065L034"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P074L023": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.DyadicUpperRayNotWellOrdered",
+    "summary": "E minus {(1,1)} is nonempty with no least element, so E is not well ordered despite having a least element.",
+    "dependencies": [
+      "S17.definition.P074L019",
+      "S17.prose-candidate.P074L006",
+      "S14.prose-candidate.P065L037",
+      "S13.prose-candidate.P059L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P074L024": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.LexicographicNaturalPairsWellOrdered",
+    "summary": "Omega times Omega with lexicographic order is well ordered; take least first coordinate then least second coordinate among that fiber.",
+    "dependencies": [
+      "S14.prose-candidate.P066L007",
+      "S14.theorem.P066L010",
+      "S17.theorem.P074L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P074L029": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.TransfiniteInduction",
+    "summary": "If S is a subset of well ordered X and s(x) included in S implies x in S for every x in X, then S=X. Includes empty X.",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S14.definition.P064L020",
+      "S05.definition.P025L004",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P075L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.NaturalAndTransfiniteInductionAgree",
+    "summary": "On Omega the predecessor-set form of transfinite induction and zero/successor induction imply one another. This is a relation between induction premises, not their general equivalence on arbitrary well orders.",
+    "dependencies": [
+      "S17.theorem.P074L029",
+      "S12.theorem.P054L024",
+      "S17.theorem.P074L014",
+      "S12.theorem.P055L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P075L019": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.OmegaWithTopOrder",
+    "summary": "On Omega+ = Omega union {Omega}, keep the usual order of naturals and put every natural strictly below Omega.",
+    "dependencies": [
+      "S11.definition.P052L034O02",
+      "S11.prose-candidate.P051L042",
+      "S14.theorem.P063L007",
+      "S14.definition.P062L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P075L021": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.OmegaWithTopWellOrdered",
+    "summary": "Omega with an adjoined top Omega is well ordered.",
+    "dependencies": [
+      "S17.prose-candidate.P075L019",
+      "S17.theorem.P074L014",
+      "S17.prose-candidate.P074L006"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P075L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.SuccessorInductionInsufficientAtLimit",
+    "summary": "Omega is a proper subset of Omega+, contains zero, and is closed under natural successor; this does not force inclusion of the top Omega. Thus the successor-only analogue fails on this well order.",
+    "dependencies": [
+      "S17.theorem.P075L021",
+      "S12.theorem.P054L011",
+      "S12.theorem.P054L018",
+      "S12.theorem.P055L023"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P075L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.LeastElementHasEmptyInitialSegment",
+    "summary": "The strict initial segment of a least element is empty. The transfinite induction premise therefore forces the base element automatically.",
+    "dependencies": [
+      "S14.prose-candidate.P064L033",
+      "S14.definition.P064L020",
+      "S17.theorem.P074L029"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.definition.P075L033": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.Continuation",
+    "summary": "Well ordered A continues well ordered B iff B is a proper principal strict initial segment of A with its inherited order. Equality is not strict continuation.",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S14.definition.P064L020"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P075L035": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.InitialSegmentsContinueEarlierSegments",
+    "summary": "For b<a in well ordered X, s(a) continues s(b), and X continues both segments.",
+    "dependencies": [
+      "S17.definition.P075L033",
+      "S14.definition.P064L020",
+      "S17.theorem.P074L009"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P075L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.InitialSegmentsFormContinuationChain",
+    "summary": "Any collection of strict initial segments of a well order is linearly ordered by equality or continuation.",
+    "dependencies": [
+      "S17.definition.P075L033",
+      "S17.theorem.P074L009",
+      "S14.definition.P064L020"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P076L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.UnionOfContinuationChain",
+    "summary": "A set-indexed chain of well ordered structures under equality or continuation has a well ordering on the union of carriers, obtained by union of order relations. It extends every member order and continues every member whose carrier is smaller; include the empty chain.",
+    "dependencies": [
+      "S17.definition.P075L033",
+      "S04.prose-candidate.P020L024",
+      "S17.prose-candidate.P074L006",
+      "S17.theorem.P074L009"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P076L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.ContinuationUnionOrderUnique",
+    "summary": "The union order is the unique order extending every member order of the continuation chain. Include agreement with a member whose carrier equals the union; the distinct-from-union proviso alone would be insufficient for uniqueness.",
+    "dependencies": [
+      "S17.theorem.P076L011",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P076L018": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.OrderPreservingUnionNeedNotWellOrder",
+    "summary": "A chain merely under order-preserving inclusion can have a union that is not well ordered. Witness finite natural initial segments with reverse magnitude order, whose union is reverse Omega.",
+    "dependencies": [
+      "S17.theorem.P074L014",
+      "S14.theorem.P064L039",
+      "S17.theorem.P074L012",
+      "S17.prose-candidate.P074L006"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P076L033": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.ContinuationUnionSubsetLeast",
+    "summary": "For nonempty E in the union U of a continuation chain, a least point of E intersect a member that meets E is least in E. The source says first element of U, which must be corrected to first element of E.",
+    "dependencies": [
+      "S17.theorem.P076L011",
+      "S17.prose-candidate.P074L006",
+      "S14.prose-candidate.P064L033"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.exercise.P076L034": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.CofinalSubset",
+    "summary": "A subset A of poset X is cofinal iff for every x in X some a in A satisfies x<=a.",
+    "dependencies": [
+      "S14.definition.P063L018",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P076L036": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.TotalOrderHasCofinalWellOrderedSubset",
+    "summary": "Every totally ordered set has a cofinal subset well ordered by the inherited order; this is not an arbitrary new well ordering of that subset. Empty X has empty witness. Prove using choice/Zorn.",
+    "dependencies": [
+      "S17.exercise.P076L034",
+      "S17.prose-candidate.P074L006",
+      "S14.prose-candidate.P062L021",
+      "S16.theorem.P070L009",
+      "S17.theorem.P076L011"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.definition.P077L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.WellOrdersOnSubsets",
+    "summary": "For fixed X, the partial well orders form a set: use relations R included in X times X that well order their recovered domain, equivalently pairs of a subset and its well order. Bound the relation encoding by PowerSet(X times X).",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S14.prose-candidate.P063L021",
+      "S05.prose-candidate.P027L042",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P077L015": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.ContinuationReflexiveClosureOrdersPartialWellOrders",
+    "summary": "Equality or continuation is a partial order on the well orders of subsets of fixed X; strict continuation alone is not reflexive.",
+    "dependencies": [
+      "S17.definition.P077L013",
+      "S17.definition.P075L033",
+      "S14.definition.P062L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P077L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.PartialWellOrdersContainEmpty",
+    "summary": "The empty relation, representing the empty well ordered carrier, belongs to the collection of partial well orders of X. For x in X, {(x,x)} is a singleton-carrier example.",
+    "dependencies": [
+      "S17.definition.P077L013",
+      "S03.prose-candidate.P016L018",
+      "S03.definition.P018L013",
+      "S06.definition.P031L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P077L020": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.PartialWellOrderChainsHaveBounds",
+    "summary": "Every chain of partial well orders under equality or continuation has an upper bound given by the union of its order relations, including the empty chain.",
+    "dependencies": [
+      "S17.theorem.P077L015",
+      "S17.theorem.P076L011",
+      "S14.definition.P065L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.exercise.P077L024": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.AppendTopToWellOrder",
+    "summary": "For a well order R on M and x outside M, define the order on M union {x} by R union (M times {x}) union {(x,x)}. Prove this is a well ordering continuing M.",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S17.definition.P075L033",
+      "S04.definition.P021L039",
+      "S06.prose-candidate.P032L012",
+      "S03.definition.P018L013",
+      "S06.definition.P031L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P077L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.MaximalPartialWellOrderCoversCarrier",
+    "summary": "A maximal partial well order of X has domain X: otherwise append an outside point as a new greatest element.",
+    "dependencies": [
+      "S17.definition.P077L013",
+      "S14.definition.P065L010",
+      "S17.exercise.P077L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.theorem.P076L041": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.WellOrdering",
+    "summary": "Every set X admits a well ordering with domain X, including empty X; no compatibility with an existing order or other structure is promised.",
+    "dependencies": [
+      "S16.theorem.P070L009",
+      "S17.theorem.P077L015",
+      "S17.prose-candidate.P077L020",
+      "S17.theorem.P077L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.exercise.P077L026": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.TotalWellOrderIffSegmentsWellOrdered",
+    "summary": "A totally ordered set is well ordered iff each strict principal initial segment is well ordered by its inherited order.",
+    "dependencies": [
+      "S14.prose-candidate.P062L021",
+      "S17.prose-candidate.P074L006",
+      "S14.definition.P064L020"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P077L028": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.PartialSegmentCriterionCounterexample",
+    "summary": "The preceding criterion fails for arbitrary posets: a two-element antichain has empty, hence well ordered, strict segments but is not well ordered. The forward implication remains valid.",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S14.definition.P064L020",
+      "S07.definition.P035L015",
+      "S08.definition.P040L046"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.exercise.P077L028O02": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.WellOrderingIffChoice",
+    "summary": "Over the source base excluding Choice, the well-ordering principle implies choice by selecting least elements, and is equivalent to Choice and Zorn via the preceding derivations.",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S15.prose-candidate.P068L018",
+      "S14.prose-candidate.P064L033",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P077L029": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section17.PartialOrderExtendsToTotal",
+    "summary": "For every partial order R on X, there is a total order S on the same X with R included in S. Prove the extension principle using the available choice/Zorn framework, not by claiming an arbitrary well order extends R.",
+    "dependencies": [
+      "S14.definition.P062L014",
+      "S14.prose-candidate.P062L021",
+      "S16.theorem.P070L009",
+      "S05.prose-candidate.P027L042",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.definition.P078L011": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.SequenceOfOrderTypePoint",
+    "summary": "For a in well ordered W, a sequence of type a in X is a function from the strict initial segment s(a) into X. Ambient W and its order remain parameters.",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S14.definition.P064L020",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P078L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.NaturalTypedSequencesRecoverSequences",
+    "summary": "For W=Omega+ with its usual extended order, sequences of type a are finite sequences if a is natural and Omega-indexed sequences if a=Omega.",
+    "dependencies": [
+      "S18.definition.P078L011",
+      "S17.theorem.P075L021",
+      "S11.definition.P053L015"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.notation.P078L017": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.PredecessorRestrictionNotation",
+    "summary": "For U:W to X and a in W, U superscript a denotes restriction to s(a); distinguish it from exponentiation.",
+    "dependencies": [
+      "S18.definition.P078L011",
+      "S08.definition.P039L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.definition.P078L018": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.SequenceFunction",
+    "summary": "A sequence function of type W in X is a function on all sequences in X with domain s(a) for some a in W, taking values in X. Its domain is a subset of PowerSet(W times X), so this is a set-bounded definition.",
+    "dependencies": [
+      "S18.definition.P078L011",
+      "S05.prose-candidate.P027L042",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P079L007": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.TransfiniteRecursionUnique",
+    "summary": "Two functions U,V from well ordered W to X obeying U(a)=f(U restricted to s(a)) and the same equation for V are equal, by transfinite induction.",
+    "dependencies": [
+      "S18.definition.P078L018",
+      "S18.notation.P078L017",
+      "S17.theorem.P074L029",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.definition.P079L010": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.SequenceRuleClosedRelation",
+    "summary": "For sequence function f, A included in W times X is f-closed iff for every a in W and sequence t of type a whose graph is included in A, the pair (a,f(t)) belongs to A.",
+    "dependencies": [
+      "S18.definition.P078L018",
+      "S18.definition.P078L011",
+      "S06.prose-candidate.P032L012",
+      "S08.notation.P038L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.definition.P079L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.LeastSequenceRuleClosedRelation",
+    "summary": "Intersect all f-closed subsets of W times X; the family is a nonempty subset of PowerSet(W times X), since the whole product is f-closed.",
+    "dependencies": [
+      "S18.definition.P079L010",
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013",
+      "S04.prose-candidate.P023L040"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.LeastSequenceRuleRelationClosed",
+    "summary": "The intersection U is f-closed and included in every f-closed relation.",
+    "dependencies": [
+      "S18.definition.P079L013",
+      "S18.definition.P079L010",
+      "S04.prose-candidate.P023L040"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.LeastSequenceRuleRelationUniqueValues",
+    "summary": "By transfinite induction, for every a in W there exists exactly one x in X with (a,x) in U. Assuming unique values below a forms the predecessor graph t by specification; closure gives (a,f(t)), and deletion excludes any extra pair. This strengthens the source's at-most-one induction statement and avoids choice.",
+    "dependencies": [
+      "S18.prose-candidate.P079L014",
+      "S17.theorem.P074L029",
+      "S18.definition.P078L011",
+      "S02.axiom.P014L013",
+      "S05.definition.P025L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P078L023": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.TransfiniteRecursion",
+    "summary": "For well ordered W and a sequence function f of type W in X, there is a unique U:W to X with U(a)=f(U restricted to s(a)) for all a in W. No nonempty W or X assumption is added: W empty gives the empty function; if W is nonempty existence of f forces X nonempty.",
+    "dependencies": [
+      "S18.theorem.P079L007",
+      "S18.prose-candidate.P079L019",
+      "S18.prose-candidate.P079L014",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L031": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.DefinitionByTransfiniteInduction",
+    "summary": "Application of the transfinite recursion theorem is called definition by transfinite induction.",
+    "dependencies": [
+      "S18.theorem.P078L023"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L035": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.SimilarPosets",
+    "summary": "Posets X,Y are similar iff there is a bijection f:X to Y with a<=b iff f(a)<=f(b). Preserve and reflect order, not just monotonicity. Source similarity symbol is distinct from equinumerosity.",
+    "dependencies": [
+      "S14.definition.P063L018",
+      "S08.definition.P040L032",
+      "S08.prose-candidate.P039L012",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L041": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.Similarity",
+    "summary": "A similarity is a bijection between the given posets preserving and reflecting their weak orders.",
+    "dependencies": [
+      "S18.prose-candidate.P079L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.exercise.P079L046": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.SimilarityPreservesStrictOrder",
+    "summary": "A similarity preserves and reflects strict order. The exercise heading is extracted after the body, which continues on the next page.",
+    "dependencies": [
+      "S18.prose-candidate.P079L041",
+      "S14.prose-candidate.P063L033"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "source_locator_note": "Heading extracted at PDF 79 line 46 after body lines 43-44; second assertion continues on PDF 80 lines 7-8."
+  },
+  "S18.prose-candidate.P080L008": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.StrictOrderCharacterizesSimilarity",
+    "summary": "A bijection between posets is a similarity iff a<b is equivalent to f(a)<f(b) for all a,b. One-direction strict monotonicity alone is insufficient in general posets.",
+    "dependencies": [
+      "S18.prose-candidate.P079L041",
+      "S14.prose-candidate.P063L033",
+      "S08.definition.P040L032",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P080L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.IdentityIsSimilarity",
+    "summary": "The identity on any poset is a similarity onto itself.",
+    "dependencies": [
+      "S18.prose-candidate.P079L041",
+      "S08.prose-candidate.P039L034"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P080L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.InverseIsSimilarity",
+    "summary": "The inverse function of a similarity is a similarity in the reverse direction.",
+    "dependencies": [
+      "S18.prose-candidate.P079L041",
+      "S10.definition.P046L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.CompositeIsSimilarity",
+    "summary": "The composite of compatible similarities is a similarity.",
+    "dependencies": [
+      "S18.prose-candidate.P079L041",
+      "S10.definition.P048L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P080L017": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.BoundedPosetSimilarityEquivalence",
+    "summary": "For fixed E, similarity is an equivalence relation on the set of posets whose carriers are subsets of E. Bound orders by PowerSet(E times E), or use the equivalent paired representation.",
+    "dependencies": [
+      "S18.prose-candidate.P079L035",
+      "S18.theorem.P080L009",
+      "S18.theorem.P080L012",
+      "S18.prose-candidate.P080L014",
+      "S07.definition.P036L007",
+      "S05.prose-candidate.P027L042",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P080L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.BoundedWellOrderSimilarityEquivalence",
+    "summary": "Similarity restricted to well orders with carriers included in E is an equivalence relation.",
+    "dependencies": [
+      "S18.theorem.P080L017",
+      "S17.prose-candidate.P074L006",
+      "S07.definition.P036L007"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L023": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.EvenNatural",
+    "summary": "A natural m is even iff m=2*n for some natural n.",
+    "dependencies": [
+      "S11.prose-candidate.P052L041",
+      "S13.prose-candidate.P058L048",
+      "S08.definition.P040L046"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P080L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.DoublingSimilarityToEvens",
+    "summary": "The map n -> 2*n is a similarity from Omega onto its even naturals with inherited order, a proper subset of Omega. Thus similarity with a proper subset is possible despite the later prohibition for principal initial segments.",
+    "dependencies": [
+      "S18.prose-candidate.P080L023",
+      "S18.prose-candidate.P079L041",
+      "S17.theorem.P074L014",
+      "S13.prose-candidate.P060L022",
+      "S13.theorem.P059L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P080L027": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.WellOrderSelfEmbeddingInflationary",
+    "summary": "An order embedding of well ordered X into X, meaning a similarity onto its range with restricted order, satisfies a<=f(a) for each a in X; surjectivity onto X is not assumed.",
+    "dependencies": [
+      "S17.prose-candidate.P074L006",
+      "S18.prose-candidate.P079L041",
+      "S18.exercise.P079L046",
+      "S14.prose-candidate.P064L033"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P080L035": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.WellOrderSimilarityUnique",
+    "summary": "Between two well ordered sets there is at most one similarity onto the other.",
+    "dependencies": [
+      "S18.theorem.P080L027",
+      "S18.theorem.P080L012",
+      "S18.prose-candidate.P080L014",
+      "S14.prose-candidate.P062L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P081L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.WellOrderNotSimilarToInitialSegment",
+    "summary": "A well ordered X is not similar to any of its strict principal initial segments s(a). This does not forbid similarity to an arbitrary proper subset.",
+    "dependencies": [
+      "S18.theorem.P080L027",
+      "S14.definition.P064L020",
+      "S18.prose-candidate.P079L041"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.definition.P081L020": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.ComparisonSequenceRule",
+    "summary": "For well ordered X and nonempty well ordered Y, send each sequence t of type a in Y to the least strict upper bound of its range, if one exists, and otherwise to the least point of Y. Strict upper bound means above every range element.",
+    "dependencies": [
+      "S18.definition.P078L018",
+      "S17.prose-candidate.P074L006",
+      "S14.prose-candidate.P063L033",
+      "S14.prose-candidate.P064L033",
+      "S08.definition.P039L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P081L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.ComparisonRecursionMatchesSegments",
+    "summary": "Assuming nonempty well orders X,Y and neither similar to an initial segment of the other, the recursion for the comparison rule maps s(a) by similarity onto s(U(a)) for every a in X. The fallback case would imply Y is similar to s(a), contradicting the hypothesis.",
+    "dependencies": [
+      "S18.definition.P081L020",
+      "S18.theorem.P078L023",
+      "S17.theorem.P074L029",
+      "S18.theorem.P081L009",
+      "S18.prose-candidate.P079L041"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P081L026": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.ComparisonRecursionOnto",
+    "summary": "Under those comparison hypotheses, U is a similarity onto Y. Its range is an initial subset; a missing least point would make X similar to a strict initial segment of Y, a contradiction. This supplies the source's implicit surjectivity step.",
+    "dependencies": [
+      "S18.theorem.P081L025",
+      "S17.prose-candidate.P074L006",
+      "S18.prose-candidate.P079L041"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.theorem.P081L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.WellOrderComparability",
+    "summary": "For well ordered X,Y, either they are similar or one is similar to a strict principal initial segment of the other. Handle empty carriers before using the nonempty recursive construction.",
+    "dependencies": [
+      "S18.prose-candidate.P081L026",
+      "S17.prose-candidate.P074L006",
+      "S18.prose-candidate.P079L041",
+      "S14.definition.P064L020",
+      "S08.exercise.P041L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.definition.P081L029": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.MatchedInitialSegmentDomain",
+    "summary": "X0 consists of a in X whose strict initial segment is similar to s(b) for some b in well ordered Y; the corresponding b is unique. Define U(a)=b and Y0=range U, using bounded specification.",
+    "dependencies": [
+      "S18.prose-candidate.P079L041",
+      "S14.definition.P064L020",
+      "S18.theorem.P080L035",
+      "S18.theorem.P081L009",
+      "S02.axiom.P014L013",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P081L032": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.MatchedInitialSegmentsExhaustOneSide",
+    "summary": "In the alternative comparison proof, U is a similarity X0 to Y0; these are initial subsets, each whole or a strict principal segment, and either X0=X or X0 is a strict segment and Y0=Y. Prove directly from matched segments without using transfinite recursion.",
+    "dependencies": [
+      "S18.definition.P081L029",
+      "S18.theorem.P080L035",
+      "S18.theorem.P081L009",
+      "S17.prose-candidate.P074L006"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.exercise.P081L034": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.WellOrderedSubsetSimilarToWholeOrSegment",
+    "summary": "Each subset of well ordered X with inherited order is similar either to X or to a strict principal initial segment of X.",
+    "dependencies": [
+      "S18.theorem.P081L014",
+      "S18.theorem.P080L027",
+      "S17.prose-candidate.P074L006",
+      "S18.prose-candidate.P079L041"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S18.exercise.P081L035": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section18.SimilarityPreservesSuprema",
+    "summary": "A similarity of well orders sends the supremum, when it exists, of every subset E of X to the supremum of its image in Y. Include E empty; the isomorphism also gives the reverse existence implication.",
+    "dependencies": [
+      "S18.prose-candidate.P079L041",
+      "S14.definition.P065L027",
+      "S08.definition.P039L013",
+      "S18.theorem.P080L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
   }
 }

@@ -1909,5 +1909,274 @@
       "S16.exercise.P073L026"
     ],
     "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P074L008": {
+    "reason": "Introduction to the totality consequence stated on line 9.",
+    "covered_by": [
+      "S17.theorem.P074L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P074L015": {
+    "reason": "Recall of the dyadic-pair order already defined in section 14.",
+    "covered_by": [
+      "S14.prose-candidate.P065L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P074L017": {
+    "reason": "Continuation of the no-least-element example.",
+    "covered_by": [
+      "S17.theorem.P074L016"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P074L025": {
+    "reason": "Motivational introduction to the induction principle.",
+    "covered_by": [
+      "S17.theorem.P074L029"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P075L007": {
+    "reason": "Conclusion and equivalent wording of the principle begun on the preceding page.",
+    "covered_by": [
+      "S17.theorem.P074L029"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P075L028": {
+    "reason": "Least-counterexample proof step.",
+    "covered_by": [
+      "S17.theorem.P074L029"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P075L038": {
+    "reason": "Continuation of the chain statement.",
+    "covered_by": [
+      "S17.theorem.P075L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P076L021": {
+    "reason": "Construction and verification steps for the union order, including agreement on overlaps.",
+    "covered_by": [
+      "S17.theorem.P076L011",
+      "S17.theorem.P076L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P076L022": {
+    "reason": "Construction and verification steps for the union order, including agreement on overlaps.",
+    "covered_by": [
+      "S17.theorem.P076L011",
+      "S17.theorem.P076L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P076L027": {
+    "reason": "Construction and verification steps for the union order, including agreement on overlaps.",
+    "covered_by": [
+      "S17.theorem.P076L011",
+      "S17.theorem.P076L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P076L035": {
+    "reason": "Continuation of the cofinal definition; the exercise assertion has its own entry.",
+    "covered_by": [
+      "S17.exercise.P076L034"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P077L021": {
+    "reason": "Application of Zorn after verifying the chain-bound hypothesis.",
+    "covered_by": [
+      "S17.theorem.P076L041",
+      "S17.prose-candidate.P077L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S17.prose-candidate.P077L030": {
+    "reason": "Continuation of the total-order extension exercise.",
+    "covered_by": [
+      "S17.prose-candidate.P077L029"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P078L004": {
+    "reason": "Motivating analogy with ordinary recursion.",
+    "covered_by": [
+      "S18.prose-candidate.P079L031",
+      "S18.theorem.P078L023"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P078L013": {
+    "reason": "Continuation of the finite/infinite sequence specialization.",
+    "covered_by": [
+      "S18.theorem.P078L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P078L016": {
+    "reason": "Introduction of the restriction notation displayed on the next line.",
+    "covered_by": [
+      "S18.notation.P078L017"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P078L024": {
+    "reason": "Continuation of the named theorem.",
+    "covered_by": [
+      "S18.theorem.P078L023"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L008": {
+    "reason": "Opening of the existence proof and graph construction.",
+    "covered_by": [
+      "S18.definition.P079L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L015": {
+    "reason": "Induction setup and deletion proof; the strengthened exactly-one induction obligation is recorded explicitly.",
+    "covered_by": [
+      "S18.prose-candidate.P079L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L018": {
+    "reason": "Induction setup and deletion proof; the strengthened exactly-one induction obligation is recorded explicitly.",
+    "covered_by": [
+      "S18.prose-candidate.P079L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L021": {
+    "reason": "Induction setup and deletion proof; the strengthened exactly-one induction obligation is recorded explicitly.",
+    "covered_by": [
+      "S18.prose-candidate.P079L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L022": {
+    "reason": "Induction setup and deletion proof; the strengthened exactly-one induction obligation is recorded explicitly.",
+    "covered_by": [
+      "S18.prose-candidate.P079L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L030": {
+    "reason": "Introduction of the name completed on line 31.",
+    "covered_by": [
+      "S18.prose-candidate.P079L031"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L038": {
+    "reason": "Expansion of similarity into the bijection and order equivalence.",
+    "covered_by": [
+      "S18.prose-candidate.P079L035",
+      "S18.prose-candidate.P079L041"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L043": {
+    "reason": "Exercise body associated with the displaced heading and next-page continuation; both assertions registered.",
+    "covered_by": [
+      "S18.exercise.P079L046",
+      "S18.prose-candidate.P080L008"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P079L044": {
+    "reason": "Exercise body associated with the displaced heading and next-page continuation; both assertions registered.",
+    "covered_by": [
+      "S18.exercise.P079L046",
+      "S18.prose-candidate.P080L008"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L011": {
+    "reason": "Beginning of the inverse-similarity claim completed at line 12.",
+    "covered_by": [
+      "S18.theorem.P080L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L020": {
+    "reason": "Continuation of bounded similarity equivalence.",
+    "covered_by": [
+      "S18.theorem.P080L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L021": {
+    "reason": "Scope comment restricting the following discussion to well orders.",
+    "covered_by": [
+      "S18.theorem.P080L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L024": {
+    "reason": "Completion of even-number definition and beginning of the doubling example.",
+    "covered_by": [
+      "S18.prose-candidate.P080L023",
+      "S18.theorem.P080L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L028": {
+    "reason": "Least-counterexample proof steps.",
+    "covered_by": [
+      "S18.theorem.P080L027"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L030": {
+    "reason": "Least-counterexample proof steps.",
+    "covered_by": [
+      "S18.theorem.P080L027"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L032": {
+    "reason": "Least-counterexample proof steps.",
+    "covered_by": [
+      "S18.theorem.P080L027"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L037": {
+    "reason": "Inverse/composite proof steps in uniqueness of similarity.",
+    "covered_by": [
+      "S18.theorem.P080L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P080L038": {
+    "reason": "Inverse/composite proof steps in uniqueness of similarity.",
+    "covered_by": [
+      "S18.theorem.P080L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P081L019": {
+    "reason": "Setup of the nonempty, no-initial-segment-isomorphism case and the sequence rule.",
+    "covered_by": [
+      "S18.theorem.P081L025",
+      "S18.definition.P081L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S18.prose-candidate.P081L030": {
+    "reason": "Continuation of the matching-initial-segments definition.",
+    "covered_by": [
+      "S18.definition.P081L029"
+    ],
+    "source_review": "image-reviewed"
   }
 }

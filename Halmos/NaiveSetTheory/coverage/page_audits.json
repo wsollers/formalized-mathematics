@@ -1367,5 +1367,182 @@
       "S16.prose-candidate.P073L021",
       "S16.prose-candidate.P073L022"
     ]
+  },
+  "74": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "66bbd88eb27b627847183b9a1d20cc7f0bd569d9c18ff9cf326b3062d3613f08",
+    "scope_note": "Well-order definition and totality, natural and lexicographic examples, dyadic counterexamples, and transfinite induction. Least element distinguished from well ordering.",
+    "item_ids": [
+      "S17.prose-candidate.P074L006",
+      "S17.theorem.P074L009",
+      "S17.theorem.P074L012",
+      "S17.theorem.P074L014",
+      "S17.theorem.P074L016",
+      "S17.definition.P074L019",
+      "S17.theorem.P074L020",
+      "S17.theorem.P074L023",
+      "S17.theorem.P074L024",
+      "S17.theorem.P074L029"
+    ],
+    "excluded_ids": [
+      "S17.prose-candidate.P074L008",
+      "S17.prose-candidate.P074L015",
+      "S17.prose-candidate.P074L017",
+      "S17.prose-candidate.P074L025"
+    ]
+  },
+  "75": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "3c4dfc1d0e40b3c91dc88af608c19ceb7d458c6c92b9d845a0421b288e25a3e3",
+    "scope_note": "Induction comparisons, Omega with top counterexample, implicit base case, strict continuation and chains of principal segments.",
+    "item_ids": [
+      "S17.prose-candidate.P075L019",
+      "S17.theorem.P075L014",
+      "S17.theorem.P075L021",
+      "S17.theorem.P075L022",
+      "S17.theorem.P075L025",
+      "S17.definition.P075L033",
+      "S17.theorem.P075L035",
+      "S17.theorem.P075L037"
+    ],
+    "excluded_ids": [
+      "S17.prose-candidate.P075L007",
+      "S17.prose-candidate.P075L028",
+      "S17.prose-candidate.P075L038"
+    ]
+  },
+  "76": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "bbf8e5e979cc5bf58e31839f10ffbb95bd006e62d8d6249bed660a45aaa8fce6",
+    "scope_note": "Continuation-chain union with inherited orders and corrected subset-minimum conclusion, cofinality exercise, and named well-ordering theorem. Ordinary inclusion chains explicitly excluded.",
+    "item_ids": [
+      "S17.prose-candidate.P076L033",
+      "S17.exercise.P076L034",
+      "S17.prose-candidate.P076L036",
+      "S17.theorem.P076L041",
+      "S17.theorem.P076L011",
+      "S17.theorem.P076L012",
+      "S17.theorem.P076L018"
+    ],
+    "excluded_ids": [
+      "S17.prose-candidate.P076L021",
+      "S17.prose-candidate.P076L022",
+      "S17.prose-candidate.P076L027",
+      "S17.prose-candidate.P076L035"
+    ]
+  },
+  "77": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "69bba5ee81036a695bc84cb07c4aeaf2634219f450589c64f08e2a5d37b77533",
+    "scope_note": "Set-bounded partial well orders, reflexive continuation order for Zorn, append-a-top exercise, and all closing exercises including the antichain counterexample to a partial-order criterion.",
+    "item_ids": [
+      "S17.prose-candidate.P077L020",
+      "S17.exercise.P077L026",
+      "S17.prose-candidate.P077L028",
+      "S17.prose-candidate.P077L029",
+      "S17.definition.P077L013",
+      "S17.theorem.P077L015",
+      "S17.theorem.P077L016",
+      "S17.exercise.P077L024",
+      "S17.theorem.P077L022",
+      "S17.exercise.P077L028O02"
+    ],
+    "excluded_ids": [
+      "S17.prose-candidate.P077L021",
+      "S17.prose-candidate.P077L030"
+    ]
+  },
+  "78": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "a7c862c9f8740ea0377a391af6f1675fc89aabd552bb48467c5ffce5071b4a2b",
+    "scope_note": "Sequences of type a, predecessor restrictions, sequence functions bounded by PowerSet(W times X), and named unique transfinite recursion theorem including empty cases.",
+    "item_ids": [
+      "S18.theorem.P078L023",
+      "S18.definition.P078L011",
+      "S18.theorem.P078L012",
+      "S18.notation.P078L017",
+      "S18.definition.P078L018"
+    ],
+    "excluded_ids": [
+      "S18.prose-candidate.P078L004",
+      "S18.prose-candidate.P078L013",
+      "S18.prose-candidate.P078L016",
+      "S18.prose-candidate.P078L024"
+    ]
+  },
+  "79": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "0b8566ce25d757d2d578f7526d24d8f1d1eccb63a93dcb02e280fc95923210ed",
+    "scope_note": "Recursion proof with exactly-one induction repair, f-closed relation construction, similarity with order reflection, and displaced strict-order exercise heading.",
+    "item_ids": [
+      "S18.prose-candidate.P079L014",
+      "S18.prose-candidate.P079L019",
+      "S18.prose-candidate.P079L031",
+      "S18.prose-candidate.P079L035",
+      "S18.prose-candidate.P079L041",
+      "S18.exercise.P079L046",
+      "S18.theorem.P079L007",
+      "S18.definition.P079L010",
+      "S18.definition.P079L013"
+    ],
+    "excluded_ids": [
+      "S18.prose-candidate.P079L008",
+      "S18.prose-candidate.P079L015",
+      "S18.prose-candidate.P079L018",
+      "S18.prose-candidate.P079L021",
+      "S18.prose-candidate.P079L022",
+      "S18.prose-candidate.P079L030",
+      "S18.prose-candidate.P079L038",
+      "S18.prose-candidate.P079L043",
+      "S18.prose-candidate.P079L044"
+    ]
+  },
+  "80": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "3600c87d130babb68089ea4693b82ddaedf83713a800febda9fcba85f2a45bfe",
+    "scope_note": "Strict-order characterization, identity/inverse/composite similarities, bounded equivalence relations, even naturals example, self-embedding inflationarity and unique well-order similarity.",
+    "item_ids": [
+      "S18.prose-candidate.P080L008",
+      "S18.prose-candidate.P080L014",
+      "S18.prose-candidate.P080L023",
+      "S18.theorem.P080L009",
+      "S18.theorem.P080L012",
+      "S18.theorem.P080L017",
+      "S18.theorem.P080L019",
+      "S18.theorem.P080L025",
+      "S18.theorem.P080L027",
+      "S18.theorem.P080L035"
+    ],
+    "excluded_ids": [
+      "S18.prose-candidate.P080L011",
+      "S18.prose-candidate.P080L020",
+      "S18.prose-candidate.P080L021",
+      "S18.prose-candidate.P080L024",
+      "S18.prose-candidate.P080L028",
+      "S18.prose-candidate.P080L030",
+      "S18.prose-candidate.P080L032",
+      "S18.prose-candidate.P080L037",
+      "S18.prose-candidate.P080L038"
+    ]
+  },
+  "81": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "6b7985cc44fe00ebc16b062886581d5fd6e3dfa8a2f445ee34c9775ceb4b821d",
+    "scope_note": "No similarity to strict principal segments, comparison theorem with segment matching and surjectivity obligations, alternative matched-segment proof, and both final exercises.",
+    "item_ids": [
+      "S18.prose-candidate.P081L026",
+      "S18.prose-candidate.P081L032",
+      "S18.exercise.P081L034",
+      "S18.theorem.P081L009",
+      "S18.definition.P081L020",
+      "S18.theorem.P081L025",
+      "S18.theorem.P081L014",
+      "S18.definition.P081L029",
+      "S18.exercise.P081L035"
+    ],
+    "excluded_ids": [
+      "S18.prose-candidate.P081L019",
+      "S18.prose-candidate.P081L030"
+    ]
   }
 }
