@@ -5216,7 +5216,13 @@
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
-      "summary": "Integral cuts satisfy all five natural-number axioms with the specified one and successor."
+      "summary": "Integral cuts satisfy all five natural-number axioms with the specified one and successor.",
+      "component_declarations": [
+        "Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut",
+        "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p077_l039_o01",
+        "Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
+        "Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor"
+      ]
     },
     {
       "id": "definition-41",
@@ -5386,7 +5392,12 @@
       "status": "verified",
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
-      "summary": "Every positive cut has exactly one positive square root."
+      "summary": "Every positive cut has exactly one positive square root.",
+      "component_declarations": [
+        "Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut",
+        "Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut_square",
+        "Landau.FoundationsOfAnalysis.ChapterIII.squareRootLowerClass"
+      ]
     },
     {
       "id": "definition-42",
@@ -10353,7 +10364,7 @@
       "summary": "Chained equality denotes conjunction of adjacent equalities.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
         "representation": "Consecutive equalities are a conjunction of adjacent equalities. Lean represents the premises separately or with `And`; `calc` expresses an equality chain. The mathematical transitivity consequences are separately proved in `ChainedEqualityConsequences`."
       }
     },
@@ -10406,7 +10417,7 @@
       "summary": "Parentheses delimit the argument of successor and later operations.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
         "representation": "Parentheses delimit arguments and subexpressions in Lean syntax. Successor is a function application, with parentheses around compound arguments when needed. The associated mathematical congruence assertion is separately proved as `SuccessorRespectsEquality`."
       }
     },
@@ -10459,7 +10470,7 @@
       "summary": "Meaning of chained mixed strict and non-strict inequalities.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
         "representation": "Mixed comparison chains mean the conjunction of their adjacent comparisons. The Lean statements use separate hypotheses or conjunctions. The additional nonadjacent comparisons are proved in `ChainedInequalityConsequences`."
       }
     },
@@ -10596,7 +10607,7 @@
       "summary": "Operands of fraction addition are summands.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
         "representation": "Summands names the two operands of fraction addition (Definition 13). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
       }
     },
@@ -10627,7 +10638,7 @@
       "summary": "Operands of fraction multiplication are factors.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
         "representation": "Factors names the operands of fraction multiplication (Definition 15). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
       }
     },
@@ -10913,7 +10924,7 @@
       "summary": "The bound index in sums and products may be renamed.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
         "representation": "The bound index of a finite fold may be renamed. Lean functions bind their index explicitly, and alpha-renaming a bound variable does not change the function. This does not assert a permutation theorem; the actual reindexing theorem is Theorem 283."
       }
     },
@@ -11021,7 +11032,7 @@
       "summary": "Ellipsis notation for finite sums and products.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
         "representation": "The source ellipsis is an informal spelling of the finite sum or product over the specified interval. Lean uses Definitions 69 and 70, including their finite domains and nonempty-interval hypotheses, instead of introducing a parser for ellipses."
       }
     },
@@ -11053,7 +11064,7 @@
       "summary": "A string of additions is interpreted by left association.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
         "representation": "An unparenthesized string of additions is grouped to the left. The Lean fold recursion explicitly adds each next term to the previous partial sum. Associativity and index independence are mathematical results, already proved separately."
       }
     },
@@ -11085,7 +11096,7 @@
       "summary": "A string of multiplications is interpreted by repeated multiplication.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
         "representation": "A string of factors is evaluated by repeated multiplication, with grouping supplied by the finite-fold recursion. The source letters in the displayed long product are dummy operands, not new constants."
       }
     },
@@ -11117,7 +11128,7 @@
       "summary": "Mixed addition and subtraction notation.",
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49",
         "representation": "Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention."
       }
     },
@@ -13036,7 +13047,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
       }
     },
     {
@@ -13633,7 +13644,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
       }
     },
     {
@@ -13663,7 +13674,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
       }
     },
     {
@@ -13694,7 +13705,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
       }
     },
     {
@@ -14000,7 +14011,7 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "Small Greek letters denote cuts unless otherwise specified. Lean binds these variables with type `Cut`; later changes of domain use their corresponding explicit types.",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
       }
     },
     {
@@ -14208,7 +14219,434 @@
       "documentation": {
         "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
         "representation": "A capital italic letter with an asterisk denotes the cut of positive rational numbers below that rational. Lean uses `definition_37 R : Cut`, so this notation changes the type from `Rational` to `Cut`.",
-        "sha256": "d73e7fa46ef61ea26426deb5b8153deb78b45c6634863f5d42c227042cccd3c1"
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
+      }
+    },
+    {
+      "id": "III.S5.definition.P077L014O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 77,
+        "printed_page": "63",
+        "line_start": 14
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p077_l014_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.IntegralCutDomain",
+      "dependencies": [
+        "definition-40",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/IdentificationProofObjects.lean",
+      "summary": "The domain of all integral cuts."
+    },
+    {
+      "id": "III.S5.definition.P077L039O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 77,
+        "printed_page": "63",
+        "line_start": 39
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p077_l039_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.IntegralCutInductionPullback",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/IdentificationProofObjects.lean",
+      "summary": "The set of positive integers whose associated integral cuts belong to the given set."
+    },
+    {
+      "id": "III.S5.supporting-result.P077L043O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 77,
+        "printed_page": "63",
+        "line_start": 43
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_supporting_result_p077_l043_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.RationalCutStructuralCorrespondence",
+      "dependencies": [
+        "definition-39",
+        "theorem-154",
+        "theorem-155"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/IdentificationProofObjects.lean",
+      "summary": "Unique rational representatives and preservation of comparison and all four arithmetic operations, with subtraction restricted to its positive domain."
+    },
+    {
+      "id": "III.S5.definition.P079L019O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 79,
+        "printed_page": "65",
+        "line_start": 19
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p079_l019_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.UpperProductFactorMargin",
+      "dependencies": [
+        "definition-33",
+        "definition-35",
+        "definition-38",
+        "definition-41"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The lesser of one and the positive product gap divided by the sum of the two cuts and one."
+    },
+    {
+      "id": "III.S5.supporting-result.P079L020O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 79,
+        "printed_page": "65",
+        "line_start": 20
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_supporting_result_p079_l020_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.UpperProductFactorMarginBounds",
+      "dependencies": [
+        "III.S5.definition.P079L019O01",
+        "theorem-123"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The selected product margin is at most each of its two defining bounds."
+    },
+    {
+      "id": "III.S5.definition.P079L045O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 79,
+        "printed_page": "65",
+        "line_start": 45
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p079_l045_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.UpperProductFirstFactor",
+      "dependencies": [
+        "definition-27"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The first rational factor Z/Z2 in the upper-factor construction."
+    },
+    {
+      "id": "III.S5.definition.P079L047O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 79,
+        "printed_page": "65",
+        "line_start": 47
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p079_l047_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.UpperProductSecondFactor",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The second rational factor is the chosen upper approximation Z2."
+    },
+    {
+      "id": "III.S5.definition.P079L064O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 79,
+        "printed_page": "65",
+        "line_start": 64
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p079_l064_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.SquareRootConstructionLowerClass",
+      "dependencies": [
+        "definition-24",
+        "definition-31",
+        "definition-41"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The class of positive rationals whose embedded squares are strictly below the given cut."
+    },
+    {
+      "id": "III.S5.definition.P080L050O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 80,
+        "printed_page": "66",
+        "line_start": 50
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p080_l050_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.ConstructedSquareRootCut",
+      "dependencies": [
+        "III.S5.definition.P079L064O01",
+        "III.S5.supporting-result.P079L064O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The cut constructed from the literal square-root lower class."
+    },
+    {
+      "id": "III.S5.supporting-result.P080L052O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 80,
+        "printed_page": "66",
+        "line_start": 52
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_supporting_result_p080_l052_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.ConstructedSquareRootSquaresToOriginal",
+      "dependencies": [
+        "III.S5.definition.P080L050O01",
+        "theorem-158",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut_square"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The square of the constructed cut is the original cut."
+    },
+    {
+      "id": "III.S5.definition.P080L064O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 80,
+        "printed_page": "66",
+        "line_start": 64
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p080_l064_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.SquareRootLowerFactorMaximum",
+      "dependencies": [
+        "III.S4.definition.P069L032O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The greater of the two lower rational factors in the square-root proof."
+    },
+    {
+      "id": "III.S5.definition.P081L016O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 81,
+        "printed_page": "67",
+        "line_start": 16
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p081_l016_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.SquareRootUpperFactorMinimum",
+      "dependencies": [
+        "definition-21"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The lesser of the two upper rational factors in the square-root proof."
+    },
+    {
+      "id": "III.S5.definition.P081L052O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 81,
+        "printed_page": "67",
+        "line_start": 52
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p081_l052_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.IrrationalDescentDenominator",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The positive integer u=x-y, defined only when y<x."
+    },
+    {
+      "id": "III.S5.supporting-result.P081L060O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 81,
+        "printed_page": "67",
+        "line_start": 60
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_supporting_result_p081_l060_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.PositiveIntegerBinomialSquare",
+      "dependencies": [
+        "definition-1",
+        "definition-6"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The square of v+w equals vv plus twice vw plus ww for arbitrary positive integers."
+    },
+    {
+      "id": "III.S5.definition.P082L007O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 82,
+        "printed_page": "68",
+        "line_start": 7
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p082_l007_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section5.IrrationalDescentNumerator",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRootProofObjects.lean",
+      "summary": "The positive integer t=y-u, defined only when u<y."
+    },
+    {
+      "id": "III.S5.convention.P075L010O01",
+      "kind": "convention",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 75,
+        "printed_page": "61",
+        "line_start": 10
+      },
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-40"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Small italic letters with asterisks denote integral cuts. Lean uses the IntegralCut subtype and integralCutOfNatural embedding, retaining the distinction from positive integers.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "representation": "Small italic letters with asterisks denote integral cuts. Lean uses the IntegralCut subtype and integralCutOfNatural embedding, retaining the distinction from positive integers.",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
+      }
+    },
+    {
+      "id": "III.S5.convention.P077L050O01",
+      "kind": "convention",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "III",
+      "section": 5,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 77,
+        "printed_page": "63",
+        "line_start": 50
+      },
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-41",
+        "theorem-156",
+        "III.S5.supporting-result.P077L043O01"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Rational and integer names are transferred to their corresponding cuts. Lean retains the old types for membership in cuts and uses definition_41 explicitly. RationalCutStructuralCorrespondence supplies the bijection and preservation of comparison and arithmetic; Theorem 156 supplies the integral-cut Peano structure.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "representation": "Rational and integer names are transferred to their corresponding cuts. Lean retains the old types for membership in cuts and uses definition_41 explicitly. RationalCutStructuralCorrespondence supplies the bijection and preservation of comparison and arithmetic; Theorem 156 supplies the integral-cut Peano structure.",
+        "sha256": "e19df6123624eeab55398538155341991a0df1202cead0c81e31b18813838b49"
       }
     }
   ],
@@ -19983,49 +20421,164 @@
       "pdf_page": 75,
       "printed_page": "61",
       "librarian_text_sha256": "a81c3b8968d30ad824f24b70dc55ad74165974f417786c6f58adddbfa7bcd219",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 75,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "a81c3b8968d30ad824f24b70dc55ad74165974f417786c6f58adddbfa7bcd219",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "III.S5.convention.P075L010O01",
+          "definition-39",
+          "definition-40",
+          "theorem-154",
+          "theorem-155"
+        ],
+        "coverage_notes": "Definitions 39-40 and Theorems 154-155 reviewed. The small-italic-asterisk convention is documented separately; comparison reflection and every arithmetic operation are in the numbered declarations."
+      }
     },
     {
       "pdf_page": 76,
       "printed_page": "62",
       "librarian_text_sha256": "6baa662bd464dfe8e046ae783cf1cdd1ac7129f79c4d16c0845d3bf48c6f6b72",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 76,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "6baa662bd464dfe8e046ae783cf1cdd1ac7129f79c4d16c0845d3bf48c6f6b72",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "theorem-155"
+        ],
+        "coverage_notes": "Theorem 155 continuation reviewed. Its addition and multiplication witnesses are bound proof witnesses; subtraction and division follow from the unique solution specifications. The Lean multiplication proof uses equivalent rational division witnesses."
+      }
     },
     {
       "pdf_page": 77,
       "printed_page": "63",
       "librarian_text_sha256": "eac197e91568acc036b384a48a3c99359d9ba2159fc2696fb9ac906fac2642f9",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 77,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "eac197e91568acc036b384a48a3c99359d9ba2159fc2696fb9ac906fac2642f9",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "III.S5.convention.P077L050O01",
+          "III.S5.definition.P077L014O01",
+          "III.S5.definition.P077L039O01",
+          "III.S5.supporting-result.P077L043O01",
+          "theorem-155",
+          "theorem-156"
+        ],
+        "coverage_notes": "Theorems 155-156 and the identification paragraph reviewed. The integral-cut domain and induction pullback are explicit definitions. Unique rational representation and all comparison/arithmetic correspondences are verified together. Domain-replacement convention is documented."
+      }
     },
     {
       "pdf_page": 78,
       "printed_page": "64",
       "librarian_text_sha256": "24b9338631f85b67ba85893a44f77d26d29b2ba52c2f96238fc2bbd38cc5be77",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 78,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "24b9338631f85b67ba85893a44f77d26d29b2ba52c2f96238fc2bbd38cc5be77",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "III.S5.convention.P077L050O01",
+          "III.S5.supporting-result.P078L013O01",
+          "definition-41",
+          "theorem-157",
+          "theorem-158",
+          "theorem-159"
+        ],
+        "coverage_notes": "Definition 41, its reciprocal example, and Theorems 157-159 reviewed. Old rationals and rational cuts remain explicitly distinguished. Theorem 159 continues on PDF 79."
+      }
     },
     {
       "pdf_page": 79,
       "printed_page": "65",
       "librarian_text_sha256": "7a58b56a0c0ceaecfc4ff856c745a8e6eec38f9e10c17f36c74e4a9fe7b5ac69",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 79,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "7a58b56a0c0ceaecfc4ff856c745a8e6eec38f9e10c17f36c74e4a9fe7b5ac69",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "III.S5.definition.P079L019O01",
+          "III.S5.definition.P079L045O01",
+          "III.S5.definition.P079L047O01",
+          "III.S5.definition.P079L064O01",
+          "III.S5.supporting-result.P079L020O01",
+          "III.S5.supporting-result.P079L064O01",
+          "theorem-159",
+          "theorem-160",
+          "theorem-161"
+        ],
+        "coverage_notes": "Theorem 159 conclusion and Theorems 160-161 reviewed. Theorem 160 has non-strict upper-factor bounds, as shown in the image; its proof obtains strict bounds. The named margin, its bounds, both factors, and square-root class have separate records. The numbered factor proof uses an equivalent division/density construction."
+      }
     },
     {
       "pdf_page": 80,
       "printed_page": "66",
       "librarian_text_sha256": "93f2d72eb25191c75f3b814b2ad0008b7d67335cabdca3d8d6b73998b29854e1",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 80,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "93f2d72eb25191c75f3b814b2ad0008b7d67335cabdca3d8d6b73998b29854e1",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "III.S5.definition.P079L064O01",
+          "III.S5.definition.P080L050O01",
+          "III.S5.definition.P080L064O01",
+          "III.S5.supporting-result.P079L064O01",
+          "III.S5.supporting-result.P080L052O01",
+          "theorem-161"
+        ],
+        "coverage_notes": "Theorem 161 construction reviewed. The literal lower class is proved to be a cut; its constructed cut and square identity have separate records. The explicitly named maximum is recorded. The small-increment witness is an arbitrary positive rational under two bounds; the existing square-increase lemma supplies the equivalent no-greatest-member proof."
+      }
     },
     {
       "pdf_page": 81,
       "printed_page": "67",
       "librarian_text_sha256": "f3af90087923c0a760c97d30c5a109f6288e0819cbe55ca83da2dee89997bbd5",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 81,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "f3af90087923c0a760c97d30c5a109f6288e0819cbe55ca83da2dee89997bbd5",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "III.S5.definition.P081L016O01",
+          "III.S5.definition.P081L052O01",
+          "III.S5.supporting-result.P081L060O01",
+          "definition-42",
+          "theorem-161",
+          "theorem-162"
+        ],
+        "coverage_notes": "Theorem 161 conclusion, Definition 42 and Theorem 162 reviewed. The minimum of the upper factors, descent difference u, and general binomial-square identity have separate records. The least-denominator representation is a bound witness from Theorem 27. The verified irrationality proof uses parity descent on positive denominators, explicitly documented in its module, rather than reproducing every subtraction-descent calculation."
+      }
     },
     {
       "pdf_page": 82,
       "printed_page": "68",
       "librarian_text_sha256": "05c8b82f451be78185ab76619387cedeb3da5e5fd99f8ad66852da2741d0061c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete",
+      "audit": {
+        "pdf_page": 82,
+        "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+        "librarian_text_sha256": "05c8b82f451be78185ab76619387cedeb3da5e5fd99f8ad66852da2741d0061c",
+        "review_method": "image-and-text",
+        "source_item_ids": [
+          "III.S5.definition.P081L052O01",
+          "III.S5.definition.P082L007O01",
+          "III.S5.supporting-result.P081L060O01",
+          "theorem-162"
+        ],
+        "coverage_notes": "Theorem 162 conclusion reviewed. The named positive difference t=y-u has its own definition. The displayed algebra derives a smaller denominator under the contradiction assumption; it is part of Theorem 162, whose Lean proof instead uses positive-denominator parity descent. No additional numbered heading is present: the running header refers to the next page."
+      }
     },
     {
       "pdf_page": 83,

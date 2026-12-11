@@ -3,3 +3,5 @@ import Landau.FoundationsOfAnalysis.ChapterI.AdditionProofObjects
 import Landau.FoundationsOfAnalysis.ChapterI.OrderMultiplicationProofObjects
 import Landau.FoundationsOfAnalysis.ChapterIII.AdditiveProofObjects
 import Landau.FoundationsOfAnalysis.ChapterIII.MultiplicativeProofObjects
+import Landau.FoundationsOfAnalysis.ChapterIII.IdentificationProofObjects
+import Landau.FoundationsOfAnalysis.ChapterIII.SquareRootProofObjects

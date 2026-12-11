@@ -5,8 +5,8 @@ Chapters I-II, through Theorem 115 and Definition 27, are verified. Chapter III 
 Theorems 116-162 and Definitions 28-42 verified. Chapter IV has Theorems
 163-205 and Definitions 43-56 verified. Chapter V has Theorems 206-301
 and Definitions 57-73 verified. The
-unnumbered and notation-convention audits for Chapters III–V remain open.
-Chapters I–II have completed page audits; the whole book remains incomplete.
+unnumbered and notation-convention audits for Chapters IV–V remain open.
+Chapters I–III have completed page audits; the whole book remains incomplete.
 
 | Accounting category | Current result |
 |---|---:|
@@ -14,41 +14,40 @@ Chapters I–II have completed page audits; the whole book remains incomplete.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 152; exhaustive total still unknown |
+| Unnumbered candidates recorded | 169; exhaustive total still unknown |
 | Numbered theorems verified | 301 / 301 |
 | Numbered definitions verified | 73 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 136 |
-| Notation/terminology items documented separately | 16 |
+| Unnumbered mathematical definitions/results verified | 151 |
+| Notation/terminology items documented separately | 18 |
 | Implementation helpers and instances checked separately | 284 |
-| Exhaustive main-text page audits recorded | 60 / 134 |
+| Exhaustive main-text page audits recorded | 68 / 134 |
 
-Latest increment: printed pages 54–60 (PDF 68–74), Chapter III section 4,
-audited against page images and Librarian text. Added seven mathematical records
-for the distributivity proof's common lower number, the factor used in the unit
-product, and the literal reciprocal class and constructed cut. The reciprocal
-construction explicitly excludes a possible least upper number; its product
-identity is proved for that exact class. Added the asterisk notation convention.
-`lake build Landau` passed (57 jobs); the coverage build checked 799 declarations
-and their aliases. All 24 checker regression tests passed. There are 74 main-text
-pages still awaiting exhaustive audit, starting with Chapter III section 5.
-Chapter III and whole-book completion are not claimed.
+Latest increment: printed pages 61–68 (PDF 75–82), Chapter III section 5,
+audited against page images and Librarian text. Added 15 mathematical records
+and two conventions: integral-cut domain and induction pullback, structural
+rational-cut correspondence, the product margin and factors, the literal
+square-root class and constructed cut, extrema used in its proof, and the
+positive differences and general binomial identity in the irrationality proof.
+Theorem 162 retains its documented alternative parity descent. Chapter III's
+exhaustive page audit is now complete. There are 66 main-text pages awaiting
+exhaustive audit in Chapters IV–V; whole-book completion is not claimed.
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
 Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and
 Chapter III sections 1-5, Theorems 116-162 and Definitions 28-42; and Chapter IV
 sections 1-5, Theorems 163-205 and Definitions 43-56; and Chapter V
 sections 1-10, Theorems 206-301 and Definitions 57-73.
-There are 455 verified source records, 284 checked implementation helpers, and
-10 separately documented notation/terminology records. Every currently recorded
+There are 530 verified source records, 284 checked implementation helpers, and
+18 separately documented notation/terminology records. Every currently recorded
 in-scope candidate has a disposition, but the exhaustive page audit remains open
 and may add further items.
 
 Validation:
 
 - `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
-- `python scripts/test_coverage.py`: all 19 regression tests passed.
-- `python scripts/check_coverage.py --build`: checked 739 declarations plus their
+- `python scripts/test_coverage.py`: all 24 regression tests passed.
+- `python scripts/check_coverage.py --build`: checked 814 declarations plus their
   source aliases, with no proof placeholders or custom axioms.
 - The compiler axiom report and Lean-source hashes are in
   `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.

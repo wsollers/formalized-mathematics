@@ -99,3 +99,15 @@ Small Greek letters denote cuts unless otherwise specified. Lean binds these var
 SRC-000372, printed p. 57, PDF 71, Librarian line 30.
 
 A capital italic letter with an asterisk denotes the cut of positive rational numbers below that rational. Lean uses `definition_37 R : Cut`, so this notation changes the type from `Rational` to `Cut`.
+
+## III.S5.convention.P075L010O01
+
+SRC-000372, printed p. 61, PDF 75, Librarian line 10.
+
+Small italic letters with asterisks denote integral cuts. Lean uses the IntegralCut subtype and integralCutOfNatural embedding, retaining the distinction from positive integers.
+
+## III.S5.convention.P077L050O01
+
+SRC-000372, printed p. 63, PDF 77, Librarian line 50.
+
+Rational and integer names are transferred to their corresponding cuts. Lean retains the old types for membership in cuts and uses definition_41 explicitly. RationalCutStructuralCorrespondence supplies the bijection and preservation of comparison and arithmetic; Theorem 156 supplies the integral-cut Peano structure.

@@ -2595,7 +2595,13 @@
       "support:Landau.FoundationsOfAnalysis.UniqueExists"
     ],
     "summary": "Integral cuts satisfy all five natural-number axioms with the specified one and successor.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/RationalIdentification.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterIII.IntegralCut",
+      "Landau.FoundationsOfAnalysis.ChapterIII.Section5.unnumbered_definition_p077_l039_o01",
+      "Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural",
+      "Landau.FoundationsOfAnalysis.ChapterIII.integralCutSuccessor"
+    ]
   },
   "definition-41": {
     "source_review": "image-reviewed",
@@ -2687,7 +2693,12 @@
       "theorem-147"
     ],
     "summary": "Every positive cut has exactly one positive square root.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/SquareRoots.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut",
+      "Landau.FoundationsOfAnalysis.ChapterIII.squareRootCut_square",
+      "Landau.FoundationsOfAnalysis.ChapterIII.squareRootLowerClass"
+    ]
   },
   "definition-42": {
     "source_review": "image-reviewed",
