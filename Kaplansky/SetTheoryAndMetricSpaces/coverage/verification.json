@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 447,
-  "checked_constants_including_aliases": 894,
+  "checked_declarations": 459,
+  "checked_constants_including_aliases": 918,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -1740,6 +1740,66 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.InnerInverseImpliesChoice": [
       "propext"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.continuumHypothesis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.ContinuumHypothesis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.KoenigInequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.AlephOmegaPowerStrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.ContinuumNotAlephOmega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.SuccessorPowerUnderGch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.AlephOmegaPowerUnderGch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -3116,6 +3176,62 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.generalizedContinuumHypothesis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.GeneralizedContinuumHypothesis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.infiniteSum": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.InfiniteSum": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.infiniteProduct": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.InfiniteProduct": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.continuumLowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.ContinuumLowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.gchAlephFormulation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.GchAlephFormulation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.gchNoIntermediate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.GchNoIntermediate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -3406,7 +3522,8 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Exercises.lean": "b1138fbf65c82ae46ad1ba174b1ecad6a2f39cc69ca82b39a3eff177a17c0429",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Lemmas.lean": "e2c2854f9902f87e03933434020249596f027a3f7378d6d5f07a659eab07f492",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean": "1c018e3c6b7e6f4f53c3984faf1f6d505dc1edb22337dadc823fe4bc88ea7c9d",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "77bcd1f4031bfbefcbd1cf8d0d3648498e455bff9e4dbf87595c530311432ad9",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean": "2e31ba053aae3142e73e49c586d4993e7f50fb5dcc128116089dfba118307d6e",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "3df0056cc097ed2a7e686b6b9b14946e6ca9bd170678ea4322724b0699c47248",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

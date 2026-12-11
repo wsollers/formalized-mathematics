@@ -51,7 +51,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 3.1 | 27 | 27 | 10 | 17 | 0 |
 | 3.2 | 32 | 32 | 18 | 14 | 0 |
 | 3.3 | 27 | 27 | 9 | 18 | 0 |
-| 3.4 | 6 | 0 | 0 | 0 | 6 |
+| 3.4 | 12 | 12 | 4 | 8 | 0 |
 | 4.1 | 35 | 0 | 0 | 0 | 35 |
 | 4.2 | 25 | 0 | 0 | 0 | 25 |
 | 4.3 | 40 | 0 | 0 | 0 | 40 |
@@ -135,3 +135,5 @@ Next: Section 3.3, whose page images have been reviewed.
 The rest of the book remains open; a successful build is not full coverage.
 
 Section 3.3 is complete: both numbered lemmas, all choice formulations and supporting claims, and all six exercises are verified. The Bourbaki–Witt arguments preserve the existential chain-LUB hypotheses. The converse inner-inverse exercise explicitly recovers a selector from tagged points. No exercises are deferred. Both numbered lemmas are now verified (2/2); numbered theorems remain 25/79. The build and checker verified 446 source items plus one supporting theorem (894 declarations and aliases).
+
+Section 3.3 was committed as `cf59977`. Section 3.4 completes Chapter 3: twelve items, including all five starred exercises, are verified. CH and GCH are propositions with an explicit type argument fixing their universe. The GCH exercises use explicit hypotheses; the historical consistency and independence survey is recorded as external context in the page audit. No exercises are deferred. The build and checker verified 458 source items and one supporting theorem (918 declarations and aliases).

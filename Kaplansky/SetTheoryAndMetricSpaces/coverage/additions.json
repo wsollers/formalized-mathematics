@@ -3223,5 +3223,95 @@
     },
     "status": "located",
     "lean_file": null
+  },
+  {
+    "id": "3.4.gch",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 80,
+      "printed_page": "66",
+      "line_start": 8
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.4.infinite-sum",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 80,
+      "printed_page": "66",
+      "line_start": 19
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.4.infinite-product",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 80,
+      "printed_page": "66",
+      "line_start": 21
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.4.continuum-lower-bound",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 78,
+      "printed_page": "64",
+      "line_start": 45
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.4.gch-aleph-formulation",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 80,
+      "printed_page": "66",
+      "line_start": 10
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "3.4.gch-no-intermediate",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "3.4",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 80,
+      "printed_page": "66",
+      "line_start": 8
+    },
+    "status": "located",
+    "lean_file": null
   }
 ]

@@ -1,0 +1,28 @@
+{
+  "section": "3.4",
+  "source_span": {
+    "start": [
+      78,
+      39
+    ],
+    "end": [
+      80,
+      32
+    ]
+  },
+  "review": "complete",
+  "evidence": "PDF images 78–80 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "78:41-47": "Continuum hypothesis definition and lower bound retained; historical attribution is context.",
+    "78:48-79:48": "Historical and philosophical survey, biographies, bibliography, and quoted opinions are context. Relative consistency and independence of CH/AC are external metamathematical results, not ordinary cardinal assertions proved in this book. No claim that Lean proves or refutes CH is introduced.",
+    "80:3-7": "Continuum not equal to aleph omega is Exercise 3; speculative alternatives are context.",
+    "80:8-14": "GCH definition and both equivalent formulations retained. Independence survey and preview of exercises are context.",
+    "80:19-24": "Cardinal sum/product aliases and Koenig inequality retained. The constant-one/two specialization repeats Cantor Theorem 6 already verified.",
+    "80:25-32": "All four remaining starred exercises retained, with GCH an explicit hypothesis in Exercises 4 and 5."
+  },
+  "domain_decisions": [
+    "GCH and CH are propositions, not asserted theorems.",
+    "Every cardinal and ordinal belongs to the same universe within each assertion.",
+    "Exercise 4 retains both infinite hypotheses and the non-limit hypothesis."
+  ]
+}

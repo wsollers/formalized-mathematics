@@ -5583,7 +5583,7 @@
     },
     {
       "id": "3.4.prose-candidate.P078L046",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "3.4",
@@ -5593,13 +5593,15 @@
         "printed_page": "64",
         "line_start": 46
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.prose_candidate_P078L046",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.continuumHypothesis",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.ContinuumHypothesis",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "summary": "The continuum hypothesis is the proposition continuum = aleph one.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "3.4.exercise-1",
@@ -5614,12 +5616,14 @@
         "line_start": 19
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.KoenigInequality",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "summary": "For families d_i < e_i, the sum of d_i is less than the product of e_i.",
+      "mathlib_reference": "Cardinal.sum_lt_prod",
+      "proof_origin": "mathlib"
     },
     {
       "id": "3.4.exercise-2",
@@ -5634,12 +5638,14 @@
         "line_start": 25
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.AlephOmegaPowerStrict",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "summary": "Aleph omega is strictly less than its aleph-zero power.",
+      "mathlib_reference": "Cardinal.lt_power_cof_ord",
+      "proof_origin": "local"
     },
     {
       "id": "3.4.exercise-3",
@@ -5654,12 +5660,14 @@
         "line_start": 28
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.ContinuumNotAlephOmega",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "summary": "The continuum is not aleph omega.",
+      "mathlib_reference": "Cardinal.continuum_power_aleph0",
+      "proof_origin": "local"
     },
     {
       "id": "3.4.exercise-4",
@@ -5674,12 +5682,14 @@
         "line_start": 29
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.SuccessorPowerUnderGch",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "summary": "Assuming GCH, infinite non-limit d greater than 2^e satisfies d^e=d.",
+      "mathlib_reference": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_6",
+      "proof_origin": "local"
     },
     {
       "id": "3.4.exercise-5",
@@ -5694,12 +5704,14 @@
         "line_start": 32
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.AlephOmegaPowerUnderGch",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "summary": "Assuming GCH, aleph omega to aleph zero equals aleph(omega+1).",
+      "mathlib_reference": "Cardinal.succ_aleph",
+      "proof_origin": "local"
     },
     {
       "id": "4.1.prose-candidate.P081L016",
@@ -16629,6 +16641,138 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_3.ChoiceFormulations",
       "mathlib_reference": null,
       "proof_origin": "local"
+    },
+    {
+      "id": "3.4.gch",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 80,
+        "printed_page": "66",
+        "line_start": 8
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "source_review": "image-reviewed",
+      "summary": "GCH is the proposition that 2^c is the successor of every infinite cardinal c.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.generalizedContinuumHypothesis",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.GeneralizedContinuumHypothesis",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.4.infinite-sum",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 80,
+        "printed_page": "66",
+        "line_start": 19
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "source_review": "image-reviewed",
+      "summary": "Infinite cardinal sum is Mathlib Cardinal.sum, the cardinal of a disjoint union.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.infiniteSum",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.InfiniteSum",
+      "mathlib_reference": "Cardinal.sum",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.4.infinite-product",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 80,
+        "printed_page": "66",
+        "line_start": 21
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "source_review": "image-reviewed",
+      "summary": "Infinite cardinal product is Mathlib Cardinal.prod, the cardinal of a Cartesian product.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.infiniteProduct",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.InfiniteProduct",
+      "mathlib_reference": "Cardinal.prod",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.4.continuum-lower-bound",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 78,
+        "printed_page": "64",
+        "line_start": 45
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "source_review": "image-reviewed",
+      "summary": "The continuum is at least aleph one.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.continuumLowerBound",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.ContinuumLowerBound",
+      "mathlib_reference": "Cardinal.aleph_one_le_continuum",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "3.4.gch-aleph-formulation",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 80,
+        "printed_page": "66",
+        "line_start": 10
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "source_review": "image-reviewed",
+      "summary": "GCH is equivalent to 2^(aleph o) = aleph(o+1) for every ordinal o.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.gchAlephFormulation",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.GchAlephFormulation",
+      "mathlib_reference": "Cardinal.succ_aleph",
+      "proof_origin": "local"
+    },
+    {
+      "id": "3.4.gch-no-intermediate",
+      "kind": "claim",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "3.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 80,
+        "printed_page": "66",
+        "line_start": 8
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean",
+      "source_review": "image-reviewed",
+      "summary": "GCH is equivalent to the absence of cardinals strictly between c and 2^c for infinite c.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.gchNoIntermediate",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_4.GchNoIntermediate",
+      "mathlib_reference": "Cardinal.cantor",
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -17266,21 +17410,21 @@
       "printed_page": "64",
       "librarian_printed_page": "64",
       "librarian_text_sha256": "e5d0cc1505119a679738dec11ca6981905dd702fdd30c3a640b35fff9e13603c",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 79,
       "printed_page": "65",
       "librarian_printed_page": "65",
       "librarian_text_sha256": "3e126180d4b5524acd60c9542873ccbb63245127849187ae3b7cbd3c9fe6c34a",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 80,
       "printed_page": "66",
       "librarian_printed_page": "66",
       "librarian_text_sha256": "9506cbd1633106c4d4be27e87660411831ed959d77a0539d1455308d62cd0c83",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 81,
