@@ -1,3 +1,8 @@
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Representation
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Examples
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.SmallOrders
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ChainPartitions
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Exercises
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteOrders
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourOrders
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiveLattices

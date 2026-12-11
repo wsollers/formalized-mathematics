@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": "1.3.support.finiteChainColoring",
+    "kind": "supporting",
+    "section": "1.3",
+    "status": "verified",
+    "purpose": "Finite chain coloring via Mathlib Hall matching, used by the infinite finite-width claim and Exercise 16.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteChainColoring",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainPartitions.lean",
+    "dependencies": [
+      "1.3.definition.P028L025O10",
+      "1.3.definition.P028L025O01"
+    ],
+    "mathlib_reference": "Fintype.all_card_le_filter_rel_iff_exists_injective"
+  }
+]

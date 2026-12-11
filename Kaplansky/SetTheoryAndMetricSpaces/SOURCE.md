@@ -113,3 +113,10 @@ actual inclusion-order properties; reals use Mathlib `Real` and extended
 reals use `EReal`. The finite-lattice bound theorem assumes only a lattice
 and a nonempty finite subset, not a complete-lattice instance. No additional
 page audit was needed for this already-reviewed section.
+
+Section 1.3 is now fully verified (70 entries, including 16 exercises), with
+one supporting finite chain-coloring theorem. The finite enumerations use
+ordinary Mathlib PartialOrder/Lattice structures and OrderIso; their generated
+certificates use kernel decide. Hall matching and Rado selection prove the
+finite and infinite width results, while Mathlib height proves the height
+partition. Existing Section 1.3 source decisions were preserved.

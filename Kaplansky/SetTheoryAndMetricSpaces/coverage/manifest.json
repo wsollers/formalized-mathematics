@@ -1021,11 +1021,12 @@
       "dependencies": [
         "1.3.definition.P023L027"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "An irreflexive transitive relation becomes a partial order by adding equality.",
-      "mathlib_reference": null
+      "mathlib_reference": "partialOrderOfSO",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-2",
@@ -1046,14 +1047,15 @@
         "1.3.definition.P025L031O01",
         "1.3.prose-candidate.P025L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "If every nonempty subset has a greatest and least member, the partial order is a finite chain. Empty subsets must be excluded to avoid an inconsistent hypothesis.",
       "domain_issue": "order-empty-subsets",
       "domain_audit": "DOMAIN_AUDIT.md",
       "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion.",
-      "mathlib_reference": null
+      "mathlib_reference": "WellFounded.wellFounded_iff_has_min",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-3",
@@ -1072,11 +1074,12 @@
       "dependencies": [
         "1.3.definition.P026L036O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "The positive-integer chain is not complete; adjoining a greatest element makes it complete.",
-      "mathlib_reference": null
+      "mathlib_reference": "OrderIso.isLUB_image",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-4",
@@ -1096,11 +1099,12 @@
         "1.3.definition.P026L029",
         "1.3.definition.P026L036O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "Divisibility orders the positive integers as a lattice (gcd and lcm), but not as a complete lattice.",
-      "mathlib_reference": null
+      "mathlib_reference": "PNat.lcm_dvd",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-5",
@@ -1121,11 +1125,12 @@
         "1.3.definition.P024L003",
         "1.1.definition.P016L024O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "The powerset is a chain exactly when the underlying set has at most one element.",
-      "mathlib_reference": null
+      "mathlib_reference": "IsChain.total",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-6",
@@ -1146,11 +1151,12 @@
         "1.3.definition.P026L029",
         "1.3.prose-candidate.P026L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "Every chain has pair joins and meets and satisfies both distributive identities, even when its carrier is empty.",
-      "mathlib_reference": null
+      "mathlib_reference": "isLUB_pair",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-7",
@@ -1170,11 +1176,12 @@
         "1.3.definition.P023L027",
         "1.3.definition.P026L029"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean",
       "summary": "Classify the order-isomorphism types of four-element partial orders and identify which are lattices.",
-      "mathlib_reference": null
+      "mathlib_reference": "OrderIso",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-8",
@@ -1194,11 +1201,12 @@
         "1.3.definition.P026L029",
         "1.3.prose-candidate.P026L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
       "summary": "Classify the five five-element lattices up to isomorphism and identify the two nondistributive types.",
-      "mathlib_reference": null
+      "mathlib_reference": "OrderIso",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-9",
@@ -1218,11 +1226,12 @@
         "1.3.prose-candidate.P026L039",
         "1.3.prose-candidate.P026L044"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "In a distributive lattice with endpoints, any two complements of an element are equal.",
-      "mathlib_reference": null
+      "mathlib_reference": "IsCompl.right_unique",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.3.exercise-10",
@@ -1244,11 +1253,12 @@
         "1.3.prose-candidate.P025L033",
         "1.3.definition.P026L036O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "A partial order with a bottom and a supremum for every subset has an infimum for every subset, hence is complete.",
-      "mathlib_reference": null
+      "mathlib_reference": "isLUB_lowerBounds",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-11",
@@ -1267,14 +1277,15 @@
       "dependencies": [
         "1.3.definition.P028L010O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "If all nonempty bounded-above subsets have suprema, all nonempty bounded-below subsets have infima.",
       "domain_issue": "order-empty-subsets",
       "domain_audit": "DOMAIN_AUDIT.md",
       "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion.",
-      "mathlib_reference": null
+      "mathlib_reference": "isLUB_lowerBounds",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-12",
@@ -1294,14 +1305,15 @@
         "1.3.definition.P028L010O01",
         "1.3.definition.P028L013O10"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "A chain is conditionally complete iff every proper nonempty lower segment is an open or closed initial interval with an endpoint in the chain.",
       "domain_issue": "order-empty-subsets",
       "domain_audit": "DOMAIN_AUDIT.md",
       "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion.",
-      "mathlib_reference": null
+      "mathlib_reference": "lowerClosure",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-13",
@@ -1322,11 +1334,12 @@
         "1.3.definition.P028L013O10",
         "1.3.prose-candidate.P028L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Exercises.lean",
       "summary": "A convex subset of a chain is the intersection of a lower and an upper segment, including the empty subset.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.OrdConnected.upperClosure_inter_lowerClosure",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.prose-candidate.P028L022",
@@ -1371,11 +1384,12 @@
         "1.3.definition.P028L025O10",
         "1.3.definition.P028L025O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/InfiniteOrders.lean",
       "summary": "Every infinite partial order contains an infinite chain or infinite antichain.",
-      "mathlib_reference": null
+      "mathlib_reference": "exists_increasing_or_nonincreasing_subseq",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-15",
@@ -1395,11 +1409,12 @@
         "1.3.definition.P028L025O10",
         "1.3.definition.P028L025O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/InfiniteOrders.lean",
       "summary": "A partial order whose maximum chain cardinality is finite n partitions into n antichains, and fewer cannot cover it.",
-      "mathlib_reference": null
+      "mathlib_reference": "Order.height_strictMono",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.exercise-16",
@@ -1417,13 +1432,15 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteWidthChainDecomposition",
       "dependencies": [
         "1.3.definition.P028L025O10",
-        "1.3.definition.P028L025O01"
+        "1.3.definition.P028L025O01",
+        "1.3.support.finiteChainColoring"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainPartitions.lean",
       "summary": "A finite partial order whose maximum antichain cardinality is n partitions into n chains.",
-      "mathlib_reference": null
+      "mathlib_reference": "Fintype.all_card_le_filter_rel_iff_exists_injective",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.prose-candidate.P028L043",
@@ -14069,17 +14086,19 @@
         "printed_page": "14",
         "line_start": 35
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainPartitions.lean",
       "source_review": "image-reviewed",
       "summary": "The finite-width chain decomposition extends to infinite partial orders of finite width; transfinite methods are deferred.",
       "dependencies": [
         "1.3.definition.P028L025O10",
-        "1.3.definition.P028L025O01"
+        "1.3.definition.P028L025O01",
+        "1.3.support.finiteChainColoring"
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteFiniteWidthChainDecomposition",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteFiniteWidthChainDecomposition",
-      "mathlib_reference": null
+      "mathlib_reference": "Finset.rado_selection_subtype",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.definition.P028L013O10",
@@ -14183,7 +14202,23 @@
     "1.3.prose-candidate.P027L027": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
     "1.3.prose-candidate.P028L011": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries."
   },
-  "supporting_declarations": [],
+  "supporting_declarations": [
+    {
+      "id": "1.3.support.finiteChainColoring",
+      "kind": "supporting",
+      "section": "1.3",
+      "status": "verified",
+      "purpose": "Finite chain coloring via Mathlib Hall matching, used by the infinite finite-width claim and Exercise 16.",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteChainColoring",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainPartitions.lean",
+      "dependencies": [
+        "1.3.definition.P028L025O10",
+        "1.3.definition.P028L025O01"
+      ],
+      "mathlib_reference": "Fintype.all_card_le_filter_rel_iff_exists_injective"
+    }
+  ],
   "pages": [
     {
       "pdf_page": 1,

@@ -2,7 +2,7 @@
 <rect width="1250" height="340" fill="white"/>
 <g font-family="sans-serif" fill="#172b4d">
 <text x="20" y="30" font-size="22">Five-element lattices — Section 1.3, Exercise 8</text>
-<text x="20" y="55" font-size="15">All five are lattices. Exactly #0 (M3) and #1 (N5) fail distributivity. Indices match fiveCanonicalOrder.</text>
+<text x="20" y="55" font-size="15">All five are lattices. Exactly #0 (M3) and #1 (N5) fail distributivity. Indices match the representatives in exercise_8.</text>
 <rect x="8" y="80" width="234" height="245" rx="10" fill="#fff0e5"/>
 <text x="20" y="108" font-size="15">#0 M3 — nondistributive</text>
 <line x1="125.0" y1="290" x2="65.0" y2="250" stroke="#315a80" stroke-width="2"/>
