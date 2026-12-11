@@ -187,3 +187,7 @@ are transitions, duplicate definitions, or proof-local constructions. Five
 missed claims/definitions are restored, including the rational two-block
 example and finite factorial count. Theorems 17–23 and four definition
 aliases pass the build and axiom audit; remaining claims and exercises are open.
+
+Section 3.1 now has all five prose claims/examples and Exercises 1–9
+verified. The finite-union exercise includes an explicit infinite-union
+counterexample. The two remaining starred exercises are still in progress.

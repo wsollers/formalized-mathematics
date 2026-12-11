@@ -1,3 +1,4 @@
+import Halmos.NaiveSetTheory.Section24.Operations
 import Halmos.NaiveSetTheory.Section23.Cantor
 import Halmos.NaiveSetTheory.Section22.Ancestry
 import Halmos.NaiveSetTheory.Section21.Powers

@@ -19,3 +19,5 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section2_5.Multiplication
 import Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionCounts
 
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrders
+import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.Examples
+import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.Exercises

@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 372,
-  "checked_constants_including_aliases": 744,
+  "checked_declarations": 386,
+  "checked_constants_including_aliases": 772,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -1338,6 +1338,16 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrderedSet": [
       "propext"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.leastElementCharacterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.LeastElementCharacterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.theorem_17": [
       "propext",
       "Classical.choice",
@@ -1400,6 +1410,92 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.SetsOfCardinalsAreWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_1": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.SubsetsOfWellOrders": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.BoundedSubsetsHaveSuprema": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.CountableSubsetsDetectWellOrdering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.MonotoneInjectionsAreInflationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.RealWellOrdersAreCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.UnionOfTwoWellOrders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.FiniteUnionsOfWellOrders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.CountableAscendingUnionMaximality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.CofinalWellOrderedSubset": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -2420,6 +2516,46 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.descendingChainCharacterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.DescendingChainCharacterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.initialNaturalSequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.InitialNaturalSequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.twoRationalSequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.TwoRationalSequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.finiteWellOrderCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.FiniteWellOrderCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -2693,8 +2829,10 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean": "3a978cdba5ac965fdca5ed5ed0bebb3850ad0bce14d8e3e59f746a2b17bfa20d",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean": "3fcd103b50a93567a867a308144a23f70194def7108ebd3f7e631e8533333a4b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/FunctionCounts.lean": "9501e1636f6a205ad7704b41680aafa78129a2e27c047b2a6a857b5fc32a736d",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/Examples.lean": "1934225f5bb1b4e221569f5c2eb397eb4a995118e6114b02f0eeaa9e63b7dba8",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/Exercises.lean": "0653c90b28e7cabaa069d5898585463b8ae21792e01080baf7add16f6a1d7f03",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean": "3ac41d7194bb0f189cf7f40c28a8b754b42a951414436e9e7096f12f2f809dd7",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "c3c98f1b00635e380353f2e51610ec567e1d7faf8200536fb9ad4b4369a2a4ae",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "925d81f72d6ff1b804a9a7f8dad663963254833e3546173daa4761de5495d878",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
