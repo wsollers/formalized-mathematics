@@ -22,5 +22,6 @@ import Halmos.NaiveSetTheory.Section13.Finite
 import Halmos.NaiveSetTheory.Section14.Examples
 import Halmos.NaiveSetTheory.Section15.Infinite
 import Halmos.NaiveSetTheory.Section16.Zorn
+import Halmos.NaiveSetTheory.Section17.Induction
 
 /-! Ordinary Mathlib formalization following Halmos/PROMPT.md. -/

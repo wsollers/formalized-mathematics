@@ -529,5 +529,68 @@
     "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.WellOrderedSetBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.WellOrderedSetBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib well order is equivalent to the source least-element property for nonempty subsets.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Basic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DyadicOrder",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicOrder",
+    "readable_alias": null,
+    "purpose": "Mathlib partial order pulled back along the injective dyadic-fraction map.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DyadicLE",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicLE",
+    "readable_alias": null,
+    "purpose": "The non-strict comparison of the dyadic order, kept distinct from product order.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DyadicLT",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicLT",
+    "readable_alias": null,
+    "purpose": "The strict comparison of the dyadic order, kept distinct from product order.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DyadicPreorder",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicPreorder",
+    "readable_alias": null,
+    "purpose": "The preorder component of the dyadic order, kept distinct from product order.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DyadicStrictBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicStrictBridge",
+    "readable_alias": null,
+    "purpose": "Strict dyadic comparison agrees with the natural cross-product inequality.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DyadicUpperRayDescent",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicUpperRayDescent",
+    "readable_alias": null,
+    "purpose": "Every point strictly above the base of the dyadic upper ray has a smaller point still above the base.",
+    "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

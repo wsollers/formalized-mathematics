@@ -4044,10 +4044,13 @@
         "S14.definition.P063L018",
         "S14.prose-candidate.P064L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A poset is well ordered iff every nonempty subset has a least element under the restricted order; the empty poset is allowed."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Basic.lean",
+      "summary": "A poset is well ordered iff every nonempty subset has a least element under the restricted order; the empty poset is allowed.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsWellOrder",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.prose-candidate.P075L019",
@@ -4070,10 +4073,13 @@
         "S14.theorem.P063L007",
         "S14.definition.P062L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "On Omega+ = Omega union {Omega}, keep the usual order of naturals and put every natural strictly below Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Induction.lean",
+      "summary": "On Omega+ = Omega union {Omega}, keep the usual order of naturals and put every natural strictly below Omega.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "WithTop",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.prose-candidate.P076L033",
@@ -16732,10 +16738,12 @@
         "S14.prose-candidate.P062L021",
         "S03.prose-candidate.P017L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every well ordered set is totally ordered, by applying the least-element property to each pair."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Basic.lean",
+      "summary": "Every well ordered set is totally ordered, by applying the least-element property to each pair.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P074L012",
@@ -16757,10 +16765,13 @@
         "S12.prose-candidate.P057L025",
         "S14.theorem.P063L007"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Each natural number n, with inherited magnitude order on its members, is well ordered."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Basic.lean",
+      "summary": "Each natural number n, with inherited magnitude order on its members, is well ordered.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsWellOrder",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P074L014",
@@ -16782,10 +16793,13 @@
         "S13.exercise.P060L022O02",
         "S14.theorem.P063L007"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega with its usual order is well ordered."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Basic.lean",
+      "summary": "Omega with its usual order is well ordered.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsWellOrder",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P074L016",
@@ -16810,10 +16824,12 @@
         "S14.prose-candidate.P064L033",
         "S17.prose-candidate.P074L006"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "In the dyadic-pair order, (a,b+1) is strictly below (a,b); hence the carrier has no least element and is not well ordered."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+      "summary": "In the dyadic-pair order, (a,b+1) is strictly below (a,b); hence the carrier has no least element and is not well ordered.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.definition.P074L019",
@@ -16835,10 +16851,13 @@
         "S02.axiom.P014L013",
         "S08.definition.P040L044"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "E is the subset of dyadic pairs at or above (1,1)."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+      "summary": "E is the subset of dyadic pairs at or above (1,1).",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Ici",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P074L020",
@@ -16860,10 +16879,12 @@
         "S14.prose-candidate.P064L033",
         "S14.theorem.P065L034"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The dyadic upper ray E has least element (1,1)."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+      "summary": "The dyadic upper ray E has least element (1,1).",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P074L023",
@@ -16886,10 +16907,12 @@
         "S14.prose-candidate.P065L037",
         "S13.prose-candidate.P059L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "E minus {(1,1)} is nonempty with no least element, so E is not well ordered despite having a least element."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+      "summary": "E minus {(1,1)} is nonempty with no least element, so E is not well ordered despite having a least element.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P074L024",
@@ -16911,10 +16934,13 @@
         "S14.theorem.P066L010",
         "S17.theorem.P074L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega times Omega with lexicographic order is well ordered; take least first coordinate then least second coordinate among that fiber."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Induction.lean",
+      "summary": "Omega times Omega with lexicographic order is well ordered; take least first coordinate then least second coordinate among that fiber.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsWellOrder",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P074L029",
@@ -16937,10 +16963,12 @@
         "S05.definition.P025L004",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If S is a subset of well ordered X and s(x) included in S implies x in S for every x in X, then S=X. Includes empty X."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Induction.lean",
+      "summary": "If S is a subset of well ordered X and s(x) included in S implies x in S for every x in X, then S=X. Includes empty X.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P075L014",
@@ -16963,10 +16991,12 @@
         "S17.theorem.P074L014",
         "S12.theorem.P055L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "On Omega the predecessor-set form of transfinite induction and zero/successor induction imply one another. This is a relation between induction premises, not their general equivalence on arbitrary well orders."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Induction.lean",
+      "summary": "On Omega the predecessor-set form of transfinite induction and zero/successor induction imply one another. This is a relation between induction premises, not their general equivalence on arbitrary well orders.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P075L021",
@@ -16988,10 +17018,13 @@
         "S17.theorem.P074L014",
         "S17.prose-candidate.P074L006"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega with an adjoined top Omega is well ordered."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Induction.lean",
+      "summary": "Omega with an adjoined top Omega is well ordered.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsWellOrder",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P075L022",
@@ -17014,10 +17047,12 @@
         "S12.theorem.P054L018",
         "S12.theorem.P055L023"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega is a proper subset of Omega+, contains zero, and is closed under natural successor; this does not force inclusion of the top Omega. Thus the successor-only analogue fails on this well order."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Induction.lean",
+      "summary": "Omega is a proper subset of Omega+, contains zero, and is closed under natural successor; this does not force inclusion of the top Omega. Thus the successor-only analogue fails on this well order.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.theorem.P075L025",
@@ -17039,10 +17074,12 @@
         "S14.definition.P064L020",
         "S17.theorem.P074L029"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The strict initial segment of a least element is empty. The transfinite induction premise therefore forces the base element automatically."
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Induction.lean",
+      "summary": "The strict initial segment of a least element is empty. The transfinite induction premise therefore forces the base element automatically.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib IsWellOrder and typed orders. The dyadic order is pulled back from rational order, with explicit comparison bridges; Omega with its next limit point is WithTop Nat."
     },
     {
       "id": "S17.definition.P075L033",
@@ -23307,6 +23344,69 @@
       "readable_alias": null,
       "purpose": "A supplied maximal-chain principle gives Zorn using upper bounds.",
       "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.WellOrderedSetBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.WellOrderedSetBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib well order is equivalent to the source least-element property for nonempty subsets.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Basic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DyadicOrder",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicOrder",
+      "readable_alias": null,
+      "purpose": "Mathlib partial order pulled back along the injective dyadic-fraction map.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DyadicLE",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicLE",
+      "readable_alias": null,
+      "purpose": "The non-strict comparison of the dyadic order, kept distinct from product order.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DyadicLT",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicLT",
+      "readable_alias": null,
+      "purpose": "The strict comparison of the dyadic order, kept distinct from product order.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DyadicPreorder",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicPreorder",
+      "readable_alias": null,
+      "purpose": "The preorder component of the dyadic order, kept distinct from product order.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DyadicStrictBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicStrictBridge",
+      "readable_alias": null,
+      "purpose": "Strict dyadic comparison agrees with the natural cross-product inequality.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DyadicUpperRayDescent",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section17.DyadicUpperRayDescent",
+      "readable_alias": null,
+      "purpose": "Every point strictly above the base of the dyadic upper ray has a smaller point still above the base.",
+      "lean_file": "Halmos/NaiveSetTheory/Section17/Dyadic.lean",
       "status": "verified",
       "dependencies": []
     }

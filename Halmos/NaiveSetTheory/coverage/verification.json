@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 581,
-  "checked_constants_including_aliases": 1103,
+  "checked_declarations": 603,
+  "checked_constants_including_aliases": 1140,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -2694,6 +2694,132 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P074L009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.WellOrderIsTotal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P074L012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.NaturalOrdinalWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P074L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.OmegaWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P074L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.DyadicPairOrderHasNoLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.definition_P074L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.DyadicUpperRay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P074L020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.DyadicUpperRayLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P074L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.DyadicUpperRayNotWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P074L024": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.LexicographicNaturalPairsWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P074L029": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.TransfiniteInduction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P075L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.NaturalAndTransfiniteInductionAgree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P075L021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.OmegaWithTopWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P075L022": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.SuccessorInductionInsufficientAtLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.theorem_P075L025": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.LeastElementHasEmptyInitialSegment": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -2907,6 +3033,41 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section17.WellOrderedSetBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.DyadicOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.DyadicLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.DyadicLT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.DyadicPreorder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.DyadicStrictBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section17.DyadicUpperRayDescent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
     "Halmos.NaiveSetTheory.Section01.PureSets": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
@@ -3039,6 +3200,10 @@
     "Halmos.NaiveSetTheory.Section16.ClosedFamilyContainsEmpty": [],
     "Halmos.NaiveSetTheory.Section16.prose_candidate_P072L017": [],
     "Halmos.NaiveSetTheory.Section16.WholeFamilyIsTower": [],
+    "Halmos.NaiveSetTheory.Section17.prose_candidate_P074L006": [],
+    "Halmos.NaiveSetTheory.Section17.WellOrderedSet": [],
+    "Halmos.NaiveSetTheory.Section17.prose_candidate_P075L019": [],
+    "Halmos.NaiveSetTheory.Section17.OmegaWithTopOrder": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -3389,9 +3554,12 @@
     "Halmos/NaiveSetTheory/Section16/Extension.lean": "0ede09c8cbe9cfb8118ff0a39bc4115cc897b72c33e8ce28456d8defc04a94f7",
     "Halmos/NaiveSetTheory/Section16/Towers.lean": "485e38b809b362f3d393e68d15d92a68cef1d6f4c2c4f3c78d2d87a563f13e11",
     "Halmos/NaiveSetTheory/Section16/Zorn.lean": "bf2c87b73df1d09a40ab616eb1558c4a879daa627bfa7815a35865bc0dd57971",
-    "Halmos/NaiveSetTheory.lean": "a673f94d0022bc8cc6c11edfaa6f42f2697a9e9dcc84594c4df52fd0c61538e5",
+    "Halmos/NaiveSetTheory/Section17/Basic.lean": "e68e3c0f832922426c0f84a40fd20b858259bcc9bd600996dba732a3576a17aa",
+    "Halmos/NaiveSetTheory/Section17/Dyadic.lean": "647cdce3cc7eaa3ccb931c1114c3a41ac2e2099606df47f9cc3d98a7887aa91e",
+    "Halmos/NaiveSetTheory/Section17/Induction.lean": "3d243942cc12156f99cbe0b417a1a278e83383c0bf524ecaf20c8df262f8df02",
+    "Halmos/NaiveSetTheory.lean": "f4d50fdad31682a69a643150d45a0741b0966d966ba76f40ee8b02a2de9fe410",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "5a278e355d955215b5e53956344d8477afdc10d7f3c303363df03d834ea4aa8f"
+  "manifest_sha256": "adc20cc43d24536bb8e9f89af0236e8b6346b7fb687cb96480663cf4398ddcb7"
 }
