@@ -9489,11 +9489,19 @@
         "line_start": 46
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.definition_70",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProductOnIntegerInterval",
+      "dependencies": [
+        "definition-57",
+        "definition-69",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalLength",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean",
+      "summary": "Finite Sum Or Product On Integer Interval."
     },
     {
       "id": "theorem-284",
@@ -9509,11 +9517,22 @@
         "line_start": 72
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_284",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerIntervalSumOrProductSplitsAtAnIndex",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-70",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.foldNatural_split",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalFold_eq_foldNatural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.restrictInterval"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean",
+      "summary": "Integer Interval Sum Or Product Splits At An Index."
     },
     {
       "id": "theorem-285",
@@ -9529,11 +9548,20 @@
         "line_start": 66
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_285",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerIntervalSumOrProductIsTranslationInvariant",
+      "dependencies": [
+        "definition-57",
+        "definition-58",
+        "definition-70",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalFold_eq_foldNatural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.translateIntervalBack"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean",
+      "summary": "Integer Interval Sum Or Product Is Translation Invariant."
     },
     {
       "id": "theorem-286",
@@ -9549,11 +9577,24 @@
         "line_start": 13
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_286",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerIntervalSumsAndProductsAreInvariantUnderBijections",
+      "dependencies": [
+        "V.S8.definition.P126L014O01",
+        "definition-57",
+        "definition-70",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalLength",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin_toFin",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin_ofFin",
+        "theorem-283"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean",
+      "summary": "Integer Interval Sums And Products Are Invariant Under Bijections."
     },
     {
       "id": "theorem-287",
@@ -10684,10 +10725,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p134_l042_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SignedIntegerEndpoints",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean",
       "summary": "Definitions and theorems in this passage use arbitrary integer endpoints, including nonpositive ones."
     },
     {
@@ -10707,10 +10748,10 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p134_l066_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ShiftedIndexBounds",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean",
       "summary": "The shifted summation index lies in the required interval."
     },
     {
@@ -10730,10 +10771,18 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p134_l069_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.FoldDefinitionsAgree",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "definition-57",
+        "definition-69",
+        "definition-70",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_foldNatural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalFold_eq_foldNatural"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean",
       "summary": "Definition 70 agrees with Definition 69 when the lower endpoint is one."
     },
     {
@@ -15308,6 +15357,305 @@
         "support:Landau.FoundationsOfAnalysis.ChapterV.injective_indices_nodup"
       ],
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "integer Index Real.",
+      "status": "verified",
+      "dependencies": [
+        "definition-26",
+        "definition-41",
+        "definition-43"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_isInteger",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_isInteger",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "integer Index Real is Integer.",
+      "status": "verified",
+      "dependencies": [
+        "definition-51",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_range",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_range",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "integer Index Real range.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "definition-51",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_isInteger"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.naturalCut_injective",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.naturalCut_injective",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "natural Cut injective.",
+      "status": "verified",
+      "dependencies": [
+        "definition-26",
+        "definition-41",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.integralCutOfNatural_injective"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_injective",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_injective",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "integer Index Real injective.",
+      "status": "verified",
+      "dependencies": [
+        "definition-43",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.naturalCut_injective"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.naturalCut_lt_iff",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.naturalCut_lt_iff",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "natural Cut lt iff.",
+      "status": "verified",
+      "dependencies": [
+        "definition-19",
+        "definition-26",
+        "definition-31",
+        "definition-37",
+        "definition-41",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.lt_iff_val",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rationalOfFraction",
+        "support:Landau.FoundationsOfAnalysis.ChapterII.rational_less_iff",
+        "theorem-111",
+        "theorem-154"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_lt_iff",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_lt_iff",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "integer Index Real lt iff.",
+      "status": "verified",
+      "dependencies": [
+        "definition-31",
+        "definition-45",
+        "definition-46",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_reverse_iff",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.naturalCut_lt_iff"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_neg",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_neg",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "integer Index Real neg.",
+      "status": "verified",
+      "dependencies": [
+        "definition-53",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_nat_add",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_nat_add",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "integer Index Real nat add.",
+      "status": "verified",
+      "dependencies": [
+        "definition-52",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_add",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal",
+        "theorem-175"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_nat_sub",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_nat_sub",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "integer Index Real nat sub.",
+      "status": "verified",
+      "dependencies": [
+        "definition-52",
+        "definition-53",
+        "definition-54",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_nat_add",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_neg",
+        "theorem-175",
+        "theorem-179",
+        "theorem-186",
+        "theorem-187"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_add",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_add",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "integer Index Real add.",
+      "status": "verified",
+      "dependencies": [
+        "definition-52",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_nat_add",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_nat_sub",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_neg",
+        "theorem-175",
+        "theorem-180"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "Integer Interval.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.intervalLength",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.intervalLength",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "interval Length.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "interval Of Fin.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalLength"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.intervalToFin",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "interval To Fin.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalLength"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin_toFin",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin_toFin",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "interval Of Fin to Fin.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin_ofFin",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.intervalToFin_ofFin",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "interval To Fin of Fin.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalLength",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.intervalFold_eq_foldNatural",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.intervalFold_eq_foldNatural",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "interval Fold eq fold Natural.",
+      "status": "verified",
+      "dependencies": [
+        "definition-57",
+        "definition-70",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_foldNatural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.foldNatural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.intervalLength"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.restrictInterval",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.restrictInterval",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "restrict Interval.",
+      "status": "verified",
+      "dependencies": [
+        "definition-57",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.translateIntervalBack",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.translateIntervalBack",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "translate Interval Back.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
     }
   ],
   "pages": [

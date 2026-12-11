@@ -4825,5 +4825,74 @@
       "support:Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_listFold"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
+  },
+  "definition-70": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProductOnIntegerInterval",
+    "summary": "Finite Sum Or Product On Integer Interval.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalLength",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+  },
+  "theorem-284": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerIntervalSumOrProductSplitsAtAnIndex",
+    "summary": "Integer Interval Sum Or Product Splits At An Index.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-70",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.foldNatural_split",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalFold_eq_foldNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.restrictInterval"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+  },
+  "theorem-285": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerIntervalSumOrProductIsTranslationInvariant",
+    "summary": "Integer Interval Sum Or Product Is Translation Invariant.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-70",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalFold_eq_foldNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.translateIntervalBack"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
+  },
+  "theorem-286": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.IntegerIntervalSumsAndProductsAreInvariantUnderBijections",
+    "summary": "Integer Interval Sums And Products Are Invariant Under Bijections.",
+    "status": "verified",
+    "dependencies": [
+      "V.S8.definition.P126L014O01",
+      "definition-57",
+      "definition-70",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalLength",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin_toFin",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalToFin_ofFin",
+      "theorem-283"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean"
   }
 }

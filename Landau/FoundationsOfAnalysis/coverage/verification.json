@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 633,
-  "checked_constants_including_aliases": 1052,
+  "checked_declarations": 660,
+  "checked_constants_including_aliases": 1086,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -3206,6 +3206,46 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.definition_70": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProductOnIntegerInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_284": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerIntervalSumOrProductSplitsAtAnIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_285": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerIntervalSumOrProductIsTranslationInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_286": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerIntervalSumsAndProductsAreInvariantUnderBijections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -3322,6 +3362,24 @@
     ],
     "Landau.FoundationsOfAnalysis.ChapterV.Section8.ComplexValuedFunction": [
       "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p134_l066_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ShiftedIndexBounds": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p134_l069_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.FoldDefinitionsAgree": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_supporting_result_p024_l028_o01": [
@@ -4656,6 +4714,94 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_isInteger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.naturalCut_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.naturalCut_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_nat_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_nat_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.integerIndexReal_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.intervalLength": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.intervalToFin": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.intervalOfFin_toFin": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.intervalToFin_ofFin": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.intervalFold_eq_foldNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.restrictInterval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.translateIntervalBack": [
+      "propext",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -4676,6 +4822,8 @@
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.ChainedEqualityConsequences": [],
     "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p126_l014_o01": [],
     "Landau.FoundationsOfAnalysis.ChapterV.Section8.Correspondence": [],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p134_l042_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.SignedIntegerEndpoints": [],
     "Landau.FoundationsOfAnalysis.UniqueExists": [],
     "Landau.FoundationsOfAnalysis.ExactlyOneOfThree": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Natural": [],
@@ -4683,7 +4831,8 @@
     "Landau.FoundationsOfAnalysis.ChapterI.natural_eq_iff": [],
     "Landau.FoundationsOfAnalysis.ChapterI.instOfNatOne": [],
     "Landau.FoundationsOfAnalysis.ChapterI.one_val": [],
-    "Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation": []
+    "Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation": [],
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval": []
   },
   "lean_source_sha256": {
     "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean": "619f3727896ba7a6cc02ca47fd5fd001493b8773495d5304cbe97d1f6f0cc31f",
@@ -4726,9 +4875,11 @@
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean": "d19b7fc5e65a629d738552489a4a2eda47ce99d11d7d52ad202cad218ffd5a3f",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean": "565c741f3b6787b1e2f96f20701a18645006e2443417bf8c7bdf6ba489a9e274",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean": "c0806c909c76ded9813e2a972381024ff444956b47b0e6d7bc5cbaaea4691dc0",
+    "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean": "794cfc02fa691942ecb34a4c925ab02ed31988ca17a507ee072167ee059cf247",
+    "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean": "c13ba1b3c0f1965d9e9f923f3ae75af855882c2d32f1243d851f16f824a87cbd",
     "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean": "cc4b85c24cf74fdaca3eec0b3bb89a272c0dbe8c74c8d66cb0592a077b9dda07",
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "e4d3ee146ce95b957309b81ae8de0f27521c26506cbe100c3c40f842b60e8d3e"
+    "Landau.lean": "27e9ee298eda40551d434146e57f158cd70490ee41b751432853d0f0a72393a2"
   }
 }

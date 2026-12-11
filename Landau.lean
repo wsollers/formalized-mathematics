@@ -1,1 +1,1 @@
-import Landau.FoundationsOfAnalysis.ChapterV.FiniteReindexing
+import Landau.FoundationsOfAnalysis.ChapterV.IntervalFolds

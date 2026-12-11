@@ -768,10 +768,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p134_l042_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SignedIntegerEndpoints",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean",
     "summary": "Definitions and theorems in this passage use arbitrary integer endpoints, including nonpositive ones."
   },
   {
@@ -791,10 +791,10 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p134_l066_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ShiftedIndexBounds",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "pending",
-    "lean_file": null,
+    "dependencies": [],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean",
     "summary": "The shifted summation index lies in the required interval."
   },
   {
@@ -814,10 +814,18 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p134_l069_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.FoldDefinitionsAgree",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "definition-57",
+      "definition-69",
+      "definition-70",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_foldNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.intervalFold_eq_foldNatural"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/IntervalFolds.lean",
     "summary": "Definition 70 agrees with Definition 69 when the lower endpoint is one."
   },
   {

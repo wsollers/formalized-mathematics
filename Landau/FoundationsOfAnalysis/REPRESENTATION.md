@@ -316,3 +316,20 @@ Lean core supplies the generic permutation fold theorem. The independently
 proved `finiteFold_eq_listFold` bridge identifies this fold with Definition 69;
 the temporary fold identity element does not extend Landau's definition to
 empty sequences. No new axioms or mathlib dependency are introduced.
+
+## Signed interval endpoints
+
+Definition 70 and Theorems 284–286 use native `Int` coordinates.
+`integerIndexReal` sends zero to the constructed real zero, positive magnitudes
+to their positive rational cuts, and negative magnitudes to the negative copies
+of those cuts. Its range is proved to be exactly Definition 51; injectivity,
+strict order, negation, and addition compatibility are also proved. Thus these
+coordinates retain the signed integer domain and arithmetic, rather than
+restricting the source to positive endpoints.
+
+An interval is the actual subtype of coordinates between its two endpoints.
+The source hypothesis that the lower endpoint is no greater than the upper
+one is required by Definition 70. Its length is the positive natural
+`(x + 1 - y).toNat`; explicit inverse conversions to `Fin` justify the shift
+from source index `n` to `(n + y) - 1`. Restriction, translation, and bijective
+reindexing retain the full finite domains. No empty-fold convention is added.
