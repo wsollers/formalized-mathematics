@@ -4326,10 +4326,12 @@
         "S18.prose-candidate.P079L014",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For well ordered W and a sequence function f of type W in X, there is a unique U:W to X with U(a)=f(U restricted to s(a)) for all a in W. No nonempty W or X assumption is added: W empty gives the empty function; if W is nonempty existence of f forces X nonempty."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "For well ordered W and a sequence function f of type W in X, there is a unique U:W to X with U(a)=f(U restricted to s(a)) for all a in W. No nonempty W or X assumption is added: W empty gives the empty function; if W is nonempty existence of f forces X nonempty.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.prose-candidate.P079L014",
@@ -4351,10 +4353,12 @@
         "S18.definition.P079L010",
         "S04.prose-candidate.P023L040"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The intersection U is f-closed and included in every f-closed relation."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "The intersection U is f-closed and included in every f-closed relation.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.prose-candidate.P079L019",
@@ -4378,10 +4382,12 @@
         "S02.axiom.P014L013",
         "S05.definition.P025L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "By transfinite induction, for every a in W there exists exactly one x in X with (a,x) in U. Assuming unique values below a forms the predecessor graph t by specification; closure gives (a,f(t)), and deletion excludes any extra pair. This strengthens the source's at-most-one induction statement and avoids choice."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "By transfinite induction, for every a in W there exists exactly one x in X with (a,x) in U. Assuming unique values below a forms the predecessor graph t by specification; closure gives (a,f(t)), and deletion excludes any extra pair. This strengthens the source's at-most-one induction statement and avoids choice.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.prose-candidate.P079L031",
@@ -4401,10 +4407,12 @@
       "dependencies": [
         "S18.theorem.P078L023"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Application of the transfinite recursion theorem is called definition by transfinite induction."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "Application of the transfinite recursion theorem is called definition by transfinite induction.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.prose-candidate.P079L035",
@@ -4427,10 +4435,13 @@
         "S08.prose-candidate.P039L012",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Posets X,Y are similar iff there is a bijection f:X to Y with a<=b iff f(a)<=f(b). Preserve and reflect order, not just monotonicity. Source similarity symbol is distinct from equinumerosity."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "Posets X,Y are similar iff there is a bijection f:X to Y with a<=b iff f(a)<=f(b). Preserve and reflect order, not just monotonicity. Source similarity symbol is distinct from equinumerosity.",
+      "proof_method": "mathlib",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+      "mathlib_reference": "OrderIso"
     },
     {
       "id": "S18.prose-candidate.P079L041",
@@ -4450,10 +4461,13 @@
       "dependencies": [
         "S18.prose-candidate.P079L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A similarity is a bijection between the given posets preserving and reflecting their weak orders."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "A similarity is a bijection between the given posets preserving and reflecting their weak orders.",
+      "proof_method": "mathlib",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+      "mathlib_reference": "OrderIso"
     },
     {
       "id": "S18.exercise.P079L046",
@@ -4474,11 +4488,14 @@
         "S18.prose-candidate.P079L041",
         "S14.prose-candidate.P063L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
       "summary": "A similarity preserves and reflects strict order. The exercise heading is extracted after the body, which continues on the next page.",
-      "source_locator_note": "Heading extracted at PDF 79 line 46 after body lines 43-44; second assertion continues on PDF 80 lines 7-8."
+      "source_locator_note": "Heading extracted at PDF 79 line 46 after body lines 43-44; second assertion continues on PDF 80 lines 7-8.",
+      "proof_method": "mathlib",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+      "mathlib_reference": "OrderIso.lt_iff_lt"
     },
     {
       "id": "S18.prose-candidate.P080L008",
@@ -4501,10 +4518,12 @@
         "S08.definition.P040L032",
         "S08.prose-candidate.P039L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A bijection between posets is a similarity iff a<b is equivalent to f(a)<f(b) for all a,b. One-direction strict monotonicity alone is insufficient in general posets."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "A bijection between posets is a similarity iff a<b is equivalent to f(a)<f(b) for all a,b. One-direction strict monotonicity alone is insufficient in general posets.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.prose-candidate.P080L014",
@@ -4525,10 +4544,13 @@
         "S18.prose-candidate.P079L041",
         "S10.definition.P048L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The composite of compatible similarities is a similarity."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "The composite of compatible similarities is a similarity.",
+      "proof_method": "mathlib",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+      "mathlib_reference": "OrderIso.trans"
     },
     {
       "id": "S18.prose-candidate.P080L023",
@@ -4550,10 +4572,13 @@
         "S13.prose-candidate.P058L048",
         "S08.definition.P040L046"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A natural m is even iff m=2*n for some natural n."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "A natural m is even iff m=2*n for some natural n.",
+      "proof_method": "mathlib",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+      "mathlib_reference": "Even"
     },
     {
       "id": "S18.prose-candidate.P081L026",
@@ -17453,10 +17478,13 @@
         "S14.definition.P064L020",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a in well ordered W, a sequence of type a in X is a function from the strict initial segment s(a) into X. Ambient W and its order remain parameters."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "For a in well ordered W, a sequence of type a in X is a function from the strict initial segment s(a) into X. Ambient W and its order remain parameters.",
+      "proof_method": "mathlib",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+      "mathlib_reference": "Set.Iio"
     },
     {
       "id": "S18.theorem.P078L012",
@@ -17478,10 +17506,12 @@
         "S17.theorem.P075L021",
         "S11.definition.P053L015"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For W=Omega+ with its usual extended order, sequences of type a are finite sequences if a is natural and Omega-indexed sequences if a=Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "For W=Omega+ with its usual extended order, sequences of type a are finite sequences if a is natural and Omega-indexed sequences if a=Omega.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.notation.P078L017",
@@ -17502,10 +17532,13 @@
         "S18.definition.P078L011",
         "S08.definition.P039L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For U:W to X and a in W, U superscript a denotes restriction to s(a); distinguish it from exponentiation."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "For U:W to X and a in W, U superscript a denotes restriction to s(a); distinguish it from exponentiation.",
+      "proof_method": "mathlib",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+      "mathlib_reference": "Set.restrict"
     },
     {
       "id": "S18.definition.P078L018",
@@ -17529,10 +17562,13 @@
         "S02.axiom.P014L013",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A sequence function of type W in X is a function on all sequences in X with domain s(a) for some a in W, taking values in X. Its domain is a subset of PowerSet(W times X), so this is a set-bounded definition."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "A sequence function of type W in X is a function on all sequences in X with domain s(a) for some a in W, taking values in X. Its domain is a subset of PowerSet(W times X), so this is a set-bounded definition.",
+      "proof_method": "mathlib",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+      "mathlib_reference": "Pi"
     },
     {
       "id": "S18.theorem.P079L007",
@@ -17555,10 +17591,12 @@
         "S17.theorem.P074L029",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Two functions U,V from well ordered W to X obeying U(a)=f(U restricted to s(a)) and the same equation for V are equal, by transfinite induction."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "Two functions U,V from well ordered W to X obeying U(a)=f(U restricted to s(a)) and the same equation for V are equal, by transfinite induction.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.definition.P079L010",
@@ -17581,10 +17619,12 @@
         "S06.prose-candidate.P032L012",
         "S08.notation.P038L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For sequence function f, A included in W times X is f-closed iff for every a in W and sequence t of type a whose graph is included in A, the pair (a,f(t)) belongs to A."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "For sequence function f, A included in W times X is f-closed iff for every a in W and sequence t of type a whose graph is included in A, the pair (a,f(t)) belongs to A.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.definition.P079L013",
@@ -17607,10 +17647,12 @@
         "S02.axiom.P014L013",
         "S04.prose-candidate.P023L040"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Intersect all f-closed subsets of W times X; the family is a nonempty subset of PowerSet(W times X), since the whole product is f-closed."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "summary": "Intersect all f-closed subsets of W times X; the family is a nonempty subset of PowerSet(W times X), since the whole product is f-closed.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.theorem.P080L009",
@@ -17631,10 +17673,13 @@
         "S18.prose-candidate.P079L041",
         "S08.prose-candidate.P039L034"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The identity on any poset is a similarity onto itself."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "The identity on any poset is a similarity onto itself.",
+      "proof_method": "mathlib",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+      "mathlib_reference": "OrderIso.refl"
     },
     {
       "id": "S18.theorem.P080L012",
@@ -17655,10 +17700,13 @@
         "S18.prose-candidate.P079L041",
         "S10.definition.P046L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The inverse function of a similarity is a similarity in the reverse direction."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "The inverse function of a similarity is a similarity in the reverse direction.",
+      "proof_method": "mathlib",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+      "mathlib_reference": "OrderIso.symm"
     },
     {
       "id": "S18.theorem.P080L017",
@@ -17684,10 +17732,12 @@
         "S05.prose-candidate.P027L042",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For fixed E, similarity is an equivalence relation on the set of posets whose carriers are subsets of E. Bound orders by PowerSet(E times E), or use the equivalent paired representation."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "For fixed E, similarity is an equivalence relation on the set of posets whose carriers are subsets of E. Bound orders by PowerSet(E times E), or use the equivalent paired representation.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.theorem.P080L019",
@@ -17709,10 +17759,12 @@
         "S17.prose-candidate.P074L006",
         "S07.definition.P036L007"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Similarity restricted to well orders with carriers included in E is an equivalence relation."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "Similarity restricted to well orders with carriers included in E is an equivalence relation.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.theorem.P080L025",
@@ -17736,10 +17788,12 @@
         "S13.prose-candidate.P060L022",
         "S13.theorem.P059L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The map n -> 2*n is a similarity from Omega onto its even naturals with inherited order, a proper subset of Omega. Thus similarity with a proper subset is possible despite the later prohibition for principal initial segments."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "The map n -> 2*n is a similarity from Omega onto its even naturals with inherited order, a proper subset of Omega. Thus similarity with a proper subset is possible despite the later prohibition for principal initial segments.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.theorem.P080L027",
@@ -17762,10 +17816,12 @@
         "S18.exercise.P079L046",
         "S14.prose-candidate.P064L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "An order embedding of well ordered X into X, meaning a similarity onto its range with restricted order, satisfies a<=f(a) for each a in X; surjectivity onto X is not assumed."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "An order embedding of well ordered X into X, meaning a similarity onto its range with restricted order, satisfies a<=f(a) for each a in X; surjectivity onto X is not assumed.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.theorem.P080L035",
@@ -17788,10 +17844,12 @@
         "S18.prose-candidate.P080L014",
         "S14.prose-candidate.P062L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Between two well ordered sets there is at most one similarity onto the other."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "Between two well ordered sets there is at most one similarity onto the other.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.theorem.P081L009",
@@ -17813,10 +17871,12 @@
         "S14.definition.P064L020",
         "S18.prose-candidate.P079L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A well ordered X is not similar to any of its strict principal initial segments s(a). This does not forbid similarity to an arbitrary proper subset."
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "summary": "A well ordered X is not similar to any of its strict principal initial segments s(a). This does not forbid similarity to an arbitrary proper subset.",
+      "proof_method": "proved_here",
+      "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
     },
     {
       "id": "S18.definition.P081L020",
@@ -23596,6 +23656,87 @@
       "readable_alias": null,
       "purpose": "The ordinary universally quantified well-ordering proposition.",
       "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.NaturalSegmentEquiv",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.NaturalSegmentEquiv",
+      "readable_alias": null,
+      "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaSegmentEquiv",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.OmegaSegmentEquiv",
+      "readable_alias": null,
+      "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SequenceGraph",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.SequenceGraph",
+      "readable_alias": null,
+      "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SequenceGraphInjective",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.SequenceGraphInjective",
+      "readable_alias": null,
+      "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.RecursionSolution",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.RecursionSolution",
+      "readable_alias": null,
+      "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.RecursionSolutionEquation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.RecursionSolutionEquation",
+      "readable_alias": null,
+      "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.LeastSequenceRuleGraph",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.LeastSequenceRuleGraph",
+      "readable_alias": null,
+      "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SimilarityBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.SimilarityBridge",
+      "readable_alias": null,
+      "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.EvenNaturalBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section18.EvenNaturalBridge",
+      "readable_alias": null,
+      "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+      "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
       "status": "verified",
       "dependencies": []
     }

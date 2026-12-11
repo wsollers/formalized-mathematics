@@ -736,5 +736,86 @@
     "lean_file": "Halmos/NaiveSetTheory/Section17/Criteria.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.NaturalSegmentEquiv",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.NaturalSegmentEquiv",
+    "readable_alias": null,
+    "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaSegmentEquiv",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.OmegaSegmentEquiv",
+    "readable_alias": null,
+    "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SequenceGraph",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.SequenceGraph",
+    "readable_alias": null,
+    "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SequenceGraphInjective",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.SequenceGraphInjective",
+    "readable_alias": null,
+    "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RecursionSolution",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.RecursionSolution",
+    "readable_alias": null,
+    "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RecursionSolutionEquation",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.RecursionSolutionEquation",
+    "readable_alias": null,
+    "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.LeastSequenceRuleGraph",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.LeastSequenceRuleGraph",
+    "readable_alias": null,
+    "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SimilarityBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.SimilarityBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EvenNaturalBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section18.EvenNaturalBridge",
+    "readable_alias": null,
+    "purpose": "Bridge for typed predecessor sequences, well-founded recursion, or Mathlib similarity vocabulary.",
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

@@ -8414,9 +8414,12 @@
       "S14.definition.P064L020",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+    "mathlib_reference": "Set.Iio"
   },
   "S18.theorem.P078L012": {
     "kind": "theorem",
@@ -8427,9 +8430,11 @@
       "S17.theorem.P075L021",
       "S11.definition.P053L015"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.notation.P078L017": {
     "kind": "notation",
@@ -8439,9 +8444,12 @@
       "S18.definition.P078L011",
       "S08.definition.P039L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+    "mathlib_reference": "Set.restrict"
   },
   "S18.definition.P078L018": {
     "kind": "definition",
@@ -8454,9 +8462,12 @@
       "S02.axiom.P014L013",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+    "mathlib_reference": "Pi"
   },
   "S18.theorem.P079L007": {
     "kind": "theorem",
@@ -8468,9 +8479,11 @@
       "S17.theorem.P074L029",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.definition.P079L010": {
     "kind": "definition",
@@ -8482,9 +8495,11 @@
       "S06.prose-candidate.P032L012",
       "S08.notation.P038L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.definition.P079L013": {
     "kind": "definition",
@@ -8496,9 +8511,11 @@
       "S02.axiom.P014L013",
       "S04.prose-candidate.P023L040"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.prose-candidate.P079L014": {
     "kind": "theorem",
@@ -8509,9 +8526,11 @@
       "S18.definition.P079L010",
       "S04.prose-candidate.P023L040"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.prose-candidate.P079L019": {
     "kind": "theorem",
@@ -8524,9 +8543,11 @@
       "S02.axiom.P014L013",
       "S05.definition.P025L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.theorem.P078L023": {
     "kind": "theorem",
@@ -8538,9 +8559,11 @@
       "S18.prose-candidate.P079L014",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.prose-candidate.P079L031": {
     "kind": "notation",
@@ -8549,9 +8572,11 @@
     "dependencies": [
       "S18.theorem.P078L023"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Recursion.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.prose-candidate.P079L035": {
     "kind": "definition",
@@ -8563,9 +8588,12 @@
       "S08.prose-candidate.P039L012",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+    "mathlib_reference": "OrderIso"
   },
   "S18.prose-candidate.P079L041": {
     "kind": "definition",
@@ -8574,9 +8602,12 @@
     "dependencies": [
       "S18.prose-candidate.P079L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+    "mathlib_reference": "OrderIso"
   },
   "S18.exercise.P079L046": {
     "kind": "exercise",
@@ -8586,10 +8617,13 @@
       "S18.prose-candidate.P079L041",
       "S14.prose-candidate.P063L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "source_locator_note": "Heading extracted at PDF 79 line 46 after body lines 43-44; second assertion continues on PDF 80 lines 7-8.",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+    "mathlib_reference": "OrderIso.lt_iff_lt"
   },
   "S18.prose-candidate.P080L008": {
     "kind": "exercise",
@@ -8601,9 +8635,11 @@
       "S08.definition.P040L032",
       "S08.prose-candidate.P039L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.theorem.P080L009": {
     "kind": "theorem",
@@ -8613,9 +8649,12 @@
       "S18.prose-candidate.P079L041",
       "S08.prose-candidate.P039L034"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+    "mathlib_reference": "OrderIso.refl"
   },
   "S18.theorem.P080L012": {
     "kind": "theorem",
@@ -8625,9 +8664,12 @@
       "S18.prose-candidate.P079L041",
       "S10.definition.P046L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+    "mathlib_reference": "OrderIso.symm"
   },
   "S18.prose-candidate.P080L014": {
     "kind": "theorem",
@@ -8637,9 +8679,12 @@
       "S18.prose-candidate.P079L041",
       "S10.definition.P048L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+    "mathlib_reference": "OrderIso.trans"
   },
   "S18.theorem.P080L017": {
     "kind": "theorem",
@@ -8654,9 +8699,11 @@
       "S05.prose-candidate.P027L042",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.theorem.P080L019": {
     "kind": "theorem",
@@ -8667,9 +8714,11 @@
       "S17.prose-candidate.P074L006",
       "S07.definition.P036L007"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.prose-candidate.P080L023": {
     "kind": "definition",
@@ -8680,9 +8729,12 @@
       "S13.prose-candidate.P058L048",
       "S08.definition.P040L046"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction.",
+    "mathlib_reference": "Even"
   },
   "S18.theorem.P080L025": {
     "kind": "theorem",
@@ -8695,9 +8747,11 @@
       "S13.prose-candidate.P060L022",
       "S13.theorem.P059L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.theorem.P080L027": {
     "kind": "theorem",
@@ -8709,9 +8763,11 @@
       "S18.exercise.P079L046",
       "S14.prose-candidate.P064L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.theorem.P080L035": {
     "kind": "theorem",
@@ -8723,9 +8779,11 @@
       "S18.prose-candidate.P080L014",
       "S14.prose-candidate.P062L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.theorem.P081L009": {
     "kind": "theorem",
@@ -8736,9 +8794,11 @@
       "S14.definition.P064L020",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section18/Similarity.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Typed predecessor functions and Mathlib order isomorphisms. SequenceGraphInjective identifies the bounded sequence domain with a subset of PowerSet(W times X). Recursion uses WellFounded.fix; LeastSequenceRuleGraph proves agreement with the source intersection construction."
   },
   "S18.definition.P081L020": {
     "kind": "definition",
