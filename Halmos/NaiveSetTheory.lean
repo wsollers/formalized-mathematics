@@ -16,5 +16,6 @@ import Halmos.NaiveSetTheory.Section09.Products
 import Halmos.NaiveSetTheory.Section10.Images
 import Halmos.NaiveSetTheory.Section10.Composites
 import Halmos.NaiveSetTheory.Section10.Characterizations
+import Halmos.NaiveSetTheory.Section11.Infinity
 
 /-! Ordinary Mathlib formalization following Halmos/PROMPT.md. -/

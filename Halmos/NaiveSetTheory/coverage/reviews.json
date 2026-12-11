@@ -4447,9 +4447,10 @@
       "S05.prose-candidate.P027L042",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "proved_here"
   },
   "S11.theorem.P050L022": {
     "kind": "theorem",
@@ -4460,9 +4461,10 @@
       "S03.prose-candidate.P018L016",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "proved_here"
   },
   "S11.prose-candidate.P051L042": {
     "kind": "definition",
@@ -4472,9 +4474,11 @@
       "S04.definition.P021L039",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Insert.insert"
   },
   "S11.notation.P052L010": {
     "kind": "notation",
@@ -4483,9 +4487,11 @@
     "dependencies": [
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Insert.insert"
   },
   "S11.theorem.P052L018": {
     "kind": "theorem",
@@ -4496,9 +4502,10 @@
       "S08.definition.P040L044",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "proved_here"
   },
   "S11.theorem.P052L019": {
     "kind": "theorem",
@@ -4509,9 +4516,10 @@
       "S08.definition.P040L046",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "proved_here"
   },
   "S11.definition.P052L020": {
     "kind": "definition",
@@ -4524,9 +4532,10 @@
       "S11.prose-candidate.P051L042",
       "S04.prose-candidate.P022L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "proved_here"
   },
   "S11.prose-candidate.P052L021": {
     "kind": "notation",
@@ -4536,9 +4545,11 @@
       "S08.definition.P040L042",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.toZFSet"
   },
   "S11.axiom.P052L026": {
     "kind": "axiom",
@@ -4548,9 +4559,12 @@
       "S08.definition.P040L042",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.omega, ZFSet.omega_zero, ZFSet.omega_succ",
+    "representation_note": "PROMPT.md replaces the withdrawn encoded axiom with this ordinary theorem about Mathlib ZFSet.omega."
   },
   "S11.definition.P052L032": {
     "kind": "definition",
@@ -4560,9 +4574,10 @@
       "S08.definition.P040L042",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "proved_here"
   },
   "S11.prose-candidate.P052L034": {
     "kind": "theorem",
@@ -4572,9 +4587,10 @@
       "S11.definition.P052L032",
       "S04.prose-candidate.P023L040"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "proved_here"
   },
   "S11.definition.P052L034O02": {
     "kind": "definition",
@@ -4587,9 +4603,12 @@
       "S02.axiom.P014L013",
       "S04.prose-candidate.P023L040"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.omega",
+    "representation_note": "Alias of Mathlib ZFSet.omega; OmegaConstructionBridge proves equality with the source bounded-intersection construction for every successor-set witness."
   },
   "S11.theorem.P052L035": {
     "kind": "theorem",
@@ -4600,9 +4619,10 @@
       "S11.prose-candidate.P052L034",
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "proved_here"
   },
   "S11.theorem.P052L039": {
     "kind": "theorem",
@@ -4612,9 +4632,10 @@
       "S11.theorem.P052L035",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "proved_here"
   },
   "S11.prose-candidate.P052L041": {
     "kind": "definition",
@@ -4623,9 +4644,12 @@
     "dependencies": [
       "S11.definition.P052L034O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat",
+    "representation_note": "Mathlib Nat is the carrier. NaturalNumberBridge proves its finite-ordinal realization is bijective onto the members of ZFSet.omega."
   },
   "S11.theorem.P053L013": {
     "kind": "theorem",
@@ -4635,9 +4659,11 @@
       "S11.prose-candidate.P051L042",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.mem_insert_of_mem"
   },
   "S11.theorem.P053L014": {
     "kind": "theorem",
@@ -4646,9 +4672,11 @@
     "dependencies": [
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.mem_insert"
   },
   "S11.definition.P053L015": {
     "kind": "definition",
@@ -4659,9 +4687,11 @@
       "S11.definition.P052L034O02",
       "S09.definition.P042L005"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Option length selects Fin n for finite sequences and Nat for infinite ones; both cases are ordinary function types."
   },
   "S11.notation.P053L017": {
     "kind": "notation",
@@ -4674,9 +4704,12 @@
       "S09.definition.P044L019",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Iic, Set.univ, Set.Ici",
+    "representation_note": "The notation records the three index sets Iic n, univ, and Ici 1. Existing Mathlib indexed unions/intersections and Set.pi operate on these sets; SequenceIndexBridge relates Iic n to n+1 and Ici 1 to nonzero indices."
   },
   "S12.theorem.P054L011": {
     "kind": "theorem",

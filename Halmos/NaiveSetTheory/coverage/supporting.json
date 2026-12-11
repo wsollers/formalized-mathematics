@@ -178,5 +178,77 @@
     "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.SuccessorBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section11.SuccessorBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib insert-self equals the source union with singleton.",
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ThreeBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section11.ThreeBridge",
+    "readable_alias": null,
+    "purpose": "The third finite set equals the displayed triple.",
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NumeralPSetBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section11.NumeralPSetBridge",
+    "readable_alias": null,
+    "purpose": "Ordinal finite numerals agree with Mathlib presets used to construct omega.",
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NumeralSuccessorBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section11.NumeralSuccessorBridge",
+    "readable_alias": null,
+    "purpose": "Finite numeral realization preserves successor.",
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaMembershipBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section11.OmegaMembershipBridge",
+    "readable_alias": null,
+    "purpose": "Members of Mathlib omega are exactly finite numeral realizations.",
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaConstructionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section11.OmegaConstructionBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib omega agrees with the bounded intersection of successor subsets of an infinity witness.",
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NaturalNumberBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section11.NaturalNumberBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib Nat is bijective with members of ZFSet.omega.",
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SequenceIndexBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section11.SequenceIndexBridge",
+    "readable_alias": null,
+    "purpose": "Finite and positive indexing conventions match the source notation.",
+    "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

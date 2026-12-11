@@ -2123,10 +2123,12 @@
         "S04.definition.P021L039",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For any set x, successor x+ is x union {x}; no natural-number restriction."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "For any set x, successor x+ is x union {x}; no natural-number restriction.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Insert.insert"
     },
     {
       "id": "S11.prose-candidate.P052L021",
@@ -2147,10 +2149,12 @@
         "S08.definition.P040L042",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Ordinary finite numeral strings abbreviate successive applications of successor to zero; no new infinite construction is assumed."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "Ordinary finite numeral strings abbreviate successive applications of successor to zero; no new infinite construction is assumed.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.toZFSet"
     },
     {
       "id": "S11.axiom.P052L026",
@@ -2171,10 +2175,13 @@
         "S08.definition.P040L042",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "There exists a set containing zero and containing x+ whenever it contains x. This is an encoded source axiom, not an unrestricted comprehension principle."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "There exists a set containing zero and containing x+ whenever it contains x. This is an encoded source axiom, not an unrestricted comprehension principle.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.omega, ZFSet.omega_zero, ZFSet.omega_succ",
+      "representation_note": "PROMPT.md replaces the withdrawn encoded axiom with this ordinary theorem about Mathlib ZFSet.omega."
     },
     {
       "id": "S11.prose-candidate.P052L034",
@@ -2195,10 +2202,11 @@
         "S11.definition.P052L032",
         "S04.prose-candidate.P023L040"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The intersection of a nonempty set of successor sets is a successor set."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "The intersection of a nonempty set of successor sets is a successor set.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S11.prose-candidate.P052L041",
@@ -2218,10 +2226,13 @@
       "dependencies": [
         "S11.definition.P052L034O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A natural number is an element of Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "A natural number is an element of Omega.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat",
+      "representation_note": "Mathlib Nat is the carrier. NaturalNumberBridge proves its finite-ordinal realization is bijective onto the members of ZFSet.omega."
     },
     {
       "id": "S12.prose-candidate.P055L011",
@@ -12426,10 +12437,11 @@
         "S05.prose-candidate.P027L042",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Collection of pairs {a,b} with distinct a,b in a fixed X, bounded by the power set of X."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "Collection of pairs {a,b} with distinct a,b in a fixed X, bounded by the power set of X.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S11.theorem.P050L022",
@@ -12451,10 +12463,11 @@
         "S03.prose-candidate.P018L016",
         "S04.prose-candidate.P020L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "There is no set whose elements are exactly all unordered pairs of distinct sets. Union would yield a universal set; two distinct sets suffice to supply a partner for each set."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "There is no set whose elements are exactly all unordered pairs of distinct sets. Union would yield a universal set; two distinct sets suffice to supply a partner for each set.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S11.notation.P052L010",
@@ -12474,10 +12487,12 @@
       "dependencies": [
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Prime is an alternative notation for successor."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "Prime is an alternative notation for successor.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Insert.insert"
     },
     {
       "id": "S11.theorem.P052L018",
@@ -12499,10 +12514,11 @@
         "S08.definition.P040L044",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The previously defined one equals the successor of zero."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "The previously defined one equals the successor of zero.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S11.theorem.P052L019",
@@ -12524,10 +12540,11 @@
         "S08.definition.P040L046",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The previously defined two equals the successor of one."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "The previously defined two equals the successor of one.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S11.definition.P052L020",
@@ -12551,10 +12568,11 @@
         "S11.prose-candidate.P051L042",
         "S04.prose-candidate.P022L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Three is the successor of two and equals {0,1,2}."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "Three is the successor of two and equals {0,1,2}.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S11.definition.P052L032",
@@ -12575,10 +12593,11 @@
         "S08.definition.P040L042",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A is a successor set iff zero belongs to A and x+ belongs to A whenever x belongs to A."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "A is a successor set iff zero belongs to A and x+ belongs to A whenever x belongs to A.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S11.definition.P052L034O02",
@@ -12602,10 +12621,13 @@
         "S02.axiom.P014L013",
         "S04.prose-candidate.P023L040"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Using a successor-set witness A, form the intersection of all successor subsets of A; this bounded family exists and is nonempty since it contains A."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "Using a successor-set witness A, form the intersection of all successor subsets of A; this bounded family exists and is nonempty since it contains A.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.omega",
+      "representation_note": "Alias of Mathlib ZFSet.omega; OmegaConstructionBridge proves equality with the source bounded-intersection construction for every successor-set witness."
     },
     {
       "id": "S11.theorem.P052L035",
@@ -12627,10 +12649,11 @@
         "S11.prose-candidate.P052L034",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega is a successor set included in every successor set; use intersection with the chosen witness to obtain global minimality."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "Omega is a successor set included in every successor set; use intersection with the chosen witness to obtain global minimality.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S11.theorem.P052L039",
@@ -12651,10 +12674,11 @@
         "S11.theorem.P052L035",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "There is exactly one least successor set; hence Omega is independent of the infinity witness."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "There is exactly one least successor set; hence Omega is independent of the infinity witness.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S11.theorem.P053L013",
@@ -12675,10 +12699,12 @@
         "S11.prose-candidate.P051L042",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set is included in its successor; the displayed 7 and 8 example is an instance."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "Every set is included in its successor; the displayed 7 and 8 example is an instance.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.mem_insert_of_mem"
     },
     {
       "id": "S11.theorem.P053L014",
@@ -12698,10 +12724,12 @@
       "dependencies": [
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set belongs to its successor; the displayed 7 and 8 example is an instance."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "Every set belongs to its successor; the displayed 7 and 8 example is an instance.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.mem_insert"
     },
     {
       "id": "S11.definition.P053L015",
@@ -12723,10 +12751,12 @@
         "S11.definition.P052L034O02",
         "S09.definition.P042L005"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A sequence is a family indexed by a natural number (finite) or by Omega (infinite). This classification concerns the domain, not the range."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "A sequence is a family indexed by a natural number (finite) or by Omega (infinite). This classification concerns the domain, not the range.",
+      "proof_method": "proved_here",
+      "representation_note": "Option length selects Fin n for finite sequences and Nat for infinite ones; both cases are ordinary function types."
     },
     {
       "id": "S11.notation.P053L017",
@@ -12750,10 +12780,13 @@
         "S09.definition.P044L019",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Finite unions, intersections and products indexed from 0 through n mean index n+; infinite versions mean index Omega. These displayed intersections have nonempty domains. Starting at 1 uses Omega minus {0}."
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "summary": "Finite unions, intersections and products indexed from 0 through n mean index n+; infinite versions mean index Omega. These displayed intersections have nonempty domains. Starting at 1 uses Omega minus {0}.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Iic, Set.univ, Set.Ici",
+      "representation_note": "The notation records the three index sets Iic n, univ, and Ici 1. Existing Mathlib indexed unions/intersections and Set.pi operate on these sets; SequenceIndexBridge relates Iic n to n+1 and Ici 1 to nonzero indices."
     },
     {
       "id": "S12.theorem.P054L011",
@@ -22424,6 +22457,78 @@
       "readable_alias": null,
       "purpose": "SetRel dom and cod agree with the coordinate images used in earlier sections.",
       "lean_file": "Halmos/NaiveSetTheory/Section10/Composites.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SuccessorBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section11.SuccessorBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib insert-self equals the source union with singleton.",
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ThreeBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section11.ThreeBridge",
+      "readable_alias": null,
+      "purpose": "The third finite set equals the displayed triple.",
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.NumeralPSetBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section11.NumeralPSetBridge",
+      "readable_alias": null,
+      "purpose": "Ordinal finite numerals agree with Mathlib presets used to construct omega.",
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.NumeralSuccessorBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section11.NumeralSuccessorBridge",
+      "readable_alias": null,
+      "purpose": "Finite numeral realization preserves successor.",
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaMembershipBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section11.OmegaMembershipBridge",
+      "readable_alias": null,
+      "purpose": "Members of Mathlib omega are exactly finite numeral realizations.",
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaConstructionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section11.OmegaConstructionBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib omega agrees with the bounded intersection of successor subsets of an infinity witness.",
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.NaturalNumberBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section11.NaturalNumberBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib Nat is bijective with members of ZFSet.omega.",
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SequenceIndexBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section11.SequenceIndexBridge",
+      "readable_alias": null,
+      "purpose": "Finite and positive indexing conventions match the source notation.",
+      "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
       "status": "verified",
       "dependencies": []
     }
