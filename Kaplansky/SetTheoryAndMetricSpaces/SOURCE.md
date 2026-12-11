@@ -64,17 +64,24 @@ Statuses:
 - `implemented`: declaration and alias written, awaiting current verification.
 - `verified`: compiler and axiom audit succeeded for the implementation.
 
-The 20 opening reviewed items were checked against PDF images 16-18. The
-remaining candidate inventory is open. No page is yet certified exhaustively
-reviewed. Full source inventory must precede book formalization.
+Sections 1.1 and 1.2 have been reviewed against PDF images 15-23. The eight
+pages PDF 15-22 are fully audited; PDF 23 is audited only through line 18.
+`opening_audit.json` records paragraph accounting and scope decisions. All
+opening definitions, displayed laws, exercise labels and subparts have source
+records. Proofs and cardinality exercises still have separate completion states.
+`exclusions.json` records reviewed duplicate candidates and nonmathematical
+prose, with reasons; excluded items cannot also have review overlays.
+
+On 2026-12-10 the user explicitly authorized formalizing audited sections while
+continuing the rest of the source audit. This replaces the earlier whole-book
+inventory prerequisite. The remaining book inventory is still open.
 
 ## Domain issues
 
-`coverage/issues.json` records unresolved questions. PDF images 82, 122, and
-126 confirm that the metric-space definition permits the empty set while
-Theorems 77 and 79 do not explicitly require nonemptiness. The empty complete
-space has no fixed point and is of first category. Therefore their unrestricted
-literal formulations cannot be proved. Nonempty-space corrections must be
-recorded explicitly, with the original formulation retained; further convention
-review remains necessary. Related extrema and product statements also need
-domain review. This affects those statements, not independent inventory work.
+The recorded metric nonemptiness issue is resolved at the statement level in
+`DOMAIN_AUDIT.md`, after checking the relevant page images and surrounding
+definitions. Empty metric spaces remain allowed. Attainment, product converses,
+fixed points, and second-category conclusions have explicit corrections attached
+to their source entries. Those metric theorems are not yet implemented. A resolved
+issue is not proof verification, nor a claim that the rest of the book has no
+undiscovered domain issues.

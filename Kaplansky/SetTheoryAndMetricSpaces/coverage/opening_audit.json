@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "1.1": {
+      "source_span": {
+        "start": [
+          15,
+          5
+        ],
+        "end": [
+          17,
+          44
+        ]
+      },
+      "review": "complete",
+      "evidence": "PDF images 15-17 and Librarian lines compared. Every definition, asserted inclusion law, mathematical example claim and all eight exercises are inventoried. Named-person enumerations are illustrations of notation, not independent mathematical claims."
+    },
+    "1.2": {
+      "source_span": {
+        "start": [
+          18,
+          3
+        ],
+        "end": [
+          23,
+          18
+        ]
+      },
+      "review": "complete",
+      "evidence": "PDF images 18-23 and Librarian lines compared. All definitions, equations (including primes), examples, claims and exercises are inventoried. Exercises 3, 7, 8 and 9 have separately tracked subparts. Proof-internal rewrites are covered by their enclosing result."
+    }
+  },
+  "paragraph_accounting": {
+    "15": "Set vocabulary, membership, enumeration, a five-member example, and positive integers. Named-person and further bare numeric lists illustrate enumeration.",
+    "16": "Predicate-defined sets, quadratic example, empty set, disjointness, singleton and nesting, inclusion and proper inclusion, extensionality and antisymmetry. Historical comments and alternative subset glyphs add no mathematical obligations.",
+    "17": "Continuation of equality proof method, transitivity, reflexivity, empty inclusion, powerset, reversed inclusion; Exercises 1-8.",
+    "18": "Intersection, characteristic membership, three examples, union and examples, equations 1-4 and 1-prime through 4-prime.",
+    "19": "Venn diagrams and history are motivational; equation 5 and its proof continued on the next page.",
+    "20": "Proof of 5, equation 5-prime, forward reference to Boolean-ring Exercise 9, relative complement, equations 6-9. Historical achievements mentioned in the biographical note are not asserted as results proved in this text.",
+    "21": "Complement injectivity, equation 5-double-prime and proof, difference and restriction identity, complement as difference, triple and finite intersection.",
+    "22": "Arbitrary indexed intersection and union, index-set convention; Exercises 1-8 including numerical subparts and finite cardinality notation.",
+    "23:1-18": "Continuation of Exercise 8(c,d); symmetric difference and Boolean-ring Exercise 9(a,b); cofinite definition and Exercise 10."
+  },
+  "boundary_decisions": [
+    "Typed ambient sets may be empty. Inclusion is non-strict.",
+    "Exercise 1.2.8(c,d) intersections are explicitly relative to U, including an empty index family.",
+    "Equation 8 and equation 9 are proved in the stronger form valid without subset hypotheses; the printed special cases follow immediately.",
+    "Exercise 1.2.9(b) includes the trivial Boolean ring when A is empty; no axiom that zero differs from one is introduced."
+  ],
+  "workflow": "User authorized section-by-section formalization while the remaining whole-book inventory continues."
+}

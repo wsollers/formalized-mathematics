@@ -1,7 +1,7 @@
 [
   {
     "id": "metric-nonempty",
-    "status": "open",
+    "status": "resolved",
     "affected_items": [
       "theorem-68",
       "theorem-69",
@@ -26,8 +26,8 @@
         "line_start": 15
       }
     ],
-    "review": "PDF images 82, 122 and 126 checked. Related statements 68, 69 and 76 inspected in Librarian text only.",
+    "review": "PDF images 82, 113, 114, 121, 122 and 126 checked; surrounding definitions and proof continuation read through Librarian.",
     "problem": "The metric-space definition does not exclude the empty set. The empty complete metric space has no fixed point and is a countable union of nowhere dense sets. Thus the literal unrestricted statements of Theorems 77 and 79 fail. Attained extrema and product converses also need domain review.",
-    "next_step": "Audit surrounding conventions. Record any necessary nonemptiness correction explicitly beside the source statement before formalizing affected results; do not silently change the domain."
+    "resolution": "Explicit source corrections in DOMAIN_AUDIT.md: retain empty metric spaces; finite diameter and boundedness unconditional, attainment conditional on nonemptiness; Theorem 76 equivalences for nonempty factors; Theorems 77 and 79 require nonempty space. Preserve real k < 1 in Theorem 77 via max(k,0). Resolution is a statement contract, not a completed proof."
   }
 ]

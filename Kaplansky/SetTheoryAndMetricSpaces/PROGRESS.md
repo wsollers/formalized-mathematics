@@ -1,44 +1,64 @@
 # Kaplansky formalization progress
 
-Status on 2026-12-10: **source inventory in progress; no book proofs implemented**.
+Status on 2026-12-10: **opening source audit complete; formalization begun**.
+The user authorized section-by-section proofs while the remaining book audit
+continues, replacing the earlier whole-book inventory prerequisite.
 
-- Retrieved 154/154 pages from authoritative source SRC-000402.
-- Located every numbered heading in the sequence Theorems 1-79 and Lemmas 1-2.
-- Located the unnumbered appendix theorem separately.
-- Current manifest: 613 entries, consisting of 85 theorem entries (79 numbered,
-  six unnumbered), two lemmas, 44 definitions, eight equations, two principles,
-  246 exercise labels, and 226 unclassified prose candidates.
-- Reviewed 20 opening mathematical items against PDF images, with names and
-  dependencies; 593 entries remain merely located.
-- Implemented/verified book declarations: **0**. Numbered theorem coverage: **0/79**.
-- Exhaustive page audit: **0/154** complete. Six pages have partial reviews.
+## Verified work
 
-The candidate count is not a count of distinct mathematical obligations and is
-not evidence of exhaustive source coverage. No full-book or chapter completion
-is claimed. The root README remains empty and book material remains outside Git.
+- Sections 1.1 and 1.2 have complete source inventories, including definitions,
+  displayed equations, mathematical example claims, exercises and their subparts.
+  See `coverage/opening_audit.json` for paragraph accounting.
+- Eight pages (PDF 15-22) are fully audited. PDF 23 is audited through line 18;
+  seven pages total have partial audits. The other pages remain pending.
+- **59 source entries and two implementation helpers are verified**. The audit
+  checks 120 constants including aliases.
+- Implemented: membership, empty and singleton sets, inclusion and powersets;
+  extensionality and inclusion laws; binary and indexed set operations;
+  relative complementation; all displayed Section 1.2 equations; Exercises
+  1.1.1-2 and 1.2.1-2, 4-5, 7-8, and 9(a).
+- Numbered book theorem coverage is still **0/79**: the book's first numbered
+  theorem is in Chapter 2. Section 1.2 equation labels are not theorem numbers.
+- No proof placeholders or custom axioms. The compiler reports only standard
+  `propext`, `Quot.sound`, and `Classical.choice`, explained in REPRESENTATION.md.
+
+## Source and domain audit
+
+All 154 pages were retrieved from authoritative source SRC-000402. The manifest
+has 635 entries: 59 verified, 25 inventoried, and 551 merely located. Candidate
+counts are not counts of distinct mathematical obligations or proof completion.
+Sixteen repeated or nonmathematical candidate passages were explicitly excluded
+with reasons rather than silently dropped.
+
+The recorded metric nonemptiness issue is **resolved at the statement level**.
+DOMAIN_AUDIT.md retains empty metric spaces and gives explicit corrections for
+Theorems 68, 69, 76, 77 and 79, with counterexamples to the unrestricted claims.
+Theorem 77 retains its printed real k < 1 condition via max(k,0). The affected
+metric proofs remain unimplemented. No claim is made that all domain issues
+in the unaudited remainder of the book have been discovered.
 
 ## Remaining work
 
-1. Audit every page, including exercises and all three appendices. Split
-   multi-concept definitions and exercise subparts, remove duplicate or irrelevant
-   prose candidates, and locate implicit statements and defining axioms.
-2. Complete statement summaries, aliases, dependencies, and domain review.
-   Resolve the recorded empty-space issues without silently weakening statements.
-3. After the complete source inventory, select and justify representations;
-   pin compatible mathlib if needed, then implement proofs in dependency order.
-4. Compile coherent increments, audit aliases and axioms, and promote coverage
-   only with evidence. Commit verified increments and rerun full acceptance.
+1. Finish opening numerical and cardinality exercises and examples, including
+   mixed-depth finite sets and the Boolean-ring construction in Exercise 1.2.9(b).
+2. Audit Section 1.3 next, then the remaining chapters and appendices; continue
+   splitting prose definitions, claims, and exercise subparts. Complete statements,
+   aliases, dependency lists and domain review before implementing each section.
+3. Formalize in dependency order, retaining explicit source corrections. Pin
+   compatible mathlib if introduced; the current proofs use Lean core only.
+4. Keep compiling and auditing coherent increments. Full-book acceptance must
+   continue to fail until all source and proof obligations are complete.
 
-The source is available; there is no external access blocker. The unresolved
-metric-domain issue prevents literal formalization of affected statements,
-but independent source review remains possible.
+## Validation
 
-## Validation of this checkpoint
-
-- Default Lake build and Kaplansky declaration audit passed (zero declarations).
-- All eight Kaplansky coverage regression tests passed.
-- All 13 existing Landau checker tests passed; Landau's build, alias checks,
-  and axiom audit passed for 329 source and supporting declarations.
-- Full Kaplansky acceptance failed as expected on unfinished inventory,
-  page reviews, unverified items, prose classification, and source issues.
-- `git diff --check` passed.
+- Kaplansky target build and declaration/alias/transitive-axiom audit passed:
+  61 declarations, 120 constants including aliases.
+- Nine Kaplansky checker tests and 13 shared/Landau checker tests passed.
+  The new compiler regression checks that an unrelated broken book cannot
+  contaminate this book's build or source fingerprints.
+- A separate live Landau coverage check encountered concurrent, unregistered
+  Chapter IV multiplication/division declarations. Those files were not changed
+  for this task; no current whole-repository verification is claimed.
+- Full-book acceptance failed as expected: unfinished inventory, page audit,
+  576 unverified source entries, and unclassified prose remain.
+- Root README remains empty; PDFs, extracts, and renders remain outside Git.

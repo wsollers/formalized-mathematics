@@ -192,7 +192,7 @@ def run(command):
 
 
 def verify(items, module="Landau", directory="coverage"):
-    output = run(["lake", "build"])
+    output = run(["lake", "build", module])
     claimed = [item for item in items if item["status"] in ("implemented", "verified")]
     lines = [f"import {module}", "set_option autoImplicit false"]
     audit_count = 0
@@ -231,7 +231,8 @@ def verify(items, module="Landau", directory="coverage"):
               "axiom_dependencies": axiom_dependencies,
               "lean_source_sha256": {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                                      for p in sorted(ROOT.rglob("*.lean"))
-                                     if ".lake" not in p.relative_to(ROOT).parts}}
+                                     if ".lake" not in p.relative_to(ROOT).parts
+                                     and p.relative_to(ROOT).parts[0] in {module, module + ".lean"}}}
     (path.parent / "verification.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
     return len(claimed)
 

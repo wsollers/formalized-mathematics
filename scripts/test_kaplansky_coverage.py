@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import check_coverage as shared
 import check_kaplansky_coverage as coverage
@@ -53,6 +54,25 @@ class KaplanskyCoverageTests(unittest.TestCase):
     def test_alias_cannot_use_other_books_namespace(self):
         self.manifest["items"][0]["readable_alias"] = "Landau.WrongBook"
         self.assertTrue(any("wrong namespace" in e for e in coverage.validate_manifest(self.manifest)))
+
+    def test_book_build_and_fingerprints_exclude_unrelated_work(self):
+        base = shared.ROOT / ".lake/kaplansky-coverage-tests"
+        base.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=base) as directory:
+            root = Path(directory)
+            (root / "lean-toolchain").write_text("leanprover/lean4:v4.32.1\n")
+            (root / "lakefile.toml").write_text(
+                'name = "scoped-audit-test"\ndefaultTargets = ["Landau", "Kaplansky"]\n'
+                '[[lean_lib]]\nname = "Landau"\n[[lean_lib]]\nname = "Kaplansky"\n')
+            (root / "Landau.lean").write_text("this is deliberately invalid Lean\n")
+            (root / "Kaplansky.lean").write_text(
+                "theorem checkMe : True := True.intro\nabbrev CheckMe := checkMe\n")
+            row = {"id": "fixture", "status": "implemented", "lean_declaration": "checkMe",
+                   "readable_alias": "CheckMe", "lean_file": "Kaplansky.lean"}
+            with patch.object(shared, "ROOT", root):
+                self.assertEqual(shared.verify([row], module="Kaplansky", directory="audit"), 1)
+            report = json.loads((root / ".lake/audit/verification.json").read_text())
+            self.assertEqual(set(report["lean_source_sha256"]), {"Kaplansky.lean"})
 
 
 if __name__ == "__main__":

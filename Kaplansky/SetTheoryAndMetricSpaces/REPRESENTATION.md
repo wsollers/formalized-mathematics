@@ -1,7 +1,28 @@
 # Representation requirements
 
-No book declarations are implemented yet. These are constraints on the future
-formalization, not claims of verified equivalences.
+Sections 1.1-1.2 now use `SetOf α := α → Prop`, with α universe-polymorphic
+and possibly empty. Membership is predicate application; inclusion is implication
+at every element; equality is ordinary function equality. The extensionality
+theorem proves that this equality agrees with equality of members in both
+directions. Powersets are predicates on `SetOf α`, not a universal set of all sets.
+Mixed-depth finite-set examples in Exercise 1.1.3 are not implemented yet; they
+will need a common carrier for finite nested sets rather than an invalid
+identification of objects of different types.
+
+All implemented source declarations have direct PascalCase abbrev aliases,
+including unnumbered items. Displayed equation labels retain their numbers and
+prime suffixes. These are not the book's globally numbered theorems.
+
+Relative complement is `U x ∧ not A x`. Double complementation and complement
+partition retain the hypothesis that A is included in U. The binary De Morgan
+laws hold even without inclusion hypotheses and are proved in this stronger
+form, which includes the book's stated cases. Indexed intersections may be
+empty; Exercise 8(c,d) explicitly restricts them to U. This avoids accidentally
+asserting that an intersection over no indices is U when its ambient type is
+larger than U.
+
+The remaining constraints below guide future chapters; no unimplemented
+equivalence is claimed verified.
 
 Preserve Kaplansky's inclusive meaning of the subset symbol. Distinguish
 membership, inclusion, proper inclusion, and equality. A typed predicate model
@@ -28,4 +49,8 @@ Distinguish defining axioms of structures from globally assumed principles.
 Zorn's lemma and choice must be recorded with their roles and dependencies;
 do not add custom Lean axioms to discharge theorems. The compiler audit permits
 only Lean's standard `propext`, `Classical.choice`, and `Quot.sound`. Explain
-their use when actual implementations are introduced. No use is claimed now.
+their use in implementations. The current axiom audit records `propext` for
+predicate extensionality, `Quot.sound` through Lean's derivation of function
+extensionality, and `Classical.choice` through classical propositional case
+analysis and double-negation elimination. No custom axioms or proof placeholders
+are permitted. Elementary constructive laws use direct logical proofs.

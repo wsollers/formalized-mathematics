@@ -128,7 +128,7 @@ def section_at(pdf, line):
     return next(s for p, l, s in reversed(SECTIONS) if (p, l) <= (pdf, line))
 
 
-def generate(source, reviews=None, additions=None, page_reviews=None):
+def generate(source, reviews=None, additions=None, page_reviews=None, exclusions=None):
     if source["source_id"] != SOURCE_ID or source["book"]["sha256"] != SOURCE_SHA:
         raise ValueError("Wrong source identity")
     if [p["pdf_page"] for p in source["pages"]] != list(range(1, 155)):
@@ -190,6 +190,15 @@ def generate(source, reviews=None, additions=None, page_reviews=None):
                    "lean_file": None}
             rows.append(row)
     rows.extend(additions)
+    exclusions = exclusions or {}
+    generated_ids = {r["id"] for r in rows}
+    if exclusions.keys() - generated_ids:
+        raise ValueError(f"Orphaned exclusions: {exclusions.keys() - generated_ids}")
+    if any(not reason.strip() for reason in exclusions.values()):
+        raise ValueError("Every excluded candidate requires an audit reason")
+    if exclusions.keys() & reviews.keys():
+        raise ValueError("A reviewed item cannot also be excluded")
+    rows = [r for r in rows if r["id"] not in exclusions]
     counts = Counter(r["id"] for r in rows)
     if any(n != 1 for n in counts.values()):
         raise ValueError(f"Duplicate IDs: {[k for k,v in counts.items() if v != 1]}")
@@ -206,7 +215,7 @@ def generate(source, reviews=None, additions=None, page_reviews=None):
             "pdf_pages": 154, "numbered_heading_inventory_complete": True,
             "full_source_inventory_complete": False,
             "note": "Candidate locations only; prose detection is not exhaustive, and exercise subparts need review.",
-            "items": rows, "supporting_declarations": [],
+            "items": rows, "excluded_candidates": exclusions, "supporting_declarations": [],
             "pages": [{"pdf_page": p["pdf_page"],
                        "printed_page": roman[p["pdf_page"]-1] if p["pdf_page"] <= 14 else str(p["pdf_page"]-14),
                        "librarian_printed_page": p["printed_page"],
@@ -223,7 +232,8 @@ def main():
         path = DEST / name
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
     manifest = generate(json.loads(args.source.read_text(encoding="utf-8")),
-                        read("reviews.json", {}), read("additions.json", []), read("page_reviews.json", {}))
+                        read("reviews.json", {}), read("additions.json", []), read("page_reviews.json", {}),
+                        read("exclusions.json", {}))
     manifest["supporting_declarations"] = read("supporting.json", [])
     DEST.mkdir(parents=True, exist_ok=True)
     (DEST / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "support:SetOf",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.SetOf",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean",
+    "status": "verified",
+    "purpose": "Universe-polymorphic predicate representation of a set on an explicit ambient type.",
+    "dependencies": []
+  },
+  {
+    "id": "support:BoundedIndexedIntersection",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.boundedIndexedIntersection",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/IndexedOperations.lean",
+    "status": "verified",
+    "purpose": "Intersection inside U, including the empty index family, for Exercise 8(c,d).",
+    "dependencies": [
+      "1.2.prose-candidate.P022L009",
+      "1.2.definition.P018L006O01"
+    ]
+  }
+]

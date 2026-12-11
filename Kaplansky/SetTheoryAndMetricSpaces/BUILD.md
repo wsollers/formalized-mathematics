@@ -26,7 +26,9 @@ The checker validates source identity, numbered headings, page references,
 names, dependency references, review metadata, and the empty root README.
 It reuses Landau's comment-aware placeholder scanner, direct alias check,
 compiler checks, alias-equality checks, and transitive axiom audit. Book source
-scans are scoped so each manifest accounts for its own declarations. Generated
+scans, build targets, and source fingerprints are scoped so each manifest
+accounts for its own declarations without depending on unrelated work in
+another book. Generated
 audit files live in `.lake/kaplansky-coverage`; Landau retains `.lake/coverage`.
 Every authored helper must be registered. Source fidelity and exhaustive
 inventory remain human/source-review obligations, not compiler conclusions.
