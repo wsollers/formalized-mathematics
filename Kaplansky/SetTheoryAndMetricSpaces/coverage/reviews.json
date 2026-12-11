@@ -9870,50 +9870,50 @@
   },
   "6.1.exercise-1": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The first coordinate projection of a metric product is an open map.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.exercise_1",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProjectionOpen",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/Projections.lean",
+    "mathlib_reference": "isOpenMap_fst",
+    "proof_origin": "mathlib"
   },
   "6.1.exercise-2": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A metric space A is compact iff for every metric space B, the projection from A times B to B is a closed map.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.exercise_2",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.CompactIffProjectionsClosed",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/Projections.lean",
     "mathlib_reference": null,
     "proof_origin": "local"
   },
   "6.1.exercise-3": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Continuous maps between metric spaces have closed graphs; closed graphs imply continuity when the codomain is compact, and a counterexample shows compactness cannot be dropped.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.exercise_3",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ClosedGraphCriterion",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ClosedGraphs.lean",
     "mathlib_reference": null,
     "proof_origin": "local"
   },
   "6.1.exercise-4": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The diagonal of the square of a metric space is closed.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.exercise_4",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.DiagonalClosed",
-    "lean_file": null,
-    "mathlib_reference": null,
-    "proof_origin": "local"
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ClosedGraphs.lean",
+    "mathlib_reference": "isClosed_eq",
+    "proof_origin": "mathlib"
   }
 }

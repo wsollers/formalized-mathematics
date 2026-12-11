@@ -92,3 +92,5 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section6_1.BoundedUniformMetric
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_1.FiniteProducts
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductTopology
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_1.SeparateContinuity
+import Kaplansky.SetTheoryAndMetricSpaces.Section6_1.Projections
+import Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ClosedGraphs

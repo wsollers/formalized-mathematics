@@ -59,7 +59,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 5.1 | 58 | 56 | 31 | 25 | 2 |
 | 5.2 | 30 | 30 | 9 | 21 | 0 |
 | 5.3 | 39 | 39 | 16 | 23 | 0 |
-| 6.1 | 17 | 13 | 4 | 9 | 4 |
+| 6.1 | 17 | 17 | 6 | 11 | 0 |
 | 6.2 | 11 | 0 | 0 | 0 | 11 |
 | 6.3 | 15 | 0 | 0 | 0 | 15 |
 | A1 | 13 | 0 | 0 | 0 | 13 |
@@ -167,3 +167,5 @@ Section 5.2 was completed in `b3d79f8`. Section 5.3 is fully audited (39 items);
 Section 5.3 core was committed as `c609154`. All 39 items are now verified, including all seventeen exercises and all five starred exercises. The proofs include the corrected diagonal-convergence counterexample, positive closed/compact set distance, Dini convergence, the countable dense nonclosed sum of two closed real sets, both compact isometry results, and the irredundant infinite-cover characterization. No new deferrals. Chapter 5 has 125/127 verified items; the Section 5.1 midpoint deferral and Appendix 1 completion discussion remain recorded. The build and checker verified 725 source items plus one supporting theorem (1452 declarations and aliases). Section 6.1 PDF images 120–122 have been reviewed.
 
 Section 5.3 was completed in `af1e88a`. Section 6.1 is fully audited (17 items); its definition, Theorem 76 and all eleven remaining claims/examples are verified. The product and finite-product equivalences retain their nonempty-factor hypotheses. Explicit examples separate the maximum and Euclidean metrics, show boundedness is not a uniform invariant, and disprove the converse from separate to joint continuity. Four exercises remain in progress. The build and checker verified 738 source items plus one supporting theorem (1478 declarations and aliases).
+
+Section 6.1 core was committed as `405c4bb`. All 17 items are now verified, including the four exercises. Compactness is characterized by closedness of every second projection, with the stronger real-line test proved explicitly. The closed-graph converse retains compactness of the codomain and includes the discontinuous reciprocal counterexample. No new deferrals. The build and checker verified 742 source items plus one supporting theorem (1486 declarations and aliases). Section 6.2 PDF images 122–125 have been reviewed.
