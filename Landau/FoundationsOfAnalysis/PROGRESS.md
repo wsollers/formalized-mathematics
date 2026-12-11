@@ -14,11 +14,12 @@ chapter or book coverage is made.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 89; exhaustive total still unknown |
+| Unnumbered candidates recorded | 86; exhaustive total still unknown |
 | Numbered theorems verified | 301 / 301 |
 | Numbered definitions verified | 73 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
 | Unnumbered mathematical definitions/results verified | 76 |
+| Notation/terminology items documented separately | 10 |
 | Implementation helpers and instances checked separately | 284 |
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
@@ -27,12 +28,14 @@ Chapter III sections 1-5, Theorems 116-162 and Definitions 28-42; and Chapter IV
 sections 1-5, Theorems 163-205 and Definitions 43-56; and Chapter V
 sections 1-10, Theorems 206-301 and Definitions 57-73.
 There are 455 verified source records, 284 checked implementation helpers, and
-13 located source records still awaiting further work.
+10 separately documented notation/terminology records. Every currently recorded
+in-scope candidate has a disposition, but the exhaustive page audit remains open
+and may add further items.
 
 Validation:
 
 - `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
-- `python scripts/test_coverage.py`: all 13 regression tests passed.
+- `python scripts/test_coverage.py`: all 19 regression tests passed.
 - `python scripts/check_coverage.py --build`: checked 739 declarations plus their
   source aliases, with no proof placeholders or custom axioms.
 - The compiler axiom report and Lean-source hashes are in
@@ -182,3 +185,13 @@ and division formulas are also proved. All 301 numbered theorems, all 73
 numbered definitions, and all five realized Peano axioms now pass the declaration
 and alias audit. Thirteen already recorded unnumbered candidates and the
 exhaustive page review remain open. This is not whole-book completion.
+
+The user clarified that required coverage starts at printed page 1. Preface
+candidates have therefore been removed from the required inventory and their
+exclusion is recorded in `coverage/scope.json`. Ten main-text syntax/terminology
+conventions are documented with source references in `NOTATION.md`; they are
+not represented by vacuous propositions. The checker permits documentation-only
+status for those two kinds alone, checks the document hash and section, and
+rejects this status for mathematical statements. All 19 regression tests pass.
+Full-book acceptance still fails because the exhaustive in-scope page audit
+has not been completed; there is no remaining preface-scope blocker.

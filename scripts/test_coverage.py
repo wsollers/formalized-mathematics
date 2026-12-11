@@ -32,6 +32,36 @@ class InventoryTests(unittest.TestCase):
         self.manifest["supporting_declarations"][0]["id"] = self.manifest["items"][0]["id"]
         self.assertIn("Duplicate item identifiers", coverage.validate_manifest(self.manifest))
 
+    def test_numbered_theorem_cannot_be_documentation_only(self):
+        row = next(i for i in self.manifest["items"] if i["id"] == "theorem-1")
+        row["status"] = "documented"
+        self.assertTrue(any("mathematical statements cannot" in e for e in coverage.validate_manifest(self.manifest)))
+
+    def test_supporting_assertion_cannot_be_documentation_only(self):
+        row = next(i for i in self.manifest["items"] if i["kind"] == "supporting-result")
+        row["status"] = "documented"
+        self.assertTrue(any("mathematical statements cannot" in e for e in coverage.validate_manifest(self.manifest)))
+
+    def test_documented_notation_requires_matching_document(self):
+        row = next(i for i in self.manifest["items"] if i["status"] == "documented")
+        row["documentation"]["sha256"] = "0" * 64
+        self.assertTrue(any("documentation hash mismatch" in e for e in coverage.validate_manifest(self.manifest)))
+
+    def test_documented_notation_requires_its_section(self):
+        row = next(i for i in self.manifest["items"] if i["status"] == "documented")
+        row["id"] = "MissingNotationSection"
+        self.assertTrue(any("documentation section missing" in e for e in coverage.validate_manifest(self.manifest)))
+
+    def test_unresolved_source_issue_blocks_complete_acceptance(self):
+        self.manifest["source_issues"] = [{"status": "unresolved"}]
+        self.assertIn("Unresolved source-scope or interpretation issues",
+                      coverage.completion_errors(self.manifest, True))
+
+    def test_page_cannot_exclude_itself_without_scope_authority(self):
+        self.manifest["pages"][14]["unnumbered_review"] = "out-of-scope"
+        self.assertIn("Unnumbered page audit is incomplete",
+                      coverage.completion_errors(self.manifest, True))
+
     def test_missing_implementation_is_detected(self):
         row = copy.deepcopy(next(i for i in self.manifest["items"] if i["id"] == "theorem-1"))
         row["status"] = "verified"

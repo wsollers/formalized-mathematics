@@ -1,0 +1,28 @@
+{
+  "source_id": "SRC-000372",
+  "scope": "Printed pages 1\u2013134, PDF pages 15\u2013148. Front matter and the index are reference material, not required mathematical statements.",
+  "authority": "User clarification on 2026-12-10: skip them, we start properly at page 1.",
+  "excluded_pdf_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    149,
+    150
+  ],
+  "excluded_candidate_ids": [
+    "PrefaceStudent.S0.definition.P006L012O01",
+    "PrefaceStudent.S0.definition.P006L014O01",
+    "PrefaceStudent.S0.supporting-result.P006L008O01"
+  ]
+}

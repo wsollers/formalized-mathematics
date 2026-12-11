@@ -57,3 +57,12 @@ The checks cannot determine whether a Lean proposition faithfully expresses the
 source. That requires source review. They also cannot certify that the open
 unnumbered inventory is exhaustive. Never promote status solely because a
 heading detector found a number or a trivial proposition compiled.
+
+Unnumbered notation and terminology may have `documented` status rather than a
+Lean declaration. The checker requires the referenced documentation file, its
+SHA-256 hash, and the exact item section; theorem, definition, and supporting
+result records cannot use this exception. These records are counted separately
+from proved declarations. Complete acceptance also rejects unresolved source
+issues and requires review of every in-scope page. The explicit user scope
+starts at printed page 1; front matter and index exclusions are recorded in
+`coverage/scope.json`.

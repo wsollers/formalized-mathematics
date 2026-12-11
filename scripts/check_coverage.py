@@ -15,7 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "Landau/FoundationsOfAnalysis/coverage/manifest.json"
 EXPECTED_SHA = "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738"
-STATES = {"located", "inventoried", "implemented", "verified"}
+STATES = {"located", "inventoried", "implemented", "verified", "documented"}
 
 
 def lean_code(text):
@@ -100,8 +100,28 @@ def validate_manifest(manifest):
                 errors.append(f"{label}: inventoried item lacks source review")
             if not item.get("summary") or item.get("dependencies") is None:
                 errors.append(f"{label}: inventoried item lacks summary or dependency audit")
-            if not item.get("lean_declaration") or not item.get("readable_alias"):
+            if item["status"] != "documented" and (not item.get("lean_declaration") or not item.get("readable_alias")):
                 errors.append(f"{label}: inventoried item lacks names")
+        if item["status"] == "documented":
+            # Syntax and terminology have no proposition to prove. This route
+            # must never excuse a theorem, definition, or supporting result.
+            if item.get("original_number") is not None or item.get("kind") not in {"convention", "terminology"}:
+                errors.append(f"{label}: mathematical statements cannot be documentation-only")
+            if any(item.get(key) for key in ("lean_declaration", "readable_alias", "lean_file")):
+                errors.append(f"{label}: documentation-only item claims a Lean declaration")
+            doc = item.get("documentation", {})
+            relative = Path(doc.get("path", ""))
+            path = (ROOT / relative).resolve()
+            if relative.is_absolute() or not path.is_relative_to(ROOT.resolve()) or not path.is_file():
+                errors.append(f"{label}: documentation file is missing or outside repository")
+            else:
+                data = path.read_bytes()
+                if hashlib.sha256(data).hexdigest() != doc.get("sha256"):
+                    errors.append(f"{label}: documentation hash mismatch")
+                if f"## {label}" not in data.decode("utf-8"):
+                    errors.append(f"{label}: documentation section missing")
+            if not doc.get("representation"):
+                errors.append(f"{label}: missing syntax or terminology explanation")
         for dep in item.get("dependencies") or []:
             if dep not in ids:
                 errors.append(f"{label}: unknown dependency {dep}")
@@ -237,6 +257,30 @@ def verify(items, module="Landau", directory="coverage"):
     return len(claimed)
 
 
+def completion_errors(manifest, build):
+    """Fail closed on incomplete source review, even if every declaration compiles."""
+    errors = []
+    if not manifest["full_source_inventory_complete"]:
+        errors.append("Full source inventory is incomplete")
+    excluded = manifest.get("scope", {}).get("excluded_pdf_pages", [])
+    for page in manifest["pages"]:
+        status = page["unnumbered_review"]
+        if status == "out-of-scope" and page["pdf_page"] in excluded:
+            continue
+        if status != "complete":
+            errors.append("Unnumbered page audit is incomplete")
+            break
+    if any(issue.get("status") != "resolved" for issue in manifest.get("source_issues", [])):
+        errors.append("Unresolved source-scope or interpretation issues")
+    declarations = manifest["items"] + manifest.get("supporting_declarations", [])
+    remaining = sum(i["status"] not in {"verified", "documented"} for i in declarations)
+    if remaining:
+        errors.append(f"{remaining} source items are not verified or documented conventions")
+    if not build:
+        errors.append("Complete acceptance requires --build")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true")
@@ -250,15 +294,7 @@ def main():
     if (ROOT / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.32.1":
         errors.append("Toolchain no longer matches the inspected AIM pin")
     if args.require_complete:
-        if not manifest["full_source_inventory_complete"]:
-            errors.append("Full source inventory is incomplete")
-        if any(p["unnumbered_review"] != "complete" for p in manifest["pages"]):
-            errors.append("Unnumbered page audit is incomplete")
-        remaining = sum(i["status"] != "verified" for i in all_declarations)
-        if remaining:
-            errors.append(f"{remaining} source items are not verified")
-        if not args.build:
-            errors.append("Complete acceptance requires --build")
+        errors.extend(completion_errors(manifest, args.build))
     counts = Counter(i["status"] for i in manifest["items"])
     print("Recorded status:", json.dumps(dict(counts), sort_keys=True))
     if errors:
@@ -266,8 +302,7 @@ def main():
         return 1
     checked = verify(all_declarations) if args.build else None
     print(f"Declarations verified in this invocation: {checked if checked is not None else 'not checked'}")
-    print("Full book complete: NO" if not manifest["full_source_inventory_complete"]
-          or any(i["status"] != "verified" for i in manifest["items"])
+    print("Full book complete: NO" if completion_errors(manifest, True)
           else "Full book complete: YES" if args.build else "Full book complete: not checked")
     return 0
 

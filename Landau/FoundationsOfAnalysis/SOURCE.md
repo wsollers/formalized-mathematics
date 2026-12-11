@@ -64,13 +64,18 @@ printed page 1 are retained separately and are not promoted to numbered theorems
 definitions embedded in prose, notation conventions, terminology, and supporting
 claims. Its current entries do not establish exhaustive unnumbered coverage.
 Definitions embedded inside a numbered definition may require subentries where
-they introduce separately used concepts. Preface exercises and mathematical
-claims mentioned in the teacher's preface still require a scope audit: a mention
-of an external theorem must not silently become a theorem asserted by this book.
+they introduce separately used concepts. The user explicitly set the required
+scope to begin at printed page 1 on 2026-12-10. The prefaces are excluded, as
+recorded in `coverage/scope.json`; the index is reference material. No preface
+exercise, metatheoretic remark, or external calculus reference is counted as a
+required theorem. The teacher-preface scope issues are resolved by that decision.
 
 The curated overlay `coverage/reviews.json` is separate from generated metadata.
-Null aliases or dependencies mean **not reviewed**, not that an alias or a
-dependency is unnecessary. Dependencies here are mathematical source dependencies;
+For mathematical items, null aliases or dependencies mean **not reviewed**,
+not that an alias or dependency is unnecessary. Purely linguistic conventions
+may instead use the explicitly distinct `documented` status: they have no Lean
+declaration, and cite a hash-checked section of `NOTATION.md`. This exception
+is forbidden for numbered items, definitions, and supporting assertions. Dependencies here are mathematical source dependencies;
 compiler axiom checks are separate. A reviewed dependency list is a sufficient
 source dependency set, not a claim that every implicit logical rule is listed.
 
@@ -82,8 +87,9 @@ Status meanings:
 | inventoried | Statement reviewed, summary and names assigned, dependencies audited |
 | implemented | Declaration and alias written; current build verification still required |
 | verified | Implementation passed a recorded Lean check; rerun before relying on it |
+| documented | Unnumbered syntax/terminology explained in a hash-checked documentation section; not a proof |
 
-The full-source completion flag stays false until every page has been audited
+The full-source completion flag stays false until every in-scope page has been audited
 for unnumbered material and all statement ambiguities are resolved. The current
 numbered-heading completion flag does not assert this stronger property.
 

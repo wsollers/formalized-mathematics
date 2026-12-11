@@ -1,0 +1,33 @@
+[
+  {
+    "id": "teacher-preface-metatheory",
+    "status": "resolved",
+    "source_id": "SRC-000372",
+    "pdf_page": 7,
+    "printed_page": "vii",
+    "line_start": 29,
+    "line_end": 33,
+    "summary": "The teacher preface comments on consistency of the five Peano axioms and independence from preceding axioms. It does not specify the formal language, class of models, or ambient metatheory.",
+    "action": "Preserve as an open source-scope issue. Do not invent a formal consistency or independence claim or silently count the passage as verified. Continue the independent arithmetic and page audit.",
+    "related_verified_items": [
+      "axiom-1",
+      "axiom-2",
+      "axiom-3",
+      "axiom-4",
+      "axiom-5"
+    ],
+    "resolution": "Excluded by explicit user scope: formalization begins at printed page 1. This contextual preface passage is not a required mathematical statement."
+  },
+  {
+    "id": "teacher-preface-external-results",
+    "status": "resolved",
+    "source_id": "SRC-000372",
+    "pdf_page": 8,
+    "printed_page": "viii",
+    "line_start": 11,
+    "line_end": 19,
+    "summary": "The teacher preface mentions the mean-value theorem, its zero-derivative corollary, and monotone convergence while discussing teaching practice. They are not developed as numbered results in this arithmetic book.",
+    "action": "Record the mentions in the full page audit and settle their treatment explicitly; do not mistake a reference for an already formalized theorem.",
+    "resolution": "Excluded by explicit user scope: formalization begins at printed page 1. This contextual preface passage is not a required mathematical statement."
+  }
+]

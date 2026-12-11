@@ -10146,75 +10146,6 @@
       "summary": "Complex Numbers Have Unique Cartesian Representations."
     },
     {
-      "id": "PrefaceStudent.S0.definition.P006L012O01",
-      "kind": "definition",
-      "original_identifier": null,
-      "original_number": null,
-      "original_local_identifier": null,
-      "synthetic_identifier": true,
-      "chapter": "PrefaceStudent",
-      "section": 0,
-      "source": {
-        "source_id": "SRC-000372",
-        "pdf_page": 6,
-        "printed_page": "vi",
-        "line_start": 12
-      },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterPrefaceStudent.Section0.unnumbered_definition_p006_l012_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterPrefaceStudent.Section0.Two",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "summary": "Numeral two defined using one and addition."
-    },
-    {
-      "id": "PrefaceStudent.S0.definition.P006L014O01",
-      "kind": "definition",
-      "original_identifier": null,
-      "original_number": null,
-      "original_local_identifier": null,
-      "synthetic_identifier": true,
-      "chapter": "PrefaceStudent",
-      "section": 0,
-      "source": {
-        "source_id": "SRC-000372",
-        "pdf_page": 6,
-        "printed_page": "vi",
-        "line_start": 14
-      },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterPrefaceStudent.Section0.unnumbered_definition_p006_l014_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterPrefaceStudent.Section0.Four",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "summary": "Numeral four defined using repeated addition of one."
-    },
-    {
-      "id": "PrefaceStudent.S0.supporting-result.P006L008O01",
-      "kind": "supporting-result",
-      "original_identifier": null,
-      "original_number": null,
-      "original_local_identifier": null,
-      "synthetic_identifier": true,
-      "chapter": "PrefaceStudent",
-      "section": 0,
-      "source": {
-        "source_id": "SRC-000372",
-        "pdf_page": 6,
-        "printed_page": "vi",
-        "line_start": 8
-      },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterPrefaceStudent.Section0.unnumbered_supporting_result_p006_l008_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterPrefaceStudent.Section0.PrefaceArithmeticExercise",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "summary": "Arithmetic exercise mentioned in the preface; formula absent from extracted text."
-    },
-    {
       "id": "I.S1.definition.P015L007O01",
       "kind": "definition",
       "original_identifier": null,
@@ -10367,13 +10298,20 @@
         "printed_page": "2",
         "line_start": 5
       },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_convention_p016_l005_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.ChainedEquality",
-      "dependencies": null,
-      "status": "located",
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "I.S1.supporting-result.P016L010O01"
+      ],
+      "status": "documented",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Chained equality denotes conjunction of adjacent equalities."
+      "summary": "Chained equality denotes conjunction of adjacent equalities.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+        "representation": "Consecutive equalities are a conjunction of adjacent equalities. Lean represents the premises separately or with `And`; `calc` expresses an equality chain. The mathematical transitivity consequences are separately proved in `ChainedEqualityConsequences`."
+      }
     },
     {
       "id": "I.S1.supporting-result.P016L010O01",
@@ -10413,13 +10351,20 @@
         "printed_page": "2",
         "line_start": 23
       },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_convention_p016_l023_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section1.ParenthesizedArguments",
-      "dependencies": null,
-      "status": "located",
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "I.S1.supporting-result.P016L029O01"
+      ],
+      "status": "documented",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Parentheses delimit the argument of successor and later operations."
+      "summary": "Parentheses delimit the argument of successor and later operations.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+        "representation": "Parentheses delimit arguments and subexpressions in Lean syntax. Successor is a function application, with parentheses around compound arguments when needed. The associated mathematical congruence assertion is separately proved as `SuccessorRespectsEquality`."
+      }
     },
     {
       "id": "I.S1.supporting-result.P016L029O01",
@@ -10459,13 +10404,20 @@
         "printed_page": "11",
         "line_start": 11
       },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterI.Section3.unnumbered_convention_p025_l011_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterI.Section3.ChainedInequalities",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "I.S3.supporting-result.P025L017O01"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Meaning of chained mixed strict and non-strict inequalities."
+      "summary": "Meaning of chained mixed strict and non-strict inequalities.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+        "representation": "Mixed comparison chains mean the conjunction of their adjacent comparisons. The Lean statements use separate hypotheses or conjunctions. The additional nonadjacent comparisons are proved in `ChainedInequalityConsequences`."
+      }
     },
     {
       "id": "I.S3.supporting-result.P025L017O01",
@@ -10588,13 +10540,21 @@
         "printed_page": "26",
         "line_start": 33
       },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section3.unnumbered_terminology_p040_l033_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section3.Summand",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-13",
+        "II.S3.supporting-result.P040L033O01"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Operands of fraction addition are summands."
+      "summary": "Operands of fraction addition are summands.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+        "representation": "Summands names the two operands of fraction addition (Definition 13). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
+      }
     },
     {
       "id": "II.S4.terminology.P045L039O01",
@@ -10611,13 +10571,21 @@
         "printed_page": "31",
         "line_start": 39
       },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterII.Section4.unnumbered_terminology_p045_l039_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterII.Section4.Factor",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-15",
+        "II.S4.supporting-result.P045L039O01"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Operands of fraction multiplication are factors."
+      "summary": "Operands of fraction multiplication are factors.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+        "representation": "Factors names the operands of fraction multiplication (Definition 15). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
+      }
     },
     {
       "id": "III.S1.definition.P057L019O01",
@@ -10889,13 +10857,21 @@
         "printed_page": "115",
         "line_start": 30
       },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p129_l030_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.BoundIndexRenaming",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-69",
+        "theorem-283"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "The bound index in sums and products may be renamed."
+      "summary": "The bound index in sums and products may be renamed.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+        "representation": "The bound index of a finite fold may be renamed. Lean functions bind their index explicitly, and alpha-renaming a bound variable does not change the function. This does not assert a permutation theorem; the actual reindexing theorem is Theorem 283."
+      }
     },
     {
       "id": "V.S8.convention.P134L042O01",
@@ -10989,13 +10965,21 @@
         "printed_page": "122",
         "line_start": 41
       },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p136_l041_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.EllipsisNotation",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-69",
+        "definition-70"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Ellipsis notation for finite sums and products."
+      "summary": "Ellipsis notation for finite sums and products.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+        "representation": "The source ellipsis is an informal spelling of the finite sum or product over the specified interval. Lean uses Definitions 69 and 70, including their finite domains and nonempty-interval hypotheses, instead of introducing a parser for ellipses."
+      }
     },
     {
       "id": "V.S8.convention.P136L062O01",
@@ -11012,13 +10996,22 @@
         "printed_page": "122",
         "line_start": 62
       },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p136_l062_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.LeftAssociatedAddition",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-69",
+        "theorem-211",
+        "theorem-283"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "A string of additions is interpreted by left association."
+      "summary": "A string of additions is interpreted by left association.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+        "representation": "An unparenthesized string of additions is grouped to the left. The Lean fold recursion explicitly adds each next term to the previous partial sum. Associativity and index independence are mathematical results, already proved separately."
+      }
     },
     {
       "id": "V.S8.convention.P136L066O01",
@@ -11035,13 +11028,22 @@
         "printed_page": "122",
         "line_start": 66
       },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p136_l066_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.LeftAssociatedMultiplication",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-69",
+        "theorem-226",
+        "theorem-283"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "A string of multiplications is interpreted by repeated multiplication."
+      "summary": "A string of multiplications is interpreted by repeated multiplication.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+        "representation": "A string of factors is evaluated by repeated multiplication, with grouping supplied by the finite-fold recursion. The source letters in the displayed long product are dummy operands, not new constants."
+      }
     },
     {
       "id": "V.S8.convention.P137L005O01",
@@ -11058,13 +11060,22 @@
         "printed_page": "123",
         "line_start": 5
       },
-      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p137_l005_o01",
-      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.MixedAdditionSubtraction",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "lean_declaration": null,
+      "readable_alias": null,
+      "dependencies": [
+        "definition-61",
+        "theorem-218",
+        "definition-69"
+      ],
+      "status": "documented",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Mixed addition and subtraction notation."
+      "summary": "Mixed addition and subtraction notation.",
+      "documentation": {
+        "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+        "sha256": "15b474f5bb65442d0cfe37f0baad358235bbebeacf998c2e2c32958b8454ce95",
+        "representation": "Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention."
+      }
     },
     {
       "id": "V.S10.supporting-result.P147L038O01",
@@ -16860,90 +16871,151 @@
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
     }
   ],
+  "scope": {
+    "source_id": "SRC-000372",
+    "scope": "Printed pages 1\u2013134, PDF pages 15\u2013148. Front matter and the index are reference material, not required mathematical statements.",
+    "authority": "User clarification on 2026-12-10: skip them, we start properly at page 1.",
+    "excluded_pdf_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      149,
+      150
+    ],
+    "excluded_candidate_ids": [
+      "PrefaceStudent.S0.definition.P006L012O01",
+      "PrefaceStudent.S0.definition.P006L014O01",
+      "PrefaceStudent.S0.supporting-result.P006L008O01"
+    ]
+  },
+  "source_issues": [
+    {
+      "id": "teacher-preface-metatheory",
+      "status": "resolved",
+      "source_id": "SRC-000372",
+      "pdf_page": 7,
+      "printed_page": "vii",
+      "line_start": 29,
+      "line_end": 33,
+      "summary": "The teacher preface comments on consistency of the five Peano axioms and independence from preceding axioms. It does not specify the formal language, class of models, or ambient metatheory.",
+      "action": "Preserve as an open source-scope issue. Do not invent a formal consistency or independence claim or silently count the passage as verified. Continue the independent arithmetic and page audit.",
+      "related_verified_items": [
+        "axiom-1",
+        "axiom-2",
+        "axiom-3",
+        "axiom-4",
+        "axiom-5"
+      ],
+      "resolution": "Excluded by explicit user scope: formalization begins at printed page 1. This contextual preface passage is not a required mathematical statement."
+    },
+    {
+      "id": "teacher-preface-external-results",
+      "status": "resolved",
+      "source_id": "SRC-000372",
+      "pdf_page": 8,
+      "printed_page": "viii",
+      "line_start": 11,
+      "line_end": 19,
+      "summary": "The teacher preface mentions the mean-value theorem, its zero-derivative corollary, and monotone convergence while discussing teaching practice. They are not developed as numbered results in this arithmetic book.",
+      "action": "Record the mentions in the full page audit and settle their treatment explicitly; do not mistake a reference for an already formalized theorem.",
+      "resolution": "Excluded by explicit user scope: formalization begins at printed page 1. This contextual preface passage is not a required mathematical statement."
+    }
+  ],
   "pages": [
     {
       "pdf_page": 1,
       "printed_page": "i",
       "librarian_text_sha256": "efba50fb2b1a2204ee330e52dfd93594111d6841579c6aab58932fef14d818c7",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 2,
       "printed_page": "ii",
       "librarian_text_sha256": "aef99910f4b405ebab6a8739bcd4dedd32167b4102537ec7147bcb00346717ba",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 3,
       "printed_page": "iii",
       "librarian_text_sha256": "a57de33f0a863b338b5cd8676a11e3d335f9a7c53dadcdb8753a0c6e6a6787b9",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 4,
       "printed_page": "iv",
       "librarian_text_sha256": "8e27fe401654789c6a371a23c4b2c9553864eab2af29d242b4bd8b84a4d5e468",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 5,
       "printed_page": "v",
       "librarian_text_sha256": "753b98d95922b77d30ddf9b079d7df608b701a39b7c38df63feefdb3e5a5d2d0",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 6,
       "printed_page": "vi",
       "librarian_text_sha256": "cc18fd15138360ecd434f745bde82d860b093234d98eb40352eba024a1761721",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 7,
       "printed_page": "vii",
       "librarian_text_sha256": "317baa9369c4ff45b9c74007b33ad3d7eea457843a76e02ef07c4fe4637fd6e2",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 8,
       "printed_page": "viii",
       "librarian_text_sha256": "5af4259dfa09b3fbc698c3067d88baf64e5f2b7e262793fc7ebe4bd7fc2ee4bb",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 9,
       "printed_page": "ix",
       "librarian_text_sha256": "d542bac4936825d1603513ccb5d58dfd7f45d898eda7320653aa5d31aeb2d60c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 10,
       "printed_page": "x",
       "librarian_text_sha256": "a161df9e2f7b77962edc2cae4f38c3d8c35731c1996782b434dba401c554b609",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 11,
       "printed_page": "xi",
       "librarian_text_sha256": "e43413e631c2d02d058c837798aadb8cffa8bd13f10ba3cd8b53b0108e656525",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 12,
       "printed_page": "xii",
       "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 13,
       "printed_page": "xiii",
       "librarian_text_sha256": "9ce967b56adf07350b61ae0099eb6dd9b9e440a9c5a53e8ec84b294f8dab95bd",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 14,
       "printed_page": "xiv",
       "librarian_text_sha256": "51e40e95bfde326546a60dffe33ce38462e4fb086f7ae5a399473d85213f73ee",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 15,
@@ -17753,13 +17825,13 @@
       "pdf_page": 149,
       "printed_page": "135",
       "librarian_text_sha256": "fadba5e9f11cce608c1c33a058be42a15413943007d8225ae008f23953dcf33b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     },
     {
       "pdf_page": 150,
       "printed_page": "136",
       "librarian_text_sha256": "5a22663e4afe934d1de5db0e5a1a0f375618e6f5f986271a47639519d2a41c64",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "out-of-scope"
     }
   ]
 }

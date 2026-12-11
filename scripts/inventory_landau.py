@@ -88,6 +88,10 @@ def main():
         rows.extend(json.loads(unnumbered_path.read_text(encoding="utf-8")))
     supporting_path = DEST / "supporting.json"
     supporting = json.loads(supporting_path.read_text(encoding="utf-8")) if supporting_path.exists() else []
+    scope_path = DEST / "scope.json"
+    scope = json.loads(scope_path.read_text(encoding="utf-8")) if scope_path.exists() else {}
+    issues_path = DEST / "source_issues.json"
+    issues = json.loads(issues_path.read_text(encoding="utf-8")) if issues_path.exists() else []
     manifest = {
         "schema_version": 1, "source_id": "SRC-000372",
         "source_sha256": source["book"]["sha256"], "pdf_pages": 150,
@@ -96,9 +100,12 @@ def main():
         "note": "Heading locations are not mathematical review or proof verification. Unnumbered inventory remains open.",
         "items": rows,
         "supporting_declarations": supporting,
+        "scope": scope,
+        "source_issues": issues,
         "pages": [{"pdf_page": p["pdf_page"], "printed_page": p["printed_page"],
                    "librarian_text_sha256": hashlib.sha256(p["text"].encode()).hexdigest(),
-                   "unnumbered_review": "pending"} for p in pages],
+                   "unnumbered_review": "out-of-scope" if p["pdf_page"] in scope.get("excluded_pdf_pages", [])
+                       else "pending"} for p in pages],
     }
     DEST.mkdir(parents=True, exist_ok=True)
     (DEST / "manifest.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
