@@ -87,3 +87,9 @@ From this point natural-number symbols refer to the corresponding positive integ
 SRC-000372, printed p. 42, PDF 56, Librarian line 47.
 
 The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.
+
+## III.S1.convention.P057L027O01
+
+SRC-000372, printed p. 43, PDF 57, Librarian line 27.
+
+Small Greek letters denote cuts unless otherwise specified. Lean binds these variables with type `Cut`; later changes of domain use their corresponding explicit types.

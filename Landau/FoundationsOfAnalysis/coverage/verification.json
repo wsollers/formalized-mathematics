@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 781,
-  "checked_constants_including_aliases": 1278,
+  "checked_declarations": 792,
+  "checked_constants_including_aliases": 1300,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -4324,6 +4324,106 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p063_l048_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.CutGapProgression": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p064_l007_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.UpperCrossingIndices": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_supporting_result_p063_l049_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.ProgressionReachesUpperClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p064_l009_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.LeastUpperCrossingIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_supporting_result_p064_l007_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.LeastUpperCrossingIndexIsLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p064_l015_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.CutGapLowerEndpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p064_l015_o02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.CutGapUpperEndpoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_supporting_result_p064_l021_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.LeastCrossingEndpointsHaveExactGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p066_l022_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.DifferenceConstructionLowerClass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p066_l039_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section3.DifferenceDownwardClosureCandidate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_supporting_result_p058_l019_o02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterIII.Section1.SeparationIffDownwardClosure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -5669,7 +5769,8 @@
     "Landau/FoundationsOfAnalysis/ChapterII/RationalArithmetic.lean": "d93cbcd6d9a0bef7ab7fff48928a39f479cba934259007cd9e9e669d6674bf53",
     "Landau/FoundationsOfAnalysis/ChapterII/RationalOrder.lean": "e7cbd418fe09786a223932680d6ca71782d69594888dd2ac5144c068777c580b",
     "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean": "e3bf6a02519eb56d5bc5731979c6b62d363c4cb694b9a66e701acfcc80643f8d",
-    "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean": "4f887eac16a6e064c7f243a3940d41c45ea9ba73a424d8a71229f1b76c5f4699",
+    "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean": "5ae9b71e71dd91ed403f980c371f514dad6271340d9e88be1d902b3c3689b3f9",
+    "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean": "f23bae13edb7f64bb3e7b98e395fee3128dfac6b17ab3563e3a6a6fbef391bcb",
     "Landau/FoundationsOfAnalysis/ChapterIII/Irrationality.lean": "dbe2c466f655759fbea73b4f10f066370ff63f14c2e2b19e3de7c7c7d51d5907",
     "Landau/FoundationsOfAnalysis/ChapterIII/Membership.lean": "2bd0949309dee8bd489b904bf4df40f93e86d0335d7fd2ee5948f3dbea637389",
     "Landau/FoundationsOfAnalysis/ChapterIII/Multiplication.lean": "cd722a36f7b9b86cce8822d2c85461471417afa359e454c58b2ea878761a49c1",
@@ -5706,6 +5807,6 @@
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean": "085ff251f3ea1c92a2f215fd106f247b11a651bf10a23c5d709bb8db84ebfd96",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "56e547915b388104431587d44bed1ccbd65ba222b88638bcbcaa47c00ed0e2ec"
+    "Landau.lean": "a106c94776eb5e4bd3088778367f5dec3a98bfb14ac609fe2603c11543f9f9bb"
   }
 }

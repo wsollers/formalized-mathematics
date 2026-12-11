@@ -94,6 +94,25 @@ abbrev LowerNumbersAreDownwardClosed := theorem_120
 namespace Section1
 
 /-- The alternative construction criterion after Theorem 120 (PDF 58, line 19). -/
+theorem unnumbered_supporting_result_p058_l019_o02 (A : Rational → Prop) :
+    (∀ X Y, A X → ¬ A Y → X <ᵣ Y) ↔
+      (∀ X Y, A X → Y <ᵣ X → A Y) := by
+  classical
+  constructor
+  · intro separated X Y hX hYX
+    by_cases hY : A Y
+    · exact hY
+    · exact False.elim ((ChapterII.theorem_81 X Y).2.2.2
+        ⟨ChapterII.theorem_83 hYX, separated X Y hX hY⟩)
+  · intro down X Y hX hY
+    rcases (ChapterII.theorem_81 X Y).1 with he | hg | hl
+    · exact False.elim (hY (he ▸ hX))
+    · exact False.elim (hY (down X Y hX (ChapterII.theorem_82 hg)))
+    · exact hl
+abbrev SeparationIffDownwardClosure := unnumbered_supporting_result_p058_l019_o02
+
+/-- The full construction criterion in the same paragraph. Unlike the preceding
+equivalence, this also requires nonemptiness, properness, and no greatest member. -/
 theorem unnumbered_supporting_result_p058_l019_o01 (A : Rational → Prop) :
     definition_28 A ↔
       (∃ X, A X) ∧ (∃ X, ¬ A X) ∧

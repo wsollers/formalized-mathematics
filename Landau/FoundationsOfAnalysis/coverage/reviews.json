@@ -1868,7 +1868,11 @@
       "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
     ],
     "summary": "Equality of cuts is equality of their lower classes; inequality is its negation.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterIII.cut_inequality",
+      "Landau.FoundationsOfAnalysis.ChapterIII.cut_equality_is_extensional"
+    ]
   },
   "theorem-116": {
     "source_review": "image-reviewed",
@@ -2098,7 +2102,10 @@
       "theorem-129"
     ],
     "summary": "The sum of two cuts is exactly the cut constructed in Theorem 129.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Addition.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterIII.sumLowerClass"
+    ]
   },
   "theorem-130": {
     "source_review": "image-reviewed",
@@ -2260,7 +2267,13 @@
       "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceCut"
     ],
     "summary": "The difference of two strictly ordered cuts is the unique cut from Theorem 140.",
-    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean"
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
+    "component_declarations": [
+      "Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+      "Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass_iff",
+      "Landau.FoundationsOfAnalysis.ChapterIII.differenceCut",
+      "Landau.FoundationsOfAnalysis.ChapterIII.differenceCut_solves_addition"
+    ]
   },
   "theorem-141": {
     "source_review": "image-reviewed",

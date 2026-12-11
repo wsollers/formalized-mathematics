@@ -635,5 +635,167 @@
       "theorem-115"
     ],
     "coverage_notes": "Multiplication-by-one example, Theorems 114-115, and Definition 27 reviewed. Quotient/fraction-class agreement and representation of every rational as an integer quotient are separately proved. Changed fraction-bar convention is documented. Theorem 115 uses the positive integer embedding; its existing constructive proof supplies a natural witness for that embedded integer."
+  },
+  {
+    "pdf_page": 57,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "c5e325f029265935a4779ebd84733af04a91335938be4d9082c083aa3626fb91",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "III.S1.convention.P057L027O01",
+      "III.S1.definition.P057L019O01",
+      "III.S1.definition.P057L022O01",
+      "III.S1.definition.P057L023O01",
+      "III.S1.definition.P057L025O01",
+      "III.S1.definition.P057L025O02",
+      "definition-28",
+      "definition-29",
+      "theorem-116",
+      "theorem-117",
+      "theorem-118"
+    ],
+    "coverage_notes": "Definition 28, greatest-element parenthesis, lower/upper classes and numbers, Greek-letter convention, Definition 29 and Theorems 116-118 reviewed. Equality is extensional and inequality is its negation; both are linked as components. No extra sets occur."
+  },
+  {
+    "pdf_page": 58,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "06a1118b213bd24f5c39c7360daaf334e375bc8ab0e0bdc9309197f2cf2df0b6",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "III.S1.supporting-result.P058L019O01",
+      "III.S1.supporting-result.P058L019O02",
+      "theorem-119",
+      "theorem-120"
+    ],
+    "coverage_notes": "Theorems 119-120 reviewed. The general separation/downward-closure equivalence is now separately proved without imposing the other cut conditions; the full cut-construction criterion remains a distinct existing source result."
+  },
+  {
+    "pdf_page": 59,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "127eeeeb7688b38fe867baab6bc9f8430e54a054bf9a773ab742fef8f80cab2e",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-30",
+      "definition-31",
+      "theorem-121",
+      "theorem-122",
+      "theorem-123"
+    ],
+    "coverage_notes": "Definitions 30-31 and Theorems 121-123 reviewed. Strict order uses the specified lower/upper witness, and trichotomy is exhaustive and mutually exclusive. Theorem 123 continues on PDF 60."
+  },
+  {
+    "pdf_page": 60,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "46195fb27b73c6203ca2d4d0bd6b4ecd50a85d312a9ca62bbe259573e7aa51c5",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-32",
+      "definition-33",
+      "theorem-123",
+      "theorem-124",
+      "theorem-125",
+      "theorem-126"
+    ],
+    "coverage_notes": "Theorem 123 continuation, Definitions 32-33 and Theorems 124-126 reviewed. Witnesses in the contradiction argument are arbitrary quantified values, not further defined objects. Theorem 126 continues on PDF 61."
+  },
+  {
+    "pdf_page": 61,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "ed0617a523f95d89d1b425c144465ed6cbcabd53abdde0324bf2f189f4a75a44",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-126",
+      "theorem-127",
+      "theorem-128"
+    ],
+    "coverage_notes": "Theorem 126 continuation and Theorems 127-128 reviewed, including both mixed strict/nonstrict alternatives. No further unnumbered definitions occur."
+  },
+  {
+    "pdf_page": 62,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "f7c3d163e8f473669bc7d405df48326c9f5316b740a67f45de8e7a6ba06c5d71",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "definition-34",
+      "theorem-129"
+    ],
+    "coverage_notes": "Both parts of Theorem 129 reviewed. Its sum class is the component sumLowerClass of Definition 34. The displayed scaling expressions are the exact witnesses retained in the numbered proof; no separately named functions are introduced. Proof continues on PDF 63."
+  },
+  {
+    "pdf_page": 63,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "a22b3625cbd9fb600f872fc6b5d699e3bade76b1cc028471d47c8e89124d1fab",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "III.S3.definition.P063L048O01",
+      "III.S3.supporting-result.P063L049O01",
+      "definition-34",
+      "theorem-129",
+      "theorem-130",
+      "theorem-131",
+      "theorem-132"
+    ],
+    "coverage_notes": "Theorem 129 continuation, Definition 34 and Theorems 130-132 reviewed. The progression in Theorem 132 and its eventual entry into the upper class have separate records. The original numbered proof uses an equivalent induction argument; the additional module preserves the source least-index construction."
+  },
+  {
+    "pdf_page": 64,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "887fac0d4c1a5eff3c85745f736a0831e482abc5482068d1447def09cab1dbfa",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "III.S3.definition.P064L007O01",
+      "III.S3.definition.P064L009O01",
+      "III.S3.definition.P064L015O01",
+      "III.S3.definition.P064L015O02",
+      "III.S3.supporting-result.P064L007O01",
+      "III.S3.supporting-result.P064L021O01",
+      "theorem-132",
+      "theorem-133",
+      "theorem-134",
+      "theorem-135"
+    ],
+    "coverage_notes": "Theorem 132 continuation: upper-crossing set, least index, both lower-endpoint cases and upper endpoint have explicit definitions; minimality and exact-gap assertions are proved. Theorems 133-135 reviewed, with Theorem 135 continuing on PDF 65."
+  },
+  {
+    "pdf_page": 65,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "d1f2d2979f005d41eb5bec2f6ebee6085cfe1d9fa3945f541e058aa11edc90a9",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-135",
+      "theorem-136",
+      "theorem-137",
+      "theorem-138",
+      "theorem-139",
+      "theorem-140"
+    ],
+    "coverage_notes": "Theorem 135 continuation and Theorems 136-140 reviewed. All comparison cases and both mixed hypotheses are retained. Theorem 140 statement continues on PDF 66."
+  },
+  {
+    "pdf_page": 66,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "97b2eea8c1125520a3ef7387f493ee2e4f6a57308646440c089c6208b40b39f0",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "III.S3.definition.P066L022O01",
+      "III.S3.definition.P066L039O01",
+      "III.S3.supporting-result.P066L010O01",
+      "III.S3.supporting-result.P066L022O01",
+      "definition-35",
+      "theorem-140"
+    ],
+    "coverage_notes": "Theorem 140 continuation and preliminary nonexistence remark reviewed. Difference lower class, its equivalent additive description, the cut assertion, and the downward-closure candidate X2=U+Y are recorded. The cut named nu is the construction used in Definition 35. Proof continues on PDF 67."
+  },
+  {
+    "pdf_page": 67,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "7e133f31f67fe33dcfcb5705fea805d27c5d58e8497e9ce9fab13b6a5fa37e54",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "III.S3.definition.P066L022O01",
+      "definition-35",
+      "theorem-140"
+    ],
+    "coverage_notes": "Theorem 140 proof and Definition 35 reviewed. Both set inclusions and the lower/upper case split are represented by differenceCut_solves_addition. Other chosen lower/upper numbers are bound witnesses. The named difference cut is linked to its construction and representation equivalence."
   }
 ]

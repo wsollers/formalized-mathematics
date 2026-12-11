@@ -14,26 +14,27 @@ Chapters I–II have completed page audits; the whole book remains incomplete.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 132; exhaustive total still unknown |
+| Unnumbered candidates recorded | 144; exhaustive total still unknown |
 | Numbered theorems verified | 301 / 301 |
 | Numbered definitions verified | 73 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 118 |
-| Notation/terminology items documented separately | 14 |
+| Unnumbered mathematical definitions/results verified | 129 |
+| Notation/terminology items documented separately | 15 |
 | Implementation helpers and instances checked separately | 284 |
-| Exhaustive main-text page audits recorded | 42 / 134 |
+| Exhaustive main-text page audits recorded | 53 / 134 |
 
-Latest increment: printed pages 19–42 (PDF 33–56) audited against page images
-and Librarian text, completing the Chapter II page audit. Added six mathematical
-records: the three-factor rearrangement, quotient candidate and its solution
-proof, positive-integer domain, induction pullback, and the structural
-natural/integer correspondence. Added three domain/notation conventions and
-linked compound definitions to their checked component declarations.
-`lake build Landau` passed (55 jobs); the coverage build checked 781 declarations
-and their aliases. All 24 checker regression tests passed. The remaining 92 pages
-in Chapters III–V still need the exhaustive audit; earlier numbered-statement
-reviews do not count as page audits. Full-book acceptance remains blocked by
-the incomplete source inventory and page review, not by a compiler failure.
+Latest increment: printed pages 43–53 (PDF 57–67), Chapter III sections 1–3,
+audited against page images and Librarian text. Added eleven mathematical
+records: separation versus downward closure, the progression and least-crossing
+construction for Theorem 132, its endpoint verification, and proof-local objects
+in subtraction. Added the Greek-letter domain convention and explicit component
+links for cut equality, addition, and subtraction. The numbered theorem's earlier
+induction proof is retained; Landau's specific least-index construction is now
+also formally verified.
+`lake build Landau` passed (56 jobs); the coverage build checked 792 declarations
+and their aliases. The unchanged checker suite last passed all 24 tests. There
+are 81 main-text pages still awaiting exhaustive audit, starting with Chapter III
+section 4. Chapter III and whole-book completion are not claimed.
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
 Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and

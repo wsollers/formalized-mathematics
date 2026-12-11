@@ -163,7 +163,7 @@
     "summary": "Chained equality denotes conjunction of adjacent equalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
       "representation": "Consecutive equalities are a conjunction of adjacent equalities. Lean represents the premises separately or with `And`; `calc` expresses an equality chain. The mathematical transitivity consequences are separately proved in `ChainedEqualityConsequences`."
     }
   },
@@ -216,7 +216,7 @@
     "summary": "Parentheses delimit the argument of successor and later operations.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
       "representation": "Parentheses delimit arguments and subexpressions in Lean syntax. Successor is a function application, with parentheses around compound arguments when needed. The associated mathematical congruence assertion is separately proved as `SuccessorRespectsEquality`."
     }
   },
@@ -269,7 +269,7 @@
     "summary": "Meaning of chained mixed strict and non-strict inequalities.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
       "representation": "Mixed comparison chains mean the conjunction of their adjacent comparisons. The Lean statements use separate hypotheses or conjunctions. The additional nonadjacent comparisons are proved in `ChainedInequalityConsequences`."
     }
   },
@@ -406,7 +406,7 @@
     "summary": "Operands of fraction addition are summands.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
       "representation": "Summands names the two operands of fraction addition (Definition 13). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -437,7 +437,7 @@
     "summary": "Operands of fraction multiplication are factors.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
       "representation": "Factors names the operands of fraction multiplication (Definition 15). It introduces no additional predicate or object. The mathematical class-independence remark is formalized separately."
     }
   },
@@ -723,7 +723,7 @@
     "summary": "The bound index in sums and products may be renamed.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
       "representation": "The bound index of a finite fold may be renamed. Lean functions bind their index explicitly, and alpha-renaming a bound variable does not change the function. This does not assert a permutation theorem; the actual reindexing theorem is Theorem 283."
     }
   },
@@ -831,7 +831,7 @@
     "summary": "Ellipsis notation for finite sums and products.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
       "representation": "The source ellipsis is an informal spelling of the finite sum or product over the specified interval. Lean uses Definitions 69 and 70, including their finite domains and nonempty-interval hypotheses, instead of introducing a parser for ellipses."
     }
   },
@@ -863,7 +863,7 @@
     "summary": "A string of additions is interpreted by left association.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
       "representation": "An unparenthesized string of additions is grouped to the left. The Lean fold recursion explicitly adds each next term to the previous partial sum. Associativity and index independence are mathematical results, already proved separately."
     }
   },
@@ -895,7 +895,7 @@
     "summary": "A string of multiplications is interpreted by repeated multiplication.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
       "representation": "A string of factors is evaluated by repeated multiplication, with grouping supplied by the finite-fold recursion. The source letters in the displayed long product are dummy operands, not new constants."
     }
   },
@@ -927,7 +927,7 @@
     "summary": "Mixed addition and subtraction notation.",
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a",
       "representation": "Mixed addition/subtraction notation expands subtraction to addition of the negative, then uses left association. This is the meaning of Definition 61 and Theorem 218, used inside the finite-addition convention."
     }
   },
@@ -2846,7 +2846,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Explicit Lean variable types implement the default positive-natural domain and subsequent stated exceptions.",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a"
     }
   },
   {
@@ -3443,7 +3443,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "Capital italic letters denote rational numbers unless stated otherwise. Lean variables in this section carry the `Rational` type of positive fraction classes.",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a"
     }
   },
   {
@@ -3473,7 +3473,7 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "From this point natural-number symbols refer to the corresponding positive integer classes, and the arithmetic discussion takes place in the rational domain. Lean keeps the earlier types and uses `definition_26` explicitly; the structural correspondence theorem proves the justification for this identification.",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a"
     }
   },
   {
@@ -3504,7 +3504,313 @@
     "documentation": {
       "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
       "representation": "The fraction-bar notation now denotes rational division. `definition_27` is rational division; the proved integer-quotient agreement identifies it with the earlier fraction class on positive integer arguments. The accompanying converse representation assertion remains a separate proved record.",
-      "sha256": "5075bdc68fe844abfb5b2bc9bd3f7ce2b5c057e9cf8f7b44d17638c42ee6fdeb"
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a"
+    }
+  },
+  {
+    "id": "III.S3.definition.P063L048O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 63,
+      "printed_page": "49",
+      "line_start": 48
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p063_l048_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.CutGapProgression",
+    "dependencies": [
+      "definition-22",
+      "definition-24",
+      "definition-26"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean",
+    "summary": "Cut Gap Progression."
+  },
+  {
+    "id": "III.S3.definition.P064L007O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 64,
+      "printed_page": "50",
+      "line_start": 7
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p064_l007_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.UpperCrossingIndices",
+    "dependencies": [
+      "III.S3.definition.P063L048O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean",
+    "summary": "Upper Crossing Indices."
+  },
+  {
+    "id": "III.S3.supporting-result.P063L049O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 63,
+      "printed_page": "49",
+      "line_start": 49
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_supporting_result_p063_l049_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.ProgressionReachesUpperClass",
+    "dependencies": [
+      "theorem-115",
+      "theorem-119",
+      "theorem-94"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean",
+    "summary": "Progression Reaches Upper Class."
+  },
+  {
+    "id": "III.S3.definition.P064L009O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 64,
+      "printed_page": "50",
+      "line_start": 9
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p064_l009_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.LeastUpperCrossingIndex",
+    "dependencies": [
+      "theorem-27",
+      "III.S3.supporting-result.P063L049O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean",
+    "summary": "Least Upper Crossing Index."
+  },
+  {
+    "id": "III.S3.supporting-result.P064L007O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 64,
+      "printed_page": "50",
+      "line_start": 7
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_supporting_result_p064_l007_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.LeastUpperCrossingIndexIsLeast",
+    "dependencies": [
+      "theorem-27",
+      "III.S3.definition.P064L009O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean",
+    "summary": "Least Upper Crossing Index Is Least."
+  },
+  {
+    "id": "III.S3.definition.P064L015O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 64,
+      "printed_page": "50",
+      "line_start": 15
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p064_l015_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.CutGapLowerEndpoint",
+    "dependencies": [
+      "theorem-3",
+      "III.S3.definition.P063L048O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean",
+    "summary": "Cut Gap Lower Endpoint."
+  },
+  {
+    "id": "III.S3.definition.P064L015O02",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 64,
+      "printed_page": "50",
+      "line_start": 15
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p064_l015_o02",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.CutGapUpperEndpoint",
+    "dependencies": [
+      "theorem-3",
+      "III.S3.definition.P063L048O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean",
+    "summary": "Cut Gap Upper Endpoint."
+  },
+  {
+    "id": "III.S3.supporting-result.P064L021O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 64,
+      "printed_page": "50",
+      "line_start": 21
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_supporting_result_p064_l021_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.LeastCrossingEndpointsHaveExactGap",
+    "dependencies": [
+      "III.S3.supporting-result.P064L007O01",
+      "III.S3.definition.P064L015O01",
+      "III.S3.definition.P064L015O02",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.integer_multiple_successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_subtraction_spec"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean",
+    "summary": "Least Crossing Endpoints Have Exact Gap."
+  },
+  {
+    "id": "III.S3.definition.P066L022O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 66,
+      "printed_page": "52",
+      "line_start": 22
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p066_l022_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.DifferenceConstructionLowerClass",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.differenceLowerClass_iff"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean",
+    "summary": "Difference Construction Lower Class."
+  },
+  {
+    "id": "III.S3.definition.P066L039O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 66,
+      "printed_page": "52",
+      "line_start": 39
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.unnumbered_definition_p066_l039_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section3.DifferenceDownwardClosureCandidate",
+    "dependencies": [
+      "definition-22"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/AdditiveProofObjects.lean",
+    "summary": "Difference Downward Closure Candidate."
+  },
+  {
+    "id": "III.S1.supporting-result.P058L019O02",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 58,
+      "printed_page": "44",
+      "line_start": 19
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.unnumbered_supporting_result_p058_l019_o02",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIII.Section1.SeparationIffDownwardClosure",
+    "dependencies": [
+      "theorem-81"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Cuts.lean",
+    "summary": "Separation of members from nonmembers is equivalent to downward closure for any set of positive rationals, without assuming the other cut conditions."
+  },
+  {
+    "id": "III.S1.convention.P057L027O01",
+    "kind": "convention",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "III",
+    "section": 1,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 57,
+      "printed_page": "43",
+      "line_start": 27
+    },
+    "lean_declaration": null,
+    "readable_alias": null,
+    "dependencies": [
+      "definition-28"
+    ],
+    "status": "documented",
+    "source_review": "image-reviewed",
+    "lean_file": null,
+    "summary": "Small Greek letters denote cuts unless otherwise specified. Lean binds these variables with type `Cut`; later changes of domain use their corresponding explicit types.",
+    "documentation": {
+      "path": "Landau/FoundationsOfAnalysis/NOTATION.md",
+      "representation": "Small Greek letters denote cuts unless otherwise specified. Lean binds these variables with type `Cut`; later changes of domain use their corresponding explicit types.",
+      "sha256": "81c93583ed61da6b708156fe0e33b68c6fc0f6eeeba63e1d1d315c93f913654a"
     }
   }
 ]
