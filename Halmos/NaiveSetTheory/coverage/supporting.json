@@ -1699,5 +1699,176 @@
     "lean_file": "Halmos/NaiveSetTheory/Section24/Operations.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.PartialBijectionGraphs",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.PartialBijectionGraphs",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: PartialBijectionGraphs.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ChainUnionInjective",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.ChainUnionInjective",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: ChainUnionInjective.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ImageSUnionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.ImageSUnionBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: ImageSUnionBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialGraphsChainUnion",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.PartialGraphsChainUnion",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: PartialGraphsChainUnion.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MaximalPartialGraphs",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.MaximalPartialGraphs",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: MaximalPartialGraphs.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EquivalenceGraph",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.EquivalenceGraph",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: EquivalenceGraph.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EquivalenceGraphProjections",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.EquivalenceGraphProjections",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: EquivalenceGraphProjections.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EquivalenceGraphInjective",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.EquivalenceGraphInjective",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: EquivalenceGraphInjective.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialGraphEquivalence",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.PartialGraphEquivalence",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: PartialGraphEquivalence.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.InjectiveUnionOfDisjointImages",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.InjectiveUnionOfDisjointImages",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: InjectiveUnionOfDisjointImages.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ExtendPartialGraph",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.ExtendPartialGraph",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: ExtendPartialGraph.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DoublingDomain",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.DoublingDomain",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: DoublingDomain.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DoublingPreservesChainUnions",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.DoublingPreservesChainUnions",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: DoublingPreservesChainUnions.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialDoublingBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.PartialDoublingBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: PartialDoublingBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DoublingComplementCard",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.DoublingComplementCard",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: DoublingComplementCard.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SquaringDomain",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.SquaringDomain",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: SquaringDomain.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SquaringPreservesChainUnions",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.SquaringPreservesChainUnions",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: SquaringPreservesChainUnions.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialSquaringBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.PartialSquaringBridge",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: PartialSquaringBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SquaringComplementCard",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section24.SquaringComplementCard",
+    "readable_alias": null,
+    "purpose": "Section 24 partial-bijection graph construction or extension bridge: SquaringComplementCard.",
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

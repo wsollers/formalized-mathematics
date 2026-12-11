@@ -12482,9 +12482,12 @@
       "S05.prose-candidate.P027L042",
       "S08.definition.P040L046"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "A source-specific family of bounded typed graphs, using Mathlib InjOn for both projections and their prescribed images. The two-element factor is ULift Bool."
   },
   "S24.prose-candidate.P105L007": {
     "kind": "theorem",
@@ -12497,9 +12500,12 @@
       "S23.theorem.P099L035O02",
       "S16.theorem.P070L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "zorn_subset",
+    "representation_note": "Uses Mathlib cardinal arithmetic, typed graphs, chain unions and Zorn; domain and zero cases are explicit."
   },
   "S24.theorem.P105L009": {
     "kind": "theorem",
@@ -12510,9 +12516,12 @@
       "S15.theorem.P068L037",
       "S13.exercise.P061L049"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "For any maximal graph, an infinite complement would admit a complementary doubling bijection and hence an extension. Uses Mathlib infinite cardinal arithmetic, not a source-axiom derivability claim."
   },
   "S24.theorem.P104L036": {
     "kind": "theorem",
@@ -12524,9 +12533,12 @@
       "S24.theorem.P102L025",
       "S24.prose-candidate.P102L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.add_eq_self",
+    "representation_note": "Uses Mathlib cardinal arithmetic, typed graphs, chain unions and Zorn; domain and zero cases are explicit."
   },
   "S24.theorem.P105L016": {
     "kind": "theorem",
@@ -12537,9 +12549,12 @@
       "S24.exercise.P103L011",
       "S25.prose-candidate.P108L034"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.add_eq_max; Cardinal.add_eq_max'",
+    "representation_note": "Uses Mathlib cardinal arithmetic, typed graphs, chain unions and Zorn; domain and zero cases are explicit."
   },
   "S24.definition.P105L039": {
     "kind": "definition",
@@ -12549,9 +12564,12 @@
       "S14.definition.P063L012",
       "S05.prose-candidate.P027L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "A source-specific family of bounded typed graphs, using Mathlib InjOn for both projections and a square as the input image."
   },
   "S24.theorem.P105L041": {
     "kind": "theorem",
@@ -12563,9 +12581,12 @@
       "S23.theorem.P100L042",
       "S16.theorem.P070L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "zorn_subset",
+    "representation_note": "Uses Mathlib cardinal arithmetic, typed graphs, chain unions and Zorn; domain and zero cases are explicit."
   },
   "S24.theorem.P106L007": {
     "kind": "theorem",
@@ -12578,9 +12599,12 @@
       "S24.theorem.P103L024",
       "S15.theorem.P068L037"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "For any maximal squaring graph, a strictly smaller domain would allow an extension to the whole carrier via complementary bijections. Uses Mathlib cardinal arithmetic for the complement sizes."
   },
   "S24.theorem.P105L029": {
     "kind": "theorem",
@@ -12590,9 +12614,12 @@
       "S24.theorem.P106L007",
       "S24.theorem.P103L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.mul_eq_self",
+    "representation_note": "Uses Mathlib cardinal arithmetic, typed graphs, chain unions and Zorn; domain and zero cases are explicit."
   },
   "S24.exercise.P106L014": {
     "kind": "exercise",
@@ -12603,9 +12630,12 @@
       "S24.theorem.P105L029",
       "S24.exercise.P103L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.mul_eq_max_of_aleph0_le_left; Cardinal.mul_eq_max_of_aleph0_le_right",
+    "representation_note": "Retains the corrected hypotheses that both cardinals are nonzero and at least one is infinite."
   },
   "S24.prose-candidate.P106L015": {
     "kind": "exercise",
@@ -12616,9 +12646,12 @@
       "S24.theorem.P104L009",
       "S24.theorem.P104L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.power_nat_eq",
+    "representation_note": "Retains the corrected positive finite exponent; the zero exponent is excluded."
   },
   "S24.prose-candidate.P104L014": {
     "kind": "exercise",
@@ -12630,9 +12663,12 @@
       "S24.exercise.P106L014",
       "S24.theorem.P104L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.power_eq_two_power",
+    "representation_note": "Uses Mathlib cardinal arithmetic, typed graphs, chain unions and Zorn; domain and zero cases are explicit."
   },
   "S25.exercise.P108L015": {
     "kind": "exercise",

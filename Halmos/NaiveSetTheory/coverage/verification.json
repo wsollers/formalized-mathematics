@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 983,
-  "checked_constants_including_aliases": 1777,
+  "checked_declarations": 1014,
+  "checked_constants_including_aliases": 1820,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -1286,12 +1286,52 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section24.prose_candidate_P104L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.FiniteBasesInfiniteExponentEqual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section24.exercise_P104L017": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section24.CardinalPowerBaseMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.prose_candidate_P105L007": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.PartialDoublingBijectionsHaveMaximalMember": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.exercise_P106L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.InfiniteCardinalSumEqualsProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.prose_candidate_P106L015": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.InfiniteCardinalPositiveFinitePower": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -4926,6 +4966,66 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section24.theorem_P105L009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.MaximalDoublingHasFiniteComplement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.theorem_P104L036": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.InfiniteCardinalDoublesToItself": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.theorem_P105L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.InfiniteCardinalSumIsMaximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.theorem_P105L041": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.PartialSquaringBijectionsHaveMaximalMember": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.theorem_P106L007": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.MaximalSquaringDomainEquinumerousCarrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.theorem_P105L029": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.InfiniteCardinalSquaresToItself": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -5666,6 +5766,76 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section24.ChainUnionInjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.ImageSUnionBridge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.PartialGraphsChainUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.MaximalPartialGraphs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.EquivalenceGraph": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.EquivalenceGraphProjections": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.EquivalenceGraphInjective": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.PartialGraphEquivalence": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.InjectiveUnionOfDisjointImages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.ExtendPartialGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.DoublingPreservesChainUnions": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.PartialDoublingBridge": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.DoublingComplementCard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.SquaringPreservesChainUnions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.PartialSquaringBridge": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section24.SquaringComplementCard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
     "Halmos.NaiveSetTheory.Section01.PureSets": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
@@ -6168,6 +6338,10 @@
     "Halmos.NaiveSetTheory.Section23.CantorDiagonalSubset": [],
     "Halmos.NaiveSetTheory.Section23.definition_P101L027": [],
     "Halmos.NaiveSetTheory.Section23.UncountableSet": [],
+    "Halmos.NaiveSetTheory.Section24.definition_P104L048": [],
+    "Halmos.NaiveSetTheory.Section24.PartialDoublingBijections": [],
+    "Halmos.NaiveSetTheory.Section24.definition_P105L039": [],
+    "Halmos.NaiveSetTheory.Section24.PartialSquaringBijections": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": [],
     "Halmos.NaiveSetTheory.Section09.FamilyUnionBridge": [],
@@ -6194,7 +6368,10 @@
     "Halmos.NaiveSetTheory.Section22.ZeroLastEquiv": [],
     "Halmos.NaiveSetTheory.Section23.UncountabilityBridge": [],
     "Halmos.NaiveSetTheory.Section23.CountabilityDominationBridge": [],
-    "Halmos.NaiveSetTheory.Section23.TriangularNumber": []
+    "Halmos.NaiveSetTheory.Section23.TriangularNumber": [],
+    "Halmos.NaiveSetTheory.Section24.PartialBijectionGraphs": [],
+    "Halmos.NaiveSetTheory.Section24.DoublingDomain": [],
+    "Halmos.NaiveSetTheory.Section24.SquaringDomain": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
@@ -6256,10 +6433,11 @@
     "Halmos/NaiveSetTheory/Section23/Cantor.lean": "531773de087e4ff489a9e36e7b4972d6ea85f39a44378c1836792cc4721d613d",
     "Halmos/NaiveSetTheory/Section23/Countability.lean": "bf098bc1f022d05d7f9a82992fd36afe8b649270cc72be7c1a12dc194281f80a",
     "Halmos/NaiveSetTheory/Section23/Partitions.lean": "c441a31c529687d618b48539afb142d4705c37e3fb30e32f437eb01663bf63e1",
+    "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean": "ed6241b3f7cf1965df4de7411cc70a94bbda5789757ef9521cd08ba2bf208733",
     "Halmos/NaiveSetTheory/Section24/Operations.lean": "9fda7ebcd15a1b3678556e07fc0cc30d49caf77e7c18f16ecfd0a339d208661c",
-    "Halmos/NaiveSetTheory.lean": "2bbcea5f9b7d8ea245fa99dadbf5939c18d0017041019cc57d8aa1833830843f",
+    "Halmos/NaiveSetTheory.lean": "bf5053d448bb43cdfd3d09d49bd456835d611c21cc60979b53ccb31cb2623b51",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "61ba40c466429670b5516c989773524d9acdf4a1fe92d4b5d542476e1e0a3894"
+  "manifest_sha256": "f07be232cce83355def01cec2b8f6532b843b365f5ad60e20ce47ab401ce261f"
 }
