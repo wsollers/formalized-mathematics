@@ -1650,5 +1650,23 @@
     "status": "verified",
     "purpose": "Pull back arbitrary suprema and hence completeness along an order isomorphism.",
     "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.KaplanskyReal",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.KaplanskyReal",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RealOrder.lean",
+    "status": "verified",
+    "purpose": "Actual signed Dedekind-cut real carrier from Landau Chapter IV; no assumed real-order structure.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.realPartialOrder",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realPartialOrder",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RealOrder.lean",
+    "status": "verified",
+    "purpose": "Bridge from the constructed real non-strict comparison to Kaplansky partial-order data, proving all three laws.",
+    "dependencies": []
   }
 ]

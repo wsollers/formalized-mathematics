@@ -292,3 +292,22 @@ suprema and the earlier infimum construction. Since every full powerset is
 complete, the counterexample is not order-isomorphic to the powerset of any
 set, including sets in other universes. The general Boolean representation
 as a subfamily closed under finite operations is not contradicted.
+
+## Constructed real order
+
+`RealOrder.lean` imports `Landau.FoundationsOfAnalysis.ChapterIV.Dedekind`.
+`KaplanskyReal` is exactly that construction's `RealNumber`, whose positive
+and negative values carry Chapter III Dedekind cuts; zero is a separate
+constructor. `realPartialOrder.le` is definition 48, the union of strict
+less-than and equality. Reflexivity, antisymmetry and transitivity are proved
+from those definitions and the established real-order theorems. Trichotomy
+(theorem 167) supplies totality. The constructed `real_upper_exists` theorem
+provides a strictly larger real for every proposed upper bound.
+
+These are concrete real-number examples, not results conditional on an assumed
+linear order. Arbitrary real subsets inherit the order, so the subset result
+also covers rational and integral subsets without requiring nonemptiness.
+This increment does not construct embeddings of separate rational or integer
+carriers, or prove the remaining rational-interval or extended-real examples.
+The transitive axiom audit includes the imported construction; no new axioms
+or mathlib dependency are introduced.

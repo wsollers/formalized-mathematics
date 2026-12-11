@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 304,
-  "checked_constants_including_aliases": 425,
+  "checked_declarations": 309,
+  "checked_constants_including_aliases": 433,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_1": [
       "propext",
@@ -446,6 +446,26 @@
       "propext",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realNumbersFormChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealNumbersFormChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realSubsetsAreChains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealSubsetsAreChains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainHasSmallestElement": [
       "propext"
     ],
@@ -488,6 +508,16 @@
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PowerSetPartialOrder": [
       "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realChainHasNoUpperBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealChainHasNoUpperBound": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourPointSetWithoutLeastUpperBound": [
@@ -993,6 +1023,15 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.KaplanskyReal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realPartialOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusion": [],
@@ -1217,10 +1256,11 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean": "a498f44f133e521cadcc71c092f485c0a0a3bb88fe5e82b2fa07e2ed8a9751b6",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean": "ef7d56b1bc2271b05391270877c79c4050d05333acaa1a4db48ce148a64c6be3",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PowerSet.lean": "71974f8b785ff6ebd5a7335f3953e1926e80341dbd6f9225320d46188c8799e8",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RealOrder.lean": "0aeecd4cfdec105ea96c8cde3ebafd43d26e8796a17dce50eb2229e2bab344fc",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Segments.lean": "380268642972fa43b1dbd2849c26074b694cd5d7c6a852c44d1a66e9deb831a9",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean": "2bcb7253c89e576c315b9146a341b6b2e2f7583d8c3cc5efce1f965bd168b072",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean": "643476c1c6dcb7488ccbda1659a2f4c44ff4ba6e2052fadcf20c216342dbbcc0",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "f8e36e9bf8fb3adbf3c0e655266aafafff822ecc1e4dc4e32ba778b6e9944490",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "cb72e6ee5da9e0eae75b0ccee80d04e8937a8b17861d4bd51c72cdd122cd5193",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

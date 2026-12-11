@@ -1241,7 +1241,7 @@
   },
   "1.3.example.P024L012O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The ordinary real order is a chain; its numeric order structure is background.",
     "dependencies": [
@@ -1249,7 +1249,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realNumbersFormChain",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealNumbersFormChain",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RealOrder.lean"
   },
   "1.3.prose-candidate.P024L013": {
     "kind": "definition",
@@ -1278,7 +1278,7 @@
   },
   "1.3.example.P024L015O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Real subsets, including rational and integral subsets, inherit chain structure.",
     "dependencies": [
@@ -1287,7 +1287,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realSubsetsAreChains",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealSubsetsAreChains",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RealOrder.lean"
   },
   "1.3.theorem.P024L018O01": {
     "kind": "theorem",
@@ -1483,7 +1483,7 @@
   },
   "1.3.example.P025L040O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The entire real chain has no upper bound.",
     "dependencies": [
@@ -1492,7 +1492,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realChainHasNoUpperBound",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealChainHasNoUpperBound",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/RealOrder.lean"
   },
   "1.3.definition.P025L041O01": {
     "kind": "definition",
