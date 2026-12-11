@@ -201,3 +201,19 @@ sequence has either pairwise comparable or pairwise incomparable distinct
 values. The range is proved infinite using the finite-list counting lemma,
 and then shown to be a subchain or antichain in the original order. The
 Ramsey argument is proved in Lean rather than imported as an assumption.
+
+## Chain-cover bounds for Exercise 16
+
+A chain cover is an indexed family of subchains covering the carrier; it may
+initially overlap. An antichain list has pairwise incomparable elements, so
+it has no repetitions. Choosing one covering-chain index per point assigns
+distinct indices to the elements of any antichain. Finite list counting then
+proves that the antichain cardinality is at most the number of cover classes.
+
+The same choices refine a cover into disjoint subchains, each contained in its
+original chain. An exhaustive finite list gives a singleton chain cover; the
+least natural cover size therefore exists. Antichain lengths are bounded by
+the exhaustive list length and include zero, so an attained maximum also
+exists. These facts include the empty carrier and do not require a nonempty
+cover class at every index. They do not yet prove equality of minimum cover
+size and maximum antichain size. Exercise 16 remains inventoried, not verified.

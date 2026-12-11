@@ -1038,5 +1038,68 @@
     "status": "verified",
     "purpose": "An injective natural-number sequence has an infinite range, proved by finite list counting.",
     "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.chainCover",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chainCover",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverBounds.lean",
+    "status": "verified",
+    "purpose": "A finite indexed family of subchains covering the carrier; overlaps are allowed.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.antichainList",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainList",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverBounds.lean",
+    "status": "verified",
+    "purpose": "A finite antichain enumerated without repetitions by pairwise incomparability.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.chainCoverAntichainBound",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chainCoverAntichainBound",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverBounds.lean",
+    "status": "verified",
+    "purpose": "An antichain has at most as many elements as any finite chain cover has classes.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.chainCoverDisjointRefinement",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chainCoverDisjointRefinement",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverBounds.lean",
+    "status": "verified",
+    "purpose": "Choose one covering chain per point to obtain disjoint subchains with the same index set.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.finiteSingletonChainCover",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteSingletonChainCover",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverBounds.lean",
+    "status": "verified",
+    "purpose": "An exhaustive finite list provides a chain cover by its singleton subsets, including the empty carrier.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.minimumFiniteChainCover",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.minimumFiniteChainCover",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverBounds.lean",
+    "status": "verified",
+    "purpose": "Every finite carrier has a minimum-size chain cover, which can be chosen disjoint.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.maximumFiniteAntichain",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.maximumFiniteAntichain",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainCoverBounds.lean",
+    "status": "verified",
+    "purpose": "Every finite carrier has an attained maximum antichain cardinality.",
+    "dependencies": []
   }
 ]
