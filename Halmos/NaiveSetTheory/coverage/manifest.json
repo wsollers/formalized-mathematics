@@ -4685,10 +4685,12 @@
         "S03.prose-candidate.P017L032",
         "S04.definition.P021L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every natural n there exists exactly one Omega-successor function with domain n, proved by finite induction and adjoining one pair without assuming a common codomain for all lengths."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "For every natural n there exists exactly one Omega-successor function with domain n, proved by finite induction and adjoining one pair without assuming a common codomain for all lengths.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.prose-candidate.P082L019",
@@ -4710,10 +4712,12 @@
         "S07.definition.P035L026O02",
         "S02.prose-candidate.P013L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "S(n,x) says n is natural and x lies in the range of its unique finite Omega-successor function. It is an encoded sentence with the displayed set parameters, not an arbitrary predicate axiom."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "S(n,x) says n is natural and x lies in the range of its unique finite Omega-successor function. It is an encoded sentence with the displayed set parameters, not an arbitrary predicate axiom.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.prose-candidate.P082L023",
@@ -4734,10 +4738,13 @@
         "S19.prose-candidate.P082L019",
         "S07.definition.P035L026O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For each natural n the fiber {x:S(n,x)} exists as the range of its finite Omega-successor function; this alone does not collect all fibers into one set-indexed function."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "For each natural n the fiber {x:S(n,x)} exists as the range of its finite Omega-successor function; this alone does not collect all fibers into one set-indexed function.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "ZFSet.mem_range"
     },
     {
       "id": "S19.axiom.P083L014",
@@ -4760,10 +4767,13 @@
         "S08.notation.P038L024",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For each encoded sentence S(a,b) with parameters: if for every a in A there is a set B with b in B iff S(a,b), there is a function F with domain A assigning exactly that set B to a. Respect free-variable and parameter side conditions; this is the source set-valued substitution scheme."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "For each encoded sentence S(a,b) with parameters: if for every a in A there is a set B with b in B iff S(a,b), there is a function F with domain A assigning exactly that set B to a. Respect free-variable and parameter side conditions; this is the source set-valued substitution scheme.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "ZFSet.image, ZFSet.map"
     },
     {
       "id": "S19.prose-candidate.P083L020",
@@ -4785,10 +4795,12 @@
         "S01.axiom.P010L035",
         "S08.notation.P038L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The function collecting the fibers of a fixed sentence over a fixed A is unique, by extension and pointwise uniqueness of its values."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "The function collecting the fibers of a fixed sentence over a fixed A is unique, by extension and pointwise uniqueness of its values.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.prose-candidate.P083L030",
@@ -4810,10 +4822,13 @@
         "S14.definition.P064L020",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "An ordinal is a set alpha with a well ordering such that the strict initial segment at each xi in alpha is xi itself. The next-page uniqueness identifies the order intrinsically; do not replace the pure-set carrier by a Lean ordinal type without a bridge."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "An ordinal is a set alpha with a well ordering such that the strict initial segment at each xi in alpha is xi itself. The next-page uniqueness identifies the order intrinsically; do not replace the pure-set carrier by a Lean ordinal type without a bridge.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "ZFSet.IsOrdinal"
     },
     {
       "id": "S19.prose-candidate.P083L033",
@@ -4835,10 +4850,12 @@
         "S19.theorem.P083L026",
         "S17.theorem.P074L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega is an ordinal, with each natural n as its own strict initial segment."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "Omega is an ordinal, with each natural n as its own strict initial segment.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.prose-candidate.P083L040",
@@ -4860,10 +4877,13 @@
         "S17.exercise.P077L024",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For any ordinal alpha, alpha+ is an ordinal under the appended-top order; alpha is not an element of itself, as follows from the strict-segment condition, so the top is new."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "For any ordinal alpha, alpha+ is an ordinal under the appended-top order; alpha is not an element of itself, as follows from the strict-segment condition, so the top is new.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "ZFSet.isOrdinal_succ"
     },
     {
       "id": "S19.prose-candidate.P084L014",
@@ -4886,10 +4906,12 @@
         "S04.definition.P021L039",
         "S07.definition.P035L026O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Define the preliminary set denoted omega*2 as Omega union the range of the Omega-successor sequence; ordinal-multiplication interpretation is a forward reference."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "Define the preliminary set denoted omega*2 as Omega union the range of the Omega-successor sequence; ordinal-multiplication interpretation is a forward reference.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.prose-candidate.P084L031",
@@ -4912,10 +4934,12 @@
         "S14.prose-candidate.P063L033",
         "S14.definition.P064L015"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "On an ordinal alpha, xi<eta iff xi belongs to eta; the associated weak order is membership or equality."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "On an ordinal alpha, xi<eta iff xi belongs to eta; the associated weak order is membership or equality.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.prose-candidate.P084L040",
@@ -4940,10 +4964,13 @@
         "S21.prose-candidate.P092L042",
         "S20.theorem.P088L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Substitution collects the finite omega blocks; their supremum exists and is the ordinal denoted omega^2. Prove the identification using section 21 multiplication and power, not merely the preview notation."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "Substitution collects the finite omega blocks; their supremum exists and is the ordinal denoted omega^2. Prove the identification using section 21 multiplication and power, not merely the preview notation.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "Ordinal.iSup_mul_natCast"
     },
     {
       "id": "S20.prose-candidate.P086L019",
@@ -18053,10 +18080,12 @@
         "S08.notation.P038L024",
         "S13.definition.P060L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "An Omega-successor function of length natural n has domain n, value Omega at zero when n is nonzero, and f(m+)=(f(m))+ whenever m+<n. For n=0 it is the empty function."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "An Omega-successor function of length natural n has domain n, value Omega at zero when n is nonzero, and f(m+)=(f(m))+ whenever m+<n. For n=0 it is the empty function.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.metatheorem.P083L009",
@@ -18076,10 +18105,11 @@
       "dependencies": [
         "S19.prose-candidate.P082L023"
       ],
-      "status": "inventoried",
+      "status": "documented",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Source asserts that the earlier set-construction axioms do not prove existence of the relation collecting all finite Omega-successor fibers. Retain as a metatheoretic claim requiring an explicit earlier theory and a relative-consistency/model formulation, not as a new object-level assumption."
+      "summary": "Source asserts that the earlier set-construction axioms do not prove existence of the relation collecting all finite Omega-successor fibers. Retain as a metatheoretic claim requiring an explicit earlier theory and a relative-consistency/model formulation, not as a new object-level assumption.",
+      "documented_reason": "PROMPT.md section 7 excludes the three metatheorems from formalization. Non-derivability from earlier source axioms requires a specified formal theory and a model or relative-consistency theorem; the ordinary Mathlib formalization deliberately does not claim source-axiom derivability."
     },
     {
       "id": "S19.theorem.P083L026",
@@ -18102,10 +18132,12 @@
         "S13.theorem.P060L009",
         "S12.theorem.P055L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For naturals n and m in n, the strict initial segment of m inside n is exactly m. In Omega the strict initial segment of n is n."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "For naturals n and m in n, the strict initial segment of m inside n is exactly m. In Omega the strict initial segment of n is n.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.theorem.P083L026O02",
@@ -18127,10 +18159,13 @@
         "S19.theorem.P083L026",
         "S17.theorem.P074L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Each natural number is an ordinal under its usual order."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "Each natural number is an ordinal under its usual order.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "ZFSet.isOrdinal_toZFSet"
     },
     {
       "id": "S19.theorem.P083L035",
@@ -18153,10 +18188,13 @@
         "S19.prose-candidate.P083L030",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega+ is an ordinal under the order with Omega as new top."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "Omega+ is an ordinal under the order with Omega as new top.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "ZFSet.isOrdinal_succ"
     },
     {
       "id": "S19.theorem.P084L009",
@@ -18179,10 +18217,12 @@
         "S11.definition.P052L034O02",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Substitution collects a unique function F on Omega with F(0)=Omega and F(n+)=(F(n))+. Unlike the earlier fibers, these values are individual successive ordinals."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "Substitution collects a unique function F on Omega with F(0)=Omega and F(n+)=(F(n))+. Unlike the earlier fibers, these values are individual successive ordinals.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.theorem.P084L010",
@@ -18204,10 +18244,12 @@
         "S19.prose-candidate.P082L019",
         "S07.definition.P035L026O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The range T of the Omega-successor sequence is exactly the sets reached by finitely many successors starting at Omega, equivalently x satisfying S(n,x) for some natural n."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "The range T of the Omega-successor sequence is exactly the sets reached by finitely many successors starting at Omega, equivalently x satisfying S(n,x) for some natural n.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.notation.P084L014O02",
@@ -18230,10 +18272,12 @@
         "S21.theorem.P091L018",
         "S21.theorem.P091L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Write omega+n for the nth value of the successor sequence. This anticipates ordinal addition, not commutative natural addition."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "summary": "Write omega+n for the nth value of the successor sequence. This anticipates ordinal addition, not commutative natural addition.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.exercise.P084L016",
@@ -18257,10 +18301,12 @@
         "S19.prose-candidate.P083L033",
         "S19.prose-candidate.P083L040"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Supply the order on OmegaTwice and prove it is ordinal: natural members first in magnitude order, then the omega+n members ordered by n."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "Supply the order on OmegaTwice and prove it is ordinal: natural members first in magnitude order, then the omega+n members ordered by n.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.theorem.P084L021",
@@ -18282,10 +18328,13 @@
         "S14.definition.P064L020",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Two partial orders on the same X with equal strict predecessor sets at every x are equal; reflexive diagonals then agree automatically."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "Two partial orders on the same X with equal strict predecessor sets at every x are equal; reflexive diagonals then agree automatically.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "PartialOrder.ext_lt"
     },
     {
       "id": "S19.theorem.P084L024",
@@ -18307,10 +18356,13 @@
         "S14.definition.P064L022",
         "S01.axiom.P010L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Two partial orders on the same X with equal weak predecessor sets at every x are equal."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "Two partial orders on the same X with equal weak predecessor sets at every x are equal.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "PartialOrder.ext"
     },
     {
       "id": "S19.theorem.P084L027",
@@ -18331,10 +18383,12 @@
         "S19.prose-candidate.P083L030",
         "S19.theorem.P084L021"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "At most one well ordering of a given set makes that set an ordinal, because each strict segment is prescribed by the corresponding element."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "At most one well ordering of a given set makes that set an ordinal, because each strict segment is prescribed by the corresponding element.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.theorem.P084L033",
@@ -18356,10 +18410,12 @@
         "S19.prose-candidate.P083L030",
         "S14.definition.P064L015"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A set alpha is ordinal iff membership restricted to alpha is a strict well order and for each xi in alpha the membership predecessors within alpha equal xi. Equivalently use its weak closure as the well order; no separate arbitrary order is chosen."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "A set alpha is ordinal iff membership restricted to alpha is a strict well order and for each xi in alpha the membership predecessors within alpha equal xi. Equivalently use its weak closure as the well order; no separate arbitrary order is chosen.",
+      "proof_method": "proved_here",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
     },
     {
       "id": "S19.notation.P084L036",
@@ -18385,10 +18441,13 @@
         "S21.prose-candidate.P091L042",
         "S21.prose-candidate.P092L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The source previews omega*n and omega*n+k for positive finite n and finite k, and omega^2 as the supremum of the finite blocks. The notation is bound to the section 21 ordinal addition, multiplication and power definitions, not natural arithmetic."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "The source previews omega*n and omega*n+k for positive finite n and finite k, and omega^2 as the supremum of the finite blocks. The notation is bound to the section 21 ordinal addition, multiplication and power definitions, not natural arithmetic.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "Ordinal.add, Ordinal.mul, Ordinal.opow"
     },
     {
       "id": "S19.notation.P085L009",
@@ -18412,10 +18471,13 @@
         "S21.prose-candidate.P091L042",
         "S21.prose-candidate.P092L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Image-checked continuation of the notation list includes omega^2+k, omega^2+omega*n, omega^2*n, finite powers omega^n, omega^omega, iterated omega-exponent towers, and epsilon_0. This is a preview, not an enumerated list of independent axioms."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "Image-checked continuation of the notation list includes omega^2+k, omega^2+omega*n, omega^2*n, finite powers omega^n, omega^omega, iterated omega-exponent towers, and epsilon_0. This is a preview, not an enumerated list of independent axioms.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "Ordinal.add, Ordinal.mul, Ordinal.opow"
     },
     {
       "id": "S19.definition.P085L012",
@@ -18438,10 +18500,13 @@
         "S21.prose-candidate.P092L043",
         "S20.theorem.P088L008"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Define t(0)=1 and t(n+1)=omega^t(n) using the reviewed ordinal power, collecting the finite-stage histories by substitution; epsilon_0 denotes sup(range(t)). This makes the source finite-height-tower preview precise. No fixed-point characterization is claimed at this source location."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "Define t(0)=1 and t(n+1)=omega^t(n) using the reviewed ordinal power, collecting the finite-stage histories by substitution; epsilon_0 denotes sup(range(t)). This makes the source finite-height-tower preview precise. No fixed-point characterization is claimed at this source location.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "Ordinal.epsilon"
     },
     {
       "id": "S19.notation.P085L013",
@@ -18464,10 +18529,13 @@
         "S21.prose-candidate.P091L042",
         "S21.prose-candidate.P092L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The final list continues with epsilon_0 plus finite and omega terms, epsilon_0*2, epsilon_0*omega, epsilon_0*omega^omega, and epsilon_0 raised to epsilon_0; these are future ordinal operations, not natural arithmetic."
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "summary": "The final list continues with epsilon_0 plus finite and omega terms, epsilon_0*2, epsilon_0*omega, epsilon_0*omega^omega, and epsilon_0 raised to epsilon_0; these are future ordinal operations, not natural arithmetic.",
+      "proof_method": "mathlib",
+      "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+      "mathlib_reference": "Ordinal.add, Ordinal.mul, Ordinal.opow"
     },
     {
       "id": "S20.theorem.P086L007",
@@ -23863,6 +23931,96 @@
       "readable_alias": null,
       "purpose": "Compatibility and initial-segment bridges for comparison of well orders.",
       "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaIterateOrdinalBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.OmegaIterateOrdinalBridge",
+      "readable_alias": null,
+      "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaIterateMembers",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.OmegaIterateMembers",
+      "readable_alias": null,
+      "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OrdinalPresentationMembership",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.OrdinalPresentationMembership",
+      "readable_alias": null,
+      "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaExponentTower",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.OmegaExponentTower",
+      "readable_alias": null,
+      "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.EpsilonZeroPreviewBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.EpsilonZeroPreviewBridge",
+      "readable_alias": null,
+      "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaIterate",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.OmegaIterate",
+      "readable_alias": null,
+      "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MembershipSegment",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.MembershipSegment",
+      "readable_alias": null,
+      "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OrdinalPresentation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.OrdinalPresentation",
+      "readable_alias": null,
+      "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OrdinalNumberBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.OrdinalNumberBridge",
+      "readable_alias": null,
+      "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaOrdinalBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.OmegaOrdinalBridge",
+      "readable_alias": null,
+      "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+      "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
       "status": "verified",
       "dependencies": []
     }

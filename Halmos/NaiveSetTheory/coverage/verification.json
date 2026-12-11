@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 693,
-  "checked_constants_including_aliases": 1283,
+  "checked_declarations": 730,
+  "checked_constants_including_aliases": 1347,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -800,6 +800,100 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section18.WellOrderedSubsetSimilarToWholeOrSegment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.prose_candidate_P082L017": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.FiniteOmegaSuccessorFunctionExistsUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.prose_candidate_P082L019": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.FiniteOmegaSuccessorRangeFormula": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.prose_candidate_P082L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.FiniteOmegaSuccessorFiberExists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.axiom_P083L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.Substitution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L020": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.SubstitutionFunctionUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L030": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OrdinalNumber": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L033": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaIsOrdinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L040": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OrdinalSuccessorIsOrdinal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L014": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaTwice": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L031": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OrdinalStrictOrderIsMembership": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L040": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaSquarePreviewExists": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -3192,6 +3286,150 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section19.definition_P082L014": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.FiniteOmegaSuccessorFunction": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.theorem_P083L026": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.NaturalInitialSegmentIsItself": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.theorem_P083L026O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.EveryNaturalIsOrdinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.theorem_P083L035": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaSuccessorIsOrdinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.theorem_P084L009": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaSuccessorSequence": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.theorem_P084L010": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.IteratedOmegaSuccessorsFormSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.notation_P084L014O02": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaPlusNaturalNotation": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.exercise_P084L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaTwiceIsOrdinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.theorem_P084L021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OrderDeterminedByStrictSegments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.theorem_P084L024": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OrderDeterminedByWeakSegments": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.theorem_P084L027": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OrdinalOrderUnique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.theorem_P084L033": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.IntrinsicOrdinalCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.notation_P084L036": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.SmallOrdinalArithmeticPreview": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.notation_P085L009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.HigherOrdinalArithmeticPreview": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.definition_P085L012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.EpsilonZeroPreview": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.notation_P085L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.BeyondEpsilonZeroPreview": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -3567,6 +3805,50 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section18.MatchedInitialEmbedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaIterateOrdinalBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaIterateMembers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OrdinalPresentationMembership": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaExponentTower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.EpsilonZeroPreviewBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaIterate": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.MembershipSegment": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OrdinalPresentation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OrdinalNumberBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section19.OmegaOrdinalBridge": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -4100,9 +4382,11 @@
     "Halmos/NaiveSetTheory/Section18/Matched.lean": "e0b71303b3fcd02fe6285c40c1f7ff4dcf5642f46d90a1851c2c224546df2e29",
     "Halmos/NaiveSetTheory/Section18/Recursion.lean": "b3f890139d8197acba146124bf965a06cf510d30264084a80ca71b89e03d499b",
     "Halmos/NaiveSetTheory/Section18/Similarity.lean": "f5806bcb0a387c514d5ab55a1c95d922d9871d4751b91d7d94a39be5feaed771",
-    "Halmos/NaiveSetTheory.lean": "228973e22f2627af0e3476acc5eb2a1e2d55fe228dbcee148beb7cb2f1f9f073",
+    "Halmos/NaiveSetTheory/Section19/Arithmetic.lean": "33e5d44b61964abb6b8e7d3ae4f2a38da6fa3cf805c43f0760ea3dbbe24f9610",
+    "Halmos/NaiveSetTheory/Section19/Ordinals.lean": "78a7e576ba5b82d2ebccbd8ffd5832078fd6c3e5df27f4224082478606e204ad",
+    "Halmos/NaiveSetTheory.lean": "1e04909e26a73a3505884f122e148338bd068d1b7f0de393a48c6280d2a9e8f3",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "f8af0c51c32037b676de98423b3e4b897f1fb69ddd50ee906c1d98a03f630364"
+  "manifest_sha256": "7f6d81012ca5618cb66eb5255faecc3873c72eb25ee5cbfff9e7f471dcf35146"
 }

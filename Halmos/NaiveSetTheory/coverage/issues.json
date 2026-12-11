@@ -504,14 +504,15 @@
   },
   {
     "id": "substitution-necessity-metatheory",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "pdf_page": 83,
       "printed_page": "75",
       "line_start": 9
     },
     "issue": "The source claims earlier construction axioms cannot establish the collected Omega-successor relation. Non-derivability is metatheoretic and needs a precise conditional formulation.",
-    "next_action": "Encode T_pre as Extension, Specification, Pairing, Unions, Powers, Infinity and Choice, excluding Substitution and Foundation. In an explicit ambient model of ZFC construct V_(omega+omega), verify each T_pre instance, and show no internal set collects R(n,x) iff x occurs among the first n omega-successors. Its second-coordinate range has ranks cofinal in omega+omega. Apply checked Soundness to infer non-derivability conditional on that ambient model. Hierarchy, satisfaction and exact source-formula encodings remain outstanding; do not discharge consistency assumptions silently."
+    "next_action": "Encode T_pre as Extension, Specification, Pairing, Unions, Powers, Infinity and Choice, excluding Substitution and Foundation. In an explicit ambient model of ZFC construct V_(omega+omega), verify each T_pre instance, and show no internal set collects R(n,x) iff x occurs among the first n omega-successors. Its second-coordinate range has ranks cofinal in omega+omega. Apply checked Soundness to infer non-derivability conditional on that ambient model. Hierarchy, satisfaction and exact source-formula encodings remain outstanding; do not discharge consistency assumptions silently.",
+    "resolution": "The owner PROMPT.md section 7 requires this metatheorem to be documented rather than formalized. The inventory item is now documented with the excluded metatheoretic scope stated explicitly."
   },
   {
     "id": "ordinal-arithmetic-preview-forward-scope",

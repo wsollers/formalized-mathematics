@@ -925,5 +925,95 @@
     "lean_file": "Halmos/NaiveSetTheory/Section18/Matched.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaIterateOrdinalBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section19.OmegaIterateOrdinalBridge",
+    "readable_alias": null,
+    "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaIterateMembers",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section19.OmegaIterateMembers",
+    "readable_alias": null,
+    "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalPresentationMembership",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section19.OrdinalPresentationMembership",
+    "readable_alias": null,
+    "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaExponentTower",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section19.OmegaExponentTower",
+    "readable_alias": null,
+    "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EpsilonZeroPreviewBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section19.EpsilonZeroPreviewBridge",
+    "readable_alias": null,
+    "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaIterate",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section19.OmegaIterate",
+    "readable_alias": null,
+    "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MembershipSegment",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section19.MembershipSegment",
+    "readable_alias": null,
+    "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalPresentation",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section19.OrdinalPresentation",
+    "readable_alias": null,
+    "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalNumberBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section19.OrdinalNumberBridge",
+    "readable_alias": null,
+    "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaOrdinalBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section19.OmegaOrdinalBridge",
+    "readable_alias": null,
+    "purpose": "Bridge from source ordinal membership, finite successor histories, or arithmetic previews to Mathlib.",
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

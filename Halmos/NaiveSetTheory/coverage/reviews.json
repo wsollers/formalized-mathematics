@@ -8945,9 +8945,11 @@
       "S08.notation.P038L024",
       "S13.definition.P060L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.prose-candidate.P082L017": {
     "kind": "theorem",
@@ -8959,9 +8961,11 @@
       "S03.prose-candidate.P017L032",
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.prose-candidate.P082L019": {
     "kind": "definition",
@@ -8972,9 +8976,11 @@
       "S07.definition.P035L026O02",
       "S02.prose-candidate.P013L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.prose-candidate.P082L023": {
     "kind": "theorem",
@@ -8984,9 +8990,12 @@
       "S19.prose-candidate.P082L019",
       "S07.definition.P035L026O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "ZFSet.mem_range"
   },
   "S19.metatheorem.P083L009": {
     "kind": "metatheorem",
@@ -8995,9 +9004,10 @@
     "dependencies": [
       "S19.prose-candidate.P082L023"
     ],
-    "status": "inventoried",
+    "status": "documented",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": null,
+    "documented_reason": "PROMPT.md section 7 excludes the three metatheorems from formalization. Non-derivability from earlier source axioms requires a specified formal theory and a model or relative-consistency theorem; the ordinary Mathlib formalization deliberately does not claim source-axiom derivability."
   },
   "S19.axiom.P083L014": {
     "kind": "axiom",
@@ -9009,9 +9019,12 @@
       "S08.notation.P038L024",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "ZFSet.image, ZFSet.map"
   },
   "S19.prose-candidate.P083L020": {
     "kind": "theorem",
@@ -9022,9 +9035,11 @@
       "S01.axiom.P010L035",
       "S08.notation.P038L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.theorem.P083L026": {
     "kind": "theorem",
@@ -9036,9 +9051,11 @@
       "S13.theorem.P060L009",
       "S12.theorem.P055L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.prose-candidate.P083L030": {
     "kind": "definition",
@@ -9049,9 +9066,12 @@
       "S14.definition.P064L020",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "ZFSet.IsOrdinal"
   },
   "S19.theorem.P083L026O02": {
     "kind": "theorem",
@@ -9062,9 +9082,12 @@
       "S19.theorem.P083L026",
       "S17.theorem.P074L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "ZFSet.isOrdinal_toZFSet"
   },
   "S19.prose-candidate.P083L033": {
     "kind": "theorem",
@@ -9075,9 +9098,11 @@
       "S19.theorem.P083L026",
       "S17.theorem.P074L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.theorem.P083L035": {
     "kind": "theorem",
@@ -9089,9 +9114,12 @@
       "S19.prose-candidate.P083L030",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "ZFSet.isOrdinal_succ"
   },
   "S19.prose-candidate.P083L040": {
     "kind": "theorem",
@@ -9102,9 +9130,12 @@
       "S17.exercise.P077L024",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "ZFSet.isOrdinal_succ"
   },
   "S19.theorem.P084L009": {
     "kind": "theorem",
@@ -9116,9 +9147,11 @@
       "S11.definition.P052L034O02",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.theorem.P084L010": {
     "kind": "theorem",
@@ -9129,9 +9162,11 @@
       "S19.prose-candidate.P082L019",
       "S07.definition.P035L026O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.prose-candidate.P084L014": {
     "kind": "definition",
@@ -9143,9 +9178,11 @@
       "S04.definition.P021L039",
       "S07.definition.P035L026O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.notation.P084L014O02": {
     "kind": "notation",
@@ -9157,9 +9194,11 @@
       "S21.theorem.P091L018",
       "S21.theorem.P091L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Ordinals.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.exercise.P084L016": {
     "kind": "exercise",
@@ -9172,9 +9211,11 @@
       "S19.prose-candidate.P083L033",
       "S19.prose-candidate.P083L040"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.theorem.P084L021": {
     "kind": "theorem",
@@ -9185,9 +9226,12 @@
       "S14.definition.P064L020",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "PartialOrder.ext_lt"
   },
   "S19.theorem.P084L024": {
     "kind": "theorem",
@@ -9198,9 +9242,12 @@
       "S14.definition.P064L022",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "PartialOrder.ext"
   },
   "S19.theorem.P084L027": {
     "kind": "theorem",
@@ -9210,9 +9257,11 @@
       "S19.prose-candidate.P083L030",
       "S19.theorem.P084L021"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.prose-candidate.P084L031": {
     "kind": "theorem",
@@ -9224,9 +9273,11 @@
       "S14.prose-candidate.P063L033",
       "S14.definition.P064L015"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.theorem.P084L033": {
     "kind": "theorem",
@@ -9237,9 +9288,11 @@
       "S19.prose-candidate.P083L030",
       "S14.definition.P064L015"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum."
   },
   "S19.notation.P084L036": {
     "kind": "notation",
@@ -9254,9 +9307,12 @@
       "S21.prose-candidate.P091L042",
       "S21.prose-candidate.P092L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "Ordinal.add, Ordinal.mul, Ordinal.opow"
   },
   "S19.prose-candidate.P084L040": {
     "kind": "theorem",
@@ -9270,9 +9326,12 @@
       "S21.prose-candidate.P092L042",
       "S20.theorem.P088L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "Ordinal.iSup_mul_natCast"
   },
   "S19.notation.P085L009": {
     "kind": "notation",
@@ -9285,9 +9344,12 @@
       "S21.prose-candidate.P091L042",
       "S21.prose-candidate.P092L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "Ordinal.add, Ordinal.mul, Ordinal.opow"
   },
   "S19.definition.P085L012": {
     "kind": "definition",
@@ -9299,9 +9361,12 @@
       "S21.prose-candidate.P092L043",
       "S20.theorem.P088L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "Ordinal.epsilon"
   },
   "S19.notation.P085L013": {
     "kind": "notation",
@@ -9313,9 +9378,12 @@
       "S21.prose-candidate.P091L042",
       "S21.prose-candidate.P092L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section19/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "representation_note": "Untyped membership statements use ZFSet with OrdinalNumberBridge and OmegaOrdinalBridge. Substitution and its range sentence use ordinary Lean functions and predicates as mandated by PROMPT.md, without encoded syntax. Arithmetic previews use Mathlib Ordinal operations, shared with the later arithmetic section; EpsilonZeroPreviewBridge identifies the specified tower supremum.",
+    "mathlib_reference": "Ordinal.add, Ordinal.mul, Ordinal.opow"
   },
   "S20.theorem.P086L007": {
     "kind": "theorem",
