@@ -300,5 +300,23 @@
     "status": "verified",
     "purpose": "Natural order on Fin n, including n = 0; shifting labels by one yields the book indexing.",
     "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.twoPointDichotomy",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoPointDichotomy",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean",
+    "status": "verified",
+    "purpose": "Exhaustive comparison cases on a carrier with at most two elements yield a chain or antichain.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.twoCanonicalOrdersDistinct",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoCanonicalOrdersDistinct",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean",
+    "status": "verified",
+    "purpose": "The two-element natural chain is not order-isomorphic to the two-element equality order.",
+    "dependencies": []
   }
 ]

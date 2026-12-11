@@ -1,1 +1,1 @@
-import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteOrderType
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.SmallOrders

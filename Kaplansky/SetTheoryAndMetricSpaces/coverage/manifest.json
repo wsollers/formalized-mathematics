@@ -12640,7 +12640,7 @@
         "printed_page": "10",
         "line_start": 23
       },
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
       "summary": "Up to order isomorphism, a two-element partial order is either an antichain or a chain.",
       "dependencies": [
@@ -12650,7 +12650,7 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoElementPartialOrders",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TwoElementPartialOrders",
-      "lean_file": null
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean"
     },
     {
       "id": "1.3.example.P024L024O01",
@@ -13678,6 +13678,24 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteOrderType.lean",
       "status": "verified",
       "purpose": "Natural order on Fin n, including n = 0; shifting labels by one yields the book indexing.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.twoPointDichotomy",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoPointDichotomy",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean",
+      "status": "verified",
+      "purpose": "Exhaustive comparison cases on a carrier with at most two elements yield a chain or antichain.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.twoCanonicalOrdersDistinct",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoCanonicalOrdersDistinct",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean",
+      "status": "verified",
+      "purpose": "The two-element natural chain is not order-isomorphic to the two-element equality order.",
       "dependencies": []
     }
   ],

@@ -79,7 +79,10 @@ theorems are proved by induction on these lists. The finite-chain order-type the
 list, so its length is the exact cardinality. Sorting this list with a classical
 comparison yields an explicit bijection from `Fin n` that preserves and reflects
 the order. The empty chain is included; labels 0,...,n-1 correspond to the book's
-1,...,n by adding one. Small-poset classifications remain unimplemented.
+1,...,n by adding one. The two-element classification assumes two distinct elements exhaust the
+carrier, constructs an order isomorphism to the natural or equality order on
+`Fin 2`, and proves these representatives are not isomorphic. Larger finite
+classifications remain unimplemented.
 
 Figure 6 is represented on `Fin 4`: 0 and 1 are the lower points, 2 and 3 the
 upper points. Its order axioms and lack of a least upper bound are proved with

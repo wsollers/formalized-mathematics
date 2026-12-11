@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 142,
-  "checked_constants_including_aliases": 251,
+  "checked_declarations": 145,
+  "checked_constants_including_aliases": 255,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_1": [
       "propext",
@@ -384,6 +384,16 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoElementPartialOrders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TwoElementPartialOrders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.powerSetPartialOrder": [
       "propext",
       "Quot.sound"
@@ -450,6 +460,14 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.nonemptyChainListMinimum": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoPointDichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoCanonicalOrdersDistinct": [
       "propext"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership": [],
@@ -612,7 +630,8 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean": "a498f44f133e521cadcc71c092f485c0a0a3bb88fe5e82b2fa07e2ed8a9751b6",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PowerSet.lean": "71974f8b785ff6ebd5a7335f3953e1926e80341dbd6f9225320d46188c8799e8",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Segments.lean": "380268642972fa43b1dbd2849c26074b694cd5d7c6a852c44d1a66e9deb831a9",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "3519d1fce3ee31bc153d8690f17bf5d366cd2ced8d4903336e3dd73e98b7573e",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean": "2bcb7253c89e576c315b9146a341b6b2e2f7583d8c3cc5efce1f965bd168b072",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "404ae1c4d17c6845a61aa5180373958455b2ff06017cec103c9ef0e55c746786",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

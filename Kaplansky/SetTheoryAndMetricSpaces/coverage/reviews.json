@@ -1318,7 +1318,7 @@
   },
   "1.3.example.P024L023O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Up to order isomorphism, a two-element partial order is either an antichain or a chain.",
     "dependencies": [
@@ -1328,7 +1328,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoElementPartialOrders",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TwoElementPartialOrders",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean"
   },
   "1.3.example.P024L024O01": {
     "kind": "example",
