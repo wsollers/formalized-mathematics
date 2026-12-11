@@ -162,7 +162,7 @@
   },
   {
     "id": "section5-1-appendix-completions",
-    "status": "open",
+    "status": "resolved",
     "affected_items": [
       "5.1.prose-candidate.P106L039"
     ],
@@ -178,7 +178,7 @@
     ],
     "review": "Section 5.1 PDF images reviewed; Appendix 1 definitions consulted as forward references.",
     "problem": "Completion discussion depends on Appendix 1 Examples 7–10. The integer p-adic completion is the ring of p-adic integers, not the full field. L1/L2 incompleteness and completion identifications also require explicit appendix models.",
-    "resolution": "Retain the item as inventoried and revisit with the Appendix 1 image audit; do not count this discussion as verified or exclude its mathematical claims."
+    "resolution": "Verified in Section5_1.appendixCompletionExamples. Snowflaking by log(2)/log(p) gives a complete base-2 p-adic-integer model with dense integer embedding and the exact source distance. For all finite p>=1, the continuous-to-Lp inclusion is dense and isometric under its induced norm and the domain is incomplete, witnessed by a step function with no continuous representative. A countable Hilbert basis gives the real L2-to-l2 linear isometric equivalence."
   },
   {
     "id": "section5-1-exercise17-midpoint",

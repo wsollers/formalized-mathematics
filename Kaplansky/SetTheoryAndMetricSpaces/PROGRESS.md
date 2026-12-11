@@ -56,7 +56,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 4.2 | 31 | 31 | 17 | 14 | 0 |
 | 4.3 | 47 | 47 | 21 | 26 | 0 |
 | 4.4 | 24 | 24 | 14 | 10 | 0 |
-| 5.1 | 58 | 56 | 31 | 25 | 2 |
+| 5.1 | 58 | 57 | 31 | 26 | 1 |
 | 5.2 | 30 | 30 | 9 | 21 | 0 |
 | 5.3 | 39 | 39 | 16 | 23 | 0 |
 | 6.1 | 17 | 17 | 6 | 11 | 0 |
@@ -68,9 +68,9 @@ or tactics, including the concrete examples. Every cited name is recorded in
 
 Numbered theorems verified: **79/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 810 source
-declarations, one supporting theorem, and their 811 direct aliases pass the
-transitive axiom audit (1622 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 811 source
+declarations, one supporting theorem, and their 812 direct aliases pass the
+transitive axiom audit (1624 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -185,3 +185,5 @@ Chapter 6 was completed in `765011a`. Appendix 1 is fully audited (27 items); 21
 Appendix 1 normed-group and sequence-space results were committed as `b3f7e28`. Three further examples are verified: the integral absolute-value and square-integral norms on continuous functions, preserving pointwise addition, and the exact shortest-arc distance formula. Positivity of Lebesgue measure on nonempty relatively open subsets of the unit interval establishes injectivity into Lp. The build and checker verified 807 source items plus one supporting theorem (1616 declarations and aliases). The prime-adic examples, antipodal quotient, and completion discussion remain in progress.
 
 Appendix 1 integral norms and arc distance were committed as `e4b566b`. All 27 Appendix 1 items are now verified. The integer prime-adic norm retains base 2, its metric is ultrametric, and unequal valuations give the smaller valuation after addition. The antipodal projection is surjective, identifies exactly equal or antipodal points, and its distance is the minimum of the two representative distances. The earlier Section 5.1 completion discussion is still being formalized. The build and checker verified 810 source items plus one supporting theorem (1622 declarations and aliases).
+
+Appendix 1 examples were completed in `ce317c7`. The carried-forward Section 5.1 completion discussion is now verified in full: the normalized p-adic integers, the incomplete integral-norm spaces and their Lp completions, and the real L2-to-l2 isometry. The proof uses a step function to witness incompleteness and a countable Hilbert basis for the sequence-space identification. Chapter 5 now has 126/127 verified items; only starred Exercise 17 remains deferred there. The build and checker verified 811 source items plus one supporting theorem (1624 declarations and aliases). Appendix 2 PDF images 136–140 have been reviewed.

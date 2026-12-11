@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 811,
-  "checked_constants_including_aliases": 1622,
+  "checked_declarations": 812,
+  "checked_constants_including_aliases": 1624,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -2928,6 +2928,16 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.EveryMetricSpaceHasCompletion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.appendixCompletionExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.AppendixCompletionExamples": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -6943,6 +6953,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/MapCardinality.lean": "723a8318d657445460a5bdb04eb3c623d8fda684b7867bd209ff57088ca9a215",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/OpenClosedMaps.lean": "459a0471e2c8a517cf144b284e69c1671725faa54fd0d766eb3c47057e483b2b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Pasting.lean": "5b82181174d4e842927b99ebeeffbc06d385b8627e2300b0b8a15e9d4c8f1377",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/AppendixCompletions.lean": "930591b3fcf29e71a7f4c5e0dd06d3db5de8eb0a7bc4f68601bbfead5d88c2fe",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompleteDiscrete.lean": "a1167a8a131197ee578a8998df95d35f55d268d420f09164826043a3d9d2ae44",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompleteExercises.lean": "2b0fe3ad98309d2554c08fb728312742b21c20c9dd9816d22111b2c4c6ffe018",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompleteMetrics.lean": "66a87825e3d94e92c0e9effe92b7927e1885c8616247730021f1e110d283d203",
@@ -6991,7 +7002,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExamples.lean": "356af336b7dd9e00edddb8be7ada387111cf746281aee953d78ad8ffee613393",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExercises.lean": "2f2786e2b49c6f40f0a8ced822c578c05eb674b2753605ac72973734bd4f6260",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/MazurGame.lean": "7dfc18184dd531819c1aa07c893af02a8bf157cc90d56e1322a39a4e14e46094",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "bf267284539f766561ccfa20cacb2cf87a2b14ab14f9d330123619a12082c935",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "8fa36558a43cd976199dbcbe121722a2443864a7ef769302cb8d7819d05065d1",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

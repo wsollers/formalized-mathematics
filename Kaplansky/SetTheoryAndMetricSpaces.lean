@@ -109,3 +109,4 @@ import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.IntegralNorms
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.CircleMetric
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.PrimeAdicNorm
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.Antipodal
+import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.AppendixCompletions

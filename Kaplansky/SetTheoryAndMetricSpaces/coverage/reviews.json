@@ -8708,13 +8708,18 @@
   },
   "5.1.prose-candidate.P106L039": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "summary": "Appendix 1 completion examples: integer p-adic completion gives p-adic integers; continuous functions on [0,1] with integral L1 or L2 metrics are incomplete, with the stated Lebesgue/Hilbert completions. Detailed formulations remain linked to the Appendix 1 audit.",
-    "dependencies": [],
+    "summary": "The integer p-adic space embeds densely and isometrically in complete p-adic integers with distance raised to log(2)/log(p), preserving base 2. Continuous functions on the unit interval have incomplete induced Lp metrics for every finite p>=1, embed densely and isometrically in complete Lp, and the real L2 completion is linearly isometric to real square-summable sequences.",
+    "dependencies": [
+      "A1.example.P134L015O01",
+      "A1.example.P134L012O01",
+      "A1.example.P134L013O01",
+      "A1.prose-candidate.P133L013"
+    ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.appendixCompletionExamples",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.AppendixCompletionExamples",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/AppendixCompletions.lean",
     "mathlib_reference": null,
     "proof_origin": "local"
   },
