@@ -4713,5 +4713,129 @@
       "Cardinal.mk_Iic_real"
     ],
     "proof_origin": "local"
+  },
+  "2.5.prose-candidate.P055L035": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Cardinal multiplication is Mathlib multiplication, represented by Cartesian product.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.cardinalMul",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.CardinalMultiplication",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean",
+    "mathlib_reference": "Cardinal.mk_prod",
+    "proof_origin": "mathlib"
+  },
+  "theorem-15": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The square of an infinite cardinal equals itself.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.theorem_15",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.InfiniteCardinalSquareEqualsItself",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean",
+    "mathlib_reference": "Cardinal.mul_eq_self",
+    "proof_origin": "mathlib"
+  },
+  "theorem-16": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For nonzero d at most infinite e, d times e equals e.",
+    "dependencies": [
+      "theorem-15"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.theorem_16",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.InfiniteCardinalAbsorbsNonzeroSmallerProduct",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean",
+    "mathlib_reference": "Cardinal.mul_eq_right",
+    "proof_origin": "mathlib"
+  },
+  "2.5.exercise-1": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "A countably indexed union of sets all of the same infinite cardinal d has cardinal d. Overlap is allowed.",
+    "dependencies": [
+      "theorem-16"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.exercise_1",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.CountableUnionOfEqualInfiniteCardinals",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean",
+    "mathlib_reference": "Cardinal.mk_iUnion_le_lift",
+    "proof_origin": "local"
+  },
+  "2.5.exercise-2": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Classify d*x=e: zero d and zero e cases, finite positive d and finite e by natural-number multiplication, no solution for d>infinite e, nonzero x≤d for d=e infinite, and unique x=e for 0<d<infinite e.",
+    "dependencies": [
+      "theorem-16"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.exercise_2",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.CardinalDivisionSolutions",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean",
+    "mathlib_reference": [
+      "Cardinal.mul_eq_max'",
+      "Cardinal.mul_eq_left",
+      "Cardinal.mul_eq_right",
+      "Cardinal.lt_aleph0"
+    ],
+    "proof_origin": "local"
+  },
+  "2.5.theorem.P055L036": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Cartesian product realizes cardinal multiplication, hence it is independent of representatives.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.productCardinal",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.ProductCardinal",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean",
+    "mathlib_reference": "Cardinal.mk_prod",
+    "proof_origin": "mathlib"
+  },
+  "2.5.theorem.P056L003": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Aleph zero times aleph zero equals aleph zero.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.alephZeroSquare",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.AlephZeroSquare",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean",
+    "mathlib_reference": "Cardinal.mul_eq_self",
+    "proof_origin": "mathlib"
+  },
+  "2.5.theorem.P056L022": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "If E has nonempty complement strictly smaller than E, no bijection of the ambient set with its square can send E into E times E; in particular a partial square bijection cannot extend. This includes the one-point remainder and countable remainder of an uncountable E.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.squareExtensionObstruction",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.SquareExtensionObstruction",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean",
+    "mathlib_reference": "Cardinal.mk_le_of_injective",
+    "proof_origin": "local"
+  },
+  "2.5.theorem.P057L024": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The real line and real plane are equinumerous.",
+    "dependencies": [
+      "theorem-15"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.linePlaneEquinumerous",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_5.LinePlaneEquinumerous",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean",
+    "mathlib_reference": [
+      "Cardinal.mk_real",
+      "Cardinal.mul_eq_self"
+    ],
+    "proof_origin": "local"
   }
 }

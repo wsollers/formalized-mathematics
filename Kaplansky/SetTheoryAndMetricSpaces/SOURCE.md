@@ -168,3 +168,9 @@ Section 2.4 is audited against images 54–55 and fully verified (nine entries).
 The audit recovered both exercises missing from the initial inventory.
 Theorem 12 partitions by fibers of a product equivalence; Exercise 2 uses
 real half-lines independently of Theorems 13 and 14.
+
+Section 2.5 is audited against images 55–58 and fully verified (nine entries).
+The extension obstruction is proved for any nonempty smaller complement,
+covering both warnings in the source. Division includes all zero/finite cases.
+The explicitly out-of-scope continuity and Peano-curve aside is documented
+as external historical context rather than a developed result of this book.

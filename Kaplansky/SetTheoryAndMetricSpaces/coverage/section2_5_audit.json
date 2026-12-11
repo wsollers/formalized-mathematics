@@ -1,0 +1,29 @@
+{
+  "section": "2.5",
+  "source_span": {
+    "start": [
+      55,
+      33
+    ],
+    "end": [
+      58,
+      4
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 55–58 inspected with cached text.",
+  "paragraph_accounting": {
+    "55:35-42": "Product definition and Theorem 15.",
+    "56:3-17": "Countable square identity retained. The partial-square-bijection poset and its chain upper bounds are proof-local constructions for Theorem 15.",
+    "56:18-29": "Nonextension warning retained as a general cardinal obstruction, covering both stated remainder examples.",
+    "56:30-57:16": "Complement comparison, three rectangles in Figure 9, and absorption are steps in the proof of Theorem 15, not new definitions.",
+    "57:18-26": "Theorem 16 and equinumerosity of real line and plane.",
+    "57:27-34": "Historical/topological aside: continuity obstruction is explicitly beyond the topology treated in this book, followed by the historical Peano-curve remark. These external contextual results are not counted as developed local theorems, like the historical transcendence survey in 2.1.",
+    "57:38-58:4": "Both exercises; division includes finite and zero cases as well as infinite absorption."
+  },
+  "domain_decisions": [
+    "The nonzero smaller factor in Theorem 16 is essential and retained.",
+    "The union exercise does not require the sets to be disjoint.",
+    "All zero and finite cases in the open-ended division exercise are explicitly covered."
+  ]
+}
