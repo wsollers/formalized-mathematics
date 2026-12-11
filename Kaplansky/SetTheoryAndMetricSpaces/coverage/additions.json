@@ -3613,5 +3613,245 @@
     },
     "status": "located",
     "lean_file": null
+  },
+  {
+    "id": "4.3.theorem.P089L009O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 9
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.theorem.P089L025O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 25
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.theorem.P089L030O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 30
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.theorem.P091L032O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 91,
+      "printed_page": "77",
+      "line_start": 32
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.theorem.P089L035O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 35
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.theorem.P089L039O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 39
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.theorem.P089L037O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 37
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.example.P089L039O01",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 39
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.theorem.P091L006O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 91,
+      "printed_page": "77",
+      "line_start": 6
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.theorem.P091L007O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 91,
+      "printed_page": "77",
+      "line_start": 7
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.theorem.P091L035O01",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 91,
+      "printed_page": "77",
+      "line_start": 35
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.example.P089L016O01",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 16
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.example.P089L017O01",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 17
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.example.P089L018O01",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 18
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.definition.P092L046O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 92,
+      "printed_page": "78",
+      "line_start": 46
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.3.definition.P093L013O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.3",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 93,
+      "printed_page": "79",
+      "line_start": 13
+    },
+    "status": "located",
+    "lean_file": null
   }
 ]

@@ -77,5 +77,14 @@
   "4.1.prose-candidate.P085L010": "Relation definition inside Exercise 14, retained with its equivalence and metric-recovery conclusions.",
   "4.1.prose-candidate.P085L031": "Continuation of Exercise 19, retained with its quotient construction.",
   "4.2.prose-candidate.P085L050": "Continuation of the retained open-ball definition.",
-  "4.2.prose-candidate.P085L053": "Notation commentary after the retained closed-ball definition."
+  "4.2.prose-candidate.P085L053": "Notation commentary after the retained closed-ball definition.",
+  "4.3.prose-candidate.P089L005": "Introductory context.",
+  "4.3.prose-candidate.P089L011": "Terminology belonging to the convergence definition.",
+  "4.3.prose-candidate.P089L020": "Sequence notation only.",
+  "4.3.prose-candidate.P089L021": "Warning about sequence notation only.",
+  "4.3.prose-candidate.P089L022": "Arrow notation only.",
+  "4.3.prose-candidate.P089L028": "Transition to the closed-set definition.",
+  "4.3.prose-candidate.P090L004": "Continuation of Theorem 32, not a separate item.",
+  "4.3.prose-candidate.P091L045": "The same equivalence is retained as Exercise 2.",
+  "4.3.prose-candidate.P092L039": "Continuation of Exercise 5, not a separate item."
 }

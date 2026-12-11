@@ -41,3 +41,4 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.QuotientDiameter
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_2.OpenSets
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_2.Exercises
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_2.RealIntervals
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosedSets

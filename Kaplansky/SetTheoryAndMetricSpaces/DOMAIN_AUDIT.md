@@ -216,3 +216,7 @@ Both numbered lemmas quantify every chain, including the empty chain. Their exis
 ## Section 4.1: supremum, derivatives, and empty sets
 
 The opening real conditional-completeness statement requires nonempty sets: the empty real set has no real least upper or greatest lower bound. Unbounded suprema use EReal; real sSup is not infinity. The diameter is Metric.ediam, including zero on the empty set. Exercise 8 assumes differentiability of f and its derivative, making existence of the second derivative explicit rather than relying on Lean’s totalized deriv. Exercises 15 and 18 retain the empty-set cases.
+
+## Section 4.3
+
+The book defines connectedness by absence of nontrivial clopen sets, allowing the empty space. This is Mathlib `PreconnectedSpace`, with an explicit clopen bridge. Set distance in Exercise 10 is an extended nonnegative infimum: the empty infimum is infinity. A real-valued totalized empty infimum would give zero distance to the empty set and make the singleton/closure equivalence false. No nonemptiness assumptions are needed with the extended convention. The three sequences are indexed from zero. Closedness of balls, spheres and annuli holds for arbitrary radii.

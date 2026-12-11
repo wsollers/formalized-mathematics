@@ -1,0 +1,29 @@
+{
+  "section": "4.3",
+  "source_span": {
+    "start": [
+      89,
+      3
+    ],
+    "end": [
+      93,
+      42
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 89–93 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "89:5-33": "Convergence and closed-set aliases, metric/neighborhood/sequential bridges, and all three examples retained. Notation and transitions excluded.",
+    "89:35-43": "Connectedness alias and clopen criterion, trivial clopens, discrete clopens and real connectedness retained.",
+    "90:3-45": "Theorems 32–35 retained. Proof-local ball selections and complementation arguments belong to these theorems; choice remark is provenance.",
+    "91:3-43": "Closure alias, intersection and minimality claims, Theorem 36, limit-point alias/bridge and outside-set equivalence retained. Preview of compactness is context.",
+    "91:44-92:26": "Distance convergence restatement is Exercise 2; Theorem 37 retained.",
+    "92:31-93:42": "All twenty exercises and all subparts retained; sphere and extended set-distance aliases added. Handwritten annotations are not additional source statements."
+  },
+  "domain_decisions": [
+    "Empty spaces remain allowed; the book connectedness convention is PreconnectedSpace, which does not require nonemptiness.",
+    "Distances between sets use ENNReal infima so distance to an empty set is infinity. A real-valued empty infimum would invalidate Exercise 10(a).",
+    "Sequence examples are reindexed from positive integers to Nat.",
+    "Closed balls, spheres and annuli allow arbitrary radii; the closedness claims do not require the source positivity restrictions."
+  ]
+}

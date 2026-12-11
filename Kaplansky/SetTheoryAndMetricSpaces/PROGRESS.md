@@ -54,7 +54,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 3.4 | 12 | 12 | 4 | 8 | 0 |
 | 4.1 | 41 | 40 | 12 | 28 | 1 |
 | 4.2 | 31 | 31 | 17 | 14 | 0 |
-| 4.3 | 40 | 0 | 0 | 0 | 40 |
+| 4.3 | 47 | 27 | 14 | 13 | 20 |
 | 4.4 | 25 | 0 | 0 | 0 | 25 |
 | 5.1 | 44 | 0 | 0 | 0 | 44 |
 | 5.2 | 19 | 0 | 0 | 0 | 19 |
@@ -66,7 +66,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **31/79**.
+Numbered theorems verified: **37/79**.
 
 Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 419 source
 declarations, one supporting theorem, and their 420 direct aliases pass the
@@ -145,3 +145,5 @@ Section 4.1’s first increment was committed as `a944442`. Exercises 9–12 are
 Section 4.1 Exercises 9–12 were committed as `a1f7ed5`. The remaining increment verifies Exercise 13’s real-line direction and four-point counterexample, and Exercises 14–20, including prescribed distances, extension of subset isometries, the pseudometric quotient and all finite-union diameter claims. The starred Exercise 13(b) five-point converse remains inventoried with a detailed deferral in coverage/issues.json; no placeholder theorem is present. Section 4.1 therefore has 40/41 verified items, one documented deferral. The build and checker verified 498 source items and one supporting theorem (998 declarations and aliases).
 
 Section 4.1’s final increment was committed as `f9db73b`. Section 4.2 is complete: all 31 items, including Theorems 27–31 and all twelve exercises, are verified. Both starred exercises are proved: an infinite open set with infinite complement, and the decomposition of any bounded open real set into countably many disjoint open intervals. No new deferrals. The build and checker verified 529 source items and one supporting theorem (1060 declarations and aliases).
+
+Section 4.2 was committed as `d7d83c0`. Section 4.3 is fully audited: 47 items. Its seven definition aliases, Theorems 32–37 and fourteen claims/examples are verified. The closedness, limit-point and convergence bridges use Mathlib topology; the book connectedness convention uses PreconnectedSpace and permits the empty space. Exercises 1–20 remain in progress. The build and checker verified 556 source items and one supporting theorem (1114 declarations and aliases).

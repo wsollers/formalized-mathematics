@@ -6881,26 +6881,6 @@
       "proof_origin": "local"
     },
     {
-      "id": "4.3.prose-candidate.P089L005",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 89,
-        "printed_page": "75",
-        "line_start": 5
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P089L005",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
       "id": "4.3.definition.P089L008",
       "kind": "definition",
       "original_identifier": null,
@@ -6912,113 +6892,15 @@
         "printed_page": "75",
         "line_start": 8
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.definition_P089L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.3.prose-candidate.P089L011",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 89,
-        "printed_page": "75",
-        "line_start": 11
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P089L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.3.prose-candidate.P089L020",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 89,
-        "printed_page": "75",
-        "line_start": 20
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P089L020",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.3.prose-candidate.P089L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 89,
-        "printed_page": "75",
-        "line_start": 21
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P089L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.3.prose-candidate.P089L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 89,
-        "printed_page": "75",
-        "line_start": 22
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P089L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.3.prose-candidate.P089L028",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 89,
-        "printed_page": "75",
-        "line_start": 28
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P089L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.convergence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Convergence",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "Convergence uses Tendsto atTop to the neighborhood filter.",
+      "mathlib_reference": "Filter.Tendsto",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.3.definition.P089L030",
@@ -7032,17 +6914,19 @@
         "printed_page": "75",
         "line_start": 30
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.definition_P089L030",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.closedSet",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosedSet",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "Closed sets use IsClosed.",
+      "mathlib_reference": "IsClosed",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.3.prose-candidate.P089L038",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "4.3",
@@ -7052,13 +6936,15 @@
         "printed_page": "75",
         "line_start": 38
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P089L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.connected",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Connected",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "Connected in the book means no nontrivial clopen sets, allowing the empty space.",
+      "mathlib_reference": "PreconnectedSpace",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-32",
@@ -7074,31 +6960,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.theorem_32",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SequentialApproachIffEveryBallMeetsSet",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.3.prose-candidate.P090L004",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 90,
-        "printed_page": "76",
-        "line_start": 4
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P090L004",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "A sequence in A converges to x iff every positive-radius ball about x meets A.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-33",
@@ -7114,11 +6982,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.theorem_33",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosedIffComplementOpen",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "Closed iff complement open.",
+      "mathlib_reference": "isOpen_compl_iff",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-34",
@@ -7134,11 +7004,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.theorem_34",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ArbitraryIntersectionsOfClosedSetsAreClosed",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "Arbitrary intersections of closed sets are closed.",
+      "mathlib_reference": "isClosed_sInter",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-35",
@@ -7154,15 +7026,17 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.theorem_35",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.FiniteUnionsOfClosedSetsAreClosed",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "Finite unions of closed sets are closed.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.prose-candidate.P091L006",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "4.3",
@@ -7172,13 +7046,15 @@
         "printed_page": "77",
         "line_start": 6
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P091L006",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.setClosure",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SetClosure",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "Closure uses Mathlib closure.",
+      "mathlib_reference": "closure",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-36",
@@ -7194,11 +7070,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.theorem_36",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosureNeighborhoodAndSequenceCharacterizations",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "Membership in closure is equivalent to every neighborhood meeting the set and to being a sequential limit.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.definition.P091L032",
@@ -7212,33 +7090,15 @@
         "printed_page": "77",
         "line_start": 32
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.definition_P091L032",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.3.prose-candidate.P091L045",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 91,
-        "printed_page": "77",
-        "line_start": 45
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P091L045",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.limitPoint",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.LimitPoint",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "Limit points use AccPt for the principal filter.",
+      "mathlib_reference": "AccPt",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-37",
@@ -7254,11 +7114,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.theorem_37",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.DistancePreservesSequenceLimits",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "summary": "Distance preserves pairs of sequence limits.",
+      "mathlib_reference": "Filter.Tendsto.dist",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.3.exercise-1",
@@ -7273,11 +7135,12 @@
         "line_start": 31
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise1",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Limits of a convergent sequence are unique.",
       "mathlib_reference": null
     },
     {
@@ -7293,11 +7156,12 @@
         "line_start": 32
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise2",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Convergence to x is equivalent to convergence of distances to zero.",
       "mathlib_reference": null
     },
     {
@@ -7313,11 +7177,12 @@
         "line_start": 33
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise3",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Closure is monotone and preserves binary unions; binary intersection equality fails in general.",
       "mathlib_reference": null
     },
     {
@@ -7333,11 +7198,12 @@
         "line_start": 35
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise4",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Distinct points have open neighborhoods with disjoint closures.",
       "mathlib_reference": null
     },
     {
@@ -7353,31 +7219,12 @@
         "line_start": 38
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise5",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "4.3.prose-candidate.P092L039",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "4.3",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 92,
-        "printed_page": "78",
-        "line_start": 39
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.prose_candidate_P092L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
+      "summary": "A limit point is the limit of a sequence in the set avoiding that point, and the distances can be strictly decreasing.",
       "mathlib_reference": null
     },
     {
@@ -7393,11 +7240,12 @@
         "line_start": 45
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise6",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Closed balls, spheres and closed annuli are closed.",
       "mathlib_reference": null
     },
     {
@@ -7413,11 +7261,12 @@
         "line_start": 2
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise7",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Singletons are closed, independently of the complement argument.",
       "mathlib_reference": null
     },
     {
@@ -7433,11 +7282,12 @@
         "line_start": 5
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise8",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "A set and its closure have the same extended diameter.",
       "mathlib_reference": null
     },
     {
@@ -7453,11 +7303,12 @@
         "line_start": 7
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise9",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Open and closed sets in a subspace are exactly restrictions of ambient open and closed sets.",
       "mathlib_reference": null
     },
     {
@@ -7473,11 +7324,12 @@
         "line_start": 13
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise10",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Intersecting sets have distance zero; distance to a singleton vanishes exactly on closure; disjoint closed sets can have distance zero.",
       "mathlib_reference": null
     },
     {
@@ -7493,11 +7345,12 @@
         "line_start": 21
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_11",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise11",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "The closure of a countable set has cardinal at most continuum.",
       "mathlib_reference": null
     },
     {
@@ -7513,11 +7366,12 @@
         "line_start": 23
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_12",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise12",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Every subset is open or closed iff at most one point is nonisolated.",
       "mathlib_reference": null
     },
     {
@@ -7533,11 +7387,12 @@
         "line_start": 26
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_13",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise13",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "If closures of open sets are open, the metric space is discrete.",
       "mathlib_reference": null
     },
     {
@@ -7553,11 +7408,12 @@
         "line_start": 28
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_14",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise14",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Every open set is a countable union of closed sets and every closed set a countable intersection of open sets.",
       "mathlib_reference": null
     },
     {
@@ -7573,11 +7429,12 @@
         "line_start": 31
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_15",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise15",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Every infinite metric space contains an infinite discrete subspace.",
       "mathlib_reference": null
     },
     {
@@ -7593,11 +7450,12 @@
         "line_start": 33
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_16",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise16",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "A metric space is discrete iff all convergent sequences are eventually constant.",
       "mathlib_reference": null
     },
     {
@@ -7613,11 +7471,12 @@
         "line_start": 35
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_17",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise17",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "A metric space is discrete iff it has no limit points.",
       "mathlib_reference": null
     },
     {
@@ -7633,11 +7492,12 @@
         "line_start": 36
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_18",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise18",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "An injective self-map of the range of an injective convergent sequence preserves its limit.",
       "mathlib_reference": null
     },
     {
@@ -7653,11 +7513,12 @@
         "line_start": 39
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_19",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise19",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "A metric space with countably many open sets is countable.",
       "mathlib_reference": null
     },
     {
@@ -7673,11 +7534,12 @@
         "line_start": 41
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_20",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise20",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
+      "summary": "Disjoint closed sets admit disjoint open supersets.",
       "mathlib_reference": null
     },
     {
@@ -17189,6 +17051,358 @@
         "discreteTopology_iff_isOpen_singleton"
       ],
       "proof_origin": "local"
+    },
+    {
+      "id": "4.3.theorem.P089L009O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 9
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Convergence is equivalent to the epsilon and tail criterion.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.convergenceMetricCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ConvergenceMetricCriterion",
+      "mathlib_reference": "Metric.tendsto_atTop",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.3.theorem.P089L025O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 25
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Convergence is equivalent to eventual membership in each neighborhood.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.convergenceNeighborhoodCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ConvergenceNeighborhoodCriterion",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.3.theorem.P089L030O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 30
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Metric closed sets are exactly sequentially closed sets.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.closedSequenceCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosedSequenceCriterion",
+      "mathlib_reference": "isSeqClosed_iff_isClosed",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.3.theorem.P091L032O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 91,
+        "printed_page": "77",
+        "line_start": 32
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "A limit point is in the closure after deleting itself.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.limitPointClosureCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.LimitPointClosureCriterion",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.3.theorem.P089L035O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 35
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Empty and universal sets are clopen.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.trivialClopen",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.TrivialClopen",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.3.theorem.P089L039O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 39
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every subset of a discrete space is clopen.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.discreteClopen",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.DiscreteClopen",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.3.theorem.P089L037O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 37
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "The book connectedness criterion is equivalent to PreconnectedSpace.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.connectedClopenCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ConnectedClopenCriterion",
+      "mathlib_reference": "preconnectedSpace_iff_clopen",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.3.example.P089L039O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 39
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "The real line is connected.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.realConnected",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.RealConnected",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.3.theorem.P091L006O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 91,
+        "printed_page": "77",
+        "line_start": 6
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Closure is the intersection of all closed supersets.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.closureIntersection",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosureIntersection",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.3.theorem.P091L007O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 91,
+        "printed_page": "77",
+        "line_start": 7
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Closure is the smallest closed superset.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.closureSmallest",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosureSmallest",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.3.theorem.P091L035O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 91,
+        "printed_page": "77",
+        "line_start": 35
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Outside the set, limit-point and closure membership agree.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.limitPointOutside",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.LimitPointOutside",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.3.example.P089L016O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 16
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "The reciprocal positive-integer sequence converges to zero.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.reciprocalSequence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ReciprocalSequence",
+      "mathlib_reference": "tendsto_one_div_add_atTop_nhds_zero_nat",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.3.example.P089L017O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 17
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Interleaving reciprocals with zeros converges to zero.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.alternatingReciprocalSequence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.AlternatingReciprocalSequence",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.3.example.P089L018O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 18
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "The zero sequence converges to zero.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.zeroSequence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ZeroSequence",
+      "mathlib_reference": "tendsto_const_nhds",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.3.definition.P092L046O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 92,
+        "printed_page": "78",
+        "line_start": 46
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Spheres use Metric.sphere.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.sphere",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Sphere",
+      "mathlib_reference": "Metric.sphere",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.3.definition.P093L013O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "4.3",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 93,
+        "printed_page": "79",
+        "line_start": 13
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean",
+      "source_review": "image-reviewed",
+      "summary": "Distance between sets is the extended nonnegative infimum of their point distances.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.setDistance",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SetDistance",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -17270,7 +17484,16 @@
     "4.1.prose-candidate.P085L010": "Relation definition inside Exercise 14, retained with its equivalence and metric-recovery conclusions.",
     "4.1.prose-candidate.P085L031": "Continuation of Exercise 19, retained with its quotient construction.",
     "4.2.prose-candidate.P085L050": "Continuation of the retained open-ball definition.",
-    "4.2.prose-candidate.P085L053": "Notation commentary after the retained closed-ball definition."
+    "4.2.prose-candidate.P085L053": "Notation commentary after the retained closed-ball definition.",
+    "4.3.prose-candidate.P089L005": "Introductory context.",
+    "4.3.prose-candidate.P089L011": "Terminology belonging to the convergence definition.",
+    "4.3.prose-candidate.P089L020": "Sequence notation only.",
+    "4.3.prose-candidate.P089L021": "Warning about sequence notation only.",
+    "4.3.prose-candidate.P089L022": "Arrow notation only.",
+    "4.3.prose-candidate.P089L028": "Transition to the closed-set definition.",
+    "4.3.prose-candidate.P090L004": "Continuation of Theorem 32, not a separate item.",
+    "4.3.prose-candidate.P091L045": "The same equivalence is retained as Exercise 2.",
+    "4.3.prose-candidate.P092L039": "Continuation of Exercise 5, not a separate item."
   },
   "supporting_declarations": [
     {
@@ -17911,35 +18134,35 @@
       "printed_page": "75",
       "librarian_printed_page": "75",
       "librarian_text_sha256": "54f84bb94fd7e20bd230c9a62e6c071cad8369348c19f067a776a31c8ce52273",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 90,
       "printed_page": "76",
       "librarian_printed_page": "76",
       "librarian_text_sha256": "ee2f31d315434a74f061d98cdf0699017ee2740a3d80fd1d495f0ecf9625e1ef",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 91,
       "printed_page": "77",
       "librarian_printed_page": "77",
       "librarian_text_sha256": "6beab60380e9b950c4757d44e8ed06db12497f1c1c9ccc12fcfeacd3cfd43fdf",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 92,
       "printed_page": "78",
       "librarian_printed_page": "78",
       "librarian_text_sha256": "a46827a9927e84bfb468c6e25d10c1db3051fefeed514102c21c0e15a5512bd9",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 93,
       "printed_page": "79",
       "librarian_printed_page": "79",
       "librarian_text_sha256": "1ed1c6cedd9966d193cf0f6df66a9858564ddfb86a768c3e8f47e5c78455cd4a",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 94,
