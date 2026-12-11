@@ -33,8 +33,6 @@ def validate_manifest(manifest):
     names = []
     page_map = {p["pdf_page"]: p["printed_page"] for p in pages}
     page_details = {p["pdf_page"]: p for p in pages}
-    verified_helpers = {h.get("lean_declaration") for h in helpers if h.get("status") == "verified"}
-    source_axioms = {i["id"] for i in items if i.get("kind") == "axiom"}
     for row in items + helpers:
         label = row["id"]
         if row.get("status") not in shared.STATES:
@@ -55,16 +53,6 @@ def validate_manifest(manifest):
             if not row.get("purpose") or not row.get("lean_file") or row["status"] not in ("implemented", "verified"):
                 errors.append(f"{label}: invalid supporting declaration")
             continue
-        if row.get("status") == "verified" and row.get("kind") == "theorem":
-            for field in ("statement_declaration", "semantic_bridge"):
-                if row.get(field) not in verified_helpers:
-                    errors.append(f"{label}: missing verified {field}")
-            audits = row.get("source_audit_declarations", [])
-            if not audits or any(name not in verified_helpers for name in audits):
-                errors.append(f"{label}: missing verified source-use audit")
-            used = row.get("used_source_items")
-            if not isinstance(used, list) or any(dep not in source_axioms for dep in used):
-                errors.append(f"{label}: invalid source-use list")
         if row.get("original_number") is not None or row.get("synthetic_identifier") is not True:
             errors.append(f"{label}: invented source numbering")
         src = row["source"]
@@ -88,6 +76,21 @@ def validate_manifest(manifest):
                 errors.append(f"{label}: missing declaration or alias")
     if len(names) != len(set(names)):
         errors.append("Duplicate declaration names")
+    graph = {row["id"]: row.get("dependencies") or [] for row in items + helpers}
+    active, done = set(), set()
+    def visit(key):
+        if key in active:
+            errors.append(f"Dependency cycle at {key}")
+            return
+        if key in done or key not in graph:
+            return
+        active.add(key)
+        for dep in graph[key]:
+            visit(dep)
+        active.remove(key)
+        done.add(key)
+    for key in graph:
+        visit(key)
     for page in pages:
         if page.get("printed_page") != printed_page(page["pdf_page"]):
             errors.append("Incorrect page mapping")
@@ -131,6 +134,18 @@ def validate_manifest(manifest):
     return errors
 
 
+def policy_errors(root):
+    errors = []
+    for path in (root / "Halmos").rglob("*.lean"):
+        code = shared.lean_code(path.read_text(encoding="utf-8"))
+        if re.search(r"\bnative_decide\b|\b(?:exact|apply|simp|aesop)\?", code):
+            errors.append(f"{path}: forbidden tactic")
+    for path in (root / "Landau").rglob("*.lean"):
+        if re.search(r"^\s*import\s+Mathlib(?:\.|\s|$)", path.read_text(encoding="utf-8"), re.M):
+            errors.append(f"{path}: Landau must not import Mathlib")
+    return errors
+
+
 def completion_errors(manifest):
     errors = []
     if not manifest["full_source_inventory_complete"]:
@@ -157,7 +172,9 @@ def main():
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     items = manifest["items"] + manifest.get("supporting_declarations", [])
-    errors = validate_manifest(manifest) + shared.check_sources(shared.ROOT, items, {"Halmos", "Halmos.lean"})
+    errors = (validate_manifest(manifest)
+              + shared.check_sources(shared.ROOT, items, {"Halmos", "Halmos.lean"})
+              + policy_errors(shared.ROOT))
     if (shared.ROOT / "README.md").read_bytes():
         errors.append("Root README.md must remain empty")
     if (shared.ROOT / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.32.1":

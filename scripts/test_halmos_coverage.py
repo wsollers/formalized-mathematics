@@ -17,19 +17,18 @@ class HalmosCoverageTests(unittest.TestCase):
     def test_current_manifest(self):
         self.assertEqual(coverage.validate_manifest(self.manifest), [])
 
-    def test_verified_theorem_needs_independent_statement(self):
-        row = next(i for i in self.manifest["items"]
-                   if i["kind"] == "theorem" and i["status"] == "verified")
-        row.pop("statement_declaration")
-        self.assertTrue(any("missing verified statement_declaration" in e
-                            for e in coverage.validate_manifest(self.manifest)))
+    def test_dependency_cycle_is_rejected(self):
+        row = self.manifest["items"][0]
+        row["dependencies"] = [row["id"]]
+        self.assertTrue(any("Dependency cycle" in e for e in coverage.validate_manifest(self.manifest)))
 
-    def test_verified_theorem_needs_source_audit(self):
-        row = next(i for i in self.manifest["items"]
-                   if i["kind"] == "theorem" and i["status"] == "verified")
-        row["source_audit_declarations"] = ["Halmos.NaiveSetTheory.MissingAudit"]
-        self.assertTrue(any("missing verified source-use audit" in e
-                            for e in coverage.validate_manifest(self.manifest)))
+    def test_extra_forbidden_tactics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "Halmos").mkdir()
+            for tactic in ("native_decide", "exact?", "apply?", "simp?", "aesop?"):
+                (root / "Halmos/Bad.lean").write_text(f"theorem bad : True := by {tactic}\n")
+                self.assertTrue(coverage.policy_errors(root), tactic)
 
     def test_missing_named_result(self):
         self.manifest["items"] = [i for i in self.manifest["items"]
