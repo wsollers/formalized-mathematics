@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 252,
-  "checked_constants_including_aliases": 504,
+  "checked_declarations": 279,
+  "checked_constants_including_aliases": 558,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -794,6 +794,106 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.cardinalEqualityIffEquivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.CardinalEqualityIffEquivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.cardinalOf": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.CardinalOfSet": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.alephZero": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.AlephZero": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.cardinalAlephZeroIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.CardinalAlephZeroIffCountablyInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.realCardinalContinuum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.RealCardinalIsContinuum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.continuum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.Continuum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.PositiveRealsHaveContinuumCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.OpenUnitIntervalHasContinuumCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.ClosedAndHalfOpenUnitIntervalsHaveContinuumCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.NondegenerateRealIntervalsHaveContinuumCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.IrrationalsAndTranscendentalsHaveContinuumCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -1476,6 +1576,48 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.cardinal": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.CardinalNumber": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.equinumerosityEquivalence": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.EquinumerosityIsEquivalence": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.noPowersetEquivalence": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.NoPowersetEquivalence": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.finiteCantorInequality": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.FiniteCantorInequality": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.threeElementDiagonalExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.ThreeElementDiagonalExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.russellClassNotASet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.RussellClassNotASet": [
+      "propext",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -1564,6 +1706,10 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.CartesianProduct": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.countable": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableSet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.theorem_6": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.NoSurjectionOntoPowerSet": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.diagonalMissing": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.DiagonalSetMissingFromRange": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
@@ -1671,7 +1817,23 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.cofinal": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CofinalSubset": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.denseOrder": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.DenseLinearOrder": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.DenseLinearOrder": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.pleasant": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.PleasantObject": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.homological": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.HomologicalObject": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.heterological": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.HeterologicalObject": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.positiveDiagonalNeedNotBeMissing": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.PositiveDiagonalNeedNotBeMissing": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.russellParadox": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.RussellParadox": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.heterologicalParadox": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.HeterologicalParadox": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.twoCardParadox": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.TwoCardParadox": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.liarParadox": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.LiarParadox": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -1698,7 +1860,8 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/DenseOrders.lean": "635392910b1f3476e39ca78dab7cdcc5eab18538d845d848c8a10306edbe9f93",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Exercises.lean": "3a3d5afd32f5ee788309e1c16810cbc112941f134878efe82e57cb2cbb474595",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/InfiniteSets.lean": "dca8e0b7f99747fb59c3b2340ae5862d9b08eef89bf2ea00f4d9f9953d0bd735",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "8e6cff639dfb8d98c879f94bcfdfbf0ed74686c1440674e2f7cc5e04faad8a1f",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean": "215becbdeb9ceb63f9691d1f37a972d15774a675cfcd9cfed7129f70875ec163",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "501959feb03d7f37ba7e7c48e50d1153712f3457163f72ca10849604127f2a67",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

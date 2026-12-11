@@ -43,7 +43,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 1.4 | 45 | 45 | 19 | 26 | 0 |
 | 1.5 | 18 | 18 | 12 | 6 | 0 |
 | 2.1 | 34 | 34 | 21 | 13 | 0 |
-| 2.2 | 15 | 0 | 0 | 0 | 15 |
+| 2.2 | 27 | 27 | 9 | 18 | 0 |
 | 2.3 | 31 | 0 | 0 | 0 | 31 |
 | 2.4 | 4 | 0 | 0 | 0 | 4 |
 | 2.5 | 5 | 0 | 0 | 0 | 5 |
@@ -66,11 +66,11 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **5/79**.
+Numbered theorems verified: **6/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 251 source
-declarations, one supporting theorem, and their 252 direct aliases pass the
-transitive axiom audit (504 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 278 source
+declarations, one supporting theorem, and their 279 direct aliases pass the
+transitive axiom audit (558 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -94,5 +94,9 @@ countable subsets. Almost-disjoint infinite subsets are indexed injectively
 by all real numbers via increasing rational approximations. No starred
 exercise was deferred.
 
-Next: Section 2.2; its source page images have been reviewed.
+Section 2.2 is fully verified: 27 entries, including Cantor’s Theorem 6,
+the diagonal examples, the Russell and semantic paradox arguments, and all
+five interval/irrational/transcendental cardinality exercises.
+
+Next: Section 2.3, beginning with its source audit.
 The rest of the book remains open; a successful build is not full coverage.

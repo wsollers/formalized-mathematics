@@ -145,3 +145,9 @@ All 34 Section 2.1 entries are now verified, including every starred exercise.
 The remaining proofs use Mathlib order isomorphisms, rational intervals,
 cardinal complement lemmas and convergent rational sequences. There are no
 new supporting declarations in this section.
+
+Section 2.2 was audited against PDF images 41–45: 27 entries are verified.
+The semantic paradoxes are stated as contradictions between explicit
+propositions or relations; Russell’s argument also uses Mathlib ZFSet.
+All five exercises use Mathlib cardinality and real interval definitions.
+Page 45 remains in progress because Section 2.3 begins there.

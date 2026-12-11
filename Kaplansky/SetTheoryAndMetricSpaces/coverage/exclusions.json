@@ -39,5 +39,7 @@
   "1.5.prose-candidate.P034L022": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
   "1.5.prose-candidate.P034L029": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
   "2.1.prose-candidate.P036L026": "Proof enumeration notation inside Theorem 1, not a separate statement. Empty members are handled by the theorem without requiring an enumeration of each.",
-  "2.1.prose-candidate.P036L038": "Proof enumeration notation inside Theorem 1, not a separate statement. Empty members are handled by the theorem without requiring an enumeration of each."
+  "2.1.prose-candidate.P036L038": "Proof enumeration notation inside Theorem 1, not a separate statement. Empty members are handled by the theorem without requiring an enumeration of each.",
+  "2.2.prose-candidate.P042L043": "Repeats the cardinal-equality criterion at P042L007.",
+  "2.2.prose-candidate.P045L024": "Hint within Exercise 2; its conclusion is included in the parent exercise."
 }

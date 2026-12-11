@@ -3413,7 +3413,7 @@
     "kind": "theorem",
     "status": "verified",
     "source_review": "image-reviewed",
-    "summary": "Integer polynomials with degree at most n and every coefficient absolute value at most k form a finite set; this includes the book\u2019s fixed-degree, bounded sum-of-absolute-coefficients sets.",
+    "summary": "Integer polynomials with degree at most n and every coefficient absolute value at most k form a finite set; this includes the book’s fixed-degree, bounded sum-of-absolute-coefficients sets.",
     "dependencies": [
       "2.1.prose-candidate.P036L004"
     ],
@@ -3747,6 +3747,374 @@
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableDirectedSubsetHasUpperBound",
     "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/InfiniteSets.lean",
     "mathlib_reference": "Directed.rel_sequence",
+    "proof_origin": "local"
+  },
+  "2.2.definition.P042L033": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Cardinal numbers use Mathlib Cardinal in a fixed universe.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.cardinal",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.CardinalNumber",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal",
+    "proof_origin": "mathlib"
+  },
+  "2.2.prose-candidate.P042L042": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The cardinal of a type or set subtype is Mathlib Cardinal.mk.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.cardinalOf",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.CardinalOfSet",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.mk",
+    "proof_origin": "mathlib"
+  },
+  "2.2.prose-candidate.P042L046": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Aleph zero is the cardinal of a countably infinite set.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.alephZero",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.AlephZero",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.aleph0",
+    "proof_origin": "mathlib"
+  },
+  "2.2.prose-candidate.P043L005": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The continuum is the cardinal of the reals.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.continuum",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.Continuum",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.continuum",
+    "proof_origin": "mathlib"
+  },
+  "2.2.definition.P044L025": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Relative to a specified membership relation, an object is pleasant when it is not a member of itself.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.pleasant",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.PleasantObject",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.2.definition.P044L036": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Relative to a specified description relation, an object is homological when it describes itself.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.homological",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.HomologicalObject",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.2.definition.P044L037": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Relative to the description relation, an object is heterological when it does not describe itself.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.heterological",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.HeterologicalObject",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "theorem-6": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "No function from a type to its powerset is surjective, including the empty type.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.theorem_6",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.NoSurjectionOntoPowerSet",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Function.cantor_surjective",
+    "proof_origin": "mathlib"
+  },
+  "2.2.prose-candidate.P042L007": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Types in a fixed universe have equal cardinals exactly when they are equivalent.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.cardinalEqualityIffEquivalence",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.CardinalEqualityIffEquivalence",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.eq",
+    "proof_origin": "mathlib"
+  },
+  "2.2.theorem.P042L031": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Existence of a bijection is an equivalence relation on types in a fixed universe.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.equinumerosityEquivalence",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.EquinumerosityIsEquivalence",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.2.prose-candidate.P042L048": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Cardinality aleph zero is equivalent to countability and infinitude.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.cardinalAlephZeroIff",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.CardinalAlephZeroIffCountablyInfinite",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.mk_eq_aleph0",
+    "proof_origin": "local"
+  },
+  "2.2.prose-candidate.P043L004": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The real cardinal is the continuum and differs from aleph zero.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.realCardinalContinuum",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.RealCardinalIsContinuum",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.mk_real",
+    "proof_origin": "local"
+  },
+  "2.2.theorem.P043L020": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "No type is equivalent to its powerset.",
+    "dependencies": [
+      "2.2.definition.P042L033",
+      "theorem-6"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.noPowersetEquivalence",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.NoPowersetEquivalence",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Function.cantor_surjective",
+    "proof_origin": "local"
+  },
+  "2.2.theorem.P043L026": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For every natural n, n is strictly smaller than 2 to the n.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.finiteCantorInequality",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.FiniteCantorInequality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Nat.lt_two_pow_self",
+    "proof_origin": "mathlib"
+  },
+  "2.2.prose-candidate.P044L004": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The set of elements not in their assigned subsets is missing from any map into the powerset.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.diagonalMissing",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.DiagonalSetMissingFromRange",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.2.example.P043L034": {
+    "kind": "example",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Using self-members instead need not produce a missing value; a constant full-set map on a singleton is a counterexample.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.positiveDiagonalNeedNotBeMissing",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.PositiveDiagonalNeedNotBeMissing",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.2.example.P043L036": {
+    "kind": "example",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For the displayed three-point map, the diagonal is the first and third points and is outside the range. Lean uses Fin 3 with zero-based labels.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.threeElementDiagonalExample",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.ThreeElementDiagonalExample",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.2.theorem.P044L022": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For any membership relation, no object has as members exactly the objects not members of themselves.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.russellParadox",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.RussellParadox",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.2.theorem.P044L036": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "No object can describe exactly all objects that fail to describe themselves.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.heterologicalParadox",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.HeterologicalParadox",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.2.example.P044L044": {
+    "kind": "example",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "No pair of truth values satisfies both the two-card assertions p iff q and q iff not p.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.twoCardParadox",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.TwoCardParadox",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.2.example.P044L049": {
+    "kind": "example",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "No proposition is equivalent to its own negation.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.liarParadox",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.LiarParadox",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "iff_not_self",
+    "proof_origin": "local"
+  },
+  "2.2.theorem.P045L009": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "In Mathlib ZFSet, the class of all non-self-members is not represented by a ZFSet.",
+    "dependencies": [
+      "2.2.definition.P042L033",
+      "2.2.theorem.P044L022"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.russellClassNotASet",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.RussellClassNotASet",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.2.exercise-1": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The positive real numbers have continuum cardinality.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.exercise_1",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.PositiveRealsHaveContinuumCardinality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.mk_Ioi_real",
+    "proof_origin": "mathlib"
+  },
+  "2.2.exercise-2": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The open real unit interval has continuum cardinality.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.exercise_2",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.OpenUnitIntervalHasContinuumCardinality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.mk_Ioo_real",
+    "proof_origin": "mathlib"
+  },
+  "2.2.exercise-3": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Both the closed and half-open real unit intervals have continuum cardinality.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.exercise_3",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.ClosedAndHalfOpenUnitIntervalsHaveContinuumCardinality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.mk_Icc_real",
+    "proof_origin": "local"
+  },
+  "2.2.exercise-4": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Every nondegenerate bounded real interval, open, closed or either half-open variant, has continuum cardinality.",
+    "dependencies": [
+      "2.2.definition.P042L033"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.exercise_4",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.NondegenerateRealIntervalsHaveContinuumCardinality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.mk_Ioo_real",
+    "proof_origin": "local"
+  },
+  "2.2.exercise-5": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Both irrational and transcendental reals have continuum cardinality.",
+    "dependencies": [
+      "2.2.definition.P042L033",
+      "theorem-4",
+      "2.1.exercise-11"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.exercise_5",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_2.IrrationalsAndTranscendentalsHaveContinuumCardinality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_2/Cardinals.lean",
+    "mathlib_reference": "Cardinal.mk_compl_of_infinite",
     "proof_origin": "local"
   }
 }

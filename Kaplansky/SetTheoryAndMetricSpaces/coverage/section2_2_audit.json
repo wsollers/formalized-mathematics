@@ -1,0 +1,31 @@
+{
+  "section": "2.2",
+  "source_span": {
+    "start": [
+      41,
+      41
+    ],
+    "end": [
+      45,
+      30
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 41\u201345 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "41:41-42:27": "Cardinal motivation, equality criterion, historical Cantor quotation; quotation is context, not an instruction or extra axiom.",
+    "42:28-48": "Equinumerosity relation, cardinal construction and cardinal-of notation, aleph zero characterization. All types are in a fixed Lean universe.",
+    "43:3-27": "Continuum, Theorem 6, no-bijection corollary and finite inequality.",
+    "43:29-44:9": "Diagonal proof, positive-diagonal query and explicit three-element example.",
+    "44:11-28": "Russell paradox and pleasant-object terminology; biography excluded.",
+    "44:30-50": "Heterological terminology, Grelling argument, two-card and liar variants; linguistic words are illustrations of the abstract description relation.",
+    "45:3-16": "Set/class distinction represented using Mathlib ZFSet and a predicate class; no new foundations or universal set. Biography excluded.",
+    "45:20-30": "All five exercises, including both parts of Exercises 3 and 5 and all four interval endpoints in Exercise 4."
+  },
+  "domain_decisions": [
+    "Theorem 6 includes empty and finite types.",
+    "Cardinal equality uses types in one universe; no all-universe set of sets is asserted.",
+    "Intervals explicitly require a < b.",
+    "Paradox conclusions deny inconsistent specifications, not ordinary logic."
+  ]
+}
