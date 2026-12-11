@@ -1770,5 +1770,394 @@
       "definition-56",
       "theorem-204"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Encode a partition of all signed reals with nonempty separated first and complementary second classes.",
+    "dependencies": [
+      "definition-43",
+      "definition-46"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Encode the strict lower- and upper-class conditions in Theorem 205.",
+    "dependencies": [
+      "definition-43",
+      "definition-45",
+      "definition-46"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lt_irrefl",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_lt_irrefl",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Exclude strict self-comparison of real numbers.",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "theorem-167"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lt_asymm",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_lt_asymm",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Exclude opposite strict real comparisons.",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lt_irrefl",
+      "theorem-171"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_le_not_reverse_lt",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_le_not_reverse_lt",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Exclude reverse strict comparison under a non-strict comparison.",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "definition-48",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lt_asymm",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lt_irrefl"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_boundary_iff_bounds",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_boundary_iff_bounds",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove equivalence of the boundary conditions and non-strict bounds on both classes.",
+    "dependencies": [
+      "definition-43",
+      "definition-48",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_le_not_reverse_lt",
+      "theorem-167"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_lower_mono",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.cut_lower_mono",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove inclusion of lower rational classes under strict cut order.",
+    "dependencies": [
+      "definition-31",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-123"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Form the union of lower rational classes of positive reals in the first class.",
+    "dependencies": [
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.positive_partition_upper",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.positive_partition_upper",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Find a positive member of the second class when the first class contains a positive number.",
+    "dependencies": [
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion_is_cut",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion_is_cut",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify all positive cut conditions for the lower-class union.",
+    "dependencies": [
+      "III.S1.supporting-result.P058L019O01",
+      "definition-28",
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_lower_mono",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.positive_partition_upper",
+      "theorem-120",
+      "theorem-121"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.positivePartitionCut",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.positivePartitionCut",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Construct the positive boundary cut from a partition containing a positive first-class number.",
+    "dependencies": [
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion_is_cut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.positive_partition_boundary",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.positive_partition_boundary",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove the constructed cut separates the entire signed-real partition.",
+    "dependencies": [
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_lower_mono",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.positivePartitionCut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_boundary_iff_bounds",
+      "theorem-121",
+      "theorem-122",
+      "theorem-123"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_order_dense",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_order_dense",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Find a real strictly between two ordered reals using positive rational-cut density and sign cases.",
+    "dependencies": [
+      "definition-41",
+      "definition-43",
+      "definition-46",
+      "theorem-121",
+      "theorem-122",
+      "theorem-158",
+      "theorem-159"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_partition_boundary_unique",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_partition_boundary_unique",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove uniqueness of a partition boundary using density.",
+    "dependencies": [
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_order_dense",
+      "theorem-167"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.reflected_real_partition",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.reflected_real_partition",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Show that reflecting signs and exchanging classes preserves the partition hypotheses.",
+    "dependencies": [
+      "definition-43",
+      "definition-53",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "theorem-177",
+      "theorem-183"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_partition_downward",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_partition_downward",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove downward closure of the first class.",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lt_asymm"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion_iff",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion_iff",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Identify the union construction with first-class positive rationals excluding any greatest rational.",
+    "dependencies": [
+      "III.S1.supporting-result.P058L019O01",
+      "definition-19",
+      "definition-41",
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_partition_downward",
+      "theorem-122",
+      "theorem-158"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_upper_exists",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_upper_exists",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Construct a strictly greater real by adding one.",
+    "dependencies": [
+      "definition-43",
+      "definition-45",
+      "definition-46",
+      "definition-52",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+      "theorem-188"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lower_exists",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_lower_exists",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Construct a strictly smaller real by reflection.",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "definition-53",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_upper_exists",
+      "theorem-177",
+      "theorem-183"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.strict_boundary_partition",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.strict_boundary_partition",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify the division with the boundary assigned to the second class.",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lower_exists",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lt_irrefl",
+      "theorem-167",
+      "theorem-171"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.nonstrict_boundary_partition",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.nonstrict_boundary_partition",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Verify the division with the boundary assigned to the first class.",
+    "dependencies": [
+      "definition-43",
+      "definition-48",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_le_not_reverse_lt",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_upper_exists",
+      "theorem-167",
+      "theorem-172"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.strict_partition_has_boundary",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.strict_partition_has_boundary",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Identify the boundary of the strict lower-class division.",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lt_asymm"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.nonstrict_partition_has_boundary",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.nonstrict_partition_has_boundary",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Identify the boundary of the non-strict lower-class division.",
+    "dependencies": [
+      "definition-43",
+      "definition-48",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_le_not_reverse_lt"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_boundary_classifies_partition",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_boundary_classifies_partition",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove that a given boundary determines precisely the strict or non-strict lower-class predicate.",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "definition-48",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.nonstrict_partition_has_boundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_boundary_iff_bounds",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.strict_partition_has_boundary"
+    ]
   }
 ]

@@ -239,3 +239,19 @@ Uniqueness follows from the proved zero-product law and distributivity.
 Definition 56 takes a proof that the denominator is nonzero and selects this
 unique solution. A separately tracked theorem establishes agreement with
 Definition 38 on positive inputs.
+
+## Dedekind completeness
+
+A division of all signed reals is represented by a predicate A and its complement.
+RealPartition requires both classes to be nonempty and every first-class member
+to be strictly below every second-class member. It does not assume a boundary.
+When A contains a positive real, the constructed cut is the union of the lower
+rational classes of its positive members. A proved equivalence identifies this
+with Landau’s first-class positive rationals excluding any greatest member.
+
+The remaining existence cases use zero or reflect signs and interchange the
+classes. Uniqueness follows from the proved density of the signed-real order.
+Theorem 205 therefore establishes completeness without importing an ambient
+real-number completeness axiom. The preliminary remark proves that the strict
+and non-strict lower classes are distinct valid partitions and exhaust all
+partitions with a given boundary.

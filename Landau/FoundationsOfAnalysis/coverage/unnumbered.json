@@ -1798,5 +1798,96 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
     "summary": "The quotient of two positive reals agrees with their earlier positive cut quotient."
+  },
+  {
+    "id": "IV.S5.supporting-result.P103L018O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 103,
+      "printed_page": "89",
+      "line_start": 18
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_supporting_result_p103_l018_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindBoundaryIsEquivalentToClassBounds",
+    "dependencies": [
+      "definition-43",
+      "definition-48",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_boundary_iff_bounds"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "summary": "The strict partition-boundary conditions are equivalent to non-strict bounds on the two classes."
+  },
+  {
+    "id": "IV.S5.supporting-result.P103L021O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 103,
+      "printed_page": "89",
+      "line_start": 21
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_supporting_result_p103_l021_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.EveryRealDeterminesExactlyTwoDedekindDivisions",
+    "dependencies": [
+      "definition-43",
+      "definition-46",
+      "definition-48",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.nonstrict_boundary_partition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_boundary_classifies_partition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_lt_irrefl",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.strict_boundary_partition"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "summary": "Every real determines exactly two distinct divisions: the strict and non-strict lower classes, with exhaustive classification."
+  },
+  {
+    "id": "IV.S5.supporting-result.P103L048O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 5,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 103,
+      "printed_page": "89",
+      "line_start": 48
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.unnumbered_supporting_result_p103_l048_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section5.DedekindPositiveRationalLowerClassFormsCut",
+    "dependencies": [
+      "definition-19",
+      "definition-28",
+      "definition-41",
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.partitionLowerUnion_is_cut"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean",
+    "summary": "Positive rationals in the first class, with any greatest member removed, form a cut if the first class contains a positive real."
   }
 ]

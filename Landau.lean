@@ -1,1 +1,1 @@
-import Landau.FoundationsOfAnalysis.ChapterIV.Division
+import Landau.FoundationsOfAnalysis.ChapterIV.Dedekind

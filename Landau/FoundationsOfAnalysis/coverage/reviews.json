@@ -3420,5 +3420,26 @@
     ],
     "summary": "The quotient by a nonzero real is the unique solution of the corresponding multiplication equation.",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean"
+  },
+  "theorem-205": {
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.DedekindsFundamentalTheorem",
+    "dependencies": [
+      "definition-43",
+      "definition-53",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartition",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.RealPartitionBoundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.positivePartitionCut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.positive_partition_boundary",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_partition_boundary_unique",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.reflected_real_partition",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists",
+      "theorem-177",
+      "theorem-183"
+    ],
+    "summary": "Every division of all reals into two nonempty separated classes has exactly one real boundary, below which all numbers lie in the first class and above which all lie in the second.",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Dedekind.lean"
   }
 }
