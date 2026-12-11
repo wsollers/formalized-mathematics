@@ -4984,5 +4984,198 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean",
     "summary": "A real absolute value equals either the real number or its negative."
+  },
+  {
+    "id": "V.S8.definition.P126L017O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 126,
+      "printed_page": "112",
+      "line_start": 17
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p126_l017_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.FiniteCorrespondenceInductionSet",
+    "dependencies": [
+      "V.S8.definition.P126L014O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFoldProofObjects.lean",
+    "summary": "The set of positive x for which no larger positive initial segment is in correspondence with the segment through x."
+  },
+  {
+    "id": "V.S8.definition.P126L041O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 126,
+      "printed_page": "112",
+      "line_start": 41
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p126_l041_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SwapCorrespondenceImages",
+    "dependencies": [
+      "V.S8.definition.P126L014O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FinitePermutationProofObjects.lean",
+    "summary": "The modified correspondence interchanges the images of the two selected indices and preserves every other image."
+  },
+  {
+    "id": "V.S8.supporting-result.P126L047O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 126,
+      "printed_page": "112",
+      "line_start": 47
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p126_l047_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SwappingImagesPreservesCorrespondence",
+    "dependencies": [
+      "V.S8.definition.P126L041O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FinitePermutationProofObjects.lean",
+    "summary": "Interchanging two images preserves bijectivity. This is proved generally, without the contradictory cardinality assumption in the surrounding reductio."
+  },
+  {
+    "id": "V.S8.definition.P127L033O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 127,
+      "printed_page": "113",
+      "line_start": 33
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p127_l033_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.PartialFoldUniquenessInductionSet",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterV.segmentToFin"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFoldProofObjects.lean",
+    "summary": "The uniqueness induction set consists of bounded indices where the candidate partial folds agree, together with all positive indices beyond the bound."
+  },
+  {
+    "id": "V.S8.definition.P128L012O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 128,
+      "printed_page": "114",
+      "line_start": 12
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p128_l012_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.PartialFoldExistenceInductionSet",
+    "dependencies": [
+      "theorem-275"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFoldProofObjects.lean",
+    "summary": "The existence induction set contains bounds for which every complex-valued sequence admits a partial fold with the stipulated recursion, with the neutral operation fixed."
+  },
+  {
+    "id": "V.S8.definition.P128L026O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 128,
+      "printed_page": "114",
+      "line_start": 26
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p128_l026_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ExtendPartialFold",
+    "dependencies": [
+      "theorem-275"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFoldProofObjects.lean",
+    "summary": "The piecewise extension keeps the previous partial fold on its domain and combines its last value with the new sequence value at the successor endpoint."
+  },
+  {
+    "id": "V.S8.supporting-result.P128L031O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 128,
+      "printed_page": "114",
+      "line_start": 31
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p128_l031_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ExtendedPartialFoldSatisfiesRecursion",
+    "dependencies": [
+      "V.S8.definition.P128L026O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFoldProofObjects.lean",
+    "summary": "The explicit extended partial fold satisfies the base case and successor recursion whenever the preceding partial fold does."
+  },
+  {
+    "id": "V.S8.definition.P129L053O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 129,
+      "printed_page": "115",
+      "line_start": 53
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p129_l053_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ConstantSumInductionSet",
+    "dependencies": [
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFoldProofObjects.lean",
+    "summary": "For a fixed complex constant, the induction set consists of positive bounds where its finite sum is the constant times the embedded positive integer."
   }
 ]

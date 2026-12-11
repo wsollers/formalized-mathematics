@@ -677,7 +677,7 @@
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIII/Subtraction.lean",
     "kind": "def",
     "status": "verified",
-    "purpose": "Additive description of Landau’s set of positive differences.",
+    "purpose": "Additive description of Landau\u2019s set of positive differences.",
     "dependencies": [
       "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
     ]
@@ -4161,7 +4161,7 @@
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsRealComplex",
     "readable_alias": null,
     "kind": "def",
-    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Real Complex.",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51\u201355): Is Real Complex.",
     "status": "verified",
     "dependencies": [
       "definition-57",
@@ -4175,7 +4175,7 @@
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsIntegralComplex",
     "readable_alias": null,
     "kind": "def",
-    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Integral Complex.",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51\u201355): Is Integral Complex.",
     "status": "verified",
     "dependencies": [
       "definition-51",
@@ -4190,7 +4190,7 @@
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsRationalComplex",
     "readable_alias": null,
     "kind": "def",
-    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Rational Complex.",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51\u201355): Is Rational Complex.",
     "status": "verified",
     "dependencies": [
       "definition-49",
@@ -4205,7 +4205,7 @@
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsIrrationalComplex",
     "readable_alias": null,
     "kind": "def",
-    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Irrational Complex.",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51\u201355): Is Irrational Complex.",
     "status": "verified",
     "dependencies": [
       "definition-50",
@@ -4220,7 +4220,7 @@
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsPositiveComplex",
     "readable_alias": null,
     "kind": "def",
-    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Positive Complex.",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51\u201355): Is Positive Complex.",
     "status": "verified",
     "dependencies": [
       "definition-57",
@@ -4235,7 +4235,7 @@
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.IsNegativeComplex",
     "readable_alias": null,
     "kind": "def",
-    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51–55): Is Negative Complex.",
+    "purpose": "Classification clause of Definition 72 (PDF 146, printed 132, lines 51\u201355): Is Negative Complex.",
     "status": "verified",
     "dependencies": [
       "definition-57",
@@ -4362,5 +4362,23 @@
       "support:Landau.FoundationsOfAnalysis.ChapterV.real_pair_ne_zero"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/CanonicalArithmetic.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.swapIndex",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FinitePermutationProofObjects.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Generic transposition and involution law used to verify the source modified correspondences."
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.swapIndex_involutive",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.swapIndex_involutive",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FinitePermutationProofObjects.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Generic transposition and involution law used to verify the source modified correspondences."
   }
 ]

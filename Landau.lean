@@ -8,3 +8,5 @@ import Landau.FoundationsOfAnalysis.ChapterIII.SquareRootProofObjects
 import Landau.FoundationsOfAnalysis.ChapterIV.AdditiveProofObjects
 import Landau.FoundationsOfAnalysis.ChapterIV.DedekindProofObjects
 import Landau.FoundationsOfAnalysis.ChapterV.MultiplicativeProofObjects
+import Landau.FoundationsOfAnalysis.ChapterV.FiniteFoldProofObjects
+import Landau.FoundationsOfAnalysis.ChapterV.FinitePermutationProofObjects

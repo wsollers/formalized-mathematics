@@ -1599,5 +1599,63 @@
       "V.S7.supporting-result.P125L013O01"
     ],
     "coverage_notes": "Theorem 273 conclusion reviewed. Both the upper-bound-for-both-signs assertion and the absolute-value signed alternatives are separately recorded."
+  },
+  {
+    "pdf_page": 126,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "058ad0d330b7714298d0d910349d484fd4e42991522e3da6de1f52fab2e9fc55",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-274",
+      "V.S8.definition.P126L014O01",
+      "V.S8.definition.P126L017O01",
+      "V.S8.definition.P126L041O01",
+      "V.S8.supporting-result.P126L047O01"
+    ],
+    "coverage_notes": "Theorem 274 and its proof reviewed. The correspondence terminology, induction set, modified map, and preservation of bijectivity are separately recorded. The generic swapping proof avoids using the impossible cardinality hypothesis."
+  },
+  {
+    "pdf_page": 127,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "fdd88f7187430b916486ef09b2e3dda5cc4fa8d6c82d00087281bb2673357615",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-275",
+      "V.S8.convention.P127L009O01",
+      "V.S8.convention.P127L012O01",
+      "V.S8.convention.P127L014O01",
+      "V.S8.definition.P127L033O01"
+    ],
+    "coverage_notes": "Theorem 275 uniqueness argument and the neutral-operation and function conventions reviewed. The uniqueness induction set includes all positive indices exceeding the bound, as in the source. The source bounded positive indices are represented by Fin via the established equivalence."
+  },
+  {
+    "pdf_page": 128,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "06dd30bee36912ae0a140693bbbb9d7b2db10c6d7fcccc372e600e190f50299c",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-275",
+      "theorem-276",
+      "V.S8.definition.P128L012O01",
+      "V.S8.definition.P128L026O01",
+      "V.S8.supporting-result.P128L031O01"
+    ],
+    "coverage_notes": "Theorem 275 existence proof and Theorem 276 statement reviewed. The existence induction set, piecewise extension, and verification of its recursion are separately recorded. Theorem 276 proof continues on PDF 129."
+  },
+  {
+    "pdf_page": 129,
+    "source_sha256": "9db28954e1138bdacd6b6c05d73abcd0abe5eaeff34b9897f5bdf9fee5bfb738",
+    "librarian_text_sha256": "1cf87f629eb33a5085e8ad39b46cfbe5edbb360c8828706f8d2ac02754ae3fb1",
+    "review_method": "image-and-text",
+    "source_item_ids": [
+      "theorem-276",
+      "definition-69",
+      "theorem-277",
+      "theorem-278",
+      "theorem-279",
+      "V.S8.convention.P129L030O01",
+      "V.S8.definition.P129L053O01"
+    ],
+    "coverage_notes": "Theorem 276 proof, Definition 69, and Theorems 277-279 reviewed. The fixed-constant induction set and bound-index renaming convention are separately recorded. The initial function case in Theorem 275 is already its specified base case, not an additional definition."
   }
 ]

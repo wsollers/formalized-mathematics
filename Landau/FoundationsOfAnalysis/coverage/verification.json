@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 833,
-  "checked_constants_including_aliases": 1382,
+  "checked_declarations": 843,
+  "checked_constants_including_aliases": 1400,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -4806,6 +4806,70 @@
       "propext",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p126_l017_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.FiniteCorrespondenceInductionSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p126_l047_o01": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.SwappingImagesPreservesCorrespondence": [
+      "propext"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p127_l033_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.PartialFoldUniquenessInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p128_l012_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.PartialFoldExistenceInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p128_l026_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ExtendPartialFold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p128_l031_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ExtendedPartialFoldSatisfiesRecursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p129_l053_o01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ConstantSumInductionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
       "propext",
       "Quot.sound"
@@ -6093,6 +6157,9 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.swapIndex_involutive": [
+      "propext"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -6125,6 +6192,8 @@
     "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationCandidateAgreementSet": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Section4.unnumbered_definition_p029_l016_o01": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Section4.MultiplicationBaseCandidate": [],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p126_l041_o01": [],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.SwapCorrespondenceImages": [],
     "Landau.FoundationsOfAnalysis.UniqueExists": [],
     "Landau.FoundationsOfAnalysis.ExactlyOneOfThree": [],
     "Landau.FoundationsOfAnalysis.ChapterI.Natural": [],
@@ -6133,7 +6202,8 @@
     "Landau.FoundationsOfAnalysis.ChapterI.instOfNatOne": [],
     "Landau.FoundationsOfAnalysis.ChapterI.one_val": [],
     "Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation": [],
-    "Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval": []
+    "Landau.FoundationsOfAnalysis.ChapterV.IntegerInterval": [],
+    "Landau.FoundationsOfAnalysis.ChapterV.swapIndex": []
   },
   "lean_source_sha256": {
     "Landau/FoundationsOfAnalysis/ChapterI/Addition.lean": "619f3727896ba7a6cc02ca47fd5fd001493b8773495d5304cbe97d1f6f0cc31f",
@@ -6183,7 +6253,9 @@
     "Landau/FoundationsOfAnalysis/ChapterV/Division.lean": "e108b0eb6fc012cd0a28053591c1185c0d2c9d0350963fab00a68134e5c1175c",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteAbsoluteValues.lean": "502f1bc3ab1543b162668129d95623dd746a1fdda2bd982f0202dfe4a960b77d",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean": "09cb2f98a30008b8cc9f69c7b3c768990bc7d65f3851fe9720659a3253a12343",
+    "Landau/FoundationsOfAnalysis/ChapterV/FiniteFoldProofObjects.lean": "cb85d013ac38fb64e37cbd07784fbcb2cbec3e0ac78dfd9087c99fbd645974f4",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean": "d19b7fc5e65a629d738552489a4a2eda47ce99d11d7d52ad202cad218ffd5a3f",
+    "Landau/FoundationsOfAnalysis/ChapterV/FinitePermutationProofObjects.lean": "448da0673b2e5a5327469a9c89389c3f460b67f1b64836d3dc7a86efac3a7b0f",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean": "565c741f3b6787b1e2f96f20701a18645006e2443417bf8c7bdf6ba489a9e274",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean": "c0806c909c76ded9813e2a972381024ff444956b47b0e6d7bc5cbaaea4691dc0",
     "Landau/FoundationsOfAnalysis/ChapterV/IntegerIndices.lean": "794cfc02fa691942ecb34a4c925ab02ed31988ca17a507ee072167ee059cf247",
@@ -6195,6 +6267,6 @@
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/RealIdentification.lean": "085ff251f3ea1c92a2f215fd106f247b11a651bf10a23c5d709bb8db84ebfd96",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "c6140d9d2b9e7151f64c6ea41d33c225c32cf7281d66db2669b097a245e31ad8"
+    "Landau.lean": "d2960526e4ed4933913f066fecfaaed62821565c9c61ae6980b583c2e6176508"
   }
 }
