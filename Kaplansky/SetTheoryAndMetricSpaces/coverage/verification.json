@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 155,
-  "checked_constants_including_aliases": 310,
+  "checked_declarations": 200,
+  "checked_constants_including_aliases": 400,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -338,6 +338,172 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteWidthChainDecomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.fiberEmptyOutsideRange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FiberEmptyOutsideRange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.orderIsomorphism": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.OrderIsomorphism": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CompositionAndInjectivity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CompositionAndSurjectivity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_3": [
+      "Classical.choice"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.BijectionIffTwoSidedInverse": [
+      "Classical.choice"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_4": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InverseOfCompositeBijections": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.SquaringAndSuccessorDoNotCommute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.SquaresAndCubesOnThreeDomains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.PositivePeriodImpliesBijection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LocalPeriodicityImpliesBijection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.ImagePreimageMonotonicityAndInverses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.ImagesAndPreimagesOfBinaryOperations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.ImagesAndPreimagesOfIndexedOperations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.ImagesPreimagesAndComplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CharacteristicFunctionIdentities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_15": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.MonotoneMapHasFixedPoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_16": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.MonotoneInjectionReflectsOrder": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LargestInvariantSubset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InfiniteChainContainsIncreasingOrDecreasingIntegers": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -924,6 +1090,46 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.functionNeitherInjectiveNorSurjective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionNeitherInjectiveNorSurjective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.inverseLeftIdentity": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InverseLeftIdentity": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.inverseRightIdentity": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InverseRightIdentity": [
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.injectiveRangeInverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InjectiveRangeInverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.characteristicFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CharacteristicFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -976,6 +1182,32 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConditionalSupremaGiveInfima": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.upperSegment": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.UpperSegment": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.range": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionRange": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.injective": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InjectiveFunction": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.surjective": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.SurjectiveFunction": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.identityFunction": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.IdentityFunction": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.composition": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionComposition": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.pointwiseProduct": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.PointwiseProduct": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.inverse": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InverseBijection": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.noninjectiveHasNoLeftInverse": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.NoninjectiveHasNoLeftInverse": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.nonsurjectiveHasNoRightInverse": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.NonsurjectiveHasNoRightInverse": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.image": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.DirectImage": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.preimage": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InverseImage": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_13": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CompositeCriteriaOnRange": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_18": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LeftAbsorbingMapsAreConstant": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
@@ -1045,7 +1277,23 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.convexSubset": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConvexSubset": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainSubset": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.AntichainSubset": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.AntichainSubset": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.function": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionType": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.functionSurjectiveOntoRange": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionSurjectiveOntoRange": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.bijective": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.BijectiveFunction": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.identityBijective": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.IdentityBijective": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.compositionAssociative": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CompositionAssociative": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.fiber": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionFiber": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.iterate": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionIterate": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.locallyPeriodic": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LocallyPeriodicFunction": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -1059,8 +1307,13 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean": "2b0e8b4c4132697987799802e7af81515e55ee2f92e2983d0611ea0024910e67",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Representation.lean": "019c19ec40f9136d35b516c27119daa7eafc5199586eb9ff71758c4d3fd8630a",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean": "b3b1e28af718f9208aa76182901b321c61957e596c75fab1af2d73bd4c6b3a3d",
-    "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean": "15c13a964446b69e53b8155672f46d0f5df8dfac31be7b625bb2d9fdc38f945c",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "34b540035ab0c323029feeb34a480b2e319bcf61f2404b4a08ce5547f471399d",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Composition.lean": "42154cbe14b92bdbe871b0ac158ff9e74e6e81f5ab0e2a0f302836296ca1018d",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/FixedPoints.lean": "e2c2d0bffea93f27f3094a9d14c3a7b76c2128ea916317fbd1caf52f0053b7a6",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean": "91054e4d32cd23fc7039f7c03c4295de2f704894eaeec9c610cd64cb2a58fd50",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Images.lean": "ac686b0907e3af60b196c5a2c7336e1a6644728a057f0d4a6a91f9fc2ff4f6e2",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Iteration.lean": "93b03f0375761365cf64168945d6a9dd1b9fa8d80c1f3a1ec42c253006719cc6",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Powers.lean": "91755a6cefce7e05a5f3b2d55b37264cfc1a8928c111d17207e9db96776b26e5",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "a9c541d18e988df19f2dca23f66810011b5a998c752ede7291313e96f2df34f9",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

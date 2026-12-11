@@ -40,7 +40,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 1.1 | 27 | 27 | 18 | 9 | 0 |
 | 1.2 | 57 | 57 | 36 | 21 | 0 |
 | 1.3 | 70 | 70 | 41 | 29 | 0 |
-| 1.4 | 39 | 0 | 0 | 0 | 39 |
+| 1.4 | 45 | 45 | 19 | 26 | 0 |
 | 1.5 | 17 | 0 | 0 | 0 | 17 |
 | 2.1 | 27 | 0 | 0 | 0 | 27 |
 | 2.2 | 15 | 0 | 0 | 0 | 15 |
@@ -68,14 +68,17 @@ or tactics, including the concrete examples. Every cited name is recorded in
 
 Numbered theorems verified: **0/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 154 source
-declarations, one supporting theorem, and their 155 direct aliases pass the
-transitive axiom audit (310 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 199 source
+declarations, one supporting theorem, and their 200 direct aliases pass the
+transitive axiom audit (400 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
 
-Next: Section 1.4. Its page images have been reviewed; the inventory and
-formalization will record positive iteration periods, the nonempty-domain
-condition for Exercise 18(b), and the empty-index intersection distinction.
+Section 1.4 is fully audited and verified: 45 entries including all 19 exercises.
+The proofs cover inverses, the six power/domain cases, positive periods,
+image/preimage laws (including empty index sets), fixed points, invariant
+subsets and infinite chains. All three domain corrections are explicit.
+
+Next: Section 1.5, whose two source page images have been reviewed.
 The rest of the book remains open; a successful build is not full coverage.

@@ -127,3 +127,23 @@ Finite classifications and representation statements are understood up to
 order isomorphism. The infinite Boolean representation on PDF 27 preserves
 binary/finite unions and intersections; demanding arbitrary-union closure
 would falsely strengthen it. The one-element Boolean algebra is allowed.
+
+## Section 1.4: periods, empty families and empty domains
+
+Images PDF 28-32 were checked on 2026-12-11.
+
+- Exercises 7-8 (PDF 31): use positive iteration counts. The zeroth iterate
+  is the identity for every map; the constant map on Bool disproves a
+  bijectivity conclusion if zero return times are permitted.
+- Exercise 11 (PDF 32): arbitrary unions and preimage intersections retain
+  empty indexing, as does the image-intersection inclusion. Equality of image
+  and intersection of images follows from injectivity for a nonempty family.
+  With empty indexing it also requires surjectivity: the injection from Unit
+  into Bool has a singleton range, whereas the empty intersection in Bool is
+  all of Bool. Bijectivity permits equality for every index type.
+- Exercise 18(b) (PDF 32): require a nonempty domain. The unique map on the
+  empty type satisfies the absorption premise but has no possible constant
+  value. Part (a) already supplies its constant value explicitly.
+
+These are statement corrections, not additional exclusions of empty domains
+from the function formalization.

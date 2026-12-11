@@ -120,3 +120,9 @@ ordinary Mathlib PartialOrder/Lattice structures and OrderIso; their generated
 certificates use kernel decide. Hall matching and Rado selection prove the
 finite and infinite width results, while Mathlib height proves the height
 partition. Existing Section 1.3 source decisions were preserved.
+
+Section 1.4 was audited against PDF images 28–32 and is fully verified
+(45 entries, including every part of all 19 exercises). Duplicate prose
+candidates are tied to their parent exercises. Positive periods, nonempty
+constant-map domains, and empty indexed intersections are recorded in the
+domain audit. All Mathlib references were checked by Lean.

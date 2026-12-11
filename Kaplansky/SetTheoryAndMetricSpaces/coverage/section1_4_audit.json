@@ -1,0 +1,29 @@
+{
+  "section": "1.4",
+  "source_span": {
+    "start": [
+      28,
+      38
+    ],
+    "end": [
+      32,
+      53
+    ]
+  },
+  "review": "complete",
+  "evidence": "Librarian text checked against complete PDF page images 28-32; Figures 7 and 8 inspected. Every exercise subpart is included in its parent summary and eventual theorem.",
+  "paragraph_accounting": {
+    "28:38-53": "Function/domain notation, range, injective and surjective. Map/mapping synonyms have no separate mathematical content.",
+    "29:3-31": "Onto-range claim, Figure 7 counterexample, bijection and identity, composition and associativity. Figure 8 illustrates typing, not an additional theorem.",
+    "30:3-15": "Pointwise product versus composition; inverse bijection identities and obstructions; inverse onto the range for an injection.",
+    "30:16-45": "Image, preimage and fibers; empty fiber characterization; order-isomorphism. Preview of lattice behavior is covered by Exercises 9-12.",
+    "31:5-46": "Exercises 1-10: every lettered part and every power/domain in Exercise 6 reviewed. Iteration and local periodicity definitions tracked.",
+    "32:3-53": "Remainder of Exercise 10, Exercises 11-19 with every lettered part, characteristic functions and all starred items."
+  },
+  "domain_decisions": [
+    "Positive periods in Exercises 7-8.",
+    "Empty index sets allowed; image intersection equality distinguishes injective from bijective.",
+    "Exercise 18 converse requires nonempty domain.",
+    "Functions between empty types remain allowed elsewhere."
+  ]
+}

@@ -1444,7 +1444,7 @@
     },
     {
       "id": "1.4.prose-candidate.P028L043",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1454,17 +1454,21 @@
         "printed_page": "14",
         "line_start": 43
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P028L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.range",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionRange",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "The range consists of values attained by the function.",
+      "mathlib_reference": "Set.range",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.prose-candidate.P028L050",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1474,17 +1478,21 @@
         "printed_page": "14",
         "line_start": 50
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P028L050",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.injective",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InjectiveFunction",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "Equal function values imply equal arguments.",
+      "mathlib_reference": "Function.Injective",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.prose-candidate.P028L051",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1494,17 +1502,21 @@
         "printed_page": "14",
         "line_start": 51
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P028L051",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.surjective",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.SurjectiveFunction",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "Every codomain element is attained.",
+      "mathlib_reference": "Function.Surjective",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.prose-candidate.P029L017",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1514,17 +1526,21 @@
         "printed_page": "15",
         "line_start": 17
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P029L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.identityFunction",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.IdentityFunction",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "The identity sends every argument to itself.",
+      "mathlib_reference": "id",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.prose-candidate.P029L021",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1534,17 +1550,21 @@
         "printed_page": "15",
         "line_start": 21
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P029L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.composition",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionComposition",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "The composite g after f sends a to g(f(a)).",
+      "mathlib_reference": "Function.comp",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.prose-candidate.P030L003",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1554,17 +1574,21 @@
         "printed_page": "16",
         "line_start": 3
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P030L003",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.pointwiseProduct",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.PointwiseProduct",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "Functions to a multiplicative codomain also have a pointwise product.",
+      "mathlib_reference": "Pi.mul_apply",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.prose-candidate.P030L008",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1574,17 +1598,21 @@
         "printed_page": "16",
         "line_start": 8
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P030L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.inverse",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InverseBijection",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "A bijection has an inverse obtained by taking the unique preimage.",
+      "mathlib_reference": "Equiv.symm",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.prose-candidate.P030L012",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1594,17 +1622,21 @@
         "printed_page": "16",
         "line_start": 12
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P030L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.noninjectiveHasNoLeftInverse",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.NoninjectiveHasNoLeftInverse",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "A noninjective map cannot have a left inverse.",
+      "mathlib_reference": "Function.LeftInverse.injective",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.prose-candidate.P030L014",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1614,57 +1646,21 @@
         "printed_page": "16",
         "line_start": 14
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P030L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.4.prose-candidate.P030L016",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 30,
-        "printed_page": "16",
-        "line_start": 16
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P030L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.4.prose-candidate.P030L017",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 30,
-        "printed_page": "16",
-        "line_start": 17
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P030L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.nonsurjectiveHasNoRightInverse",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.NonsurjectiveHasNoRightInverse",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "A nonsurjective map cannot have a right inverse.",
+      "mathlib_reference": "Function.RightInverse.surjective",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.prose-candidate.P030L021",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1674,17 +1670,21 @@
         "printed_page": "16",
         "line_start": 21
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P030L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.image",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.DirectImage",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "The direct image of a subset consists of values at its members.",
+      "mathlib_reference": "Set.image",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.prose-candidate.P030L024",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1694,17 +1694,21 @@
         "printed_page": "16",
         "line_start": 24
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P030L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.preimage",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InverseImage",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "The inverse image of a subset consists of arguments whose values lie in it.",
+      "mathlib_reference": "Set.preimage",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.prose-candidate.P030L028",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1714,17 +1718,21 @@
         "printed_page": "16",
         "line_start": 28
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P030L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.fiberEmptyOutsideRange",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FiberEmptyOutsideRange",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "A fiber is empty exactly when its target is outside the range.",
+      "mathlib_reference": "Set.preimage_singleton_eq_empty",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.prose-candidate.P030L040",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "1.4",
@@ -1734,13 +1742,17 @@
         "printed_page": "16",
         "line_start": 40
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P030L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.orderIsomorphism",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.OrderIsomorphism",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "summary": "An order isomorphism is a bijection preserving and reflecting comparison.",
+      "mathlib_reference": "OrderIso",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.exercise-1",
@@ -1755,12 +1767,18 @@
         "line_start": 5
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CompositionAndInjectivity",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P028L050"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Composition.lean",
+      "summary": "(a) Composites of injective maps are injective; (b) injectivity of g after f implies injectivity of f; (c) if f is also onto then g is injective; (d) exhibit an injective composite with noninjective g.",
+      "mathlib_reference": "Function.Injective.of_comp_right",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-2",
@@ -1775,12 +1793,18 @@
         "line_start": 10
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CompositionAndSurjectivity",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P028L051"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Composition.lean",
+      "summary": "(a) Composites of surjective maps are surjective; (b) surjectivity of g after f implies surjectivity of g; (c) if g is also injective then f is onto; (d) exhibit an onto composite with non-surjective f.",
+      "mathlib_reference": "Function.Surjective.of_comp_left",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-3",
@@ -1795,12 +1819,19 @@
         "line_start": 16
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.BijectionIffTwoSidedInverse",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P028L050",
+        "1.4.prose-candidate.P028L051"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Composition.lean",
+      "summary": "A map is bijective exactly when it has a two-sided inverse.",
+      "mathlib_reference": "Function.bijective_iff_has_inverse",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.4.exercise-4",
@@ -1815,12 +1846,19 @@
         "line_start": 18
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InverseOfCompositeBijections",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P028L050",
+        "1.4.prose-candidate.P028L051"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Composition.lean",
+      "summary": "The composite of two bijections is bijective, and its inverse is the composite of their inverses in reverse order.",
+      "mathlib_reference": "Equiv.trans",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-5",
@@ -1835,12 +1873,17 @@
         "line_start": 21
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.SquaringAndSuccessorDoNotCommute",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Powers.lean",
+      "summary": "On positive integers, successor after squaring is x^2+1, squaring after successor is (x+1)^2, and the pointwise product is x^2*(x+1). The three functions are pairwise different.",
+      "mathlib_reference": "Pi.mul_apply",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-6",
@@ -1855,12 +1898,19 @@
         "line_start": 25
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.SquaresAndCubesOnThreeDomains",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P028L050",
+        "1.4.prose-candidate.P028L051"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Powers.lean",
+      "summary": "Squaring is injective but not onto on positive integers; neither injective nor onto on integers or reals. Cubing is injective but not onto on positive integers or integers, and bijective on reals.",
+      "mathlib_reference": "Odd.strictMono_pow",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-7",
@@ -1875,12 +1925,24 @@
         "line_start": 29
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.PositivePeriodImpliesBijection",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P028L050",
+        "1.4.prose-candidate.P028L051",
+        "1.4.definition.P031L029",
+        "1.4.definition.P031L034"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Iteration.lean",
+      "summary": "If a positive iterate of a self-map is the identity, the map is bijective.",
+      "mathlib_reference": "Function.bijOn_periodicPts",
+      "domain_issue": "function-positive-periods",
+      "domain_audit": "DOMAIN_AUDIT.md",
+      "domain_correction": "Require the iteration count to be positive.",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-8",
@@ -1895,12 +1957,24 @@
         "line_start": 33
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LocalPeriodicityImpliesBijection",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P028L050",
+        "1.4.prose-candidate.P028L051",
+        "1.4.definition.P031L029",
+        "1.4.definition.P031L034"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Iteration.lean",
+      "summary": "If every point returns to itself under some positive iterate, the self-map is bijective.",
+      "mathlib_reference": "Function.bijOn_periodicPts",
+      "domain_issue": "function-positive-periods",
+      "domain_audit": "DOMAIN_AUDIT.md",
+      "domain_correction": "Require a positive return time for each point.",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-9",
@@ -1915,12 +1989,19 @@
         "line_start": 37
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.ImagePreimageMonotonicityAndInverses",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P030L021",
+        "1.4.prose-candidate.P030L024"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Images.lean",
+      "summary": "(a,b) Direct image and preimage preserve inclusion; (c) image after preimage is the identity for surjective maps, and preimage after image is the identity for injective maps.",
+      "mathlib_reference": "Set.image_preimage_eq",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-10",
@@ -1935,32 +2016,19 @@
         "line_start": 42
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.4.prose-candidate.P032L006",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 32,
-        "printed_page": "18",
-        "line_start": 6
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P032L006",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.ImagesAndPreimagesOfBinaryOperations",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P030L021",
+        "1.4.prose-candidate.P030L024"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Images.lean",
+      "summary": "Images and preimages preserve unions; preimages preserve intersections; the image of an intersection is contained in the intersection of images. Equality for all pairs of subsets characterizes injectivity.",
+      "mathlib_reference": "Set.image_inter",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-11",
@@ -1975,12 +2043,22 @@
         "line_start": 9
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_11",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.ImagesAndPreimagesOfIndexedOperations",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P030L021",
+        "1.4.prose-candidate.P030L024"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Images.lean",
+      "summary": "The union identities, preimage intersection identity, and image intersection inclusion hold for arbitrary indexed families, including empty ones. Injectivity gives equality for nonempty indexed intersections; for empty indexing equality additionally requires surjectivity.",
+      "mathlib_reference": "Set.InjOn.image_iInter_eq",
+      "domain_issue": "function-empty-index-intersections",
+      "domain_audit": "DOMAIN_AUDIT.md",
+      "domain_correction": "Injectivity suffices for nonempty indexing; arbitrary indexing equality requires bijectivity, or intersection with the range.",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-12",
@@ -1995,52 +2073,19 @@
         "line_start": 12
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_12",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.4.prose-candidate.P032L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 32,
-        "printed_page": "18",
-        "line_start": 15
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P032L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.4.prose-candidate.P032L016",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 32,
-        "printed_page": "18",
-        "line_start": 16
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P032L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.ImagesPreimagesAndComplements",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P030L021",
+        "1.4.prose-candidate.P030L024"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Images.lean",
+      "summary": "(a) Preimages preserve complements. (b) The complement of an image is contained in the image of the complement for every subset iff the map is onto. (c) The reverse containment for every subset is equivalent to injectivity.",
+      "mathlib_reference": "Set.image_compl_subset",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-13",
@@ -2055,52 +2100,21 @@
         "line_start": 18
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_13",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.4.prose-candidate.P032L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 32,
-        "printed_page": "18",
-        "line_start": 19
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P032L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "1.4.prose-candidate.P032L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "1.4",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 32,
-        "printed_page": "18",
-        "line_start": 21
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.prose_candidate_P032L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CompositeCriteriaOnRange",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P028L050",
+        "1.4.prose-candidate.P028L051",
+        "1.4.prose-candidate.P030L021",
+        "1.4.prose-candidate.P030L024"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Images.lean",
+      "summary": "A composite g after f is injective iff f is injective and g is injective on the range of f; it is surjective iff g maps that range onto its codomain.",
+      "mathlib_reference": "Set.surjOn_comp_iff",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-14",
@@ -2115,12 +2129,18 @@
         "line_start": 23
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_14",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CharacteristicFunctionIdentities",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.definition.P032L023"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Images.lean",
+      "summary": "Characteristic functions satisfy the intersection product identity, the complement identity 1 minus the original function, and the union/intersection addition identity.",
+      "mathlib_reference": "Set.indicator",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-15",
@@ -2135,12 +2155,17 @@
         "line_start": 30
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_15",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.MonotoneMapHasFixedPoint",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/FixedPoints.lean",
+      "summary": "Every monotone self-map of a complete lattice has a fixed point.",
+      "mathlib_reference": "OrderHom.map_lfp",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-16",
@@ -2155,12 +2180,18 @@
         "line_start": 34
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_16",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.MonotoneInjectionReflectsOrder",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P028L050"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/FixedPoints.lean",
+      "summary": "A monotone injective map from a linear order to a partial order reflects comparison.",
+      "mathlib_reference": "Monotone.strictMono_of_injective",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-17",
@@ -2175,12 +2206,20 @@
         "line_start": 38
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_17",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LargestInvariantSubset",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021",
+        "1.4.prose-candidate.P028L050",
+        "1.4.prose-candidate.P030L021",
+        "1.4.prose-candidate.P030L024"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/FixedPoints.lean",
+      "summary": "(a,b) Subsets mapped onto themselves are closed under binary and arbitrary unions; (c) there is a unique greatest such subset; (d) injectivity on two subsets does not imply injectivity on their union.",
+      "mathlib_reference": "OrderHom.isGreatest_gfp",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-18",
@@ -2195,12 +2234,20 @@
         "line_start": 47
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_18",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LeftAbsorbingMapsAreConstant",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/FixedPoints.lean",
+      "summary": "(a) A constant self-map composed after any self-map remains unchanged. (b) On a nonempty domain, every self-map with this absorption property is constant.",
+      "mathlib_reference": null,
+      "domain_issue": "function-empty-domain-constant",
+      "domain_audit": "DOMAIN_AUDIT.md",
+      "domain_correction": "Require a nonempty domain in the converse only.",
+      "proof_origin": "local"
     },
     {
       "id": "1.4.exercise-19",
@@ -2215,12 +2262,17 @@
         "line_start": 52
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.exercise_19",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InfiniteChainContainsIncreasingOrDecreasingIntegers",
+      "dependencies": [
+        "1.4.definition.P028L041",
+        "1.4.prose-candidate.P029L021"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/FixedPoints.lean",
+      "summary": "An infinite linear order contains an order-embedded copy of the positive integers or their order dual (the order type of the negative integers).",
+      "mathlib_reference": "exists_increasing_or_nonincreasing_subseq",
+      "proof_origin": "local"
     },
     {
       "id": "1.5.prose-candidate.P033L007",
@@ -14173,6 +14225,316 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.AntichainSubset",
       "mathlib_reference": "IsAntichain",
       "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.4.definition.P028L041",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 28,
+        "printed_page": "14",
+        "line_start": 41
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "A function is a total assignment from its domain type to its codomain type.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.function",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionType",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "1.4.theorem.P029L004",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 4
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every function, corestricted to its range, is surjective.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.functionSurjectiveOntoRange",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionSurjectiveOntoRange",
+      "mathlib_reference": "Set.rangeFactorization_surjective",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.4.example.P029L008",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 8
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "There are functions which are neither injective nor surjective, as illustrated in Figure 7.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.functionNeitherInjectiveNorSurjective",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionNeitherInjectiveNorSurjective",
+      "mathlib_reference": "Function.Injective",
+      "proof_origin": "local"
+    },
+    {
+      "id": "1.4.definition.P029L015",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 15
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "A one-to-one correspondence is both injective and surjective.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.bijective",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.BijectiveFunction",
+      "mathlib_reference": "Function.Bijective",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.4.theorem.P029L016",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 16
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The identity is a bijection.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.identityBijective",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.IdentityBijective",
+      "mathlib_reference": "Function.bijective_id",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.4.theorem.P029L026",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 29,
+        "printed_page": "15",
+        "line_start": 26
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "Function composition is associative.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.compositionAssociative",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CompositionAssociative",
+      "mathlib_reference": "Function.comp_assoc",
+      "proof_origin": "local"
+    },
+    {
+      "id": "1.4.theorem.P030L010",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 30,
+        "printed_page": "16",
+        "line_start": 10
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The inverse followed after the bijection is the identity of the domain.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.inverseLeftIdentity",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InverseLeftIdentity",
+      "mathlib_reference": "Equiv.symm_apply_apply",
+      "proof_origin": "local"
+    },
+    {
+      "id": "1.4.theorem.P030L011",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 30,
+        "printed_page": "16",
+        "line_start": 11
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The bijection followed after its inverse is the identity of the codomain.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.inverseRightIdentity",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InverseRightIdentity",
+      "mathlib_reference": "Equiv.apply_symm_apply",
+      "proof_origin": "local"
+    },
+    {
+      "id": "1.4.theorem.P030L015",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 30,
+        "printed_page": "16",
+        "line_start": 15
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "An injective map is a bijection onto its range and thus has an inverse there.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.injectiveRangeInverse",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.InjectiveRangeInverse",
+      "mathlib_reference": "Equiv.ofInjective",
+      "proof_origin": "local"
+    },
+    {
+      "id": "1.4.definition.P030L027",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 30,
+        "printed_page": "16",
+        "line_start": 27
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The inverse image of an element means the preimage of its singleton.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.fiber",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionFiber",
+      "mathlib_reference": "Set.preimage",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.4.definition.P031L029",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 31,
+        "printed_page": "17",
+        "line_start": 29
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The nth iterate composes a self-map with itself n times; the zeroth iterate is the identity.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.iterate",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FunctionIterate",
+      "mathlib_reference": "Nat.iterate",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.4.definition.P031L034",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 31,
+        "printed_page": "17",
+        "line_start": 34
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every point returns to itself after some positive number of iterations.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.locallyPeriodic",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.LocallyPeriodicFunction",
+      "mathlib_reference": "Function.periodicPts",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "1.4.definition.P032L023",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "1.4",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 32,
+        "printed_page": "18",
+        "line_start": 23
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Functions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The characteristic function is 1 on the subset and 0 outside, viewed in the integers for the arithmetic identities.",
+      "dependencies": [
+        "1.4.definition.P028L041"
+      ],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.characteristicFunction",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_4.CharacteristicFunction",
+      "mathlib_reference": "Set.indicator",
+      "proof_origin": "mathlib"
     }
   ],
   "excluded_candidates": {
@@ -14200,7 +14562,14 @@
     "1.3.prose-candidate.P025L039": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
     "1.3.prose-candidate.P026L043": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
     "1.3.prose-candidate.P027L027": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
-    "1.3.prose-candidate.P028L011": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries."
+    "1.3.prose-candidate.P028L011": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+    "1.4.prose-candidate.P030L016": "Image-reviewed: transition explaining why inverse images are defined on subsets; the definitions and inverse-function obstruction claims are separate curated items.",
+    "1.4.prose-candidate.P030L017": "Image-reviewed: transition explaining why inverse images are defined on subsets; the definitions and inverse-function obstruction claims are separate curated items.",
+    "1.4.prose-candidate.P032L006": "Image-reviewed duplicate inside Exercise 10; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-10.",
+    "1.4.prose-candidate.P032L015": "Image-reviewed duplicate inside Exercise 12; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-12.",
+    "1.4.prose-candidate.P032L016": "Image-reviewed duplicate inside Exercise 12; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-12.",
+    "1.4.prose-candidate.P032L019": "Image-reviewed duplicate inside Exercise 13; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-13.",
+    "1.4.prose-candidate.P032L021": "Image-reviewed duplicate inside Exercise 13; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-13."
   },
   "supporting_declarations": [
     {
@@ -14414,35 +14783,35 @@
       "printed_page": "14",
       "librarian_printed_page": "14",
       "librarian_text_sha256": "fdd73ebaf4ed26ef784042422bda9eb06c545afc01b2a0e6ee693a630f33742a",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 29,
       "printed_page": "15",
       "librarian_printed_page": "15",
       "librarian_text_sha256": "c79081429568f8d77f93c42f3fc4ee09de2da5d26e22e4e3f0b494cbe44e038d",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 30,
       "printed_page": "16",
       "librarian_printed_page": "16",
       "librarian_text_sha256": "1c66fafc3cf057bbc01afe1836ffb4cab656eb522e2f822d82c274f1eff77926",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 31,
       "printed_page": "17",
       "librarian_printed_page": "17",
       "librarian_text_sha256": "442994e2b97d125b5e9062ac2213aa4dd625ee78dcd42a27dd58539d463efc40",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 32,
       "printed_page": "18",
       "librarian_printed_page": "18",
       "librarian_text_sha256": "a1484719aa4eac4a79306ed7f4e1becba018d3d0e402b1eaefc0928bec14a9b8",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 33,

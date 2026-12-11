@@ -23,5 +23,12 @@
   "1.3.prose-candidate.P025L039": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
   "1.3.prose-candidate.P026L043": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
   "1.3.prose-candidate.P027L027": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
-  "1.3.prose-candidate.P028L011": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries."
+  "1.3.prose-candidate.P028L011": "Audited against PDF 23-28: duplicate phrase, proof commentary or historical/motivational prose; covered by the curated Section 1.3 entries.",
+  "1.4.prose-candidate.P030L016": "Image-reviewed: transition explaining why inverse images are defined on subsets; the definitions and inverse-function obstruction claims are separate curated items.",
+  "1.4.prose-candidate.P030L017": "Image-reviewed: transition explaining why inverse images are defined on subsets; the definitions and inverse-function obstruction claims are separate curated items.",
+  "1.4.prose-candidate.P032L006": "Image-reviewed duplicate inside Exercise 10; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-10.",
+  "1.4.prose-candidate.P032L015": "Image-reviewed duplicate inside Exercise 12; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-12.",
+  "1.4.prose-candidate.P032L016": "Image-reviewed duplicate inside Exercise 12; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-12.",
+  "1.4.prose-candidate.P032L019": "Image-reviewed duplicate inside Exercise 13; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-13.",
+  "1.4.prose-candidate.P032L021": "Image-reviewed duplicate inside Exercise 13; all parts, including this assertion, are included in the reviewed statement for 1.4.exercise-13."
 }

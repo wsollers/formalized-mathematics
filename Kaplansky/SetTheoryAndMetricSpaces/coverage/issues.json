@@ -66,5 +66,57 @@
     "review": "PDF images checked.",
     "problem": "Finite bounds, subset extrema and conditional completeness require nonemptiness qualifications omitted in print.",
     "resolution": "Use nonempty finite subsets for extrema and binary-lattice bounds; nonempty subsets for Exercise 2; nonempty bounded subsets for conditional completeness. Complete lattices still quantify over every subset. See DOMAIN_AUDIT.md."
+  },
+  {
+    "id": "function-positive-periods",
+    "status": "resolved",
+    "affected_items": [
+      "1.4.exercise-7",
+      "1.4.exercise-8"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 31,
+        "printed_page": "17",
+        "line_start": 29
+      }
+    ],
+    "review": "PDF images checked.",
+    "problem": "A zero iterate fixes every point even for nonbijective maps.",
+    "resolution": "Require positive periods, both global and pointwise; the constant Bool map is a counterexample if zero is admitted."
+  },
+  {
+    "id": "function-empty-index-intersections",
+    "status": "resolved",
+    "affected_items": [
+      "1.4.exercise-11"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 32,
+        "printed_page": "18",
+        "line_start": 9
+      }
+    ],
+    "review": "PDF images checked.",
+    "problem": "An empty intersection is the whole carrier; its image is only the range.",
+    "resolution": "Keep arbitrary indexing for identities/inclusion that always hold; require nonempty indexing for injective image-intersection equality, or bijectivity for arbitrary indexing. The injection Unit to Bool is a counterexample to the unqualified empty-index equality."
+  },
+  {
+    "id": "function-empty-domain-constant",
+    "status": "resolved",
+    "affected_items": [
+      "1.4.exercise-18"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 32,
+        "printed_page": "18",
+        "line_start": 47
+      }
+    ],
+    "review": "PDF images checked.",
+    "problem": "On an empty domain the absorption premise holds but no constant value exists.",
+    "resolution": "Require Nonempty of the domain for part (b), keeping the direct implication valid with an explicitly supplied constant value."
   }
 ]
