@@ -11,7 +11,8 @@
       "printed_page": "2",
       "line_start": 9
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.definition.P016L024O01",
@@ -25,7 +26,8 @@
       "printed_page": "2",
       "line_start": 24
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.definition.P016L037O01",
@@ -39,7 +41,8 @@
       "printed_page": "2",
       "line_start": 37
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.theorem.P016L040O01",
@@ -53,7 +56,8 @@
       "printed_page": "2",
       "line_start": 40
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.theorem.P016L042O01",
@@ -67,7 +71,8 @@
       "printed_page": "2",
       "line_start": 42
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.theorem.P017L009O01",
@@ -81,7 +86,8 @@
       "printed_page": "3",
       "line_start": 9
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.theorem.P017L012O01",
@@ -95,7 +101,8 @@
       "printed_page": "3",
       "line_start": 12
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.theorem.P017L012O02",
@@ -109,7 +116,8 @@
       "printed_page": "3",
       "line_start": 12
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.definition.P018L006O01",
@@ -123,7 +131,8 @@
       "printed_page": "4",
       "line_start": 6
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.definition.P018L030O01",
@@ -137,7 +146,8 @@
       "printed_page": "4",
       "line_start": 30
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P018L020O01",
@@ -151,7 +161,8 @@
       "printed_page": "4",
       "line_start": 20
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P018L021O01",
@@ -165,7 +176,8 @@
       "printed_page": "4",
       "line_start": 21
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P018L028O01",
@@ -179,7 +191,8 @@
       "printed_page": "4",
       "line_start": 28
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P018L040O01",
@@ -193,7 +206,8 @@
       "printed_page": "4",
       "line_start": 40
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P018L041O01",
@@ -207,7 +221,8 @@
       "printed_page": "4",
       "line_start": 41
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P018L043O01",
@@ -221,7 +236,8 @@
       "printed_page": "4",
       "line_start": 43
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.example.P015L018O01",
@@ -235,7 +251,8 @@
       "printed_page": "1",
       "line_start": 18
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.definition.P015L024O01",
@@ -249,7 +266,8 @@
       "printed_page": "1",
       "line_start": 24
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.definition.P016L004O01",
@@ -263,7 +281,8 @@
       "printed_page": "2",
       "line_start": 4
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.example.P016L005O01",
@@ -277,7 +296,8 @@
       "printed_page": "2",
       "line_start": 5
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.definition.P016L016O01",
@@ -291,7 +311,8 @@
       "printed_page": "2",
       "line_start": 16
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.example.P016L027O01",
@@ -305,7 +326,8 @@
       "printed_page": "2",
       "line_start": 27
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.1.definition.P017L014O01",
@@ -319,7 +341,8 @@
       "printed_page": "3",
       "line_start": 14
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.example.P018L012O01",
@@ -333,7 +356,8 @@
       "printed_page": "4",
       "line_start": 12
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.example.P018L013O01",
@@ -347,7 +371,8 @@
       "printed_page": "4",
       "line_start": 13
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.example.P018L014O01",
@@ -361,7 +386,8 @@
       "printed_page": "4",
       "line_start": 14
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.example.P018L036O01",
@@ -375,7 +401,8 @@
       "printed_page": "4",
       "line_start": 36
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P019L021O01",
@@ -389,7 +416,8 @@
       "printed_page": "5",
       "line_start": 21
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P020L018O01",
@@ -403,7 +431,8 @@
       "printed_page": "6",
       "line_start": 18
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P020L040O01",
@@ -417,7 +446,8 @@
       "printed_page": "6",
       "line_start": 40
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P020L041O01",
@@ -431,7 +461,8 @@
       "printed_page": "6",
       "line_start": 41
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P020L043O01",
@@ -445,7 +476,8 @@
       "printed_page": "6",
       "line_start": 43
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P020L044O01",
@@ -459,7 +491,8 @@
       "printed_page": "6",
       "line_start": 44
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.theorem.P021L007O01",
@@ -473,7 +506,8 @@
       "printed_page": "7",
       "line_start": 7
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.theorem.P021L027O01",
@@ -487,7 +521,8 @@
       "printed_page": "7",
       "line_start": 27
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.theorem.P021L040O01",
@@ -501,7 +536,8 @@
       "printed_page": "7",
       "line_start": 40
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.definition.P022L011O01",
@@ -515,7 +551,8 @@
       "printed_page": "8",
       "line_start": 11
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.definition.P021L043O01",
@@ -529,7 +566,8 @@
       "printed_page": "7",
       "line_start": 43
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.definition.P022L029O01",
@@ -543,7 +581,8 @@
       "printed_page": "8",
       "line_start": 29
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.definition.P023L008O01",
@@ -557,7 +596,8 @@
       "printed_page": "9",
       "line_start": 8
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.definition.P023L017O01",
@@ -571,7 +611,8 @@
       "printed_page": "9",
       "line_start": 17
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P022L023O01",
@@ -585,7 +626,8 @@
       "printed_page": "8",
       "line_start": 23
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P022L025O01",
@@ -599,7 +641,8 @@
       "printed_page": "8",
       "line_start": 25
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P022L035O01",
@@ -613,7 +656,8 @@
       "printed_page": "8",
       "line_start": 35
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P022L036O01",
@@ -627,7 +671,8 @@
       "printed_page": "8",
       "line_start": 36
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P022L037O01",
@@ -641,7 +686,8 @@
       "printed_page": "8",
       "line_start": 37
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P022L038O01",
@@ -655,7 +701,8 @@
       "printed_page": "8",
       "line_start": 38
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P022L043O01",
@@ -669,7 +716,8 @@
       "printed_page": "8",
       "line_start": 43
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P022L044O01",
@@ -683,7 +731,8 @@
       "printed_page": "8",
       "line_start": 44
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P023L005O01",
@@ -697,7 +746,8 @@
       "printed_page": "9",
       "line_start": 5
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P023L006O01",
@@ -711,7 +761,8 @@
       "printed_page": "9",
       "line_start": 6
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P023L011O01",
@@ -725,7 +776,8 @@
       "printed_page": "9",
       "line_start": 11
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.exercise-part.P023L012O01",
@@ -739,7 +791,8 @@
       "printed_page": "9",
       "line_start": 12
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.2.equation.P021L014O01",
@@ -753,7 +806,8 @@
       "printed_page": "7",
       "line_start": 14
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.defining-property.P023L031O01",
@@ -767,7 +821,8 @@
       "printed_page": "9",
       "line_start": 31
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.defining-property.P023L032O01",
@@ -781,7 +836,8 @@
       "printed_page": "9",
       "line_start": 32
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.defining-property.P023L033O01",
@@ -795,7 +851,8 @@
       "printed_page": "9",
       "line_start": 33
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P023L037O01",
@@ -809,7 +866,8 @@
       "printed_page": "9",
       "line_start": 37
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P023L037O02",
@@ -823,7 +881,8 @@
       "printed_page": "9",
       "line_start": 37
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P024L008O01",
@@ -837,7 +896,8 @@
       "printed_page": "10",
       "line_start": 8
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.example.P024L008O01",
@@ -851,7 +911,8 @@
       "printed_page": "10",
       "line_start": 8
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.example.P024L012O01",
@@ -865,7 +926,8 @@
       "printed_page": "10",
       "line_start": 12
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P024L015O01",
@@ -879,7 +941,8 @@
       "printed_page": "10",
       "line_start": 15
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.example.P024L015O01",
@@ -893,7 +956,8 @@
       "printed_page": "10",
       "line_start": 15
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P024L018O01",
@@ -907,7 +971,8 @@
       "printed_page": "10",
       "line_start": 18
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P024L019O01",
@@ -921,7 +986,8 @@
       "printed_page": "10",
       "line_start": 19
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.example.P024L023O01",
@@ -935,7 +1001,8 @@
       "printed_page": "10",
       "line_start": 23
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.example.P024L024O01",
@@ -949,7 +1016,8 @@
       "printed_page": "10",
       "line_start": 24
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P024L026O01",
@@ -963,7 +1031,8 @@
       "printed_page": "10",
       "line_start": 26
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.example.P024L031O01",
@@ -977,7 +1046,8 @@
       "printed_page": "10",
       "line_start": 31
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P025L021O01",
@@ -991,7 +1061,8 @@
       "printed_page": "11",
       "line_start": 21
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P025L022O01",
@@ -1005,7 +1076,8 @@
       "printed_page": "11",
       "line_start": 22
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P025L022O02",
@@ -1019,7 +1091,8 @@
       "printed_page": "11",
       "line_start": 22
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P025L025O01",
@@ -1033,7 +1106,8 @@
       "printed_page": "11",
       "line_start": 25
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P025L027O01",
@@ -1047,7 +1121,8 @@
       "printed_page": "11",
       "line_start": 27
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P025L031O01",
@@ -1061,7 +1136,8 @@
       "printed_page": "11",
       "line_start": 31
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P025L037O01",
@@ -1075,7 +1151,8 @@
       "printed_page": "11",
       "line_start": 37
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.example.P025L040O01",
@@ -1089,7 +1166,8 @@
       "printed_page": "11",
       "line_start": 40
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P025L041O01",
@@ -1103,7 +1181,8 @@
       "printed_page": "11",
       "line_start": 41
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.example.P025L047O01",
@@ -1117,7 +1196,8 @@
       "printed_page": "11",
       "line_start": 47
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.example.P026L006O01",
@@ -1131,7 +1211,8 @@
       "printed_page": "12",
       "line_start": 6
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P026L031O01",
@@ -1145,7 +1226,8 @@
       "printed_page": "12",
       "line_start": 31
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P026L031O02",
@@ -1159,7 +1241,8 @@
       "printed_page": "12",
       "line_start": 31
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P026L034O01",
@@ -1173,7 +1256,8 @@
       "printed_page": "12",
       "line_start": 34
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P026L036O01",
@@ -1187,7 +1271,8 @@
       "printed_page": "12",
       "line_start": 36
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P026L040O01",
@@ -1201,7 +1286,8 @@
       "printed_page": "12",
       "line_start": 40
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P026L044O01",
@@ -1215,7 +1301,8 @@
       "printed_page": "12",
       "line_start": 44
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P026L049O01",
@@ -1229,7 +1316,8 @@
       "printed_page": "12",
       "line_start": 49
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P027L012O01",
@@ -1243,7 +1331,8 @@
       "printed_page": "13",
       "line_start": 12
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P027L015O01",
@@ -1257,7 +1346,8 @@
       "printed_page": "13",
       "line_start": 15
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P027L015O02",
@@ -1271,7 +1361,8 @@
       "printed_page": "13",
       "line_start": 15
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P028L010O01",
@@ -1285,7 +1376,8 @@
       "printed_page": "14",
       "line_start": 10
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P028L025O01",
@@ -1299,7 +1391,8 @@
       "printed_page": "14",
       "line_start": 25
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.theorem.P028L035O01",
@@ -1313,7 +1406,8 @@
       "printed_page": "14",
       "line_start": 35
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P028L013O10",
@@ -1327,7 +1421,8 @@
       "printed_page": "14",
       "line_start": 13
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P028L019O10",
@@ -1341,7 +1436,8 @@
       "printed_page": "14",
       "line_start": 19
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   },
   {
     "id": "1.3.definition.P028L025O10",
@@ -1355,6 +1451,7 @@
       "printed_page": "14",
       "line_start": 25
     },
-    "status": "located"
+    "status": "located",
+    "lean_file": null
   }
 ]
