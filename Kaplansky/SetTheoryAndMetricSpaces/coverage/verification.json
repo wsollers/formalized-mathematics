@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 743,
-  "checked_constants_including_aliases": 1486,
+  "checked_declarations": 755,
+  "checked_constants_including_aliases": 1510,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -3658,6 +3658,76 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.strictContraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.StrictContraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.theorem_77": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.ContractionHasUniqueFixedPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.localODEExistenceUniqueness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.LocalODEExistenceUniqueness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.shrinkODEInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.ShrinkODEInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.odeFunctionSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.OdeFunctionSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.picardOperator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.PicardOperator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.picardSelfMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.PicardSelfMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -5920,6 +5990,46 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.odeIntegralEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.OdeIntegralEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.odeFunctionSpaceComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.OdeFunctionSpaceComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.picardContraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.PicardContraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.picardUniqueSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.PicardUniqueSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -6189,7 +6299,9 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.subsequence": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Subsequence": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.separabilityCriterion": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparabilityCriterion": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparabilityCriterion": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.fixedPoint": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.FixedPoint": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -6304,7 +6416,9 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductTopology.lean": "325d35250557eb1399eaf4c34cdd920e4dfa69a5c2790ed9bc5a66354ec0eb1e",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/Projections.lean": "63e90fa4c46e3f98f73d3f08eed2932ddbca791523b62bf3b64636bf0ce0e54a",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/SeparateContinuity.lean": "7ca799940c67cf4ce0f548d08378c7d305f310ad23c851c32ebb6ec51be8fc91",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "9fd1e6ec5e2a932b10c317904b76b916bc3965fbcf82c03c9968a8cebb7c995d",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/FixedPoints.lean": "f90a45cf6c0cc2e2a5f09d1325ecda2c6ede4458d26c942d00421bd102970f2f",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean": "1972f3adab9b45ae17ace1178945cb7e64a5c316aa057129cde2ebf42ed12d7b",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "1226d88028ec855b7ed6f647bfb95dcef2defdbe7fd3868e254fa4df0455fb2d",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

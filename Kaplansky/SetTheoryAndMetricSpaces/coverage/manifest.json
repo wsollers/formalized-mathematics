@@ -10149,7 +10149,7 @@
     },
     {
       "id": "6.2.prose-candidate.P122L017",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "6.2",
@@ -10159,13 +10159,15 @@
         "printed_page": "108",
         "line_start": 17
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.prose_candidate_P122L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.strictContraction",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.StrictContraction",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/FixedPoints.lean",
+      "summary": "Strict contractions with a nonnegative constant are Mathlib ContractingWith; the real-constant theorem separately preserves the source allowance k<0.",
+      "mathlib_reference": "ContractingWith",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-77",
@@ -10181,18 +10183,20 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.theorem_77",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.ContractionHasUniqueFixedPoint",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/FixedPoints.lean",
       "domain_correction": "Require a nonempty space, retaining the original real k < 1 hypothesis. Use max(k,0) in geometric estimates.",
       "domain_audit": "DOMAIN_AUDIT.md",
       "domain_issue": "metric-nonempty",
-      "mathlib_reference": null
+      "summary": "A map on a nonempty complete metric space satisfying dist(f x,f y) <= k*dist(x,y) for a real k<1 has a unique fixed point. Negative k is permitted, using max(k,0).",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.2.prose-candidate.P123L014",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "6.2",
@@ -10202,17 +10206,19 @@
         "printed_page": "109",
         "line_start": 14
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.prose_candidate_P123L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.localODEExistenceUniqueness",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.LocalODEExistenceUniqueness",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean",
+      "summary": "A continuous vector field on the rectangle |t|<=A, |y|<=B, bounded by K and Lipschitz in y with constant L, has a unique solution with initial value zero on [-A,A] when A*K<=B and A*L<1. Uniqueness is among curves staying in the rectangle; derivatives at endpoints are within the interval.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.2.prose-candidate.P123L031",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "6.2",
@@ -10222,17 +10228,19 @@
         "printed_page": "109",
         "line_start": 31
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.prose_candidate_P123L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.shrinkODEInterval",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.ShrinkODEInterval",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean",
+      "summary": "For positive initial width, height, bound K and Lipschitz constant L, there exists a smaller positive width A with A*K<=B and A*L<1. The image prints AK<1 where AL<1 is required.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.2.prose-candidate.P123L040",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "6.2",
@@ -10242,17 +10250,19 @@
         "printed_page": "109",
         "line_start": 40
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.prose_candidate_P123L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.odeFunctionSpace",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.OdeFunctionSpace",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean",
+      "summary": "The continuous real functions on [-A,A] bounded in absolute value by B form the closed ball of radius B centered at zero in Mathlib ContinuousMap with its supremum metric.",
+      "mathlib_reference": "Metric.closedBall",
+      "proof_origin": "mathlib"
     },
     {
       "id": "6.2.prose-candidate.P123L046",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "6.2",
@@ -10262,17 +10272,19 @@
         "printed_page": "109",
         "line_start": 46
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.prose_candidate_P123L046",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.picardOperator",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.PicardOperator",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean",
+      "summary": "The integral operator with initial value zero is Mathlib ODE.picard.",
+      "mathlib_reference": "ODE.picard",
+      "proof_origin": "mathlib"
     },
     {
       "id": "6.2.prose-candidate.P124L004",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "6.2",
@@ -10282,13 +10294,15 @@
         "printed_page": "110",
         "line_start": 4
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.prose_candidate_P124L004",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.picardSelfMap",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.PicardSelfMap",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean",
+      "summary": "For continuous f bounded by K on the rectangle and A*K<=B, the Picard integral exists, is continuous, and stays in the bounded continuous-function space; its absolute value is at most |t|*K.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.2.exercise-1",
@@ -10303,12 +10317,14 @@
         "line_start": 28
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.CommutingMapsAndContractingIterates",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Commuting maps preserve fixed points; a unique fixed point of any iterate is the unique fixed point of the map; a contracting iterate on a nonempty complete metric space gives a unique fixed point without continuity of the original map.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.2.exercise-2",
@@ -10323,12 +10339,14 @@
         "line_start": 36
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.CommutingContractionJointFixedPoint",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A contraction and any commuting map on a nonempty complete metric space have a unique joint fixed point.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.2.exercise-3",
@@ -10343,12 +10361,14 @@
         "line_start": 40
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.EdelsteinFixedPoint",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A strictly distance-decreasing self-map of a nonempty compact metric space has a unique fixed point.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.2.exercise-4",
@@ -10363,12 +10383,14 @@
         "line_start": 5
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.UniformLimitContractionFixedPoints",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "If contractions converge uniformly to a contraction, their fixed points converge to its fixed point. No common contraction constant is assumed.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.3.definition.P125L015",
@@ -18381,6 +18403,116 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.DistanceContinuous",
       "mathlib_reference": "continuous_dist",
       "proof_origin": "mathlib"
+    },
+    {
+      "id": "6.2.definition.P122L015O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 122,
+        "printed_page": "108",
+        "line_start": 15
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/FixedPoints.lean",
+      "source_review": "image-reviewed",
+      "summary": "A fixed point is Mathlib Function.IsFixedPt.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.fixedPoint",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.FixedPoint",
+      "mathlib_reference": "Function.IsFixedPt",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "6.2.theorem.P123L029O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 123,
+        "printed_page": "109",
+        "line_start": 29
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "For a continuous curve in the rectangle, the initial-value differential equation is equivalent to the Picard integral equation. Derivatives at endpoints are within the interval.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.odeIntegralEquivalence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.OdeIntegralEquivalence",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.2.theorem.P124L019O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 124,
+        "printed_page": "110",
+        "line_start": 19
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "The closed ball of continuous real functions on the compact interval is complete and nonempty when B>=0.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.odeFunctionSpaceComplete",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.OdeFunctionSpaceComplete",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.2.theorem.P124L016O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 124,
+        "printed_page": "110",
+        "line_start": 16
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "The Picard operator is Lipschitz with constant A*L in the supremum metric, hence a strict contraction when A*L<1. Correct K to L in the printed difference bound and use absolute interval length for negative endpoints.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.picardContraction",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.PicardContraction",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.2.theorem.P124L020O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 124,
+        "printed_page": "110",
+        "line_start": 20
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_2/ODEBasics.lean",
+      "source_review": "image-reviewed",
+      "summary": "Under the corrected rectangle bounds the Picard integral equation has a unique solution in the bounded continuous-function space.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.picardUniqueSolution",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.PicardUniqueSolution",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -19363,28 +19495,28 @@
       "printed_page": "108",
       "librarian_printed_page": "108",
       "librarian_text_sha256": "d5c8acbd3a2f3c4855619ec440c32ad72e5ab4cebdcbf32735b052b7968b1cfe",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 123,
       "printed_page": "109",
       "librarian_printed_page": "109",
       "librarian_text_sha256": "2b05a10cf57b0b144b7b32a435a1642b9943d7cd6d732b213c9cd672c93877f4",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 124,
       "printed_page": "110",
       "librarian_printed_page": "110",
       "librarian_text_sha256": "ec0396b313837c4e6ac111d9494897355a1eca7ee21cecdfb0a866e3fb69c08f",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 125,
       "printed_page": "111",
       "librarian_printed_page": "111",
       "librarian_text_sha256": "67ad7c037eff80138a1497f30ed013858471ee9c2a0f796e1f0a2f51b720e832",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 126,

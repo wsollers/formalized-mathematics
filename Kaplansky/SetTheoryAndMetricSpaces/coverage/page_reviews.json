@@ -3,7 +3,7 @@
   "17": "complete",
   "18": "complete",
   "82": "complete",
-  "122": "in-progress",
+  "122": "complete",
   "126": "in-progress",
   "15": "complete",
   "19": "complete",
@@ -107,5 +107,8 @@
   "117": "complete",
   "118": "complete",
   "119": "complete",
-  "120": "complete"
+  "120": "complete",
+  "123": "complete",
+  "124": "complete",
+  "125": "in-progress"
 }

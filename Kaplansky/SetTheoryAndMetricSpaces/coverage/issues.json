@@ -251,5 +251,27 @@
     "review": "PDF images 112–119 inspected.",
     "problem": "Attainment and supremum membership need nonemptiness. The empty cover of the empty space has no Lebesgue number under the printed definition. Exercise 4(b) names the wrong implication. The empty function family on the empty space refutes Exercise 10.",
     "resolution": "Separate unconditional boundedness from nonempty attainment, add nonempty cover to Theorem 75 and nonempty family to Exercise 10, and retain both implications and the counterexample for the corrected direction in Exercise 4."
+  },
+  {
+    "id": "section6-2-ode-estimates",
+    "status": "resolved",
+    "affected_items": [
+      "6.2.prose-candidate.P123L031",
+      "6.2.theorem.P124L016O01",
+      "6.2.prose-candidate.P123L014"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 123,
+        "line_start": 38
+      },
+      {
+        "pdf_page": 124,
+        "line_start": 12
+      }
+    ],
+    "review": "PDF images 123–124 inspected; image also corrects the cached text at page 123 line 38.",
+    "problem": "The printed contraction bound incorrectly uses K instead of the Lipschitz constant L. Equation (26) uses an oriented integral of a nonnegative integrand for negative endpoints and can have a negative right side.",
+    "resolution": "State the corrected factor A*L and hypothesis A*L<1, retaining A*K<=B for the self-map. Use absolute interval length or the unordered interval in integral estimates."
   }
 ]

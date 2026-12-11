@@ -262,3 +262,11 @@ PDF images 120–122 were inspected. The established nonempty-factor correction 
 The diameter exception in the introductory uniform-equivalence discussion includes finiteness of diameter: the naturals with their usual metric and with the discrete distance one are uniformly equivalent, but only the latter is bounded. The other four listed properties are invariant under uniform equivalence.
 
 Exercise 3(c) is interpreted as asking whether the compact codomain hypothesis in part (b) is needed. The marked-over letter in the page image is not a separate instruction or an additional hypothesis.
+
+## Section 6.2: fixed points and the ODE application
+
+PDF images 122–125 were inspected. Theorem 77 and Exercises 1(c), 2 and 3 require nonempty spaces. Theorem 77 retains the real hypothesis k<1, even for negative k, using max(k,0) for the nonnegative Mathlib contraction constant.
+
+The image of printed page 109 says AK<1, despite the cached transcription AL<1. The correct contraction condition is AL<1; AK<=B controls the self-map. Page 110 also uses K in place of L in its difference estimate and contraction factor. Equation (26) fails for x<0 because its right side is an oriented integral of a nonnegative function. The formal estimates use an absolute integral or the unordered interval, giving the factor |x|L and then AL.
+
+The ODE theorem concerns solutions staying inside the specified rectangle. Endpoint derivatives are taken within the interval, since no extension of the field beyond the rectangle is assumed. Both the differential and integral formulations are retained.

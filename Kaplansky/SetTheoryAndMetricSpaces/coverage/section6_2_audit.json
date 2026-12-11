@@ -1,0 +1,33 @@
+{
+  "section": "6.2",
+  "source_span": {
+    "start": [
+      122,
+      12
+    ],
+    "end": [
+      125,
+      7
+    ]
+  },
+  "review": "complete",
+  "evidence": "PDF images 122–125 inspected alongside cached line-numbered text.",
+  "paragraph_accounting": {
+    "122:14-17": "Fixed-point and contraction aliases retained.",
+    "122:19-123:9": "Theorem 77 retained. Equations (21) and geometric estimates are proof-local; their negative-k issue is resolved by replacing k with max(k,0).",
+    "123:11-30": "Local initial-value existence/uniqueness and differential-integral equivalence retained; equations (22),(23) included in those contracts.",
+    "123:31-49": "Rectangle assumptions, shrinking interval, function-space definition and Picard operator retained; (24) is the Lipschitz hypothesis and (25) the operator formula.",
+    "124:3-20": "Integral existence/continuity/bound, self-map, completeness, corrected contraction estimate and unique integral solution retained.",
+    "124:21-24": "External implicit-function-theorem application is a bibliographic pointer without a stated theorem or hypotheses; excluded as external context, not counted as a formalized theorem.",
+    "124:28-125:7": "All four exercises and all subparts retained. The Edelstein hint and literature pointer are proof-local/bibliographic."
+  },
+  "domain_decisions": [
+    "Nonempty spaces are necessary for fixed-point existence in Theorem 77 and Exercises 1(c),2,3.",
+    "Theorem 77 keeps real k<1, including negative k.",
+    "Positive interval half-width and positive rectangle height/bounds permit shrinking; use A*K<=B and A*L<1.",
+    "Printed page 109 says AK<1, unlike the cached transcription AL<1; the image controls the audit.",
+    "Equation (26) fails for negative x as an oriented integral bound. Bound the absolute integral, or integrate over the unordered interval.",
+    "Page 110 substitutes K for L three times; the contraction factor is A*L.",
+    "ODE uniqueness concerns curves in the given rectangle. Use within-interval derivatives at endpoints; no extension of the field is assumed."
+  ]
+}

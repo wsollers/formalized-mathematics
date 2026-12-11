@@ -94,3 +94,5 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductTopology
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_1.SeparateContinuity
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_1.Projections
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ClosedGraphs
+import Kaplansky.SetTheoryAndMetricSpaces.Section6_2.FixedPoints
+import Kaplansky.SetTheoryAndMetricSpaces.Section6_2.ODEBasics
