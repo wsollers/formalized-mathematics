@@ -42,7 +42,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 1.3 | 70 | 70 | 41 | 29 | 0 |
 | 1.4 | 45 | 45 | 19 | 26 | 0 |
 | 1.5 | 18 | 18 | 12 | 6 | 0 |
-| 2.1 | 27 | 0 | 0 | 0 | 27 |
+| 2.1 | 34 | 26 | 20 | 6 | 8 |
 | 2.2 | 15 | 0 | 0 | 0 | 15 |
 | 2.3 | 31 | 0 | 0 | 0 | 31 |
 | 2.4 | 4 | 0 | 0 | 0 | 4 |
@@ -66,11 +66,11 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **0/79**.
+Numbered theorems verified: **5/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 217 source
-declarations, one supporting theorem, and their 218 direct aliases pass the
-transitive axiom audit (436 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 243 source
+declarations, one supporting theorem, and their 244 direct aliases pass the
+transitive axiom audit (488 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -87,5 +87,10 @@ exercises include the preorder quotient and integer divisibility, and the
 unique partition into nonempty indecomposable invariant sets. This completes
 Chapter 1's mathematical inventory, with the recorded interpretation limit.
 
-Next: Section 2.1 and the first five numbered theorems.
+Section 2.1 is audited (34 entries). The first 26 are verified, including
+Theorems 1–5, all definitions and unnumbered claims/examples, and Exercises
+1–6. Empty/nontrivial dense-order corrections are documented. The historical
+transcendence survey is recorded as context, not a result developed here.
+
+Next: Section 2.1 Exercises 7–14, then Section 2.2.
 The rest of the book remains open; a successful build is not full coverage.

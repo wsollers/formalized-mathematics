@@ -163,3 +163,20 @@ symmetric, so this hypothesis is explicit. Integer greater-than needs no
 correction. The five informal kinship/friendship labels have no defined
 predicates in the source; their interpretation limits are recorded in the
 section audit, rather than silently imposing invented social definitions.
+
+## Section 2.1: algebraic witnesses and degenerate dense orders
+
+PDF images 35–41 were checked. Algebraic numbers require a nonzero
+polynomial witness; otherwise the zero polynomial makes every real algebraic
+and invalidates the finite-roots step in Theorem 4. Mathlib IsAlgebraic
+already requires this. Theorem 1 permits empty sets without enumerating an
+empty member of the family.
+
+Exercises 6–9 use order density, which holds vacuously on empty and singleton
+orders. Exercise 6 needs both chains nonempty: the empty order and the
+rationals have no endpoints and are dense, but are not isomorphic. Exercise 7
+needs a nontrivial order for its four-type classification; the empty and
+singleton orders are additional possibilities otherwise. Exercise 9 likewise
+needs nontriviality: a singleton is conditionally complete and dense but
+countable. Its proof only requires suprema of nonempty bounded countable
+sets, and the formal statement retains that weaker hypothesis.

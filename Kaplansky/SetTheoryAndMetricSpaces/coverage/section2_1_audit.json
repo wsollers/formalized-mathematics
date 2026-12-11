@@ -1,0 +1,33 @@
+{
+  "section": "2.1",
+  "source_span": {
+    "start": [
+      35,
+      11
+    ],
+    "end": [
+      41,
+      39
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF page images 35\u201341 checked against the cached text; page 41 continues with unaudited Section 2.2.",
+  "paragraph_accounting": {
+    "35:13-30": "Infinite subsets/enumeration and choice discussion, covered by infiniteContainsCountablyInfinite.",
+    "36:3-11": "Countably infinite/countable definitions and two claims.",
+    "36:12-37:41": "Theorems 1\u20133; enumeration arrays are proof details, not new results.",
+    "37:43-38:17": "Algebraic definition, rational/integer equivalence, three examples, Theorem 4, polynomial degree and coefficient-bounded finiteness. Nonzero polynomials are necessary.",
+    "38:19-39:24": "Theorem 5; decimal representations and diagonal construction are proof exposition. Historical Cantor bibliography is not a formal item.",
+    "39:26-37": "Transcendental definition, uncountability and existence. Remarks about computation are methodological discussion, not a specified algorithm.",
+    "39:38-40:15": "Historical survey of Hermite/Lindemann/Gelfond/Schneider and open questions, not results developed or used in the book; excluded from the local theorem inventory.",
+    "40:20-41:39": "All 14 exercises and all subparts. Cofinality and dense-order definitions tracked."
+  },
+  "domain_decisions": [
+    "Algebraic root witnesses must be nonzero polynomials; the zero polynomial has every real as a root.",
+    "Exercise 6 requires both chains nonempty.",
+    "Exercise 7 four-type classification requires a nontrivial chain.",
+    "Exercise 9 requires a nontrivial chain; empty/singleton dense orders are countable.",
+    "Theorem 1 permits empty family members.",
+    "Exercise 14 includes the empty chain in its upper-bound premise."
+  ]
+}

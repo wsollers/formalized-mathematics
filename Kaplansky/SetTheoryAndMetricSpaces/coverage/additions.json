@@ -1768,5 +1768,140 @@
     },
     "status": "located",
     "lean_file": null
+  },
+  {
+    "id": "2.1.definition.P036L003",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 36,
+      "printed_page": "22",
+      "line_start": 3
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.1.theorem.P036L005",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 36,
+      "printed_page": "22",
+      "line_start": 5
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.1.theorem.P036L007",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 36,
+      "printed_page": "22",
+      "line_start": 7
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.1.definition.P037L043",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 37,
+      "printed_page": "23",
+      "line_start": 43
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.1.theorem.P037L044",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 37,
+      "printed_page": "23",
+      "line_start": 44
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.1.example.P037L044",
+    "kind": "example",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 37,
+      "printed_page": "23",
+      "line_start": 44
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.1.theorem.P039L028",
+    "kind": "theorem",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 39,
+      "printed_page": "25",
+      "line_start": 28
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.1.definition.P040L028",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 40,
+      "printed_page": "26",
+      "line_start": 28
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "2.1.definition.P040L034",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "2.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 40,
+      "printed_page": "26",
+      "line_start": 34
+    },
+    "status": "located",
+    "lean_file": null
   }
 ]

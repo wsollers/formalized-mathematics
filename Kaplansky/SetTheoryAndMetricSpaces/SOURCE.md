@@ -132,3 +132,11 @@ The generated-equivalence-relation proof of Exercise 5 uses Mathlib setoids
 and partitions. Partition blocks are nonempty; the ambient type may be empty.
 Exercise 1's informal kinship/friendship prompts are recorded with their
 interpretation limit; no unstated social predicates are introduced.
+
+Section 2.1 was audited against PDF images 35–41 (34 entries). Theorems 1–5
+and the first six exercises are verified. Its algebraic examples include the
+three displayed polynomial identities, and the coefficient-bound result
+proves finiteness under degree and individual coefficient bounds. Historical
+transcendence discussion and proof-only enumeration notation are accounted
+for in section2_1_audit.json. Page 41 remains in progress because Section 2.2
+starts there. Degenerate dense-order counterexamples are in DOMAIN_AUDIT.md.

@@ -118,5 +118,29 @@
     "review": "PDF images checked.",
     "problem": "On an empty domain the absorption premise holds but no constant value exists.",
     "resolution": "Require Nonempty of the domain for part (b), keeping the direct implication valid with an explicitly supplied constant value."
+  },
+  {
+    "id": "countable-dense-order-degenerate-cases",
+    "status": "resolved",
+    "affected_items": [
+      "2.1.exercise-6",
+      "2.1.exercise-7",
+      "2.1.exercise-9"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 40,
+        "printed_page": "26",
+        "line_start": 34
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": "27",
+        "line_start": 6
+      }
+    ],
+    "review": "PDF images checked.",
+    "problem": "Dense order is vacuous on empty and singleton orders; the printed classification and uncountability conclusions fail.",
+    "resolution": "Require nonempty carriers in Exercise 6 and nontrivial carriers in Exercises 7 and 9; counterexamples recorded in DOMAIN_AUDIT.md."
   }
 ]

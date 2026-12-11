@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 218,
-  "checked_constants_including_aliases": 436,
+  "checked_declarations": 244,
+  "checked_constants_including_aliases": 488,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -558,6 +558,158 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.UniqueIndecomposableInvariantPartition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.theorem_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableUnionOfCountableSetsIsCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.theorem_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.IntegersAreCountable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.theorem_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.RationalNumbersAreCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.theorem_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.AlgebraicNumbersAreCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.integerPolynomialsCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.IntegerPolynomialsAreCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.polynomialDegree": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.PolynomialDegree": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.fixedDegreePolynomialsCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.FixedDegreePolynomialsAreCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.boundedCoefficientsFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.BoundedDegreeAndCoefficientsAreFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.theorem_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.RealNumbersAreUncountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.transcendental": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.RealTranscendentalNumber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_1": [
+      "Classical.choice"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.SurjectiveImageIsCountable": [
+      "Classical.choice"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.FiniteProductsAreCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.FiniteSubsetsAreCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.PositiveIntegersPartitionIntoInfiniteSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CofinalChainsAndUncountableFiniteSubsets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableDenseOrdersWithoutEndpoints": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -1194,6 +1346,56 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.infiniteContainsCountablyInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.InfiniteContainsCountablyInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.algebraic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.RealAlgebraicNumber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.algebraicIntegerCoefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.AlgebraicIffIntegerPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.algebraicExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.AlgebraicRootExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.transcendentalsUncountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.UncountablyManyTranscendentalReals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -1280,6 +1482,8 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.Reflexivity": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.cartesianProduct": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.CartesianProduct": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.countable": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableSet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
@@ -1379,7 +1583,15 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.equivalenceClasses": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.EquivalenceClasses": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.invariant": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.InvariantSubset": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.InvariantSubset": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.countablyInfinite": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountablyInfinite": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.subsetCountable": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.SubsetOfCountableIsCountable": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.cofinal": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CofinalSubset": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.denseOrder": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.DenseLinearOrder": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -1401,7 +1613,10 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_4/Powers.lean": "91755a6cefce7e05a5f3b2d55b37264cfc1a8928c111d17207e9db96776b26e5",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/InvariantPartition.lean": "8190a4b088cd82df07c44950927a42f2fa9d9dfa6cc83cb5880b416e885b3ac6",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_5/Relations.lean": "29e46eace7cc0d0e1fe89f848d6b4814993541208f87b6dbdf3df0f9a1161c75",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "f17fafe7692a7bd6dfdb0ea0b11f94b8af92fa0d64eefe284f030981fb71be8c",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/AlgebraicExamples.lean": "a71ecf3b3fb60c31d7fc29d914ed7e73557b85670883047e9ee692523b50a1d7",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean": "7b094362e8c0c631662e46d039370038800cdec7e23b0a1b386c6dc1f9180478",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Exercises.lean": "3a3d5afd32f5ee788309e1c16810cbc112941f134878efe82e57cb2cbb474595",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "39cd1d5f0bb0b0f3df994c3bd6df775c7106e2806b8dd59e13e88aa33b844da9",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

@@ -2496,7 +2496,7 @@
     },
     {
       "id": "2.1.prose-candidate.P036L004",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "2.1",
@@ -2506,13 +2506,15 @@
         "printed_page": "22",
         "line_start": 4
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.prose_candidate_P036L004",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.countable",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableSet",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "summary": "Countability includes finite and empty sets.",
+      "mathlib_reference": "Set.Countable",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-1",
@@ -2528,51 +2530,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.theorem_1",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableUnionOfCountableSetsIsCountable",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "2.1.prose-candidate.P036L026",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 36,
-        "printed_page": "22",
-        "line_start": 26
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.prose_candidate_P036L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "2.1.prose-candidate.P036L038",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "2.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 36,
-        "printed_page": "22",
-        "line_start": 38
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.prose_candidate_P036L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "summary": "A union indexed by a countable type of countable subsets is countable, including empty indices and empty members.",
+      "mathlib_reference": "Set.countable_iUnion",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-2",
@@ -2588,11 +2552,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.theorem_2",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.IntegersAreCountable",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "summary": "The integers are countable.",
+      "mathlib_reference": "Encodable.countable",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-3",
@@ -2608,11 +2574,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.theorem_3",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.RationalNumbersAreCountable",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "summary": "The rationals are countable.",
+      "mathlib_reference": "Encodable.countable",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-4",
@@ -2628,15 +2596,17 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.theorem_4",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.AlgebraicNumbersAreCountable",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "summary": "The real numbers algebraic over the rationals form a countable set.",
+      "mathlib_reference": "Algebraic.countable",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.1.prose-candidate.P037L053",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "2.1",
@@ -2646,17 +2616,19 @@
         "printed_page": "23",
         "line_start": 53
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.prose_candidate_P037L053",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.integerPolynomialsCountable",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.IntegerPolynomialsAreCountable",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "summary": "The integer polynomials form a countable type.",
+      "mathlib_reference": "Polynomial.cardinalMk_le_max",
+      "proof_origin": "local"
     },
     {
       "id": "2.1.prose-candidate.P038L008",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "2.1",
@@ -2666,17 +2638,19 @@
         "printed_page": "24",
         "line_start": 8
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.prose_candidate_P038L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.polynomialDegree",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.PolynomialDegree",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "summary": "Polynomial degree uses Mathlib degree, with degree of zero equal to bottom.",
+      "mathlib_reference": "Polynomial.degree",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.1.prose-candidate.P038L009",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "2.1",
@@ -2686,17 +2660,19 @@
         "printed_page": "24",
         "line_start": 9
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.prose_candidate_P038L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.fixedDegreePolynomialsCountable",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.FixedDegreePolynomialsAreCountable",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "summary": "Integer polynomials of any fixed degree form a countable set.",
+      "mathlib_reference": "Set.to_countable",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.1.prose-candidate.P038L014",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "2.1",
@@ -2706,13 +2682,15 @@
         "printed_page": "24",
         "line_start": 14
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.prose_candidate_P038L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.boundedCoefficientsFinite",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.BoundedDegreeAndCoefficientsAreFinite",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/AlgebraicExamples.lean",
+      "summary": "Integer polynomials with degree at most n and every coefficient absolute value at most k form a finite set; this includes the book\u2019s fixed-degree, bounded sum-of-absolute-coefficients sets.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-5",
@@ -2728,15 +2706,17 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.theorem_5",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.RealNumbersAreUncountable",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "summary": "The real numbers are uncountable.",
+      "mathlib_reference": "Cardinal.not_countable_real",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.1.prose-candidate.P039L026",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "2.1",
@@ -2746,13 +2726,15 @@
         "printed_page": "25",
         "line_start": 26
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.prose_candidate_P039L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.transcendental",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.RealTranscendentalNumber",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "summary": "A real number is transcendental over the rationals if it is not algebraic.",
+      "mathlib_reference": "Transcendental",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.1.exercise-1",
@@ -2767,12 +2749,14 @@
         "line_start": 20
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.SurjectiveImageIsCountable",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Exercises.lean",
+      "summary": "The surjective image of a countable type is countable.",
+      "mathlib_reference": "Function.Surjective.countable",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.1.exercise-2",
@@ -2787,12 +2771,14 @@
         "line_start": 22
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.FiniteProductsAreCountable",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Exercises.lean",
+      "summary": "The product of two countable types and every finite dependent product of countable types are countable.",
+      "mathlib_reference": null,
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.1.exercise-3",
@@ -2807,12 +2793,14 @@
         "line_start": 24
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.FiniteSubsetsAreCountable",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Exercises.lean",
+      "summary": "The collection of finite subsets of a countable type is countable.",
+      "mathlib_reference": "Set.Countable.setOf_finite",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.1.exercise-4",
@@ -2827,12 +2815,14 @@
         "line_start": 26
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.PositiveIntegersPartitionIntoInfiniteSets",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Exercises.lean",
+      "summary": "Positive integers admit a partition indexed by positive integers into pairwise disjoint infinite sets.",
+      "mathlib_reference": "nonempty_equiv_of_countable",
+      "proof_origin": "local"
     },
     {
       "id": "2.1.exercise-5",
@@ -2847,12 +2837,14 @@
         "line_start": 28
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CofinalChainsAndUncountableFiniteSubsets",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Exercises.lean",
+      "summary": "A countable lattice has a cofinal chain (including the empty case). The poset of finite subsets of an uncountable type has no cofinal chain.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.1.exercise-6",
@@ -2867,12 +2859,14 @@
         "line_start": 34
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableDenseOrdersWithoutEndpoints",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Exercises.lean",
+      "summary": "Two nonempty countable dense linear orders without endpoints are order-isomorphic. Nonemptiness repairs the empty-chain counterexample.",
+      "mathlib_reference": "Order.iso_of_countable_dense",
+      "proof_origin": "mathlib"
     },
     {
       "id": "2.1.exercise-7",
@@ -2887,12 +2881,14 @@
         "line_start": 43
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.FourCountableDenseOrderTypes",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A nontrivial countable dense linear order is isomorphic to exactly one of rationals, rationals with a bottom, rationals with a top, or rationals with both endpoints. Empty and singleton orders are excluded explicitly.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.1.exercise-8",
@@ -2907,12 +2903,14 @@
         "line_start": 3
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableOrderEmbedsInRationals",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Every countable linear order order-embeds into the rationals.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.1.exercise-9",
@@ -2927,12 +2925,14 @@
         "line_start": 6
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.ConditionallyCompleteDenseOrderUncountable",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A nontrivial dense linear order in which every nonempty bounded-above countable subset has a least upper bound is uncountable. This includes conditional completeness.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.1.exercise-10",
@@ -2947,12 +2947,14 @@
         "line_start": 19
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.InfiniteSetEquinumerousWithFiniteComplement",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "An infinite type is equivalent to the complement of any finite subset.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.1.exercise-11",
@@ -2967,12 +2969,14 @@
         "line_start": 22
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_11",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.UncountableSetEquinumerousWithCountableComplement",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "An uncountable type is equivalent to the complement of any countable subset.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.1.exercise-12",
@@ -2987,12 +2991,14 @@
         "line_start": 25
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_12",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.RealChainInCountablePowerset",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The powerset of a countably infinite type contains an order-embedded copy of the reals.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.1.exercise-13",
@@ -3007,12 +3013,14 @@
         "line_start": 31
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_13",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.ContinuumManyAlmostDisjointSubsets",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A countably infinite type has an injective real-indexed family of infinite subsets whose pairwise intersections are finite.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.1.exercise-14",
@@ -3027,12 +3035,14 @@
         "line_start": 36
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.exercise_14",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountableDirectedSubsetHasUpperBound",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "If every countable chain in a poset has an upper bound, every countable directed subset has an upper bound; empty subsets are included.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "2.2.prose-candidate.P042L007",
@@ -14591,6 +14601,204 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_5.IndecomposableInvariantSubset",
       "mathlib_reference": null,
       "proof_origin": "local"
+    },
+    {
+      "id": "2.1.definition.P036L003",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 36,
+        "printed_page": "22",
+        "line_start": 3
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "source_review": "image-reviewed",
+      "summary": "Countably infinite types have an enumeration by natural numbers (equivalently positive integers).",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.countablyInfinite",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CountablyInfinite",
+      "mathlib_reference": "Denumerable",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "2.1.theorem.P036L005",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 36,
+        "printed_page": "22",
+        "line_start": 5
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every infinite type contains a subset equivalent to the positive integers.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.infiniteContainsCountablyInfinite",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.InfiniteContainsCountablyInfinite",
+      "mathlib_reference": "Infinite.natEmbedding",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "2.1.theorem.P036L007",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 36,
+        "printed_page": "22",
+        "line_start": 7
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "source_review": "image-reviewed",
+      "summary": "A subset of a countable set is countable.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.subsetCountable",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.SubsetOfCountableIsCountable",
+      "mathlib_reference": "Set.Countable.mono",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "2.1.definition.P037L043",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 37,
+        "printed_page": "23",
+        "line_start": 43
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "source_review": "image-reviewed",
+      "summary": "A real algebraic number satisfies a nonzero rational polynomial.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.algebraic",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.RealAlgebraicNumber",
+      "mathlib_reference": "IsAlgebraic",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "2.1.theorem.P037L044",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 37,
+        "printed_page": "23",
+        "line_start": 44
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "source_review": "image-reviewed",
+      "summary": "Algebraicity over the rationals is equivalent to algebraicity over the integers.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.algebraicIntegerCoefficients",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.AlgebraicIffIntegerPolynomial",
+      "mathlib_reference": "IsFractionRing.isAlgebraic_iff",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "2.1.example.P037L044",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 37,
+        "printed_page": "23",
+        "line_start": 44
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/AlgebraicExamples.lean",
+      "source_review": "image-reviewed",
+      "summary": "Square root of 2, one half the real cube root of 3, and square root of 2 plus square root of 3 are algebraic and satisfy the displayed degree 2, 3, and 4 polynomial equations.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.algebraicExamples",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.AlgebraicRootExamples",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "2.1.theorem.P039L028",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 39,
+        "printed_page": "25",
+        "line_start": 28
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "source_review": "image-reviewed",
+      "summary": "The transcendental real numbers form an uncountable and hence nonempty set.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.transcendentalsUncountable",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.UncountablyManyTranscendentalReals",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "2.1.definition.P040L028",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 40,
+        "printed_page": "26",
+        "line_start": 28
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every element lies below an element of the subset.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.cofinal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.CofinalSubset",
+      "mathlib_reference": "IsCofinal",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "2.1.definition.P040L034",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "2.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 40,
+        "printed_page": "26",
+        "line_start": 34
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_1/Countability.lean",
+      "source_review": "image-reviewed",
+      "summary": "Between any two distinct ordered elements there is a third; this is order density, not topological density.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.denseOrder",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_1.DenseLinearOrder",
+      "mathlib_reference": "DenselyOrdered",
+      "proof_origin": "mathlib"
     }
   ],
   "excluded_candidates": {
@@ -14632,7 +14840,9 @@
     "1.5.prose-candidate.P034L019": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
     "1.5.prose-candidate.P034L020": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
     "1.5.prose-candidate.P034L022": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
-    "1.5.prose-candidate.P034L029": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json."
+    "1.5.prose-candidate.P034L029": "Image-reviewed: explanatory prose or a subpart included in the parent exercise; see section1_5_audit.json.",
+    "2.1.prose-candidate.P036L026": "Proof enumeration notation inside Theorem 1, not a separate statement. Empty members are handled by the theorem without requiring an enumeration of each.",
+    "2.1.prose-candidate.P036L038": "Proof enumeration notation inside Theorem 1, not a separate statement. Empty members are handled by the theorem without requiring an enumeration of each."
   },
   "supporting_declarations": [
     {
@@ -14895,49 +15105,49 @@
       "printed_page": "21",
       "librarian_printed_page": "21",
       "librarian_text_sha256": "f8107534ca2cda604eae5b9fa68e8aeacc0f915ba21ebbeb90907ebdfe134a22",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 36,
       "printed_page": "22",
       "librarian_printed_page": "22",
       "librarian_text_sha256": "43d875193f2d383f7de51b508cd05eb18443291c24a272ef51fc553b6457f38c",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 37,
       "printed_page": "23",
       "librarian_printed_page": "23",
       "librarian_text_sha256": "fec75c9afac16ed9124dd2a53d0f604de16157d64870e4294b7f7443e0e5fc41",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 38,
       "printed_page": "24",
       "librarian_printed_page": "24",
       "librarian_text_sha256": "63f2dcd052b93d280f5c99d778fd8349916299d56a604c5606254771bfbf3dda",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 39,
       "printed_page": "25",
       "librarian_printed_page": "25",
       "librarian_text_sha256": "550e374ad180666d4097a90d9344a5ca7f47816dcf1746956b317bc76b3e59d6",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 40,
       "printed_page": "26",
       "librarian_printed_page": "26",
       "librarian_text_sha256": "63fbdfdd9063424ebac18a81b9945ee3db7d300ab3e6ee1a4cbd0e9e46cf6e14",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 41,
       "printed_page": "27",
       "librarian_printed_page": "27",
       "librarian_text_sha256": "0a8fdc283b7ad9e40e949d41087454375808f2ff4d67b63cb8307f0328ac528b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 42,

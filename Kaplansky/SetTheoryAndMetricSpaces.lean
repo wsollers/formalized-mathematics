@@ -8,3 +8,4 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourOrders
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiveLattices
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_4.FixedPoints
 import Kaplansky.SetTheoryAndMetricSpaces.Section1_5.InvariantPartition
+import Kaplansky.SetTheoryAndMetricSpaces.Section2_1.Exercises
