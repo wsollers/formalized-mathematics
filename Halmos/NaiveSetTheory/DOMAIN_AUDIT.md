@@ -1,4 +1,4 @@
-# Domain audit: sections 6-18
+# Domain audit: sections 6-20
 
 These are reviewed statement specifications and counterexamples, not completed
 Lean proofs. Authoritative source: SRC-000486; all pages below were checked
@@ -252,3 +252,52 @@ identify X with a strict segment of Y. These contradictions supply the omitted
 existence and surjectivity steps. Empty carriers are handled before this
 construction. The alternative proof by matching initial segments is recorded
 separately and does not depend on transfinite recursion.
+
+## Substitution and ordinal construction (printed 74-77, PDF 82-85)
+
+Substitution is a scheme over encoded sentences with explicit parameters and
+free-variable conditions. Given a set A and an existing set fiber for every
+a in A, it supplies a function assigning the entire fiber to a. It does not
+permit unrestricted comprehension over arbitrary Lean predicates.
+
+The motivating relation of pairs (n,x) with x in F(n) is different from the
+graph assigning n to the set F(n). Later F is reused for the individual ordinal
+obtained after n successors of Omega. The inventory keeps these objects
+separate. Finite successor functions exist by finite induction without a
+common codomain for all lengths; collecting all lengths is the substitution
+application. The source's assertion that earlier axioms cannot prove this
+collection remains an explicit metatheoretic obligation requiring a precise
+earlier theory and conditional model or relative-consistency formulation.
+
+The ordinal definition initially includes a well order. Uniqueness of the order
+then identifies strict order with membership and weak order with membership
+or equality. This requires a bridge in the chosen pure-set representation;
+it does not justify silently importing a typed ordinal model or Foundation.
+
+The image-checked preview distinguishes omega*2 from omega^2 and multiplication
+from exponentiation beyond epsilon_0. Epsilon_0 names the supremum of finite
+omega-exponent towers. Its construction and the other preview identifications
+retain an open dependency on the later ordinal-arithmetic definitions.
+
+## Ordinal sets and counting (printed 78-80, PDF 86-88)
+
+For distinct ordinals, membership, inclusion, and continuation are equivalent.
+Without the distinctness hypothesis, membership corresponds to proper
+inclusion. The source calls only transfinite ordinals without an immediate
+predecessor limit numbers, so zero is not a limit in this formalization.
+
+Union(C) is an ordinal and the least ordinal upper bound of any set C of
+ordinals, including empty C with supremum zero. State this using quantification
+over ordinal bounds, not a supposed poset whose carrier is all ordinals. The
+successor of a hypothetical universal ordinal supremum proves that there is
+no set of all ordinals; the Burali-Forti name refers to this argument.
+
+In counting, the sentence asserting that alpha represents a predecessor
+segment has a singleton fiber. The set-valued substitution axiom first collects
+those singletons; taking the union of the function's range gives the set of
+representatives. The representative assignment is an order similarity onto
+its range, and that range is a transitive set of ordinals, hence an ordinal.
+This supplies the compressed predecessor step for transfinite induction and
+then the whole well order. Empty segments and empty carriers are retained.
+Uniqueness is uniqueness up to order similarity followed by equality of similar
+ordinals, not uniqueness of an ordinal merely equinumerous with the carrier.

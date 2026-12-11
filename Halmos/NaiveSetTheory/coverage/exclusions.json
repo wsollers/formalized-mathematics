@@ -2178,5 +2178,200 @@
       "S18.definition.P081L029"
     ],
     "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P082L004": {
+    "reason": "Recall of successor and least successor set from section 11.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042",
+      "S11.definition.P052L034O02"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P082L020": {
+    "reason": "Continuation of the fiber sentence and statement of the target set, registered with its later existence construction.",
+    "covered_by": [
+      "S19.prose-candidate.P082L019",
+      "S19.theorem.P084L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P082L024": {
+    "reason": "Continuation of the pointwise fiber-existence claim.",
+    "covered_by": [
+      "S19.prose-candidate.P082L023"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P083L010": {
+    "reason": "Continuation of the earlier-theory non-derivability claim. The displayed pair relation records fiber membership, not the graph of the fiber-valued function.",
+    "covered_by": [
+      "S19.metatheorem.P083L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P083L011": {
+    "reason": "Continuation of the earlier-theory non-derivability claim. The displayed pair relation records fiber membership, not the graph of the fiber-valued function.",
+    "covered_by": [
+      "S19.metatheorem.P083L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P083L015": {
+    "reason": "Continuation and explanation of the set-valued sentence scheme; uniqueness registered separately.",
+    "covered_by": [
+      "S19.axiom.P083L014",
+      "S19.prose-candidate.P083L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P083L018": {
+    "reason": "Continuation and explanation of the set-valued sentence scheme; uniqueness registered separately.",
+    "covered_by": [
+      "S19.axiom.P083L014",
+      "S19.prose-candidate.P083L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P083L019": {
+    "reason": "Continuation and explanation of the set-valued sentence scheme; uniqueness registered separately.",
+    "covered_by": [
+      "S19.axiom.P083L014",
+      "S19.prose-candidate.P083L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P083L028": {
+    "reason": "Expanded membership interpretation of natural predecessor sets.",
+    "covered_by": [
+      "S19.theorem.P083L026"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P083L029": {
+    "reason": "Introduction and attribution of the ordinal definition.",
+    "covered_by": [
+      "S19.prose-candidate.P083L030"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P083L036": {
+    "reason": "Case analysis verifying the Omega-successor example.",
+    "covered_by": [
+      "S19.theorem.P083L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P083L037": {
+    "reason": "Case analysis verifying the Omega-successor example.",
+    "covered_by": [
+      "S19.theorem.P083L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P084L008": {
+    "reason": "Introduction of the sequence-existence theorem completed at line 9.",
+    "covered_by": [
+      "S19.theorem.P084L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P084L017": {
+    "reason": "The order construction and verification are both included in the exercise entry.",
+    "covered_by": [
+      "S19.exercise.P084L016"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P084L018": {
+    "reason": "The order construction and verification are both included in the exercise entry.",
+    "covered_by": [
+      "S19.exercise.P084L016"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P084L029": {
+    "reason": "Explanation that the prescribed predecessor sets determine membership as strict order.",
+    "covered_by": [
+      "S19.prose-candidate.P084L031"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S19.prose-candidate.P084L041": {
+    "reason": "Continuation of the ordinal-arithmetic preview claim, naming omega^2 on the next page.",
+    "covered_by": [
+      "S19.prose-candidate.P084L040"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S20.prose-candidate.P086L004": {
+    "reason": "Recall of ordinal definition before its properties.",
+    "covered_by": [
+      "S19.prose-candidate.P083L030"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S20.prose-candidate.P086L008": {
+    "reason": "Beginning of the transitivity proof.",
+    "covered_by": [
+      "S20.theorem.P086L007"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S20.prose-candidate.P086L024": {
+    "reason": "Proof step concerning the image of the predecessor segment under a similarity.",
+    "covered_by": [
+      "S20.theorem.P086L021"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S20.prose-candidate.P086L030": {
+    "reason": "Conclusion of the pointwise-identity proof.",
+    "covered_by": [
+      "S20.prose-candidate.P086L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S20.prose-candidate.P087L008": {
+    "reason": "Comparison proof step converting similarity to ordinal equality.",
+    "covered_by": [
+      "S20.theorem.P087L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S20.prose-candidate.P087L027": {
+    "reason": "Nonempty-intersection case of the least-element proof.",
+    "covered_by": [
+      "S20.theorem.P087L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S20.prose-candidate.P087L039": {
+    "reason": "Continuation-chain justification in the ordinal union proof.",
+    "covered_by": [
+      "S20.prose-candidate.P087L043"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S20.prose-candidate.P088L007": {
+    "reason": "Proof of the least upper bound property completed in the following lines.",
+    "covered_by": [
+      "S20.theorem.P088L008"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S20.prose-candidate.P088L017": {
+    "reason": "Historical name of the registered contradiction argument, not a new axiom or theorem.",
+    "covered_by": [
+      "S20.theorem.P088L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S20.prose-candidate.P088L032": {
+    "reason": "Transition from collection of representatives to the compressed counting induction step.",
+    "covered_by": [
+      "S20.prose-candidate.P088L031",
+      "S20.theorem.P088L034"
+    ],
+    "source_review": "image-reviewed"
   }
 }

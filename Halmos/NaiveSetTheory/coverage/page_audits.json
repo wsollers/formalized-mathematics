@@ -1544,5 +1544,151 @@
       "S18.prose-candidate.P081L019",
       "S18.prose-candidate.P081L030"
     ]
+  },
+  "82": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "df96a6e941e9819a1483ff0afaf4f6beea7b522624a8a7599643671437718946",
+    "scope_note": "Finite Omega-successor functions, existence and uniqueness by natural induction, their range formula and individual fiber sets. No unbounded collected sequence is presumed before substitution.",
+    "item_ids": [
+      "S19.prose-candidate.P082L017",
+      "S19.prose-candidate.P082L019",
+      "S19.prose-candidate.P082L023",
+      "S19.definition.P082L014"
+    ],
+    "excluded_ids": [
+      "S19.prose-candidate.P082L004",
+      "S19.prose-candidate.P082L020",
+      "S19.prose-candidate.P082L024"
+    ]
+  },
+  "83": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "20dee009aaab45f9f2a13c1dfaca3206539cf9380f156abf648413098b8b71a1",
+    "scope_note": "Set-valued substitution sentence scheme and uniqueness, ordinal definition, natural/Omega examples and successor closure. Earlier-theory insufficiency is retained as unresolved metatheory.",
+    "item_ids": [
+      "S19.axiom.P083L014",
+      "S19.prose-candidate.P083L020",
+      "S19.prose-candidate.P083L030",
+      "S19.prose-candidate.P083L033",
+      "S19.prose-candidate.P083L040",
+      "S19.metatheorem.P083L009",
+      "S19.theorem.P083L026",
+      "S19.theorem.P083L026O02",
+      "S19.theorem.P083L035"
+    ],
+    "excluded_ids": [
+      "S19.prose-candidate.P083L010",
+      "S19.prose-candidate.P083L011",
+      "S19.prose-candidate.P083L015",
+      "S19.prose-candidate.P083L018",
+      "S19.prose-candidate.P083L019",
+      "S19.prose-candidate.P083L028",
+      "S19.prose-candidate.P083L029",
+      "S19.prose-candidate.P083L036",
+      "S19.prose-candidate.P083L037"
+    ]
+  },
+  "84": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "beb7cff9c727164a30e12b1884200cd7d0a021582025418d07a40baf2711b9a8",
+    "scope_note": "Collected successor sequence, preliminary omega*2 construction and exercise, uniqueness and intrinsic membership of ordinal order, and arithmetic preview with forward dependencies.",
+    "item_ids": [
+      "S19.prose-candidate.P084L014",
+      "S19.prose-candidate.P084L031",
+      "S19.prose-candidate.P084L040",
+      "S19.theorem.P084L009",
+      "S19.theorem.P084L010",
+      "S19.notation.P084L014O02",
+      "S19.exercise.P084L016",
+      "S19.theorem.P084L021",
+      "S19.theorem.P084L024",
+      "S19.theorem.P084L027",
+      "S19.theorem.P084L033",
+      "S19.notation.P084L036"
+    ],
+    "excluded_ids": [
+      "S19.prose-candidate.P084L008",
+      "S19.prose-candidate.P084L017",
+      "S19.prose-candidate.P084L018",
+      "S19.prose-candidate.P084L029",
+      "S19.prose-candidate.P084L041"
+    ]
+  },
+  "85": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "710d15670038f3821ba58aedfec3326d036cb1727d93177a5617b39164566f2a",
+    "scope_note": "Image-reviewed ordinal-name preview, including omega powers, finite-height exponent towers, epsilon_0 and expressions beyond it. Exponent placement is preserved; arithmetic identification remains a forward-scope issue.",
+    "item_ids": [
+      "S19.notation.P085L009",
+      "S19.definition.P085L012",
+      "S19.notation.P085L013"
+    ],
+    "excluded_ids": []
+  },
+  "86": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "f5137892528b80907855143344d0a3c3c627a56834e115fc96119ded35667de8",
+    "scope_note": "Ordinal transitivity, members and strict segments ordinal, pointwise identity of ordinal similarities and equality of similar ordinals.",
+    "item_ids": [
+      "S20.prose-candidate.P086L019",
+      "S20.theorem.P086L007",
+      "S20.theorem.P086L013",
+      "S20.theorem.P086L017",
+      "S20.theorem.P086L021"
+    ],
+    "excluded_ids": [
+      "S20.prose-candidate.P086L004",
+      "S20.prose-candidate.P086L008",
+      "S20.prose-candidate.P086L024",
+      "S20.prose-candidate.P086L030"
+    ]
+  },
+  "87": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "419224a61d5689bbca1335e27d1c26c692d8f9b033820b393e6659b22862db87",
+    "scope_note": "Ordinal membership/inclusion/continuation equivalence with distinctness preserved, trichotomy, sets of ordinals well ordered, finite and transfinite ordinals, source limit convention, and ordinal union.",
+    "item_ids": [
+      "S20.prose-candidate.P087L033",
+      "S20.prose-candidate.P087L037",
+      "S20.prose-candidate.P087L043",
+      "S20.theorem.P087L009",
+      "S20.theorem.P087L012",
+      "S20.definition.P087L017",
+      "S20.theorem.P087L020",
+      "S20.theorem.P087L024",
+      "S20.theorem.P087L025",
+      "S20.theorem.P087L032",
+      "S20.theorem.P087L034",
+      "S20.theorem.P087L035",
+      "S20.theorem.P087L036",
+      "S20.theorem.P087L037O02",
+      "S20.theorem.P087L044"
+    ],
+    "excluded_ids": [
+      "S20.prose-candidate.P087L008",
+      "S20.prose-candidate.P087L027",
+      "S20.prose-candidate.P087L039"
+    ]
+  },
+  "88": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "c97a7d1ff7ee7c9779f8b5d3d282e0d555bfe60f3ec534040ff61b1d1150db38",
+    "scope_note": "Union as ordinal supremum including empty family, Burali-Forti no-set theorem, named counting theorem, singleton-fiber collection and explicit predecessor-range induction obligations.",
+    "item_ids": [
+      "S20.prose-candidate.P088L014",
+      "S20.theorem.P088L024",
+      "S20.prose-candidate.P088L031",
+      "S20.theorem.P088L008",
+      "S20.theorem.P088L011",
+      "S20.definition.P088L029",
+      "S20.theorem.P088L034",
+      "S20.theorem.P088L035",
+      "S20.theorem.P088L036"
+    ],
+    "excluded_ids": [
+      "S20.prose-candidate.P088L007",
+      "S20.prose-candidate.P088L017",
+      "S20.prose-candidate.P088L032"
+    ]
   }
 }

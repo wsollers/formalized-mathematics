@@ -4281,28 +4281,8 @@
       "summary": "Each subset of well ordered X with inherited order is similar either to X or to a strict principal initial segment of X."
     },
     {
-      "id": "S19.prose-candidate.P082L004",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 82,
-        "printed_page": "74",
-        "line_start": 4
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P082L004",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
       "id": "S19.prose-candidate.P082L017",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4314,15 +4294,21 @@
         "line_start": 17
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P082L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.FiniteOmegaSuccessorFunctionExistsUnique",
+      "dependencies": [
+        "S19.definition.P082L014",
+        "S12.theorem.P054L024",
+        "S03.prose-candidate.P017L032",
+        "S04.definition.P021L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every natural n there exists exactly one Omega-successor function with domain n, proved by finite induction and adjoining one pair without assuming a common codomain for all lengths."
     },
     {
       "id": "S19.prose-candidate.P082L019",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4334,35 +4320,20 @@
         "line_start": 19
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P082L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P082L020",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 82,
-        "printed_page": "74",
-        "line_start": 20
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P082L020",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.FiniteOmegaSuccessorRangeFormula",
+      "dependencies": [
+        "S19.prose-candidate.P082L017",
+        "S07.definition.P035L026O02",
+        "S02.prose-candidate.P013L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "S(n,x) says n is natural and x lies in the range of its unique finite Omega-successor function. It is an encoded sentence with the displayed set parameters, not an arbitrary predicate axiom."
     },
     {
       "id": "S19.prose-candidate.P082L023",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4374,71 +4345,15 @@
         "line_start": 23
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P082L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P082L024",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 82,
-        "printed_page": "74",
-        "line_start": 24
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P082L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P083L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 83,
-        "printed_page": "75",
-        "line_start": 10
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P083L011",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 83,
-        "printed_page": "75",
-        "line_start": 11
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.FiniteOmegaSuccessorFiberExists",
+      "dependencies": [
+        "S19.prose-candidate.P082L019",
+        "S07.definition.P035L026O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For each natural n the fiber {x:S(n,x)} exists as the range of its finite Omega-successor function; this alone does not collect all fibers into one set-indexed function."
     },
     {
       "id": "S19.axiom.P083L014",
@@ -4455,74 +4370,20 @@
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.axiom_P083L014",
       "readable_alias": "Halmos.NaiveSetTheory.Section19.Substitution",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P083L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 83,
-        "printed_page": "75",
-        "line_start": 15
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P083L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 83,
-        "printed_page": "75",
-        "line_start": 18
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P083L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 83,
-        "printed_page": "75",
-        "line_start": 19
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "dependencies": [
+        "S02.prose-candidate.P013L010",
+        "S02.prose-candidate.P014L017",
+        "S08.notation.P038L024",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For each encoded sentence S(a,b) with parameters: if for every a in A there is a set B with b in B iff S(a,b), there is a function F with domain A assigning exactly that set B to a. Respect free-variable and parameter side conditions; this is the source set-valued substitution scheme."
     },
     {
       "id": "S19.prose-candidate.P083L020",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4534,55 +4395,20 @@
         "line_start": 20
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L020",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P083L028",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 83,
-        "printed_page": "75",
-        "line_start": 28
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P083L029",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 83,
-        "printed_page": "75",
-        "line_start": 29
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L029",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.SubstitutionFunctionUnique",
+      "dependencies": [
+        "S19.axiom.P083L014",
+        "S01.axiom.P010L035",
+        "S08.notation.P038L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The function collecting the fibers of a fixed sentence over a fixed A is unique, by extension and pointwise uniqueness of its values."
     },
     {
       "id": "S19.prose-candidate.P083L030",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4594,15 +4420,20 @@
         "line_start": 30
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L030",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OrdinalNumber",
+      "dependencies": [
+        "S17.prose-candidate.P074L006",
+        "S14.definition.P064L020",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "An ordinal is a set alpha with a well ordering such that the strict initial segment at each xi in alpha is xi itself. The next-page uniqueness identifies the order intrinsically; do not replace the pure-set carrier by a Lean ordinal type without a bridge."
     },
     {
       "id": "S19.prose-candidate.P083L033",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4614,55 +4445,20 @@
         "line_start": 33
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P083L036",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 83,
-        "printed_page": "75",
-        "line_start": 36
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L036",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P083L037",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 83,
-        "printed_page": "75",
-        "line_start": 37
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L037",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OmegaIsOrdinal",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S19.theorem.P083L026",
+        "S17.theorem.P074L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Omega is an ordinal, with each natural n as its own strict initial segment."
     },
     {
       "id": "S19.prose-candidate.P083L040",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4674,35 +4470,20 @@
         "line_start": 40
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P083L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P084L008",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 84,
-        "printed_page": "76",
-        "line_start": 8
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OrdinalSuccessorIsOrdinal",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S17.exercise.P077L024",
+        "S11.prose-candidate.P051L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For any ordinal alpha, alpha+ is an ordinal under the appended-top order; alpha is not an element of itself, as follows from the strict-segment condition, so the top is new."
     },
     {
       "id": "S19.prose-candidate.P084L014",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4714,75 +4495,21 @@
         "line_start": 14
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P084L017",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 84,
-        "printed_page": "76",
-        "line_start": 17
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P084L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 84,
-        "printed_page": "76",
-        "line_start": 18
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P084L029",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 84,
-        "printed_page": "76",
-        "line_start": 29
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L029",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OmegaTwice",
+      "dependencies": [
+        "S19.theorem.P084L009",
+        "S11.definition.P052L034O02",
+        "S04.definition.P021L039",
+        "S07.definition.P035L026O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Define the preliminary set denoted omega*2 as Omega union the range of the Omega-successor sequence; ordinal-multiplication interpretation is a forward reference."
     },
     {
       "id": "S19.prose-candidate.P084L031",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4794,15 +4521,21 @@
         "line_start": 31
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OrdinalStrictOrderIsMembership",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S19.theorem.P084L027",
+        "S14.prose-candidate.P063L033",
+        "S14.definition.P064L015"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "On an ordinal alpha, xi<eta iff xi belongs to eta; the associated weak order is membership or equality."
     },
     {
       "id": "S19.prose-candidate.P084L040",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4814,75 +4547,20 @@
         "line_start": 40
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S19.prose-candidate.P084L041",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 19,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 84,
-        "printed_page": "76",
-        "line_start": 41
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section19.prose_candidate_P084L041",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S20.prose-candidate.P086L004",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 20,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 86,
-        "printed_page": "78",
-        "line_start": 4
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P086L004",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S20.prose-candidate.P086L008",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 20,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 86,
-        "printed_page": "78",
-        "line_start": 8
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P086L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OmegaSquarePreviewExists",
+      "dependencies": [
+        "S19.axiom.P083L014",
+        "S19.exercise.P084L016",
+        "S19.prose-candidate.P083L040"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The finite omega-block construction can be collected using substitution to form the next ordinal, denoted omega^2 on the next page. Its arithmetic identification is deferred pending section 21 definitions."
     },
     {
       "id": "S20.prose-candidate.P086L019",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4894,95 +4572,20 @@
         "line_start": 19
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P086L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S20.prose-candidate.P086L024",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 20,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 86,
-        "printed_page": "78",
-        "line_start": 24
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P086L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S20.prose-candidate.P086L030",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 20,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 86,
-        "printed_page": "78",
-        "line_start": 30
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P086L030",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S20.prose-candidate.P087L008",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 20,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 87,
-        "printed_page": "79",
-        "line_start": 8
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P087L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S20.prose-candidate.P087L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 20,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 87,
-        "printed_page": "79",
-        "line_start": 27
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P087L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.SimilarOrdinalsEqual",
+      "dependencies": [
+        "S20.theorem.P086L021",
+        "S18.prose-candidate.P079L035",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Similar ordinals are equal; use pointwise identity and surjectivity, not merely equinumerosity."
     },
     {
       "id": "S20.prose-candidate.P087L033",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4994,15 +4597,19 @@
         "line_start": 33
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P087L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.TransfiniteOrdinal",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S13.prose-candidate.P061L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A transfinite ordinal is an ordinal which is not finite."
     },
     {
       "id": "S20.prose-candidate.P087L037",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5014,35 +4621,19 @@
         "line_start": 37
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P087L037",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S20.prose-candidate.P087L039",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 20,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 87,
-        "printed_page": "79",
-        "line_start": 39
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P087L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.LimitOrdinal",
+      "dependencies": [
+        "S20.prose-candidate.P087L033",
+        "S20.theorem.P087L036"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "In this source a limit number is a transfinite ordinal with no immediate predecessor. In particular zero is excluded; do not silently use a convention that counts zero as a limit."
     },
     {
       "id": "S20.prose-candidate.P087L043",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5054,35 +4645,23 @@
         "line_start": 43
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P087L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S20.prose-candidate.P088L007",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 20,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 88,
-        "printed_page": "80",
-        "line_start": 7
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P088L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.UnionOfOrdinalsIsOrdinal",
+      "dependencies": [
+        "S17.theorem.P076L011",
+        "S20.theorem.P087L009",
+        "S19.prose-candidate.P083L030",
+        "S04.theorem.P021L023",
+        "S19.theorem.P083L026O02",
+        "S12.theorem.P054L011"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union of a set of ordinals is an ordinal, by continuation-chain union and inheritance of each predecessor set. Include the empty family, whose union is zero."
     },
     {
       "id": "S20.prose-candidate.P088L014",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5094,31 +4673,17 @@
         "line_start": 14
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P088L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S20.prose-candidate.P088L017",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 20,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 88,
-        "printed_page": "80",
-        "line_start": 17
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P088L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalSuccessorStrictlyGreater",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S19.prose-candidate.P083L040",
+        "S20.definition.P087L017",
+        "S11.theorem.P053L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every ordinal alpha has a strictly larger ordinal alpha+; establish alpha not in alpha from its strict-segment condition without Foundation."
     },
     {
       "id": "S20.theorem.P088L024",
@@ -5135,14 +4700,20 @@
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P088L024",
       "readable_alias": "Halmos.NaiveSetTheory.Section20.Counting",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "dependencies": [
+        "S20.theorem.P088L036",
+        "S20.prose-candidate.P086L019",
+        "S18.theorem.P080L012",
+        "S18.prose-candidate.P080L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every well ordered set is similar to a unique ordinal. Existence uses substitution and transfinite induction; uniqueness uses equality of similar ordinals, not arbitrary bijections."
     },
     {
       "id": "S20.prose-candidate.P088L031",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5154,31 +4725,19 @@
         "line_start": 31
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P088L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S20.prose-candidate.P088L032",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 20,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 88,
-        "printed_page": "80",
-        "line_start": 32
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section20.prose_candidate_P088L032",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalRepresentativesCollectOnSegment",
+      "dependencies": [
+        "S20.definition.P088L029",
+        "S20.prose-candidate.P086L019",
+        "S19.axiom.P083L014",
+        "S03.definition.P018L013",
+        "S07.definition.P035L026O02",
+        "S04.prose-candidate.P020L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If every predecessor x of a has an ordinal representative for s(x), uniqueness makes each S-fiber a singleton. Substitution collects these singletons, and union of the range yields the set of representatives; distinguish that set from the set of singleton fibers."
     },
     {
       "id": "S21.prose-candidate.P089L004",
@@ -18344,6 +17903,1000 @@
       "source_review": "image-reviewed",
       "lean_file": null,
       "summary": "A similarity of well orders sends the supremum, when it exists, of every subset E of X to the supremum of its image in Y. Include E empty; the isomorphism also gives the reverse existence implication."
+    },
+    {
+      "id": "S19.definition.P082L014",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 82,
+        "printed_page": "74",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.definition_P082L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.FiniteOmegaSuccessorFunction",
+      "dependencies": [
+        "S11.definition.P052L034O02",
+        "S11.prose-candidate.P051L042",
+        "S11.prose-candidate.P052L041",
+        "S08.notation.P038L024",
+        "S13.definition.P060L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "An Omega-successor function of length natural n has domain n, value Omega at zero when n is nonzero, and f(m+)=(f(m))+ whenever m+<n. For n=0 it is the empty function."
+    },
+    {
+      "id": "S19.metatheorem.P083L009",
+      "kind": "metatheorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.metatheorem_P083L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.EarlierAxiomsInsufficiencyClaim",
+      "dependencies": [
+        "S19.prose-candidate.P082L023"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Source asserts that the earlier set-construction axioms do not prove existence of the relation collecting all finite Omega-successor fibers. Retain as a metatheoretic claim requiring an explicit earlier theory and a relative-consistency/model formulation, not as a new object-level assumption."
+    },
+    {
+      "id": "S19.theorem.P083L026",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.theorem_P083L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.NaturalInitialSegmentIsItself",
+      "dependencies": [
+        "S17.theorem.P074L012",
+        "S17.theorem.P074L014",
+        "S13.theorem.P060L009",
+        "S12.theorem.P055L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For naturals n and m in n, the strict initial segment of m inside n is exactly m. In Omega the strict initial segment of n is n."
+    },
+    {
+      "id": "S19.theorem.P083L026O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.theorem_P083L026O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.EveryNaturalIsOrdinal",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S19.theorem.P083L026",
+        "S17.theorem.P074L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Each natural number is an ordinal under its usual order."
+    },
+    {
+      "id": "S19.theorem.P083L035",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 35
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.theorem_P083L035",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OmegaSuccessorIsOrdinal",
+      "dependencies": [
+        "S19.prose-candidate.P083L033",
+        "S17.theorem.P075L021",
+        "S19.prose-candidate.P083L030",
+        "S11.prose-candidate.P051L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Omega+ is an ordinal under the order with Omega as new top."
+    },
+    {
+      "id": "S19.theorem.P084L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.theorem_P084L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OmegaSuccessorSequence",
+      "dependencies": [
+        "S19.axiom.P083L014",
+        "S19.prose-candidate.P082L017",
+        "S11.definition.P052L034O02",
+        "S11.prose-candidate.P051L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Substitution collects a unique function F on Omega with F(0)=Omega and F(n+)=(F(n))+. Unlike the earlier fibers, these values are individual successive ordinals."
+    },
+    {
+      "id": "S19.theorem.P084L010",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.theorem_P084L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.IteratedOmegaSuccessorsFormSet",
+      "dependencies": [
+        "S19.theorem.P084L009",
+        "S19.prose-candidate.P082L019",
+        "S07.definition.P035L026O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The range T of the Omega-successor sequence is exactly the sets reached by finitely many successors starting at Omega, equivalently x satisfying S(n,x) for some natural n."
+    },
+    {
+      "id": "S19.notation.P084L014O02",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.notation_P084L014O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OmegaPlusNaturalNotation",
+      "dependencies": [
+        "S19.theorem.P084L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Write omega+n for the nth value of the successor sequence. This anticipates ordinal addition, not commutative natural addition."
+    },
+    {
+      "id": "S19.exercise.P084L016",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.exercise_P084L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OmegaTwiceIsOrdinal",
+      "dependencies": [
+        "S19.prose-candidate.P084L014",
+        "S19.notation.P084L014O02",
+        "S19.prose-candidate.P083L030",
+        "S19.prose-candidate.P083L033",
+        "S19.prose-candidate.P083L040"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Supply the order on OmegaTwice and prove it is ordinal: natural members first in magnitude order, then the omega+n members ordered by n."
+    },
+    {
+      "id": "S19.theorem.P084L021",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 21
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.theorem_P084L021",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OrderDeterminedByStrictSegments",
+      "dependencies": [
+        "S14.definition.P062L014",
+        "S14.definition.P064L020",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Two partial orders on the same X with equal strict predecessor sets at every x are equal; reflexive diagonals then agree automatically."
+    },
+    {
+      "id": "S19.theorem.P084L024",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 24
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.theorem_P084L024",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OrderDeterminedByWeakSegments",
+      "dependencies": [
+        "S14.definition.P062L014",
+        "S14.definition.P064L022",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Two partial orders on the same X with equal weak predecessor sets at every x are equal."
+    },
+    {
+      "id": "S19.theorem.P084L027",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 27
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.theorem_P084L027",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.OrdinalOrderUnique",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S19.theorem.P084L021"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "At most one well ordering of a given set makes that set an ordinal, because each strict segment is prescribed by the corresponding element."
+    },
+    {
+      "id": "S19.theorem.P084L033",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 33
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.theorem_P084L033",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.IntrinsicOrdinalCriterion",
+      "dependencies": [
+        "S19.prose-candidate.P084L031",
+        "S19.prose-candidate.P083L030",
+        "S14.definition.P064L015"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A set alpha is ordinal iff membership restricted to alpha is a strict well order and for each xi in alpha the membership predecessors within alpha equal xi. Equivalently use its weak closure as the well order; no separate arbitrary order is chosen."
+    },
+    {
+      "id": "S19.notation.P084L036",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 36
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.notation_P084L036",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.SmallOrdinalArithmeticPreview",
+      "dependencies": [
+        "S19.prose-candidate.P084L014",
+        "S19.notation.P084L014O02",
+        "S19.prose-candidate.P083L040",
+        "S19.axiom.P083L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The source previews omega*n and omega*n+k for positive finite n and finite k, then omega^2 as the next supremum. This borrows ordinal arithmetic not yet defined; bind those definitions during section 21 review."
+    },
+    {
+      "id": "S19.notation.P085L009",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 85,
+        "printed_page": "77",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.notation_P085L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.HigherOrdinalArithmeticPreview",
+      "dependencies": [
+        "S19.notation.P084L036",
+        "S19.prose-candidate.P084L040"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Image-checked continuation of the notation list includes omega^2+k, omega^2+omega*n, omega^2*n, finite powers omega^n, omega^omega, iterated omega-exponent towers, and epsilon_0. This is a preview, not an enumerated list of independent axioms."
+    },
+    {
+      "id": "S19.definition.P085L012",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 85,
+        "printed_page": "77",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.definition_P085L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.EpsilonZeroPreview",
+      "dependencies": [
+        "S19.notation.P085L009",
+        "S19.axiom.P083L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The symbol epsilon_0 names the next ordinal after all finite-height omega-exponent towers, that is their supremum once ordinal exponentiation and the tower sequence are defined. Preserve this as a forward definition, not an established fixed-point theorem here."
+    },
+    {
+      "id": "S19.notation.P085L013",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 19,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 85,
+        "printed_page": "77",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section19.notation_P085L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section19.BeyondEpsilonZeroPreview",
+      "dependencies": [
+        "S19.definition.P085L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The final list continues with epsilon_0 plus finite and omega terms, epsilon_0*2, epsilon_0*omega, epsilon_0*omega^omega, and epsilon_0 raised to epsilon_0; these are future ordinal operations, not natural arithmetic."
+    },
+    {
+      "id": "S20.theorem.P086L007",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 86,
+        "printed_page": "78",
+        "line_start": 7
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P086L007",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalIsTransitive",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S12.prose-candidate.P055L014",
+        "S14.definition.P064L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every element of an ordinal alpha is a subset of alpha; thus every ordinal is a transitive set."
+    },
+    {
+      "id": "S20.theorem.P086L013",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 86,
+        "printed_page": "78",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P086L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.MemberOfOrdinalIsOrdinal",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S20.theorem.P086L007",
+        "S17.prose-candidate.P074L006",
+        "S14.definition.P064L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every member xi of ordinal alpha is an ordinal under the inherited order; its own members have the same predecessor sets in xi and in alpha."
+    },
+    {
+      "id": "S20.theorem.P086L017",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 86,
+        "printed_page": "78",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P086L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalInitialSegmentIsOrdinal",
+      "dependencies": [
+        "S20.theorem.P086L013",
+        "S19.prose-candidate.P083L030"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every strict principal initial segment of an ordinal is an ordinal, since it equals the corresponding element."
+    },
+    {
+      "id": "S20.theorem.P086L021",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 86,
+        "printed_page": "78",
+        "line_start": 21
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P086L021",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalSimilarityIsPointwiseIdentity",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S20.theorem.P086L013",
+        "S18.prose-candidate.P079L041",
+        "S17.theorem.P074L029",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Any similarity f from ordinal alpha onto ordinal beta satisfies f(xi)=xi for every xi in alpha, by transfinite induction on predecessor sets."
+    },
+    {
+      "id": "S20.theorem.P087L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalMembershipIffContinuation",
+      "dependencies": [
+        "S20.theorem.P086L013",
+        "S20.prose-candidate.P086L019",
+        "S18.theorem.P081L014",
+        "S17.definition.P075L033",
+        "S19.prose-candidate.P083L030"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals beta,alpha, beta belongs to alpha iff alpha is a continuation of beta."
+    },
+    {
+      "id": "S20.theorem.P087L012",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalMembershipIffProperInclusion",
+      "dependencies": [
+        "S20.theorem.P087L009",
+        "S20.theorem.P086L007",
+        "S18.theorem.P081L014",
+        "S20.prose-candidate.P086L019",
+        "S01.definition.P011L024O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals beta,alpha, beta belongs to alpha iff beta is a proper subset of alpha. The source's inclusion notation is under an explicit distinctness hypothesis."
+    },
+    {
+      "id": "S20.definition.P087L017",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.definition_P087L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalLess",
+      "dependencies": [
+        "S20.theorem.P087L012",
+        "S20.theorem.P087L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals beta,alpha, write beta<alpha for beta in alpha, equivalently proper inclusion or continuation."
+    },
+    {
+      "id": "S20.theorem.P087L020",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalTrichotomy",
+      "dependencies": [
+        "S20.definition.P087L017",
+        "S18.theorem.P081L014",
+        "S20.prose-candidate.P086L019",
+        "S19.prose-candidate.P084L031"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For two ordinals exactly one of equality, beta<alpha, alpha<beta holds, by well-order comparison and irreflexivity of the intrinsic order."
+    },
+    {
+      "id": "S20.theorem.P087L024",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 24
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L024",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.SetOfOrdinalsTotallyOrdered",
+      "dependencies": [
+        "S20.theorem.P087L020",
+        "S20.definition.P087L017",
+        "S14.prose-candidate.P062L021",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every set E consisting of ordinals is totally ordered by membership-or-equality. This is a relation on E, not a set of all ordinals."
+    },
+    {
+      "id": "S20.theorem.P087L025",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.SetOfOrdinalsWellOrdered",
+      "dependencies": [
+        "S20.theorem.P087L024",
+        "S19.prose-candidate.P083L030",
+        "S17.prose-candidate.P074L006",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every set of ordinals is well ordered by membership-or-equality: choose alpha in a nonempty subset and, if needed, the least element of its intersection with alpha."
+    },
+    {
+      "id": "S20.theorem.P087L032",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 32
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L032",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.FiniteOrdinalsAreNaturals",
+      "dependencies": [
+        "S19.theorem.P083L026O02",
+        "S13.prose-candidate.P061L010",
+        "S20.theorem.P087L020",
+        "S19.prose-candidate.P083L033",
+        "S13.prose-candidate.P061L024",
+        "S13.exercise.P061L011"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "An ordinal is finite iff it is a natural number. A non-natural ordinal includes Omega by ordinal comparison and so cannot be finite."
+    },
+    {
+      "id": "S20.theorem.P087L034",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OmegaLeastTransfiniteOrdinal",
+      "dependencies": [
+        "S20.prose-candidate.P087L033",
+        "S20.theorem.P087L032",
+        "S20.theorem.P087L020",
+        "S19.prose-candidate.P083L033",
+        "S13.exercise.P061L011"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Omega is the least transfinite ordinal."
+    },
+    {
+      "id": "S20.theorem.P087L035",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 35
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L035",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.NonzeroFiniteOrdinalHasImmediatePredecessor",
+      "dependencies": [
+        "S20.theorem.P087L032",
+        "S12.prose-candidate.P057L024",
+        "S20.definition.P087L017",
+        "S14.definition.P064L030"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every nonzero finite ordinal has an immediate predecessor in ordinal order, namely its natural predecessor."
+    },
+    {
+      "id": "S20.theorem.P087L036",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 36
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L036",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalImmediatePredecessorIsSuccessor",
+      "dependencies": [
+        "S20.definition.P087L017",
+        "S19.prose-candidate.P083L040",
+        "S20.theorem.P087L012",
+        "S11.prose-candidate.P051L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If ordinal beta is an immediate predecessor of ordinal alpha, then alpha=beta+; conversely beta+ has beta as immediate predecessor. Quantify only over ordinal intermediates."
+    },
+    {
+      "id": "S20.theorem.P087L037O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 37
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L037O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.TransfiniteOrdinalMayLackPredecessor",
+      "dependencies": [
+        "S20.theorem.P087L034",
+        "S12.theorem.P054L018",
+        "S20.definition.P087L017",
+        "S20.theorem.P087L036"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Omega is a transfinite ordinal with no immediate predecessor, so successor ordinals do not exhaust the transfinite ordinals."
+    },
+    {
+      "id": "S20.theorem.P087L044",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 44
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P087L044",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalUnionUpperBound",
+      "dependencies": [
+        "S20.prose-candidate.P087L043",
+        "S20.theorem.P087L012",
+        "S04.prose-candidate.P020L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every ordinal in a set C of ordinals is included in union(C), so union(C) is an ordinal upper bound of C."
+    },
+    {
+      "id": "S20.theorem.P088L008",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 88,
+        "printed_page": "80",
+        "line_start": 8
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P088L008",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalUnionIsSupremum",
+      "dependencies": [
+        "S20.theorem.P087L044",
+        "S20.theorem.P087L012",
+        "S04.prose-candidate.P020L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Union(C) is the least ordinal upper bound of a set C of ordinals. The empty set has supremum zero. This is an object-level universal statement about ordinal bounds, not a poset whose carrier is all ordinals."
+    },
+    {
+      "id": "S20.theorem.P088L011",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 88,
+        "printed_page": "80",
+        "line_start": 11
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P088L011",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.NoSetOfAllOrdinals",
+      "dependencies": [
+        "S20.theorem.P088L008",
+        "S20.prose-candidate.P088L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "No set has exactly all ordinals as its members: its union would be an ordinal upper bound of every ordinal, contradicted by its successor. This is the Burali-Forti argument, not a contradiction in the adopted axioms."
+    },
+    {
+      "id": "S20.definition.P088L029",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 88,
+        "printed_page": "80",
+        "line_start": 29
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.definition_P088L029",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.OrdinalRepresentativeFormula",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S18.prose-candidate.P079L041",
+        "S14.definition.P064L020",
+        "S02.prose-candidate.P013L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For fixed well ordered X, S(x,alpha) says alpha is ordinal and the strict initial segment s(x) of X is similar to alpha; this is a first-order sentence with X and its order as parameters."
+    },
+    {
+      "id": "S20.theorem.P088L034",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 88,
+        "printed_page": "80",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P088L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.CountingPredecessorRangeIsOrdinal",
+      "dependencies": [
+        "S20.prose-candidate.P088L031",
+        "S20.theorem.P086L013",
+        "S20.prose-candidate.P086L019",
+        "S20.theorem.P087L009",
+        "S20.theorem.P087L025",
+        "S19.prose-candidate.P083L030",
+        "S18.prose-candidate.P079L041"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Under the preceding hypothesis, send x in s(a) to the unique ordinal representing s(x). The image is transitive and consists of ordinals, hence is ordinal; the map preserves and reflects order and is onto its image. This supplies the source's compressed successor/limit step, including empty s(a)."
+    },
+    {
+      "id": "S20.theorem.P088L035",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 88,
+        "printed_page": "80",
+        "line_start": 35
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P088L035",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.EveryInitialSegmentHasOrdinalRepresentative",
+      "dependencies": [
+        "S20.theorem.P088L034",
+        "S17.theorem.P074L029"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every strict initial segment of a well ordered set is similar to an ordinal, by transfinite induction using the predecessor-range construction."
+    },
+    {
+      "id": "S20.theorem.P088L036",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 20,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 88,
+        "printed_page": "80",
+        "line_start": 36
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section20.theorem_P088L036",
+      "readable_alias": "Halmos.NaiveSetTheory.Section20.WellOrderHasOrdinalRepresentative",
+      "dependencies": [
+        "S20.theorem.P088L035",
+        "S19.axiom.P083L014",
+        "S20.theorem.P088L034",
+        "S18.prose-candidate.P079L041"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Substitution collects the unique representatives of all strict initial segments of X; their range is an ordinal and the representative assignment is a similarity from X onto that ordinal. Includes empty X."
     }
   ],
   "supporting_declarations": [],
@@ -22627,6 +23180,390 @@
         "S18.definition.P081L029"
       ],
       "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P082L004",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 82,
+        "printed_page": "74",
+        "line_start": 4
+      },
+      "reason": "Recall of successor and least successor set from section 11.",
+      "covered_by": [
+        "S11.prose-candidate.P051L042",
+        "S11.definition.P052L034O02"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P082L020",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 82,
+        "printed_page": "74",
+        "line_start": 20
+      },
+      "reason": "Continuation of the fiber sentence and statement of the target set, registered with its later existence construction.",
+      "covered_by": [
+        "S19.prose-candidate.P082L019",
+        "S19.theorem.P084L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P082L024",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 82,
+        "printed_page": "74",
+        "line_start": 24
+      },
+      "reason": "Continuation of the pointwise fiber-existence claim.",
+      "covered_by": [
+        "S19.prose-candidate.P082L023"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P083L010",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 10
+      },
+      "reason": "Continuation of the earlier-theory non-derivability claim. The displayed pair relation records fiber membership, not the graph of the fiber-valued function.",
+      "covered_by": [
+        "S19.metatheorem.P083L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P083L011",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 11
+      },
+      "reason": "Continuation of the earlier-theory non-derivability claim. The displayed pair relation records fiber membership, not the graph of the fiber-valued function.",
+      "covered_by": [
+        "S19.metatheorem.P083L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P083L015",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 15
+      },
+      "reason": "Continuation and explanation of the set-valued sentence scheme; uniqueness registered separately.",
+      "covered_by": [
+        "S19.axiom.P083L014",
+        "S19.prose-candidate.P083L020"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P083L018",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 18
+      },
+      "reason": "Continuation and explanation of the set-valued sentence scheme; uniqueness registered separately.",
+      "covered_by": [
+        "S19.axiom.P083L014",
+        "S19.prose-candidate.P083L020"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P083L019",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 19
+      },
+      "reason": "Continuation and explanation of the set-valued sentence scheme; uniqueness registered separately.",
+      "covered_by": [
+        "S19.axiom.P083L014",
+        "S19.prose-candidate.P083L020"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P083L028",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 28
+      },
+      "reason": "Expanded membership interpretation of natural predecessor sets.",
+      "covered_by": [
+        "S19.theorem.P083L026"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P083L029",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 29
+      },
+      "reason": "Introduction and attribution of the ordinal definition.",
+      "covered_by": [
+        "S19.prose-candidate.P083L030"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P083L036",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 36
+      },
+      "reason": "Case analysis verifying the Omega-successor example.",
+      "covered_by": [
+        "S19.theorem.P083L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P083L037",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 83,
+        "printed_page": "75",
+        "line_start": 37
+      },
+      "reason": "Case analysis verifying the Omega-successor example.",
+      "covered_by": [
+        "S19.theorem.P083L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P084L008",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 8
+      },
+      "reason": "Introduction of the sequence-existence theorem completed at line 9.",
+      "covered_by": [
+        "S19.theorem.P084L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P084L017",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 17
+      },
+      "reason": "The order construction and verification are both included in the exercise entry.",
+      "covered_by": [
+        "S19.exercise.P084L016"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P084L018",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 18
+      },
+      "reason": "The order construction and verification are both included in the exercise entry.",
+      "covered_by": [
+        "S19.exercise.P084L016"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P084L029",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 29
+      },
+      "reason": "Explanation that the prescribed predecessor sets determine membership as strict order.",
+      "covered_by": [
+        "S19.prose-candidate.P084L031"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S19.prose-candidate.P084L041",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 84,
+        "printed_page": "76",
+        "line_start": 41
+      },
+      "reason": "Continuation of the ordinal-arithmetic preview claim, naming omega^2 on the next page.",
+      "covered_by": [
+        "S19.prose-candidate.P084L040"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S20.prose-candidate.P086L004",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 86,
+        "printed_page": "78",
+        "line_start": 4
+      },
+      "reason": "Recall of ordinal definition before its properties.",
+      "covered_by": [
+        "S19.prose-candidate.P083L030"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S20.prose-candidate.P086L008",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 86,
+        "printed_page": "78",
+        "line_start": 8
+      },
+      "reason": "Beginning of the transitivity proof.",
+      "covered_by": [
+        "S20.theorem.P086L007"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S20.prose-candidate.P086L024",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 86,
+        "printed_page": "78",
+        "line_start": 24
+      },
+      "reason": "Proof step concerning the image of the predecessor segment under a similarity.",
+      "covered_by": [
+        "S20.theorem.P086L021"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S20.prose-candidate.P086L030",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 86,
+        "printed_page": "78",
+        "line_start": 30
+      },
+      "reason": "Conclusion of the pointwise-identity proof.",
+      "covered_by": [
+        "S20.prose-candidate.P086L019"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S20.prose-candidate.P087L008",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 8
+      },
+      "reason": "Comparison proof step converting similarity to ordinal equality.",
+      "covered_by": [
+        "S20.theorem.P087L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S20.prose-candidate.P087L027",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 27
+      },
+      "reason": "Nonempty-intersection case of the least-element proof.",
+      "covered_by": [
+        "S20.theorem.P087L025"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S20.prose-candidate.P087L039",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 87,
+        "printed_page": "79",
+        "line_start": 39
+      },
+      "reason": "Continuation-chain justification in the ordinal union proof.",
+      "covered_by": [
+        "S20.prose-candidate.P087L043"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S20.prose-candidate.P088L007",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 88,
+        "printed_page": "80",
+        "line_start": 7
+      },
+      "reason": "Proof of the least upper bound property completed in the following lines.",
+      "covered_by": [
+        "S20.theorem.P088L008"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S20.prose-candidate.P088L017",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 88,
+        "printed_page": "80",
+        "line_start": 17
+      },
+      "reason": "Historical name of the registered contradiction argument, not a new axiom or theorem.",
+      "covered_by": [
+        "S20.theorem.P088L011"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S20.prose-candidate.P088L032",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 88,
+        "printed_page": "80",
+        "line_start": 32
+      },
+      "reason": "Transition from collection of representatives to the compressed counting induction step.",
+      "covered_by": [
+        "S20.prose-candidate.P088L031",
+        "S20.theorem.P088L034"
+      ],
+      "source_review": "image-reviewed"
     }
   ],
   "page_audits": {
@@ -24175,6 +25112,152 @@
         "S18.prose-candidate.P081L019",
         "S18.prose-candidate.P081L030"
       ]
+    },
+    "82": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "df96a6e941e9819a1483ff0afaf4f6beea7b522624a8a7599643671437718946",
+      "scope_note": "Finite Omega-successor functions, existence and uniqueness by natural induction, their range formula and individual fiber sets. No unbounded collected sequence is presumed before substitution.",
+      "item_ids": [
+        "S19.prose-candidate.P082L017",
+        "S19.prose-candidate.P082L019",
+        "S19.prose-candidate.P082L023",
+        "S19.definition.P082L014"
+      ],
+      "excluded_ids": [
+        "S19.prose-candidate.P082L004",
+        "S19.prose-candidate.P082L020",
+        "S19.prose-candidate.P082L024"
+      ]
+    },
+    "83": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "20dee009aaab45f9f2a13c1dfaca3206539cf9380f156abf648413098b8b71a1",
+      "scope_note": "Set-valued substitution sentence scheme and uniqueness, ordinal definition, natural/Omega examples and successor closure. Earlier-theory insufficiency is retained as unresolved metatheory.",
+      "item_ids": [
+        "S19.axiom.P083L014",
+        "S19.prose-candidate.P083L020",
+        "S19.prose-candidate.P083L030",
+        "S19.prose-candidate.P083L033",
+        "S19.prose-candidate.P083L040",
+        "S19.metatheorem.P083L009",
+        "S19.theorem.P083L026",
+        "S19.theorem.P083L026O02",
+        "S19.theorem.P083L035"
+      ],
+      "excluded_ids": [
+        "S19.prose-candidate.P083L010",
+        "S19.prose-candidate.P083L011",
+        "S19.prose-candidate.P083L015",
+        "S19.prose-candidate.P083L018",
+        "S19.prose-candidate.P083L019",
+        "S19.prose-candidate.P083L028",
+        "S19.prose-candidate.P083L029",
+        "S19.prose-candidate.P083L036",
+        "S19.prose-candidate.P083L037"
+      ]
+    },
+    "84": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "beb7cff9c727164a30e12b1884200cd7d0a021582025418d07a40baf2711b9a8",
+      "scope_note": "Collected successor sequence, preliminary omega*2 construction and exercise, uniqueness and intrinsic membership of ordinal order, and arithmetic preview with forward dependencies.",
+      "item_ids": [
+        "S19.prose-candidate.P084L014",
+        "S19.prose-candidate.P084L031",
+        "S19.prose-candidate.P084L040",
+        "S19.theorem.P084L009",
+        "S19.theorem.P084L010",
+        "S19.notation.P084L014O02",
+        "S19.exercise.P084L016",
+        "S19.theorem.P084L021",
+        "S19.theorem.P084L024",
+        "S19.theorem.P084L027",
+        "S19.theorem.P084L033",
+        "S19.notation.P084L036"
+      ],
+      "excluded_ids": [
+        "S19.prose-candidate.P084L008",
+        "S19.prose-candidate.P084L017",
+        "S19.prose-candidate.P084L018",
+        "S19.prose-candidate.P084L029",
+        "S19.prose-candidate.P084L041"
+      ]
+    },
+    "85": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "710d15670038f3821ba58aedfec3326d036cb1727d93177a5617b39164566f2a",
+      "scope_note": "Image-reviewed ordinal-name preview, including omega powers, finite-height exponent towers, epsilon_0 and expressions beyond it. Exponent placement is preserved; arithmetic identification remains a forward-scope issue.",
+      "item_ids": [
+        "S19.notation.P085L009",
+        "S19.definition.P085L012",
+        "S19.notation.P085L013"
+      ],
+      "excluded_ids": []
+    },
+    "86": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "f5137892528b80907855143344d0a3c3c627a56834e115fc96119ded35667de8",
+      "scope_note": "Ordinal transitivity, members and strict segments ordinal, pointwise identity of ordinal similarities and equality of similar ordinals.",
+      "item_ids": [
+        "S20.prose-candidate.P086L019",
+        "S20.theorem.P086L007",
+        "S20.theorem.P086L013",
+        "S20.theorem.P086L017",
+        "S20.theorem.P086L021"
+      ],
+      "excluded_ids": [
+        "S20.prose-candidate.P086L004",
+        "S20.prose-candidate.P086L008",
+        "S20.prose-candidate.P086L024",
+        "S20.prose-candidate.P086L030"
+      ]
+    },
+    "87": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "419224a61d5689bbca1335e27d1c26c692d8f9b033820b393e6659b22862db87",
+      "scope_note": "Ordinal membership/inclusion/continuation equivalence with distinctness preserved, trichotomy, sets of ordinals well ordered, finite and transfinite ordinals, source limit convention, and ordinal union.",
+      "item_ids": [
+        "S20.prose-candidate.P087L033",
+        "S20.prose-candidate.P087L037",
+        "S20.prose-candidate.P087L043",
+        "S20.theorem.P087L009",
+        "S20.theorem.P087L012",
+        "S20.definition.P087L017",
+        "S20.theorem.P087L020",
+        "S20.theorem.P087L024",
+        "S20.theorem.P087L025",
+        "S20.theorem.P087L032",
+        "S20.theorem.P087L034",
+        "S20.theorem.P087L035",
+        "S20.theorem.P087L036",
+        "S20.theorem.P087L037O02",
+        "S20.theorem.P087L044"
+      ],
+      "excluded_ids": [
+        "S20.prose-candidate.P087L008",
+        "S20.prose-candidate.P087L027",
+        "S20.prose-candidate.P087L039"
+      ]
+    },
+    "88": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "c97a7d1ff7ee7c9779f8b5d3d282e0d555bfe60f3ec534040ff61b1d1150db38",
+      "scope_note": "Union as ordinal supremum including empty family, Burali-Forti no-set theorem, named counting theorem, singleton-fiber collection and explicit predecessor-range induction obligations.",
+      "item_ids": [
+        "S20.prose-candidate.P088L014",
+        "S20.theorem.P088L024",
+        "S20.prose-candidate.P088L031",
+        "S20.theorem.P088L008",
+        "S20.theorem.P088L011",
+        "S20.definition.P088L029",
+        "S20.theorem.P088L034",
+        "S20.theorem.P088L035",
+        "S20.theorem.P088L036"
+      ],
+      "excluded_ids": [
+        "S20.prose-candidate.P088L007",
+        "S20.prose-candidate.P088L017",
+        "S20.prose-candidate.P088L032"
+      ]
     }
   },
   "pages": [
@@ -24832,7 +25915,7 @@
       "librarian_printed_page": "74",
       "librarian_text_sha256": "df96a6e941e9819a1483ff0afaf4f6beea7b522624a8a7599643671437718946",
       "line_count": 26,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 83,
@@ -24840,7 +25923,7 @@
       "librarian_printed_page": "75",
       "librarian_text_sha256": "20dee009aaab45f9f2a13c1dfaca3206539cf9380f156abf648413098b8b71a1",
       "line_count": 45,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 84,
@@ -24848,7 +25931,7 @@
       "librarian_printed_page": "76",
       "librarian_text_sha256": "beb7cff9c727164a30e12b1884200cd7d0a021582025418d07a40baf2711b9a8",
       "line_count": 42,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 85,
@@ -24856,7 +25939,7 @@
       "librarian_printed_page": "77",
       "librarian_text_sha256": "710d15670038f3821ba58aedfec3326d036cb1727d93177a5617b39164566f2a",
       "line_count": 16,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 86,
@@ -24864,7 +25947,7 @@
       "librarian_printed_page": "78",
       "librarian_text_sha256": "f5137892528b80907855143344d0a3c3c627a56834e115fc96119ded35667de8",
       "line_count": 41,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 87,
@@ -24872,7 +25955,7 @@
       "librarian_printed_page": "79",
       "librarian_text_sha256": "419224a61d5689bbca1335e27d1c26c692d8f9b033820b393e6659b22862db87",
       "line_count": 45,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 88,
@@ -24880,7 +25963,7 @@
       "librarian_printed_page": "80",
       "librarian_text_sha256": "c97a7d1ff7ee7c9779f8b5d3d282e0d555bfe60f3ec534040ff61b1d1150db38",
       "line_count": 39,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 89,

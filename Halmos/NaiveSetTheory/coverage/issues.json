@@ -446,5 +446,85 @@
     },
     "issue": "The exercise asks whether well-ordered strict predecessor sets characterize well ordering for partial orders.",
     "resolution": "Totality is essential. A two-element antichain has empty, well-ordered strict segments, but the pair itself has no least element. Record this negative answer and retain the valid forward implication."
+  },
+  {
+    "id": "substitution-fibers-versus-membership-relation",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 83,
+      "printed_page": "75",
+      "line_start": 11
+    },
+    "issue": "The motivating pair relation uses x in F(n), whereas the substitution axiom constructs a function taking n to the entire fiber F(n). The later iteration sequence reuses F for a third object.",
+    "resolution": "Keep distinct entries for the defining fiber sentence, its finite fibers, the set-valued substitution function, and the individual-ordinal iteration sequence. The set of pairs (n,x) with x in a fiber is generally not a function. No correction of its membership sign to equality is made."
+  },
+  {
+    "id": "ordinal-order-intrinsic-encoding",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 84,
+      "printed_page": "76",
+      "line_start": 31
+    },
+    "issue": "An ordinal is initially described as a well ordered set, then treated as a pure set whose intrinsic order is membership.",
+    "resolution": "Register uniqueness of the ordinal order and the explicit intrinsic criterion. On ordinal carriers strict order is membership, weak order is membership or equality. Prove the representation bridge; do not import typed ordinal or Foundation assumptions silently."
+  },
+  {
+    "id": "source-limit-ordinal-convention",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 87,
+      "printed_page": "79",
+      "line_start": 37
+    },
+    "issue": "Limit numbers are introduced among transfinite ordinals without immediate predecessors, unlike conventions that include zero.",
+    "resolution": "The registered definition requires transfinite ordinal and no immediate predecessor. Omega supplies the first example. Zero is not a limit under this source convention."
+  },
+  {
+    "id": "ordinal-supremum-no-universal-carrier",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 88,
+      "printed_page": "80",
+      "line_start": 8
+    },
+    "issue": "Every set of ordinals has a supremum, but there is no set of all ordinals on which to install an ambient poset.",
+    "resolution": "State the supremum property through quantification over ordinal upper bounds. The witness is union(C), including zero for empty C. The Burali-Forti argument disproves a set of all ordinals without treating the ordinal predicate as such a set."
+  },
+  {
+    "id": "counting-singleton-fibers-and-induction",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 88,
+      "printed_page": "80",
+      "line_start": 31
+    },
+    "issue": "Substitution as stated collects singleton fibers, and the counting proof abbreviates the transition from those fibers to an ordinal representative.",
+    "resolution": "Take the union of the range of the singleton-valued function to obtain the representatives. Use the unique representative assignment on predecessors; its image is a transitive set of ordinals and hence an ordinal, and it is an order similarity. Repeat this bounded construction over all X after transfinite induction. Include empty segments and empty X; no arbitrary choice of similarities is required."
+  },
+  {
+    "id": "substitution-necessity-metatheory",
+    "status": "open",
+    "source": {
+      "pdf_page": 83,
+      "printed_page": "75",
+      "line_start": 9
+    },
+    "issue": "The source claims earlier construction axioms cannot establish the collected Omega-successor relation. Non-derivability is metatheoretic and needs a precise conditional formulation.",
+    "next_action": "Specify the encoded earlier theory and a model/relative-consistency hypothesis, then formulate and prove the claimed insufficiency or explicitly delimit it as source metatheory. Do not install it as an object-level axiom or claim a missing proof method proves non-derivability."
+  },
+  {
+    "id": "ordinal-arithmetic-preview-forward-scope",
+    "status": "open",
+    "source": {
+      "pdf_page": 84,
+      "printed_page": "76",
+      "line_start": 36
+    },
+    "related_pdf_pages": [
+      85
+    ],
+    "issue": "The ordinal-name preview uses sums, products, powers and finite-height exponent towers before defining ordinal arithmetic; epsilon_0 is named as the next ordinal after all such towers.",
+    "next_action": "During section 21 audit bind the preview to the exact ordinal-arithmetic definitions and specify the finite-height tower sequence and its supremum. Preserve the image-confirmed exponents and distinguish notation previews from proved arithmetic identities."
   }
 ]

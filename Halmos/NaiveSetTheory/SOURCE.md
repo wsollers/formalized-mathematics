@@ -45,17 +45,18 @@ descriptive PascalCase alias name and explicit dependency IDs.
 
 Statuses distinguish `located`, `inventoried`, `implemented`, and `verified`.
 Retrieval does not constitute review, and an inventory entry is not a proof.
-The audit now covers sections 1-18 (PDF 9-81, printed 1-73), including implicit
+The audit now covers sections 1-20 (PDF 9-88, printed 1-80), including implicit
 exercises and displayed formulas. PDF 9 and 15 were text-reviewed; the rest
 were checked against images. `coverage/page_audits.json` records scope,
 fingerprints, item IDs, and excluded candidate IDs for each completed page.
 Finite-cardinality forward dependencies now point to the exact section 13
 definitions. Order-prefix scope now uses total orders and principal weak
 initial segments, with an intrinsic criterion recorded in its exercise entry.
-The unenumerated power-law exercise and final-section CH/GCH classification
+The unenumerated power-law exercise, ordinal-arithmetic preview,
+substitution-necessity metatheory, and final-section CH/GCH classification
 remain open.
 
-`coverage/exclusions.json` retains 300 duplicate or explanatory candidate
+`coverage/exclusions.json` retains 327 duplicate or explanatory candidate
 dispositions with reasons and links to the curated items. Exclusions are not
 verified statements. The generator rejects exclusions of named axioms/results
 and reviewed statements; the checker rejects completed pages lacking matching

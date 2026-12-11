@@ -1,6 +1,6 @@
 # Halmos: Naive Set Theory
 
-Sections 1-18 source-audit checkpoint, 2026-12-10. **The book is not formalized.**
+Sections 1-20 source-audit checkpoint, 2026-12-10. **The book is not formalized.**
 
 | Measure | Count |
 |---|---:|
@@ -9,42 +9,43 @@ Sections 1-18 source-audit checkpoint, 2026-12-10. **The book is not formalized.
 | Named source axioms located | 8 |
 | Additional temporary set-existence assumption | 1 |
 | Named results located | 7 |
-| Active inventory entries, including remaining candidates | 766 |
-| Reviewed mathematical items | 595 |
-| Remaining entries with located status | 171 |
-| Unclassified prose candidates | 157 |
-| Excluded duplicate/explanatory candidates, with reasons | 300 |
-| Completed source page audits | 73 / 112 |
+| Active inventory entries, including remaining candidates | 778 |
+| Reviewed mathematical items | 652 |
+| Remaining entries with located status | 126 |
+| Unclassified prose candidates | 114 |
+| Excluded duplicate/explanatory candidates, with reasons | 327 |
+| Completed source page audits | 80 / 112 |
 | Implemented book declarations | 0 |
 | Verified book declarations | 0 |
 
-Sections 1-18 (printed 1-73, PDF 9-81) now have a page-by-page inventory of
+Sections 1-20 (printed 1-80, PDF 9-88) now have a page-by-page inventory of
 statements, definitions, axioms, notation and exercises. PDF 9 and 15 were
 text-reviewed; the other completed pages were checked against their images.
 
-This increment adds 68 reviewed items in sections 17-18: well orders and
-examples, transfinite induction, continuation chains, the well-ordering theorem,
-transfinite recursion, order similarity, and comparison of well orders. All
-exercise assertions, including the partial-order counterexample question and
-the append-a-top construction, are registered.
+This increment adds 57 reviewed items in sections 19-20: finite iterations
+beyond Omega, the substitution scheme, ordinal definitions and successors,
+ordinal comparison, sets of ordinals, the Burali-Forti argument, and the counting
+theorem. All eight named source axioms now have reviewed statements.
 
-Continuation is strict; its reflexive closure orders partial well orders for
-Zorn. The continuation-union theorem retains agreement with every member order,
-including a member whose carrier is the entire union. Its proof's minimum
-belongs to the subset being tested, not necessarily to the union's least point.
+The substitution axiom remains a scheme over encoded sentences with parameters.
+The motivating fiber-membership relation, the function collecting fibers, and
+the later successor sequence are distinct objects. Counting records the union
+of singleton fibers and the construction of an ordinal from predecessor
+representatives, making the source's abbreviated induction step explicit.
 
-The transfinite recursion proof now has an explicit exactly-one-value induction
-obligation, supplying both totality and single-valuedness without Choice.
-Similarity preserves and reflects order; a monotone bijection alone is not
-enough for arbitrary posets. The comparison proof records segment matching and
-final surjectivity as separate obligations. See DOMAIN_AUDIT.md.
+Ordinal order is intrinsic membership after a representation bridge. Every
+set of ordinals has a supremum, but no universal ordinal carrier is introduced.
+The source's limit numbers are transfinite ordinals without an immediate
+predecessor; zero is excluded. See DOMAIN_AUDIT.md.
 
-Finite-cardinality forward dependencies and order-prefix scope remain resolved.
-The unenumerated power-law exercise and the final-section CH/GCH classification
-remain open. No source-audit completion is claimed beyond section 18.
+The ordinal-arithmetic preview, including epsilon_0, awaits exact dependencies
+from section 21. The assertion that earlier axioms are insufficient is retained
+as an open metatheoretic obligation, not adopted as an assumption. The earlier
+power-law exercise scope and final-section CH/GCH classification also remain
+open. No source-audit completion is claimed beyond section 20.
 
 Page audits retain extraction fingerprints, item lists, candidate exclusions,
-and narrative scope. The 300 exclusions retain provenance and links to curated
+and narrative scope. The 327 exclusions retain provenance and links to curated
 items; they do not count as verified mathematics. Completed page audits certify
 source accounting, not proof completion or complete dependency analysis.
 
@@ -70,8 +71,8 @@ also records the current manifest hash. See BUILD.md for reproduction commands.
 
 ## Next work
 
-1. Continue the page-by-page audit at section 19, ordinal numbers (printed 74,
-   PDF 82), including the substitution axiom and its sentence-scheme scope.
+1. Continue the page-by-page audit at section 21, ordinal arithmetic (printed
+   81, PDF 89), and bind the earlier arithmetic preview to exact definitions.
 2. Finish the inventory through section 25, audit front matter and index, and
    resolve open source issues before implementing book proofs.
 3. Implement and verify the selected first-order calculus and soundness theorem,
