@@ -83,12 +83,16 @@ and joining lemmas. `49ccc75` completes Exercise 16 and the finite induction.
 `dc56318` proves the finite Boolean-algebra powerset representation. The
 infinite counterexample is committed as `652991b`. `b73fa99` proves the three
 real-order examples using the constructed Landau reals. `8d12457` constructs
-the extended real chain and proves its completeness. The current increment
-proves the bounded rational-interval counterexample.
+the extended real chain and proves its completeness. `3821bc4` proves the
+bounded rational-interval counterexample. The current increment supplies
+proper-filter extension, maximal-filter Boolean laws, nonempty-chain unions,
+and separating principal filters for the general representation theorem.
+The map to sets preserves all finite Boolean operations; injectivity and
+maximal-extension existence remain unproved, so no source entry is promoted.
 
 ## Overall coverage
 
-- **127 verified source entries, 209 helpers; 463 constants checked with aliases.**
+- **127 verified source entries, 226 helpers; 480 constants checked with aliases.**
 - Manifest: 669 entries, of which 127 are verified, 27 inventoried and 515 located.
 - Thirteen pages (PDF 15-27) completely audited; PDF 28 through line 36 audited.
 - Numbered book theorem coverage remains **0/79**. The opening material uses
@@ -98,8 +102,9 @@ proves the bounded rational-interval counterexample.
 ## Remaining work
 
 Section 1.3 still needs the general Boolean representation and the infinite
-finite-width chain-decomposition extension. These two entries are tracked explicitly and are not counted as
-verified. The finite Exercise 16 does not establish its infinite extension.
+finite-width chain-decomposition extension. These two entries are tracked
+explicitly and are not counted as verified. The next Boolean-representation
+step is maximal-extension existence, followed by separation and injectivity. The finite Exercise 16 does not establish its infinite extension.
 
 The earlier Section 1.1-1.2 cardinality examples, numerical exercises and Boolean
 ring construction also remain unfinished. Section 1.4 and later still need
@@ -109,7 +114,7 @@ issues; statement resolution does not count as a proof.
 ## Validation
 
 - Kaplansky target build and declaration/alias/transitive-axiom audit passed
-  for all 336 source and supporting declarations (463 constants with aliases).
+  for all 353 source and supporting declarations (480 constants with aliases).
 - All nine Kaplansky and 13 shared/Landau checker regression tests passed.
 - Four-element order and five-element lattice tables and SVGs regenerate
   byte-for-byte; diagrams

@@ -109,3 +109,10 @@ is inclusive, 0 <= x <= 2, and the subset is exactly x squared < 2.
 Landau Chapter II rational classes and Chapter III square-root cut. The
 specific cut's irrationality is derived using `squareRootCut_square` and
 `nat_square_ne_twice_square`, rather than an existential irrational witness.
+
+The general Boolean representation passage on PDF 27 was visually rechecked.
+It requires identification with a subcollection of a powerset, not necessarily
+a full powerset; only finite unions and intersections are claimed here.
+`Section1_3/BooleanFilters.lean` supplies operation-preserving filter tools
+but does not yet prove identification, so the source review retains its
+unproved status.

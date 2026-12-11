@@ -15263,6 +15263,159 @@
       "status": "verified",
       "purpose": "A proposed rational interval supremum would be a least upper rational of an irrational cut.",
       "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.ProperLatticeFilter",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ProperLatticeFilter",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "Nonempty, upward and meet-closed predicate excluding the Boolean zero.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.maximalProperLatticeFilter",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.maximalProperLatticeFilter",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "Maximality under inclusion among proper filters; this definition does not assert existence.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.principalProperFilter",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.principalProperFilter",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "A nonzero element generates a proper principal filter.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.filterAdjoin",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.filterAdjoin",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "Explicit filter extension by one element, using meets with existing members.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.filterAdjoinContains",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.filterAdjoinContains",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "The adjoined filter contains every original member.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.filterAdjoinContainsPoint",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.filterAdjoinContainsPoint",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "The adjoined filter contains the newly adjoined element.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.filterAdjoinProper",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.filterAdjoinProper",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "The extension remains proper when no old member meets the new element to zero.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.maximalFilterObstruction",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.maximalFilterObstruction",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "Failure of membership in a maximal proper filter supplies a member meeting that element to zero.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.maximalFilterComplement",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.maximalFilterComplement",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "Membership of a complement is exactly nonmembership of the original element in a maximal proper filter.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.maximalFilterJoin",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.maximalFilterJoin",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "A maximal proper Boolean filter contains a join exactly when it contains one of its operands.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.properFilterMeet",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.properFilterMeet",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "Filter membership preserves binary meets as conjunction.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.properFilterTop",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.properFilterTop",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "Every proper filter contains the top element.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.properFilterChainUnion",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.properFilterChainUnion",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "The union of a nonempty inclusion chain of proper filters is proper.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.booleanSeparationSeed",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.booleanSeparationSeed",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "A failed order comparison supplies a nonzero principal filter that separates the pair in every proper extension.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.BooleanFilterSpace",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BooleanFilterSpace",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "Carrier of maximal proper filters; no unproved inhabitation assumption.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.booleanFilterRepresentation",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.booleanFilterRepresentation",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "Send an element to the set of maximal proper filters containing it.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.booleanFilterRepresentationLaws",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.booleanFilterRepresentationLaws",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/BooleanFilters.lean",
+      "status": "verified",
+      "purpose": "The set-valued map preserves zero, one, binary meet, binary join and complements; injectivity remains open.",
+      "dependencies": []
     }
   ],
   "pages": [
