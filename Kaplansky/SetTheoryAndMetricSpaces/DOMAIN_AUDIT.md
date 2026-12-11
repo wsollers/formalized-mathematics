@@ -284,3 +284,9 @@ PDF images 131–135 were inspected. All finite-dimensional examples permit dime
 Example 10 explicitly uses 2^(-v_p(a)) for every prime p, not the conventional p^(-v_p(a)). This normalization must be preserved. Since the starting set is Z, its completion is the p-adic integers with the corresponding normalization, not the full p-adic field. The Section 5.1 completion discussion is retained for proof here.
 
 The passage from (31) to an infinite inner product needs absolute summability: bounded signed partial sums alone need not converge. The formal statement includes absolute summability. Example 13 uses shortest-arc distance, represented by AddCircle of period 2*pi, rather than the Euclidean chord metric. Its antipodal quotient has period pi.
+
+## Appendix 2: ideals and reduced primary groups
+
+PDF images 136–140 were inspected. The initial ring definition does not assume a unit. The printed ideal conditions are insufficient: the empty subset is closed under the two stated operations, and the nonnegative integers are closed under addition and absorption in the zero-multiplication integer ring but not additive inverses. Use Mathlib TwoSidedIdeal, with its additive subgroup requirements.
+
+Basis statements include zero vector spaces. Maximal-extension statements assume the starting ideal or subgroup is proper. The transfinite p-power filtration starts at the whole group at ordinal zero; its successor rule does not apply to zero. Ulm classification retains the source assumption that the stabilized subgroup is zero, namely reduced p-primary groups. Without it, a nonzero divisible primary group and the zero group both have all Ulm invariants zero, so simply discarding the divisible component is not a harmless isomorphism-preserving normalization.

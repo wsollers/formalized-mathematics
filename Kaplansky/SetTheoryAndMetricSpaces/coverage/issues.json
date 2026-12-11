@@ -315,5 +315,26 @@
     "review": "PDF images 131–135 inspected, with earlier audited completion discussion revisited.",
     "problem": "Example 10 uses base 2 rather than the standard p-adic norm base p, and starts from integers, so its completion is not the full p-adic field. Bounded signed partial sums in the infinite Cauchy-Schwarz passage do not by themselves imply convergence.",
     "resolution": "Retain the base-2 norm and identify the completion with p-adic integers under the matching normalization. Prove absolute summability in the infinite inner-product argument. The previously inventoried completion discussion remains unverified until its proofs are completed."
+  },
+  {
+    "id": "appendix2-domains",
+    "status": "resolved",
+    "affected_items": [
+      "A2.definition.P136L031O01",
+      "A2.theorem.P140L014O01"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 136,
+        "line_start": 31
+      },
+      {
+        "pdf_page": 140,
+        "line_start": 5
+      }
+    ],
+    "review": "PDF images 136–140 inspected.",
+    "problem": "The printed ideal closure conditions omit nonemptiness and, for nonunital rings, additive inverses. The normalization G_lambda=0 excludes divisible components and must not be silently dropped from Ulm classification.",
+    "resolution": "Use TwoSidedIdeal in possibly nonunital rings. Require reduced groups in the classification theorem; retain G_0=G and distinguish successor from nonzero limit stages."
   }
 ]

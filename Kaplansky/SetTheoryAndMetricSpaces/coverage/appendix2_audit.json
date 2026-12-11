@@ -1,0 +1,33 @@
+{
+  "section": "A2",
+  "source_span": {
+    "start": [
+      136,
+      19
+    ],
+    "end": [
+      140,
+      18
+    ]
+  },
+  "review": "complete",
+  "evidence": "PDF images 136–140 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "136:19-137:5": "All eight basic algebra definitions recovered; notation conventions are context. Ideal definition corrected to additive subgroup plus absorption.",
+    "137:8-37": "Basis existence and cardinality invariance retained; equation (32), enumeration map and cardinal arithmetic are proof-local.",
+    "137:38-138:5": "Maximal ideal definition and extension theorem retained. Chain union avoiding 1 is proof-local.",
+    "138:6-16": "Both nonexistence examples and the finitely-generated maximal-subgroup theorem retained.",
+    "138:17-139:26": "Free abelian definition and basis/Finsupp criterion, free-subgroup theorem, and integer-subgroup cyclicity retained. Leading indices, coefficient subgroups and equations (33),(34) are proof-local.",
+    "139:27-140:13": "Primary definition/criterion, finite p-power chain, transfinite filtration, stabilization, p-torsion subgroup, quotient vector space and Ulm invariant retained. Reduction G_lambda=0 is an explicit hypothesis, not an equivalence valid for every group.",
+    "140:14-18": "Countable reduced Ulm classification and failure without countability retained. Historical research commentary is not a claim to formalize."
+  },
+  "domain_decisions": [
+    "The ring definition permits no unit.",
+    "The ideal definition requires zero and additive inverses; empty sets and nonnegative integers in a zero-multiplication ring disprove the literal printed definition.",
+    "Vector spaces allow the zero space; basis index sets may be empty.",
+    "Maximal ideal and subgroup extension theorems require proper input, making trivial cases vacuous.",
+    "Primary exponents may be natural or positive natural; n=0 only kills zero and can be increased to 1.",
+    "The Ulm filtration starts at G at ordinal zero; the successor formula does not apply to zero.",
+    "Ulm classification requires reduced p-primary groups, as imposed by the source G_lambda=0 assumption. Divisible parts cannot be discarded without recording them."
+  ]
+}

@@ -63,14 +63,14 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 6.2 | 16 | 16 | 4 | 12 | 0 |
 | 6.3 | 25 | 25 | 6 | 19 | 0 |
 | A1 | 27 | 27 | 6 | 21 | 0 |
-| A2 | 4 | 0 | 0 | 0 | 4 |
+| A2 | 29 | 20 | 16 | 4 | 9 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
 Numbered theorems verified: **79/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 811 source
-declarations, one supporting theorem, and their 812 direct aliases pass the
-transitive axiom audit (1624 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 831 source
+declarations, one supporting theorem, and their 832 direct aliases pass the
+transitive axiom audit (1664 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -187,3 +187,5 @@ Appendix 1 normed-group and sequence-space results were committed as `b3f7e28`. 
 Appendix 1 integral norms and arc distance were committed as `e4b566b`. All 27 Appendix 1 items are now verified. The integer prime-adic norm retains base 2, its metric is ultrametric, and unequal valuations give the smaller valuation after addition. The antipodal projection is surjective, identifies exactly equal or antipodal points, and its distance is the minimum of the two representative distances. The earlier Section 5.1 completion discussion is still being formalized. The build and checker verified 810 source items plus one supporting theorem (1622 declarations and aliases).
 
 Appendix 1 examples were completed in `ce317c7`. The carried-forward Section 5.1 completion discussion is now verified in full: the normalized p-adic integers, the incomplete integral-norm spaces and their Lp completions, and the real L2-to-l2 isometry. The proof uses a step function to witness incompleteness and a countable Hilbert basis for the sequence-space identification. Chapter 5 now has 126/127 verified items; only starred Exercise 17 remains deferred there. The build and checker verified 811 source items plus one supporting theorem (1624 declarations and aliases). Appendix 2 PDF images 136–140 have been reviewed.
+
+The Section 5.1 completion discussion was verified in `1a457bd`. Appendix 2 is fully audited (29 items); its fourteen definitions and six basis, ideal, cyclicity and primary-group results are verified. The transfinite Ulm filtration uses Mathlib transfiniteIterate on the dual subgroup lattice, and its invariant is the dimension of the indicated quotient over ZMod p. The audit corrects the nonunital ideal definition and retains reducedness for Ulm classification. Nine claims/examples remain in progress. The build and checker verified 831 source items plus one supporting theorem (1664 declarations and aliases).

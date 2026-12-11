@@ -10995,48 +10995,8 @@
       "proof_origin": "local"
     },
     {
-      "id": "A2.prose-candidate.P137L025",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "A2",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 137,
-        "printed_page": "123",
-        "line_start": 25
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.prose_candidate_P137L025",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "A2.prose-candidate.P138L043",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "A2",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 138,
-        "printed_page": "124",
-        "line_start": 43
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.prose_candidate_P138L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
       "id": "A2.prose-candidate.P139L030",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "A2",
@@ -11046,17 +11006,19 @@
         "printed_page": "125",
         "line_start": 30
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.prose_candidate_P139L030",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.primaryGroup",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PrimaryGroup",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "summary": "An additive p-primary group is expressed by Mathlib IsPGroup on its Multiplicative type synonym.",
+      "mathlib_reference": "IsPGroup",
+      "proof_origin": "mathlib"
     },
     {
       "id": "A2.prose-candidate.P140L009",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "section": "A2",
@@ -11066,13 +11028,15 @@
         "printed_page": "126",
         "line_start": 9
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.prose_candidate_P140L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.pTorsionSubgroup",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PTorsionSubgroup",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "summary": "P is the kernel of multiplication by p on the abelian group.",
+      "mathlib_reference": "AddMonoidHom.ker",
+      "proof_origin": "mathlib"
     },
     {
       "id": "A3.prose-candidate.P141L006",
@@ -19102,6 +19066,600 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.AntipodalCircleQuotient",
       "mathlib_reference": null,
       "proof_origin": "local"
+    },
+    {
+      "id": "A2.definition.P136L022O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 136,
+        "printed_page": "122",
+        "line_start": 22
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "A group is Mathlib Group.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.group",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Group",
+      "mathlib_reference": "Group",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.definition.P136L025O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 136,
+        "printed_page": "122",
+        "line_start": 25
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "An abelian group is Mathlib AddCommGroup.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.abelianGroup",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.AbelianGroup",
+      "mathlib_reference": "AddCommGroup",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.definition.P136L027O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 136,
+        "printed_page": "122",
+        "line_start": 27
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The book does not require a unit: use NonUnitalRing.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ring",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Ring",
+      "mathlib_reference": "NonUnitalRing",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.definition.P136L030O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 136,
+        "printed_page": "122",
+        "line_start": 30
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "A field is Mathlib Field, including nontriviality.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.field",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Field",
+      "mathlib_reference": "Field",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.definition.P136L031O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 136,
+        "printed_page": "122",
+        "line_start": 31
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "An ideal in a commutative possibly nonunital ring is a two-sided ideal, modeled by TwoSidedIdeal. Require an additive subgroup and absorption; the printed closure conditions alone are insufficient.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ideal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Ideal",
+      "mathlib_reference": "TwoSidedIdeal",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.definition.P136L035O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 136,
+        "printed_page": "122",
+        "line_start": 35
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "A vector space over a field is Mathlib Module.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.vectorSpace",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.VectorSpace",
+      "mathlib_reference": "Module",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.definition.P136L038O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 136,
+        "printed_page": "122",
+        "line_start": 38
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "Linear independence is Mathlib LinearIndependent, with finitely supported coefficients.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.linearIndependence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.LinearIndependence",
+      "mathlib_reference": "LinearIndependent",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.definition.P137L002O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 137,
+        "printed_page": "123",
+        "line_start": 2
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "A basis is Mathlib Module.Basis.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.basis",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Basis",
+      "mathlib_reference": "Module.Basis",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.definition.P137L038O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 137,
+        "printed_page": "123",
+        "line_start": 38
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "A maximal ideal is Mathlib Ideal.IsMaximal.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.maximalIdeal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.MaximalIdeal",
+      "mathlib_reference": "Ideal.IsMaximal",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.definition.P138L017O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 138,
+        "printed_page": "124",
+        "line_start": 17
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "A free abelian group is a free Z-module, Mathlib Module.Free.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.freeAbelianGroup",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.FreeAbelianGroup",
+      "mathlib_reference": "Module.Free",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.definition.P139L040O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 139,
+        "printed_page": "125",
+        "line_start": 40
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The transfinite p-power subgroup filtration starts at the whole additive group, takes multiplication-by-p images at successors, and intersections at limits. Use Mathlib transfiniteIterate on the order dual of the subgroup lattice.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmFiltration",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmFiltration",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.definition.P140L012O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 140,
+        "printed_page": "126",
+        "line_start": 12
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean",
+      "source_review": "image-reviewed",
+      "summary": "The alpha-th Ulm invariant is the ZMod p dimension of (P intersect G_alpha)/(P intersect G_(alpha+1)), with P the p-torsion subgroup.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmInvariant",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmInvariant",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.theorem.P137L008O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 137,
+        "printed_page": "123",
+        "line_start": 8
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/BasesAndIdeals.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every vector space over a field has a basis, including the zero space.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.basisExists",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.BasisExists",
+      "mathlib_reference": "Module.Basis.exists_basis",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.theorem.P137L012O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 137,
+        "printed_page": "123",
+        "line_start": 12
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/BasesAndIdeals.lean",
+      "source_review": "image-reviewed",
+      "summary": "Any two bases of a vector space have the same cardinality; retain universe lifts when index universes differ.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.basisCardinality",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.BasisCardinality",
+      "mathlib_reference": "mk_eq_mk_of_basis",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.theorem.P137L040O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 137,
+        "printed_page": "123",
+        "line_start": 40
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/BasesAndIdeals.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every proper ideal of a commutative unital ring is contained in a maximal ideal. The proper-ideal hypothesis makes the zero-ring case vacuous.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.properIdealContainedInMaximal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ProperIdealContainedInMaximal",
+      "mathlib_reference": "Ideal.exists_le_maximal",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.theorem.P138L009O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 138,
+        "printed_page": "124",
+        "line_start": 9
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "In a finitely generated group, every proper subgroup is contained in a maximal subgroup.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.properSubgroupContainedInMaximal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ProperSubgroupContainedInMaximal",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.theorem.P138L020O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 138,
+        "printed_page": "124",
+        "line_start": 20
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/BasesAndIdeals.lean",
+      "source_review": "image-reviewed",
+      "summary": "An additive abelian group is free over Z iff it admits a basis, equivalently an additive isomorphism with finitely supported integer functions on some index set.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.freeAbelianBasisCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.FreeAbelianBasisCriterion",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.theorem.P138L024O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 138,
+        "printed_page": "124",
+        "line_start": 24
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "Every additive subgroup of a free abelian group is free.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.subgroupOfFreeAbelianIsFree",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.SubgroupOfFreeAbelianIsFree",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.theorem.P139L009O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 139,
+        "printed_page": "125",
+        "line_start": 9
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/BasesAndIdeals.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every additive subgroup of the integers is cyclic, including the zero subgroup.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.integerSubgroupCyclic",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.IntegerSubgroupCyclic",
+      "mathlib_reference": "AddSubgroup.isAddCyclic",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "A2.theorem.P139L031O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 139,
+        "printed_page": "125",
+        "line_start": 31
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/BasesAndIdeals.lean",
+      "source_review": "image-reviewed",
+      "summary": "For a prime p, being p-primary is equivalent to each element being killed by p^n for some positive natural n.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.primaryGroupCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PrimaryGroupCriterion",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.theorem.P139L035O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 139,
+        "printed_page": "125",
+        "line_start": 35
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The images p^n G form a descending chain; this chain reaches zero at a finite stage iff a uniform finite p-power kills every element.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.powerSubgroupsDescending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PowerSubgroupsDescending",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.theorem.P140L003O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 140,
+        "printed_page": "126",
+        "line_start": 3
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The transfinite descending p-power filtration stabilizes at some ordinal: G_lambda=p G_lambda.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmFiltrationStabilizes",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmFiltrationStabilizes",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.theorem.P140L010O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 140,
+        "printed_page": "126",
+        "line_start": 10
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The quotient (P intersect G_alpha)/(P intersect G_(alpha+1)) is killed by p and has the natural ZMod p module structure.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmQuotientVectorSpace",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmQuotientVectorSpace",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.theorem.P140L014O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 140,
+        "printed_page": "126",
+        "line_start": 14
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "For countable reduced p-primary abelian groups, equality of all Ulm invariants is equivalent to additive isomorphism. The reduced hypothesis retains the source assumption G_lambda=0.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmClassification",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmClassification",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.example.P138L006O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 138,
+        "printed_page": "124",
+        "line_start": 6
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "There exists a nonunital commutative ring with no maximal proper two-sided ideal.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.nonunitalRingWithoutMaximalIdeal",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.NonunitalRingWithoutMaximalIdeal",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.example.P138L008O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 138,
+        "printed_page": "124",
+        "line_start": 8
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "There exists an abelian group with no maximal proper subgroup.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.groupWithoutMaximalSubgroup",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.GroupWithoutMaximalSubgroup",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "A2.example.P140L016O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "A2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 140,
+        "printed_page": "126",
+        "line_start": 16
+      },
+      "status": "inventoried",
+      "lean_file": null,
+      "source_review": "image-reviewed",
+      "summary": "The Ulm classification implication fails without countability: some uncountable reduced p-primary abelian groups have equal Ulm invariants but are not isomorphic.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.uncountableUlmCounterexample",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UncountableUlmCounterexample",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -19213,7 +19771,9 @@
     "5.3.prose-candidate.P118L036": "Hint for Exercise 12, retained as part of that exercise.",
     "6.1.prose-candidate.P121L027": "Introduction to Theorem 76, not an additional assertion.",
     "6.1.prose-candidate.P121L031": "Continuation of Theorem 76, all five properties retained there.",
-    "A1.prose-candidate.P132L013": "Continuation of the unnumbered metric theorem at A1.theorem.P132L012; no separate claim."
+    "A1.prose-candidate.P132L013": "Continuation of the unnumbered metric theorem at A1.theorem.P132L012; no separate claim.",
+    "A2.prose-candidate.P137L025": "Proof-local enumeration of supports in the proof of basis-cardinality invariance; retained in the full theorem at PDF 137 line 12.",
+    "A2.prose-candidate.P138L043": "Proof-local leading-coefficient subgroup in the proof that subgroups of free abelian groups are free; the full subgroup theorem is retained at PDF 138 line 24."
   },
   "supporting_declarations": [
     {
@@ -20183,35 +20743,35 @@
       "printed_page": "122",
       "librarian_printed_page": "122",
       "librarian_text_sha256": "65ba08f06cf6c6f7809ce76cd12cc05bfef1e3d7f920034a9c301e7f6767dde0",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 137,
       "printed_page": "123",
       "librarian_printed_page": "123",
       "librarian_text_sha256": "0f4122a2d5687adc60e85a629543d3402d0a32889b41ef386f0951a3d1961e65",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 138,
       "printed_page": "124",
       "librarian_printed_page": "124",
       "librarian_text_sha256": "92eee496a1a40b857a96471f859b43ab55b23f171af2dccfae099ed202a7a94e",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 139,
       "printed_page": "125",
       "librarian_printed_page": "125",
       "librarian_text_sha256": "7c5ccfc9ccc31453375a5de655d0dec69c7dedee67fa0034cf306ca3e72ef298",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 140,
       "printed_page": "126",
       "librarian_printed_page": "126",
       "librarian_text_sha256": "9709b96baffa569c2616783d69d5d05b307b38ef881772758d559cab78d6572f",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 141,

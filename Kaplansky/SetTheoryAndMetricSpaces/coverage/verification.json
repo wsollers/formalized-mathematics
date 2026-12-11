@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 812,
-  "checked_constants_including_aliases": 1624,
+  "checked_declarations": 832,
+  "checked_constants_including_aliases": 1664,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -4048,6 +4048,20 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.primaryGroup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PrimaryGroup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.pTorsionSubgroup": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PTorsionSubgroup": [
+      "propext"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -6600,6 +6614,138 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.field": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Field": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.vectorSpace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.VectorSpace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.linearIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.LinearIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.maximalIdeal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.MaximalIdeal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.freeAbelianGroup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.FreeAbelianGroup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmFiltration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmFiltration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ulmInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.basisExists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.BasisExists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.basisCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.BasisCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.properIdealContainedInMaximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ProperIdealContainedInMaximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.freeAbelianBasisCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.FreeAbelianBasisCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.integerSubgroupCyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.IntegerSubgroupCyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.primaryGroupCriterion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.PrimaryGroupCriterion": [
+      "propext",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -6871,7 +7017,15 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.separabilityCriterion": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparabilityCriterion": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.fixedPoint": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.FixedPoint": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_2.FixedPoint": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.group": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Group": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.abelianGroup": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.AbelianGroup": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ring": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Ring": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.ideal": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.Ideal": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/Antipodal.lean": "2ae7139ab246d00176b60df1bee0df6a19e7f18cc19c5cf4444b9baed20f09d0",
@@ -6881,6 +7035,8 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/LpExamples.lean": "c7dc817b952dc0e0702952e82fed976f03a66e1dc939cd6334daa62d0cdd37ac",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/NormedGroups.lean": "bfbe8d98c8b4a7a3728d1e9a5e4fbb7abe9b570b372e55e6a87f5ea2e969ce38",
     "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/PrimeAdicNorm.lean": "d889086454aea167f9acaf646569f6c66dca752c42bacb26eb62ea96fdfb83b5",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/AlgebraDefinitions.lean": "7ba8e58db0cd792df63d43bbbf804e82dc6691a6656ee3bfd7972601e836ed6f",
+    "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/BasesAndIdeals.lean": "6167c0a8cd0fc419766db99ebf1a35a92500d0fc6a6b8fbd30c861438e4c9c39",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean": "24535ec6e446079e76ec2be59a2fbe54ce353105794df7b27dbabea0d9f7c63e",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ChainPartitions.lean": "3a73014456c1788176ef6a20d2644654dd47c6bf837ac59782bbec8d3fc8882c",
@@ -7002,7 +7158,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExamples.lean": "356af336b7dd9e00edddb8be7ada387111cf746281aee953d78ad8ffee613393",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/CategoryExercises.lean": "2f2786e2b49c6f40f0a8ced822c578c05eb674b2753605ac72973734bd4f6260",
     "Kaplansky/SetTheoryAndMetricSpaces/Section6_3/MazurGame.lean": "7dfc18184dd531819c1aa07c893af02a8bf157cc90d56e1322a39a4e14e46094",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "8fa36558a43cd976199dbcbe121722a2443864a7ef769302cb8d7819d05065d1",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "775b759c479567263b65e9aed640692aceb819d6573e7b2d27f7ec89721555a4",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
