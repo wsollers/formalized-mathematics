@@ -105,3 +105,11 @@ Mathlib references were checked in Lean. Powersets in the ring exercise are
 `Set A`, where A is the subtype of elements of the ambient set; the ring unit
 is `Set.univ` of that subtype, namely A itself. The relative complement and
 empty-index corrections from the audit are retained.
+
+The initial 46 Section 1.3 entries are verified with Mathlib. Historical
+planned names such as `PartialOrderData` are transparent aliases to existing
+Mathlib classes, not custom replacements. The powerset results state the
+actual inclusion-order properties; reals use Mathlib `Real` and extended
+reals use `EReal`. The finite-lattice bound theorem assumes only a lattice
+and a nonempty finite subset, not a complete-lattice instance. No additional
+page audit was needed for this already-reviewed section.

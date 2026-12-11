@@ -1308,17 +1308,19 @@
   },
   "1.3.definition.P023L027": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A carrier with a binary relation satisfying reflexivity, antisymmetry and transitivity.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PartialOrderData",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PartiallyOrderedSet",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "PartialOrder",
+    "proof_origin": "mathlib"
   },
   "1.3.defining-property.P023L031O01": {
     "kind": "defining-property",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every element is related to itself.",
     "dependencies": [
@@ -1326,11 +1328,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderReflexivity",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.OrderReflexivity",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "le_refl",
+    "proof_origin": "mathlib"
   },
   "1.3.defining-property.P023L032O01": {
     "kind": "defining-property",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Mutual comparison implies equality.",
     "dependencies": [
@@ -1338,11 +1342,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderAntisymmetry",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.OrderAntisymmetry",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "le_antisymm",
+    "proof_origin": "mathlib"
   },
   "1.3.defining-property.P023L033O01": {
     "kind": "defining-property",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Two successive comparisons compose.",
     "dependencies": [
@@ -1350,11 +1356,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderTransitivity",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.OrderTransitivity",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "le_trans",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P023L037O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "a is strictly below b when a is below b and a differs from b.",
     "dependencies": [
@@ -1362,11 +1370,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.strictComparison",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.StrictComparison",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "LT.lt",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P023L037O02": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "a is above b when b is below a.",
     "dependencies": [
@@ -1374,11 +1384,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.reversedComparison",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ReversedComparison",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "LE.le",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P024L003": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A partial order in which any two elements are comparable.",
     "dependencies": [
@@ -1386,11 +1398,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.chain",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Chain",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "LinearOrder",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P024L008O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A partial order whose comparisons hold exactly between equal elements.",
     "dependencies": [
@@ -1398,11 +1412,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.totallyUnordered",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TotallyUnordered",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsAntichain",
+    "proof_origin": "mathlib"
   },
   "1.3.example.P024L008O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Equality on any carrier defines a partial order.",
     "dependencies": [
@@ -1410,11 +1426,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.equalityPartialOrder",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.EqualityPartialOrder",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsPartialOrder",
+    "proof_origin": "local"
   },
   "1.3.example.P024L012O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The ordinary real order is a chain; its numeric order structure is background.",
     "dependencies": [
@@ -1422,11 +1440,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realNumbersFormChain",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealNumbersFormChain",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "isChain_of_trichotomous",
+    "proof_origin": "mathlib"
   },
   "1.3.prose-candidate.P024L013": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A subset inherits the relation restricted to its elements.",
     "dependencies": [
@@ -1434,11 +1454,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.inducedPartialOrder",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InducedPartialOrder",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "Subtype.partialOrder",
+    "proof_origin": "mathlib"
   },
   "1.3.theorem.P024L015O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A subset of a chain is a chain in the restricted relation.",
     "dependencies": [
@@ -1447,11 +1469,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subsetInheritsChain",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.SubsetInheritsChain",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsChain.mono",
+    "proof_origin": "mathlib"
   },
   "1.3.example.P024L015O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Real subsets, including rational and integral subsets, inherit chain structure.",
     "dependencies": [
@@ -1460,11 +1484,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realSubsetsAreChains",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealSubsetsAreChains",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "isChain_of_trichotomous",
+    "proof_origin": "mathlib"
   },
   "1.3.theorem.P024L018O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A nonempty finite chain has a smallest element; the nonempty hypothesis is an explicit correction.",
     "dependencies": [
@@ -1472,14 +1498,16 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainHasSmallestElement",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteChainHasSmallestElement",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
     "domain_issue": "order-empty-subsets",
     "domain_audit": "DOMAIN_AUDIT.md",
-    "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
+    "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion.",
+    "mathlib_reference": "Finset.isLeast_min'",
+    "proof_origin": "local"
   },
   "1.3.theorem.P024L019O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A chain with n elements is order-isomorphic to the naturally ordered n-element chain, including n=0.",
     "dependencies": [
@@ -1487,7 +1515,9 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainOrderType",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteChainOrderType",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "Fintype.orderIsoFinOfCardEq",
+    "proof_origin": "mathlib"
   },
   "1.3.example.P024L023O01": {
     "kind": "example",
@@ -1517,7 +1547,7 @@
   },
   "1.3.definition.P024L026O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "b lies directly above a if a is strictly below b and no element lies strictly between.",
     "dependencies": [
@@ -1525,11 +1555,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.directlyAbove",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.DirectlyAbove",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "CovBy",
+    "proof_origin": "mathlib"
   },
   "1.3.example.P024L031O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Subsets of a fixed set form a partial order under inclusion.",
     "dependencies": [
@@ -1541,11 +1573,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.powerSetPartialOrder",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PowerSetPartialOrder",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsPartialOrder",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P025L019": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "u is an upper bound of S when each member of S lies below u; u need not belong to S.",
     "dependencies": [
@@ -1553,11 +1587,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.upperBound",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.UpperBound",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "upperBounds",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P025L021O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "u bounds S above and lies below every upper bound of S.",
     "dependencies": [
@@ -1565,11 +1601,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.leastUpperBound",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LeastUpperBound",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsLUB",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P025L022O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "u is a lower bound of S when u lies below each member of S.",
     "dependencies": [
@@ -1577,11 +1615,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lowerBound",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LowerBound",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "lowerBounds",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P025L022O02": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "u bounds S below and lies above every lower bound of S.",
     "dependencies": [
@@ -1589,11 +1629,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.greatestLowerBound",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.GreatestLowerBound",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsGLB",
+    "proof_origin": "mathlib"
   },
   "1.3.theorem.P025L025O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Any two least upper bounds of the same subset coincide.",
     "dependencies": [
@@ -1602,11 +1644,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.leastUpperBoundUnique",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LeastUpperBoundUnique",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsLUB.unique",
+    "proof_origin": "mathlib"
   },
   "1.3.theorem.P025L027O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Any two greatest lower bounds of the same subset coincide.",
     "dependencies": [
@@ -1615,11 +1659,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.greatestLowerBoundUnique",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.GreatestLowerBoundUnique",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsGLB.unique",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P025L031O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A top element is above every element of its carrier.",
     "dependencies": [
@@ -1627,11 +1673,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.topElement",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TopElement",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsTop",
+    "proof_origin": "mathlib"
   },
   "1.3.prose-candidate.P025L033": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A bottom element is below every element of its carrier.",
     "dependencies": [
@@ -1639,11 +1687,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.bottomElement",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BottomElement",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsBot",
+    "proof_origin": "mathlib"
   },
   "1.3.theorem.P025L037O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "An upper bound of the whole carrier is exactly a top element.",
     "dependencies": [
@@ -1652,11 +1702,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.wholeSetUpperBoundIffTop",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.WholeSetUpperBoundIffTop",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "upperBounds",
+    "proof_origin": "local"
   },
   "1.3.example.P025L040O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The entire real chain has no upper bound.",
     "dependencies": [
@@ -1665,11 +1717,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.realChainHasNoUpperBound",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.RealChainHasNoUpperBound",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "not_bddAbove_univ",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P025L041O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Adjoin a new greatest and a new least element to the real chain.",
     "dependencies": [
@@ -1679,11 +1733,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealNumbers",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ExtendedRealNumbers",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "EReal",
+    "proof_origin": "mathlib"
   },
   "1.3.prose-candidate.P025L043": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every subset of the extended real chain has a least upper and greatest lower bound, including the empty subset.",
     "dependencies": [
@@ -1693,7 +1749,9 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.extendedRealCompleteness",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ExtendedRealCompleteness",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "isLUB_sSup",
+    "proof_origin": "mathlib"
   },
   "1.3.example.P025L047O01": {
     "kind": "example",
@@ -1724,7 +1782,7 @@
   },
   "1.3.definition.P026L029": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every pair in the partial order has a least upper bound and a greatest lower bound.",
     "dependencies": [
@@ -1733,11 +1791,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lattice",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Lattice",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "Lattice",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P026L031O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The join of a and b is their pair least upper bound.",
     "dependencies": [
@@ -1746,11 +1806,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.join",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Join",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "Max.max",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P026L031O02": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The meet of a and b is their pair greatest lower bound.",
     "dependencies": [
@@ -1759,11 +1821,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.meet",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Meet",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "Min.min",
+    "proof_origin": "mathlib"
   },
   "1.3.theorem.P026L034O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Every nonempty finite subset of a lattice has a least upper and greatest lower bound; the empty case requires endpoints.",
     "dependencies": [
@@ -1771,14 +1835,16 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.nonemptyFiniteSubsetHasBounds",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.NonemptyFiniteSubsetHasBounds",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
     "domain_issue": "order-empty-subsets",
     "domain_audit": "DOMAIN_AUDIT.md",
-    "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
+    "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion.",
+    "mathlib_reference": "Finset.isLUB_sup'",
+    "proof_origin": "local"
   },
   "1.3.definition.P026L036O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A lattice in which every subset, including the empty subset, has both bounds.",
     "dependencies": [
@@ -1788,11 +1854,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.completeLattice",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.CompleteLattice",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "CompleteLattice",
+    "proof_origin": "mathlib"
   },
   "1.3.prose-candidate.P026L039": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A lattice satisfying both meet-over-join and join-over-meet distributivity.",
     "dependencies": [
@@ -1801,11 +1869,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.distributiveLattice",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.DistributiveLattice",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "DistribLattice",
+    "proof_origin": "mathlib"
   },
   "1.3.theorem.P026L040O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "In any lattice either distributive identity implies the other.",
     "dependencies": [
@@ -1814,11 +1884,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.distributiveLawsEquivalent",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.DistributiveLawsEquivalent",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "DistribLattice.ofInfSupLe",
+    "proof_origin": "local"
   },
   "1.3.prose-candidate.P026L044": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Relative to a chosen bottom and top, b complements a when their meet is bottom and their join is top.",
     "dependencies": [
@@ -1829,11 +1901,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.complementOfElement",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ComplementOfElement",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsCompl",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P026L044O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A lattice has a bottom and top and every element has a complement; uniqueness is not part of the definition.",
     "dependencies": [
@@ -1841,11 +1915,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.complementedLattice",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ComplementedLattice",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "ComplementedLattice",
+    "proof_origin": "mathlib"
   },
   "1.3.theorem.P026L049O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "The powerset of any set, ordered by inclusion, is a complete complemented distributive lattice.",
     "dependencies": [
@@ -1859,11 +1935,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.powerSetCompleteComplementedDistributive",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PowerSetCompleteComplementedDistributive",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "Set.instCompleteAtomicBooleanAlgebra",
+    "proof_origin": "local"
   },
   "1.3.definition.P027L006": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A complemented distributive lattice, allowing the one-element case.",
     "dependencies": [
@@ -1872,7 +1950,9 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.booleanAlgebra",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BooleanAlgebra",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "BooleanAlgebra",
+    "proof_origin": "mathlib"
   },
   "1.3.theorem.P027L012O01": {
     "kind": "theorem",
@@ -1913,7 +1993,7 @@
   },
   "1.3.definition.P028L010O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A lattice where every nonempty bounded-above subset has a least upper bound and every nonempty bounded-below subset has a greatest lower bound.",
     "dependencies": [
@@ -1923,10 +2003,12 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.conditionallyCompleteLattice",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConditionallyCompleteLattice",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
     "domain_issue": "order-empty-subsets",
     "domain_audit": "DOMAIN_AUDIT.md",
-    "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion."
+    "domain_correction": "Restrict the relevant subset to be nonempty; preserve the other printed hypotheses and conclusion.",
+    "mathlib_reference": "ConditionallyCompleteLattice",
+    "proof_origin": "mathlib"
   },
   "1.3.exercise-12": {
     "kind": "exercise",
@@ -1960,7 +2042,7 @@
   },
   "1.3.prose-candidate.P028L022": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A subset closed under passing to strictly larger elements of the ambient chain.",
     "dependencies": [
@@ -1969,7 +2051,9 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.upperSegment",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.UpperSegment",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsUpperSet",
+    "proof_origin": "mathlib"
   },
   "1.3.exercise-14": {
     "kind": "exercise",
@@ -1986,7 +2070,7 @@
   },
   "1.3.definition.P028L025O01": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A subset whose induced order is a chain.",
     "dependencies": [
@@ -1995,7 +2079,9 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.subchain",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.Subchain",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsChain",
+    "proof_origin": "mathlib"
   },
   "1.3.theorem.P028L035O01": {
     "kind": "theorem",
@@ -2189,7 +2275,7 @@
   },
   "1.3.definition.P028L013O10": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A subset closed under passing to strictly smaller elements of the ambient chain.",
     "dependencies": [
@@ -2198,11 +2284,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.lowerSegment",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.LowerSegment",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsLowerSet",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P028L019O10": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A subset contains every element strictly between two of its elements.",
     "dependencies": [
@@ -2210,11 +2298,13 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.convexSubset",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ConvexSubset",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "Set.OrdConnected",
+    "proof_origin": "mathlib"
   },
   "1.3.definition.P028L025O10": {
     "kind": "definition",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "A subset whose induced order compares only equal elements.",
     "dependencies": [
@@ -2223,6 +2313,8 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.antichainSubset",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.AntichainSubset",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean",
+    "mathlib_reference": "IsAntichain",
+    "proof_origin": "mathlib"
   }
 }
