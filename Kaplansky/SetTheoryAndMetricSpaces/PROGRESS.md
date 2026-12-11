@@ -57,7 +57,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 4.3 | 47 | 47 | 21 | 26 | 0 |
 | 4.4 | 24 | 24 | 14 | 10 | 0 |
 | 5.1 | 58 | 56 | 31 | 25 | 2 |
-| 5.2 | 19 | 0 | 0 | 0 | 19 |
+| 5.2 | 30 | 20 | 9 | 11 | 10 |
 | 5.3 | 40 | 0 | 0 | 0 | 40 |
 | 6.1 | 9 | 0 | 0 | 0 | 9 |
 | 6.2 | 11 | 0 | 0 | 0 | 11 |
@@ -66,7 +66,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **57/79**.
+Numbered theorems verified: **62/79**.
 
 Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 419 source
 declarations, one supporting theorem, and their 420 direct aliases pass the
@@ -157,3 +157,5 @@ Section 4.4 was committed as `1e03bb6`. Section 5.1 is audited (58 items). Its n
 Section 5.1 core was committed as `6c3fd3e`. Ten further claims/examples are verified: both interleaved subsequences, the rational Cauchy counterexample, monotone convergence and subsequences with repetitions, uniform continuity implying continuity, both bounded-function metric bridges, and the discrete reciprocal-space alternating counterexample. The build and checker verified 639 source items and one supporting theorem (1280 declarations and aliases). Eighteen exercises and the tracked Appendix 1 completion discussion remain open in this section.
 
 Section 5.1 examples were committed as `aa75f15`. Seventeen exercises are now verified, including the complete metric on any open subspace, the real uniform-continuity examples, and completeness tests via countable closed subsets and closed balls. Starred Exercise 17 is deferred with the missing nested-segment chain-bound lemma documented in coverage/issues.json. The Appendix 1 completion discussion also remains inventoried for its later source audit. Section 5.1 has 56/58 verified items; numbered theorems remain 57/79. The build and checker verified 656 source items and one supporting theorem (1314 declarations and aliases). Next: Section 5.2, whose PDF images 108–111 have been reviewed.
+
+Section 5.1 exercises were committed as `9c68077`. Section 5.2 is fully audited (30 items), with twenty definitions, bridges, examples and Theorems 58–62 verified. Rational coordinates are explicitly dense in Euclidean space. The audit corrects Exercise 5 by requiring a nonempty family and records the failure-of-CH discrete counterexample to Exercise 8. All ten exercises remain in progress. The build and checker verified 676 source items and one supporting theorem (1354 declarations and aliases).

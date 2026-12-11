@@ -96,5 +96,6 @@
   "5.1.prose-candidate.P103L034": "Proof-local well-definedness of the extension, covered by Theorem 52.",
   "5.1.prose-candidate.P104L004": "Proof-local distance equality, covered by the isometry conclusion of Theorem 52.",
   "5.1.prose-candidate.P104L012": "Transition to the immediately following completion definition.",
-  "5.1.prose-candidate.P104L046": "Continuation of the uniform-convergence definition, retained at P104L045 and its metric bridge."
+  "5.1.prose-candidate.P104L046": "Continuation of the uniform-convergence definition, retained at P104L045 and its metric bridge.",
+  "5.2.prose-candidate.P108L044": "Continuation of the open-base definition, retained at P108L043 with the open-union equivalence bridge."
 }

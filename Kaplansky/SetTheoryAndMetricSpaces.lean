@@ -67,3 +67,5 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteDiscrete
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.RealUniform
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Subsequences
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompleteMetrics
+import Kaplansky.SetTheoryAndMetricSpaces.Section5_2.Separability
+import Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableBridges

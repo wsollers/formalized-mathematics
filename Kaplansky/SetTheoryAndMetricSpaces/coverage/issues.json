@@ -196,5 +196,31 @@
     "review": "Image-reviewed starred exercise. Searched Mathlib metric-space and geometry modules for Menger convexity, metric midpoints and complete-space midpoint results; no result matching mere betweenness found.",
     "problem": "Mere existence of an interior point gives no quantitative reduction of the interval length. Repeated arbitrary subdivision therefore does not by itself prove convergence to a midpoint. Normed-space midpoint lemmas assume extra linear structure and do not apply.",
     "resolution": "Deferred under PROMPT section 9. A proposed Zorn argument orders pairs of segment endpoints bracketing half the original distance by nested metric segments. The missing formal lemma constructs bounds for arbitrary chains: choose endpoints approaching the supremum/infimum of their distance coordinates, prove both endpoint sequences Cauchy, and prove the limit pair bounds the whole chain. Once established, betweenness contradicts a minimal nondegenerate bracket. No stronger hypothesis or placeholder theorem is substituted."
+  },
+  {
+    "id": "section5-2-domains",
+    "status": "resolved",
+    "affected_items": [
+      "5.2.exercise-5",
+      "5.2.exercise-8",
+      "5.2.exercise-10"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 111,
+        "line_start": 45
+      },
+      {
+        "pdf_page": 112,
+        "line_start": 13
+      },
+      {
+        "pdf_page": 112,
+        "line_start": 19
+      }
+    ],
+    "review": "PDF images 111–112 inspected.",
+    "problem": "Exercise 5 fails for an empty family. Exercise 8 does not follow in ZFC: under failure of CH the discrete complete space of cardinality aleph one is smaller than the continuum. Exercise 10 needs a convention for empty countable subfamilies.",
+    "resolution": "Require a nonempty family in Exercise 5; explicitly state the CH-conditioned correction and the counterexample under failure of CH for Exercise 8; include the empty subfamily in Exercise 10. These are statement contracts; verification follows the corresponding proofs."
   }
 ]

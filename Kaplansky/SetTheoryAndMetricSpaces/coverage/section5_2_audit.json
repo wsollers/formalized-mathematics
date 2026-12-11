@@ -1,0 +1,31 @@
+{
+  "section": "5.2",
+  "source_span": {
+    "start": [
+      108,
+      26
+    ],
+    "end": [
+      112,
+      21
+    ]
+  },
+  "review": "complete",
+  "evidence": "PDF images 108–112 inspected in full alongside cached text. Section 5.3 on page 112 awaits its own audit.",
+  "paragraph_accounting": {
+    "108:28-40": "Separability alias/bridge, real and rational-coordinate Euclidean examples, discrete-density criterion and uncountable counterexample retained.",
+    "108:41-109:24": "Open-base alias/union bridge, all-opens and all-balls examples, Theorem 58 retained. Figure 12 illustrates its proof.",
+    "109:26-110:24": "Cover and subcover aliases, Theorem 59 and bridges for countable bases and Lindelof covers retained. In the proof, arbitrary points from balls of radius 1/n only give a 2/n proximity bound; choosing centers gives the stated 1/n bound. This proof-local slip does not change the theorem.",
+    "110:25-111:26": "Theorems 60–62 and condensation-point definition retained. Theorem 61 is proved without the unnecessary ambient uncountability hypothesis. Binary subdivision in Theorem 62 is proof-local and uses relative closed balls in subsequent subspaces.",
+    "111:31-112:21": "All ten exercises and all subparts retained. Exercise 5 needs a nonempty collection. Exercise 8 has a CH-dependent counterexample and is explicitly corrected, not silently proved under separability."
+  },
+  "domain_decisions": [
+    "Empty spaces are permitted throughout.",
+    "Theorem 58 needs density, not countability of the chosen dense set.",
+    "Exercise 4 uses a collection of sets, so the empty set can occur only once; indexed versions require nonempty members.",
+    "Exercise 5 adds nonemptiness of the family: the empty family satisfies the sequence condition but has no minimal element.",
+    "Exercise 6 assumes d is infinite and retains all three cardinal bounds.",
+    "Exercise 8 is valid under CH and is false when aleph one is smaller than the continuum, using a discrete complete space of size aleph one.",
+    "Exercise 10 includes the empty subfamily among countable subfamilies, preserving validity for the empty ambient space."
+  ]
+}

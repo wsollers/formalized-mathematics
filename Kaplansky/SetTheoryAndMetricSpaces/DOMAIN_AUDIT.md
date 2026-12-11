@@ -232,3 +232,13 @@ PDF images 98–108 were reviewed. Empty metric spaces remain allowed. Theorem 5
 Exercise 9 retains the nonempty-set hypothesis needed by the source real infimum (as in Section 4.4 Exercise 3). Exercise 13 explicitly assumes differentiability as well as a bounded derivative; Mathlib's totalized derivative alone would not express the source hypothesis. Exercise 16 includes both empty and full open subspaces, without applying the hint's reciprocal distance to an empty complement. Exercise 17 uses metric betweenness, not convexity in a vector space.
 
 The forward reference at PDF 106:39 to Appendix 1 Example 10 needs a terminology correction: completing the integers with the stated p-adic metric gives p-adic integers, not the entire p-adic field. The completion examples (including the integral metrics in Examples 9(b,c)) remain inventoried and explicitly linked to the Appendix 1 audit in issue `section5-1-appendix-completions`; they are not counted as verified.
+
+## Section 5.2: separability and cardinality
+
+PDF images 108–112 were inspected. Empty spaces remain permitted. Theorem 58 uses an arbitrary dense set; its rational-ball basis does not require that set to be countable. Theorem 61's countable-exception conclusion holds even if the ambient space is countable.
+
+Exercise 5 must require a nonempty family: the empty collection is vacuously closed under descending sequence intersections and contains no minimal member. Exercise 4 is stated for a collection of sets, allowing the empty set once; a family indexed with repetitions would require nonempty members to infer countability of its index set.
+
+Exercise 8, as printed, is false when CH fails. A discrete space of cardinality aleph one is complete, and if aleph one is strictly less than the continuum its cardinality contradicts the claimed lower bound. The corrected statement explicitly assumes CH; the failure-of-CH counterexample is also retained. No separability assumption is silently added. Theorem 62 itself correctly assumes separability and is unaffected.
+
+Exercise 10 quantifies over all countable subfamilies, including the empty one. Their intersection is the whole ambient space; this convention preserves the equivalence for the empty space without an extra nonemptiness assumption.

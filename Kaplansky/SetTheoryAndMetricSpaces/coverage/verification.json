@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 657,
-  "checked_constants_including_aliases": 1314,
+  "checked_declarations": 677,
+  "checked_constants_including_aliases": 1354,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -3102,6 +3102,64 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.theorem_58": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.RationalBallsAtDenseCentersFormBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.theorem_59": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparabilityCountableBaseAndLindelofEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.theorem_60": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableMetricSpaceHasCardinalityAtMostContinuum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.condensationPoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.CondensationPoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.theorem_61": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.AllButCountablyManyPointsAreCondensationPoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.theorem_62": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.UncountablePolishSpaceHasContinuumCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -5094,6 +5152,116 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.openCover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.OpenCover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.subcover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.Subcover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.openBaseCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.OpenBaseCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.countableBaseCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.CountableBaseCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.lindelofCoverCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.LindelofCoverCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.realSpaceSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.RealSpaceSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.euclideanSpaceSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.EuclideanSpaceSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.discreteDenseSubset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.DiscreteDenseSubset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.uncountableDiscreteNotSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.UncountableDiscreteNotSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.allOpensBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.AllOpensBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.allBallsBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.AllBallsBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -5214,6 +5382,10 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.DenseSet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.closedMap": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.ClosedMap": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.separable": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.Separable": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.openBase": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.OpenBase": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.emptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.EmptySet": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.singleton": [],
@@ -5357,7 +5529,9 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.openMap": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section4_4.OpenMap": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.subsequence": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Subsequence": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Subsequence": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.separabilityCriterion": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparabilityCriterion": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
@@ -5445,7 +5619,9 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/RealUniform.lean": "b00e18723ee65f0b856984f8964267aa5b362f7ef6c0aa8825bd3f1b6b7cf18c",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/ReciprocalSpace.lean": "0c866781bc089949e7eca7ead24e9403983b7342b11fbedcba35cf10aaa73a8c",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Subsequences.lean": "6be0f2e6575e9538b8037372019ccbcad12b575704f93d5e313fcf6233ab3976",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "e5c14b376b6f8f8ed785e94d9a4cbe0455fafa10ea7b6b0e0b81c55172dc04a1",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/Separability.lean": "e527de75c6dc6fb8df00e8950fe4df4b589f90a66624ee5cb8e85f362e8aafe9",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean": "72183a6b6dd8cf9190b1fda382f9ab7898e4616e488b2b8fc11a494fe4708d79",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "56fe7fb261b2ce7af0e47c4376e255b619ca51ebbb4f97ea400d954306be7526",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

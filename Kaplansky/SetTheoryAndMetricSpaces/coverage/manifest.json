@@ -8876,13 +8876,15 @@
         "printed_page": "94",
         "line_start": 31
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.definition_P108L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.separable",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.Separable",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/Separability.lean",
+      "summary": "A space is separable when it has a countable dense subset.",
+      "mathlib_reference": "TopologicalSpace.SeparableSpace",
+      "proof_origin": "mathlib"
     },
     {
       "id": "5.2.definition.P108L043",
@@ -8896,33 +8898,15 @@
         "printed_page": "94",
         "line_start": 43
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.definition_P108L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "5.2.prose-candidate.P108L044",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "5.2",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 108,
-        "printed_page": "94",
-        "line_start": 44
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.prose_candidate_P108L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.openBase",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.OpenBase",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/Separability.lean",
+      "summary": "An open base is a topological basis.",
+      "mathlib_reference": "TopologicalSpace.IsTopologicalBasis",
+      "proof_origin": "mathlib"
     },
     {
       "id": "theorem-58",
@@ -8938,11 +8922,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.theorem_58",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.RationalBallsAtDenseCentersFormBase",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/Separability.lean",
+      "summary": "Open balls with rational radii and centers in any dense subset form a topological basis.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-59",
@@ -8958,11 +8944,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.theorem_59",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparabilityCountableBaseAndLindelofEquivalence",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/Separability.lean",
+      "summary": "For a metric space, separability, a countable open base and the Lindelof property are equivalent.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-60",
@@ -8978,11 +8966,15 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.theorem_60",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableMetricSpaceHasCardinalityAtMostContinuum",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [
+        "4.3.exercise-11"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/Separability.lean",
+      "summary": "A separable metric space has cardinality at most the continuum.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.definition.P110L035",
@@ -8996,13 +8988,15 @@
         "printed_page": "96",
         "line_start": 35
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.definition_P110L035",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.condensationPoint",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.CondensationPoint",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/Separability.lean",
+      "summary": "A condensation point has no countable neighborhood.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-61",
@@ -9018,11 +9012,13 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.theorem_61",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.AllButCountablyManyPointsAreCondensationPoints",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/Separability.lean",
+      "summary": "All but countably many points in a separable metric space are condensation points; uncountability of the whole space is unnecessary for this conclusion.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-62",
@@ -9038,11 +9034,15 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.theorem_62",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.UncountablePolishSpaceHasContinuumCardinality",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "dependencies": [
+        "theorem-60"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/Separability.lean",
+      "summary": "An uncountable complete separable metric space has cardinality continuum.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.exercise-1",
@@ -9057,12 +9057,14 @@
         "line_start": 31
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableSubspaces",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Every metric subspace of a separable metric space is separable.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.exercise-2",
@@ -9077,12 +9079,14 @@
         "line_start": 34
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.CountableUnionSeparable",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A countable union of separable metric subspaces is separable.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.exercise-3",
@@ -9097,12 +9101,14 @@
         "line_start": 37
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.ContinuousImagesSeparableNotComplete",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Continuous surjective images preserve separability; completeness is not preserved, as witnessed by a continuous surjection from a complete space onto an incomplete space.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.exercise-4",
@@ -9117,12 +9123,14 @@
         "line_start": 42
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableIffDisjointOpenCollectionsCountable",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A metric space is separable iff each pairwise disjoint collection of open sets is countable. Collections of sets may contain the empty set once.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.exercise-5",
@@ -9137,12 +9145,14 @@
         "line_start": 45
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_5",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.DescendingClosedFamilyMinimal",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A nonempty collection of closed subsets of a separable metric space, closed under intersections of descending sequences, has a minimal member. Nonemptiness corrects the source.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.exercise-6",
@@ -9157,12 +9167,14 @@
         "line_start": 3
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_6",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.DensityBaseCoverCardinalEquivalence",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "For any infinite cardinal d, having a dense set of size at most d, an open base of size at most d, and subcovers of size at most d for every open cover are equivalent.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.exercise-7",
@@ -9177,12 +9189,14 @@
         "line_start": 10
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_7",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableClosure",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The closure of a separable metric subspace is separable.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.exercise-8",
@@ -9197,12 +9211,14 @@
         "line_start": 13
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_8",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.CompleteUncountableCardinalCorrection",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The claimed lower bound by the continuum for all uncountable complete metric spaces requires CH: under CH it holds; when aleph one is less than the continuum a discrete complete space of size aleph one is a counterexample.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.exercise-9",
@@ -9217,12 +9233,14 @@
         "line_start": 16
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_9",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.BoundedRealSequencesNotSeparable",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The supremum metric space of all bounded real sequences is not separable.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "5.2.exercise-10",
@@ -9237,12 +9255,14 @@
         "line_start": 19
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.exercise_10",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparableIffCountableClosedIntersectionProperty",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Separability is equivalent to the following: a family of closed sets has nonempty intersection whenever all its countable subfamilies have nonempty intersection. Countable subfamilies include the empty one.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-63",
@@ -17851,6 +17871,270 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedFunctionMetricConvergence",
       "mathlib_reference": "BoundedContinuousFunction.tendsto_iff_tendstoUniformly",
       "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.2.definition.P109L026O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 109,
+        "printed_page": "95",
+        "line_start": 26
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "An indexed collection of open sets covering the whole space.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.openCover",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.OpenCover",
+      "mathlib_reference": "TopologicalSpace.IsOpenCover",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.2.definition.P109L028O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 109,
+        "printed_page": "95",
+        "line_start": 28
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "A restriction of an open family to a subset of indices which still covers.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.subcover",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.Subcover",
+      "mathlib_reference": "TopologicalSpace.IsOpenCover",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.2.theorem.P108L032O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 108,
+        "printed_page": "94",
+        "line_start": 32
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "Separability is equivalent to existence of a countable dense subset.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.separabilityCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.SeparabilityCriterion",
+      "mathlib_reference": "TopologicalSpace.exists_countable_dense",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.2.theorem.P108L044O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 108,
+        "printed_page": "94",
+        "line_start": 44
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "A family is a topological basis iff its members are open and every open set is a union of members.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.openBaseCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.OpenBaseCriterion",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.2.theorem.P109L034O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 109,
+        "printed_page": "95",
+        "line_start": 34
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "Second countability is equivalent to existence of a countable topological basis.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.countableBaseCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.CountableBaseCriterion",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.2.theorem.P109L035O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 109,
+        "printed_page": "95",
+        "line_start": 35
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "The Lindelof property is equivalent to every open cover admitting a countable subcover.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.lindelofCoverCriterion",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.LindelofCoverCriterion",
+      "mathlib_reference": "isLindelof_iff_countable_subcover",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.2.example.P108L034O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 108,
+        "printed_page": "94",
+        "line_start": 34
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "The real line is separable and the rational casts are dense.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.realSpaceSeparable",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.RealSpaceSeparable",
+      "mathlib_reference": "Rat.denseRange_cast",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.2.example.P108L035O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 108,
+        "printed_page": "94",
+        "line_start": 35
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "Euclidean n-space is separable, with rational-coordinate vectors dense.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.euclideanSpaceSeparable",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.EuclideanSpaceSeparable",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.2.theorem.P108L037O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 108,
+        "printed_page": "94",
+        "line_start": 37
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "In a discrete space a subset is dense iff it is the whole space.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.discreteDenseSubset",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.DiscreteDenseSubset",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "5.2.example.P108L039O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 108,
+        "printed_page": "94",
+        "line_start": 39
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "An uncountable discrete space is not separable.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.uncountableDiscreteNotSeparable",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.UncountableDiscreteNotSeparable",
+      "mathlib_reference": "TopologicalSpace.separableSpace_iff_countable",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.2.example.P108L046O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 108,
+        "printed_page": "94",
+        "line_start": 46
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "All open sets form an open base.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.allOpensBase",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.AllOpensBase",
+      "mathlib_reference": "TopologicalSpace.isTopologicalBasis_opens",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "5.2.example.P108L047O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "5.2",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 108,
+        "printed_page": "94",
+        "line_start": 47
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_2/SeparableBridges.lean",
+      "source_review": "image-reviewed",
+      "summary": "All open balls form an open base in a metric space.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.allBallsBase",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_2.AllBallsBase",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {
@@ -17951,7 +18235,8 @@
     "5.1.prose-candidate.P103L034": "Proof-local well-definedness of the extension, covered by Theorem 52.",
     "5.1.prose-candidate.P104L004": "Proof-local distance equality, covered by the isometry conclusion of Theorem 52.",
     "5.1.prose-candidate.P104L012": "Transition to the immediately following completion definition.",
-    "5.1.prose-candidate.P104L046": "Continuation of the uniform-convergence definition, retained at P104L045 and its metric bridge."
+    "5.1.prose-candidate.P104L046": "Continuation of the uniform-convergence definition, retained at P104L045 and its metric bridge.",
+    "5.2.prose-candidate.P108L044": "Continuation of the open-base definition, retained at P108L043 with the open-union equivalence bridge."
   },
   "supporting_declarations": [
     {
@@ -18725,35 +19010,35 @@
       "printed_page": "94",
       "librarian_printed_page": "94",
       "librarian_text_sha256": "7110e7e052e87e3f4d15e11f15a701e4047ec4c971397052d8bfdb281ad3cfe3",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 109,
       "printed_page": "95",
       "librarian_printed_page": "95",
       "librarian_text_sha256": "ce94788ae94327bdc4a7527630cefde4cc877fe36ccd664f95d451fc239576bb",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 110,
       "printed_page": "96",
       "librarian_printed_page": "96",
       "librarian_text_sha256": "77dca331826419d033b687bafeb3516cdfe430419988c99e853e982a1c02882d",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 111,
       "printed_page": "97",
       "librarian_printed_page": "97",
       "librarian_text_sha256": "81480dea8fb41eaa3db5f52b842c3216a45f14b49cbb7796ac0c793dffcb5b11",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 112,
       "printed_page": "98",
       "librarian_printed_page": "98",
       "librarian_text_sha256": "c3de439e943227523964e33f51500aa2e3d970579bda61aff5d33ab96e770f6b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 113,
