@@ -1,1 +1,1 @@
-import Landau.FoundationsOfAnalysis.ChapterV.FiniteSumLaws
+import Landau.FoundationsOfAnalysis.ChapterV.FiniteReindexing

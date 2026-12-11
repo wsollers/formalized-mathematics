@@ -308,3 +308,11 @@ equivalence; no empty sequence is included because `x` remains positive.
 The unique prefix-fold function starts at the first term, and Definition 69
 selects its final value. These are actual functions and operations, including
 the unnumbered conventions, rather than propositions about placeholder symbols.
+
+For Theorem 283, `List.ofFn` enumerates exactly the finite sequence domain.
+Injectivity gives a duplicate-free index list and surjectivity gives every
+index; equality of occurrence counts proves that reindexing is a permutation.
+Lean core supplies the generic permutation fold theorem. The independently
+proved `finiteFold_eq_listFold` bridge identifies this fold with Definition 69;
+the temporary fold identity element does not extend Landau's definition to
+empty sequences. No new axioms or mathlib dependency are introduced.

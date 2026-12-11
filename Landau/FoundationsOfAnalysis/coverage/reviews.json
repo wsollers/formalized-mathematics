@@ -4807,5 +4807,23 @@
       "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold_combine"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  "theorem-283": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumsAndProductsAreInvariantUnderBijections",
+    "summary": "Finite Sums And Products Are Invariant Under Bijections.",
+    "status": "verified",
+    "dependencies": [
+      "V.S8.definition.P126L014O01",
+      "definition-57",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_assoc",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_comm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.bijective_indices_perm",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_listFold"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
   }
 }

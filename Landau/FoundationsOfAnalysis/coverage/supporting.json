@@ -3184,5 +3184,98 @@
       "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticIdentity",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.arithmeticIdentity",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "arithmetic Identity.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-59",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticIdentity_left",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.arithmeticIdentity_left",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "arithmetic Identity left.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticIdentity",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_comm",
+      "theorem-210",
+      "theorem-222"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.listFold_eq_prefixFold",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.listFold_eq_prefixFold",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "list Fold eq prefix Fold.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticIdentity",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticIdentity_left",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold_restrict",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.restrictSequence"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_listFold",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_listFold",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "finite Fold eq list Fold.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticIdentity",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.listFold_eq_prefixFold"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.injective_indices_nodup",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.injective_indices_nodup",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "injective indices nodup.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.bijective_indices_perm",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.bijective_indices_perm",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "bijective indices perm.",
+    "status": "verified",
+    "dependencies": [
+      "V.S8.definition.P126L014O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.injective_indices_nodup"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
   }
 ]

@@ -2086,5 +2086,30 @@
       "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_interchange"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "V.S8.definition.P131L044O01",
+    "kind": "definition",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 131,
+      "printed_page": "117",
+      "line_start": 44
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p131_l044_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ReindexedComplexSequence",
+    "source_review": "image-reviewed",
+    "summary": "Reindexed Complex Sequence.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean"
   }
 ]

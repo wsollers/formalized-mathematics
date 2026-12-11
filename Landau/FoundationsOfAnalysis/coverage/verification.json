@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 625,
-  "checked_constants_including_aliases": 1042,
+  "checked_declarations": 633,
+  "checked_constants_including_aliases": 1052,
   "axiom_dependencies": {
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_2": [
       "propext",
@@ -3196,6 +3196,16 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.theorem_283": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumsAndProductsAreInvariantUnderBijections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.Section1.unnumbered_supporting_result_p016_l029_o01": [
       "propext",
       "Quot.sound"
@@ -3674,6 +3684,14 @@
     "Landau.FoundationsOfAnalysis.ChapterV.Section8.FourTermSumOrProductInterchange": [
       "propext",
       "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p131_l044_o01": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.Section8.ReindexedComplexSequence": [
+      "propext",
       "Quot.sound"
     ],
     "Landau.FoundationsOfAnalysis.ChapterI.instAdd": [
@@ -4609,6 +4627,35 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Landau.FoundationsOfAnalysis.ChapterV.arithmeticIdentity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.arithmeticIdentity_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.listFold_eq_prefixFold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_listFold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.injective_indices_nodup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Landau.FoundationsOfAnalysis.ChapterV.bijective_indices_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Landau.FoundationsOfAnalysis.ChapterI.axiom_1": [],
     "Landau.FoundationsOfAnalysis.ChapterI.OneIsANaturalNumber": [],
     "Landau.FoundationsOfAnalysis.ChapterII.definition_7": [],
@@ -4677,10 +4724,11 @@
     "Landau/FoundationsOfAnalysis/ChapterV/Division.lean": "e108b0eb6fc012cd0a28053591c1185c0d2c9d0350963fab00a68134e5c1175c",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean": "09cb2f98a30008b8cc9f69c7b3c768990bc7d65f3851fe9720659a3253a12343",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean": "d19b7fc5e65a629d738552489a4a2eda47ce99d11d7d52ad202cad218ffd5a3f",
+    "Landau/FoundationsOfAnalysis/ChapterV/FiniteReindexing.lean": "565c741f3b6787b1e2f96f20701a18645006e2443417bf8c7bdf6ba489a9e274",
     "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean": "c0806c909c76ded9813e2a972381024ff444956b47b0e6d7bc5cbaaea4691dc0",
     "Landau/FoundationsOfAnalysis/ChapterV/Multiplication.lean": "cc4b85c24cf74fdaca3eec0b3bb89a272c0dbe8c74c8d66cb0592a077b9dda07",
     "Landau/FoundationsOfAnalysis/ChapterV/QuotientLaws.lean": "cf53ca9c929fb409118a4a09705227cd3d27610958702716a750505863b2da97",
     "Landau/FoundationsOfAnalysis/ChapterV/SubtractionLaws.lean": "e3e9689bb2266492f2f3fe6f82f67bc33bbe05cc01e98a1ef51d9b6bb0dfde4c",
-    "Landau.lean": "c7d6511fbca73f1e3baddacdb8112883c03b4eb53bcd41d09fe46c636d2c4c0e"
+    "Landau.lean": "e4d3ee146ce95b957309b81ae8de0f27521c26506cbe100c3c40f842b60e8d3e"
   }
 }
