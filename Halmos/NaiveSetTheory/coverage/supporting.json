@@ -439,5 +439,32 @@
     "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.FiniteChoiceSequence",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section15.FiniteChoiceSequence",
+    "readable_alias": null,
+    "purpose": "The canonical natural recursion iterating the source finite-set adjoining map.",
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RecursiveSelectedInCarrier",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section15.RecursiveSelectedInCarrier",
+    "readable_alias": null,
+    "purpose": "The selected sequence takes its values in the original infinite set.",
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ShiftAlongOmegaBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section15.ShiftAlongOmegaBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib function extension implements successor on the embedded naturals and identity off the range.",
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

@@ -6755,9 +6755,12 @@
       "S03.prose-candidate.P016L018",
       "S01.axiom.P010L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.nonempty_iff_ne_empty",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P067L015": {
     "kind": "theorem",
@@ -6769,9 +6772,12 @@
       "S12.theorem.P054L024",
       "S06.theorem.P033L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.univ_pi_eq_empty_iff",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P067L017": {
     "kind": "theorem",
@@ -6781,9 +6787,11 @@
       "S09.definition.P044L019",
       "S08.exercise.P041L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.axiom.P067L020": {
     "kind": "axiom",
@@ -6793,9 +6801,12 @@
       "S09.definition.P044L019",
       "S09.definition.P043L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.choice_isFunc, ZFSet.choice_mem_aux",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.prose-candidate.P067L022": {
     "kind": "theorem",
@@ -6806,9 +6817,11 @@
       "S09.definition.P044L019",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.prose-candidate.P068L010": {
     "kind": "theorem",
@@ -6819,9 +6832,11 @@
       "S08.prose-candidate.P039L034",
       "S08.exercise.P041L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.prose-candidate.P068L018": {
     "kind": "definition",
@@ -6833,9 +6848,11 @@
       "S05.definition.P025L004",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.prose-candidate.P068L013": {
     "kind": "theorem",
@@ -6845,9 +6862,11 @@
       "S15.prose-candidate.P068L010",
       "S15.prose-candidate.P068L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P068L019": {
     "kind": "theorem",
@@ -6858,9 +6877,11 @@
       "S13.prose-candidate.P061L010",
       "S13.prose-candidate.P060L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P068L025": {
     "kind": "theorem",
@@ -6872,9 +6893,11 @@
       "S08.definition.P039L013",
       "S10.definition.P048L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P068L025O02": {
     "kind": "theorem",
@@ -6886,9 +6909,11 @@
       "S09.definition.P044L019",
       "S10.definition.P048L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.exercise.P068L031": {
     "kind": "exercise",
@@ -6900,9 +6925,11 @@
       "S08.notation.P038L024",
       "S09.definition.P044L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.prose-candidate.P068L033": {
     "kind": "exercise",
@@ -6915,9 +6942,11 @@
       "S06.prose-candidate.P032L012",
       "S09.definition.P044L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Choice.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P068L037": {
     "kind": "theorem",
@@ -6932,9 +6961,11 @@
       "S13.theorem.P059L039",
       "S15.theorem.P069L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.definition.P069L015": {
     "kind": "definition",
@@ -6945,9 +6976,12 @@
       "S05.prose-candidate.P027L042",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Finite",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.prose-candidate.P069L016": {
     "kind": "theorem",
@@ -6958,9 +6992,12 @@
       "S13.prose-candidate.P061L010",
       "S05.definition.P025L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Infinite.sdiff",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.prose-candidate.P069L018": {
     "kind": "definition",
@@ -6973,9 +7010,11 @@
       "S13.theorem.P061L035",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P069L019": {
     "kind": "theorem",
@@ -6986,9 +7025,11 @@
       "S12.theorem.P056L024",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.definition.P069L020": {
     "kind": "definition",
@@ -6999,9 +7040,11 @@
       "S15.prose-candidate.P068L018",
       "S15.prose-candidate.P069L016"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P069L023": {
     "kind": "theorem",
@@ -7012,9 +7055,11 @@
       "S15.prose-candidate.P068L018",
       "S05.definition.P025L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P069L023O02": {
     "kind": "theorem",
@@ -7024,9 +7069,11 @@
       "S15.definition.P069L020",
       "S15.theorem.P069L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P069L024": {
     "kind": "theorem",
@@ -7037,9 +7084,11 @@
       "S12.theorem.P054L024",
       "S13.prose-candidate.P060L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P069L025": {
     "kind": "theorem",
@@ -7051,9 +7100,11 @@
       "S15.theorem.P069L024",
       "S13.theorem.P059L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.prose-candidate.P069L031": {
     "kind": "theorem",
@@ -7066,9 +7117,11 @@
       "S13.prose-candidate.P060L025",
       "S15.theorem.P069L037"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.definition.P069L035": {
     "kind": "definition",
@@ -7080,9 +7133,12 @@
       "S08.notation.P038L010",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.extend",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.theorem.P069L037": {
     "kind": "theorem",
@@ -7094,9 +7150,11 @@
       "S12.theorem.P054L032",
       "S12.prose-candidate.P057L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S15.prose-candidate.P069L039": {
     "kind": "notation",
@@ -7105,9 +7163,12 @@
     "dependencies": [
       "S15.prose-candidate.P069L031"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Infinite",
+    "representation_note": "Ordinary Mathlib set and function statements in Lean foundations. Choice equivalences are implications between explicit selection propositions; no source-axiom derivability or independence claim is made. The choice axiom itself is stated for ZFSet."
   },
   "S16.definition.P070L012": {
     "kind": "definition",

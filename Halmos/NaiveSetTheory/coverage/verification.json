@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 501,
-  "checked_constants_including_aliases": 953,
+  "checked_declarations": 531,
+  "checked_constants_including_aliases": 1010,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -514,6 +514,84 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section14.LexicographicNaturalPairOrder": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.prose_candidate_P067L007": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.NonemptyIffHasMember": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.axiom_P067L020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.Choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.prose_candidate_P067L022": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section15.ChoiceAsIndexedSelection": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section15.prose_candidate_P068L010": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section15.ChoiceForCollection": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section15.prose_candidate_P068L013": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section15.ChoiceFunctionExists": [
+      "Classical.choice"
+    ],
+    "Halmos.NaiveSetTheory.Section15.prose_candidate_P068L033": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.ChoiceIffDisjointTransversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.InfiniteMinusFiniteNonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L018": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.ChoiceAdjoinMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L031": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.InfiniteIffEquinumerousProperSubset": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.primitive_P010L010": [
@@ -2258,6 +2336,134 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P067L015": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.FiniteProductEmptyIffFactorEmpty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P067L017": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.EmptyIndexedProduct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P068L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.FiniteCollectionChoiceWithoutChoiceAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P068L025O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.ChoiceIffChoiceFunctions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P068L037": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.InfiniteHasOmegaSubset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P069L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.RecursiveFiniteChoiceSequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.definition_P069L020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.RecursiveSelectedSequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P069L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.SelectedValueOutsideCurrentSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P069L023O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.SelectedValueInNextSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P069L024": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.RecursiveFiniteSetsMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P069L025": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.RecursiveSelectedSequenceInjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.definition_P069L035": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.ShiftAlongOmegaEmbedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.theorem_P069L037": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.ShiftEmbeddingIsProperSelfInjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -2433,6 +2639,21 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section15.FiniteChoiceSequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.RecursiveSelectedInCarrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section15.ShiftAlongOmegaBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
     "Halmos.NaiveSetTheory.Section01.PureSets": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
@@ -2557,6 +2778,10 @@
     "Halmos.NaiveSetTheory.Section14.SupremumUnique": [],
     "Halmos.NaiveSetTheory.Section14.prose_candidate_P066L011": [],
     "Halmos.NaiveSetTheory.Section14.CoordinatewiseNaturalPairOrder": [],
+    "Halmos.NaiveSetTheory.Section15.prose_candidate_P068L018": [],
+    "Halmos.NaiveSetTheory.Section15.ChoiceFunction": [],
+    "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L039": [],
+    "Halmos.NaiveSetTheory.Section15.DedekindInfinityConvention": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -2821,6 +3046,12 @@
     "Halmos.NaiveSetTheory.Section14.Supremum": [],
     "Halmos.NaiveSetTheory.Section14.theorem_P066L011O02": [],
     "Halmos.NaiveSetTheory.Section14.CoordinatewiseNaturalPairOrderIsPartial": [],
+    "Halmos.NaiveSetTheory.Section15.theorem_P068L025": [],
+    "Halmos.NaiveSetTheory.Section15.ChoiceIffCollectionSelection": [],
+    "Halmos.NaiveSetTheory.Section15.exercise_P068L031": [],
+    "Halmos.NaiveSetTheory.Section15.ChoiceIffRelationUniformization": [],
+    "Halmos.NaiveSetTheory.Section15.definition_P069L015": [],
+    "Halmos.NaiveSetTheory.Section15.FiniteSubsets": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": [],
     "Halmos.NaiveSetTheory.Section09.FamilyUnionBridge": [],
@@ -2859,9 +3090,11 @@
     "Halmos/NaiveSetTheory/Section14/Bounds.lean": "6967e514d5929ab94108c4514f15eccf730f22ab4fda99fc7b18662f41741148",
     "Halmos/NaiveSetTheory/Section14/Examples.lean": "4aa965363ce7e3c16625160067a5d61960ad98ad36aa33b740dcf59ea4394af7",
     "Halmos/NaiveSetTheory/Section14/Orders.lean": "240740d3a716ba2f680b75cd463b579c1aca2bc762703ec2f29be538e129a940",
-    "Halmos/NaiveSetTheory.lean": "592bac70a0edd3cc6739c30b87f8e07e52b057c6e180961dc929724d4c1bd140",
+    "Halmos/NaiveSetTheory/Section15/Choice.lean": "a48ed9f25a2ba6d5b297173b779b5117ecc2df2be72db3ec2e20b0c05fefc8d6",
+    "Halmos/NaiveSetTheory/Section15/Infinite.lean": "02db2120edc80d193b7f77622c6525d738bad3f0937f36821a42d34e0fa12c90",
+    "Halmos/NaiveSetTheory.lean": "814d882c5d1a10d6520c1e2cda6f317c5ebb374b8d9a301d3e27abdbbe48d0ec",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "0fb9fd00bda71d94e766186fd34956bb2a9de9d630fc9d7d77de87bfba49be1a"
+  "manifest_sha256": "18d85ec329309ac785fb5a2b005017419cc910dbe7287119571c0199687b3ebd"
 }
