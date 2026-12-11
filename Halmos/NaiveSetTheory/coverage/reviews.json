@@ -4719,10 +4719,12 @@
       "S11.theorem.P052L035",
       "S08.definition.P040L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "I",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.omega_zero"
   },
   "S12.theorem.P054L018": {
     "kind": "theorem",
@@ -4732,10 +4734,12 @@
       "S11.theorem.P052L035",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "II",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.omega_succ"
   },
   "S12.theorem.P054L024": {
     "kind": "theorem",
@@ -4746,10 +4750,13 @@
       "S01.theorem.P011L028",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "III",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.rec",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.theorem.P054L032": {
     "kind": "theorem",
@@ -4759,10 +4766,13 @@
       "S11.theorem.P053L014",
       "S08.definition.P040L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "IV",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.succ_ne_zero",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.prose-candidate.P055L011": {
     "kind": "theorem",
@@ -4773,10 +4783,12 @@
       "S11.prose-candidate.P051L042",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "i",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.not_subset_of_mem"
   },
   "S12.prose-candidate.P055L014": {
     "kind": "definition",
@@ -4786,9 +4798,11 @@
       "S01.prose-candidate.P011L014",
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.IsTransitive"
   },
   "S12.theorem.P055L012": {
     "kind": "theorem",
@@ -4799,10 +4813,12 @@
       "S12.prose-candidate.P055L014",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "ii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.isOrdinal_toZFSet"
   },
   "S12.theorem.P055L023": {
     "kind": "theorem",
@@ -4812,9 +4828,11 @@
       "S12.prose-candidate.P055L011",
       "S01.prose-candidate.P011L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.mem_irrefl"
   },
   "S12.theorem.P054L037": {
     "kind": "theorem",
@@ -4825,10 +4843,13 @@
       "S12.theorem.P055L012",
       "S11.prose-candidate.P051L042"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "V",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.succ_injective",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.prose-candidate.P056L021": {
     "kind": "theorem",
@@ -4839,9 +4860,11 @@
       "S08.definition.P038L004",
       "S08.notation.P038L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.definition.P056L028": {
     "kind": "definition",
@@ -4854,9 +4877,11 @@
       "S02.axiom.P014L013",
       "S08.notation.P038L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.theorem.P056L030": {
     "kind": "theorem",
@@ -4868,9 +4893,11 @@
       "S12.theorem.P054L037",
       "S12.theorem.P054L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.prose-candidate.P056L032": {
     "kind": "theorem",
@@ -4880,9 +4907,11 @@
       "S12.theorem.P056L030",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.prose-candidate.P056L033": {
     "kind": "theorem",
@@ -4895,9 +4924,11 @@
       "S12.theorem.P054L037",
       "S05.definition.P025L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.theorem.P056L024": {
     "kind": "theorem",
@@ -4908,9 +4939,12 @@
       "S12.prose-candidate.P056L033",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.iterate_succ_apply'",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.prose-candidate.P057L021": {
     "kind": "notation",
@@ -4920,9 +4954,12 @@
       "S12.theorem.P056L024",
       "S12.prose-candidate.P056L021"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.iterate",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.exercise.P057L028": {
     "kind": "exercise",
@@ -4932,10 +4969,13 @@
       "S12.theorem.P055L023",
       "S11.theorem.P053L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "source_locator_note": "Exercise heading is extracted at line 28 after its body; the first assertion is at line 23, confirmed from the image.",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.lt_succ_self",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.prose-candidate.P057L024": {
     "kind": "exercise",
@@ -4945,9 +4985,12 @@
       "S12.theorem.P054L024",
       "S12.theorem.P054L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.exists_eq_succ_of_ne_zero",
+    "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
   },
   "S12.exercise.P057L024O02": {
     "kind": "exercise",
@@ -4958,9 +5001,10 @@
       "S12.prose-candidate.P055L014",
       "S11.definition.P052L034O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "proved_here"
   },
   "S12.prose-candidate.P057L025": {
     "kind": "exercise",
@@ -4971,9 +5015,12 @@
       "S12.theorem.P055L012",
       "S12.theorem.P055L023"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.find, Nat.find_spec, Nat.find_min'",
+    "representation_note": "Proves the stronger least-element statement for every nonempty subset of Nat. The source bounded subset is a special case, and ordinal membership corresponds to the strict natural order under the finite-numeral bridge."
   },
   "S13.prose-candidate.P058L008": {
     "kind": "definition",

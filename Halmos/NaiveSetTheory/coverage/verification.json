@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 349,
-  "checked_constants_including_aliases": 670,
+  "checked_declarations": 370,
+  "checked_constants_including_aliases": 711,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -336,6 +336,68 @@
     ],
     "Halmos.NaiveSetTheory.Section11.SuccessorSetIntersection": [
       "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.prose_candidate_P055L011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.NaturalNotSubsetOfMember": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.prose_candidate_P055L014": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.TransitiveSet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.prose_candidate_P056L021": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.NaturalRecursionUnique": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.theorem_P056L024": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.Recursion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.prose_candidate_P056L032": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.RecursionRelationTotal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.prose_candidate_P056L033": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.RecursionRelationSingleValued": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.prose_candidate_P057L025": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.SubsetOfNaturalHasLeastMember": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section01.primitive_P010L010": [
@@ -1668,6 +1730,76 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section12.theorem_P054L011": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.ZeroIsNatural": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.theorem_P054L018": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.SuccessorIsNatural": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.theorem_P054L024": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.NaturalInduction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.theorem_P054L032": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section12.NaturalSuccessorNonzero": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Section12.theorem_P055L012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.NaturalIsTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.theorem_P055L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.NaturalNotSelfMember": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.theorem_P056L030": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.RecursionLeastClosedRelation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.exercise_P057L024O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section12.OmegaIsTransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.ProperSubsetBridge": [
       "propext",
       "Classical.choice",
@@ -1776,6 +1908,10 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section12.TransitiveSetBridge": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
     "Halmos.NaiveSetTheory.Section01.PureSets": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
@@ -1850,6 +1986,12 @@
     "Halmos.NaiveSetTheory.Section10.LeftInverseImpliesInjectiveAndOnto": [],
     "Halmos.NaiveSetTheory.Section11.prose_candidate_P052L041": [],
     "Halmos.NaiveSetTheory.Section11.NaturalNumber": [],
+    "Halmos.NaiveSetTheory.Section12.prose_candidate_P057L021": [],
+    "Halmos.NaiveSetTheory.Section12.DefinitionByInduction": [],
+    "Halmos.NaiveSetTheory.Section12.prose_candidate_P057L024": [],
+    "Halmos.NaiveSetTheory.Section12.NonzeroNaturalIsSuccessor": [],
+    "Halmos.NaiveSetTheory.Section12.exercise_P057L028": [],
+    "Halmos.NaiveSetTheory.Section12.NaturalDiffersFromSuccessor": [],
     "Halmos.NaiveSetTheory.Section01.notation_P010L026": [],
     "Halmos.NaiveSetTheory.Section01.SetEquality": [],
     "Halmos.NaiveSetTheory.Section01.theorem_P011L024": [],
@@ -2032,6 +2174,10 @@
     "Halmos.NaiveSetTheory.Section11.Sequence": [],
     "Halmos.NaiveSetTheory.Section11.notation_P053L017": [],
     "Halmos.NaiveSetTheory.Section11.SequenceOperationNotation": [],
+    "Halmos.NaiveSetTheory.Section12.theorem_P054L037": [],
+    "Halmos.NaiveSetTheory.Section12.NaturalSuccessorInjective": [],
+    "Halmos.NaiveSetTheory.Section12.definition_P056L028": [],
+    "Halmos.NaiveSetTheory.Section12.RecursionClosedRelations": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceRelationBridge": [],
     "Halmos.NaiveSetTheory.Section07.EquivalenceClassBridge": [],
     "Halmos.NaiveSetTheory.Section09.FamilyUnionBridge": [],
@@ -2058,9 +2204,10 @@
     "Halmos/NaiveSetTheory/Section10/Composites.lean": "6d98f724b511a9716ca0ec64a54fbaee3da9859a6e7325db2bc03336c8f8f06d",
     "Halmos/NaiveSetTheory/Section10/Images.lean": "a84ff5942b304724ce89df61a5bb2b9dc0317579c314cba74e5d666f2ee8a62b",
     "Halmos/NaiveSetTheory/Section11/Infinity.lean": "a857d4c75bac25ef9be8a0c1b34be21f0124ceadb3e43dc61028c7f5afbe06cd",
-    "Halmos/NaiveSetTheory.lean": "435413a6265ae4979f76e68e17bc5ef15a25dd0869724007c6c6b4777c202159",
+    "Halmos/NaiveSetTheory/Section12/Peano.lean": "604485e6153c9d20af2891cc3b3f205630a1434e50e45e1d2c420342c2b8047b",
+    "Halmos/NaiveSetTheory.lean": "9fee84c3cb33cbe4083a04a44bb67986264dd74fcf8e15cd2d2bc19fa00112e6",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
   "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "688da2c7dab13de0cc4010d0e3158a81d32c6ba2476104f82630092e394b38e0"
+  "manifest_sha256": "4a6b27dd63fcd4680210afc8881ae947fd3344998d16353b801ca790647bf81d"
 }

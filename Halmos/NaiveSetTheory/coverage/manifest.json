@@ -2254,11 +2254,13 @@
         "S11.prose-candidate.P051L042",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
       "summary": "For natural n and x in n, n is not included in x. Source auxiliary (i), proved by induction without Foundation.",
-      "original_subpart": "i"
+      "original_subpart": "i",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.not_subset_of_mem"
     },
     {
       "id": "S12.prose-candidate.P055L014",
@@ -2279,10 +2281,12 @@
         "S01.prose-candidate.P011L014",
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "E is transitive iff every member of E is included in E; equivalently x in y and y in E imply x in E. Distinguish transitivity of a binary relation."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "E is transitive iff every member of E is included in E; equivalently x in y and y in E imply x in E. Distinguish transitivity of a binary relation.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.IsTransitive"
     },
     {
       "id": "S12.prose-candidate.P056L021",
@@ -2304,10 +2308,12 @@
         "S08.definition.P038L004",
         "S08.notation.P038L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Given a in X and f:X to X, at most one u:Omega to X satisfies u(0)=a and u(n+)=f(u(n))."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "Given a in X and f:X to X, at most one u:Omega to X satisfies u(0)=a and u(n+)=f(u(n)).",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.theorem.P056L024",
@@ -2329,10 +2335,13 @@
         "S12.prose-candidate.P056L033",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a in X and f:X to X, there exists a function u:Omega to X with u(0)=a and u(n+)=f(u(n)) for every natural n."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "For a in X and f:X to X, there exists a function u:Omega to X with u(0)=a and u(n+)=f(u(n)) for every natural n.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Function.iterate_succ_apply'",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.prose-candidate.P056L032",
@@ -2353,10 +2362,12 @@
         "S12.theorem.P056L030",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The least closed relation has a value in X at every natural number; this implicit prerequisite to the source's at-most-one proof follows by induction from its initial pair and closure."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "The least closed relation has a value in X at every natural number; this implicit prerequisite to the source's at-most-one proof follows by induction from its initial pair and closure.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.prose-candidate.P056L033",
@@ -2380,10 +2391,12 @@
         "S12.theorem.P054L037",
         "S05.definition.P025L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The least closed relation has at most one value per natural number; prove by induction and deletion of a putative extra pair, using nonzero and injective successor."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "The least closed relation has at most one value per natural number; prove by induction and deletion of a putative extra pair, using nonzero and injective successor.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.prose-candidate.P057L021",
@@ -2404,10 +2417,13 @@
         "S12.theorem.P056L024",
         "S12.prose-candidate.P056L021"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Definition by induction denotes an application of the recursion theorem; existence and uniqueness must be justified."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "Definition by induction denotes an application of the recursion theorem; existence and uniqueness must be justified.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Function.iterate",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.prose-candidate.P057L024",
@@ -2428,10 +2444,13 @@
         "S12.theorem.P054L024",
         "S12.theorem.P054L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every nonzero natural number is the successor of some natural number."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "Every nonzero natural number is the successor of some natural number.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.exists_eq_succ_of_ne_zero",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.prose-candidate.P057L025",
@@ -2453,10 +2472,13 @@
         "S12.theorem.P055L012",
         "S12.theorem.P055L023"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every nonempty subset E of a natural number has k in E with k in m for every m in E distinct from k."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "Every nonempty subset E of a natural number has k in E with k in m for every m in E distinct from k.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.find, Nat.find_spec, Nat.find_min'",
+      "representation_note": "Proves the stronger least-element statement for every nonempty subset of Nat. The source bounded subset is a special case, and ordinal membership corresponds to the strict natural order under the finite-numeral bridge."
     },
     {
       "id": "S12.exercise.P057L028",
@@ -2477,11 +2499,14 @@
         "S12.theorem.P055L023",
         "S11.theorem.P053L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
       "summary": "Every natural number differs from its successor.",
-      "source_locator_note": "Exercise heading is extracted at line 28 after its body; the first assertion is at line 23, confirmed from the image."
+      "source_locator_note": "Exercise heading is extracted at line 28 after its body; the first assertion is at line 23, confirmed from the image.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.lt_succ_self",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S13.prose-candidate.P058L008",
@@ -12807,11 +12832,13 @@
         "S11.theorem.P052L035",
         "S08.definition.P040L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
       "summary": "Peano property (I): zero belongs to Omega, derived from its successor-set property.",
-      "original_subpart": "I"
+      "original_subpart": "I",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.omega_zero"
     },
     {
       "id": "S12.theorem.P054L018",
@@ -12832,11 +12859,13 @@
         "S11.theorem.P052L035",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
       "summary": "Peano property (II): the successor of every natural number is natural.",
-      "original_subpart": "II"
+      "original_subpart": "II",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.omega_succ"
     },
     {
       "id": "S12.theorem.P054L024",
@@ -12858,11 +12887,14 @@
         "S01.theorem.P011L028",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
       "summary": "Peano property (III): every subset S of Omega containing zero and closed under successor equals Omega. Source set induction, with formula instances obtained by specification.",
-      "original_subpart": "III"
+      "original_subpart": "III",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.rec",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.theorem.P054L032",
@@ -12883,11 +12915,14 @@
         "S11.theorem.P053L014",
         "S08.definition.P040L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
       "summary": "Peano property (IV): for natural n its successor is not zero, since n belongs to it.",
-      "original_subpart": "IV"
+      "original_subpart": "IV",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.succ_ne_zero",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.theorem.P055L012",
@@ -12909,11 +12944,13 @@
         "S12.prose-candidate.P055L014",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
       "summary": "Every natural number is a transitive set. Source auxiliary (ii), derived by induction.",
-      "original_subpart": "ii"
+      "original_subpart": "ii",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.isOrdinal_toZFSet"
     },
     {
       "id": "S12.theorem.P055L023",
@@ -12934,10 +12971,12 @@
         "S12.prose-candidate.P055L011",
         "S01.prose-candidate.P011L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "No natural number belongs to itself, as a consequence of not being included in any of its members."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "No natural number belongs to itself, as a consequence of not being included in any of its members.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "ZFSet.mem_irrefl"
     },
     {
       "id": "S12.theorem.P054L037",
@@ -12959,11 +12998,14 @@
         "S12.theorem.P055L012",
         "S11.prose-candidate.P051L042"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
       "summary": "Peano property (V): equal successors of two natural numbers imply equal predecessors. Use the two auxiliary propositions, not Foundation.",
-      "original_subpart": "V"
+      "original_subpart": "V",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.succ_injective",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.definition.P056L028",
@@ -12987,10 +13029,12 @@
         "S02.axiom.P014L013",
         "S08.notation.P038L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a in X and f:X to X, the family C consists of subsets A of Omega times X containing (0,a) and closed under (n,x) mapping to (n+,f(x))."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "For a in X and f:X to X, the family C consists of subsets A of Omega times X containing (0,a) and closed under (n,x) mapping to (n+,f(x)).",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.theorem.P056L030",
@@ -13013,10 +13057,12 @@
         "S12.theorem.P054L037",
         "S12.theorem.P054L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "C contains Omega times X, and its intersection u belongs to C and is included in every member of C."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "C contains Omega times X, and its intersection u belongs to C and is included in every member of C.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib Nat and typed functions/relations. Section11.NaturalNumberBridge identifies Nat with the members of source omega; no source-axiom derivability is claimed."
     },
     {
       "id": "S12.exercise.P057L024O02",
@@ -13038,10 +13084,11 @@
         "S12.prose-candidate.P055L014",
         "S11.definition.P052L034O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega is a transitive set."
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "summary": "Omega is a transitive set.",
+      "proof_method": "proved_here"
     },
     {
       "id": "S13.theorem.P058L011",
@@ -22529,6 +22576,15 @@
       "readable_alias": null,
       "purpose": "Finite and positive indexing conventions match the source notation.",
       "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TransitiveSetBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section12.TransitiveSetBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib transitive sets agree with transitivity of membership through the set.",
+      "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
       "status": "verified",
       "dependencies": []
     }

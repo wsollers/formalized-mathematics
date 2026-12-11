@@ -17,5 +17,6 @@ import Halmos.NaiveSetTheory.Section10.Images
 import Halmos.NaiveSetTheory.Section10.Composites
 import Halmos.NaiveSetTheory.Section10.Characterizations
 import Halmos.NaiveSetTheory.Section11.Infinity
+import Halmos.NaiveSetTheory.Section12.Peano
 
 /-! Ordinary Mathlib formalization following Halmos/PROMPT.md. -/

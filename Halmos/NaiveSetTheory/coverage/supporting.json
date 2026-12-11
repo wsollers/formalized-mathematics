@@ -250,5 +250,14 @@
     "lean_file": "Halmos/NaiveSetTheory/Section11/Infinity.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.TransitiveSetBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section12.TransitiveSetBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib transitive sets agree with transitivity of membership through the set.",
+    "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]
