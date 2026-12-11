@@ -1870,5 +1870,176 @@
     "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.AlephPredecessorOrderIso",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.AlephPredecessorOrderIso",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: AlephPredecessorOrderIso.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AlephIndexEnumerationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.AlephIndexEnumerationBridge",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: AlephIndexEnumerationBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountableOrdinalAdd",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountableOrdinalAdd",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CountableOrdinalAdd.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountableOrdinalMul",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountableOrdinalMul",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CountableOrdinalMul.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountableOrdinalPower",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountableOrdinalPower",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CountableOrdinalPower.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmegaTowerCountable",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.OmegaTowerCountable",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: OmegaTowerCountable.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EpsilonZeroCountable",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.EpsilonZeroCountable",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: EpsilonZeroCountable.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.LeastUncountableOrdinalBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.LeastUncountableOrdinalBridge",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: LeastUncountableOrdinalBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ContinuumHypothesisBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.ContinuumHypothesisBridge",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: ContinuumHypothesisBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountablyInfiniteSubsets",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsets",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CountablyInfiniteSubsets.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountablyInfiniteSubsetBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetBridge",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CountablyInfiniteSubsetBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountablyInfiniteSubsetsFinite",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetsFinite",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CountablyInfiniteSubsetsFinite.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountablyInfiniteSubsetsUpper",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetsUpper",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CountablyInfiniteSubsetsUpper.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountablyInfiniteSubsetsLower",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetsLower",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CountablyInfiniteSubsetsLower.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TaggedZFSetEquinumerous",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.TaggedZFSetEquinumerous",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: TaggedZFSetEquinumerous.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OrdinalSizeRepresentativesBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.OrdinalSizeRepresentativesBridge",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: OrdinalSizeRepresentativesBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CardinalNumberBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CardinalNumberBridge",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CardinalNumberBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CardinalityLeastRepresentative",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CardinalityLeastRepresentative",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CardinalityLeastRepresentative.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CardinalOrderOrdinalBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section25.CardinalOrderOrdinalBridge",
+    "readable_alias": null,
+    "purpose": "Section 25 representation, cardinality or enumeration bridge: CardinalOrderOrdinalBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

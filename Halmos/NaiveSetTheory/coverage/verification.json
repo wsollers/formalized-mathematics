@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 1014,
-  "checked_constants_including_aliases": 1820,
+  "checked_declarations": 1078,
+  "checked_constants_including_aliases": 1929,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -1332,6 +1332,108 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section24.InfiniteCardinalPositiveFinitePower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.prose_candidate_P107L018": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.OrdinalSizeRepresentatives": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalNumber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L012": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.Cardinality": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.exercise_P108L015": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.InfiniteCardinalIsLimitOrdinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.SetEquinumerousCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L034": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L035": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalStrictOrderIffStrictDomination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.exercise_P109L011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalityOfPermutations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.prose_candidate_P109L021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.NoLargestCardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.exercise_P109L031": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalityOfOrdinalSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.prose_candidate_P110L025": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.AlephEnumeration": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -4814,6 +4916,72 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P107L008": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.EquinumerosityClassNotASet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P107L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.EverySetHasOrdinalSizeRepresentative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P107L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.PowerSetOrdinalBoundsRepresentatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P108L020": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalityEqualityIffEquinumerous": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P108L035O02": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalOrderIffDomination": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P108L025": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.FiniteOrdinalSizeRepresentativeUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P108L027": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.FiniteCardinalityAgreesWithNatural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section24.definition_P102L020": [
       "propext",
       "Quot.sound"
@@ -5022,6 +5190,272 @@
       "Quot.sound"
     ],
     "Halmos.NaiveSetTheory.Section24.InfiniteCardinalSquaresToItself": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P108L030": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.PowerSetCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P108L041": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalCantorInequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.exercise_P109L012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalityOfCountablyInfiniteSubsets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P109L016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalTrichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P109L017": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.SetOfCardinalsWellOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P109L018": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.SetOfCardinalsHasCardinalSupremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P109L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.SetOfCardinalsHasStrictCardinalBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P109L021O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.NoSetOfAllCardinals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P109L027": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalSumDiffersFromOrdinalSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.exercise_P109L032": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalityOfOrdinalProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P109L034": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.OmegaIsLeastInfiniteCardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.notation_P109L035": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.AlephZero": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P109L036": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.PreviouslyNamedOrdinalsCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.definition_P109L038": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.LeastUncountableOrdinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P110L007": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.OmegaInitialSegmentsFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P110L008": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.LeastUncountableOrdinalSegmentsCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P110L010": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.LeastUncountableOrdinalIsCardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.notation_P110L012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.AlephOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P110L012O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.AlephOneSuccessorOfAlephZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P110L017": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.ContinuumAtLeastAlephOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.definition_P110L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.ContinuumHypothesis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.definition_P110L022": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.SmallerInfiniteCardinals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P110L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.FirstCardinalPredecessorSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.definition_P110L024": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.AlephIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P110L026": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.AlephEnumerationExistsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.theorem_P110L026O02": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.AlephEnumerationRecursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.definition_P110L028": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.GeneralizedContinuumHypothesis": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -5836,6 +6270,96 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Section25.AlephPredecessorOrderIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.AlephIndexEnumerationBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CountableOrdinalAdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CountableOrdinalMul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CountableOrdinalPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.OmegaTowerCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.EpsilonZeroCountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.LeastUncountableOrdinalBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.ContinuumHypothesisBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetsFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetsUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetsLower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.TaggedZFSetEquinumerous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.OrdinalSizeRepresentativesBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalNumberBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalityLeastRepresentative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Section25.CardinalOrderOrdinalBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P009L012": [],
     "Halmos.NaiveSetTheory.Section01.PureSets": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L014": [],
@@ -6371,7 +6895,8 @@
     "Halmos.NaiveSetTheory.Section23.TriangularNumber": [],
     "Halmos.NaiveSetTheory.Section24.PartialBijectionGraphs": [],
     "Halmos.NaiveSetTheory.Section24.DoublingDomain": [],
-    "Halmos.NaiveSetTheory.Section24.SquaringDomain": []
+    "Halmos.NaiveSetTheory.Section24.SquaringDomain": [],
+    "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsets": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
@@ -6435,9 +6960,14 @@
     "Halmos/NaiveSetTheory/Section23/Partitions.lean": "c441a31c529687d618b48539afb142d4705c37e3fb30e32f437eb01663bf63e1",
     "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean": "ed6241b3f7cf1965df4de7411cc70a94bbda5789757ef9521cd08ba2bf208733",
     "Halmos/NaiveSetTheory/Section24/Operations.lean": "9fda7ebcd15a1b3678556e07fc0cc30d49caf77e7c18f16ecfd0a339d208661c",
-    "Halmos/NaiveSetTheory.lean": "bf5053d448bb43cdfd3d09d49bd456835d611c21cc60979b53ccb31cb2623b51",
+    "Halmos/NaiveSetTheory/Section25/Alephs.lean": "bbc70cff398750e06b0c6cb743d9ba1a5167baa7792fb91a4bc4eb9fac29cd37",
+    "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean": "df33c3351137f6e2f3b84400f17d53cb5a2e720adccbbefbc2751fa94f067115",
+    "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean": "d4b8a62a89f930cf361dd01dde592021a7ec4569480ade3cb6ed6412a66e3cda",
+    "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean": "66348f381849a05ad12f22ee3d1b2b4196993a12212e76a614df0ac2d81555f2",
+    "Halmos/NaiveSetTheory/Section25/Representatives.lean": "25f1f77f76e2b3886fc7d9a8ffe8820a9917e5d93cb21c4794129e98ea743ae6",
+    "Halmos/NaiveSetTheory.lean": "77432127d1703dec493b8d9953ef5a947e1ab2e284b52bde089f46439973e466",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
-  "scope": "Incremental Halmos declaration and axiom audit; not full-book acceptance.",
-  "manifest_sha256": "f07be232cce83355def01cec2b8f6532b843b365f5ad60e20ce47ab401ce261f"
+  "scope": "Audit of all implemented Halmos declarations; not full-book acceptance because four syntax-only items remain inventoried under PROMPT.md section 9.",
+  "manifest_sha256": "4fcd0cef23fbd0341c8311bf236e3d3aa1ec251417b48bccea1424529e208126"
 }

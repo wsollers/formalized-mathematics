@@ -11893,9 +11893,12 @@
       "S13.prose-candidate.P060L025",
       "S02.prose-candidate.P014L038"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses ZFSet and tagged pairs to force a universal union from a putative nonempty equinumerosity class; separately proves the empty-class exception."
   },
   "S25.theorem.P107L014": {
     "kind": "theorem",
@@ -11905,9 +11908,12 @@
       "S17.theorem.P076L041",
       "S20.theorem.P088L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.mk_ord_toType; Cardinal.eq",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P107L019": {
     "kind": "theorem",
@@ -11919,9 +11925,12 @@
       "S20.theorem.P087L020",
       "S22.theorem.P096L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.prose-candidate.P107L018": {
     "kind": "definition",
@@ -11931,9 +11940,12 @@
       "S25.theorem.P107L019",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "A typed set of ordinals with specified Mathlib cardinality; the bridge gives a nonempty bounded specification inside any power-set ordinal representative."
   },
   "S25.prose-candidate.P108L009": {
     "kind": "definition",
@@ -11943,9 +11955,12 @@
       "S19.prose-candidate.P083L030",
       "S13.prose-candidate.P060L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.IsInitial",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.prose-candidate.P108L012": {
     "kind": "definition",
@@ -11956,9 +11971,12 @@
       "S20.theorem.P087L025",
       "S25.prose-candidate.P108L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.mk",
+    "representation_note": "Uses Cardinal.mk, connected to the source least initial ordinal by CardinalityLeastRepresentative and Cardinal.ord."
   },
   "S25.prose-candidate.P108L019": {
     "kind": "theorem",
@@ -11968,9 +11986,12 @@
       "S25.prose-candidate.P108L012",
       "S25.prose-candidate.P108L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.mk_ord_toType; Ordinal.isInitial_ord; Cardinal.card_ord",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P108L020": {
     "kind": "theorem",
@@ -11980,9 +12001,12 @@
       "S25.prose-candidate.P108L019",
       "S25.prose-candidate.P108L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.eq",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.prose-candidate.P108L034": {
     "kind": "definition",
@@ -11992,9 +12016,12 @@
       "S25.prose-candidate.P108L009",
       "S20.definition.P087L017"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "LE.le",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.prose-candidate.P108L035": {
     "kind": "theorem",
@@ -12006,9 +12033,12 @@
       "S23.definition.P098L006",
       "S20.theorem.P087L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.lift_id",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P108L035O02": {
     "kind": "theorem",
@@ -12018,9 +12048,12 @@
       "S25.prose-candidate.P108L035",
       "S22.theorem.P096L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.le_def",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P108L025": {
     "kind": "theorem",
@@ -12031,9 +12064,12 @@
       "S13.theorem.P061L015",
       "S23.prose-candidate.P098L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.card_eq_nat",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P108L027": {
     "kind": "theorem",
@@ -12044,9 +12080,12 @@
       "S25.prose-candidate.P108L012",
       "S21.prose-candidate.P090L037"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.isInitial_natCast; Cardinal.mk_fintype; Ordinal.type_fintype",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S24.definition.P102L020": {
     "kind": "definition",
@@ -12680,9 +12719,12 @@
       "S24.theorem.P104L025",
       "S20.theorem.P087L036"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.isSuccLimit_ord; Cardinal.omega0_le_ord",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P108L030": {
     "kind": "theorem",
@@ -12694,9 +12736,12 @@
       "S24.prose-candidate.P103L046",
       "S25.theorem.P108L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.mk_set",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P108L041": {
     "kind": "theorem",
@@ -12707,9 +12752,12 @@
       "S23.theorem.P101L007",
       "S25.prose-candidate.P108L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.cantor",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.exercise.P109L011": {
     "kind": "exercise",
@@ -12722,9 +12770,12 @@
       "S12.theorem.P056L024",
       "S22.theorem.P096L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Fintype.card_perm; Cardinal.mk_perm_eq_two_power",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.exercise.P109L012": {
     "kind": "exercise",
@@ -12737,9 +12788,12 @@
       "S25.theorem.P108L035O02",
       "S22.theorem.P096L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "The upper bound uses Mathlib bounded-subset cardinality. The lower bound injects sequences into countably infinite subsets by their graphs, transported along A times naturals equivalent to A; finite carriers give an empty family."
   },
   "S25.theorem.P109L016": {
     "kind": "theorem",
@@ -12749,9 +12803,12 @@
       "S25.prose-candidate.P108L034",
       "S20.theorem.P087L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "lt_trichotomy",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P109L017": {
     "kind": "theorem",
@@ -12761,9 +12818,12 @@
       "S25.prose-candidate.P108L009",
       "S20.theorem.P087L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.lt_wf",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P109L018": {
     "kind": "theorem",
@@ -12774,9 +12834,12 @@
       "S20.theorem.P088L008",
       "S25.theorem.P108L035O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.iSup_ord; Ordinal.isInitial_ord; Ordinal.lt_iSup_iff",
+    "representation_note": "A small indexed family represents a source set of cardinals. Its ordinal union is the supremum of the initial ordinal representatives; the theorem proves initiality, the least-upper-bound property and the membership characterization, including empty families."
   },
   "S25.theorem.P109L019": {
     "kind": "theorem",
@@ -12786,9 +12849,12 @@
       "S25.theorem.P109L018",
       "S25.theorem.P108L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.cantor",
+    "representation_note": "Uses a small indexed family, so the cardinal supremum represents a source set rather than the proper class of all cardinals."
   },
   "S25.prose-candidate.P109L021": {
     "kind": "theorem",
@@ -12797,9 +12863,12 @@
     "dependencies": [
       "S25.theorem.P108L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.cantor",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P109L021O02": {
     "kind": "theorem",
@@ -12808,9 +12877,12 @@
     "dependencies": [
       "S25.theorem.P109L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses ZFSet for the asserted collection of all initial ordinal sets. Its rank would bound every initial ordinal, contradicting Mathlib unboundedness."
   },
   "S25.theorem.P109L027": {
     "kind": "theorem",
@@ -12821,9 +12893,12 @@
       "S19.exercise.P084L016",
       "S20.theorem.P087L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.add_eq_self; lt_add_of_pos_right",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.exercise.P109L031": {
     "kind": "exercise",
@@ -12834,9 +12909,12 @@
       "S24.definition.P102L020",
       "S25.theorem.P108L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.card_add",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.exercise.P109L032": {
     "kind": "exercise",
@@ -12847,9 +12925,12 @@
       "S24.prose-candidate.P103L022",
       "S25.theorem.P108L020"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.card_mul",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P109L034": {
     "kind": "theorem",
@@ -12860,9 +12941,12 @@
       "S20.theorem.P087L034",
       "S20.theorem.P087L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.isInitial_omega0; Ordinal.lt_omega0; Cardinal.infinite_iff",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.notation.P109L035": {
     "kind": "notation",
@@ -12871,9 +12955,12 @@
     "dependencies": [
       "S25.theorem.P109L034"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.aleph0",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P109L036": {
     "kind": "theorem",
@@ -12886,9 +12973,12 @@
       "S19.definition.P085L012",
       "S19.notation.P085L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Covers the finite list of section 19 constructions, including finite omega blocks, powers, towers, epsilon zero and the named arithmetic beyond epsilon zero; uses countable ordinal arithmetic and countable suprema."
   },
   "S25.definition.P109L038": {
     "kind": "definition",
@@ -12899,9 +12989,12 @@
       "S23.theorem.P101L027O02",
       "S20.theorem.P087L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.omega",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P110L007": {
     "kind": "theorem",
@@ -12912,9 +13005,12 @@
       "S19.theorem.P083L026",
       "S20.theorem.P087L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.typein_lt_self; Ordinal.card_lt_aleph0",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P110L008": {
     "kind": "theorem",
@@ -12924,9 +13020,12 @@
       "S25.definition.P109L038",
       "S20.theorem.P086L017"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.lt_omega_iff_card_lt; Cardinal.lt_aleph_one_iff",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P110L010": {
     "kind": "theorem",
@@ -12936,9 +13035,12 @@
       "S25.theorem.P110L008",
       "S25.prose-candidate.P108L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.isInitial_omega",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.notation.P110L012": {
     "kind": "notation",
@@ -12947,9 +13049,12 @@
     "dependencies": [
       "S25.theorem.P110L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.aleph",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P110L012O02": {
     "kind": "theorem",
@@ -12961,9 +13066,12 @@
       "S23.theorem.P099L010O02",
       "S25.prose-candidate.P108L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.succ_aleph0; Cardinal.aleph_one_le_iff",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P110L017": {
     "kind": "theorem",
@@ -12973,9 +13081,12 @@
       "S25.theorem.P110L012O02",
       "S25.theorem.P108L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.cantor; Cardinal.aleph_one_le_iff",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.definition.P110L019": {
     "kind": "definition",
@@ -12985,9 +13096,12 @@
       "S25.theorem.P110L017",
       "S25.theorem.P109L016"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Registers CH only as a proposition in the fixed universe zero, with the no-intermediate-uncountable-cardinal equivalence proved separately. No assertion of CH or consistency is made."
   },
   "S25.metatheorem.P110L021": {
     "kind": "metatheorem",
@@ -12996,9 +13110,10 @@
     "dependencies": [
       "S25.definition.P110L019"
     ],
-    "status": "inventoried",
+    "status": "documented",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": null,
+    "documented_reason": "PROMPT.md section 7 excludes the three metatheorems from formalization. The historical CH consistency claim requires a specified metatheory and relative-consistency hypothesis; this ordinary Mathlib formalization asserts neither CH nor unconditional consistency."
   },
   "S25.definition.P110L022": {
     "kind": "definition",
@@ -13009,9 +13124,12 @@
       "S24.definition.P104L023",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Ico",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P110L023": {
     "kind": "theorem",
@@ -13021,9 +13139,12 @@
       "S25.definition.P110L022",
       "S25.theorem.P110L012O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Ico_self; Cardinal.lt_aleph_one_iff",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.definition.P110L024": {
     "kind": "definition",
@@ -13034,9 +13155,12 @@
       "S25.theorem.P109L017",
       "S20.theorem.P088L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.type",
+    "representation_note": "Uses Mathlib ordinal order type of the bounded predecessor interval. The resulting type lies one universe higher; AlephIndexEnumerationBridge identifies it with the lift of the source index."
   },
   "S25.prose-candidate.P110L025": {
     "kind": "definition",
@@ -13045,9 +13169,12 @@
     "dependencies": [
       "S25.definition.P110L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.aleph",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.theorem.P110L026": {
     "kind": "theorem",
@@ -13060,9 +13187,12 @@
       "S19.axiom.P083L014",
       "S20.theorem.P088L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib aleph enumeration and an explicit order isomorphism from the ordinal initial segment to the smaller infinite cardinals. The universe lift reflects the type of the cardinal predecessor interval."
   },
   "S25.theorem.P110L026O02": {
     "kind": "theorem",
@@ -13072,9 +13202,12 @@
       "S25.theorem.P110L026",
       "S25.theorem.P109L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Cardinal.aleph_zero; Cardinal.succ_aleph; Cardinal.aleph_limit; Cardinal.mem_range_aleph_iff",
+    "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
   },
   "S25.definition.P110L028": {
     "kind": "definition",
@@ -13084,9 +13217,12 @@
       "S25.theorem.P110L026",
       "S24.prose-candidate.P103L046"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Registers GCH only as a proposition over all ordinal indices in the fixed universe zero, with no axiom or proof of it."
   },
   "S01.definition.P011L024O02": {
     "status": "verified",

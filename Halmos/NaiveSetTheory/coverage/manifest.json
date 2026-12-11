@@ -6384,10 +6384,13 @@
         "S25.theorem.P107L019",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The nonempty set of ordinals equinumerous to X is obtained by Specification inside any ordinal representative of P(X). The result is independent of the chosen bound."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "The nonempty set of ordinals equinumerous to X is obtained by Specification inside any ordinal representative of P(X). The result is independent of the chosen bound.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "A typed set of ordinals with specified Mathlib cardinality; the bridge gives a nonempty bounded specification inside any power-set ordinal representative."
     },
     {
       "id": "S25.prose-candidate.P108L009",
@@ -6408,10 +6411,13 @@
         "S19.prose-candidate.P083L030",
         "S13.prose-candidate.P060L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "An ordinal a is a cardinal (initial number) iff a is less than or equal to every ordinal equinumerous to a. The explanatory card-equality phrase is not used circularly in the definition."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "An ordinal a is a cardinal (initial number) iff a is less than or equal to every ordinal equinumerous to a. The explanatory card-equality phrase is not used circularly in the definition.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.IsInitial",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.prose-candidate.P108L012",
@@ -6433,10 +6439,13 @@
         "S20.theorem.P087L025",
         "S25.prose-candidate.P108L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "card X is the least ordinal in OrdinalSizeRepresentatives(X); also called the power of X. Existence and uniqueness follow from nonemptiness and ordinal well ordering."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "card X is the least ordinal in OrdinalSizeRepresentatives(X); also called the power of X. Existence and uniqueness follow from nonemptiness and ordinal well ordering.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.mk",
+      "representation_note": "Uses Cardinal.mk, connected to the source least initial ordinal by CardinalityLeastRepresentative and Cardinal.ord."
     },
     {
       "id": "S25.exercise.P108L015",
@@ -6459,10 +6468,13 @@
         "S24.theorem.P104L025",
         "S20.theorem.P087L036"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every infinite cardinal is a transfinite ordinal with no immediate predecessor. An infinite successor ordinal has the same cardinality as its predecessor by adjoining one point; this contradicts initiality."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "Every infinite cardinal is a transfinite ordinal with no immediate predecessor. An infinite successor ordinal has the same cardinality as its predecessor by adjoining one point; this contradicts initiality.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.isSuccLimit_ord; Cardinal.omega0_le_ord",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.prose-candidate.P108L019",
@@ -6483,10 +6495,13 @@
         "S25.prose-candidate.P108L012",
         "S25.prose-candidate.P108L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every X is equinumerous to card X and card X is a cardinal; every cardinal a satisfies card a=a, hence is represented by a set."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "Every X is equinumerous to card X and card X is a cardinal; every cardinal a satisfies card a=a, hence is represented by a set.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.mk_ord_toType; Ordinal.isInitial_ord; Cardinal.card_ord",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.prose-candidate.P108L034",
@@ -6507,10 +6522,13 @@
         "S25.prose-candidate.P108L009",
         "S20.definition.P087L017"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Cardinals inherit weak and strict ordinal order; comparisons are predicates on cardinals, not a purported set relation on all cardinals."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "Cardinals inherit weak and strict ordinal order; comparisons are predicates on cardinals, not a purported set relation on all cardinals.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "LE.le",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.prose-candidate.P108L035",
@@ -6533,10 +6551,13 @@
         "S23.definition.P098L006",
         "S20.theorem.P087L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "card X < card Y iff X is strictly dominated by Y. Prove by ordinal inclusions, comparability and CardinalityEqualityIffEquinumerous."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "card X < card Y iff X is strictly dominated by Y. Prove by ordinal inclusions, comparability and CardinalityEqualityIffEquinumerous.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.lift_id",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.exercise.P109L011",
@@ -6560,10 +6581,13 @@
         "S12.theorem.P056L024",
         "S22.theorem.P096L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The set of bijections A onto A has cardinal n! when card A is finite n, including 0!=1, and 2^a when a is infinite. Infinite lower bound independently swaps pairs in A equivalent to a times 2; upper bound encodes graphs as subsets of A times A and uses infinite squaring. Factorial is an explicit natural recursion supporting this exercise."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+      "summary": "The set of bijections A onto A has cardinal n! when card A is finite n, including 0!=1, and 2^a when a is infinite. Infinite lower bound independently swaps pairs in A equivalent to a times 2; upper bound encodes graphs as subsets of A times A and uses infinite squaring. Factorial is an explicit natural recursion supporting this exercise.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Fintype.card_perm; Cardinal.mk_perm_eq_two_power",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.prose-candidate.P109L021",
@@ -6583,10 +6607,13 @@
       "dependencies": [
         "S25.theorem.P108L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For each cardinal there is a strictly larger cardinal."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "For each cardinal there is a strictly larger cardinal.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.cantor",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.exercise.P109L031",
@@ -6608,10 +6635,13 @@
         "S24.definition.P102L020",
         "S25.theorem.P108L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta, card(ordinal alpha+beta)=card alpha + card beta, with cardinal addition on the right."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "For ordinals alpha,beta, card(ordinal alpha+beta)=card alpha + card beta, with cardinal addition on the right.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.card_add",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.prose-candidate.P110L025",
@@ -6631,10 +6661,13 @@
       "dependencies": [
         "S25.definition.P110L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Aleph_alpha is the unique infinite cardinal a whose AlephIndex is alpha. Existence for every ordinal and uniqueness require the following enumeration theorem; no set of all alephs is asserted."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+      "summary": "Aleph_alpha is the unique infinite cardinal a whose AlephIndex is alpha. Existence for every ordinal and uniqueness require the following enumeration theorem; no set of all alephs is asserted.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.aleph",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S01.primitive.P010L010",
@@ -22019,10 +22052,13 @@
         "S13.prose-candidate.P060L025",
         "S02.prose-candidate.P014L038"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For NONEMPTY X there is no set consisting of every set equinumerous to X. The empty exception is the singleton containing empty. For nonempty X, replacing one chosen element by arbitrary fresh sets forces a universal set from the union of a putative equivalence class."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "For NONEMPTY X there is no set consisting of every set equinumerous to X. The empty exception is the singleton containing empty. For nonempty X, replacing one chosen element by arbitrary fresh sets forces a universal set from the union of a putative equivalence class.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses ZFSet and tagged pairs to force a universal union from a putative nonempty equinumerosity class; separately proves the empty-class exception."
     },
     {
       "id": "S25.theorem.P107L014",
@@ -22043,10 +22079,13 @@
         "S17.theorem.P076L041",
         "S20.theorem.P088L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set is equinumerous to an ordinal, by well ordering then Counting. This is the choice-dependent foundation for cardinal representatives."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "Every set is equinumerous to an ordinal, by well ordering then Counting. This is the choice-dependent foundation for cardinal representatives.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.mk_ord_toType; Cardinal.eq",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P107L019",
@@ -22069,10 +22108,13 @@
         "S20.theorem.P087L020",
         "S22.theorem.P096L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "An ordinal gamma equinumerous to P(X) strictly exceeds every ordinal alpha equinumerous to X. Use Cantor, ordinal comparability and injections, without presupposing cardinal arithmetic."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "An ordinal gamma equinumerous to P(X) strictly exceeds every ordinal alpha equinumerous to X. Use Cantor, ordinal comparability and injections, without presupposing cardinal arithmetic.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P108L020",
@@ -22093,10 +22135,13 @@
         "S25.prose-candidate.P108L019",
         "S25.prose-candidate.P108L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "card X=card Y iff X and Y are equinumerous."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "card X=card Y iff X and Y are equinumerous.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.eq",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P108L035O02",
@@ -22117,10 +22162,13 @@
         "S25.prose-candidate.P108L035",
         "S22.theorem.P096L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "card X <= card Y iff X is dominated by Y; use the strict/equality cases and Schroder-Bernstein."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "card X <= card Y iff X is dominated by Y; use the strict/equality cases and Schroder-Bernstein.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.le_def",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P108L025",
@@ -22142,10 +22190,13 @@
         "S13.theorem.P061L015",
         "S23.prose-candidate.P098L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For finite X of size n, the ordinals equinumerous to X form the singleton {n}; exclude infinite ordinals using Omega as subset, not only distinct finite ordinals."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "For finite X of size n, the ordinals equinumerous to X form the singleton {n}; exclude infinite ordinals using Omega as subset, not only distinct finite ordinals.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.card_eq_nat",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P108L027",
@@ -22167,10 +22218,13 @@
         "S25.prose-candidate.P108L012",
         "S21.prose-candidate.P090L037"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every natural is a cardinal; for finite X its cardinal number agrees with its earlier finite cardinality and with every finite well-order type on X."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "Every natural is a cardinal; for finite X its cardinal number agrees with its earlier finite cardinality and with every finite well-order type on X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.isInitial_natCast; Cardinal.mk_fintype; Ordinal.type_fintype",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S24.definition.P102L020",
@@ -22864,10 +22918,13 @@
         "S24.prose-candidate.P103L046",
         "S25.theorem.P108L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For card A=a, card P(A)=2^a with CARDINAL power; 2 is a cardinal by the natural-cardinal bridge."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "For card A=a, card P(A)=2^a with CARDINAL power; 2 is a cardinal by the natural-cardinal bridge.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.mk_set",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P108L041",
@@ -22889,10 +22946,13 @@
         "S23.theorem.P101L007",
         "S25.prose-candidate.P108L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every cardinal a satisfies a<2^a."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "summary": "Every cardinal a satisfies a<2^a.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.cantor",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.exercise.P109L012",
@@ -22916,10 +22976,13 @@
         "S25.theorem.P108L035O02",
         "S22.theorem.P096L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For finite A the family is empty and has cardinal zero. For infinite a=card A, its cardinal is a^aleph0. Upper bound chooses enumerations of countably infinite subsets. Lower bound embeds functions Omega to A into countably infinite subsets of A times Omega via graphs and transports through A times Omega equivalent to A. Retain Choice."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+      "summary": "For finite A the family is empty and has cardinal zero. For infinite a=card A, its cardinal is a^aleph0. Upper bound chooses enumerations of countably infinite subsets. Lower bound embeds functions Omega to A into countably infinite subsets of A times Omega via graphs and transports through A times Omega equivalent to A. Retain Choice.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "The upper bound uses Mathlib bounded-subset cardinality. The lower bound injects sequences into countably infinite subsets by their graphs, transported along A times naturals equivalent to A; finite carriers give an empty family."
     },
     {
       "id": "S25.theorem.P109L016",
@@ -22940,10 +23003,13 @@
         "S25.prose-candidate.P108L034",
         "S20.theorem.P087L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Any two cardinals satisfy exactly one of a<b,a=b,b<a."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "Any two cardinals satisfy exactly one of a<b,a=b,b<a.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "lt_trichotomy",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P109L017",
@@ -22964,10 +23030,13 @@
         "S25.prose-candidate.P108L009",
         "S20.theorem.P087L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set of cardinal numbers is well ordered by inherited ordinal order, including the empty set."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "Every set of cardinal numbers is well ordered by inherited ordinal order, including the empty set.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.lt_wf",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P109L018",
@@ -22989,10 +23058,13 @@
         "S20.theorem.P088L008",
         "S25.theorem.P108L035O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a set C of cardinals, union C is a cardinal and is its least cardinal upper bound, including union empty=0. Prove initiality, not merely ordinal supremum: a smaller ordinal would lie below a member cardinal of C and cannot equinumerously cover union C."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "For a set C of cardinals, union C is a cardinal and is its least cardinal upper bound, including union empty=0. Prove initiality, not merely ordinal supremum: a smaller ordinal would lie below a member cardinal of C and cannot equinumerously cover union C.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.iSup_ord; Ordinal.isInitial_ord; Ordinal.lt_iSup_iff",
+      "representation_note": "A small indexed family represents a source set of cardinals. Its ordinal union is the supremum of the initial ordinal representatives; the theorem proves initiality, the least-upper-bound property and the membership characterization, including empty families."
     },
     {
       "id": "S25.theorem.P109L019",
@@ -23013,10 +23085,13 @@
         "S25.theorem.P109L018",
         "S25.theorem.P108L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every set C of cardinals has a cardinal strictly above all its members, for example 2^(sup C), by Cantor."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "Every set C of cardinals has a cardinal strictly above all its members, for example 2^(sup C), by Cantor.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.cantor",
+      "representation_note": "Uses a small indexed family, so the cardinal supremum represents a source set rather than the proper class of all cardinals."
     },
     {
       "id": "S25.theorem.P109L021O02",
@@ -23036,10 +23111,13 @@
       "dependencies": [
         "S25.theorem.P109L019"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "No set has exactly the cardinals as members (Cantor paradox). A supposed such set has a strict cardinal upper bound which itself must belong to it."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "No set has exactly the cardinals as members (Cantor paradox). A supposed such set has a strict cardinal upper bound which itself must belong to it.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses ZFSet for the asserted collection of all initial ordinal sets. Its rank would bound every initial ordinal, contradicting Mathlib unboundedness."
     },
     {
       "id": "S25.theorem.P109L027",
@@ -23061,10 +23139,13 @@
         "S19.exercise.P084L016",
         "S20.theorem.P087L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Cardinal and ordinal operations are distinct: cardinal omega+omega=omega whereas ordinal omega+omega is strictly greater than omega. Namespaces must disambiguate the operations."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "Cardinal and ordinal operations are distinct: cardinal omega+omega=omega whereas ordinal omega+omega is strictly greater than omega. Namespaces must disambiguate the operations.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.add_eq_self; lt_add_of_pos_right",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.exercise.P109L032",
@@ -23086,10 +23167,13 @@
         "S24.prose-candidate.P103L022",
         "S25.theorem.P108L020"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For ordinals alpha,beta, card(ordinal alpha times beta)=card alpha times card beta, with cardinal multiplication on the right."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "For ordinals alpha,beta, card(ordinal alpha times beta)=card alpha times card beta, with cardinal multiplication on the right.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.card_mul",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P109L034",
@@ -23111,10 +23195,13 @@
         "S20.theorem.P087L034",
         "S20.theorem.P087L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega is a cardinal and is the least infinite cardinal, since every smaller ordinal is finite."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "Omega is a cardinal and is the least infinite cardinal, since every smaller ordinal is finite.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.isInitial_omega0; Ordinal.lt_omega0; Cardinal.infinite_iff",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.notation.P109L035",
@@ -23134,10 +23221,13 @@
       "dependencies": [
         "S25.theorem.P109L034"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Aleph zero denotes Omega in its cardinal role."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CardinalOrder.lean",
+      "summary": "Aleph zero denotes Omega in its cardinal role.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.aleph0",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P109L036",
@@ -23161,10 +23251,13 @@
         "S19.definition.P085L012",
         "S19.notation.P085L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The explicitly constructed ordinals before Omega-one, including epsilon-zero and the previews beyond it, are countable. Prove countability by the described countable sums/products/power recursions and omega suprema; this is a finite list of source constructions, not every describable ordinal."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "summary": "The explicitly constructed ordinals before Omega-one, including epsilon-zero and the previews beyond it, are countable. Prove countability by the described countable sums/products/power recursions and omega suprema; this is a finite list of source constructions, not every describable ordinal.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Covers the finite list of section 19 constructions, including finite omega blocks, powers, towers, epsilon zero and the named arithmetic beyond epsilon zero; uses countable ordinal arithmetic and countable suprema."
     },
     {
       "id": "S25.definition.P109L038",
@@ -23186,10 +23279,13 @@
         "S23.theorem.P101L027O02",
         "S20.theorem.P087L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Omega (capital) is the least uncountable ordinal. Existence follows from an ordinal representative of P(omega) and its least uncountable predecessor-or-self; do not posit a set of all ordinals."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "summary": "Omega (capital) is the least uncountable ordinal. Existence follows from an ordinal representative of P(omega) and its least uncountable predecessor-or-self; do not posit a set of all ordinals.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.omega",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P110L007",
@@ -23211,10 +23307,13 @@
         "S19.theorem.P083L026",
         "S20.theorem.P087L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every strict initial segment of omega is finite; omega itself is infinite and well ordered."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "summary": "Every strict initial segment of omega is finite; omega itself is infinite and well ordered.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.typein_lt_self; Ordinal.card_lt_aleph0",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P110L008",
@@ -23235,10 +23334,13 @@
         "S25.definition.P109L038",
         "S20.theorem.P086L017"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Capital Omega is uncountable and well ordered, and every strict initial segment is countable."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "summary": "Capital Omega is uncountable and well ordered, and every strict initial segment is countable.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.lt_omega_iff_card_lt; Cardinal.lt_aleph_one_iff",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P110L010",
@@ -23259,10 +23361,13 @@
         "S25.theorem.P110L008",
         "S25.prose-candidate.P108L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Capital Omega is a cardinal: an equinumerous smaller ordinal would make it countable."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "summary": "Capital Omega is a cardinal: an equinumerous smaller ordinal would make it countable.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.isInitial_omega",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.notation.P110L012",
@@ -23282,10 +23387,13 @@
       "dependencies": [
         "S25.theorem.P110L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Aleph one denotes the least uncountable ordinal in its cardinal role."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "summary": "Aleph one denotes the least uncountable ordinal in its cardinal role.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.aleph",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P110L012O02",
@@ -23308,10 +23416,13 @@
         "S23.theorem.P099L010O02",
         "S25.prose-candidate.P108L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Aleph one is the least cardinal strictly above aleph zero."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "summary": "Aleph one is the least cardinal strictly above aleph zero.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.succ_aleph0; Cardinal.aleph_one_le_iff",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P110L017",
@@ -23332,10 +23443,13 @@
         "S25.theorem.P110L012O02",
         "S25.theorem.P108L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Aleph one <= 2^aleph zero."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "summary": "Aleph one <= 2^aleph zero.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.cantor; Cardinal.aleph_one_le_iff",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.definition.P110L019",
@@ -23356,10 +23470,13 @@
         "S25.theorem.P110L017",
         "S25.theorem.P109L016"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "CH is the sentence aleph one=2^aleph zero, equivalently no uncountable cardinal lies strictly below 2^aleph zero. Register the proposition, not a proof or a new source axiom."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "summary": "CH is the sentence aleph one=2^aleph zero, equivalently no uncountable cardinal lies strictly below 2^aleph zero. Register the proposition, not a proof or a new source axiom.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Registers CH only as a proposition in the fixed universe zero, with the no-intermediate-uncountable-cardinal equivalence proved separately. No assertion of CH or consistency is made."
     },
     {
       "id": "S25.metatheorem.P110L021",
@@ -23379,10 +23496,11 @@
       "dependencies": [
         "S25.definition.P110L019"
       ],
-      "status": "inventoried",
+      "status": "documented",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Historical source assertion of consistency of CH with the axioms. Requires a precisely specified formal metatheory and a relative-consistency hypothesis; it is not an object-theory proof of CH or unconditional consistency. Proof scope remains an open source issue."
+      "summary": "Historical source assertion of consistency of CH with the axioms. Requires a precisely specified formal metatheory and a relative-consistency hypothesis; it is not an object-theory proof of CH or unconditional consistency. Proof scope remains an open source issue.",
+      "documented_reason": "PROMPT.md section 7 excludes the three metatheorems from formalization. The historical CH consistency claim requires a specified metatheory and relative-consistency hypothesis; this ordinary Mathlib formalization asserts neither CH nor unconditional consistency."
     },
     {
       "id": "S25.definition.P110L022",
@@ -23404,10 +23522,13 @@
         "S24.definition.P104L023",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For infinite cardinal a, c(a) is the set of infinite cardinals strictly below a, by Specification in a."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+      "summary": "For infinite cardinal a, c(a) is the set of infinite cardinals strictly below a, by Specification in a.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Ico",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.theorem.P110L023",
@@ -23428,10 +23549,13 @@
         "S25.definition.P110L022",
         "S25.theorem.P110L012O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "c(aleph zero)=empty and c(aleph one)={aleph zero}."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+      "summary": "c(aleph zero)=empty and c(aleph one)={aleph zero}.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Ico_self; Cardinal.lt_aleph_one_iff",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.definition.P110L024",
@@ -23453,10 +23577,13 @@
         "S25.theorem.P109L017",
         "S20.theorem.P088L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The aleph index of an infinite cardinal a is the unique ordinal order type of c(a)."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+      "summary": "The aleph index of an infinite cardinal a is the unique ordinal order type of c(a).",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Ordinal.type",
+      "representation_note": "Uses Mathlib ordinal order type of the bounded predecessor interval. The resulting type lies one universe higher; AlephIndexEnumerationBridge identifies it with the lift of the source index."
     },
     {
       "id": "S25.theorem.P110L026",
@@ -23480,10 +23607,13 @@
         "S19.axiom.P083L014",
         "S20.theorem.P088L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For each ordinal alpha there exists a unique infinite cardinal with predecessor order type alpha. Construct coherent histories over fixed ordinal domains by Substitution, choosing the least cardinal strictly above all previous values (start at aleph zero); strict bounds exist for every set of previous cardinals. This proves existence without fixed-codomain recursion over all cardinals."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+      "summary": "For each ordinal alpha there exists a unique infinite cardinal with predecessor order type alpha. Construct coherent histories over fixed ordinal domains by Substitution, choosing the least cardinal strictly above all previous values (start at aleph zero); strict bounds exist for every set of previous cardinals. This proves existence without fixed-codomain recursion over all cardinals.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Uses Mathlib aleph enumeration and an explicit order isomorphism from the ordinal initial segment to the smaller infinite cardinals. The universe lift reflects the type of the cardinal predecessor interval."
     },
     {
       "id": "S25.theorem.P110L026O02",
@@ -23504,10 +23634,13 @@
         "S25.theorem.P110L026",
         "S25.theorem.P109L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Aleph_0=aleph zero; for alpha>0, aleph_alpha is the least cardinal strictly greater than every aleph_beta for beta<alpha. At a nonzero limit it is the supremum of earlier alephs; at a successor it is the next cardinal."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+      "summary": "Aleph_0=aleph zero; for alpha>0, aleph_alpha is the least cardinal strictly greater than every aleph_beta for beta<alpha. At a nonzero limit it is the supremum of earlier alephs; at a successor it is the next cardinal.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Cardinal.aleph_zero; Cardinal.succ_aleph; Cardinal.aleph_limit; Cardinal.mem_range_aleph_iff",
+      "representation_note": "Uses Mathlib cardinal and ordinal definitions and ordinary Lean logic, with explicit bridges for source-specific descriptions."
     },
     {
       "id": "S25.definition.P110L028",
@@ -23528,10 +23661,13 @@
         "S25.theorem.P110L026",
         "S24.prose-candidate.P103L046"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "GCH is the sentence schema/class-level assertion that for each ordinal alpha, aleph_(alpha+1)=2^(aleph_alpha). Register as a conjecture proposition, not an axiom or proved theorem."
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+      "summary": "GCH is the sentence schema/class-level assertion that for each ordinal alpha, aleph_(alpha+1)=2^(aleph_alpha). Register as a conjecture proposition, not an axiom or proved theorem.",
+      "proof_method": "proved_here",
+      "mathlib_reference": null,
+      "representation_note": "Registers GCH only as a proposition over all ordinal indices in the fixed universe zero, with no axiom or proof of it."
     }
   ],
   "supporting_declarations": [
@@ -25404,6 +25540,177 @@
       "readable_alias": null,
       "purpose": "Section 24 partial-bijection graph construction or extension bridge: SquaringComplementCard.",
       "lean_file": "Halmos/NaiveSetTheory/Section24/InfiniteArithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.AlephPredecessorOrderIso",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.AlephPredecessorOrderIso",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: AlephPredecessorOrderIso.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.AlephIndexEnumerationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.AlephIndexEnumerationBridge",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: AlephIndexEnumerationBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Alephs.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CountableOrdinalAdd",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountableOrdinalAdd",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CountableOrdinalAdd.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CountableOrdinalMul",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountableOrdinalMul",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CountableOrdinalMul.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CountableOrdinalPower",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountableOrdinalPower",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CountableOrdinalPower.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OmegaTowerCountable",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.OmegaTowerCountable",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: OmegaTowerCountable.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.EpsilonZeroCountable",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.EpsilonZeroCountable",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: EpsilonZeroCountable.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.LeastUncountableOrdinalBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.LeastUncountableOrdinalBridge",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: LeastUncountableOrdinalBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ContinuumHypothesisBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.ContinuumHypothesisBridge",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: ContinuumHypothesisBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CountablyInfiniteSubsets",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsets",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CountablyInfiniteSubsets.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CountablyInfiniteSubsetBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetBridge",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CountablyInfiniteSubsetBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CountablyInfiniteSubsetsFinite",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetsFinite",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CountablyInfiniteSubsetsFinite.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CountablyInfiniteSubsetsUpper",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetsUpper",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CountablyInfiniteSubsetsUpper.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CountablyInfiniteSubsetsLower",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsetsLower",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CountablyInfiniteSubsetsLower.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TaggedZFSetEquinumerous",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.TaggedZFSetEquinumerous",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: TaggedZFSetEquinumerous.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OrdinalSizeRepresentativesBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.OrdinalSizeRepresentativesBridge",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: OrdinalSizeRepresentativesBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CardinalNumberBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CardinalNumberBridge",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CardinalNumberBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CardinalityLeastRepresentative",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CardinalityLeastRepresentative",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CardinalityLeastRepresentative.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CardinalOrderOrdinalBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.CardinalOrderOrdinalBridge",
+      "readable_alias": null,
+      "purpose": "Section 25 representation, cardinality or enumeration bridge: CardinalOrderOrdinalBridge.",
+      "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
       "status": "verified",
       "dependencies": []
     }

@@ -681,7 +681,7 @@
       "line_start": 19
     },
     "issue": "The introductory comparison of injective self-maps with finite subsets needs finite enumeration and later infinite cardinal arithmetic.",
-    "resolution": "Bound the source subpart to cardinal permutation counts, graph bounds, finite-power and sum/product absorption. Finite cases are equality at n=0, less for n=1,2,3, greater for n>=4; infinite case is 2^a versus a. All proof obligations remain unimplemented."
+    "resolution": "Bound the source subpart to cardinal permutation counts, graph bounds, finite-power and sum/product absorption. Finite cases are equality at n=0, less for n=1,2,3, greater for n>=4; infinite case is 2^a versus a. The ordinary Mathlib proofs are verified in sections 22 through 25."
   },
   {
     "id": "cardinal-exercises-zero-exceptions",
@@ -740,14 +740,14 @@
   },
   {
     "id": "continuum-consistency-metatheory",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "pdf_page": 110,
       "printed_page": "102",
       "line_start": 21
     },
     "issue": "The historical consistency sentence cannot be formalized as unconditional consistency or as a proof of CH.",
-    "next_action": "Separately encode standard first-order ZF/ZFC and the historical relative result Con(ZF) implies Con(ZFC+GCH), then derive a consistency consequence for Halmos plus CH through an explicit translation. This stronger ambient antecedent is not identified with Con(Halmos). Exact encodings, constructibility and translation remain outstanding. No object-theory proof of CH is asserted."
+    "resolution": "Documented, not formalized, as expressly required by PROMPT.md section 7. CH and GCH are propositions only; no object-theory proof or unconditional consistency claim is asserted."
   },
   {
     "id": "representation-S02.prose-candidate.P013L010",
