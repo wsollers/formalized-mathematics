@@ -19,5 +19,6 @@ import Halmos.NaiveSetTheory.Section10.Characterizations
 import Halmos.NaiveSetTheory.Section11.Infinity
 import Halmos.NaiveSetTheory.Section12.Peano
 import Halmos.NaiveSetTheory.Section13.Finite
+import Halmos.NaiveSetTheory.Section14.Examples
 
 /-! Ordinary Mathlib formalization following Halmos/PROMPT.md. -/

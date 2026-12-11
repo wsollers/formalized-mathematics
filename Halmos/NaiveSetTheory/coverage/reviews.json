@@ -5838,9 +5838,12 @@
     "dependencies": [
       "S07.prose-candidate.P034L027"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Std.Antisymm",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P062L014": {
     "kind": "definition",
@@ -5851,9 +5854,12 @@
       "S14.prose-candidate.P062L012",
       "S07.definition.P035L050O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "PartialOrder",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P062L021": {
     "kind": "definition",
@@ -5862,9 +5868,12 @@
     "dependencies": [
       "S14.definition.P062L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "LinearOrder",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P062L022": {
     "kind": "notation",
@@ -5873,9 +5882,12 @@
     "dependencies": [
       "S14.prose-candidate.P062L021"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "LinOrd",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.exercise.P062L023": {
     "kind": "exercise",
@@ -5888,9 +5900,11 @@
       "S04.definition.P022L024",
       "S05.definition.P025L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.exercise.P062L023O02": {
     "kind": "exercise",
@@ -5902,9 +5916,11 @@
       "S06.prose-candidate.P032L012",
       "S14.prose-candidate.P062L021"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P062L026": {
     "kind": "theorem",
@@ -5917,9 +5933,12 @@
       "S01.theorem.P011L028",
       "S01.theorem.P011L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsPartialOrder",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P062L027": {
     "kind": "theorem",
@@ -5931,9 +5950,11 @@
       "S03.definition.P018L013",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P063L007": {
     "kind": "theorem",
@@ -5946,9 +5967,12 @@
       "S13.theorem.P060L015O04",
       "S13.theorem.P059L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsLinearOrder",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P063L010": {
     "kind": "definition",
@@ -5960,9 +5984,12 @@
       "S06.prose-candidate.P032L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "PFun",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P063L012": {
     "kind": "definition",
@@ -5973,9 +6000,12 @@
       "S08.definition.P039L039",
       "S08.notation.P038L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Pi.partialOrder",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P063L016": {
     "kind": "theorem",
@@ -5986,9 +6016,11 @@
       "S01.prose-candidate.P011L014",
       "S08.notation.P038L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P063L016O02": {
     "kind": "theorem",
@@ -5999,9 +6031,12 @@
       "S14.theorem.P062L026",
       "S14.definition.P062L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Pi.partialOrder",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P063L018": {
     "kind": "definition",
@@ -6011,9 +6046,12 @@
       "S06.definition.P031L022",
       "S14.definition.P062L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "PartOrd",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P063L021": {
     "kind": "theorem",
@@ -6023,9 +6061,11 @@
       "S14.definition.P062L014",
       "S07.definition.P035L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P063L027": {
     "kind": "definition",
@@ -6035,9 +6075,12 @@
       "S14.definition.P063L018",
       "S14.prose-candidate.P062L021"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "LinOrd",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P063L031": {
     "kind": "notation",
@@ -6047,9 +6090,12 @@
       "S10.definition.P048L033",
       "S14.definition.P062L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "GE.ge",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P063L033": {
     "kind": "definition",
@@ -6058,9 +6104,12 @@
     "dependencies": [
       "S14.definition.P062L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "LT.lt",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P063L035": {
     "kind": "theorem",
@@ -6070,9 +6119,12 @@
       "S14.prose-candidate.P063L033",
       "S14.prose-candidate.P062L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "not_lt_of_gt",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P064L009": {
     "kind": "theorem",
@@ -6082,9 +6134,12 @@
       "S14.prose-candidate.P063L033",
       "S14.definition.P062L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "lt_trans",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P064L011": {
     "kind": "theorem",
@@ -6094,9 +6149,11 @@
       "S14.definition.P062L014",
       "S07.definition.P035L050O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P064L013": {
     "kind": "definition",
@@ -6107,9 +6164,12 @@
       "S05.definition.P025L004",
       "S10.prose-candidate.P049L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.diff",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P064L015": {
     "kind": "definition",
@@ -6120,9 +6180,12 @@
       "S04.definition.P021L039",
       "S10.prose-candidate.P049L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Relation.ReflGen",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P064L018": {
     "kind": "definition",
@@ -6132,9 +6195,11 @@
       "S14.definition.P062L014",
       "S14.definition.P064L015"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P064L020": {
     "kind": "definition",
@@ -6145,9 +6210,12 @@
       "S02.axiom.P014L013",
       "S14.definition.P063L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Iio",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P064L022": {
     "kind": "definition",
@@ -6158,9 +6226,12 @@
       "S02.axiom.P014L013",
       "S14.definition.P063L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Iic",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P064L028": {
     "kind": "definition",
@@ -6169,9 +6240,12 @@
     "dependencies": [
       "S14.definition.P063L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Icc",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P064L029": {
     "kind": "definition",
@@ -6180,9 +6254,12 @@
     "dependencies": [
       "S14.prose-candidate.P063L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Ioo",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P064L030": {
     "kind": "definition",
@@ -6192,9 +6269,12 @@
       "S14.prose-candidate.P063L033",
       "S14.definition.P064L029"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "CovBy",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P064L033": {
     "kind": "definition",
@@ -6203,9 +6283,12 @@
     "dependencies": [
       "S14.definition.P063L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsLeast",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P064L034": {
     "kind": "theorem",
@@ -6215,9 +6298,12 @@
       "S14.prose-candidate.P064L033",
       "S14.prose-candidate.P062L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsLeast.unique",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P064L036": {
     "kind": "definition",
@@ -6226,9 +6312,12 @@
     "dependencies": [
       "S14.definition.P063L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsGreatest",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P064L037": {
     "kind": "theorem",
@@ -6238,9 +6327,12 @@
       "S14.definition.P064L036",
       "S14.prose-candidate.P062L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsGreatest.unique",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P064L038": {
     "kind": "theorem",
@@ -6254,9 +6346,11 @@
       "S12.theorem.P054L018",
       "S13.prose-candidate.P060L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P064L039": {
     "kind": "theorem",
@@ -6266,9 +6360,11 @@
       "S14.theorem.P064L038",
       "S14.prose-candidate.P063L031"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P064L042": {
     "kind": "definition",
@@ -6278,9 +6374,12 @@
       "S14.prose-candidate.P063L033",
       "S14.definition.P063L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsMin",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P064L043": {
     "kind": "theorem",
@@ -6290,9 +6389,11 @@
       "S14.prose-candidate.P064L042",
       "S14.prose-candidate.P063L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P065L007": {
     "kind": "theorem",
@@ -6303,9 +6404,11 @@
       "S14.theorem.P062L026",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P065L008": {
     "kind": "theorem",
@@ -6316,9 +6419,11 @@
       "S03.definition.P018L013",
       "S14.theorem.P062L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P065L010": {
     "kind": "definition",
@@ -6328,9 +6433,12 @@
       "S14.prose-candidate.P063L033",
       "S14.definition.P063L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsMax",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P065L011": {
     "kind": "theorem",
@@ -6340,9 +6448,11 @@
       "S14.definition.P065L010",
       "S14.prose-candidate.P063L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P065L012": {
     "kind": "definition",
@@ -6352,9 +6462,12 @@
       "S14.definition.P063L018",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "lowerBounds",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P065L013": {
     "kind": "definition",
@@ -6364,9 +6477,12 @@
       "S14.definition.P063L018",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "upperBounds",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.exercise.P065L016": {
     "kind": "exercise",
@@ -6376,9 +6492,11 @@
       "S14.definition.P065L012",
       "S14.definition.P065L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P065L016O02": {
     "kind": "definition",
@@ -6388,9 +6506,12 @@
       "S14.definition.P065L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "lowerBounds",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P065L017": {
     "kind": "definition",
@@ -6400,9 +6521,12 @@
       "S14.definition.P065L013",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "upperBounds",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P065L019": {
     "kind": "theorem",
@@ -6414,9 +6538,11 @@
       "S14.prose-candidate.P064L034",
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P065L020": {
     "kind": "theorem",
@@ -6428,9 +6554,11 @@
       "S14.theorem.P064L037",
       "S04.definition.P022L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P065L021": {
     "kind": "definition",
@@ -6440,9 +6568,12 @@
       "S14.definition.P065L016O02",
       "S14.definition.P064L036"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsGLB",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P065L025": {
     "kind": "theorem",
@@ -6452,9 +6583,12 @@
       "S14.definition.P065L021",
       "S14.theorem.P064L037"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsGLB.unique",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.definition.P065L027": {
     "kind": "definition",
@@ -6464,9 +6598,12 @@
       "S14.definition.P065L017",
       "S14.prose-candidate.P064L033"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsLUB",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P065L028": {
     "kind": "theorem",
@@ -6476,9 +6613,12 @@
       "S14.definition.P065L027",
       "S14.prose-candidate.P064L034"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsLUB.unique",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.exercise.P065L030": {
     "kind": "exercise",
@@ -6491,9 +6631,11 @@
       "S14.definition.P065L021",
       "S14.definition.P065L027"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P065L037": {
     "kind": "definition",
@@ -6506,10 +6648,12 @@
       "S13.prose-candidate.P060L013",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "i",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P065L034": {
     "kind": "theorem",
@@ -6520,9 +6664,11 @@
       "S14.definition.P062L014",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.notation.P065L038": {
     "kind": "notation",
@@ -6531,9 +6677,11 @@
     "dependencies": [
       "S14.prose-candidate.P065L037"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P066L007": {
     "kind": "definition",
@@ -6544,10 +6692,13 @@
       "S13.prose-candidate.P060L013",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "ii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Prod.Lex.instLE",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P066L010": {
     "kind": "theorem",
@@ -6558,9 +6709,11 @@
       "S14.definition.P062L014",
       "S14.theorem.P063L007"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.prose-candidate.P066L011": {
     "kind": "definition",
@@ -6570,10 +6723,13 @@
       "S13.prose-candidate.P060L013",
       "S06.prose-candidate.P032L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "iii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Prod.instPartialOrder",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S14.theorem.P066L011O02": {
     "kind": "theorem",
@@ -6584,9 +6740,12 @@
       "S14.definition.P062L014",
       "S14.theorem.P063L007"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Prod.instPartialOrder",
+    "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
   },
   "S15.prose-candidate.P067L007": {
     "kind": "theorem",

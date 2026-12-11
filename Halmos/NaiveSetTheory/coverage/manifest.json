@@ -3002,10 +3002,13 @@
       "dependencies": [
         "S07.prose-candidate.P034L027"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A relation R in X is antisymmetric iff xRy and yRx imply x=y for x,y in X."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "A relation R in X is antisymmetric iff xRy and yRx imply x=y for x,y in X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Std.Antisymm",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P062L021",
@@ -3025,10 +3028,13 @@
       "dependencies": [
         "S14.definition.P062L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A total (simple or linear) order is a partial order R in X with xRy or yRx for every x,y in X."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "A total (simple or linear) order is a partial order R in X with xRy or yRx for every x,y in X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "LinearOrder",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P062L022",
@@ -3048,10 +3054,13 @@
       "dependencies": [
         "S14.prose-candidate.P062L021"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A totally ordered set is also called a chain; later a chain inside a poset uses the restricted order."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "A totally ordered set is also called a chain; later a chain inside a poset uses the restricted order.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "LinOrd",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.exercise.P062L023",
@@ -3075,10 +3084,12 @@
         "S04.definition.P022L024",
         "S05.definition.P025L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For R included in X times X, antisymmetry is equivalent to (R intersect converse(R)) minus identity(X) being empty. Equality of that intersection with identity requires reflexivity additionally."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "For R included in X times X, antisymmetry is equivalent to (R intersect converse(R)) minus identity(X) being empty. Equality of that intersection with identity requires reflexivity additionally.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P062L027",
@@ -3101,10 +3112,12 @@
         "S03.definition.P018L013",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Inclusion on PowerSet(X) is total iff X is empty or a singleton."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "Inclusion on PowerSet(X) is total iff X is empty or a singleton.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P063L021",
@@ -3125,10 +3138,12 @@
         "S14.definition.P062L014",
         "S07.definition.P035L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a partial order R in X, its relation domain is X; reflexivity recovers even the empty carrier."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "For a partial order R in X, its relation domain is X; reflexivity recovers even the empty carrier.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P063L031",
@@ -3149,10 +3164,13 @@
         "S10.definition.P048L033",
         "S14.definition.P062L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Write y>=x for x<=y; this relation is the converse order."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "Write y>=x for x<=y; this relation is the converse order.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "GE.ge",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P063L033",
@@ -3172,10 +3190,13 @@
       "dependencies": [
         "S14.definition.P062L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "In a poset, x<y means x<=y and x differs from y; x is a predecessor and y a successor in the order sense."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "In a poset, x<y means x<=y and x differs from y; x is a predecessor and y a successor in the order sense.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "LT.lt",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P064L011",
@@ -3196,10 +3217,12 @@
         "S14.definition.P062L014",
         "S07.definition.P035L050O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If S is asymmetric and transitive on X, define xRy iff xSy or x=y; then R is a partial order."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "If S is asymmetric and transitive on X, define xRy iff xSy or x=y; then R is a partial order.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P064L033",
@@ -3219,10 +3242,13 @@
       "dependencies": [
         "S14.definition.P063L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a is a least element of poset X iff a belongs to X and a<=x for every x in X; smallest and first are synonyms."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "a is a least element of poset X iff a belongs to X and a<=x for every x in X; smallest and first are synonyms.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsLeast",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P064L034",
@@ -3243,10 +3269,13 @@
         "S14.prose-candidate.P064L033",
         "S14.prose-candidate.P062L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A poset has at most one least element."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "A poset has at most one least element.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsLeast.unique",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P064L042",
@@ -3267,10 +3296,13 @@
         "S14.prose-candidate.P063L033",
         "S14.definition.P063L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a in poset X is minimal iff there is no x in X with x<a."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "a in poset X is minimal iff there is no x in X with x<a.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsMin",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P064L043",
@@ -3291,10 +3323,12 @@
         "S14.prose-candidate.P064L042",
         "S14.prose-candidate.P063L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a in X, minimality is equivalent to every x<=a being equal to a."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "For a in X, minimality is equivalent to every x<=a being equal to a.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P065L011",
@@ -3315,10 +3349,12 @@
         "S14.definition.P065L010",
         "S14.prose-candidate.P063L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a in X, maximality is equivalent to every x with a<=x being equal to a."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "For a in X, maximality is equivalent to every x with a<=x being equal to a.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P065L028",
@@ -3339,10 +3375,13 @@
         "S14.definition.P065L027",
         "S14.prose-candidate.P064L034"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A supremum, when it exists, is unique in the ambient poset."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "A supremum, when it exists, is unique in the ambient poset.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsLUB.unique",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P065L037",
@@ -3366,11 +3405,13 @@
         "S13.prose-candidate.P060L013",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
       "summary": "On Omega times Omega define (a,b) R (x,y) iff (2*a+1)*2^y <= (2*x+1)*2^b; source example (i).",
-      "original_subpart": "i"
+      "original_subpart": "i",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P066L007",
@@ -3392,11 +3433,14 @@
         "S13.prose-candidate.P060L013",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
       "summary": "On Omega times Omega, (a,b) S (x,y) iff a<x or a=x and b<=y; source example (ii).",
-      "original_subpart": "ii"
+      "original_subpart": "ii",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Prod.Lex.instLE",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.prose-candidate.P066L011",
@@ -3417,11 +3461,14 @@
         "S13.prose-candidate.P060L013",
         "S06.prose-candidate.P032L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
       "summary": "On Omega times Omega, (a,b) T (x,y) iff a<=x and b<=y; source example (iii).",
-      "original_subpart": "iii"
+      "original_subpart": "iii",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Prod.instPartialOrder",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S15.prose-candidate.P067L007",
@@ -14103,10 +14150,13 @@
         "S14.prose-candidate.P062L012",
         "S07.definition.P035L050O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A partial order in X is a reflexive, antisymmetric, transitive relation in X. The source uses non-strict order as primary."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "A partial order in X is a reflexive, antisymmetric, transitive relation in X. The source uses non-strict order as primary.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "PartialOrder",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.exercise.P062L023O02",
@@ -14129,10 +14179,12 @@
         "S06.prose-candidate.P032L012",
         "S14.prose-candidate.P062L021"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For R included in X times X, comparability of every pair (including equal pairs) is equivalent to R union converse(R)=X times X. Being a total order additionally requires partial-order axioms."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "For R included in X times X, comparability of every pair (including equal pairs) is equivalent to R union converse(R)=X times X. Being a total order additionally requires partial-order axioms.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P062L026",
@@ -14156,10 +14208,13 @@
         "S01.theorem.P011L028",
         "S01.theorem.P011L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Inclusion restricted to PowerSet(X) is a partial order."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "Inclusion restricted to PowerSet(X) is a partial order.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsPartialOrder",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P063L007",
@@ -14183,10 +14238,13 @@
         "S13.theorem.P060L015O04",
         "S13.theorem.P059L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Natural less-or-equal is a total order on Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "Natural less-or-equal is a total order on Omega.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsLinearOrder",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P063L010",
@@ -14209,10 +14267,13 @@
         "S06.prose-candidate.P032L012",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For sets X,Y, form the set of functions with domain included in X and range included in Y, as a subset of PowerSet(X times Y)."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "For sets X,Y, form the set of functions with domain included in X and range included in Y, as a subset of PowerSet(X times Y).",
+      "proof_method": "mathlib",
+      "mathlib_reference": "PFun",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P063L012",
@@ -14234,10 +14295,13 @@
         "S08.definition.P039L039",
         "S08.notation.P038L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For partial functions f,g, f precedes g iff dom(f) is included in dom(g) and g agrees with f there; g extends f."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "For partial functions f,g, f precedes g iff dom(f) is included in dom(g) and g agrees with f there; g extends f.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Pi.partialOrder",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P063L016",
@@ -14259,10 +14323,12 @@
         "S01.prose-candidate.P011L014",
         "S08.notation.P038L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For partial functions f,g, g extends f iff f is included in g as a graph."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "For partial functions f,g, g extends f iff f is included in g as a graph.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P063L016O02",
@@ -14284,10 +14350,13 @@
         "S14.theorem.P062L026",
         "S14.definition.P062L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Extension is a partial order on partial functions from X to Y, inherited from inclusion of their graphs."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "Extension is a partial order on partial functions from X to Y, inherited from inclusion of their graphs.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Pi.partialOrder",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P063L018",
@@ -14308,10 +14377,13 @@
         "S06.definition.P031L022",
         "S14.definition.P062L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A partially ordered set is the ordered pair (X,R), where R is a partial order in X; suppressing R in prose does not discard it."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "A partially ordered set is the ordered pair (X,R), where R is a partial order in X; suppressing R in prose does not discard it.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "PartOrd",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P063L027",
@@ -14332,10 +14404,13 @@
         "S14.definition.P063L018",
         "S14.prose-candidate.P062L021"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A totally ordered set is a partially ordered set whose order is total."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "A totally ordered set is a partially ordered set whose order is total.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "LinOrd",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P063L035",
@@ -14356,10 +14431,13 @@
         "S14.prose-candidate.P063L033",
         "S14.prose-candidate.P062L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The strict part of a partial order never has both x<y and y<x, including x=y."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "The strict part of a partial order never has both x<y and y<x, including x=y.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "not_lt_of_gt",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P064L009",
@@ -14380,10 +14458,13 @@
         "S14.prose-candidate.P063L033",
         "S14.definition.P062L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The strict part of a partial order is transitive."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "The strict part of a partial order is transitive.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "lt_trans",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P064L013",
@@ -14405,10 +14486,13 @@
         "S05.definition.P025L004",
         "S10.prose-candidate.P049L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For arbitrary R in X, its strict relation is R minus identity(X)."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "For arbitrary R in X, its strict relation is R minus identity(X).",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.diff",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P064L015",
@@ -14430,10 +14514,13 @@
         "S04.definition.P021L039",
         "S10.prose-candidate.P049L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For arbitrary S in X, its weak relation is S union identity(X). No claim that the two transformations are inverse on arbitrary relations."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "For arbitrary S in X, its weak relation is S union identity(X). No claim that the two transformations are inverse on arbitrary relations.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Relation.ReflGen",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P064L018",
@@ -14454,10 +14541,12 @@
         "S14.definition.P062L014",
         "S14.definition.P064L015"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The source says R partially orders X if R itself is a partial order or its corresponding weak relation is a partial order; preserve this convention literally."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "The source says R partially orders X if R itself is a partial order or its corresponding weak relation is a partial order; preserve this convention literally.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P064L020",
@@ -14479,10 +14568,13 @@
         "S02.axiom.P014L013",
         "S14.definition.P063L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a in poset X, s(a) is the subset of X consisting of x<a."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "For a in poset X, s(a) is the subset of X consisting of x<a.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Iio",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P064L022",
@@ -14504,10 +14596,13 @@
         "S02.axiom.P014L013",
         "S14.definition.P063L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For a in poset X, barred s(a) is the subset of X consisting of x<=a. The bar is significant and was lost in extraction."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "For a in poset X, barred s(a) is the subset of X consisting of x<=a. The bar is significant and was lost in extraction.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Iic",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P064L028",
@@ -14527,10 +14622,13 @@
       "dependencies": [
         "S14.definition.P063L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "In a poset, y is between x and z iff x<=y and y<=z."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "In a poset, y is between x and z iff x<=y and y<=z.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Icc",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P064L029",
@@ -14550,10 +14648,13 @@
       "dependencies": [
         "S14.prose-candidate.P063L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "In a poset, y is strictly between x and z iff x<y and y<z."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "In a poset, y is strictly between x and z iff x<y and y<z.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Ioo",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P064L030",
@@ -14574,10 +14675,13 @@
         "S14.prose-candidate.P063L033",
         "S14.definition.P064L029"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "x is an immediate predecessor of y (and y an immediate successor of x) iff x<y and there is no element strictly between them."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "summary": "x is an immediate predecessor of y (and y an immediate successor of x) iff x<y and there is no element strictly between them.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "CovBy",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P064L036",
@@ -14597,10 +14701,13 @@
       "dependencies": [
         "S14.definition.P063L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a is a greatest element of poset X iff a belongs to X and x<=a for every x in X; largest and last are synonyms."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "a is a greatest element of poset X iff a belongs to X and x<=a for every x in X; largest and last are synonyms.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsGreatest",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P064L037",
@@ -14621,10 +14728,13 @@
         "S14.definition.P064L036",
         "S14.prose-candidate.P062L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A poset has at most one greatest element."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "A poset has at most one greatest element.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsGreatest.unique",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P064L038",
@@ -14649,10 +14759,12 @@
         "S12.theorem.P054L018",
         "S13.prose-candidate.P060L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Under its usual order Omega has least element zero and no greatest element."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "Under its usual order Omega has least element zero and no greatest element.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P064L039",
@@ -14673,10 +14785,12 @@
         "S14.theorem.P064L038",
         "S14.prose-candidate.P063L031"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Under the converse of its usual order Omega has greatest element zero and no least element."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "Under the converse of its usual order Omega has greatest element zero and no least element.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P065L007",
@@ -14698,10 +14812,12 @@
         "S14.theorem.P062L026",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For nonempty X, every singleton subset of X is minimal in the inclusion-ordered nonempty subsets of X."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "For nonempty X, every singleton subset of X is minimal in the inclusion-ordered nonempty subsets of X.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P065L008",
@@ -14723,10 +14839,12 @@
         "S03.definition.P018L013",
         "S14.theorem.P062L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For nonempty X, its nonempty subsets under inclusion have a least member iff X is a singleton."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "For nonempty X, its nonempty subsets under inclusion have a least member iff X is a singleton.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P065L010",
@@ -14747,10 +14865,13 @@
         "S14.prose-candidate.P063L033",
         "S14.definition.P063L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "a in poset X is maximal iff there is no x in X with a<x."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "a in poset X is maximal iff there is no x in X with a<x.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsMax",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P065L012",
@@ -14771,10 +14892,13 @@
         "S14.definition.P063L018",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For E included in poset X, a lower bound is a in X satisfying a<=x for every x in E; membership in E is not required."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "For E included in poset X, a lower bound is a in X satisfying a<=x for every x in E; membership in E is not required.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "lowerBounds",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P065L013",
@@ -14795,10 +14919,13 @@
         "S14.definition.P063L018",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For E included in poset X, an upper bound is a in X satisfying x<=a for every x in E."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "For E included in poset X, an upper bound is a in X satisfying x<=a for every x in E.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "upperBounds",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.exercise.P065L016",
@@ -14819,10 +14946,12 @@
         "S14.definition.P065L012",
         "S14.definition.P065L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Supply examples of subsets having no lower or upper bounds, many bounds, and bounds all outside the subset. Record the specific source-requested cases, not an invented universal existence claim."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "Supply examples of subsets having no lower or upper bounds, many bounds, and bounds all outside the subset. Record the specific source-requested cases, not an invented universal existence claim.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P065L016O02",
@@ -14843,10 +14972,13 @@
         "S14.definition.P065L012",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "E subscript star is the set of all lower bounds of E in its ambient poset X."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "E subscript star is the set of all lower bounds of E in its ambient poset X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "lowerBounds",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P065L017",
@@ -14867,10 +14999,13 @@
         "S14.definition.P065L013",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "E superscript star is the set of all upper bounds of E in its ambient poset X."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "E superscript star is the set of all upper bounds of E in its ambient poset X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "upperBounds",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P065L019",
@@ -14893,10 +15028,12 @@
         "S14.prose-candidate.P064L034",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If the lower-bound set of E meets E, that intersection is the singleton containing the unique least element of E with restricted order."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "If the lower-bound set of E meets E, that intersection is the singleton containing the unique least element of E with restricted order.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P065L020",
@@ -14919,10 +15056,12 @@
         "S14.theorem.P064L037",
         "S04.definition.P022L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If the upper-bound set of E meets E, that intersection is the singleton containing the unique greatest element of E with restricted order."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "If the upper-bound set of E meets E, that intersection is the singleton containing the unique greatest element of E with restricted order.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P065L021",
@@ -14943,10 +15082,13 @@
         "S14.definition.P065L016O02",
         "S14.definition.P064L036"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "An infimum of E in poset X is a greatest element of its lower-bound set; it need not belong to E. The image has subscript star here, not the extracted superscript."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "An infimum of E in poset X is a greatest element of its lower-bound set; it need not belong to E. The image has subscript star here, not the extracted superscript.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsGLB",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P065L025",
@@ -14967,10 +15109,13 @@
         "S14.definition.P065L021",
         "S14.theorem.P064L037"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "An infimum, when it exists, is unique in the ambient poset."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "An infimum, when it exists, is unique in the ambient poset.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsGLB.unique",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.definition.P065L027",
@@ -14991,10 +15136,13 @@
         "S14.definition.P065L017",
         "S14.prose-candidate.P064L033"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A supremum of E in poset X is a least element of its upper-bound set; it need not belong to E."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "A supremum of E in poset X is a least element of its upper-bound set; it need not belong to E.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsLUB",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.exercise.P065L030",
@@ -15018,10 +15166,12 @@
         "S14.definition.P065L021",
         "S14.definition.P065L027"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Source advises constructing examples of the various bound and extremum behaviors just described. This general practice prompt is tracked with the concrete bound cases, without claiming an exhaustive enumerated task."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "summary": "Source advises constructing examples of the various bound and extremum behaviors just described. This general practice prompt is tracked with the concrete bound cases, without claiming an exhaustive enumerated task.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P065L034",
@@ -15043,10 +15193,12 @@
         "S14.definition.P062L014",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The dyadic-pair relation is a partial order; antisymmetry requires uniqueness of odd numerator and power-of-two denominator, not just a preorder comparison."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+      "summary": "The dyadic-pair relation is a partial order; antisymmetry requires uniqueness of odd numerator and power-of-two denominator, not just a preorder comparison.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.notation.P065L038",
@@ -15066,10 +15218,12 @@
       "dependencies": [
         "S14.prose-candidate.P065L037"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The arithmetic inequality is the usual comparison of positive dyadic fractions (2*a+1)/2^b and (2*x+1)/2^y. This is explanatory notation, not a construction of rational numbers."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+      "summary": "The arithmetic inequality is the usual comparison of positive dyadic fractions (2*a+1)/2^b and (2*x+1)/2^y. This is explanatory notation, not a construction of rational numbers.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P066L010",
@@ -15091,10 +15245,12 @@
         "S14.definition.P062L014",
         "S14.theorem.P063L007"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The lexicographic natural-pair relation is a partial order, as asserted by the introduction to the three examples."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+      "summary": "The lexicographic natural-pair relation is a partial order, as asserted by the introduction to the three examples.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S14.theorem.P066L011O02",
@@ -15116,10 +15272,13 @@
         "S14.definition.P062L014",
         "S14.theorem.P063L007"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The coordinatewise natural-pair relation is a partial order."
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+      "summary": "The coordinatewise natural-pair relation is a partial order.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Prod.instPartialOrder",
+      "representation_note": "Uses Mathlib typed orders, partial functions, and bounds. Subsets of a source carrier are represented by its subtype."
     },
     {
       "id": "S15.theorem.P067L015",
@@ -22803,6 +22962,105 @@
       "readable_alias": null,
       "purpose": "The ncard of a finite set gives its equivalent finite natural segment.",
       "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialOrderBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.PartialOrderBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib partial-order laws are the three source relation properties.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PartialFunctionsGraphBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.PartialFunctionsGraphBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib partial functions correspond exactly to single-valued graphs.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FunctionExtensionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.FunctionExtensionBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib pointwise partial-value order is domain inclusion and agreement of defined values.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.StrictOrderPartBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.StrictOrderPartBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib strict order is non-strict order with unequal endpoints.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.WeakRelationBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.WeakRelationBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib reflexive closure is the source weak relation.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MinimalElementBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.MinimalElementBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib minimality excludes all strictly smaller elements.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MaximalElementBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.MaximalElementBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib maximality excludes all strictly larger elements.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DyadicComparisonBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.DyadicComparisonBridge",
+      "readable_alias": null,
+      "purpose": "The source cross-multiplication inequality equals comparison of rational dyadic fractions.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DyadicNumeratorDenominatorUnique",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.DyadicNumeratorDenominatorUnique",
+      "readable_alias": null,
+      "purpose": "Equality of odd-numerator dyadic fractions forces equality of both coordinates.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.LexicographicNaturalPairBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.LexicographicNaturalPairBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib lexicographic order has the source two-case description.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CoordinatewiseNaturalPairBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.CoordinatewiseNaturalPairBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib product order compares both coordinates.",
+      "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
       "status": "verified",
       "dependencies": []
     }

@@ -340,5 +340,104 @@
     "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.PartialOrderBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.PartialOrderBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib partial-order laws are the three source relation properties.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PartialFunctionsGraphBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.PartialFunctionsGraphBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib partial functions correspond exactly to single-valued graphs.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FunctionExtensionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.FunctionExtensionBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib pointwise partial-value order is domain inclusion and agreement of defined values.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.StrictOrderPartBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.StrictOrderPartBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib strict order is non-strict order with unequal endpoints.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.WeakRelationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.WeakRelationBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib reflexive closure is the source weak relation.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Orders.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MinimalElementBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.MinimalElementBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib minimality excludes all strictly smaller elements.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MaximalElementBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.MaximalElementBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib maximality excludes all strictly larger elements.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Bounds.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DyadicComparisonBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.DyadicComparisonBridge",
+    "readable_alias": null,
+    "purpose": "The source cross-multiplication inequality equals comparison of rational dyadic fractions.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DyadicNumeratorDenominatorUnique",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.DyadicNumeratorDenominatorUnique",
+    "readable_alias": null,
+    "purpose": "Equality of odd-numerator dyadic fractions forces equality of both coordinates.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.LexicographicNaturalPairBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.LexicographicNaturalPairBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib lexicographic order has the source two-case description.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CoordinatewiseNaturalPairBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section14.CoordinatewiseNaturalPairBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib product order compares both coordinates.",
+    "lean_file": "Halmos/NaiveSetTheory/Section14/Examples.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]
