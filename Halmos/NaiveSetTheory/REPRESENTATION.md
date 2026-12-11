@@ -3,8 +3,9 @@
 No Halmos book declaration has been implemented. The first logic module now
 implements explicit first-order syntax, semantic interpretation, capture-safe
 variable substitution, a classical deduction calculus, and its soundness proof.
-The 23 supporting declarations are verified separately from book coverage.
-Encoding the registered source axioms and proving book statements remain next.
+The 47 supporting declarations are verified separately from book coverage.
+Five named source axioms have semantic encodings; the remaining axioms and
+book derivations are outstanding.
 
 Halmos studies pure, untyped sets with sets as members. A single ambient
 `Set alpha` cannot replace this: it does not provide the book's same-domain
@@ -89,8 +90,8 @@ not silently promoted to theorems or assumptions used to prove other results.
 The historical consistency discussion needs separate metamathematical scope.
 
 The compiler audit permits only Lean's standard `propext`, `Classical.choice`,
-and `Quot.sound`; it rejects custom axioms and proof placeholders. The logic helper declarations have passed this compiler audit. Source-theory
-dependency tracing and representation-equivalence proofs remain outstanding.
+and `Quot.sound`; it rejects custom axioms and proof placeholders. The logic helper declarations have passed this compiler audit. Source-formula occurrence tracing is now proved; representation-equivalence
+proofs for later set constructions remain outstanding.
 
 ## Implemented logic boundary
 
@@ -122,9 +123,9 @@ empty-theory contradiction. `NoCapturedGeneralization` uses a two-element
 structure to refute a capture-unsafe inference. These checks are not proofs of
 consistency, model existence, or completeness for Halmos's source theory.
 
-Still required: source scheme encodings, free-variable/closedness bookkeeping,
-syntactic substitution laws for manipulating derivations, actual source-instance
-tracing, and conservative definitions. The sound calculus is infrastructure;
+Still required: Infinity, Choice and Substitution encodings, further closedness
+bookkeeping, syntactic substitution laws for manipulating derivations, and
+conservative definitions. The sound calculus is infrastructure;
 no source entry is promoted to verified because this module compiles.
 
 ## Remaining metatheory targets
@@ -149,3 +150,41 @@ source axioms and CH sentence. The stronger ambient consistency antecedent is
 not silently replaced by `Con(Halmos)`. No unconditional consistency theorem,
 CH proof, or GCH proof is asserted. This issue remains open until the exact
 encodings and translation obligations are fixed.
+
+## Source dependencies and first five source principles
+
+`Foundation/Dependencies.lean` computes `UsedSources` from source leaves in
+an explicit derivation. It retains repeated occurrences. `UsedSourcesInTheory`
+proves every occurrence came from the supplied theory. `RebaseDerivation` and
+`PruneDerivation` reconstruct the same conclusion using any theory containing
+those occurrences, including just the occurrence list. `UsedSourcesSoundness`
+therefore needs models of only the used formulas. This is a source-formula
+dependency check, separate from Lean's compiler axiom audit. It does not yet
+attach source-manifest identifiers to each occurrence.
+
+Two kernel-checked regressions show that an unused false theory entry does not
+appear in the list and that using the same source twice records it twice.
+Pruning is a noncomputable proof-object transformation; occurrence extraction
+itself is executable and does not inspect semantic truth or assume a conclusion.
+
+`Foundation/SourceAxioms.lean` encodes Extension (PDF 10), Specification (14),
+Pairing (17), Unions (20), and Powers (27). Each encoding has a proved semantic
+biconditional with an independently written mathematical statement. Pairing,
+Unions, and Powers supply containing sets only; exact set constructions still
+require Specification and uniqueness still requires Extension.
+
+For Specification, the input formula has distinguished variable zero for the
+element and variable one for the ambient set, with arbitrary remaining free
+parameters. Inserting the subset witness shifts the condition past that new
+variable. `SpecificationValuation` proves the condition cannot depend on that
+witness, even under nested binders. `FreeOccurs` and the source-instance register
+retain the source's explicit convention that the element variable occurs free.
+The semantic bridge holds for any formula, but registration enforces the
+source condition. No scheme over arbitrary Lean predicates is introduced.
+
+`EarlySourceInstance` accepts only these five principles, and `UsedEarlySources`
+proves that pruning preserves this restriction. Infinity, Choice, Substitution,
+and the temporary existence assumption are not yet registered. The five source
+inventory entries reference their verified encoding helpers while retaining
+inventoried status: source declaration/alias and derivation integration are
+still needed. No global Lean axiom or set-theory model has been introduced.

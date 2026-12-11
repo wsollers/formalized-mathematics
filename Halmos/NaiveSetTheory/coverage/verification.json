@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 23,
-  "checked_constants_including_aliases": 23,
+  "checked_declarations": 47,
+  "checked_constants_including_aliases": 47,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Foundation.ExtendLift": [
       "Quot.sound"
@@ -49,6 +49,55 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Foundation.UsedSourcesInTheory": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.RebaseDerivation": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.PruneDerivation": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.UsedSourcesSoundness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.RepeatedSourceOccurrences": [
+      "propext"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.ExtensionMeaning": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.SpecificationValuation": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.SpecificationMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.PairingMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.UnionsMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.PowersMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.UsedEarlySources": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Foundation.Formula": [],
     "Halmos.NaiveSetTheory.Foundation.Negation": [],
     "Halmos.NaiveSetTheory.Foundation.Disjunction": [],
@@ -61,13 +110,27 @@
     "Halmos.NaiveSetTheory.Foundation.InterpretNegation": [],
     "Halmos.NaiveSetTheory.Foundation.HoldsContext": [],
     "Halmos.NaiveSetTheory.Foundation.ModelsTheory": [],
-    "Halmos.NaiveSetTheory.Foundation.Derivation": []
+    "Halmos.NaiveSetTheory.Foundation.Derivation": [],
+    "Halmos.NaiveSetTheory.Foundation.UsedSources": [],
+    "Halmos.NaiveSetTheory.Foundation.UnusedContradictionExcluded": [],
+    "Halmos.NaiveSetTheory.Foundation.Biconditional": [],
+    "Halmos.NaiveSetTheory.Foundation.InterpretBiconditional": [],
+    "Halmos.NaiveSetTheory.Foundation.ExtensionSentence": [],
+    "Halmos.NaiveSetTheory.Foundation.SpecificationInstance": [],
+    "Halmos.NaiveSetTheory.Foundation.PairingSentence": [],
+    "Halmos.NaiveSetTheory.Foundation.UnionsSentence": [],
+    "Halmos.NaiveSetTheory.Foundation.PowersSentence": [],
+    "Halmos.NaiveSetTheory.Foundation.EarlySourceInstance": [],
+    "Halmos.NaiveSetTheory.Foundation.EarlySourceTheory": [],
+    "Halmos.NaiveSetTheory.Foundation.FreeOccurs": []
   },
   "lean_source_sha256": {
+    "Halmos/NaiveSetTheory/Foundation/Dependencies.lean": "0148f22842b5a8c14cdcd50240d8e04a79e2f79dd6d70d9edb2681d8541271fe",
     "Halmos/NaiveSetTheory/Foundation/Logic.lean": "24047e12bc2fb6fa1e87d10efb3d5c6c559932848d7b09959cb150e1a41bb461",
-    "Halmos/NaiveSetTheory.lean": "6dc0c2c4ad4a48fd7044d6277bd302c52155178bea771aea1d1903f3829a6006",
+    "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean": "37df7d7f16dc9765495ef614ce8b2f89556f4bb6672ddedae82886e25be39e1c",
+    "Halmos/NaiveSetTheory.lean": "a0b4477f757d23966602a2e6e89f9c652b4c70f199d35b3f09c685d19dd56705",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
-  "scope": "All 112 pages audited; 23 verified logic helpers; two open metatheory issues; zero implemented book declarations.",
-  "manifest_sha256": "87b0f4951531cd02bbb6ad4e8454ee1c1de02cc617e8de75946cc55d85631f56"
+  "scope": "All pages audited; 47 verified logic/source-encoding helpers; first five named axioms encoded; zero verified book declarations.",
+  "manifest_sha256": "a1e9547927984569e1de6d58c3d455649ee3028006bd9fd2ef04d9ad1f63b85d"
 }

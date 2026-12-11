@@ -24,7 +24,12 @@
       "S01.notation.P010L026"
     ],
     "status": "inventoried",
-    "source_review": "image-reviewed"
+    "source_review": "image-reviewed",
+    "encoding_declarations": [
+      "Halmos.NaiveSetTheory.Foundation.ExtensionSentence",
+      "Halmos.NaiveSetTheory.Foundation.ExtensionMeaning"
+    ],
+    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
   },
   "S01.prose-candidate.P011L014": {
     "kind": "definition",
@@ -119,7 +124,13 @@
       "S02.prose-candidate.P014L017"
     ],
     "status": "inventoried",
-    "source_review": "image-reviewed"
+    "source_review": "image-reviewed",
+    "encoding_declarations": [
+      "Halmos.NaiveSetTheory.Foundation.SpecificationInstance",
+      "Halmos.NaiveSetTheory.Foundation.SpecificationMeaning",
+      "Halmos.NaiveSetTheory.Foundation.FreeOccurs"
+    ],
+    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
   },
   "S02.theorem.P014L019": {
     "kind": "theorem",
@@ -233,7 +244,12 @@
       "S01.primitive.P010L010"
     ],
     "status": "inventoried",
-    "source_review": "image-reviewed"
+    "source_review": "image-reviewed",
+    "encoding_declarations": [
+      "Halmos.NaiveSetTheory.Foundation.PairingSentence",
+      "Halmos.NaiveSetTheory.Foundation.PairingMeaning"
+    ],
+    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
   },
   "S03.theorem.P017L022": {
     "kind": "theorem",
@@ -1429,7 +1445,12 @@
       "S01.primitive.P010L010"
     ],
     "status": "inventoried",
-    "source_review": "image-reviewed"
+    "source_review": "image-reviewed",
+    "encoding_declarations": [
+      "Halmos.NaiveSetTheory.Foundation.UnionsSentence",
+      "Halmos.NaiveSetTheory.Foundation.UnionsMeaning"
+    ],
+    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
   },
   "S05.axiom.P027L030": {
     "kind": "axiom",
@@ -1439,7 +1460,12 @@
       "S01.prose-candidate.P011L014"
     ],
     "status": "inventoried",
-    "source_review": "image-reviewed"
+    "source_review": "image-reviewed",
+    "encoding_declarations": [
+      "Halmos.NaiveSetTheory.Foundation.PowersSentence",
+      "Halmos.NaiveSetTheory.Foundation.PowersMeaning"
+    ],
+    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
   },
   "S06.definition.P030L011": {
     "kind": "definition",

@@ -176,7 +176,12 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Two sets are equal exactly when their members coincide."
+      "summary": "Two sets are equal exactly when their members coincide.",
+      "encoding_declarations": [
+        "Halmos.NaiveSetTheory.Foundation.ExtensionSentence",
+        "Halmos.NaiveSetTheory.Foundation.ExtensionMeaning"
+      ],
+      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
     },
     {
       "id": "S01.prose-candidate.P011L014",
@@ -341,7 +346,13 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "For each set and sentence with a free element variable, the members satisfying that sentence form a set. Preserve the sentence-based scheme."
+      "summary": "For each set and sentence with a free element variable, the members satisfying that sentence form a set. Preserve the sentence-based scheme.",
+      "encoding_declarations": [
+        "Halmos.NaiveSetTheory.Foundation.SpecificationInstance",
+        "Halmos.NaiveSetTheory.Foundation.SpecificationMeaning",
+        "Halmos.NaiveSetTheory.Foundation.FreeOccurs"
+      ],
+      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
     },
     {
       "id": "S02.prose-candidate.P014L017",
@@ -529,7 +540,12 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "For every two sets a containing set exists; exact membership is a later consequence."
+      "summary": "For every two sets a containing set exists; exact membership is a later consequence.",
+      "encoding_declarations": [
+        "Halmos.NaiveSetTheory.Foundation.PairingSentence",
+        "Halmos.NaiveSetTheory.Foundation.PairingMeaning"
+      ],
+      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
     },
     {
       "id": "S03.prose-candidate.P017L029",
@@ -673,7 +689,12 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Every collection has a set containing all members of its members."
+      "summary": "Every collection has a set containing all members of its members.",
+      "encoding_declarations": [
+        "Halmos.NaiveSetTheory.Foundation.UnionsSentence",
+        "Halmos.NaiveSetTheory.Foundation.UnionsMeaning"
+      ],
+      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
     },
     {
       "id": "S04.prose-candidate.P020L024",
@@ -1011,7 +1032,12 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Every set has a containing collection of all its subsets."
+      "summary": "Every set has a containing collection of all its subsets.",
+      "encoding_declarations": [
+        "Halmos.NaiveSetTheory.Foundation.PowersSentence",
+        "Halmos.NaiveSetTheory.Foundation.PowersMeaning"
+      ],
+      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
     },
     {
       "id": "S05.prose-candidate.P027L042",
@@ -21847,6 +21873,222 @@
       "readable_alias": null,
       "purpose": "Concrete Bool countermodel refutes capture-unsafe generalization.",
       "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.UsedSources",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.UsedSources",
+      "readable_alias": null,
+      "purpose": "Actual source-leaf formulas, retaining order and repeated occurrences.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Dependencies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.UsedSourcesInTheory",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.UsedSourcesInTheory",
+      "readable_alias": null,
+      "purpose": "Every used source is a member of the original theory.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Dependencies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.RebaseDerivation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.RebaseDerivation",
+      "readable_alias": null,
+      "purpose": "Rebuild a derivation in any theory containing all its used sources.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Dependencies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.PruneDerivation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.PruneDerivation",
+      "readable_alias": null,
+      "purpose": "Remove all unused theory assumptions from a derivation.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Dependencies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.UsedSourcesSoundness",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.UsedSourcesSoundness",
+      "readable_alias": null,
+      "purpose": "Soundness assuming only the source formulas actually used.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Dependencies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.UnusedContradictionExcluded",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.UnusedContradictionExcluded",
+      "readable_alias": null,
+      "purpose": "Regression: an unused false theory entry is absent from the dependency list.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Dependencies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.RepeatedSourceOccurrences",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.RepeatedSourceOccurrences",
+      "readable_alias": null,
+      "purpose": "Regression: repeated uses of a source formula retain both occurrences.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Dependencies.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Biconditional",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Biconditional",
+      "readable_alias": null,
+      "purpose": "Biconditional encoded with two implications.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.InterpretBiconditional",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretBiconditional",
+      "readable_alias": null,
+      "purpose": "Semantic equivalence of the biconditional encoding.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.ExtensionSentence",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ExtensionSentence",
+      "readable_alias": null,
+      "purpose": "Source extension sentence, equality iff same members.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.ExtensionMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ExtensionMeaning",
+      "readable_alias": null,
+      "purpose": "Semantic bridge for the exact source extension wording.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.SpecificationInstance",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.SpecificationInstance",
+      "readable_alias": null,
+      "purpose": "Capture-safe first-order specification instance with free parameters.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.SpecificationValuation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.SpecificationValuation",
+      "readable_alias": null,
+      "purpose": "The specification witness variable is absent from the condition valuation.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.SpecificationMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.SpecificationMeaning",
+      "readable_alias": null,
+      "purpose": "Semantic bridge for specification, including parameters and ambient set.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.PairingSentence",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.PairingSentence",
+      "readable_alias": null,
+      "purpose": "Source pairing sentence guarantees a containing set.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.PairingMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.PairingMeaning",
+      "readable_alias": null,
+      "purpose": "Semantic bridge for weak source pairing.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.UnionsSentence",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.UnionsSentence",
+      "readable_alias": null,
+      "purpose": "Source unions sentence guarantees a containing set.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.UnionsMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.UnionsMeaning",
+      "readable_alias": null,
+      "purpose": "Semantic bridge for weak source unions.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.PowersSentence",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.PowersSentence",
+      "readable_alias": null,
+      "purpose": "Source powers sentence guarantees a containing set.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.PowersMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.PowersMeaning",
+      "readable_alias": null,
+      "purpose": "Semantic bridge for weak source powers.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.EarlySourceInstance",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.EarlySourceInstance",
+      "readable_alias": null,
+      "purpose": "Syntactic register of the first five encoded source principles.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.EarlySourceTheory",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.EarlySourceTheory",
+      "readable_alias": null,
+      "purpose": "Every theory entry belongs to the early-source register.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.UsedEarlySources",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.UsedEarlySources",
+      "readable_alias": null,
+      "purpose": "Pruning a registered early-source derivation preserves source registration.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.FreeOccurs",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.FreeOccurs",
+      "readable_alias": null,
+      "purpose": "Track free occurrences through binders and enforce the source specification convention that x occurs freely.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
       "status": "verified",
       "dependencies": []
     }
