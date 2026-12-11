@@ -644,10 +644,12 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p126_l014_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.Correspondence",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "V.S8.definition.P126L014O01"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean",
     "summary": "Correspondence means one-to-one correspondence in this section."
   },
   {
@@ -667,10 +669,12 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p127_l009_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SumOrProductOperation",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
     "summary": "A neutral binary operation symbol is used for either addition or multiplication throughout an argument."
   },
   {
@@ -690,10 +694,12 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p127_l012_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SumOrProductFold",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "definition-69"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
     "summary": "A neutral fold symbol is later specialized to sums and products."
   },
   {
@@ -713,10 +719,13 @@
     },
     "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p127_l014_o01",
     "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ComplexValuedFunction",
-    "dependencies": null,
-    "status": "located",
-    "source_review": "text-reviewed",
-    "lean_file": null,
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
     "summary": "Defined means defined as a complex number."
   },
   {

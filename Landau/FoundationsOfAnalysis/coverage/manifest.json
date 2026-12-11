@@ -9163,11 +9163,22 @@
         "line_start": 7
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_274",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.UnequalInitialSegmentsHaveNoBijection",
+      "dependencies": [
+        "V.S8.definition.P126L014O01",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.lt_iff_val",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.InitialSegment",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.fin_injection_bound",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.segmentOfFin",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.segmentOfFin_toFin",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.segmentToFin",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.segmentToFin_ofFin"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean",
+      "summary": "Unequal Initial Segments Have No Bijection."
     },
     {
       "id": "theorem-275",
@@ -9183,11 +9194,20 @@
         "line_start": 16
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_275",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FinitePartialSumsAndProductsExistUniquely",
+      "dependencies": [
+        "definition-57",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.partialFolds",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+        "support:Landau.FoundationsOfAnalysis.UniqueExists"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
+      "summary": "Finite Partial Sums And Products Exist Uniquely."
     },
     {
       "id": "theorem-276",
@@ -9203,11 +9223,22 @@
         "line_start": 53
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_276",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FinitePartialFoldSuccessor",
+      "dependencies": [
+        "definition-57",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.partialFolds",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold_restrict",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.restrictSequence"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
+      "summary": "Finite Partial Fold Successor."
     },
     {
       "id": "definition-69",
@@ -9223,11 +9254,17 @@
         "line_start": 8
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.definition_69",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProduct",
+      "dependencies": [
+        "definition-57",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.partialFolds"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
+      "summary": "Finite Sum Or Product."
     },
     {
       "id": "theorem-277",
@@ -9243,11 +9280,17 @@
         "line_start": 33
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_277",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProductOfOneTerm",
+      "dependencies": [
+        "definition-57",
+        "definition-69",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
+      "summary": "Finite Sum Or Product Of One Term."
     },
     {
       "id": "theorem-278",
@@ -9263,11 +9306,21 @@
         "line_start": 41
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.theorem_278",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProductSuccessor",
+      "dependencies": [
+        "definition-57",
+        "definition-69",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.restrictSequence",
+        "theorem-276"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
+      "summary": "Finite Sum Or Product Successor."
     },
     {
       "id": "theorem-279",
@@ -10454,10 +10507,12 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_definition_p126_l014_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.Correspondence",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "V.S8.definition.P126L014O01"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean",
       "summary": "Correspondence means one-to-one correspondence in this section."
     },
     {
@@ -10477,10 +10532,12 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p127_l009_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SumOrProductOperation",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
       "summary": "A neutral binary operation symbol is used for either addition or multiplication throughout an argument."
     },
     {
@@ -10500,10 +10557,12 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p127_l012_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.SumOrProductFold",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "definition-69"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
       "summary": "A neutral fold symbol is later specialized to sums and products."
     },
     {
@@ -10523,10 +10582,13 @@
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_convention_p127_l014_o01",
       "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.ComplexValuedFunction",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "text-reviewed",
-      "lean_file": null,
+      "dependencies": [
+        "definition-57",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean",
       "summary": "Defined means defined as a complex number."
     },
     {
@@ -14660,6 +14722,171 @@
         "definition-53"
       ],
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.InitialSegment",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.InitialSegment",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "InitialSegment.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.segmentOfFin",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.segmentOfFin",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "segmentOfFin.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.le_iff_val",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.InitialSegment"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.segmentToFin",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.segmentToFin",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "segmentToFin.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.le_iff_val",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.InitialSegment"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.segmentOfFin_toFin",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.segmentOfFin_toFin",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "segmentOfFin toFin.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.InitialSegment",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.segmentOfFin",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.segmentToFin"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.segmentToFin_ofFin",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.segmentToFin_ofFin",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "segmentToFin ofFin.",
+      "status": "verified",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.segmentOfFin",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.segmentToFin"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.fin_injection_bound",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.fin_injection_bound",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "fin injection bound.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "readable_alias": null,
+      "kind": "inductive",
+      "purpose": "ArithmeticOperation.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "arithmeticOperation.",
+      "status": "verified",
+      "dependencies": [
+        "definition-57",
+        "definition-60",
+        "definition-63",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "prefixFold.",
+      "status": "verified",
+      "dependencies": [
+        "definition-57",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.partialFolds",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.partialFolds",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "partialFolds.",
+      "status": "verified",
+      "dependencies": [
+        "definition-57",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.restrictSequence",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.restrictSequence",
+      "readable_alias": null,
+      "kind": "def",
+      "purpose": "restrictSequence.",
+      "status": "verified",
+      "dependencies": [
+        "definition-57",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.successor"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold_restrict",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.prefixFold_restrict",
+      "readable_alias": null,
+      "kind": "theorem",
+      "purpose": "prefixFold restrict.",
+      "status": "verified",
+      "dependencies": [
+        "definition-57",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+        "support:Landau.FoundationsOfAnalysis.ChapterV.restrictSequence"
+      ],
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
     }
   ],
   "pages": [

@@ -296,3 +296,15 @@ root of the sum of coordinate squares. Multiplicativity, division, and both
 triangle inequalities are proved from the preceding real and complex laws.
 The two order assertions inside the proofs of Theorems 265 and 273 have
 synthetic section/page/line/order identifiers; these are not Landau numbers.
+
+## Finite positive sequences
+
+An initial segment is the subtype of Landau positive naturals bounded by `x`.
+`segmentOfFin` and `segmentToFin` are proved inverse: zero-based index `i`
+represents positive index `i + 1`. Theorem 274 rules out a bijection between
+unequal such segments. Theorems 275–278 use `Fin x.val` through this explicit
+equivalence; no empty sequence is included because `x` remains positive.
+`ArithmeticOperation` has exactly the two cases addition and multiplication.
+The unique prefix-fold function starts at the first term, and Definition 69
+selects its final value. These are actual functions and operations, including
+the unnumbered conventions, rather than propositions about placeholder symbols.

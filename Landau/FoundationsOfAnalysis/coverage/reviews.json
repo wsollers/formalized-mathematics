@@ -4642,5 +4642,100 @@
       "theorem-272"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+  },
+  "theorem-274": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.UnequalInitialSegmentsHaveNoBijection",
+    "summary": "Unequal Initial Segments Have No Bijection.",
+    "status": "verified",
+    "dependencies": [
+      "V.S8.definition.P126L014O01",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.lt_iff_val",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.InitialSegment",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.fin_injection_bound",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.segmentOfFin",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.segmentOfFin_toFin",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.segmentToFin",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.segmentToFin_ofFin"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteCorrespondence.lean"
+  },
+  "theorem-275": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FinitePartialSumsAndProductsExistUniquely",
+    "summary": "Finite Partial Sums And Products Exist Uniquely.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.partialFolds",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+      "support:Landau.FoundationsOfAnalysis.UniqueExists"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+  },
+  "theorem-276": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FinitePartialFoldSuccessor",
+    "summary": "Finite Partial Fold Successor.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.partialFolds",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold_restrict",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.restrictSequence"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+  },
+  "definition-69": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProduct",
+    "summary": "Finite Sum Or Product.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.partialFolds"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+  },
+  "theorem-277": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProductOfOneTerm",
+    "summary": "Finite Sum Or Product Of One Term.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+  },
+  "theorem-278": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProductSuccessor",
+    "summary": "Finite Sum Or Product Successor.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.restrictSequence",
+      "theorem-276"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
   }
 }
