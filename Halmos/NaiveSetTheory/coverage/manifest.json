@@ -3796,10 +3796,13 @@
         "S16.theorem.P071L031O02",
         "S16.theorem.P071L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If every chain in poset X has an upper bound in X, then X has a maximal element. Quantify over the empty chain too, so the hypothesis entails nonempty X; no bound inside the chain is required."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+      "summary": "If every chain in poset X has an upper bound in X, then X has a maximal element. Quantify over the empty chain too, so the hypothesis entails nonempty X; no bound inside the chain is required.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "zorn_le",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.prose-candidate.P071L016",
@@ -3821,10 +3824,12 @@
         "S16.theorem.P071L015",
         "S14.definition.P065L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "x is maximal in X iff its weak initial segment is maximal in the range S ordered by inclusion."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "x is maximal in X iff its weak initial segment is maximal in the range S ordered by inclusion.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.prose-candidate.P071L031",
@@ -3845,10 +3850,12 @@
         "S16.definition.P071L029",
         "S03.theorem.P016L019"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A nonempty downward-closed family of sets contains the empty set."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+      "summary": "A nonempty downward-closed family of sets contains the empty set.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.prose-candidate.P071L036",
@@ -3871,10 +3878,12 @@
         "S05.definition.P025L004",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Given a choice function f for X, set g(A)=A union {f(hat(A) minus A)} when that difference is nonempty, and g(A)=A otherwise. This defines an endomap of K."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+      "summary": "Given a choice function f for X, set g(A)=A union {f(hat(A) minus A)} when that difference is nonempty, and g(A)=A otherwise. This defines an endomap of K.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.prose-candidate.P071L037",
@@ -3896,10 +3905,12 @@
         "S14.definition.P065L010",
         "S16.definition.P071L029"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For A in downward-closed K, hat(A) minus A is empty iff A is inclusion-maximal in K."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+      "summary": "For A in downward-closed K, hat(A) minus A is empty iff A is inclusion-maximal in K.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.prose-candidate.P072L017",
@@ -3921,10 +3932,12 @@
         "S16.prose-candidate.P071L031",
         "S16.definition.P071L029"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The ambient downward-closed chain-union-closed family K is a tower."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "The ambient downward-closed chain-union-closed family K is a tower.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.prose-candidate.P073L011",
@@ -3947,10 +3960,12 @@
         "S16.theorem.P073L010",
         "S16.definition.P072L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The members of T0 comparable with every member form a tower."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "The members of T0 comparable with every member form a tower.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.prose-candidate.P073L012",
@@ -3972,10 +3987,12 @@
         "S16.theorem.P072L018O02",
         "S16.definition.P070L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every member of T0 is comparable with every other, since the comparable members form a tower included in T0."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "Every member of T0 is comparable with every other, since the comparable members form a tower included in T0.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.exercise.P073L017",
@@ -4001,10 +4018,12 @@
         "S14.definition.P063L010",
         "S14.theorem.P063L016O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Over the source theory without choice, the Zorn sentence is equivalent to choice. Forward choice-to-Zorn is the preceding proof; reverse uses partial selectors ordered by extension and proves a maximal selector has all nonempty subsets in its domain."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+      "summary": "Over the source theory without choice, the Zorn sentence is equivalent to choice. Forward choice-to-Zorn is the preceding proof; reverse uses partial selectors ordered by extension and proves a maximal selector has all nonempty subsets in its domain.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S17.prose-candidate.P074L006",
@@ -15770,10 +15789,13 @@
         "S14.prose-candidate.P062L021",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A chain in a poset X is a subset of X totally ordered by the restricted ambient relation; the empty subset is a chain."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "A chain in a poset X is a subset of X totally ordered by the restricted ambient relation; the empty subset is a chain.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsChain",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P070L018",
@@ -15794,10 +15816,12 @@
         "S16.definition.P070L012",
         "S14.definition.P065L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If every chain in X has an upper bound in X, then X is nonempty: apply the hypothesis to the empty chain."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "If every chain in X has an upper bound in X, then X is nonempty: apply the hypothesis to the empty chain.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.definition.P071L013",
@@ -15820,10 +15844,13 @@
         "S05.prose-candidate.P027L042",
         "S08.definition.P039L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For poset X, send x to its weak initial segment, with codomain PowerSet(X); denote the range by S."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "For poset X, send x to its weak initial segment, with codomain PowerSet(X); denote the range by S.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Iic",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P071L015",
@@ -15845,10 +15872,13 @@
         "S14.definition.P062L014",
         "S14.definition.P064L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For x,y in a poset X, the weak segment at x is included in the weak segment at y iff x<=y."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "For x,y in a poset X, the weak segment at x is included in the weak segment at y iff x<=y.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Iic_subset_Iic",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P071L014",
@@ -15870,10 +15900,13 @@
         "S14.prose-candidate.P062L012",
         "S08.definition.P040L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The weak-initial-segment map of any poset is injective."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "The weak-initial-segment map of any poset is injective.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Iic_injective",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P071L017",
@@ -15896,10 +15929,12 @@
         "S16.definition.P070L012",
         "S14.definition.P065L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every chain in X has an upper bound in X iff every inclusion chain in the range S has an upper bound in S."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "Every chain in X has an upper bound in X iff every inclusion chain in the range S has an upper bound in S.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.definition.P071L018",
@@ -15921,10 +15956,13 @@
         "S05.prose-candidate.P027L042",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The chains in a poset X form a subset K of PowerSet(X), ordered by inclusion."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "The chains in a poset X form a subset K of PowerSet(X), ordered by inclusion.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsChain",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P071L019",
@@ -15946,10 +15984,12 @@
         "S16.definition.P070L012",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The chain collection K is nonempty because it contains the empty chain."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "The chain collection K is nonempty because it contains the empty chain.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P071L019O02",
@@ -15971,10 +16011,12 @@
         "S14.definition.P065L013",
         "S14.definition.P064L022"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Under the chain-upper-bound hypothesis, every chain C in X is included in a weak initial segment of some x in X."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "Under the chain-upper-bound hypothesis, every chain C in X is included in a weak initial segment of some x in X.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P071L021",
@@ -15996,10 +16038,12 @@
         "S16.definition.P070L012",
         "S04.prose-candidate.P020L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of an inclusion chain of chains in X is itself a chain in X, including an empty family."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "The union of an inclusion chain of chains in X is itself a chain in X, including an empty family.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P071L026",
@@ -16020,10 +16064,13 @@
         "S16.definition.P070L012",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every subset of a chain in X is a chain in X."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "Every subset of a chain in X is a chain in X.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsChain.mono",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P071L022",
@@ -16046,10 +16093,12 @@
         "S14.definition.P065L010",
         "S14.definition.P065L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If every chain in X has an upper bound and C is an inclusion-maximal chain, any upper bound u of C lies in C and is maximal in X: adjoining u or an element above it preserves the chain. This supplies the precise reduction omitted by the source's no-new-maximal-elements wording."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+      "summary": "If every chain in X has an upper bound and C is an inclusion-maximal chain, any upper bound u of C lies in C and is maximal in X: adjoining u or an element above it preserves the chain. This supplies the precise reduction omitted by the source's no-new-maximal-elements wording.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.definition.P071L029",
@@ -16072,10 +16121,12 @@
         "S16.definition.P070L012",
         "S04.prose-candidate.P020L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "K is a nonempty family of subsets of nonempty X, closed under taking subsets and under unions of inclusion chains, including the empty chain."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+      "summary": "K is a nonempty family of subsets of nonempty X, closed under taking subsets and under unions of inclusion chains, including the empty chain.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.definition.P071L034",
@@ -16098,10 +16149,12 @@
         "S04.definition.P021L039",
         "S03.definition.P018L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For A in K, define hat(A)={x in X: A union {x} belongs to K}; distinguish hat(A) from A in the damaged extraction."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+      "summary": "For A in K, define hat(A)={x in X: A union {x} belongs to K}; distinguish hat(A) from A in the damaged extraction.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P071L039",
@@ -16123,10 +16176,12 @@
         "S16.prose-candidate.P071L037",
         "S15.prose-candidate.P068L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For A in K, g(A)=A iff A is inclusion-maximal in K."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+      "summary": "For A in K, g(A)=A iff A is inclusion-maximal in K.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P072L009",
@@ -16148,10 +16203,12 @@
         "S03.definition.P018L013",
         "S05.definition.P025L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For every A in K, A is included in g(A), and g(A) minus A is empty or a singleton."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+      "summary": "For every A in K, A is included in g(A), and g(A) minus A is empty or a singleton.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.definition.P072L012",
@@ -16174,15 +16231,17 @@
         "S04.prose-candidate.P020L024",
         "S03.prose-candidate.P016L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
       "summary": "A tower is a subcollection T of K containing empty, closed under g, and closed under unions of inclusion chains in T. Retain source conditions (i)-(iii).",
       "source_condition_labels": [
         "i",
         "ii",
         "iii"
-      ]
+      ],
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P072L017O02",
@@ -16205,10 +16264,12 @@
         "S05.definition.P027L012",
         "S16.prose-candidate.P072L017"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The intersection of a nonempty collection of towers is a tower. Alternatively bound the intersection by K to include an empty collection."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "The intersection of a nonempty collection of towers is a tower. Alternatively bound the intersection by K to include an empty collection.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.definition.P072L018",
@@ -16231,10 +16292,12 @@
         "S05.prose-candidate.P027L042",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "T0 is the intersection of all towers, a nonempty subcollection of PowerSet(K) since K is a tower; this is a bounded set construction."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "T0 is the intersection of all towers, a nonempty subcollection of PowerSet(K) since K is a tower; this is a bounded set construction.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P072L018O02",
@@ -16255,10 +16318,12 @@
         "S16.definition.P072L018",
         "S16.theorem.P072L017O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "T0 is a tower included in every tower."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "T0 is a tower included in every tower.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.definition.P072L020",
@@ -16279,10 +16344,12 @@
         "S16.definition.P072L018",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "C in T0 is comparable iff every A in T0 is included in C or includes C. This means comparable with all members, not merely one other member."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "C in T0 is comparable iff every A in T0 is included in C or includes C. This means comparable with all members, not merely one other member.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P072L023",
@@ -16304,10 +16371,12 @@
         "S16.definition.P072L020",
         "S03.theorem.P016L019"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Empty belongs to T0 and is comparable with every member of T0."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "Empty belongs to T0 and is comparable with every member of T0.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P072L026",
@@ -16330,10 +16399,12 @@
         "S16.theorem.P072L009",
         "S01.definition.P011L024O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If C is a comparable member of T0 and A in T0 is a proper subset of C, then g(A) is included in C; otherwise two proper inclusions contradict adding at most one element."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "If C is a comparable member of T0 and A in T0 is a proper subset of C, then g(A) is included in C; otherwise two proper inclusions contradict adding at most one element.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.definition.P072L031",
@@ -16355,10 +16426,12 @@
         "S16.prose-candidate.P071L036",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For comparable C in T0, let U be the sets A in T0 satisfying A included in C or g(C) included in A."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "For comparable C in T0, let U be the sets A in T0 satisfying A included in C or g(C) included in A.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P072L033",
@@ -16381,10 +16454,12 @@
         "S16.theorem.P072L009",
         "S16.definition.P072L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The auxiliary family U is a tower. Verify g-closure by A proper below C, A=C, or A above g(C), and chain-union closure including the empty chain."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "The auxiliary family U is a tower. Verify g-closure by A proper below C, A=C, or A above g(C), and chain-union closure including the empty chain.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P072L041",
@@ -16406,10 +16481,12 @@
         "S16.theorem.P072L018O02",
         "S01.theorem.P011L028"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The auxiliary tower U equals T0, by its inclusion in T0 and T0's minimality."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "The auxiliary tower U equals T0, by its inclusion in T0 and T0's minimality.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P072L043",
@@ -16431,10 +16508,12 @@
         "S16.definition.P072L020",
         "S16.theorem.P072L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "If C in T0 is comparable with all its members, then so is g(C). This is preservation, not surjectivity onto comparable members."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "If C in T0 is comparable with all its members, then so is g(C). This is preservation, not surjectivity onto comparable members.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P073L010",
@@ -16457,10 +16536,12 @@
         "S16.definition.P072L012",
         "S04.prose-candidate.P020L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of an inclusion chain of comparable members of T0 is a comparable member of T0; include empty chains explicitly."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "The union of an inclusion chain of comparable members of T0 is a comparable member of T0; include empty chains explicitly.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P073L013",
@@ -16483,10 +16564,12 @@
         "S16.theorem.P072L009",
         "S04.prose-candidate.P020L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union A of all members of T0 belongs to T0 and satisfies g(A)=A: closure puts g(A) in T0, so it is included in the union, and g is inflationary."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+      "summary": "The union A of all members of T0 belongs to T0 and satisfies g(A)=A: closure puts g(A) in T0, so it is included in the union, and g is inflationary.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.theorem.P071L031O02",
@@ -16509,10 +16592,13 @@
         "S16.theorem.P073L013",
         "S16.theorem.P071L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Assuming choice, every nonempty downward-closed chain-union-closed family K of subsets of nonempty X contains an inclusion-maximal member."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+      "summary": "Assuming choice, every nonempty downward-closed chain-union-closed family K of subsets of nonempty X contains an inclusion-maximal member.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "zorn_subset",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.definition.P073L024",
@@ -16533,10 +16619,13 @@
         "S16.definition.P070L012",
         "S01.definition.P011L024O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A maximal chain in a poset is a chain not properly included in any other chain in that poset."
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+      "summary": "A maximal chain in a poset is a chain not properly included in any other chain in that poset.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "IsMaxChain",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.exercise.P073L023",
@@ -16558,11 +16647,13 @@
         "S15.prose-candidate.P068L018",
         "S16.definition.P070L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
       "summary": "Source (i): every poset has a maximal chain is equivalent to choice over the choice-free source base. Empty posets have the empty maximal chain.",
-      "original_subpart": "i"
+      "original_subpart": "i",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.exercise.P073L025",
@@ -16584,11 +16675,13 @@
         "S15.prose-candidate.P068L018",
         "S01.prose-candidate.P011L014"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
       "summary": "Source (ii): every chain in a poset is included in some maximal chain is equivalent to choice over the choice-free source base.",
-      "original_subpart": "ii"
+      "original_subpart": "ii",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S16.exercise.P073L026",
@@ -16611,11 +16704,13 @@
         "S14.definition.P065L010",
         "S15.prose-candidate.P068L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
       "summary": "Source (iii): every poset in which each chain has a least upper bound has a maximal element is equivalent to choice over the choice-free base. Include the empty chain; its supremum is a least element, excluding the empty poset.",
-      "original_subpart": "iii"
+      "original_subpart": "iii",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
     },
     {
       "id": "S17.theorem.P074L009",
@@ -23149,6 +23244,69 @@
       "readable_alias": null,
       "purpose": "Mathlib function extension implements successor on the embedded naturals and identity off the range.",
       "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ChoiceExtensionMapsFamily",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionMapsFamily",
+      "readable_alias": null,
+      "purpose": "The selected admissible point preserves membership in the ambient family.",
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ChoiceExtensionTowerStep",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionTowerStep",
+      "readable_alias": null,
+      "purpose": "The actual choice extension gives the tower closure and inflationary one-point-step hypotheses.",
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ZornStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.ZornStatement",
+      "readable_alias": null,
+      "purpose": "The ordinary universally quantified typed Zorn proposition.",
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ChoiceStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.ChoiceStatement",
+      "readable_alias": null,
+      "purpose": "The ordinary universally quantified indexed-selection proposition.",
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ZornSubsetFromStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.ZornSubsetFromStatement",
+      "readable_alias": null,
+      "purpose": "The supplied Zorn proposition gives maximal elements in subsets.",
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ChoiceFromZornStatement",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.ChoiceFromZornStatement",
+      "readable_alias": null,
+      "purpose": "The supplied Zorn proposition gives choice by maximal partial selector graphs.",
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MaximalChainsGiveZorn",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.MaximalChainsGiveZorn",
+      "readable_alias": null,
+      "purpose": "A supplied maximal-chain principle gives Zorn using upper bounds.",
+      "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
       "status": "verified",
       "dependencies": []
     }

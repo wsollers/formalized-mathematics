@@ -7179,9 +7179,12 @@
       "S14.prose-candidate.P062L021",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsChain",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P070L018": {
     "kind": "theorem",
@@ -7191,9 +7194,11 @@
       "S16.definition.P070L012",
       "S14.definition.P065L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.definition.P071L013": {
     "kind": "definition",
@@ -7205,9 +7210,12 @@
       "S05.prose-candidate.P027L042",
       "S08.definition.P039L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Iic",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P071L015": {
     "kind": "theorem",
@@ -7218,9 +7226,12 @@
       "S14.definition.P062L014",
       "S14.definition.P064L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Iic_subset_Iic",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P071L014": {
     "kind": "theorem",
@@ -7231,9 +7242,12 @@
       "S14.prose-candidate.P062L012",
       "S08.definition.P040L032"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Iic_injective",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.prose-candidate.P071L016": {
     "kind": "theorem",
@@ -7244,9 +7258,11 @@
       "S16.theorem.P071L015",
       "S14.definition.P065L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P071L017": {
     "kind": "theorem",
@@ -7258,9 +7274,11 @@
       "S16.definition.P070L012",
       "S14.definition.P065L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.definition.P071L018": {
     "kind": "definition",
@@ -7271,9 +7289,12 @@
       "S05.prose-candidate.P027L042",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsChain",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P071L019": {
     "kind": "theorem",
@@ -7284,9 +7305,11 @@
       "S16.definition.P070L012",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P071L019O02": {
     "kind": "theorem",
@@ -7297,9 +7320,11 @@
       "S14.definition.P065L013",
       "S14.definition.P064L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P071L021": {
     "kind": "theorem",
@@ -7310,9 +7335,11 @@
       "S16.definition.P070L012",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P071L026": {
     "kind": "theorem",
@@ -7322,9 +7349,12 @@
       "S16.definition.P070L012",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsChain.mono",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P071L022": {
     "kind": "theorem",
@@ -7336,9 +7366,11 @@
       "S14.definition.P065L010",
       "S14.definition.P065L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Chains.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.definition.P071L029": {
     "kind": "definition",
@@ -7350,9 +7382,11 @@
       "S16.definition.P070L012",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.prose-candidate.P071L031": {
     "kind": "theorem",
@@ -7362,9 +7396,11 @@
       "S16.definition.P071L029",
       "S03.theorem.P016L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.definition.P071L034": {
     "kind": "definition",
@@ -7376,9 +7412,11 @@
       "S04.definition.P021L039",
       "S03.definition.P018L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.prose-candidate.P071L036": {
     "kind": "definition",
@@ -7390,9 +7428,11 @@
       "S05.definition.P025L004",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.prose-candidate.P071L037": {
     "kind": "theorem",
@@ -7403,9 +7443,11 @@
       "S14.definition.P065L010",
       "S16.definition.P071L029"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P071L039": {
     "kind": "theorem",
@@ -7416,9 +7458,11 @@
       "S16.prose-candidate.P071L037",
       "S15.prose-candidate.P068L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P072L009": {
     "kind": "theorem",
@@ -7429,9 +7473,11 @@
       "S03.definition.P018L013",
       "S05.definition.P025L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.definition.P072L012": {
     "kind": "definition",
@@ -7443,14 +7489,16 @@
       "S04.prose-candidate.P020L024",
       "S03.prose-candidate.P016L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "source_condition_labels": [
       "i",
       "ii",
       "iii"
     ],
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.prose-candidate.P072L017": {
     "kind": "theorem",
@@ -7461,9 +7509,11 @@
       "S16.prose-candidate.P071L031",
       "S16.definition.P071L029"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P072L017O02": {
     "kind": "theorem",
@@ -7475,9 +7525,11 @@
       "S05.definition.P027L012",
       "S16.prose-candidate.P072L017"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.definition.P072L018": {
     "kind": "definition",
@@ -7489,9 +7541,11 @@
       "S05.prose-candidate.P027L042",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P072L018O02": {
     "kind": "theorem",
@@ -7501,9 +7555,11 @@
       "S16.definition.P072L018",
       "S16.theorem.P072L017O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.definition.P072L020": {
     "kind": "definition",
@@ -7513,9 +7569,11 @@
       "S16.definition.P072L018",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P072L023": {
     "kind": "theorem",
@@ -7526,9 +7584,11 @@
       "S16.definition.P072L020",
       "S03.theorem.P016L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P072L026": {
     "kind": "theorem",
@@ -7540,9 +7600,11 @@
       "S16.theorem.P072L009",
       "S01.definition.P011L024O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.definition.P072L031": {
     "kind": "definition",
@@ -7553,9 +7615,11 @@
       "S16.prose-candidate.P071L036",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P072L033": {
     "kind": "theorem",
@@ -7567,9 +7631,11 @@
       "S16.theorem.P072L009",
       "S16.definition.P072L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P072L041": {
     "kind": "theorem",
@@ -7580,9 +7646,11 @@
       "S16.theorem.P072L018O02",
       "S01.theorem.P011L028"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P072L043": {
     "kind": "theorem",
@@ -7593,9 +7661,11 @@
       "S16.definition.P072L020",
       "S16.theorem.P072L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P073L010": {
     "kind": "theorem",
@@ -7607,9 +7677,11 @@
       "S16.definition.P072L012",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.prose-candidate.P073L011": {
     "kind": "theorem",
@@ -7621,9 +7693,11 @@
       "S16.theorem.P073L010",
       "S16.definition.P072L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.prose-candidate.P073L012": {
     "kind": "theorem",
@@ -7634,9 +7708,11 @@
       "S16.theorem.P072L018O02",
       "S16.definition.P070L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P073L013": {
     "kind": "theorem",
@@ -7648,9 +7724,11 @@
       "S16.theorem.P072L009",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Towers.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P071L031O02": {
     "kind": "theorem",
@@ -7662,9 +7740,12 @@
       "S16.theorem.P073L013",
       "S16.theorem.P071L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "zorn_subset",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.theorem.P070L009": {
     "kind": "theorem",
@@ -7678,9 +7759,12 @@
       "S16.theorem.P071L031O02",
       "S16.theorem.P071L022"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "zorn_le",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.exercise.P073L017": {
     "kind": "exercise",
@@ -7695,9 +7779,11 @@
       "S14.definition.P063L010",
       "S14.theorem.P063L016O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.definition.P073L024": {
     "kind": "definition",
@@ -7707,9 +7793,12 @@
       "S16.definition.P070L012",
       "S01.definition.P011L024O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "IsMaxChain",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.exercise.P073L023": {
     "kind": "exercise",
@@ -7720,10 +7809,12 @@
       "S15.prose-candidate.P068L018",
       "S16.definition.P070L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "i",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.exercise.P073L025": {
     "kind": "exercise",
@@ -7734,10 +7825,12 @@
       "S15.prose-candidate.P068L018",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "ii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S16.exercise.P073L026": {
     "kind": "exercise",
@@ -7749,10 +7842,12 @@
       "S14.definition.P065L010",
       "S15.prose-candidate.P068L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "iii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib orders, chains, and typed sets. Tower lemmas are parameterized by the extension map; ChoiceExtensionTowerStep supplies the actual choice map and its one-point extension hypotheses. Choice equivalences are ordinary logical implications in Lean foundations, without source-axiom derivability claims."
   },
   "S17.prose-candidate.P074L006": {
     "kind": "definition",

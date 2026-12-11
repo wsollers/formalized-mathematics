@@ -466,5 +466,68 @@
     "lean_file": "Halmos/NaiveSetTheory/Section15/Infinite.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.ChoiceExtensionMapsFamily",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionMapsFamily",
+    "readable_alias": null,
+    "purpose": "The selected admissible point preserves membership in the ambient family.",
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Extension.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ChoiceExtensionTowerStep",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionTowerStep",
+    "readable_alias": null,
+    "purpose": "The actual choice extension gives the tower closure and inflationary one-point-step hypotheses.",
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ZornStatement",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section16.ZornStatement",
+    "readable_alias": null,
+    "purpose": "The ordinary universally quantified typed Zorn proposition.",
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ChoiceStatement",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section16.ChoiceStatement",
+    "readable_alias": null,
+    "purpose": "The ordinary universally quantified indexed-selection proposition.",
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ZornSubsetFromStatement",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section16.ZornSubsetFromStatement",
+    "readable_alias": null,
+    "purpose": "The supplied Zorn proposition gives maximal elements in subsets.",
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ChoiceFromZornStatement",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section16.ChoiceFromZornStatement",
+    "readable_alias": null,
+    "purpose": "The supplied Zorn proposition gives choice by maximal partial selector graphs.",
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MaximalChainsGiveZorn",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section16.MaximalChainsGiveZorn",
+    "readable_alias": null,
+    "purpose": "A supplied maximal-chain principle gives Zorn using upper bounds.",
+    "lean_file": "Halmos/NaiveSetTheory/Section16/Zorn.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]
