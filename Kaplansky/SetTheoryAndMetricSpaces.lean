@@ -98,3 +98,6 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section6_2.FixedPoints
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_2.ODEBasics
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_2.FixedPointExercises
 import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CategoryBasics
+import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CategoryExamples
+import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.CantorCategory
+import Kaplansky.SetTheoryAndMetricSpaces.Section6_3.MazurGame
