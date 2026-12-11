@@ -1,4 +1,4 @@
-# Domain audit: sections 6-23
+# Domain audit: sections 6-25
 
 These are reviewed statement specifications and counterexamples, not completed
 Lean proofs. Authoritative source: SRC-000486; all pages below were checked
@@ -388,3 +388,53 @@ uses the available choice function and recursion. Cantor's diagonal argument,
 on the other hand, proves non-surjectivity without either Choice or an
 injectivity assumption on the candidate map. It applies to function-set
 2^Omega, which is uncountable; ordinal 2^Omega remains Omega.
+
+## Cardinal arithmetic and construction (printed 94-102)
+
+The final exercises on printed 98 need corrections: `a+b=ab` requires both
+cardinals nonzero when at least one is infinite; `a^b=a` for infinite `a` and
+finite `b` requires `b>0`. The second operation is exponentiation, confirmed
+from the image. Zero factors and zero exponents are not silently excluded.
+
+Cardinality is constructed from the least ordinal representative. Existence
+uses WellOrdering and Counting, and Cantor bounds all equinumerous ordinals
+inside an ordinal representing the power set. These proofs use set domination,
+not the cardinal arithmetic that section 24 temporarily borrows from section
+25. The claim that all equinumerous copies cannot form a set requires a
+nonempty original set: the empty set has the equivalence class `{empty}`.
+
+Indexed sums and products use set-indexed families. Substitution collects
+canonical initial-ordinal representatives; Choice selects component bijections
+when comparing arbitrary families. Empty sums are zero and empty products one.
+Konig's inequality includes the empty index set. The three exponent identities
+retain every zero case; the first formula on printed 96 is absent in extraction
+but visible in the image.
+
+For the squaring proof, a maximal partial bijection must have infinite domain.
+A finite partial bijection extends over a countably infinite enlargement because
+the remaining domain and range are both countably infinite. This supplies the
+hypothesis needed for absorption of the three new Cartesian-product blocks.
+Alternatively one could apply Zorn only to extensions of a fixed countably
+infinite partial bijection. Neither argument is claimed implemented.
+
+Permutation counts are `n!` for finite size `n`, including `0!=1`, and `2^a`
+for infinite size `a`. The countably infinite subsets have cardinal zero for
+finite carriers and `a^aleph_0` for infinite carriers. The latter lower bound
+uses graphs of functions into `A`, transported from `A times omega` into `A`;
+its upper bound selects enumerations using Choice.
+
+The earlier self-injection/finite-subset comparison now has explicit answers:
+equality for size zero; fewer self-injections for sizes 1, 2, 3; more for every
+finite size at least 4; and infinite sizes `2^a` versus `a`. These are statement
+specifications and proof plans, not completed proofs.
+
+Cardinal and ordinal operations retain distinct names. The supremum of a set
+of cardinals needs a proof of initiality as well as an ordinal supremum proof.
+Aleph enumeration uses coherent histories on each fixed ordinal domain; it
+must not invoke a recursion theorem with a set of all cardinals as codomain.
+
+CH and GCH are definitions of conjecture propositions. The source's historical
+CH consistency assertion is a separate metatheorem with unresolved relative-
+consistency scope. Neither conjecture is installed as an axiom or theorem.
+The index contributes navigation only; its union-axiom page reference is 4,
+while the authoritative body statement occurs on printed 12.

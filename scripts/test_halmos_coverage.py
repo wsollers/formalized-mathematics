@@ -35,7 +35,8 @@ class HalmosCoverageTests(unittest.TestCase):
         self.assertTrue(any("invented source numbering" in e for e in coverage.validate_manifest(self.manifest)))
 
     def test_unreviewed_promotion(self):
-        row = next(i for i in self.manifest["items"] if i["status"] == "located")
+        row = self.manifest["items"][0]
+        row["source_review"] = "pending"
         row["status"] = "verified"
         self.assertTrue(any("missing source review" in e for e in coverage.validate_manifest(self.manifest)))
 

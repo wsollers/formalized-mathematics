@@ -2627,5 +2627,292 @@
       "S23.prose-candidate.P101L020"
     ],
     "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P102L004": {
+    "reason": "Preview of the construction supplied in section 25; not extra assumptions.",
+    "covered_by": [
+      "S25.prose-candidate.P108L012",
+      "S25.prose-candidate.P108L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P102L005": {
+    "reason": "Preview of the construction supplied in section 25; not extra assumptions.",
+    "covered_by": [
+      "S25.prose-candidate.P108L012",
+      "S25.prose-candidate.P108L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P102L012": {
+    "reason": "Preview of the construction supplied in section 25; not extra assumptions.",
+    "covered_by": [
+      "S25.prose-candidate.P108L012",
+      "S25.prose-candidate.P108L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P102L008": {
+    "reason": "Preview of cardinal comparison laws, accounted for at their proofs in section 25.",
+    "covered_by": [
+      "S25.prose-candidate.P108L034",
+      "S25.theorem.P108L020",
+      "S25.prose-candidate.P108L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P102L010": {
+    "reason": "Preview of cardinal comparison laws, accounted for at their proofs in section 25.",
+    "covered_by": [
+      "S25.prose-candidate.P108L034",
+      "S25.theorem.P108L020",
+      "S25.prose-candidate.P108L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P102L011": {
+    "reason": "Preview of cardinal comparison laws, accounted for at their proofs in section 25.",
+    "covered_by": [
+      "S25.prose-candidate.P108L034",
+      "S25.theorem.P108L020",
+      "S25.prose-candidate.P108L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P102L021": {
+    "reason": "Continuation of the addition definition.",
+    "covered_by": [
+      "S24.definition.P102L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P102L023": {
+    "reason": "Continuation of independence argument.",
+    "covered_by": [
+      "S24.theorem.P102L022"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P103L007": {
+    "reason": "Exercise body linked to displaced heading at line 11.",
+    "covered_by": [
+      "S24.exercise.P103L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P103L018": {
+    "reason": "Continuation of indexed sum definition.",
+    "covered_by": [
+      "S24.definition.P103L017"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P103L023": {
+    "reason": "Continuation of multiplication definition.",
+    "covered_by": [
+      "S24.prose-candidate.P103L022"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P103L029": {
+    "reason": "Conclusion of alternative definition comparison.",
+    "covered_by": [
+      "S24.prose-candidate.P103L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P103L038": {
+    "reason": "Continuation of indexed product definition.",
+    "covered_by": [
+      "S24.definition.P103L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P103L047": {
+    "reason": "Discussion introducing the two equivalent definitions.",
+    "covered_by": [
+      "S24.prose-candidate.P103L046",
+      "S24.prose-candidate.P103L049"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P104L013": {
+    "reason": "Exercise body linked to displaced heading at line 17.",
+    "covered_by": [
+      "S24.exercise.P104L017"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P104L030": {
+    "reason": "Explicit shift proof incorporated in the reviewed theorem.",
+    "covered_by": [
+      "S24.theorem.P104L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P104L031": {
+    "reason": "Explicit shift proof incorporated in the reviewed theorem.",
+    "covered_by": [
+      "S24.theorem.P104L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P104L046": {
+    "reason": "Proof plan, with the partial-bijection construction separately inventoried.",
+    "covered_by": [
+      "S24.theorem.P104L036",
+      "S24.definition.P104L048"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P105L008": {
+    "reason": "Continuation of Zorn step, including chain-union obligation.",
+    "covered_by": [
+      "S24.prose-candidate.P105L007"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P105L026": {
+    "reason": "Sandwich proof included in reviewed theorem.",
+    "covered_by": [
+      "S24.theorem.P105L016"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P105L028": {
+    "reason": "Sandwich proof included in reviewed theorem.",
+    "covered_by": [
+      "S24.theorem.P105L016"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P105L042": {
+    "reason": "Continuation of nonemptiness and maximality argument.",
+    "covered_by": [
+      "S24.theorem.P105L041"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P105L046": {
+    "reason": "Continuation of nonemptiness and maximality argument.",
+    "covered_by": [
+      "S24.theorem.P105L041"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P105L050": {
+    "reason": "Contradiction setup continued onto page 106.",
+    "covered_by": [
+      "S24.theorem.P106L007"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P105L051": {
+    "reason": "Contradiction setup continued onto page 106.",
+    "covered_by": [
+      "S24.theorem.P106L007"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P106L009": {
+    "reason": "Three-block extension and contradiction accounted for together.",
+    "covered_by": [
+      "S24.theorem.P106L007"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S24.prose-candidate.P106L012": {
+    "reason": "Three-block extension and contradiction accounted for together.",
+    "covered_by": [
+      "S24.theorem.P106L007"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P107L010": {
+    "reason": "Motivation for selecting the least ordinal representative.",
+    "covered_by": [
+      "S25.prose-candidate.P108L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P107L011": {
+    "reason": "Motivation for selecting the least ordinal representative.",
+    "covered_by": [
+      "S25.prose-candidate.P108L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P107L027": {
+    "reason": "Motivation for selecting the least ordinal representative.",
+    "covered_by": [
+      "S25.prose-candidate.P108L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P107L022": {
+    "reason": "Continuation of bound and Specification argument.",
+    "covered_by": [
+      "S25.theorem.P107L019",
+      "S25.prose-candidate.P107L018"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P107L023": {
+    "reason": "Continuation of bound and Specification argument.",
+    "covered_by": [
+      "S25.theorem.P107L019",
+      "S25.prose-candidate.P107L018"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P107L024": {
+    "reason": "Continuation of bound and Specification argument.",
+    "covered_by": [
+      "S25.theorem.P107L019",
+      "S25.prose-candidate.P107L018"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P108L017": {
+    "reason": "Exercise body linked to displaced heading at line 15.",
+    "covered_by": [
+      "S25.exercise.P108L015"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P108L021": {
+    "reason": "Continuation of two ordinal inequalities proof.",
+    "covered_by": [
+      "S25.theorem.P108L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P108L026": {
+    "reason": "Continuation of finite representative argument.",
+    "covered_by": [
+      "S25.theorem.P108L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P108L036": {
+    "reason": "Continuation of strict-order characterization proof.",
+    "covered_by": [
+      "S25.prose-candidate.P108L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P108L038": {
+    "reason": "Continuation of strict-order characterization proof.",
+    "covered_by": [
+      "S25.prose-candidate.P108L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S25.prose-candidate.P108L039": {
+    "reason": "Continuation of strict-order characterization proof.",
+    "covered_by": [
+      "S25.prose-candidate.P108L035"
+    ],
+    "source_review": "image-reviewed"
   }
 }

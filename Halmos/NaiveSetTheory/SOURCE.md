@@ -45,19 +45,21 @@ descriptive PascalCase alias name and explicit dependency IDs.
 
 Statuses distinguish `located`, `inventoried`, `implemented`, and `verified`.
 Retrieval does not constitute review, and an inventory entry is not a proof.
-The audit now covers sections 1-23 (PDF 9-101, printed 1-93), including implicit
-exercises and displayed formulas. PDF 9 and 15 were text-reviewed; the rest
-were checked against images. `coverage/page_audits.json` records scope,
+The page-by-page audit now covers all 112 PDF pages, including all 25 body
+sections, front matter and index. PDF 9 and 15 were text-reviewed; all other
+pages were checked against images. `coverage/page_audits.json` records scope,
 fingerprints, item IDs, and excluded candidate IDs for each completed page.
-Finite-cardinality forward dependencies now point to the exact section 13
-definitions. Order-prefix scope now uses total orders and principal weak
-initial segments, with an intrinsic criterion recorded in its exercise entry.
-The ordinal-arithmetic preview now has exact operation dependencies and a
-finite-tower definition of epsilon_0. The unenumerated natural power-law
-exercise, substitution-necessity metatheory, the self-injections comparison,
-and final-section CH/GCH classification remain open.
+There are 858 inventoried items and no remaining located/prose candidates.
 
-`coverage/exclusions.json` retains 361 duplicate or explanatory candidate
+The natural power-law exercise now has an explicit project-selected finite
+scope; the self-injections comparison has finite and infinite cases and bound
+cardinal dependencies. CH/GCH are proposition definitions, not source axioms
+or asserted theorems. Two source metatheory issues remain: the necessity of
+Substitution and relative consistency of CH. Until their formal scope is
+settled, the full-source-inventory acceptance flag remains false despite
+completed page accounting. No book declaration is implemented or verified.
+
+`coverage/exclusions.json` retains 400 duplicate or explanatory candidate
 dispositions with reasons and links to the curated items. Exclusions are not
 verified statements. The generator rejects exclusions of named axioms/results
 and reviewed statements; the checker rejects completed pages lacking matching

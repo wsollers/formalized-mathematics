@@ -1961,5 +1961,278 @@
       "S23.prose-candidate.P101L015",
       "S23.prose-candidate.P101L021"
     ]
+  },
+  "1": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
+    "scope_note": "Image-only cover identifies Halmos and Naive Set Theory; empty extracted text does not mean a blank page. No mathematical statements.",
+    "item_ids": [],
+    "excluded_ids": []
+  },
+  "2": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "4dd3b05967f2e6e9cae62131113f38e080c30a93ca5a778e088e36395a7ec64d",
+    "scope_note": "Series and editor information only; no mathematical statements.",
+    "item_ids": [],
+    "excluded_ids": []
+  },
+  "3": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "8dae1efcf36d7ca76c47d78fefa2fc61566fac83dd6a36878f30120a07a26009",
+    "scope_note": "Publisher imprint only; no mathematical statements.",
+    "item_ids": [],
+    "excluded_ids": []
+  },
+  "4": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "ff25309dd6a8c7663de1bb1e27959e4d8a4ef75529d54de2f825104f007b715c",
+    "scope_note": "Title and author page only; no mathematical statements.",
+    "item_ids": [],
+    "excluded_ids": []
+  },
+  "5": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "00e6cf680fe5425a6759be849d9c7e816abcdcb47453a33f64526a7d84645f01",
+    "scope_note": "Bibliographic and copyright information only; confirms Springer reprint identity. No mathematical statements.",
+    "item_ids": [],
+    "excluded_ids": []
+  },
+  "6": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "cfbe79fd937edc68f5810249def7b4899c59f55bf6cc83ca4ef0af26ea84f219",
+    "scope_note": "Preface describes audience, informal axiomatic method and suggested reading; no mathematical claims requiring new object-theory declarations.",
+    "item_ids": [],
+    "excluded_ids": []
+  },
+  "7": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "163ebf3084cd647ce2ec520f2c3c25f957e9d6d6c4ff7eee0ef8830d33abe8d3",
+    "scope_note": "Preface describes proof sketches and implicit exercises; pedagogical generalities, no additional mathematical declarations.",
+    "item_ids": [],
+    "excluded_ids": []
+  },
+  "8": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "61cf3be948f7fc1b638908a18c6347519fad742b6008ab0057eabce90c8df2e2",
+    "scope_note": "Contents visually cross-checked: all 25 section starts agree with the inventory; index starts printed 102. No additional body statements.",
+    "item_ids": [],
+    "excluded_ids": []
+  },
+  "102": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "b1ba943cbfaf93b309f340d152059c5c286a8c906f90f0afa3bdd0dab32d3de0",
+    "scope_note": "Cardinal arithmetic preview and forward references; binary addition and its independence, commutativity and associativity. Construction and order laws linked to section 25.",
+    "item_ids": [
+      "S24.prose-candidate.P102L024",
+      "S24.definition.P102L020",
+      "S24.theorem.P102L022",
+      "S24.theorem.P102L025"
+    ],
+    "excluded_ids": [
+      "S24.prose-candidate.P102L004",
+      "S24.prose-candidate.P102L005",
+      "S24.prose-candidate.P102L008",
+      "S24.prose-candidate.P102L010",
+      "S24.prose-candidate.P102L011",
+      "S24.prose-candidate.P102L012",
+      "S24.prose-candidate.P102L021",
+      "S24.prose-candidate.P102L023"
+    ]
+  },
+  "103": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "71f4c6a3e7c3e18dbfe2dec94d5d8035d0716406d984bf931be7f733cf915335",
+    "scope_note": "Addition/product monotonicity exercises, indexed sums/products with Choice and empty-index cases, Konig inequality, multiplication laws and cardinal exponent definitions. Displaced exercise headings mapped to bodies.",
+    "item_ids": [
+      "S24.exercise.P103L011",
+      "S24.prose-candidate.P103L021",
+      "S24.prose-candidate.P103L022",
+      "S24.prose-candidate.P103L025",
+      "S24.exercise.P103L033",
+      "S24.prose-candidate.P103L040",
+      "S24.exercise.P103L043",
+      "S24.prose-candidate.P103L046",
+      "S24.prose-candidate.P103L049",
+      "S24.definition.P103L017",
+      "S24.theorem.P103L024",
+      "S24.theorem.P103L030",
+      "S24.theorem.P103L030O02",
+      "S24.theorem.P103L031",
+      "S24.definition.P103L037",
+      "S24.theorem.P103L048"
+    ],
+    "excluded_ids": [
+      "S24.prose-candidate.P103L007",
+      "S24.prose-candidate.P103L018",
+      "S24.prose-candidate.P103L023",
+      "S24.prose-candidate.P103L029",
+      "S24.prose-candidate.P103L038",
+      "S24.prose-candidate.P103L047"
+    ]
+  },
+  "104": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "ad560974b8987d93fd46deeec9d409a6ad0e5fef0e250d6935fedefc41c17174",
+    "scope_note": "Three exponent laws read from image, two-part exercise, finite arithmetic bridge, finite/infinite cardinal definitions, finite absorption and doubling setup.",
+    "item_ids": [
+      "S24.prose-candidate.P104L014",
+      "S24.exercise.P104L017",
+      "S24.theorem.P104L009",
+      "S24.theorem.P104L010",
+      "S24.theorem.P104L012",
+      "S24.definition.P104L023",
+      "S24.theorem.P104L020",
+      "S24.theorem.P104L025",
+      "S24.definition.P104L048",
+      "S24.theorem.P104L036"
+    ],
+    "excluded_ids": [
+      "S24.prose-candidate.P104L013",
+      "S24.prose-candidate.P104L030",
+      "S24.prose-candidate.P104L031",
+      "S24.prose-candidate.P104L046"
+    ]
+  },
+  "105": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "35ec7095c75f20c8608ddfc5308fad6bc5468bd0c36a9ac54fa527780fa9e6f1",
+    "scope_note": "Zorn doubling and squaring arguments, maximum sum law, finite-complement and equinumerous-domain proof obligations. Infinite-domain gap in squaring explicitly repaired.",
+    "item_ids": [
+      "S24.prose-candidate.P105L007",
+      "S24.theorem.P105L009",
+      "S24.theorem.P105L016",
+      "S24.definition.P105L039",
+      "S24.theorem.P105L041",
+      "S24.theorem.P105L029"
+    ],
+    "excluded_ids": [
+      "S24.prose-candidate.P105L008",
+      "S24.prose-candidate.P105L026",
+      "S24.prose-candidate.P105L028",
+      "S24.prose-candidate.P105L042",
+      "S24.prose-candidate.P105L046",
+      "S24.prose-candidate.P105L050",
+      "S24.prose-candidate.P105L051"
+    ]
+  },
+  "106": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "9f174e5234368adcc8fa2a5e25fdbc26686d0434c2c93567abba34f5f952cb57",
+    "scope_note": "Three-block extension completes squaring proof. Both final exercise parts inventoried with necessary nonzero hypotheses; image confirms the second expression is a power.",
+    "item_ids": [
+      "S24.exercise.P106L014",
+      "S24.prose-candidate.P106L015",
+      "S24.theorem.P106L007"
+    ],
+    "excluded_ids": [
+      "S24.prose-candidate.P106L009",
+      "S24.prose-candidate.P106L012"
+    ]
+  },
+  "107": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "f1738eff0788839de457975852f09ed3996bbf54a50c1358b15789f41e72583f",
+    "scope_note": "Nonempty qualification for proper equinumerosity classes, ordinal representative existence, power-set ordinal bound and representative set; no circular dependence on arithmetic.",
+    "item_ids": [
+      "S25.prose-candidate.P107L018",
+      "S25.theorem.P107L008",
+      "S25.theorem.P107L014",
+      "S25.theorem.P107L019"
+    ],
+    "excluded_ids": [
+      "S25.prose-candidate.P107L010",
+      "S25.prose-candidate.P107L011",
+      "S25.prose-candidate.P107L022",
+      "S25.prose-candidate.P107L023",
+      "S25.prose-candidate.P107L024",
+      "S25.prose-candidate.P107L027"
+    ]
+  },
+  "108": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "7febfb2e29658029100cf96873eaffa5a467f0eea0ecc3f966a5faf0eaf85f35",
+    "scope_note": "Initial cardinal and cardinality construction, limit exercise, equinumerosity and domination characterizations, finite bridge, powerset size and Cantor inequality.",
+    "item_ids": [
+      "S25.prose-candidate.P108L009",
+      "S25.prose-candidate.P108L012",
+      "S25.exercise.P108L015",
+      "S25.prose-candidate.P108L019",
+      "S25.prose-candidate.P108L034",
+      "S25.prose-candidate.P108L035",
+      "S25.theorem.P108L020",
+      "S25.theorem.P108L035O02",
+      "S25.theorem.P108L025",
+      "S25.theorem.P108L027",
+      "S25.theorem.P108L030",
+      "S25.theorem.P108L041"
+    ],
+    "excluded_ids": [
+      "S25.prose-candidate.P108L017",
+      "S25.prose-candidate.P108L021",
+      "S25.prose-candidate.P108L026",
+      "S25.prose-candidate.P108L036",
+      "S25.prose-candidate.P108L038",
+      "S25.prose-candidate.P108L039"
+    ]
+  },
+  "109": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "1238510d819e21202d5ae16d15242f126833b9d9284bd8f4227bce639e668d1b",
+    "scope_note": "Permutation and countably infinite subset exercises, cardinal order/suprema/unboundedness, no set of all cardinals, ordinal/cardinal arithmetic distinction and two bridge exercises, aleph zero and countability of earlier examples.",
+    "item_ids": [
+      "S25.exercise.P109L011",
+      "S25.prose-candidate.P109L021",
+      "S25.exercise.P109L031",
+      "S25.exercise.P109L012",
+      "S25.theorem.P109L016",
+      "S25.theorem.P109L017",
+      "S25.theorem.P109L018",
+      "S25.theorem.P109L019",
+      "S25.theorem.P109L021O02",
+      "S25.theorem.P109L027",
+      "S25.exercise.P109L032",
+      "S25.theorem.P109L034",
+      "S25.notation.P109L035",
+      "S25.theorem.P109L036",
+      "S25.definition.P109L038"
+    ],
+    "excluded_ids": []
+  },
+  "110": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "9ee95f1b195f31d4fa6c2021c400e3d72ca80e852ec97cd14d8b635f3a4b1efd",
+    "scope_note": "Least uncountable ordinal and aleph one, continuum bound, CH proposition and separate historical consistency metatheorem, aleph indexing and recursion, GCH proposition. Index beginning at line 31 adds cross-references only. Index union-axiom reference is printed 4 although body axiom is printed 12; body locator is authoritative.",
+    "item_ids": [
+      "S25.prose-candidate.P110L025",
+      "S25.theorem.P110L007",
+      "S25.theorem.P110L008",
+      "S25.theorem.P110L010",
+      "S25.notation.P110L012",
+      "S25.theorem.P110L012O02",
+      "S25.theorem.P110L017",
+      "S25.definition.P110L019",
+      "S25.metatheorem.P110L021",
+      "S25.definition.P110L022",
+      "S25.theorem.P110L023",
+      "S25.definition.P110L024",
+      "S25.theorem.P110L026",
+      "S25.theorem.P110L026O02",
+      "S25.definition.P110L028"
+    ],
+    "excluded_ids": []
+  },
+  "111": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "6b0accf6566f22699f5c29e5a3aabdad71eb297edbbea97414a227ffa5e2fdd4",
+    "scope_note": "Index continuation cross-checked against body topics: definitions, named results and alternate terminology; no new mathematical statements. References are navigational, not declaration locations.",
+    "item_ids": [],
+    "excluded_ids": []
+  },
+  "112": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "d595a9e1f0edebf33cbf1f3a0313df3bf06e7aacd2ade1006c470a2db8d3655e",
+    "scope_note": "Final index page cross-checked against body topics and aliases; no new mathematical statements. End of source confirmed.",
+    "item_ids": [],
+    "excluded_ids": []
   }
 }

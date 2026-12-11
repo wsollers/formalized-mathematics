@@ -1,13 +1,73 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 0,
-  "checked_constants_including_aliases": 0,
-  "axiom_dependencies": {},
+  "checked_declarations": 23,
+  "checked_constants_including_aliases": 23,
+  "axiom_dependencies": {
+    "Halmos.NaiveSetTheory.Foundation.ExtendLift": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.InterpretRename": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.InterpretInstantiate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.InterpretShift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.InterpretDisjunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.InterpretExistential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.Soundness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.ClosedSoundness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.NoLogicalContradiction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.NoCapturedGeneralization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.Formula": [],
+    "Halmos.NaiveSetTheory.Foundation.Negation": [],
+    "Halmos.NaiveSetTheory.Foundation.Disjunction": [],
+    "Halmos.NaiveSetTheory.Foundation.Existential": [],
+    "Halmos.NaiveSetTheory.Foundation.Lift": [],
+    "Halmos.NaiveSetTheory.Foundation.Rename": [],
+    "Halmos.NaiveSetTheory.Foundation.Extend": [],
+    "Halmos.NaiveSetTheory.Foundation.Interpret": [],
+    "Halmos.NaiveSetTheory.Foundation.Instantiate": [],
+    "Halmos.NaiveSetTheory.Foundation.InterpretNegation": [],
+    "Halmos.NaiveSetTheory.Foundation.HoldsContext": [],
+    "Halmos.NaiveSetTheory.Foundation.ModelsTheory": [],
+    "Halmos.NaiveSetTheory.Foundation.Derivation": []
+  },
   "lean_source_sha256": {
-    "Halmos/NaiveSetTheory.lean": "01930f7835b7bde8a1053cbc52323e7b2f05664ca2dd49eac23df234fdfa5167",
+    "Halmos/NaiveSetTheory/Foundation/Logic.lean": "24047e12bc2fb6fa1e87d10efb3d5c6c559932848d7b09959cb150e1a41bb461",
+    "Halmos/NaiveSetTheory.lean": "6dc0c2c4ad4a48fd7044d6277bd302c52155178bea771aea1d1903f3829a6006",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
-  "scope": "Halmos sections 1-23 source audit; zero implemented book declarations.",
-  "manifest_sha256": "4ad75f9aa960d273b4bdced724bd29a9899c24f79970788a45ec87a6fa325e99"
+  "scope": "All 112 pages audited; 23 verified logic helpers; two open metatheory issues; zero implemented book declarations.",
+  "manifest_sha256": "87b0f4951531cd02bbb6ad4e8454ee1c1de02cc617e8de75946cc55d85631f56"
 }

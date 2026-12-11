@@ -1,85 +1,78 @@
 # Halmos: Naive Set Theory
 
-Sections 1-23 source-audit checkpoint, 2026-12-10. **The book is not formalized.**
+All-pages source audit and first logic checkpoint, 2026-12-10. **The book is not formalized.**
 
 | Measure | Count |
 |---|---:|
 | Librarian pages retrieved and fingerprinted | 112 / 112 |
 | Section starts located | 25 / 25 |
-| Named source axioms located | 8 |
+| Named source axioms reviewed | 8 |
 | Additional temporary set-existence assumption | 1 |
-| Named results located | 7 |
-| Active inventory entries, including remaining candidates | 838 |
-| Reviewed mathematical items | 773 |
-| Remaining entries with located status | 65 |
-| Unclassified prose candidates | 57 |
-| Excluded duplicate/explanatory candidates, with reasons | 361 |
-| Completed source page audits | 93 / 112 |
+| Named results reviewed | 7 |
+| Reviewed mathematical items | 858 |
+| Remaining entries with located status | 0 |
+| Unclassified prose candidates | 0 |
+| Excluded duplicate/explanatory candidates, with reasons | 400 |
+| Completed source page audits | 112 / 112 |
+| Open source metatheory issues | 2 |
 | Implemented book declarations | 0 |
 | Verified book declarations | 0 |
+| Verified supporting logic declarations | 23 |
 
-Sections 1-23 (printed 1-93, PDF 9-101) now have a page-by-page inventory of
-statements, definitions, axioms, notation and exercises. PDF 9 and 15 were
-text-reviewed; the other completed pages were checked against their images.
+This increment adds 85 reviewed items in sections 24-25 and audits the front
+matter and index. All 25 sections now have page-level accounting. PDF 9 and
+15 were text-reviewed; all other pages were checked against their images.
 
-This increment adds 68 reviewed items in sections 22-23: size comparison,
-domination, the Schroder-Bernstein ancestry proof and alternative exercise,
-countability, countable constructions, and Cantor diagonalization. All eight
-named source axioms and all seven named results now have reviewed statements.
+The final arithmetic exercises preserve explicit nonzero corrections. Cardinal
+construction dependencies precede arithmetic without circularity. Indexed
+operations retain Choice and empty-index cases; cardinal and ordinal powers
+remain separate. The permutation and countably infinite subset exercises have
+finite/infinite classifications, and the earlier self-injection comparison
+now has concrete cardinal dependencies. See DOMAIN_AUDIT.md.
 
-The ancestry proof retains cycles and permits empty origin classes. Domination
-is a preorder on sets, with antisymmetry only up to equinumerosity. The
-alternative two-map exercise keeps its stronger arbitrary-map hypotheses,
-using injectivity only for the subsequent bijection construction.
+The open-ended natural power exercise now has a finite project-selected scope.
+CH and GCH are conjecture propositions, not additional axioms or proved results.
+Two metatheoretic claims still require precise formal scope: insufficiency of
+earlier axioms for Substitution's motivating construction, and relative
+consistency of CH. The full-source-inventory acceptance flag remains false
+until these issues are settled, even though every page has been accounted for.
 
-Countable includes finite and empty sets in this source. The enumeration
-proofs of union closure now handle empty summands explicitly. Least-preimage
-selection proves countability of an Omega-image without Choice; the general
-countable-union theorem retains Choice for selecting a family of enumerations.
-The diagonal array was checked against its page image. See DOMAIN_AUDIT.md.
-
-The new introductory comparison of self-injections and finite subsets retains
-forward dependencies on cardinal arithmetic. Earlier open issues are the
-unenumerated natural power-law exercise, substitution-necessity metatheory,
-and final-section CH/GCH classification. No source-audit completion is claimed
-beyond section 23.
-
-Page audits retain extraction fingerprints, item lists, candidate exclusions,
-and narrative scope. The 361 exclusions retain provenance and links to curated
-items; they do not count as verified mathematics. Completed page audits certify
-source accounting, not proof completion or complete dependency analysis.
+Page audits retain fingerprints, item lists, exclusions, and narrative scope.
+The 400 exclusions do not count as verified mathematics. Completed page audits
+certify source accounting, not proof completion or complete dependency analysis.
 
 The chosen representation is explicit first-order syntax and derivations from
-the registered source axioms. It preserves untyped membership and sentence
-schemes without adding Foundation or unrestricted comprehension. The calculus,
-substitution lemmas, conservative definition extensions, and soundness proof
-remain unimplemented. See REPRESENTATION.md for the proof obligations.
+registered source axioms, preserving untyped membership and sentence schemes
+without adding Foundation or unrestricted comprehension. The first logic module now implements syntax, interpretation,
+capture-safe variable substitution, classical deduction and soundness, with
+23 verified helpers. Source schemes, instance tracing, and conservative
+definition extensions remain unimplemented. See REPRESENTATION.md for the proof obligations.
 
 ## Validation
 
 - Lean 4.32.1 repository build and Halmos import audit passed.
-- All 21 Halmos checker regression tests passed.
-- Dependency references were checked for cycles; none were found.
-- Full-book acceptance correctly fails for unfinished source review,
-  classifications, source issues, and implementations.
+- All 21 Halmos checker regression tests passed after removing a test fixture's
+  assumption that a located item always remains in the live inventory.
+- All 858 dependency entries were checked for cycles; none were found.
+- Full-book acceptance correctly fails for unfinished source scope and proofs.
 - Root README remains empty; source text and PDF images remain outside Git.
-- This increment changes only Halmos files.
+- Changes are confined to Halmos files and its dedicated regression test.
+- All 23 logic helper declarations pass the compiler axiom audit.
 
-The compiler audit verifies zero book declarations. Its success demonstrates
-only the entry point and checking infrastructure. The verification checkpoint
-also records the current manifest hash. See BUILD.md for reproduction commands.
+The compiler audit verifies 23 supporting logic declarations and zero book
+declarations. The soundness proof covers every inference constructor; concrete
+models additionally refute empty-theory contradiction and capture-unsafe
+generalization. These checks do not prove source-theory consistency. The verification checkpoint
+records the current manifest hash. See BUILD.md for reproduction commands.
 
 ## Next work
 
-1. Continue the page-by-page audit at section 24, cardinal arithmetic
-   (printed 94, PDF 102), followed by cardinal numbers. Bind the earlier
-   self-injections comparison and classify the final CH/GCH discussion.
-2. Finish the inventory through section 25, audit front matter and index, and
-   resolve open source issues before implementing book proofs.
-3. Implement and verify the selected first-order calculus and soundness theorem,
-   then formalize the source in dependency order, including definitions and
-   conservative encoding bridges. Maintain both Lean and source-axiom audits.
-4. Run full-book acceptance only after all source and proof work is complete.
+1. Specify the two remaining metatheoretic claims with explicit theories and
+   hypotheses; settle the final source-inventory acceptance scope.
+2. Encode source axioms and their formula schemes, track the actual instances
+   used by derivations, and add syntactic substitution/closedness machinery.
+   Then formalize source statements and conservative definitions in dependency
+   order. Maintain both Lean and source-axiom audits.
+3. Run full-book acceptance only after all source and proof work is complete.
 
-There is no established external blocker. Substantial source audit and proof
-work remains; this checkpoint does not claim complete coverage of the book.
+There is no established external blocker. Substantial proof work remains.

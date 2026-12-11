@@ -1,1 +1,209 @@
-[]
+[
+  {
+    "id": "logic.Formula",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Formula",
+    "readable_alias": null,
+    "purpose": "First-order formulas with equality, membership and de Bruijn binders.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.Negation",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Negation",
+    "readable_alias": null,
+    "purpose": "Encoded negation.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.Disjunction",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Disjunction",
+    "readable_alias": null,
+    "purpose": "Encoded classical disjunction.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.Existential",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Existential",
+    "readable_alias": null,
+    "purpose": "Encoded existential quantifier.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.Lift",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Lift",
+    "readable_alias": null,
+    "purpose": "Capture-safe lifting of variable substitution.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.Rename",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Rename",
+    "readable_alias": null,
+    "purpose": "Simultaneous variable substitution through binders.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.Extend",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Extend",
+    "readable_alias": null,
+    "purpose": "Extend valuations with a bound value.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.Interpret",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Interpret",
+    "readable_alias": null,
+    "purpose": "Recursive formula satisfaction.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.ExtendLift",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ExtendLift",
+    "readable_alias": null,
+    "purpose": "Compatibility of lifting and valuation extension.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.InterpretRename",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretRename",
+    "readable_alias": null,
+    "purpose": "Semantic substitution lemma.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.Instantiate",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Instantiate",
+    "readable_alias": null,
+    "purpose": "Single-variable quantifier instantiation.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.InterpretInstantiate",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretInstantiate",
+    "readable_alias": null,
+    "purpose": "Semantic correctness of instantiation.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.InterpretShift",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretShift",
+    "readable_alias": null,
+    "purpose": "Shifted contexts do not depend on the bound value.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.InterpretNegation",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretNegation",
+    "readable_alias": null,
+    "purpose": "Semantic correctness of negation.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.InterpretDisjunction",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretDisjunction",
+    "readable_alias": null,
+    "purpose": "Semantic correctness of classical disjunction.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.InterpretExistential",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretExistential",
+    "readable_alias": null,
+    "purpose": "Semantic correctness of existential quantification.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.HoldsContext",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.HoldsContext",
+    "readable_alias": null,
+    "purpose": "Satisfaction of open assumptions.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.ModelsTheory",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ModelsTheory",
+    "readable_alias": null,
+    "purpose": "Universal satisfaction of finite explicit theory instances.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.Derivation",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Derivation",
+    "readable_alias": null,
+    "purpose": "Classical deduction with explicit contexts and quantifier side conditions.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.Soundness",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Soundness",
+    "readable_alias": null,
+    "purpose": "Soundness by induction on derivations in nonempty structures.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.ClosedSoundness",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ClosedSoundness",
+    "readable_alias": null,
+    "purpose": "Soundness for empty contexts.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.NoLogicalContradiction",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.NoLogicalContradiction",
+    "readable_alias": null,
+    "purpose": "Concrete Unit model refutes empty-theory contradiction.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "logic.NoCapturedGeneralization",
+    "lean_declaration": "Halmos.NaiveSetTheory.Foundation.NoCapturedGeneralization",
+    "readable_alias": null,
+    "purpose": "Concrete Bool countermodel refutes capture-unsafe generalization.",
+    "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+    "status": "verified",
+    "dependencies": []
+  }
+]

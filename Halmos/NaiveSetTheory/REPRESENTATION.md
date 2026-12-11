@@ -1,8 +1,10 @@
 # Representation decision and proof obligations
 
-No Halmos book declaration has been implemented. The selected approach is
-explicit first-order syntax and checked derivations from Halmos's registered
-axioms. This is a design decision, not a completed calculus or soundness proof.
+No Halmos book declaration has been implemented. The first logic module now
+implements explicit first-order syntax, semantic interpretation, capture-safe
+variable substitution, a classical deduction calculus, and its soundness proof.
+The 23 supporting declarations are verified separately from book coverage.
+Encoding the registered source axioms and proving book statements remain next.
 
 Halmos studies pure, untyped sets with sets as members. A single ambient
 `Set alpha` cannot replace this: it does not provide the book's same-domain
@@ -78,8 +80,8 @@ represented by a member of that domain. No consistency claim is made.
 The triple notation permits repeated entries, but the eight-subset assertion
 on printed page 20 uses a three-element set. Its cardinality statement will
 explicitly require three distinct entries. The exact pair power-set formula
-does not require distinctness. Finiteness and exponentiation are forward
-references whose later source dependencies still need to be audited.
+does not require distinctness. Finiteness and exponentiation forward
+references now have inventoried dependencies in the later arithmetic sections.
 
 Choice, Zorn's lemma, well ordering, and recursion need explicit dependencies.
 The final-page continuum hypotheses must be recorded as hypotheses/conjectures,
@@ -87,5 +89,63 @@ not silently promoted to theorems or assumptions used to prove other results.
 The historical consistency discussion needs separate metamathematical scope.
 
 The compiler audit permits only Lean's standard `propext`, `Classical.choice`,
-and `Quot.sound`; it rejects custom axioms and proof placeholders. No axiom
-dependency or representation-equivalence proof is claimed at this checkpoint.
+and `Quot.sound`; it rejects custom axioms and proof placeholders. The logic helper declarations have passed this compiler audit. Source-theory
+dependency tracing and representation-equivalence proofs remain outstanding.
+
+## Implemented logic boundary
+
+`Foundation/Logic.lean` uses natural-number de Bruijn indices: zero names the
+innermost bound variable, and each binder shifts the remaining indices. Since
+the language has no function or constant symbols, every term is a variable;
+`Rename` therefore implements the full term-substitution operation for this
+language. `Lift` fixes a newly bound zero and shifts the substitution of outer
+variables. `InterpretRename`, `InterpretInstantiate`, and `InterpretShift` prove
+the semantic bridges used by the quantifier rules.
+
+`Derivation theory context p` is explicit proof data. The finite `theory` list
+contains formulas supplied by a source rule; `ModelsTheory` requires every
+listed formula to hold under every valuation. It therefore interprets open
+theory entries by universal closure. Later source schemes must instantiate
+encoded formulas and supply the finite list actually used. The open `context`
+has a single valuation and is distinct from universally valid theory instances.
+
+Universal introduction proves the body from the entire context shifted under
+a binder. It cannot generalize over an unshifted open assumption. Equality
+elimination transports an instantiated formula along equality of variable
+values. Classical double-negation elimination is explicit; disjunction and
+existence are derived classical encodings with proved semantic equivalences.
+`Soundness` is an induction over all constructors, with a nonempty-domain
+hypothesis and no set-theory assumptions hidden in the rules.
+
+`NoLogicalContradiction` uses a concrete singleton structure to rule out an
+empty-theory contradiction. `NoCapturedGeneralization` uses a two-element
+structure to refute a capture-unsafe inference. These checks are not proofs of
+consistency, model existence, or completeness for Halmos's source theory.
+
+Still required: source scheme encodings, free-variable/closedness bookkeeping,
+syntactic substitution laws for manipulating derivations, actual source-instance
+tracing, and conservative definitions. The sound calculus is infrastructure;
+no source entry is promoted to verified because this module compiles.
+
+## Remaining metatheory targets
+
+For the earlier-axiom insufficiency claim, the proposed countermodel is
+`V_(omega+omega)` inside an explicitly assumed ambient ZFC model. The seven
+pre-Substitution source axioms exclude Foundation; a countermodel may satisfy
+Foundation without adding it to the target theory. The source relation collects
+pairs `(n,x)` where `x` belongs to the range of the finite omega-successor
+sequence of length `n`. Its second-coordinate range has ranks cofinal in
+`omega+omega`, so collecting it would violate the proposed model's rank bound.
+Proving that statement requires internal formula encodings, rank arguments,
+and verification of every earlier scheme instance. The standard rank-model
+approach is described in the [Bonn set-theory notes](https://www.math.uni-bonn.de/ag/logik/teaching/2017SS/Models%20Of%20Set%20Theory%201/Aktuelles_Skript_Models.pdf).
+It remains an open implementation/scope issue, not a discharged assumption.
+
+For the historical CH claim, the external reference result is relative
+consistency: `Con(ZF)` implies `Con(ZFC + GCH)`. See the [discussion of Godel's
+constructible-universe proof](https://plato.stanford.edu/entries/goedel/).
+A formal translation must then relate that encoded theory to Halmos's eight
+source axioms and CH sentence. The stronger ambient consistency antecedent is
+not silently replaced by `Con(Halmos)`. No unconditional consistency theorem,
+CH proof, or GCH proof is asserted. This issue remains open until the exact
+encodings and translation obligations are fixed.

@@ -29,14 +29,14 @@
   },
   {
     "id": "continuum-hypotheses",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "pdf_page": 110,
       "printed_page": "102",
       "line_start": 15
     },
     "issue": "CH and GCH are stated as conjectures; the consistency discussion is metamathematical, not a theorem of elementary set arithmetic.",
-    "next_action": "Classify the propositions, definitions, and historical claims separately during the final-section audit. Do not assume CH or GCH."
+    "resolution": "CH and GCH are definitions of conjecture propositions, neither added as an axiom nor asserted true. The historical CH consistency sentence is a separate metatheorem entry with its own open formalization issue."
   },
   {
     "id": "index-body-boundary",
@@ -240,14 +240,14 @@
   },
   {
     "id": "natural-power-laws-open-scope",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "pdf_page": 59,
       "printed_page": "51",
       "line_start": 13
     },
     "issue": "The source asks the reader to discover and establish properties of powers without enumerating them.",
-    "next_action": "Retain NaturalPowerLawsQuery as an explicit unimplemented exercise. Specify a finite, reviewable set of standard laws and mark that selection as project-supplied, not original source numbering, before claiming exercise completion."
+    "resolution": "NaturalPowerLawsQuery specifies eight standard natural power laws with explicit zero cases. The selection is project-supplied and the exercise remains unimplemented; no original numbering is invented."
   },
   {
     "id": "finite-cardinality-empty-function-set",
@@ -511,7 +511,7 @@
       "line_start": 9
     },
     "issue": "The source claims earlier construction axioms cannot establish the collected Omega-successor relation. Non-derivability is metatheoretic and needs a precise conditional formulation.",
-    "next_action": "Specify the encoded earlier theory and a model/relative-consistency hypothesis, then formulate and prove the claimed insufficiency or explicitly delimit it as source metatheory. Do not install it as an object-level axiom or claim a missing proof method proves non-derivability."
+    "next_action": "Encode T_pre as Extension, Specification, Pairing, Unions, Powers, Infinity and Choice, excluding Substitution and Foundation. In an explicit ambient model of ZFC construct V_(omega+omega), verify each T_pre instance, and show no internal set collects R(n,x) iff x occurs among the first n omega-successors. Its second-coordinate range has ranks cofinal in omega+omega. Apply checked Soundness to infer non-derivability conditional on that ambient model. Hierarchy, satisfaction and exact source-formula encodings remain outstanding; do not discharge consistency assumptions silently."
   },
   {
     "id": "ordinal-arithmetic-preview-forward-scope",
@@ -673,13 +673,79 @@
   },
   {
     "id": "self-injections-comparison-forward-dependencies",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "pdf_page": 94,
       "printed_page": "86",
       "line_start": 19
     },
     "issue": "The introductory comparison of injective self-maps with finite subsets needs finite enumeration and later infinite cardinal arithmetic.",
-    "next_action": "During sections 24-25 audit bind exact cardinal dependencies and classify the finite cases by n! versus 2^n, including n=0, and the infinite case using the available choice framework. Preserve the source subpart (iii); do not treat it as already answered by Schroder-Bernstein alone."
+    "resolution": "Bound the source subpart to cardinal permutation counts, graph bounds, finite-power and sum/product absorption. Finite cases are equality at n=0, less for n=1,2,3, greater for n>=4; infinite case is 2^a versus a. All proof obligations remain unimplemented."
+  },
+  {
+    "id": "cardinal-exercises-zero-exceptions",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 106,
+      "printed_page": "98",
+      "line_start": 14
+    },
+    "issue": "Both concluding exercises omit necessary nonzero hypotheses.",
+    "resolution": "Require a,b nonzero for a+b=ab when at least one is infinite. Require positive finite b for infinite a satisfying a^b=a. Image confirms exponentiation in the second exercise. Zero-factor and zero-exponent counterexamples are preserved in the summaries."
+  },
+  {
+    "id": "equinumerosity-class-empty-exception",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 107,
+      "printed_page": "99",
+      "line_start": 8
+    },
+    "issue": "The assertion that no set collects all sets equivalent to X fails when X is empty.",
+    "resolution": "Require nonempty X for the proper-class claim; for X empty the equivalence class is {empty}. No Foundation is assumed."
+  },
+  {
+    "id": "cardinal-arithmetic-forward-construction",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 102,
+      "printed_page": "94",
+      "line_start": 4
+    },
+    "issue": "Section 24 uses cardinality before its section 25 construction; naive dependency order could be circular.",
+    "resolution": "Construct ordinal size representatives using WellOrdering, Counting, Cantor and ordinal comparison, then initial ordinals and cardinal comparison, then arithmetic. The bound proof uses set domination, not the cardinal arithmetic it is meant to justify."
+  },
+  {
+    "id": "maximal-squaring-infinite-domain",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 105,
+      "printed_page": "97",
+      "line_start": 41
+    },
+    "issue": "Choosing an arbitrary maximal partial squaring does not by itself state that its domain is infinite, which the later three-block absorption uses.",
+    "resolution": "Explicitly show any finite partial squaring extends over a countably infinite enlargement: both remaining domain and range are countably infinite, so transport a bijection. Alternatively apply Zorn to extensions of a fixed countably infinite partial squaring. The inventory uses the first argument."
+  },
+  {
+    "id": "indexed-cardinal-choice-and-empty-index",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 103,
+      "printed_page": "95",
+      "line_start": 17
+    },
+    "issue": "Independence for arbitrary indexed representative families requires selecting component bijections; empty products and sums must be retained.",
+    "resolution": "Use canonical tagged initial ordinals for existence, Substitution to collect them, and Choice for simultaneous bijections to arbitrary representatives. Empty sum is zero, empty product one, and Konig inequality includes the empty-index case 0<1."
+  },
+  {
+    "id": "continuum-consistency-metatheory",
+    "status": "open",
+    "source": {
+      "pdf_page": 110,
+      "printed_page": "102",
+      "line_start": 21
+    },
+    "issue": "The historical consistency sentence cannot be formalized as unconditional consistency or as a proof of CH.",
+    "next_action": "Separately encode standard first-order ZF/ZFC and the historical relative result Con(ZF) implies Con(ZFC+GCH), then derive a consistency consequence for Halmos plus CH through an explicit translation. This stronger ambient antecedent is not identified with Con(Halmos). Exact encodings, constructibility and translation remain outstanding. No object-theory proof of CH is asserted."
   }
 ]

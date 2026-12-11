@@ -5444,168 +5444,8 @@
       "summary": "Every set X is strictly dominated by the set of functions from X to 2, using characteristic functions to identify that function set with PowerSet(X)."
     },
     {
-      "id": "S24.prose-candidate.P102L004",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 102,
-        "printed_page": "94",
-        "line_start": 4
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P102L004",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P102L005",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 102,
-        "printed_page": "94",
-        "line_start": 5
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P102L005",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P102L008",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 102,
-        "printed_page": "94",
-        "line_start": 8
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P102L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P102L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 102,
-        "printed_page": "94",
-        "line_start": 10
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P102L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P102L011",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 102,
-        "printed_page": "94",
-        "line_start": 11
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P102L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P102L012",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 102,
-        "printed_page": "94",
-        "line_start": 12
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P102L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P102L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 102,
-        "printed_page": "94",
-        "line_start": 21
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P102L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P102L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 102,
-        "printed_page": "94",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P102L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
       "id": "S24.prose-candidate.P102L024",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5617,31 +5457,15 @@
         "line_start": 24
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P102L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P103L007",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 103,
-        "printed_page": "95",
-        "line_start": 7
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalAdditionCommutative",
+      "dependencies": [
+        "S24.theorem.P102L022",
+        "S04.theorem.P021L047"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a+b=b+a for all cardinals."
     },
     {
       "id": "S24.exercise.P103L011",
@@ -5657,35 +5481,19 @@
         "line_start": 11
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.exercise_P103L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P103L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 103,
-        "printed_page": "95",
-        "line_start": 18
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalAdditionMonotone",
+      "dependencies": [
+        "S24.definition.P102L020",
+        "S25.theorem.P108L035O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If a<=b and c<=d then a+c<=b+d; combine injections between disjoint tagged representatives. Exercise text is at lines 7-9, with extracted heading at 11."
     },
     {
       "id": "S24.prose-candidate.P103L021",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5697,15 +5505,20 @@
         "line_start": 21
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalIndexedSumIndependentOfRepresentatives",
+      "dependencies": [
+        "S24.definition.P103L017",
+        "S15.axiom.P067L020",
+        "S25.theorem.P108L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Arbitrary equinumerous representative families give the same sum. Retain Choice to select simultaneous component bijections; use canonical cardinal representatives to avoid an unbounded choice of sets."
     },
     {
       "id": "S24.prose-candidate.P103L022",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5717,35 +5530,19 @@
         "line_start": 22
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P103L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 103,
-        "printed_page": "95",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalMultiplication",
+      "dependencies": [
+        "S25.prose-candidate.P108L012",
+        "S06.prose-candidate.P032L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "ab=card(A times B) for representatives of a,b."
     },
     {
       "id": "S24.prose-candidate.P103L025",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5757,31 +5554,15 @@
         "line_start": 25
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L025",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P103L029",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 103,
-        "printed_page": "95",
-        "line_start": 29
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L029",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalMultiplicationAsRepeatedSum",
+      "dependencies": [
+        "S24.theorem.P103L024",
+        "S24.prose-candidate.P103L021"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For card I=b and every a_i=a, sum over I of a_i equals ab, including empty I or zero a."
     },
     {
       "id": "S24.exercise.P103L033",
@@ -5797,35 +5578,19 @@
         "line_start": 33
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.exercise_P103L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P103L038",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 103,
-        "printed_page": "95",
-        "line_start": 38
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalMultiplicationMonotone",
+      "dependencies": [
+        "S24.prose-candidate.P103L022",
+        "S25.theorem.P108L035O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If a<=b and c<=d then ac<=bd, including zero factors."
     },
     {
       "id": "S24.prose-candidate.P103L040",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5837,11 +5602,16 @@
         "line_start": 40
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalIndexedProductIndependentOfRepresentatives",
+      "dependencies": [
+        "S24.definition.P103L037",
+        "S15.axiom.P067L020",
+        "S25.theorem.P108L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A selected family of coordinate bijections induces a product bijection, including empty factors and index set. Retain Choice for selection from arbitrary representative families."
     },
     {
       "id": "S24.exercise.P103L043",
@@ -5857,15 +5627,21 @@
         "line_start": 43
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.exercise_P103L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.KonigsCardinalInequality",
+      "dependencies": [
+        "S24.definition.P103L017",
+        "S24.definition.P103L037",
+        "S15.axiom.P067L020",
+        "S25.theorem.P108L035O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If a_i<b_i for every i in a set I, then sum a_i < product b_i. Includes empty I: 0<1. Diagonalize against any map from the disjoint union onto the product, selecting outside each component image using Choice; use cardinal comparability for strict order. Body at line 41, displaced heading 43."
     },
     {
       "id": "S24.prose-candidate.P103L046",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5877,35 +5653,21 @@
         "line_start": 46
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L046",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P103L047",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 103,
-        "printed_page": "95",
-        "line_start": 47
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L047",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalExponentiation",
+      "dependencies": [
+        "S25.prose-candidate.P108L012",
+        "S08.definition.P038L020",
+        "S08.exercise.P041L022",
+        "S08.exercise.P041L023"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a^b=card(A^B), the set of functions B to A, with card A=a,card B=b. Keep 0^0=1 and 0^b=0 for b>0."
     },
     {
       "id": "S24.prose-candidate.P103L049",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5917,35 +5679,20 @@
         "line_start": 49
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P103L049",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P104L013",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 104,
-        "printed_page": "96",
-        "line_start": 13
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P104L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalExponentiationAsRepeatedProduct",
+      "dependencies": [
+        "S24.theorem.P103L048",
+        "S24.prose-candidate.P103L040",
+        "S09.theorem.P044L027"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If card I=b and all a_i=a, product a_i=a^b, including I empty."
     },
     {
       "id": "S24.prose-candidate.P104L014",
-      "kind": "prose-candidate",
+      "kind": "exercise",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -5957,11 +5704,17 @@
         "line_start": 14
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P104L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.FiniteBasesInfiniteExponentEqual",
+      "dependencies": [
+        "S24.exercise.P104L017",
+        "S24.theorem.P104L012",
+        "S24.exercise.P106L014",
+        "S24.theorem.P104L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For finite cardinals a,b greater than one and infinite c, a^c=b^c. Compare both with 2^c via a finite binary encoding, base monotonicity and finite-times-infinite absorption."
     },
     {
       "id": "S24.exercise.P104L017",
@@ -5977,75 +5730,19 @@
         "line_start": 17
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.exercise_P104L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P104L030",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 104,
-        "printed_page": "96",
-        "line_start": 30
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P104L030",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P104L031",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 104,
-        "printed_page": "96",
-        "line_start": 31
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P104L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P104L046",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 104,
-        "printed_page": "96",
-        "line_start": 46
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P104L046",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalPowerBaseMonotone",
+      "dependencies": [
+        "S24.prose-candidate.P103L046",
+        "S25.theorem.P108L035O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If a<=b then a^c<=b^c for every cardinal c, by postcomposing with an injection. Body lines 13-14, heading 17."
     },
     {
       "id": "S24.prose-candidate.P105L007",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -6057,191 +5754,18 @@
         "line_start": 7
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P105L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P105L008",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 105,
-        "printed_page": "97",
-        "line_start": 8
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P105L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P105L026",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 105,
-        "printed_page": "97",
-        "line_start": 26
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P105L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P105L028",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 105,
-        "printed_page": "97",
-        "line_start": 28
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P105L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P105L042",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 105,
-        "printed_page": "97",
-        "line_start": 42
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P105L042",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P105L046",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 105,
-        "printed_page": "97",
-        "line_start": 46
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P105L046",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P105L050",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 105,
-        "printed_page": "97",
-        "line_start": 50
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P105L050",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P105L051",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 105,
-        "printed_page": "97",
-        "line_start": 51
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P105L051",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P106L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 106,
-        "printed_page": "98",
-        "line_start": 9
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P106L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S24.prose-candidate.P106L012",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 24,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 106,
-        "printed_page": "98",
-        "line_start": 12
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P106L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.PartialDoublingBijectionsHaveMaximalMember",
+      "dependencies": [
+        "S24.definition.P104L048",
+        "S15.theorem.P068L037",
+        "S23.prose-candidate.P099L033",
+        "S23.theorem.P099L035O02",
+        "S16.theorem.P070L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A countably infinite subset supplies a nonempty example; union of any extension chain is a bijection on (union X) times 2. Empty chain has empty-graph bound. Apply Zorn."
     },
     {
       "id": "S24.exercise.P106L014",
@@ -6257,15 +5781,20 @@
         "line_start": 14
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.exercise_P106L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.InfiniteCardinalSumEqualsProduct",
+      "dependencies": [
+        "S24.theorem.P105L016",
+        "S24.theorem.P105L029",
+        "S24.exercise.P103L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Corrected domain: a,b are NONZERO cardinals and at least one is infinite; then a+b=ab=max(a,b). Source omits nonzero, false at a=0,b=aleph0. Preserve this correction in statement provenance."
     },
     {
       "id": "S24.prose-candidate.P106L015",
-      "kind": "prose-candidate",
+      "kind": "exercise",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -6277,55 +5806,20 @@
         "line_start": 15
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section24.prose_candidate_P106L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P107L010",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 107,
-        "printed_page": "99",
-        "line_start": 10
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P107L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P107L011",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 107,
-        "printed_page": "99",
-        "line_start": 11
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P107L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.InfiniteCardinalPositiveFinitePower",
+      "dependencies": [
+        "S24.theorem.P105L029",
+        "S24.theorem.P104L009",
+        "S24.theorem.P104L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For infinite a and POSITIVE finite b, a^b=a. Source prints exponentiation (not multiplication) and omits b>0; b=0 gives 1. Prove by finite induction and infinite squaring."
     },
     {
       "id": "S25.prose-candidate.P107L018",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -6337,95 +5831,19 @@
         "line_start": 18
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P107L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P107L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 107,
-        "printed_page": "99",
-        "line_start": 22
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P107L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P107L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 107,
-        "printed_page": "99",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P107L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P107L024",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 107,
-        "printed_page": "99",
-        "line_start": 24
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P107L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P107L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 107,
-        "printed_page": "99",
-        "line_start": 27
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P107L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.OrdinalSizeRepresentatives",
+      "dependencies": [
+        "S25.theorem.P107L019",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The nonempty set of ordinals equinumerous to X is obtained by Specification inside any ordinal representative of P(X). The result is independent of the chosen bound."
     },
     {
       "id": "S25.prose-candidate.P108L009",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -6437,15 +5855,19 @@
         "line_start": 9
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalNumber",
+      "dependencies": [
+        "S19.prose-candidate.P083L030",
+        "S13.prose-candidate.P060L025"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "An ordinal a is a cardinal (initial number) iff a is less than or equal to every ordinal equinumerous to a. The explanatory card-equality phrase is not used circularly in the definition."
     },
     {
       "id": "S25.prose-candidate.P108L012",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -6457,11 +5879,16 @@
         "line_start": 12
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.Cardinality",
+      "dependencies": [
+        "S25.prose-candidate.P107L018",
+        "S20.theorem.P087L025",
+        "S25.prose-candidate.P108L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "card X is the least ordinal in OrdinalSizeRepresentatives(X); also called the power of X. Existence and uniqueness follow from nonemptiness and ordinal well ordering."
     },
     {
       "id": "S25.exercise.P108L015",
@@ -6477,35 +5904,21 @@
         "line_start": 15
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.exercise_P108L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P108L017",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 108,
-        "printed_page": "100",
-        "line_start": 17
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.InfiniteCardinalIsLimitOrdinal",
+      "dependencies": [
+        "S25.prose-candidate.P108L009",
+        "S20.prose-candidate.P087L037",
+        "S24.theorem.P104L025",
+        "S20.theorem.P087L036"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every infinite cardinal is a transfinite ordinal with no immediate predecessor. An infinite successor ordinal has the same cardinality as its predecessor by adjoining one point; this contradicts initiality."
     },
     {
       "id": "S25.prose-candidate.P108L019",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -6517,55 +5930,19 @@
         "line_start": 19
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P108L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 108,
-        "printed_page": "100",
-        "line_start": 21
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P108L026",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 108,
-        "printed_page": "100",
-        "line_start": 26
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.SetEquinumerousCardinality",
+      "dependencies": [
+        "S25.prose-candidate.P108L012",
+        "S25.prose-candidate.P108L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every X is equinumerous to card X and card X is a cardinal; every cardinal a satisfies card a=a, hence is represented by a set."
     },
     {
       "id": "S25.prose-candidate.P108L034",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -6577,15 +5954,19 @@
         "line_start": 34
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalOrder",
+      "dependencies": [
+        "S25.prose-candidate.P108L009",
+        "S20.definition.P087L017"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Cardinals inherit weak and strict ordinal order; comparisons are predicates on cardinals, not a purported set relation on all cardinals."
     },
     {
       "id": "S25.prose-candidate.P108L035",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -6597,71 +5978,17 @@
         "line_start": 35
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L035",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P108L036",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 108,
-        "printed_page": "100",
-        "line_start": 36
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L036",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P108L038",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 108,
-        "printed_page": "100",
-        "line_start": 38
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S25.prose-candidate.P108L039",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 25,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 108,
-        "printed_page": "100",
-        "line_start": 39
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P108L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalStrictOrderIffStrictDomination",
+      "dependencies": [
+        "S25.prose-candidate.P108L034",
+        "S25.theorem.P108L020",
+        "S23.definition.P098L006",
+        "S20.theorem.P087L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "card X < card Y iff X is strictly dominated by Y. Prove by ordinal inclusions, comparability and CardinalityEqualityIffEquinumerous."
     },
     {
       "id": "S25.exercise.P109L011",
@@ -6677,15 +6004,22 @@
         "line_start": 11
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.exercise_P109L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalityOfPermutations",
+      "dependencies": [
+        "S24.theorem.P104L036",
+        "S24.theorem.P105L029",
+        "S25.theorem.P108L030",
+        "S12.theorem.P056L024",
+        "S22.theorem.P096L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The set of bijections A onto A has cardinal n! when card A is finite n, including 0!=1, and 2^a when a is infinite. Infinite lower bound independently swaps pairs in A equivalent to a times 2; upper bound encodes graphs as subsets of A times A and uses infinite squaring. Factorial is an explicit natural recursion supporting this exercise."
     },
     {
       "id": "S25.prose-candidate.P109L021",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -6697,11 +6031,14 @@
         "line_start": 21
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P109L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.NoLargestCardinal",
+      "dependencies": [
+        "S25.theorem.P108L041"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For each cardinal there is a strictly larger cardinal."
     },
     {
       "id": "S25.exercise.P109L031",
@@ -6717,15 +6054,20 @@
         "line_start": 31
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.exercise_P109L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalityOfOrdinalSum",
+      "dependencies": [
+        "S21.prose-candidate.P090L039",
+        "S24.definition.P102L020",
+        "S25.theorem.P108L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta, card(ordinal alpha+beta)=card alpha + card beta, with cardinal addition on the right."
     },
     {
       "id": "S25.prose-candidate.P110L025",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -6737,11 +6079,14 @@
         "line_start": 25
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section25.prose_candidate_P110L025",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.AlephEnumeration",
+      "dependencies": [
+        "S25.definition.P110L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Aleph_alpha is the unique infinite cardinal a whose AlephIndex is alpha. Existence for every ordinal and uniqueness require the following enumeration theorem; no set of all alephs is asserted."
     },
     {
       "id": "S01.primitive.P010L010",
@@ -13227,6 +12572,8 @@
       "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalPowerLawsQuery",
       "dependencies": [
         "S13.prose-candidate.P059L013",
+        "S12.theorem.P054L024",
+        "S13.theorem.P058L011",
         "S13.theorem.P058L049",
         "S13.theorem.P058L049O02",
         "S13.theorem.P059L007"
@@ -13234,7 +12581,7 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Discover and establish the properties of natural powers; source does not enumerate the laws. Detailed multiplication proofs are represented by their individual theorem entries."
+      "summary": "Open-ended source exercise: discover and prove properties of natural powers. Project-selected finite scope (not source subnumbering): for natural a,b,c, a^0=1, a^(b+1)=a^b*a, 1^b=1, a^1=a, 0^b=0 for b>0, a^(b+c)=a^b*a^c, (a*b)^c=a^c*b^c, and (a^b)^c=a^(b*c). Keep 0^0=1. Each law must ultimately be proved; selecting scope is not exercise completion."
     },
     {
       "id": "S13.theorem.P059L019",
@@ -19543,17 +18890,20 @@
       "lean_declaration": "Halmos.NaiveSetTheory.Section22.exercise_P094L019O03",
       "readable_alias": "Halmos.NaiveSetTheory.Section22.CompareSelfInjectionsWithFiniteSubsets",
       "dependencies": [
-        "S08.definition.P040L032",
-        "S08.definition.P038L020",
-        "S15.definition.P069L015",
-        "S13.prose-candidate.P060L025",
-        "S13.prose-candidate.P061L025",
-        "S22.definition.P095L025"
+        "S25.exercise.P109L011",
+        "S05.exercise.P028L014",
+        "S24.theorem.P105L029",
+        "S24.prose-candidate.P106L015",
+        "S24.exercise.P106L014",
+        "S25.theorem.P108L041",
+        "S24.definition.P103L017",
+        "S15.axiom.P067L020",
+        "S15.definition.P069L015"
       ],
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Source comparison (iii): compare injective self-maps of A with the finite subsets of A. Retain separate finite-cardinality cases and an infinite-set case; later cardinal-arithmetic dependencies remain to be bound.",
+      "summary": "Source introductory subpart (iii): compare all injective self-maps of A with finite subsets of A. For finite size n these have sizes n! and 2^n: equal at n=0, first strictly smaller at n=1,2,3, and first strictly larger for n>=4. For infinite size a, self-injections have cardinal 2^a (permutations supply lower bound, graphs in P(A times A) the upper bound); finite subsets have cardinal a, via singletons and the countable union of finite tuple ranges. Thus self-injections strictly dominate finite subsets. Retain Choice for the infinite cardinal arguments.",
       "original_subpart": "iii"
     },
     {
@@ -20829,9 +20179,1678 @@
       "source_review": "image-reviewed",
       "lean_file": null,
       "summary": "In contrast, the ordinal power 2^Omega is Omega itself and is countably infinite."
+    },
+    {
+      "id": "S25.theorem.P107L008",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 107,
+        "printed_page": "99",
+        "line_start": 8
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P107L008",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.EquinumerosityClassNotASet",
+      "dependencies": [
+        "S13.prose-candidate.P060L025",
+        "S02.prose-candidate.P014L038"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For NONEMPTY X there is no set consisting of every set equinumerous to X. The empty exception is the singleton containing empty. For nonempty X, replacing one chosen element by arbitrary fresh sets forces a universal set from the union of a putative equivalence class."
+    },
+    {
+      "id": "S25.theorem.P107L014",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 107,
+        "printed_page": "99",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P107L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.EverySetHasOrdinalSizeRepresentative",
+      "dependencies": [
+        "S17.theorem.P076L041",
+        "S20.theorem.P088L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every set is equinumerous to an ordinal, by well ordering then Counting. This is the choice-dependent foundation for cardinal representatives."
+    },
+    {
+      "id": "S25.theorem.P107L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 107,
+        "printed_page": "99",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P107L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.PowerSetOrdinalBoundsRepresentatives",
+      "dependencies": [
+        "S25.theorem.P107L014",
+        "S23.theorem.P101L007",
+        "S20.theorem.P087L020",
+        "S22.theorem.P096L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "An ordinal gamma equinumerous to P(X) strictly exceeds every ordinal alpha equinumerous to X. Use Cantor, ordinal comparability and injections, without presupposing cardinal arithmetic."
+    },
+    {
+      "id": "S25.theorem.P108L020",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P108L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalityEqualityIffEquinumerous",
+      "dependencies": [
+        "S25.prose-candidate.P108L019",
+        "S25.prose-candidate.P108L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "card X=card Y iff X and Y are equinumerous."
+    },
+    {
+      "id": "S25.theorem.P108L035O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 35
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P108L035O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalOrderIffDomination",
+      "dependencies": [
+        "S25.prose-candidate.P108L035",
+        "S22.theorem.P096L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "card X <= card Y iff X is dominated by Y; use the strict/equality cases and Schroder-Bernstein."
+    },
+    {
+      "id": "S25.theorem.P108L025",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P108L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.FiniteOrdinalSizeRepresentativeUnique",
+      "dependencies": [
+        "S20.theorem.P087L032",
+        "S13.theorem.P061L015",
+        "S23.prose-candidate.P098L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For finite X of size n, the ordinals equinumerous to X form the singleton {n}; exclude infinite ordinals using Omega as subset, not only distinct finite ordinals."
+    },
+    {
+      "id": "S25.theorem.P108L027",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 27
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P108L027",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.FiniteCardinalityAgreesWithNatural",
+      "dependencies": [
+        "S25.theorem.P108L025",
+        "S25.prose-candidate.P108L012",
+        "S21.prose-candidate.P090L037"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every natural is a cardinal; for finite X its cardinal number agrees with its earlier finite cardinality and with every finite well-order type on X."
+    },
+    {
+      "id": "S24.definition.P102L020",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.definition_P102L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalAddition",
+      "dependencies": [
+        "S25.prose-candidate.P108L012",
+        "S21.definition.P089L026",
+        "S21.theorem.P089L030"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For cardinals a,b, choose disjoint representatives A,B and set a+b=card(A union B). Tagged copies guarantee disjoint representatives; no arithmetic assumptions enter Cardinality."
+    },
+    {
+      "id": "S24.theorem.P102L022",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 22
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P102L022",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalAdditionIndependentOfRepresentatives",
+      "dependencies": [
+        "S24.definition.P102L020",
+        "S25.theorem.P108L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Bijections on disjoint pairs combine to a bijection on unions, so the definition is independent of representatives."
+    },
+    {
+      "id": "S24.theorem.P102L025",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P102L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalAdditionAssociative",
+      "dependencies": [
+        "S24.theorem.P102L022",
+        "S21.theorem.P090L019",
+        "S04.theorem.P021L048"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a+(b+c)=(a+b)+c, using three pairwise disjoint representatives."
+    },
+    {
+      "id": "S24.definition.P103L017",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.definition_P103L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalIndexedSum",
+      "dependencies": [
+        "S25.prose-candidate.P108L012",
+        "S21.definition.P090L018",
+        "S21.theorem.P090L019",
+        "S19.axiom.P083L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a set-indexed cardinal family, sum a_i is the cardinality of the union of pairwise disjoint representatives. Canonical tagged initial ordinals give a set family by Substitution; empty sum is zero."
+    },
+    {
+      "id": "S24.theorem.P103L024",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 24
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P103L024",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalMultiplicationIndependentOfRepresentatives",
+      "dependencies": [
+        "S24.prose-candidate.P103L022",
+        "S25.theorem.P108L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Coordinate bijections induce a product bijection, so ab is well defined."
+    },
+    {
+      "id": "S24.theorem.P103L030",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 30
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P103L030",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalMultiplicationCommutative",
+      "dependencies": [
+        "S24.theorem.P103L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "ab=ba by swapping coordinates."
+    },
+    {
+      "id": "S24.theorem.P103L030O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 30
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P103L030O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalMultiplicationAssociative",
+      "dependencies": [
+        "S24.theorem.P103L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a(bc)=(ab)c by reassociating ordered triples."
+    },
+    {
+      "id": "S24.theorem.P103L031",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 31
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P103L031",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalMultiplicationDistributes",
+      "dependencies": [
+        "S24.theorem.P103L024",
+        "S24.theorem.P102L022",
+        "S06.exercise.P033L031"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a(b+c)=ab+ac using disjoint representatives for b,c."
+    },
+    {
+      "id": "S24.definition.P103L037",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 37
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.definition_P103L037",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalIndexedProduct",
+      "dependencies": [
+        "S25.prose-candidate.P108L012",
+        "S09.definition.P044L019",
+        "S15.theorem.P067L017",
+        "S19.axiom.P083L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Product a_i=card(product A_i) for a set-indexed cardinal family; canonical initial ordinals provide representatives. Empty product has cardinal one; a zero factor gives zero."
+    },
+    {
+      "id": "S24.theorem.P103L048",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 48
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P103L048",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalExponentiationIndependentOfRepresentatives",
+      "dependencies": [
+        "S24.prose-candidate.P103L046",
+        "S25.theorem.P108L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Precompose and postcompose with fixed representative bijections to obtain a function-set bijection."
+    },
+    {
+      "id": "S24.theorem.P104L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P104L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalPowerAddition",
+      "dependencies": [
+        "S24.theorem.P103L048",
+        "S24.definition.P102L020",
+        "S24.prose-candidate.P103L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a^(b+c)=a^b times a^c for all cardinals. The first displayed formula is missing from extracted text and was read from the image."
+    },
+    {
+      "id": "S24.theorem.P104L010",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P104L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalPowerProduct",
+      "dependencies": [
+        "S24.theorem.P103L048",
+        "S24.prose-candidate.P103L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": " (ab)^c=a^c b^c, including all zero cases, by coordinate functions."
+    },
+    {
+      "id": "S24.theorem.P104L012",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P104L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.CardinalIteratedPower",
+      "dependencies": [
+        "S24.theorem.P103L048",
+        "S24.prose-candidate.P103L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a^(bc)=(a^b)^c by currying, with b,c both cardinal products and exponents."
+    },
+    {
+      "id": "S24.definition.P104L023",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.definition_P104L023",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.FiniteCardinal",
+      "dependencies": [
+        "S25.prose-candidate.P108L012",
+        "S13.prose-candidate.P061L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A cardinal is finite iff it is the cardinality of a finite set; infinite means not finite."
+    },
+    {
+      "id": "S24.theorem.P104L020",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P104L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.FiniteCardinalArithmeticAgrees",
+      "dependencies": [
+        "S25.theorem.P108L027",
+        "S13.theorem.P061L035O02",
+        "S13.theorem.P061L039",
+        "S13.theorem.P061L039O02",
+        "S24.definition.P102L020",
+        "S24.prose-candidate.P103L022",
+        "S24.prose-candidate.P103L046"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Cardinal addition, multiplication and power on natural cardinals agree with earlier natural operations, including zero exponents."
+    },
+    {
+      "id": "S24.theorem.P104L025",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P104L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.FinitePlusInfiniteCardinal",
+      "dependencies": [
+        "S24.definition.P104L023",
+        "S24.definition.P102L020",
+        "S15.theorem.P068L037",
+        "S15.definition.P069L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If a is finite and b infinite then a+b=b. Shift along an embedded Omega in a representative of b and map the finite extra set onto the initial k points."
+    },
+    {
+      "id": "S24.definition.P104L048",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 48
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.definition_P104L048",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.PartialDoublingBijections",
+      "dependencies": [
+        "S14.definition.P063L012",
+        "S05.prose-candidate.P027L042",
+        "S08.definition.P040L046"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For infinite A, the set of graphs bijecting X times 2 with X for some X subset A, ordered by extension. Graphs lie in a fixed powerset bound."
+    },
+    {
+      "id": "S24.theorem.P105L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P105L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.MaximalDoublingHasFiniteComplement",
+      "dependencies": [
+        "S24.prose-candidate.P105L007",
+        "S15.theorem.P068L037",
+        "S13.exercise.P061L049"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If maximal f bijects X times 2 with X, A minus X is finite: otherwise extend using a disjoint countably infinite subset. Consequently X is infinite, since A is infinite."
+    },
+    {
+      "id": "S24.theorem.P104L036",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 36
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P104L036",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.InfiniteCardinalDoublesToItself",
+      "dependencies": [
+        "S24.theorem.P105L009",
+        "S24.theorem.P104L025",
+        "S24.theorem.P102L025",
+        "S24.prose-candidate.P102L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For infinite a, a+a=a. A maximal partial doubling leaves only finitely many elements; absorb that complement using FinitePlusInfiniteCardinal and associativity."
+    },
+    {
+      "id": "S24.theorem.P105L016",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P105L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.InfiniteCardinalSumIsMaximum",
+      "dependencies": [
+        "S24.theorem.P104L036",
+        "S24.exercise.P103L011",
+        "S25.prose-candidate.P108L034"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If at least one of a,b is infinite then a+b=max(a,b). Sandwich between the larger cardinal and its double."
+    },
+    {
+      "id": "S24.definition.P105L039",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 39
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.definition_P105L039",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.PartialSquaringBijections",
+      "dependencies": [
+        "S14.definition.P063L012",
+        "S05.prose-candidate.P027L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For infinite A, graphs bijecting X times X with X for X subset A, ordered by extension, in a fixed powerset bound."
+    },
+    {
+      "id": "S24.theorem.P105L041",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 41
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P105L041",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.PartialSquaringBijectionsHaveMaximalMember",
+      "dependencies": [
+        "S24.definition.P105L039",
+        "S15.theorem.P068L037",
+        "S23.theorem.P100L042",
+        "S16.theorem.P070L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A countably infinite subset supplies a squaring bijection using diagonal pairing. Chain unions remain in the collection: two inputs belong together to one member since the domains form a chain. Apply Zorn."
+    },
+    {
+      "id": "S24.theorem.P106L007",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 106,
+        "printed_page": "98",
+        "line_start": 7
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P106L007",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.MaximalSquaringDomainEquinumerousCarrier",
+      "dependencies": [
+        "S24.theorem.P105L041",
+        "S24.theorem.P105L016",
+        "S25.theorem.P108L035O02",
+        "S24.theorem.P103L024",
+        "S15.theorem.P068L037"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For maximal f on X times X, card X=card A. First X is infinite: otherwise, enlarge it by a countably infinite subset of its complement and transport a bijection between the new domain and new range complements to extend f. If card X<card A, the maximum formula gives a disjoint Y equinumerous to X in A minus X; the three new product blocks together biject with Y, extending f, contradiction."
+    },
+    {
+      "id": "S24.theorem.P105L029",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 24,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 29
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section24.theorem_P105L029",
+      "readable_alias": "Halmos.NaiveSetTheory.Section24.InfiniteCardinalSquaresToItself",
+      "dependencies": [
+        "S24.theorem.P106L007",
+        "S24.theorem.P103L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every infinite cardinal a, a times a=a, using a maximal partial squaring whose domain is equinumerous to A."
+    },
+    {
+      "id": "S25.theorem.P108L030",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 30
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P108L030",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.PowerSetCardinality",
+      "dependencies": [
+        "S25.theorem.P108L027",
+        "S08.theorem.P041L013",
+        "S24.prose-candidate.P103L046",
+        "S25.theorem.P108L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For card A=a, card P(A)=2^a with CARDINAL power; 2 is a cardinal by the natural-cardinal bridge."
+    },
+    {
+      "id": "S25.theorem.P108L041",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 41
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P108L041",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalCantorInequality",
+      "dependencies": [
+        "S25.theorem.P108L030",
+        "S23.theorem.P101L007",
+        "S25.prose-candidate.P108L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every cardinal a satisfies a<2^a."
+    },
+    {
+      "id": "S25.exercise.P109L012",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.exercise_P109L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalityOfCountablyInfiniteSubsets",
+      "dependencies": [
+        "S24.prose-candidate.P103L046",
+        "S24.exercise.P106L014",
+        "S15.axiom.P067L020",
+        "S25.theorem.P108L035O02",
+        "S22.theorem.P096L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For finite A the family is empty and has cardinal zero. For infinite a=card A, its cardinal is a^aleph0. Upper bound chooses enumerations of countably infinite subsets. Lower bound embeds functions Omega to A into countably infinite subsets of A times Omega via graphs and transports through A times Omega equivalent to A. Retain Choice."
+    },
+    {
+      "id": "S25.theorem.P109L016",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P109L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalTrichotomy",
+      "dependencies": [
+        "S25.prose-candidate.P108L034",
+        "S20.theorem.P087L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Any two cardinals satisfy exactly one of a<b,a=b,b<a."
+    },
+    {
+      "id": "S25.theorem.P109L017",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P109L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.SetOfCardinalsWellOrdered",
+      "dependencies": [
+        "S25.prose-candidate.P108L009",
+        "S20.theorem.P087L025"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every set of cardinal numbers is well ordered by inherited ordinal order, including the empty set."
+    },
+    {
+      "id": "S25.theorem.P109L018",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P109L018",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.SetOfCardinalsHasCardinalSupremum",
+      "dependencies": [
+        "S25.prose-candidate.P108L009",
+        "S20.theorem.P088L008",
+        "S25.theorem.P108L035O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a set C of cardinals, union C is a cardinal and is its least cardinal upper bound, including union empty=0. Prove initiality, not merely ordinal supremum: a smaller ordinal would lie below a member cardinal of C and cannot equinumerously cover union C."
+    },
+    {
+      "id": "S25.theorem.P109L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P109L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.SetOfCardinalsHasStrictCardinalBound",
+      "dependencies": [
+        "S25.theorem.P109L018",
+        "S25.theorem.P108L041"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every set C of cardinals has a cardinal strictly above all its members, for example 2^(sup C), by Cantor."
+    },
+    {
+      "id": "S25.theorem.P109L021O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 21
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P109L021O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.NoSetOfAllCardinals",
+      "dependencies": [
+        "S25.theorem.P109L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "No set has exactly the cardinals as members (Cantor paradox). A supposed such set has a strict cardinal upper bound which itself must belong to it."
+    },
+    {
+      "id": "S25.theorem.P109L027",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 27
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P109L027",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalSumDiffersFromOrdinalSum",
+      "dependencies": [
+        "S24.theorem.P104L036",
+        "S19.exercise.P084L016",
+        "S20.theorem.P087L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Cardinal and ordinal operations are distinct: cardinal omega+omega=omega whereas ordinal omega+omega is strictly greater than omega. Namespaces must disambiguate the operations."
+    },
+    {
+      "id": "S25.exercise.P109L032",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 32
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.exercise_P109L032",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.CardinalityOfOrdinalProduct",
+      "dependencies": [
+        "S21.prose-candidate.P091L042",
+        "S24.prose-candidate.P103L022",
+        "S25.theorem.P108L020"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For ordinals alpha,beta, card(ordinal alpha times beta)=card alpha times card beta, with cardinal multiplication on the right."
+    },
+    {
+      "id": "S25.theorem.P109L034",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P109L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.OmegaIsLeastInfiniteCardinal",
+      "dependencies": [
+        "S25.prose-candidate.P108L009",
+        "S20.theorem.P087L034",
+        "S20.theorem.P087L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Omega is a cardinal and is the least infinite cardinal, since every smaller ordinal is finite."
+    },
+    {
+      "id": "S25.notation.P109L035",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 35
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.notation_P109L035",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.AlephZero",
+      "dependencies": [
+        "S25.theorem.P109L034"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Aleph zero denotes Omega in its cardinal role."
+    },
+    {
+      "id": "S25.theorem.P109L036",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 36
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P109L036",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.PreviouslyNamedOrdinalsCountable",
+      "dependencies": [
+        "S23.theorem.P100L051",
+        "S23.theorem.P100L052",
+        "S21.prose-candidate.P092L042",
+        "S19.definition.P085L012",
+        "S19.notation.P085L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The explicitly constructed ordinals before Omega-one, including epsilon-zero and the previews beyond it, are countable. Prove countability by the described countable sums/products/power recursions and omega suprema; this is a finite list of source constructions, not every describable ordinal."
+    },
+    {
+      "id": "S25.definition.P109L038",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 109,
+        "printed_page": "101",
+        "line_start": 38
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.definition_P109L038",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.LeastUncountableOrdinal",
+      "dependencies": [
+        "S25.theorem.P107L014",
+        "S23.theorem.P101L027O02",
+        "S20.theorem.P087L025"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Omega (capital) is the least uncountable ordinal. Existence follows from an ordinal representative of P(omega) and its least uncountable predecessor-or-self; do not posit a set of all ordinals."
+    },
+    {
+      "id": "S25.theorem.P110L007",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 7
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P110L007",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.OmegaInitialSegmentsFinite",
+      "dependencies": [
+        "S17.theorem.P074L014",
+        "S19.theorem.P083L026",
+        "S20.theorem.P087L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every strict initial segment of omega is finite; omega itself is infinite and well ordered."
+    },
+    {
+      "id": "S25.theorem.P110L008",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 8
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P110L008",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.LeastUncountableOrdinalSegmentsCountable",
+      "dependencies": [
+        "S25.definition.P109L038",
+        "S20.theorem.P086L017"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Capital Omega is uncountable and well ordered, and every strict initial segment is countable."
+    },
+    {
+      "id": "S25.theorem.P110L010",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P110L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.LeastUncountableOrdinalIsCardinal",
+      "dependencies": [
+        "S25.theorem.P110L008",
+        "S25.prose-candidate.P108L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Capital Omega is a cardinal: an equinumerous smaller ordinal would make it countable."
+    },
+    {
+      "id": "S25.notation.P110L012",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.notation_P110L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.AlephOne",
+      "dependencies": [
+        "S25.theorem.P110L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Aleph one denotes the least uncountable ordinal in its cardinal role."
+    },
+    {
+      "id": "S25.theorem.P110L012O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P110L012O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.AlephOneSuccessorOfAlephZero",
+      "dependencies": [
+        "S25.notation.P110L012",
+        "S25.notation.P109L035",
+        "S23.theorem.P099L010O02",
+        "S25.prose-candidate.P108L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Aleph one is the least cardinal strictly above aleph zero."
+    },
+    {
+      "id": "S25.theorem.P110L017",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P110L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.ContinuumAtLeastAlephOne",
+      "dependencies": [
+        "S25.theorem.P110L012O02",
+        "S25.theorem.P108L041"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Aleph one <= 2^aleph zero."
+    },
+    {
+      "id": "S25.definition.P110L019",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.definition_P110L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.ContinuumHypothesis",
+      "dependencies": [
+        "S25.theorem.P110L017",
+        "S25.theorem.P109L016"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "CH is the sentence aleph one=2^aleph zero, equivalently no uncountable cardinal lies strictly below 2^aleph zero. Register the proposition, not a proof or a new source axiom."
+    },
+    {
+      "id": "S25.metatheorem.P110L021",
+      "kind": "metatheorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 21
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.metatheorem_P110L021",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.ContinuumHypothesisConsistencyClaim",
+      "dependencies": [
+        "S25.definition.P110L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Historical source assertion of consistency of CH with the axioms. Requires a precisely specified formal metatheory and a relative-consistency hypothesis; it is not an object-theory proof of CH or unconditional consistency. Proof scope remains an open source issue."
+    },
+    {
+      "id": "S25.definition.P110L022",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 22
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.definition_P110L022",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.SmallerInfiniteCardinals",
+      "dependencies": [
+        "S25.prose-candidate.P108L009",
+        "S24.definition.P104L023",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For infinite cardinal a, c(a) is the set of infinite cardinals strictly below a, by Specification in a."
+    },
+    {
+      "id": "S25.theorem.P110L023",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P110L023",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.FirstCardinalPredecessorSets",
+      "dependencies": [
+        "S25.definition.P110L022",
+        "S25.theorem.P110L012O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "c(aleph zero)=empty and c(aleph one)={aleph zero}."
+    },
+    {
+      "id": "S25.definition.P110L024",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 24
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.definition_P110L024",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.AlephIndex",
+      "dependencies": [
+        "S25.definition.P110L022",
+        "S25.theorem.P109L017",
+        "S20.theorem.P088L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The aleph index of an infinite cardinal a is the unique ordinal order type of c(a)."
+    },
+    {
+      "id": "S25.theorem.P110L026",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P110L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.AlephEnumerationExistsUnique",
+      "dependencies": [
+        "S25.prose-candidate.P110L025",
+        "S25.notation.P109L035",
+        "S25.theorem.P109L019",
+        "S19.axiom.P083L014",
+        "S20.theorem.P088L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For each ordinal alpha there exists a unique infinite cardinal with predecessor order type alpha. Construct coherent histories over fixed ordinal domains by Substitution, choosing the least cardinal strictly above all previous values (start at aleph zero); strict bounds exist for every set of previous cardinals. This proves existence without fixed-codomain recursion over all cardinals."
+    },
+    {
+      "id": "S25.theorem.P110L026O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.theorem_P110L026O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.AlephEnumerationRecursion",
+      "dependencies": [
+        "S25.theorem.P110L026",
+        "S25.theorem.P109L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Aleph_0=aleph zero; for alpha>0, aleph_alpha is the least cardinal strictly greater than every aleph_beta for beta<alpha. At a nonzero limit it is the supremum of earlier alephs; at a successor it is the next cardinal."
+    },
+    {
+      "id": "S25.definition.P110L028",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 25,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 110,
+        "printed_page": "102",
+        "line_start": 28
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section25.definition_P110L028",
+      "readable_alias": "Halmos.NaiveSetTheory.Section25.GeneralizedContinuumHypothesis",
+      "dependencies": [
+        "S25.theorem.P110L026",
+        "S24.prose-candidate.P103L046"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "GCH is the sentence schema/class-level assertion that for each ordinal alpha, aleph_(alpha+1)=2^(aleph_alpha). Register as a conjecture proposition, not an axiom or proved theorem."
     }
   ],
-  "supporting_declarations": [],
+  "supporting_declarations": [
+    {
+      "id": "logic.Formula",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Formula",
+      "readable_alias": null,
+      "purpose": "First-order formulas with equality, membership and de Bruijn binders.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Negation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Negation",
+      "readable_alias": null,
+      "purpose": "Encoded negation.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Disjunction",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Disjunction",
+      "readable_alias": null,
+      "purpose": "Encoded classical disjunction.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Existential",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Existential",
+      "readable_alias": null,
+      "purpose": "Encoded existential quantifier.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Lift",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Lift",
+      "readable_alias": null,
+      "purpose": "Capture-safe lifting of variable substitution.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Rename",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Rename",
+      "readable_alias": null,
+      "purpose": "Simultaneous variable substitution through binders.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Extend",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Extend",
+      "readable_alias": null,
+      "purpose": "Extend valuations with a bound value.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Interpret",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Interpret",
+      "readable_alias": null,
+      "purpose": "Recursive formula satisfaction.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.ExtendLift",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ExtendLift",
+      "readable_alias": null,
+      "purpose": "Compatibility of lifting and valuation extension.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.InterpretRename",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretRename",
+      "readable_alias": null,
+      "purpose": "Semantic substitution lemma.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Instantiate",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Instantiate",
+      "readable_alias": null,
+      "purpose": "Single-variable quantifier instantiation.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.InterpretInstantiate",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretInstantiate",
+      "readable_alias": null,
+      "purpose": "Semantic correctness of instantiation.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.InterpretShift",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretShift",
+      "readable_alias": null,
+      "purpose": "Shifted contexts do not depend on the bound value.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.InterpretNegation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretNegation",
+      "readable_alias": null,
+      "purpose": "Semantic correctness of negation.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.InterpretDisjunction",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretDisjunction",
+      "readable_alias": null,
+      "purpose": "Semantic correctness of classical disjunction.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.InterpretExistential",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InterpretExistential",
+      "readable_alias": null,
+      "purpose": "Semantic correctness of existential quantification.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.HoldsContext",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.HoldsContext",
+      "readable_alias": null,
+      "purpose": "Satisfaction of open assumptions.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.ModelsTheory",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ModelsTheory",
+      "readable_alias": null,
+      "purpose": "Universal satisfaction of finite explicit theory instances.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Derivation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Derivation",
+      "readable_alias": null,
+      "purpose": "Classical deduction with explicit contexts and quantifier side conditions.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.Soundness",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.Soundness",
+      "readable_alias": null,
+      "purpose": "Soundness by induction on derivations in nonempty structures.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.ClosedSoundness",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ClosedSoundness",
+      "readable_alias": null,
+      "purpose": "Soundness for empty contexts.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.NoLogicalContradiction",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.NoLogicalContradiction",
+      "readable_alias": null,
+      "purpose": "Concrete Unit model refutes empty-theory contradiction.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.NoCapturedGeneralization",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.NoCapturedGeneralization",
+      "readable_alias": null,
+      "purpose": "Concrete Bool countermodel refutes capture-unsafe generalization.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/Logic.lean",
+      "status": "verified",
+      "dependencies": []
+    }
+  ],
   "excluded_candidates": [
     {
       "id": "S01.prose-candidate.P009L013",
@@ -25988,6 +27007,566 @@
         "S23.prose-candidate.P101L020"
       ],
       "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P102L004",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 4
+      },
+      "reason": "Preview of the construction supplied in section 25; not extra assumptions.",
+      "covered_by": [
+        "S25.prose-candidate.P108L012",
+        "S25.prose-candidate.P108L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P102L005",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 5
+      },
+      "reason": "Preview of the construction supplied in section 25; not extra assumptions.",
+      "covered_by": [
+        "S25.prose-candidate.P108L012",
+        "S25.prose-candidate.P108L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P102L008",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 8
+      },
+      "reason": "Preview of cardinal comparison laws, accounted for at their proofs in section 25.",
+      "covered_by": [
+        "S25.prose-candidate.P108L034",
+        "S25.theorem.P108L020",
+        "S25.prose-candidate.P108L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P102L010",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 10
+      },
+      "reason": "Preview of cardinal comparison laws, accounted for at their proofs in section 25.",
+      "covered_by": [
+        "S25.prose-candidate.P108L034",
+        "S25.theorem.P108L020",
+        "S25.prose-candidate.P108L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P102L011",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 11
+      },
+      "reason": "Preview of cardinal comparison laws, accounted for at their proofs in section 25.",
+      "covered_by": [
+        "S25.prose-candidate.P108L034",
+        "S25.theorem.P108L020",
+        "S25.prose-candidate.P108L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P102L012",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 12
+      },
+      "reason": "Preview of the construction supplied in section 25; not extra assumptions.",
+      "covered_by": [
+        "S25.prose-candidate.P108L012",
+        "S25.prose-candidate.P108L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P102L021",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 21
+      },
+      "reason": "Continuation of the addition definition.",
+      "covered_by": [
+        "S24.definition.P102L020"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P102L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 102,
+        "printed_page": "94",
+        "line_start": 23
+      },
+      "reason": "Continuation of independence argument.",
+      "covered_by": [
+        "S24.theorem.P102L022"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P103L007",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 7
+      },
+      "reason": "Exercise body linked to displaced heading at line 11.",
+      "covered_by": [
+        "S24.exercise.P103L011"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P103L018",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 18
+      },
+      "reason": "Continuation of indexed sum definition.",
+      "covered_by": [
+        "S24.definition.P103L017"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P103L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 23
+      },
+      "reason": "Continuation of multiplication definition.",
+      "covered_by": [
+        "S24.prose-candidate.P103L022"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P103L029",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 29
+      },
+      "reason": "Conclusion of alternative definition comparison.",
+      "covered_by": [
+        "S24.prose-candidate.P103L025"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P103L038",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 38
+      },
+      "reason": "Continuation of indexed product definition.",
+      "covered_by": [
+        "S24.definition.P103L037"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P103L047",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 103,
+        "printed_page": "95",
+        "line_start": 47
+      },
+      "reason": "Discussion introducing the two equivalent definitions.",
+      "covered_by": [
+        "S24.prose-candidate.P103L046",
+        "S24.prose-candidate.P103L049"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P104L013",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 13
+      },
+      "reason": "Exercise body linked to displaced heading at line 17.",
+      "covered_by": [
+        "S24.exercise.P104L017"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P104L030",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 30
+      },
+      "reason": "Explicit shift proof incorporated in the reviewed theorem.",
+      "covered_by": [
+        "S24.theorem.P104L025"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P104L031",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 31
+      },
+      "reason": "Explicit shift proof incorporated in the reviewed theorem.",
+      "covered_by": [
+        "S24.theorem.P104L025"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P104L046",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 104,
+        "printed_page": "96",
+        "line_start": 46
+      },
+      "reason": "Proof plan, with the partial-bijection construction separately inventoried.",
+      "covered_by": [
+        "S24.theorem.P104L036",
+        "S24.definition.P104L048"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P105L008",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 8
+      },
+      "reason": "Continuation of Zorn step, including chain-union obligation.",
+      "covered_by": [
+        "S24.prose-candidate.P105L007"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P105L026",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 26
+      },
+      "reason": "Sandwich proof included in reviewed theorem.",
+      "covered_by": [
+        "S24.theorem.P105L016"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P105L028",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 28
+      },
+      "reason": "Sandwich proof included in reviewed theorem.",
+      "covered_by": [
+        "S24.theorem.P105L016"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P105L042",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 42
+      },
+      "reason": "Continuation of nonemptiness and maximality argument.",
+      "covered_by": [
+        "S24.theorem.P105L041"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P105L046",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 46
+      },
+      "reason": "Continuation of nonemptiness and maximality argument.",
+      "covered_by": [
+        "S24.theorem.P105L041"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P105L050",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 50
+      },
+      "reason": "Contradiction setup continued onto page 106.",
+      "covered_by": [
+        "S24.theorem.P106L007"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P105L051",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 105,
+        "printed_page": "97",
+        "line_start": 51
+      },
+      "reason": "Contradiction setup continued onto page 106.",
+      "covered_by": [
+        "S24.theorem.P106L007"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P106L009",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 106,
+        "printed_page": "98",
+        "line_start": 9
+      },
+      "reason": "Three-block extension and contradiction accounted for together.",
+      "covered_by": [
+        "S24.theorem.P106L007"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S24.prose-candidate.P106L012",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 106,
+        "printed_page": "98",
+        "line_start": 12
+      },
+      "reason": "Three-block extension and contradiction accounted for together.",
+      "covered_by": [
+        "S24.theorem.P106L007"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P107L010",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 107,
+        "printed_page": "99",
+        "line_start": 10
+      },
+      "reason": "Motivation for selecting the least ordinal representative.",
+      "covered_by": [
+        "S25.prose-candidate.P108L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P107L011",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 107,
+        "printed_page": "99",
+        "line_start": 11
+      },
+      "reason": "Motivation for selecting the least ordinal representative.",
+      "covered_by": [
+        "S25.prose-candidate.P108L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P107L022",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 107,
+        "printed_page": "99",
+        "line_start": 22
+      },
+      "reason": "Continuation of bound and Specification argument.",
+      "covered_by": [
+        "S25.theorem.P107L019",
+        "S25.prose-candidate.P107L018"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P107L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 107,
+        "printed_page": "99",
+        "line_start": 23
+      },
+      "reason": "Continuation of bound and Specification argument.",
+      "covered_by": [
+        "S25.theorem.P107L019",
+        "S25.prose-candidate.P107L018"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P107L024",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 107,
+        "printed_page": "99",
+        "line_start": 24
+      },
+      "reason": "Continuation of bound and Specification argument.",
+      "covered_by": [
+        "S25.theorem.P107L019",
+        "S25.prose-candidate.P107L018"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P107L027",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 107,
+        "printed_page": "99",
+        "line_start": 27
+      },
+      "reason": "Motivation for selecting the least ordinal representative.",
+      "covered_by": [
+        "S25.prose-candidate.P108L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P108L017",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 17
+      },
+      "reason": "Exercise body linked to displaced heading at line 15.",
+      "covered_by": [
+        "S25.exercise.P108L015"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P108L021",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 21
+      },
+      "reason": "Continuation of two ordinal inequalities proof.",
+      "covered_by": [
+        "S25.theorem.P108L020"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P108L026",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 26
+      },
+      "reason": "Continuation of finite representative argument.",
+      "covered_by": [
+        "S25.theorem.P108L025"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P108L036",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 36
+      },
+      "reason": "Continuation of strict-order characterization proof.",
+      "covered_by": [
+        "S25.prose-candidate.P108L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P108L038",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 38
+      },
+      "reason": "Continuation of strict-order characterization proof.",
+      "covered_by": [
+        "S25.prose-candidate.P108L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S25.prose-candidate.P108L039",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 108,
+        "printed_page": "100",
+        "line_start": 39
+      },
+      "reason": "Continuation of strict-order characterization proof.",
+      "covered_by": [
+        "S25.prose-candidate.P108L035"
+      ],
+      "source_review": "image-reviewed"
     }
   ],
   "page_audits": {
@@ -27953,6 +29532,279 @@
         "S23.prose-candidate.P101L015",
         "S23.prose-candidate.P101L021"
       ]
+    },
+    "1": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
+      "scope_note": "Image-only cover identifies Halmos and Naive Set Theory; empty extracted text does not mean a blank page. No mathematical statements.",
+      "item_ids": [],
+      "excluded_ids": []
+    },
+    "2": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "4dd3b05967f2e6e9cae62131113f38e080c30a93ca5a778e088e36395a7ec64d",
+      "scope_note": "Series and editor information only; no mathematical statements.",
+      "item_ids": [],
+      "excluded_ids": []
+    },
+    "3": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "8dae1efcf36d7ca76c47d78fefa2fc61566fac83dd6a36878f30120a07a26009",
+      "scope_note": "Publisher imprint only; no mathematical statements.",
+      "item_ids": [],
+      "excluded_ids": []
+    },
+    "4": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "ff25309dd6a8c7663de1bb1e27959e4d8a4ef75529d54de2f825104f007b715c",
+      "scope_note": "Title and author page only; no mathematical statements.",
+      "item_ids": [],
+      "excluded_ids": []
+    },
+    "5": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "00e6cf680fe5425a6759be849d9c7e816abcdcb47453a33f64526a7d84645f01",
+      "scope_note": "Bibliographic and copyright information only; confirms Springer reprint identity. No mathematical statements.",
+      "item_ids": [],
+      "excluded_ids": []
+    },
+    "6": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "cfbe79fd937edc68f5810249def7b4899c59f55bf6cc83ca4ef0af26ea84f219",
+      "scope_note": "Preface describes audience, informal axiomatic method and suggested reading; no mathematical claims requiring new object-theory declarations.",
+      "item_ids": [],
+      "excluded_ids": []
+    },
+    "7": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "163ebf3084cd647ce2ec520f2c3c25f957e9d6d6c4ff7eee0ef8830d33abe8d3",
+      "scope_note": "Preface describes proof sketches and implicit exercises; pedagogical generalities, no additional mathematical declarations.",
+      "item_ids": [],
+      "excluded_ids": []
+    },
+    "8": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "61cf3be948f7fc1b638908a18c6347519fad742b6008ab0057eabce90c8df2e2",
+      "scope_note": "Contents visually cross-checked: all 25 section starts agree with the inventory; index starts printed 102. No additional body statements.",
+      "item_ids": [],
+      "excluded_ids": []
+    },
+    "102": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "b1ba943cbfaf93b309f340d152059c5c286a8c906f90f0afa3bdd0dab32d3de0",
+      "scope_note": "Cardinal arithmetic preview and forward references; binary addition and its independence, commutativity and associativity. Construction and order laws linked to section 25.",
+      "item_ids": [
+        "S24.prose-candidate.P102L024",
+        "S24.definition.P102L020",
+        "S24.theorem.P102L022",
+        "S24.theorem.P102L025"
+      ],
+      "excluded_ids": [
+        "S24.prose-candidate.P102L004",
+        "S24.prose-candidate.P102L005",
+        "S24.prose-candidate.P102L008",
+        "S24.prose-candidate.P102L010",
+        "S24.prose-candidate.P102L011",
+        "S24.prose-candidate.P102L012",
+        "S24.prose-candidate.P102L021",
+        "S24.prose-candidate.P102L023"
+      ]
+    },
+    "103": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "71f4c6a3e7c3e18dbfe2dec94d5d8035d0716406d984bf931be7f733cf915335",
+      "scope_note": "Addition/product monotonicity exercises, indexed sums/products with Choice and empty-index cases, Konig inequality, multiplication laws and cardinal exponent definitions. Displaced exercise headings mapped to bodies.",
+      "item_ids": [
+        "S24.exercise.P103L011",
+        "S24.prose-candidate.P103L021",
+        "S24.prose-candidate.P103L022",
+        "S24.prose-candidate.P103L025",
+        "S24.exercise.P103L033",
+        "S24.prose-candidate.P103L040",
+        "S24.exercise.P103L043",
+        "S24.prose-candidate.P103L046",
+        "S24.prose-candidate.P103L049",
+        "S24.definition.P103L017",
+        "S24.theorem.P103L024",
+        "S24.theorem.P103L030",
+        "S24.theorem.P103L030O02",
+        "S24.theorem.P103L031",
+        "S24.definition.P103L037",
+        "S24.theorem.P103L048"
+      ],
+      "excluded_ids": [
+        "S24.prose-candidate.P103L007",
+        "S24.prose-candidate.P103L018",
+        "S24.prose-candidate.P103L023",
+        "S24.prose-candidate.P103L029",
+        "S24.prose-candidate.P103L038",
+        "S24.prose-candidate.P103L047"
+      ]
+    },
+    "104": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "ad560974b8987d93fd46deeec9d409a6ad0e5fef0e250d6935fedefc41c17174",
+      "scope_note": "Three exponent laws read from image, two-part exercise, finite arithmetic bridge, finite/infinite cardinal definitions, finite absorption and doubling setup.",
+      "item_ids": [
+        "S24.prose-candidate.P104L014",
+        "S24.exercise.P104L017",
+        "S24.theorem.P104L009",
+        "S24.theorem.P104L010",
+        "S24.theorem.P104L012",
+        "S24.definition.P104L023",
+        "S24.theorem.P104L020",
+        "S24.theorem.P104L025",
+        "S24.definition.P104L048",
+        "S24.theorem.P104L036"
+      ],
+      "excluded_ids": [
+        "S24.prose-candidate.P104L013",
+        "S24.prose-candidate.P104L030",
+        "S24.prose-candidate.P104L031",
+        "S24.prose-candidate.P104L046"
+      ]
+    },
+    "105": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "35ec7095c75f20c8608ddfc5308fad6bc5468bd0c36a9ac54fa527780fa9e6f1",
+      "scope_note": "Zorn doubling and squaring arguments, maximum sum law, finite-complement and equinumerous-domain proof obligations. Infinite-domain gap in squaring explicitly repaired.",
+      "item_ids": [
+        "S24.prose-candidate.P105L007",
+        "S24.theorem.P105L009",
+        "S24.theorem.P105L016",
+        "S24.definition.P105L039",
+        "S24.theorem.P105L041",
+        "S24.theorem.P105L029"
+      ],
+      "excluded_ids": [
+        "S24.prose-candidate.P105L008",
+        "S24.prose-candidate.P105L026",
+        "S24.prose-candidate.P105L028",
+        "S24.prose-candidate.P105L042",
+        "S24.prose-candidate.P105L046",
+        "S24.prose-candidate.P105L050",
+        "S24.prose-candidate.P105L051"
+      ]
+    },
+    "106": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "9f174e5234368adcc8fa2a5e25fdbc26686d0434c2c93567abba34f5f952cb57",
+      "scope_note": "Three-block extension completes squaring proof. Both final exercise parts inventoried with necessary nonzero hypotheses; image confirms the second expression is a power.",
+      "item_ids": [
+        "S24.exercise.P106L014",
+        "S24.prose-candidate.P106L015",
+        "S24.theorem.P106L007"
+      ],
+      "excluded_ids": [
+        "S24.prose-candidate.P106L009",
+        "S24.prose-candidate.P106L012"
+      ]
+    },
+    "107": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "f1738eff0788839de457975852f09ed3996bbf54a50c1358b15789f41e72583f",
+      "scope_note": "Nonempty qualification for proper equinumerosity classes, ordinal representative existence, power-set ordinal bound and representative set; no circular dependence on arithmetic.",
+      "item_ids": [
+        "S25.prose-candidate.P107L018",
+        "S25.theorem.P107L008",
+        "S25.theorem.P107L014",
+        "S25.theorem.P107L019"
+      ],
+      "excluded_ids": [
+        "S25.prose-candidate.P107L010",
+        "S25.prose-candidate.P107L011",
+        "S25.prose-candidate.P107L022",
+        "S25.prose-candidate.P107L023",
+        "S25.prose-candidate.P107L024",
+        "S25.prose-candidate.P107L027"
+      ]
+    },
+    "108": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "7febfb2e29658029100cf96873eaffa5a467f0eea0ecc3f966a5faf0eaf85f35",
+      "scope_note": "Initial cardinal and cardinality construction, limit exercise, equinumerosity and domination characterizations, finite bridge, powerset size and Cantor inequality.",
+      "item_ids": [
+        "S25.prose-candidate.P108L009",
+        "S25.prose-candidate.P108L012",
+        "S25.exercise.P108L015",
+        "S25.prose-candidate.P108L019",
+        "S25.prose-candidate.P108L034",
+        "S25.prose-candidate.P108L035",
+        "S25.theorem.P108L020",
+        "S25.theorem.P108L035O02",
+        "S25.theorem.P108L025",
+        "S25.theorem.P108L027",
+        "S25.theorem.P108L030",
+        "S25.theorem.P108L041"
+      ],
+      "excluded_ids": [
+        "S25.prose-candidate.P108L017",
+        "S25.prose-candidate.P108L021",
+        "S25.prose-candidate.P108L026",
+        "S25.prose-candidate.P108L036",
+        "S25.prose-candidate.P108L038",
+        "S25.prose-candidate.P108L039"
+      ]
+    },
+    "109": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "1238510d819e21202d5ae16d15242f126833b9d9284bd8f4227bce639e668d1b",
+      "scope_note": "Permutation and countably infinite subset exercises, cardinal order/suprema/unboundedness, no set of all cardinals, ordinal/cardinal arithmetic distinction and two bridge exercises, aleph zero and countability of earlier examples.",
+      "item_ids": [
+        "S25.exercise.P109L011",
+        "S25.prose-candidate.P109L021",
+        "S25.exercise.P109L031",
+        "S25.exercise.P109L012",
+        "S25.theorem.P109L016",
+        "S25.theorem.P109L017",
+        "S25.theorem.P109L018",
+        "S25.theorem.P109L019",
+        "S25.theorem.P109L021O02",
+        "S25.theorem.P109L027",
+        "S25.exercise.P109L032",
+        "S25.theorem.P109L034",
+        "S25.notation.P109L035",
+        "S25.theorem.P109L036",
+        "S25.definition.P109L038"
+      ],
+      "excluded_ids": []
+    },
+    "110": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "9ee95f1b195f31d4fa6c2021c400e3d72ca80e852ec97cd14d8b635f3a4b1efd",
+      "scope_note": "Least uncountable ordinal and aleph one, continuum bound, CH proposition and separate historical consistency metatheorem, aleph indexing and recursion, GCH proposition. Index beginning at line 31 adds cross-references only. Index union-axiom reference is printed 4 although body axiom is printed 12; body locator is authoritative.",
+      "item_ids": [
+        "S25.prose-candidate.P110L025",
+        "S25.theorem.P110L007",
+        "S25.theorem.P110L008",
+        "S25.theorem.P110L010",
+        "S25.notation.P110L012",
+        "S25.theorem.P110L012O02",
+        "S25.theorem.P110L017",
+        "S25.definition.P110L019",
+        "S25.metatheorem.P110L021",
+        "S25.definition.P110L022",
+        "S25.theorem.P110L023",
+        "S25.definition.P110L024",
+        "S25.theorem.P110L026",
+        "S25.theorem.P110L026O02",
+        "S25.definition.P110L028"
+      ],
+      "excluded_ids": []
+    },
+    "111": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "6b0accf6566f22699f5c29e5a3aabdad71eb297edbbea97414a227ffa5e2fdd4",
+      "scope_note": "Index continuation cross-checked against body topics: definitions, named results and alternate terminology; no new mathematical statements. References are navigational, not declaration locations.",
+      "item_ids": [],
+      "excluded_ids": []
+    },
+    "112": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "d595a9e1f0edebf33cbf1f3a0313df3bf06e7aacd2ade1006c470a2db8d3655e",
+      "scope_note": "Final index page cross-checked against body topics and aliases; no new mathematical statements. End of source confirmed.",
+      "item_ids": [],
+      "excluded_ids": []
     }
   },
   "pages": [
@@ -27962,7 +29814,7 @@
       "librarian_printed_page": null,
       "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
       "line_count": 1,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 2,
@@ -27970,7 +29822,7 @@
       "librarian_printed_page": null,
       "librarian_text_sha256": "4dd3b05967f2e6e9cae62131113f38e080c30a93ca5a778e088e36395a7ec64d",
       "line_count": 6,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 3,
@@ -27978,7 +29830,7 @@
       "librarian_printed_page": null,
       "librarian_text_sha256": "8dae1efcf36d7ca76c47d78fefa2fc61566fac83dd6a36878f30120a07a26009",
       "line_count": 2,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 4,
@@ -27986,7 +29838,7 @@
       "librarian_printed_page": null,
       "librarian_text_sha256": "ff25309dd6a8c7663de1bb1e27959e4d8a4ef75529d54de2f825104f007b715c",
       "line_count": 5,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 5,
@@ -27994,7 +29846,7 @@
       "librarian_printed_page": null,
       "librarian_text_sha256": "00e6cf680fe5425a6759be849d9c7e816abcdcb47453a33f64526a7d84645f01",
       "line_count": 54,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 6,
@@ -28002,7 +29854,7 @@
       "librarian_printed_page": null,
       "librarian_text_sha256": "cfbe79fd937edc68f5810249def7b4899c59f55bf6cc83ca4ef0af26ea84f219",
       "line_count": 32,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 7,
@@ -28010,7 +29862,7 @@
       "librarian_printed_page": null,
       "librarian_text_sha256": "163ebf3084cd647ce2ec520f2c3c25f957e9d6d6c4ff7eee0ef8830d33abe8d3",
       "line_count": 30,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 8,
@@ -28018,7 +29870,7 @@
       "librarian_printed_page": null,
       "librarian_text_sha256": "61cf3be948f7fc1b638908a18c6347519fad742b6008ab0057eabce90c8df2e2",
       "line_count": 99,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 9,
@@ -28770,7 +30622,7 @@
       "librarian_printed_page": "94",
       "librarian_text_sha256": "b1ba943cbfaf93b309f340d152059c5c286a8c906f90f0afa3bdd0dab32d3de0",
       "line_count": 28,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 103,
@@ -28778,7 +30630,7 @@
       "librarian_printed_page": "95",
       "librarian_text_sha256": "71f4c6a3e7c3e18dbfe2dec94d5d8035d0716406d984bf931be7f733cf915335",
       "line_count": 51,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 104,
@@ -28786,7 +30638,7 @@
       "librarian_printed_page": "96",
       "librarian_text_sha256": "ad560974b8987d93fd46deeec9d409a6ad0e5fef0e250d6935fedefc41c17174",
       "line_count": 51,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 105,
@@ -28794,7 +30646,7 @@
       "librarian_printed_page": "97",
       "librarian_text_sha256": "35ec7095c75f20c8608ddfc5308fad6bc5468bd0c36a9ac54fa527780fa9e6f1",
       "line_count": 52,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 106,
@@ -28802,7 +30654,7 @@
       "librarian_printed_page": "98",
       "librarian_text_sha256": "9f174e5234368adcc8fa2a5e25fdbc26686d0434c2c93567abba34f5f952cb57",
       "line_count": 17,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 107,
@@ -28810,7 +30662,7 @@
       "librarian_printed_page": "99",
       "librarian_text_sha256": "f1738eff0788839de457975852f09ed3996bbf54a50c1358b15789f41e72583f",
       "line_count": 30,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 108,
@@ -28818,7 +30670,7 @@
       "librarian_printed_page": "100",
       "librarian_text_sha256": "7febfb2e29658029100cf96873eaffa5a467f0eea0ecc3f966a5faf0eaf85f35",
       "line_count": 43,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 109,
@@ -28826,7 +30678,7 @@
       "librarian_printed_page": "101",
       "librarian_text_sha256": "1238510d819e21202d5ae16d15242f126833b9d9284bd8f4227bce639e668d1b",
       "line_count": 40,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 110,
@@ -28834,7 +30686,7 @@
       "librarian_printed_page": "102",
       "librarian_text_sha256": "9ee95f1b195f31d4fa6c2021c400e3d72ca80e852ec97cd14d8b635f3a4b1efd",
       "line_count": 54,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 111,
@@ -28842,7 +30694,7 @@
       "librarian_printed_page": "103",
       "librarian_text_sha256": "6b0accf6566f22699f5c29e5a3aabdad71eb297edbbea97414a227ffa5e2fdd4",
       "line_count": 95,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 112,
@@ -28850,7 +30702,7 @@
       "librarian_printed_page": "104",
       "librarian_text_sha256": "d595a9e1f0edebf33cbf1f3a0313df3bf06e7aacd2ade1006c470a2db8d3655e",
       "line_count": 92,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     }
   ]
 }
