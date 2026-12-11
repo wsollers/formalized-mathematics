@@ -1267,5 +1267,239 @@
     "lean_file": "Halmos/NaiveSetTheory/Section21/Powers.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.RootOrbit",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.RootOrbit",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: RootOrbit.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Xx",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.Xx",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: Xx.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Xy",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.Xy",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: Xy.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Yx",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.Yx",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: Yx.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Yy",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.Yy",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: Yy.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Xinf",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.Xinf",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: Xinf.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Yinf",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.Yinf",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: Yinf.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RootOrbitStep",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.RootOrbitStep",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: RootOrbitStep.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RootOrbitDisjoint",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.RootOrbitDisjoint",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: RootOrbitDisjoint.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ParentlessRangeDisjoint",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.ParentlessRangeDisjoint",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: ParentlessRangeDisjoint.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OriginClassesDisjoint",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.OriginClassesDisjoint",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: OriginClassesDisjoint.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OriginMembershipStep",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.OriginMembershipStep",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: OriginMembershipStep.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ThreeClassDecomposition",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.ThreeClassDecomposition",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: ThreeClassDecomposition.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ParentlessInOrigin",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.ParentlessInOrigin",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: ParentlessInOrigin.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.BackwardOriginBijOn",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.BackwardOriginBijOn",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: BackwardOriginBijOn.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.InverseOfRestrictedBijection",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.InverseOfRestrictedBijection",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: InverseOfRestrictedBijection.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NoOrphanMembershipStep",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.NoOrphanMembershipStep",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: NoOrphanMembershipStep.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.BackwardNoOrphanBijOn",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.BackwardNoOrphanBijOn",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: BackwardNoOrphanBijOn.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ComplementBijectionsCombine",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.ComplementBijectionsCombine",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: ComplementBijectionsCombine.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ZFSetFiniteCardBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.ZFSetFiniteCardBridge",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: ZFSetFiniteCardBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Comparisons.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FactorialPowerComparison",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.FactorialPowerComparison",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: FactorialPowerComparison.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Comparisons.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FiniteSelfInjectionCard",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.FiniteSelfInjectionCard",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: FiniteSelfInjectionCard.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Comparisons.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.InfiniteSelfInjectionCard",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.InfiniteSelfInjectionCard",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: InfiniteSelfInjectionCard.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Comparisons.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ZeroLastEquiv",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.ZeroLastEquiv",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: ZeroLastEquiv.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ZeroLastOrderBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.ZeroLastOrderBridge",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: ZeroLastOrderBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DominationBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section22.DominationBridge",
+    "readable_alias": null,
+    "purpose": "Section 22 supporting construction or bridge: DominationBridge.",
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

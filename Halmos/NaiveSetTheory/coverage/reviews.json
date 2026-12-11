@@ -10729,10 +10729,13 @@
       "S13.definition.P061L010O02",
       "S22.definition.P095L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "i",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Comparisons.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "ZFSet.card_insert; Cardinal.add_one_eq",
+    "representation_note": "Uses ZFSet and keeps the conditional self-membership case; finite and infinite cardinal comparisons use Mathlib Cardinal."
   },
   "S22.exercise.P094L019O02": {
     "kind": "exercise",
@@ -10745,10 +10748,13 @@
       "S13.prose-candidate.P060L025",
       "S22.definition.P095L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "ii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Comparisons.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Equiv.ofBijective",
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.exercise.P094L019O03": {
     "kind": "exercise",
@@ -10765,10 +10771,13 @@
       "S15.axiom.P067L020",
       "S15.definition.P069L015"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "iii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Comparisons.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Classifies finite and infinite self-embedding and finite-subset cardinals, with the finite factorial comparison proved explicitly."
   },
   "S22.definition.P095L011": {
     "kind": "definition",
@@ -10779,9 +10788,12 @@
       "S14.theorem.P063L007",
       "S14.definition.P062L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "InvImage; Sum.Lex",
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P095L013": {
     "kind": "theorem",
@@ -10794,9 +10806,12 @@
       "S12.prose-candidate.P057L024",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "RelIso.ordinalType_congr; Ordinal.type_sum_lex",
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P095L016": {
     "kind": "theorem",
@@ -10809,9 +10824,12 @@
       "S18.theorem.P081L014",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Ordinal.type_lt_iff; PrincipalSeg.orderIsoIio",
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.definition.P095L025": {
     "kind": "definition",
@@ -10823,9 +10841,12 @@
       "S08.definition.P040L032",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.Embedding",
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P095L033": {
     "kind": "theorem",
@@ -10837,9 +10858,12 @@
       "S06.prose-candidate.P032L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.prose-candidate.P095L038": {
     "kind": "theorem",
@@ -10849,9 +10873,12 @@
       "S22.definition.P095L025",
       "S08.prose-candidate.P039L034"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.Embedding.refl",
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P096L008": {
     "kind": "theorem",
@@ -10862,9 +10889,12 @@
       "S10.definition.P048L008",
       "S08.definition.P039L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.Embedding.trans",
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P096L010": {
     "kind": "theorem",
@@ -10876,9 +10906,12 @@
       "S03.definition.P018L013",
       "S03.prose-candidate.P018L016"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.prose-candidate.P096L016": {
     "kind": "theorem",
@@ -10889,9 +10922,12 @@
       "S13.prose-candidate.P060L025",
       "S10.definition.P046L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Equiv.toEmbedding",
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P096L020": {
     "kind": "theorem",
@@ -10903,9 +10939,12 @@
       "S21.theorem.P089L030",
       "S10.definition.P048L008"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Domination.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.definition.P096L023": {
     "kind": "definition",
@@ -10917,9 +10956,12 @@
       "S04.definition.P023L009",
       "S04.definition.P021L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses tagged disjoint carriers and Mathlib embeddings; the combined parent map is injective."
   },
   "S22.definition.P096L025": {
     "kind": "definition",
@@ -10930,9 +10972,12 @@
       "S12.theorem.P056L024",
       "S11.prose-candidate.P052L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Positive Mathlib function iterates encode descendants; ancestors are the reversed relation. No acyclicity condition is imposed."
   },
   "S22.definition.P096L033": {
     "kind": "definition",
@@ -10943,9 +10988,12 @@
       "S08.definition.P039L013",
       "S05.definition.P025L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.definition.P096L035": {
     "kind": "definition",
@@ -10958,9 +11006,12 @@
       "S04.definition.P022L024",
       "S05.definition.P025L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Finite iterates of the two parentless sets, including iterate zero, define source-specific origin classes on the tagged carrier; preimages define the six carrier classes."
   },
   "S22.theorem.P096L039": {
     "kind": "theorem",
@@ -10971,9 +11022,12 @@
       "S22.definition.P096L023",
       "S04.definition.P023L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P096L040": {
     "kind": "theorem",
@@ -10985,9 +11039,12 @@
       "S08.definition.P039L039",
       "S13.prose-candidate.P060L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P097L007": {
     "kind": "theorem",
@@ -10999,9 +11056,12 @@
       "S10.definition.P046L024",
       "S08.definition.P039L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P097L008": {
     "kind": "theorem",
@@ -11012,9 +11072,12 @@
       "S22.definition.P096L023",
       "S08.definition.P039L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P097L011": {
     "kind": "theorem",
@@ -11026,9 +11089,12 @@
       "S10.definition.P046L024",
       "S08.definition.P039L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P097L012": {
     "kind": "theorem",
@@ -11041,9 +11107,12 @@
       "S22.theorem.P097L008",
       "S08.notation.P038L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Constructs a bijection from the two complementary restricted equivalences and proves its prescribed forward/inverse values. This is an ordinary Lean result, not a metatheorem about choice-free derivability."
   },
   "S22.theorem.P096L014": {
     "kind": "theorem",
@@ -11055,9 +11124,12 @@
       "S22.theorem.P097L012",
       "S13.prose-candidate.P060L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses the preceding ancestry bijection, valid also for empty carriers. No claim of derivability from the source axioms alone is made."
   },
   "S22.exercise.P097L017": {
     "kind": "exercise",
@@ -11071,10 +11143,13 @@
       "S04.prose-candidate.P023L040",
       "S01.prose-candidate.P011L014"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "source_locator_note": "Exercise heading is extracted at PDF 97 line 17 after its body at lines 13-16; image confirms the association.",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P097L015": {
     "kind": "theorem",
@@ -11087,9 +11162,12 @@
       "S08.notation.P038L024",
       "S13.prose-candidate.P060L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "proved_here",
+    "mathlib_reference": null,
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S22.theorem.P097L022": {
     "kind": "theorem",
@@ -11101,9 +11179,12 @@
       "S22.definition.P095L025",
       "S18.prose-candidate.P079L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section22/Ancestry.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Function.Embedding.total",
+    "representation_note": "Uses Mathlib typed sets, embeddings, equivalences, orders and function iteration; source-specific claims are proved in ordinary Lean."
   },
   "S23.definition.P098L006": {
     "kind": "definition",

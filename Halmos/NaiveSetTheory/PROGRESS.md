@@ -28,11 +28,11 @@ section 2 entries remain inventoried under section 9 of the owner prompt.
 | 19 | 28 | 27 | 13 | 14 | 1 | 0 |
 | 20 | 29 | 29 | 7 | 22 | 0 | 0 |
 | 21 | 53 | 53 | 36 | 17 | 0 | 0 |
-| 22 | 27 | 0 | 0 | 0 | 0 | 27 |
+| 22 | 27 | 27 | 10 | 17 | 0 | 0 |
 | 23 | 41 | 0 | 0 | 0 | 0 | 41 |
 | 24 | 39 | 0 | 0 | 0 | 0 | 39 |
 | 25 | 46 | 0 | 0 | 0 | 0 | 46 |
 
 Validation: lake build Halmos, Halmos coverage/axiom audit, and 25 checker tests.
-Current total: 699 verified, 2 documented, 157 open. Next: section 22.
+Current total: 726 verified, 2 documented, 130 open. Next: section 23.
 The book remains incomplete.
