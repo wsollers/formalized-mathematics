@@ -5031,9 +5031,12 @@
       "S12.prose-candidate.P056L021",
       "S12.theorem.P054L018"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.add",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P058L011": {
     "kind": "theorem",
@@ -5043,9 +5046,12 @@
       "S13.prose-candidate.P058L008",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.add_assoc",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P058L039": {
     "kind": "theorem",
@@ -5055,10 +5061,13 @@
       "S13.prose-candidate.P058L008",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "i",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.zero_add",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P058L040": {
     "kind": "theorem",
@@ -5068,10 +5077,13 @@
       "S13.prose-candidate.P058L008",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_subpart": "ii",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.succ_add",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P058L036": {
     "kind": "theorem",
@@ -5082,9 +5094,12 @@
       "S13.theorem.P058L040",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.add_comm",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P058L048": {
     "kind": "definition",
@@ -5096,9 +5111,12 @@
       "S12.prose-candidate.P056L021",
       "S12.theorem.P054L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.mul",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P058L049": {
     "kind": "theorem",
@@ -5109,9 +5127,12 @@
       "S13.theorem.P058L011",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.mul_assoc",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P058L049O02": {
     "kind": "theorem",
@@ -5122,9 +5143,12 @@
       "S13.theorem.P058L036",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.mul_comm",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P059L007": {
     "kind": "theorem",
@@ -5135,9 +5159,12 @@
       "S13.prose-candidate.P058L008",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.mul_add",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P059L013": {
     "kind": "definition",
@@ -5151,9 +5178,12 @@
       "S12.theorem.P054L018",
       "S12.theorem.P054L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.pow",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.exercise.P059L014": {
     "kind": "exercise",
@@ -5167,9 +5197,11 @@
       "S13.theorem.P058L049O02",
       "S13.theorem.P059L007"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P059L018": {
     "kind": "definition",
@@ -5179,9 +5211,12 @@
       "S11.prose-candidate.P052L041",
       "S01.primitive.P010L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Relation.SymmGen",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P059L019": {
     "kind": "theorem",
@@ -5193,9 +5228,12 @@
       "S12.prose-candidate.P055L011",
       "S12.theorem.P055L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "le_total",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P059L039": {
     "kind": "theorem",
@@ -5206,9 +5244,11 @@
       "S12.prose-candidate.P055L011",
       "S12.theorem.P055L023"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P060L009": {
     "kind": "theorem",
@@ -5219,9 +5259,11 @@
       "S12.theorem.P055L012",
       "S01.definition.P011L024O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.definition.P060L012": {
     "kind": "definition",
@@ -5230,9 +5272,12 @@
     "dependencies": [
       "S13.theorem.P060L009"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "LT.lt",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P060L013": {
     "kind": "definition",
@@ -5241,9 +5286,12 @@
     "dependencies": [
       "S13.definition.P060L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "LE.le",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P060L014": {
     "kind": "theorem",
@@ -5252,9 +5300,12 @@
     "dependencies": [
       "S13.prose-candidate.P060L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "le_rfl",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P060L015": {
     "kind": "theorem",
@@ -5265,9 +5316,12 @@
       "S12.theorem.P055L023",
       "S12.theorem.P054L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "lt_irrefl",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P060L015O02": {
     "kind": "theorem",
@@ -5281,9 +5335,11 @@
       "S11.theorem.P052L018",
       "S13.theorem.P059L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P060L015O03": {
     "kind": "theorem",
@@ -5293,9 +5349,12 @@
       "S13.definition.P060L012",
       "S12.theorem.P055L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "lt_trans",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P060L015O04": {
     "kind": "theorem",
@@ -5305,9 +5364,12 @@
       "S13.prose-candidate.P060L013",
       "S13.theorem.P060L015O03"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "le_trans",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P060L016": {
     "kind": "theorem",
@@ -5317,9 +5379,12 @@
       "S13.prose-candidate.P060L013",
       "S13.theorem.P059L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "le_antisymm",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.exercise.P060L020": {
     "kind": "exercise",
@@ -5330,9 +5395,12 @@
       "S13.prose-candidate.P058L008",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.add_lt_add_right",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P060L022": {
     "kind": "exercise",
@@ -5344,9 +5412,12 @@
       "S13.exercise.P060L020",
       "S12.prose-candidate.P057L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.mul_lt_mul_of_pos_right",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.exercise.P060L022O02": {
     "kind": "exercise",
@@ -5357,9 +5428,11 @@
       "S12.prose-candidate.P057L025",
       "S13.theorem.P059L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P060L025": {
     "kind": "definition",
@@ -5370,9 +5443,12 @@
       "S08.prose-candidate.P039L012",
       "S08.definition.P038L004"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Equiv",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P060L027": {
     "kind": "theorem",
@@ -5386,9 +5462,11 @@
       "S10.definition.P048L008",
       "S08.prose-candidate.P039L034"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P060L028": {
     "kind": "theorem",
@@ -5399,9 +5477,11 @@
       "S12.theorem.P054L024",
       "S13.definition.P060L012"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P060L036": {
     "kind": "theorem",
@@ -5414,9 +5494,11 @@
       "S12.prose-candidate.P057L024",
       "S12.theorem.P054L011"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P060L040": {
     "kind": "theorem",
@@ -5427,9 +5509,11 @@
       "S12.theorem.P054L024",
       "S08.definition.P039L039"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P061L010": {
     "kind": "definition",
@@ -5439,9 +5523,12 @@
       "S13.prose-candidate.P060L025",
       "S11.prose-candidate.P052L041"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Finite",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.definition.P061L010O02": {
     "kind": "definition",
@@ -5450,9 +5537,12 @@
     "dependencies": [
       "S13.prose-candidate.P061L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Infinite",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.exercise.P061L011": {
     "kind": "exercise",
@@ -5463,9 +5553,11 @@
       "S13.theorem.P060L040",
       "S12.exercise.P057L024O02"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P061L015": {
     "kind": "theorem",
@@ -5477,9 +5569,12 @@
       "S13.theorem.P060L009",
       "S13.theorem.P060L040"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Fin.equiv_iff_eq",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P061L019": {
     "kind": "theorem",
@@ -5490,9 +5585,11 @@
       "S13.theorem.P060L040",
       "S13.prose-candidate.P060L025"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.exercise.P061L021": {
     "kind": "exercise",
@@ -5503,9 +5600,11 @@
       "S13.theorem.P061L019",
       "S13.prose-candidate.P060L036"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P061L024": {
     "kind": "theorem",
@@ -5515,9 +5614,12 @@
       "S13.prose-candidate.P061L010",
       "S13.theorem.P060L028"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Finite.subset",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P061L025": {
     "kind": "definition",
@@ -5527,9 +5629,12 @@
       "S13.prose-candidate.P061L010",
       "S13.theorem.P061L015"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.ncard",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P061L027": {
     "kind": "theorem",
@@ -5542,9 +5647,11 @@
       "S06.prose-candidate.P032L012",
       "S02.axiom.P014L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P061L030": {
     "kind": "theorem",
@@ -5555,9 +5662,12 @@
       "S13.prose-candidate.P060L013",
       "S13.theorem.P060L028"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.ncard_le_ncard",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P061L037": {
     "kind": "theorem",
@@ -5569,9 +5679,11 @@
       "S05.definition.P025L004",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P061L035": {
     "kind": "theorem",
@@ -5582,9 +5694,12 @@
       "S13.theorem.P061L037",
       "S13.prose-candidate.P061L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Finite.union",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P061L035O02": {
     "kind": "theorem",
@@ -5596,9 +5711,12 @@
       "S13.theorem.P061L037",
       "S13.theorem.P061L035"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.ncard_union_eq",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.prose-candidate.P061L038": {
     "kind": "theorem",
@@ -5609,9 +5727,12 @@
       "S06.prose-candidate.P032L012",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Finite.prod",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P061L039": {
     "kind": "theorem",
@@ -5622,9 +5743,12 @@
       "S13.prose-candidate.P061L038",
       "S13.prose-candidate.P058L048"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.ncard_prod",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P061L038O02": {
     "kind": "theorem",
@@ -5635,9 +5759,11 @@
       "S08.definition.P038L020",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.theorem.P061L039O02": {
     "kind": "theorem",
@@ -5648,9 +5774,12 @@
       "S13.theorem.P061L038O02",
       "S13.prose-candidate.P059L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Nat.card_fun",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.exercise.P061L049": {
     "kind": "exercise",
@@ -5662,10 +5791,13 @@
       "S12.theorem.P054L024",
       "S04.prose-candidate.P020L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "source_locator_note": "Exercise heading is extracted at line 49 after its body; the first assertion is at line 45, confirmed from the image.",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.Finite.sUnion",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.exercise.P061L046": {
     "kind": "exercise",
@@ -5676,9 +5808,11 @@
       "S13.prose-candidate.P061L025",
       "S13.prose-candidate.P059L013"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "proved_here",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S13.exercise.P061L046O02": {
     "kind": "exercise",
@@ -5690,9 +5824,12 @@
       "S13.theorem.P059L039",
       "S12.theorem.P054L024"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "proof_method": "mathlib",
+    "mathlib_reference": "Set.exists_max_image",
+    "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
   },
   "S14.prose-candidate.P062L012": {
     "kind": "definition",

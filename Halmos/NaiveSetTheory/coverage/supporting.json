@@ -259,5 +259,86 @@
     "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.AdditionRecursionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section13.AdditionRecursionBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib natural addition satisfies the source recursion.",
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MultiplicationRecursionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section13.MultiplicationRecursionBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib natural multiplication satisfies the source recursion.",
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PowerRecursionBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section13.PowerRecursionBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib natural powers satisfy the source recursion, including zero to the zero power.",
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NaturalMembershipBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section13.NaturalMembershipBridge",
+    "readable_alias": null,
+    "purpose": "Natural strict order agrees with membership of its ZFSet numeral representatives.",
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ComparableNaturalsBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section13.ComparableNaturalsBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib comparability agrees with the three source membership alternatives.",
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NaturalLessEqualBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section13.NaturalLessEqualBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib non-strict natural order agrees with strict order or equality.",
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EquinumerousBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section13.EquinumerousBridge",
+    "readable_alias": null,
+    "purpose": "An equivalence of subtypes exists exactly when a bijective function exists.",
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FiniteSetBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section13.FiniteSetBridge",
+    "readable_alias": null,
+    "purpose": "Mathlib finite sets are precisely sets equivalent to a finite natural segment.",
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FiniteCardinalityBridge",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section13.FiniteCardinalityBridge",
+    "readable_alias": null,
+    "purpose": "The ncard of a finite set gives its equivalent finite natural segment.",
+    "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

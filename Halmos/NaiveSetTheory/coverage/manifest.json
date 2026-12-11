@@ -2528,10 +2528,13 @@
         "S12.prose-candidate.P056L021",
         "S12.theorem.P054L018"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m, recursion defines s_m:Omega to Omega with s_m(0)=m and s_m(n+)=(s_m(n))+; define m+n=s_m(n)."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural m, recursion defines s_m:Omega to Omega with s_m(0)=m and s_m(n+)=(s_m(n))+; define m+n=s_m(n).",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.add",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P058L039",
@@ -2552,11 +2555,14 @@
         "S13.prose-candidate.P058L008",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
       "summary": "For natural n, 0+n=n; source auxiliary (i) for commutativity.",
-      "original_subpart": "i"
+      "original_subpart": "i",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.zero_add",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P058L048",
@@ -2579,10 +2585,13 @@
         "S12.prose-candidate.P056L021",
         "S12.theorem.P054L011"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m, recursion defines p_m(0)=0 and p_m(n+)=p_m(n)+m; define m*n=p_m(n)."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural m, recursion defines p_m(0)=0 and p_m(n+)=p_m(n)+m; define m*n=p_m(n).",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.mul",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P059L013",
@@ -2607,10 +2616,13 @@
         "S12.theorem.P054L018",
         "S12.theorem.P054L011"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Recursion defines e_m(0)=1 and e_m(n+)=e_m(n)*m; m^n=e_m(n). In particular the zero-exponent convention includes 0^0=1."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Recursion defines e_m(0)=1 and e_m(n+)=e_m(n)*m; m^n=e_m(n). In particular the zero-exponent convention includes 0^0=1.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.pow",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P059L018",
@@ -2631,10 +2643,13 @@
         "S11.prose-candidate.P052L041",
         "S01.primitive.P010L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Natural m,n are comparable iff m belongs to n, m=n, or n belongs to m."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Natural m,n are comparable iff m belongs to n, m=n, or n belongs to m.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Relation.SymmGen",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P060L013",
@@ -2654,10 +2669,13 @@
       "dependencies": [
         "S13.definition.P060L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m,n, m<=n means m<n or m=n."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural m,n, m<=n means m<n or m=n.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "LE.le",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.exercise.P060L020",
@@ -2679,10 +2697,13 @@
         "S13.prose-candidate.P058L008",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m,n,k, m<n implies m+k<n+k."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural m,n,k, m<n implies m+k<n+k.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.add_lt_add_right",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P060L022",
@@ -2705,10 +2726,13 @@
         "S13.exercise.P060L020",
         "S12.prose-candidate.P057L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m,n,k, m<n and k nonzero imply m*k<n*k. Preserve the nonzero factor hypothesis."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural m,n,k, m<n and k nonzero imply m*k<n*k. Preserve the nonzero factor hypothesis.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.mul_lt_mul_of_pos_right",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P060L025",
@@ -2730,10 +2754,13 @@
         "S08.prose-candidate.P039L012",
         "S08.definition.P038L004"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Sets E,F are equivalent (equinumerous) iff a bijection between them exists; neither is required to be a subset of Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "Sets E,F are equivalent (equinumerous) iff a bijection between them exists; neither is required to be a subset of Omega.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Equiv",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P060L036",
@@ -2757,10 +2784,12 @@
         "S12.prose-candidate.P057L024",
         "S12.theorem.P054L011"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Successor gives a bijection between Omega and its proper subset Omega minus {0}."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "Successor gives a bijection between Omega and its proper subset Omega minus {0}.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P061L010",
@@ -2781,10 +2810,13 @@
         "S13.prose-candidate.P060L025",
         "S11.prose-candidate.P052L041"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "E is finite iff E is equinumerous with some natural number."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "E is finite iff E is equinumerous with some natural number.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Finite",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.exercise.P061L011",
@@ -2806,10 +2838,12 @@
         "S13.theorem.P060L040",
         "S12.exercise.P057L024O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Prove directly from the definition of finite that Omega is infinite."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "Prove directly from the definition of finite that Omega is infinite.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.exercise.P061L021",
@@ -2831,10 +2865,12 @@
         "S13.theorem.P061L019",
         "S13.prose-candidate.P060L036"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Prove Omega infinite using its bijection with a proper subset and the finite-set prohibition."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "Prove Omega infinite using its bijection with a proper subset and the finite-set prohibition.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P061L024",
@@ -2855,10 +2891,13 @@
         "S13.prose-candidate.P061L010",
         "S13.theorem.P060L028"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every subset of a finite set is finite."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "Every subset of a finite set is finite.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Finite.subset",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P061L025",
@@ -2879,10 +2918,13 @@
         "S13.prose-candidate.P061L010",
         "S13.theorem.P061L015"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For finite E, #E is the unique natural number equinumerous with E. It is not defined here for infinite sets."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "For finite E, #E is the unique natural number equinumerous with E. It is not defined here for infinite sets.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.ncard",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.prose-candidate.P061L038",
@@ -2904,10 +2946,13 @@
         "S06.prose-candidate.P032L012",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The Cartesian product of finite E,F is finite."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "The Cartesian product of finite E,F is finite.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Finite.prod",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.exercise.P061L049",
@@ -2930,11 +2975,14 @@
         "S12.theorem.P054L024",
         "S04.prose-candidate.P020L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
       "summary": "The union of a finite set of finite sets is finite; no choice axiom is required.",
-      "source_locator_note": "Exercise heading is extracted at line 49 after its body; the first assertion is at line 45, confirmed from the image."
+      "source_locator_note": "Exercise heading is extracted at line 49 after its body; the first assertion is at line 45, confirmed from the image.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Finite.sUnion",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S14.prose-candidate.P062L012",
@@ -13109,10 +13157,13 @@
         "S13.prose-candidate.P058L008",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural k,m,n, (k+m)+n=k+(m+n), by induction on n."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural k,m,n, (k+m)+n=k+(m+n), by induction on n.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.add_assoc",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P058L040",
@@ -13133,11 +13184,14 @@
         "S13.prose-candidate.P058L008",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
       "summary": "For natural m,n, m+ + n=(m+n)+; source auxiliary (ii).",
-      "original_subpart": "ii"
+      "original_subpart": "ii",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.succ_add",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P058L036",
@@ -13159,10 +13213,13 @@
         "S13.theorem.P058L040",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m,n, m+n=n+m."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural m,n, m+n=n+m.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.add_comm",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P058L049",
@@ -13184,10 +13241,13 @@
         "S13.theorem.P058L011",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Multiplication of natural numbers is associative; source leaves proof to the reader."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Multiplication of natural numbers is associative; source leaves proof to the reader.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.mul_assoc",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P058L049O02",
@@ -13209,10 +13269,13 @@
         "S13.theorem.P058L036",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Multiplication of natural numbers is commutative; source leaves proof to the reader."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Multiplication of natural numbers is commutative; source leaves proof to the reader.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.mul_comm",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P059L007",
@@ -13234,10 +13297,13 @@
         "S13.prose-candidate.P058L008",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural k,m,n, k*(m+n)=k*m+k*n."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural k,m,n, k*(m+n)=k*m+k*n.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.mul_add",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.exercise.P059L014",
@@ -13262,10 +13328,12 @@
         "S13.theorem.P058L049O02",
         "S13.theorem.P059L007"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Open-ended source exercise: discover and prove properties of natural powers. Project-selected finite scope (not source subnumbering): for natural a,b,c, a^0=1, a^(b+1)=a^b*a, 1^b=1, a^1=a, 0^b=0 for b>0, a^(b+c)=a^b*a^c, (a*b)^c=a^c*b^c, and (a^b)^c=a^(b*c). Keep 0^0=1. Each law must ultimately be proved; selecting scope is not exercise completion."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Open-ended source exercise: discover and prove properties of natural powers. Project-selected finite scope (not source subnumbering): for natural a,b,c, a^0=1, a^(b+1)=a^b*a, 1^b=1, a^1=a, 0^b=0 for b>0, a^(b+c)=a^b*a^c, (a*b)^c=a^c*b^c, and (a^b)^c=a^(b*c). Keep 0^0=1. Each law must ultimately be proved; selecting scope is not exercise completion.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P059L019",
@@ -13288,10 +13356,13 @@
         "S12.prose-candidate.P055L011",
         "S12.theorem.P055L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every two natural numbers are comparable; double induction with source auxiliary sets S(n) and S."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Every two natural numbers are comparable; double induction with source auxiliary sets S(n) and S.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "le_total",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P059L039",
@@ -13313,10 +13384,12 @@
         "S12.prose-candidate.P055L011",
         "S12.theorem.P055L023"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m,n exactly one of m in n, m=n, n in m holds."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural m,n exactly one of m in n, m=n, n in m holds.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P060L009",
@@ -13338,10 +13411,12 @@
         "S12.theorem.P055L012",
         "S01.definition.P011L024O02"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m,n, m in n iff m is a proper subset of n. Source first states inclusion under the distinctness hypothesis."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural m,n, m in n iff m is a proper subset of n. Source first states inclusion under the distinctness hypothesis.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.definition.P060L012",
@@ -13361,10 +13436,13 @@
       "dependencies": [
         "S13.theorem.P060L009"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m,n, m<n means m in n, equivalently proper inclusion."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural m,n, m<n means m in n, equivalently proper inclusion.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "LT.lt",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P060L014",
@@ -13384,10 +13462,13 @@
       "dependencies": [
         "S13.prose-candidate.P060L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Natural less-or-equal is reflexive on Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Natural less-or-equal is reflexive on Omega.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "le_rfl",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P060L015",
@@ -13409,10 +13490,13 @@
         "S12.theorem.P055L023",
         "S12.theorem.P054L011"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "No natural is strictly less than itself; hence strict order is not reflexive on nonempty Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "No natural is strictly less than itself; hence strict order is not reflexive on nonempty Omega.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "lt_irrefl",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P060L015O02",
@@ -13437,10 +13521,12 @@
         "S11.theorem.P052L018",
         "S13.theorem.P059L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Neither strict nor non-strict natural order is symmetric; witness zero and one."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Neither strict nor non-strict natural order is symmetric; witness zero and one.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P060L015O03",
@@ -13461,10 +13547,13 @@
         "S13.definition.P060L012",
         "S12.theorem.P055L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Strict natural order is transitive."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Strict natural order is transitive.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "lt_trans",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P060L015O04",
@@ -13485,10 +13574,13 @@
         "S13.prose-candidate.P060L013",
         "S13.theorem.P060L015O03"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Non-strict natural order is transitive."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Non-strict natural order is transitive.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "le_trans",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P060L016",
@@ -13509,10 +13601,13 @@
         "S13.prose-candidate.P060L013",
         "S13.theorem.P059L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m,n, m<=n and n<=m imply m=n."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "For natural m,n, m<=n and n<=m imply m=n.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "le_antisymm",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.exercise.P060L022O02",
@@ -13534,10 +13629,12 @@
         "S12.prose-candidate.P057L025",
         "S13.theorem.P059L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every nonempty subset E of Omega contains k with k<=m for all m in E."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "summary": "Every nonempty subset E of Omega contains k with k<=m for all m in E.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P060L027",
@@ -13562,10 +13659,12 @@
         "S10.definition.P048L008",
         "S08.prose-candidate.P039L034"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Equinumerosity restricted to subsets of a fixed set X is an equivalence relation on its power set."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "Equinumerosity restricted to subsets of a fixed set X is an equivalence relation on its power set.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P060L028",
@@ -13587,10 +13686,12 @@
         "S12.theorem.P054L024",
         "S13.definition.P060L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every proper subset E of natural n is equinumerous with a member of n."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "Every proper subset E of natural n is equinumerous with a member of n.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P060L040",
@@ -13612,10 +13713,12 @@
         "S12.theorem.P054L024",
         "S08.definition.P039L039"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "No natural number is equinumerous with a proper subset of itself; induction with removal of a matched point."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "No natural number is equinumerous with a proper subset of itself; induction with removal of a matched point.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.definition.P061L010O02",
@@ -13635,10 +13738,13 @@
       "dependencies": [
         "S13.prose-candidate.P061L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "E is infinite iff E is not finite."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "E is infinite iff E is not finite.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Infinite",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P061L015",
@@ -13661,10 +13767,13 @@
         "S13.theorem.P060L009",
         "S13.theorem.P060L040"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A set is equinumerous with at most one natural number."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "A set is equinumerous with at most one natural number.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Fin.equiv_iff_eq",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P061L019",
@@ -13686,10 +13795,12 @@
         "S13.theorem.P060L040",
         "S13.prose-candidate.P060L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "A finite set is not equinumerous with any of its proper subsets."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "A finite set is not equinumerous with any of its proper subsets.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P061L027",
@@ -13713,10 +13824,12 @@
         "S06.prose-candidate.P032L012",
         "S02.axiom.P014L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For fixed X the cardinality assignment is a function from the finite subsets of X to Omega, constructed inside PowerSet(X) times Omega."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "For fixed X the cardinality assignment is a function from the finite subsets of X to Omega, constructed inside PowerSet(X) times Omega.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P061L030",
@@ -13738,10 +13851,13 @@
         "S13.prose-candidate.P060L013",
         "S13.theorem.P060L028"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For finite E,F with E included in F, #E<=#F."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "For finite E,F with E included in F, #E<=#F.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.ncard_le_ncard",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P061L037",
@@ -13764,10 +13880,12 @@
         "S05.definition.P025L004",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For natural m,n, the difference (m+n) minus m is equinumerous with n."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "For natural m,n, the difference (m+n) minus m is equinumerous with n.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P061L035",
@@ -13789,10 +13907,13 @@
         "S13.theorem.P061L037",
         "S13.prose-candidate.P061L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "The union of two finite sets is finite."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "The union of two finite sets is finite.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.Finite.union",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P061L035O02",
@@ -13815,10 +13936,13 @@
         "S13.theorem.P061L037",
         "S13.theorem.P061L035"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For disjoint finite E,F, #(E union F)=#E+#F."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "For disjoint finite E,F, #(E union F)=#E+#F.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.ncard_union_eq",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P061L039",
@@ -13840,10 +13964,13 @@
         "S13.prose-candidate.P061L038",
         "S13.prose-candidate.P058L048"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For finite E,F, #(E times F)=#E*#F, including empty factors."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "For finite E,F, #(E times F)=#E*#F, including empty factors.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.ncard_prod",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P061L038O02",
@@ -13865,10 +13992,12 @@
         "S08.definition.P038L020",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For finite E,F the set E^F of functions from F to E is finite, including empty domains and codomains."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "For finite E,F the set E^F of functions from F to E is finite, including empty domains and codomains.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.theorem.P061L039O02",
@@ -13890,10 +14019,13 @@
         "S13.theorem.P061L038O02",
         "S13.prose-candidate.P059L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For finite E,F, #(E^F)=(#E)^(#F); the exponent is the domain's cardinality and 0^0=1."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "For finite E,F, #(E^F)=(#E)^(#F); the exponent is the domain's cardinality and 0^0=1.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Nat.card_fun",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.exercise.P061L046",
@@ -13915,10 +14047,12 @@
         "S13.prose-candidate.P061L025",
         "S13.prose-candidate.P059L013"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "For finite E its power set is finite with cardinality 2^(#E); explicit reprise of the section 5 exercise."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "For finite E its power set is finite with cardinality 2^(#E); explicit reprise of the section 5 exercise.",
+      "proof_method": "proved_here",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S13.exercise.P061L046O02",
@@ -13941,10 +14075,13 @@
         "S13.theorem.P059L039",
         "S12.theorem.P054L024"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
-      "summary": "Every nonempty finite subset E of Omega contains k with m<=k for every m in E."
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "summary": "Every nonempty finite subset E of Omega contains k with m<=k for every m in E.",
+      "proof_method": "mathlib",
+      "mathlib_reference": "Set.exists_max_image",
+      "representation_note": "Uses Mathlib natural numbers, typed sets, and equivalences; natural membership is connected to ZFSet numerals by NaturalMembershipBridge."
     },
     {
       "id": "S14.definition.P062L014",
@@ -22585,6 +22722,87 @@
       "readable_alias": null,
       "purpose": "Mathlib transitive sets agree with transitivity of membership through the set.",
       "lean_file": "Halmos/NaiveSetTheory/Section12/Peano.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.AdditionRecursionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section13.AdditionRecursionBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib natural addition satisfies the source recursion.",
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.MultiplicationRecursionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section13.MultiplicationRecursionBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib natural multiplication satisfies the source recursion.",
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PowerRecursionBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section13.PowerRecursionBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib natural powers satisfy the source recursion, including zero to the zero power.",
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.NaturalMembershipBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section13.NaturalMembershipBridge",
+      "readable_alias": null,
+      "purpose": "Natural strict order agrees with membership of its ZFSet numeral representatives.",
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ComparableNaturalsBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section13.ComparableNaturalsBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib comparability agrees with the three source membership alternatives.",
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.NaturalLessEqualBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section13.NaturalLessEqualBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib non-strict natural order agrees with strict order or equality.",
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Arithmetic.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.EquinumerousBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section13.EquinumerousBridge",
+      "readable_alias": null,
+      "purpose": "An equivalence of subtypes exists exactly when a bijective function exists.",
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FiniteSetBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section13.FiniteSetBridge",
+      "readable_alias": null,
+      "purpose": "Mathlib finite sets are precisely sets equivalent to a finite natural segment.",
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.FiniteCardinalityBridge",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section13.FiniteCardinalityBridge",
+      "readable_alias": null,
+      "purpose": "The ncard of a finite set gives its equivalent finite natural segment.",
+      "lean_file": "Halmos/NaiveSetTheory/Section13/Finite.lean",
       "status": "verified",
       "dependencies": []
     }
