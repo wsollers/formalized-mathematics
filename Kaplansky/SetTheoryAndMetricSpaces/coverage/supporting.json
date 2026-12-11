@@ -975,5 +975,68 @@
     "status": "verified",
     "purpose": "Kernel verification that exactly representatives 0 (M3) and 1 (N5) fail distributivity.",
     "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.infiniteSubset",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteSubset",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/InfiniteRamsey.lean",
+    "status": "verified",
+    "purpose": "Infinitude means that no finite list covers the subset; no countability assumption is imposed.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.infiniteSubsetWitness",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteSubsetWitness",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/InfiniteRamsey.lean",
+    "status": "verified",
+    "purpose": "An infinite subset contains a point outside any specified finite list.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.infiniteRelationSide",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteRelationSide",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/InfiniteRamsey.lean",
+    "status": "verified",
+    "purpose": "After removing a pivot, one of the two relation classes remains infinite.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.boolColorUnbounded",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.boolColorUnbounded",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/InfiniteRamsey.lean",
+    "status": "verified",
+    "purpose": "A Boolean coloring of natural numbers has an unbounded color class.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.increasingSelection",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.increasingSelection",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/InfiniteRamsey.lean",
+    "status": "verified",
+    "purpose": "Choose a strictly increasing sequence from an unbounded subset of natural numbers.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.infiniteHomogeneousSequence",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteHomogeneousSequence",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/InfiniteRamsey.lean",
+    "status": "verified",
+    "purpose": "Nested infinite subsets and an increasing color subsequence construct an injective homogeneous sequence.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.injectiveSequenceRangeInfinite",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.injectiveSequenceRangeInfinite",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/InfiniteRamsey.lean",
+    "status": "verified",
+    "purpose": "An injective natural-number sequence has an infinite range, proved by finite list counting.",
+    "dependencies": []
   }
 ]

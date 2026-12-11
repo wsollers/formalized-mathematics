@@ -8,7 +8,7 @@ following the user-authorized incremental workflow.
 
 All **70 source entries** are inventoried, including 16 exercises, defining
 order properties, examples, representation claims and explicit domain corrections.
-**58 are verified; 12 remain inventoried but unproved.**
+**59 are verified; 11 remain inventoried but unproved.**
 
 Verified work includes:
 
@@ -36,6 +36,9 @@ Verified work includes:
   and N5 fail distributivity; [diagrams](Section1_3/FiveLattices.svg) show all five.
 - Exercise **2**: member extrema for every nonempty subset force a finite
   chain, including the empty carrier. The proof produces an exhaustive list.
+- Exercise **14**: every infinite partial order contains an infinite chain
+  or antichain. An injective homogeneous sequence is constructed using nested
+  infinite subsets and classical choice, with no countability hypothesis.
 - Exercise **15**: finite height n gives a disjoint cover by n antichains,
   and every finite antichain cover needs at least n classes. Infinite carriers
   of finite height and the empty height-zero carrier are included.
@@ -53,13 +56,14 @@ order type of every finite chain; `32adc5c` classifies two-element
 orders. `a03fce0` proves the five three-element order types. `869af57` settles the
 positive-integer Exercises 3 and 4. `f66259c` proves Exercise 2.
 `60e5bcd` proves the antichain decomposition and minimality in Exercise 15.
-`4380701` classifies four-element orders in Exercise 7. The current increment
-classifies the five-element lattices and their distributivity in Exercise 8.
+`4380701` classifies four-element orders in Exercise 7; `23cfa21` classifies
+five-element lattices and their distributivity in Exercise 8. The current
+increment proves the infinite chain-or-antichain theorem, Exercise 14.
 
 ## Overall coverage
 
-- **117 verified source entries, 108 helpers; 342 constants checked with aliases.**
-- Manifest: 669 entries, of which 117 are verified, 37 inventoried and 515 located.
+- **118 verified source entries, 115 helpers; 351 constants checked with aliases.**
+- Manifest: 669 entries, of which 118 are verified, 36 inventoried and 515 located.
 - Thirteen pages (PDF 15-27) completely audited; PDF 28 through line 36 audited.
 - Numbered book theorem coverage remains **0/79**. The opening material uses
   unnumbered claims, local equation labels and exercises.
@@ -67,7 +71,7 @@ classifies the five-element lattices and their distributivity in Exercise 8.
 
 ## Remaining work
 
-Section 1.3 still needs Exercises 14 and 16; real, extended-real
+Section 1.3 still needs Exercise 16; real, extended-real
 and rational examples; Boolean
 representation theorems and the infinite finite-width extension. These entries
 are tracked explicitly and are not counted as verified.
@@ -80,7 +84,7 @@ issues; statement resolution does not count as a proof.
 ## Validation
 
 - Kaplansky target build and declaration/alias/transitive-axiom audit passed
-  for all 225 source and supporting declarations (342 constants with aliases).
+  for all 233 source and supporting declarations (351 constants with aliases).
 - All nine Kaplansky and 13 shared/Landau checker regression tests passed.
 - Four-element order and five-element lattice tables and SVGs regenerate
   byte-for-byte; diagrams
@@ -88,7 +92,7 @@ issues; statement resolution does not count as a proof.
 - Source dependency graph has no cycles.
 - No proof placeholders or custom axioms. Only standard propext, Quot.sound
   and Classical.choice occur, as explained in REPRESENTATION.md.
-- Full-book acceptance must fail: 552 source entries are not verified, the
+- Full-book acceptance must fail: 551 source entries are not verified, the
   whole-book page audit is unfinished, and prose candidates remain unclassified.
 - Concurrent edits to other books are excluded from these commits and from
   the Kaplansky audit; no whole-repository verification is claimed.

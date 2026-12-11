@@ -1,1 +1,1 @@
-import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiveLatticeTables
+import Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteRamsey

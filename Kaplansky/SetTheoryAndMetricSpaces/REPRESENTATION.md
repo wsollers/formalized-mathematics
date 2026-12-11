@@ -184,3 +184,20 @@ from the repository root to regenerate operation tables and SVG, preserving
 the hand-written source theorem. Byte-for-byte regeneration and visual
 inspection were completed. Generated tables are untrusted inputs to the Lean
 proofs; no custom or native-evaluation axioms are used.
+
+## Infinite chain or antichain
+
+Exercise 14 defines an infinite subset by the absence of a finite covering
+list, matching the earlier finite-carrier convention. It does not assume
+that the carrier is countable or that an enumeration is already available.
+A pivot and an infinite relation class are chosen recursively inside nested
+infinite subsets. Each later pivot avoids every earlier pivot, so the
+resulting sequence is injective. One Boolean relation class occurs at
+unboundedly many indices; choosing a strictly increasing subsequence produces
+a homogeneous sequence. These choices use standard Classical.choice.
+
+The relation used for the source theorem is comparability. Its homogeneous
+sequence has either pairwise comparable or pairwise incomparable distinct
+values. The range is proved infinite using the finite-list counting lemma,
+and then shown to be a subchain or antichain in the original order. The
+Ramsey argument is proved in Lean rather than imported as an assumption.
