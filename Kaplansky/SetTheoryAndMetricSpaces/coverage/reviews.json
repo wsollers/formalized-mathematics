@@ -10644,25 +10644,25 @@
   },
   "A1.example.P134L015O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Example 10: for every prime p the function zero at zero and 2^(-v_p(a)) otherwise is a norm on the additive integers. Retain base 2, not p.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.primeAdicIntegerNorm",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.PrimeAdicIntegerNorm",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/PrimeAdicNorm.lean",
     "mathlib_reference": null,
     "proof_origin": "local"
   },
   "A1.prose-candidate.P134L026": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Example 10 has the stronger maximum triangle inequality and an ultrametric distance. Different nonzero valuations give equality with the smaller valuation after addition.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.primeAdicUltrametric",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.PrimeAdicUltrametric",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/PrimeAdicNorm.lean",
     "mathlib_reference": null,
     "proof_origin": "local"
   },
@@ -10716,13 +10716,13 @@
   },
   "A1.example.P134L041O01": {
     "kind": "example",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Identifying antipodal points of the arc-metric circle gives the circle of period pi: the projection is surjective, identifies exactly equal or antipodal classes, and the quotient distance is the minimum over the two representatives.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.antipodalCircleQuotient",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.AntipodalCircleQuotient",
-    "lean_file": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/Antipodal.lean",
     "mathlib_reference": null,
     "proof_origin": "local"
   }

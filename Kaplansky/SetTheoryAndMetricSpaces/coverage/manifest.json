@@ -10938,9 +10938,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.primeAdicUltrametric",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix1.PrimeAdicUltrametric",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/PrimeAdicNorm.lean",
       "summary": "Example 10 has the stronger maximum triangle inequality and an ultrametric distance. Different nonzero valuations give equality with the smaller valuation after addition.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -19022,8 +19022,8 @@
         "printed_page": "120",
         "line_start": 15
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/PrimeAdicNorm.lean",
       "source_review": "image-reviewed",
       "summary": "Example 10: for every prime p the function zero at zero and 2^(-v_p(a)) otherwise is a norm on the additive integers. Retain base 2, not p.",
       "dependencies": [],
@@ -19088,8 +19088,8 @@
         "printed_page": "120",
         "line_start": 41
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix1/Antipodal.lean",
       "source_review": "image-reviewed",
       "summary": "Identifying antipodal points of the arc-metric circle gives the circle of period pi: the projection is surjective, identifies exactly equal or antipodal classes, and the quotient distance is the minimum over the two representatives.",
       "dependencies": [],

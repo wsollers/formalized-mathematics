@@ -107,3 +107,5 @@ import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.LpExamples
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.BoundedFunctions
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.IntegralNorms
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.CircleMetric
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.PrimeAdicNorm
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix1.Antipodal

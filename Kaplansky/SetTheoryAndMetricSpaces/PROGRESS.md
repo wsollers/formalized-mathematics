@@ -62,15 +62,15 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 6.1 | 17 | 17 | 6 | 11 | 0 |
 | 6.2 | 16 | 16 | 4 | 12 | 0 |
 | 6.3 | 25 | 25 | 6 | 19 | 0 |
-| A1 | 27 | 24 | 6 | 18 | 3 |
+| A1 | 27 | 27 | 6 | 21 | 0 |
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
 Numbered theorems verified: **79/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 807 source
-declarations, one supporting theorem, and their 808 direct aliases pass the
-transitive axiom audit (1616 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 810 source
+declarations, one supporting theorem, and their 811 direct aliases pass the
+transitive axiom audit (1622 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -183,3 +183,5 @@ Section 6.3 examples were committed as `07c3e6f`. All 25 items are now verified,
 Chapter 6 was completed in `765011a`. Appendix 1 is fully audited (27 items); 21 normed-group, finite-dimensional, sequence-space and bounded-function items are verified. The sequence Hilbert space is proved complete, separable and infinite-dimensional, and the infinite inner product includes absolute summability. The audit preserves the base-2 prime-adic normalization and the shortest-arc circle metric. Six Appendix 1 examples and the earlier completion discussion remain in progress. The build and checker verified 804 source items plus one supporting theorem (1610 declarations and aliases).
 
 Appendix 1 normed-group and sequence-space results were committed as `b3f7e28`. Three further examples are verified: the integral absolute-value and square-integral norms on continuous functions, preserving pointwise addition, and the exact shortest-arc distance formula. Positivity of Lebesgue measure on nonempty relatively open subsets of the unit interval establishes injectivity into Lp. The build and checker verified 807 source items plus one supporting theorem (1616 declarations and aliases). The prime-adic examples, antipodal quotient, and completion discussion remain in progress.
+
+Appendix 1 integral norms and arc distance were committed as `e4b566b`. All 27 Appendix 1 items are now verified. The integer prime-adic norm retains base 2, its metric is ultrametric, and unequal valuations give the smaller valuation after addition. The antipodal projection is surjective, identifies exactly equal or antipodal points, and its distance is the minimum of the two representative distances. The earlier Section 5.1 completion discussion is still being formalized. The build and checker verified 810 source items plus one supporting theorem (1622 declarations and aliases).
