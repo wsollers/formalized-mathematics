@@ -635,5 +635,457 @@
       "S08.prose-candidate.P041L019",
       "S08.prose-candidate.P041L021"
     ]
+  },
+  "42": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "21d954d3204f54a9fd04fb93190c00c189557295af37daffb6a68dda7a571013",
+    "scope_note": "Family/index/term terminology, families of subsets, union and membership, the two-index specialization, and realization of a collection as the range of its identity family are recorded.",
+    "item_ids": [
+      "S09.prose-candidate.P042L026",
+      "S09.definition.P042L005",
+      "S09.definition.P042L015",
+      "S09.definition.P042L017",
+      "S09.theorem.P042L027",
+      "S09.theorem.P042L029"
+    ],
+    "excluded_ids": [
+      "S09.prose-candidate.P042L006",
+      "S09.prose-candidate.P042L007",
+      "S09.prose-candidate.P042L008",
+      "S09.prose-candidate.P042L018"
+    ]
+  },
+  "43": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "d578f80ae162ab6ee5fbe46db05242c5b3b8c3f11b441ed05f43e7f78c23a682",
+    "scope_note": "Generalized associativity and reindexing, empty union, nonempty family/intersection, intersection laws and both distributive exercises are recorded. The second exercise equation was recovered from its image; unrestricted intersection domains are explicit.",
+    "item_ids": [
+      "S09.prose-candidate.P043L026",
+      "S09.exercise.P043L043",
+      "S09.theorem.P043L011",
+      "S09.exercise.P043L015",
+      "S09.theorem.P043L017",
+      "S09.definition.P043L019",
+      "S09.definition.P043L025",
+      "S09.theorem.P043L030",
+      "S09.theorem.P043L030O02",
+      "S09.theorem.P043L036",
+      "S09.theorem.P043L038",
+      "S09.exercise.P043L044"
+    ],
+    "excluded_ids": [
+      "S09.prose-candidate.P043L012",
+      "S09.prose-candidate.P043L016",
+      "S09.prose-candidate.P043L020"
+    ]
+  },
+  "44": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "3f694f0437cf9b1d523cd9947f73a9e90387f4d2850f231e0c9958596a57dca4",
+    "scope_note": "Double-index notation, two-index family/pair correspondence, arbitrary products, constant/two/singleton identifications, finite tuples and partial/coordinate projections are recorded. Onto terminology has an explicit extension-condition correction without assuming choice.",
+    "item_ids": [
+      "S09.prose-candidate.P044L031",
+      "S09.prose-candidate.P044L040",
+      "S09.prose-candidate.P044L041",
+      "S09.notation.P044L007",
+      "S09.theorem.P044L012",
+      "S09.definition.P044L019",
+      "S09.theorem.P044L027",
+      "S09.theorem.P044L028",
+      "S09.theorem.P044L030",
+      "S09.definition.P044L033"
+    ],
+    "excluded_ids": [
+      "S09.prose-candidate.P044L011",
+      "S09.prose-candidate.P044L015",
+      "S09.prose-candidate.P044L020",
+      "S09.prose-candidate.P044L021",
+      "S09.prose-candidate.P044L029",
+      "S09.prose-candidate.P044L036",
+      "S09.prose-candidate.P044L039",
+      "S09.prose-candidate.P044L043"
+    ]
+  },
+  "45": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "4ad0957cbf0ad7a9936d6f65370395e92b84c98ad9c148eea0e2bcd5dbca10b7",
+    "scope_note": "Several-variable terminology, both product-of-union/intersection exercises, lower/upper bounds and complete extremal characterizations are recorded. Both clauses of each universal property and nonempty-index qualifications are retained.",
+    "item_ids": [
+      "S09.prose-candidate.P045L007",
+      "S09.exercise.P045L009",
+      "S09.prose-candidate.P045L014",
+      "S09.exercise.P045L010",
+      "S09.exercise.P045L013",
+      "S09.exercise.P045L013O02",
+      "S09.exercise.P045L016"
+    ],
+    "excluded_ids": [
+      "S09.prose-candidate.P045L011"
+    ]
+  },
+  "46": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "5bed84a9d3d87de2c630f25b379a887a6c8c84b2941e0a144bd5bd303e826349",
+    "scope_note": "Direct-image operator and union law, failure examples for intersections/complements, inverse image and its power-set operator, onto and injective characterizations, and inverse on the range are recorded. The defining preimage equation is missing from text but checked in the image.",
+    "item_ids": [
+      "S10.prose-candidate.P046L027",
+      "S10.definition.P046L004",
+      "S10.theorem.P046L008",
+      "S10.exercise.P046L009",
+      "S10.exercise.P046L009O02",
+      "S10.definition.P046L014",
+      "S10.definition.P046L015",
+      "S10.theorem.P046L019",
+      "S10.theorem.P046L022",
+      "S10.definition.P046L024"
+    ],
+    "excluded_ids": [
+      "S10.prose-candidate.P046L005",
+      "S10.prose-candidate.P046L018"
+    ]
+  },
+  "47": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "007ff41191a9395424fffda58e24c485a733a093f83514699f5d124b72472cad",
+    "scope_note": "All four image/preimage inclusion/equality statements and inverse-image preservation of unions, intersections and complements are separate records. Proof prose is linked to those records; bounded and unrestricted intersection versions are distinguished.",
+    "item_ids": [
+      "S10.theorem.P047L013",
+      "S10.theorem.P047L017",
+      "S10.theorem.P047L022",
+      "S10.theorem.P047L025",
+      "S10.theorem.P047L032",
+      "S10.theorem.P047L034",
+      "S10.theorem.P047L039"
+    ],
+    "excluded_ids": [
+      "S10.prose-candidate.P047L015",
+      "S10.prose-candidate.P047L021",
+      "S10.prose-candidate.P047L024",
+      "S10.prose-candidate.P047L029"
+    ]
+  },
+  "48": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "2f1bf94bae8a446991d16744768003fe2e29930b8bd811dab2df08905cf5b27a",
+    "scope_note": "Composition, directional compatibility, noncommutativity, associativity, contravariant preimages, converse relations and their domain/range behavior, and relation composition are recorded. Converse graphs, inverse functions and preimage operators remain distinct.",
+    "item_ids": [
+      "S10.prose-candidate.P048L019",
+      "S10.prose-candidate.P048L035",
+      "S10.definition.P048L008",
+      "S10.theorem.P048L016",
+      "S10.theorem.P048L022",
+      "S10.theorem.P048L025",
+      "S10.definition.P048L033",
+      "S10.theorem.P048L037",
+      "S10.theorem.P048L038",
+      "S10.definition.P048L040"
+    ],
+    "excluded_ids": [
+      "S10.prose-candidate.P048L011",
+      "S10.prose-candidate.P048L012",
+      "S10.prose-candidate.P048L017",
+      "S10.prose-candidate.P048L041"
+    ]
+  },
+  "49": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "4bdc79ab5c2c99fadeff9788c4bb10eb41366af92074de2494308458f7ff3df6",
+    "scope_note": "Kinship query retained as symbolic relation expressions, agreement of relation/function composition, relation algebra laws and the diagonal-products query, algebraic equivalence-property characterizations and all four labelled exercises recorded. Reordered EXERCISE text locator is documented.",
+    "item_ids": [
+      "S10.prose-candidate.P049L022",
+      "S10.prose-candidate.P049L024",
+      "S10.prose-candidate.P049L025",
+      "S10.exercise.P049L034",
+      "S10.exercise.P049L013",
+      "S10.theorem.P049L014",
+      "S10.theorem.P049L019",
+      "S10.theorem.P049L019O02",
+      "S10.theorem.P049L019O03",
+      "S10.theorem.P049L025O02",
+      "S10.theorem.P049L025O03",
+      "S10.exercise.P049L029",
+      "S10.exercise.P049L031",
+      "S10.exercise.P049L032"
+    ],
+    "excluded_ids": [
+      "S10.prose-candidate.P049L008",
+      "S10.prose-candidate.P049L011",
+      "S10.prose-candidate.P049L012",
+      "S10.prose-candidate.P049L015",
+      "S10.prose-candidate.P049L017"
+    ]
+  },
+  "50": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "a4c7a880b3e7ff3db24b2e7ba83546ae8be6ada6311606d5455f1e6bc7bedb76",
+    "scope_note": "Distinct pairs in a fixed set and impossibility of the collection of all distinct pairs. Rejected twoness definitions and meter analogy are motivational.",
+    "item_ids": [
+      "S11.definition.P050L005",
+      "S11.theorem.P050L022"
+    ],
+    "excluded_ids": [
+      "S11.prose-candidate.P050L004",
+      "S11.prose-candidate.P050L007",
+      "S11.prose-candidate.P050L008",
+      "S11.prose-candidate.P050L012",
+      "S11.prose-candidate.P050L014",
+      "S11.prose-candidate.P050L023",
+      "S11.prose-candidate.P050L027"
+    ]
+  },
+  "51": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "df51d0a57298fee991bbc68526fa17287151ad1d17a78f1ff2c6caf6ae3c7aea",
+    "scope_note": "Meter analogy and numeral motivation lead to the arbitrary-set successor definition.",
+    "item_ids": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "excluded_ids": [
+      "S11.prose-candidate.P051L009",
+      "S11.prose-candidate.P051L010",
+      "S11.prose-candidate.P051L013",
+      "S11.prose-candidate.P051L014",
+      "S11.prose-candidate.P051L015",
+      "S11.prose-candidate.P051L016",
+      "S11.prose-candidate.P051L018",
+      "S11.prose-candidate.P051L020",
+      "S11.prose-candidate.P051L026",
+      "S11.prose-candidate.P051L027",
+      "S11.prose-candidate.P051L034",
+      "S11.prose-candidate.P051L035",
+      "S11.prose-candidate.P051L038"
+    ]
+  },
+  "52": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "2305d5eabb441b15b8b4e9990f2a3f0fbf6117692bdbeccd93ca799184bcad69",
+    "scope_note": "Successor notation, finite numerals, infinity, successor sets, bounded construction and witness independence of Omega, natural numbers.",
+    "item_ids": [
+      "S11.prose-candidate.P052L021",
+      "S11.axiom.P052L026",
+      "S11.prose-candidate.P052L034",
+      "S11.prose-candidate.P052L041",
+      "S11.notation.P052L010",
+      "S11.theorem.P052L018",
+      "S11.theorem.P052L019",
+      "S11.definition.P052L020",
+      "S11.definition.P052L032",
+      "S11.definition.P052L034O02",
+      "S11.theorem.P052L035",
+      "S11.theorem.P052L039"
+    ],
+    "excluded_ids": [
+      "S11.prose-candidate.P052L011",
+      "S11.prose-candidate.P052L022",
+      "S11.prose-candidate.P052L030",
+      "S11.prose-candidate.P052L031",
+      "S11.prose-candidate.P052L037",
+      "S11.prose-candidate.P052L042"
+    ]
+  },
+  "53": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "dd23a90c4c167268b00791667e3e6574b6e0f226a930d9037422c4d570f72ce0",
+    "scope_note": "Successor membership/inclusion, finite and infinite sequences, displayed union/intersection/product notation checked visually; finite sequence means finite index domain.",
+    "item_ids": [
+      "S11.theorem.P053L013",
+      "S11.theorem.P053L014",
+      "S11.definition.P053L015",
+      "S11.notation.P053L017"
+    ],
+    "excluded_ids": [
+      "S11.prose-candidate.P053L009",
+      "S11.prose-candidate.P053L010",
+      "S11.prose-candidate.P053L012",
+      "S11.prose-candidate.P053L016"
+    ]
+  },
+  "54": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "fa99a902d904f7f46f5a0ffab195f9da758d52ef4e1e27ff7f189785c0370d7f",
+    "scope_note": "All five Roman-labelled Peano properties registered as derived theorems, not extra axioms. Formula extraction checked visually.",
+    "item_ids": [
+      "S12.theorem.P054L011",
+      "S12.theorem.P054L018",
+      "S12.theorem.P054L024",
+      "S12.theorem.P054L032",
+      "S12.theorem.P054L037"
+    ],
+    "excluded_ids": [
+      "S12.prose-candidate.P054L009"
+    ]
+  },
+  "55": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "0b736f64f3cc93ce978b25ace6c0f06a7e0347c246dad0c4dc22949da671c2b9",
+    "scope_note": "Two auxiliary propositions, transitive sets, and no natural self-membership. Induction proofs do not rely on Foundation.",
+    "item_ids": [
+      "S12.prose-candidate.P055L011",
+      "S12.prose-candidate.P055L014",
+      "S12.theorem.P055L012",
+      "S12.theorem.P055L023"
+    ],
+    "excluded_ids": [
+      "S12.prose-candidate.P055L008",
+      "S12.prose-candidate.P055L013",
+      "S12.prose-candidate.P055L020",
+      "S12.prose-candidate.P055L022",
+      "S12.prose-candidate.P055L025",
+      "S12.prose-candidate.P055L026",
+      "S12.prose-candidate.P055L029",
+      "S12.prose-candidate.P055L033",
+      "S12.prose-candidate.P055L035",
+      "S12.prose-candidate.P055L036",
+      "S12.prose-candidate.P055L038"
+    ]
+  },
+  "56": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "6689647f11e76d13c74bfa0670a09f3c91216a6f4883e1c7fb08d85dff484399",
+    "scope_note": "Recursion uniqueness, existence, closed-relation construction, explicit totality and single-valuedness obligations. Other number systems explicitly outside source scope.",
+    "item_ids": [
+      "S12.prose-candidate.P056L021",
+      "S12.theorem.P056L024",
+      "S12.prose-candidate.P056L032",
+      "S12.prose-candidate.P056L033",
+      "S12.definition.P056L028",
+      "S12.theorem.P056L030"
+    ],
+    "excluded_ids": [
+      "S12.prose-candidate.P056L008",
+      "S12.prose-candidate.P056L012",
+      "S12.prose-candidate.P056L014",
+      "S12.prose-candidate.P056L018",
+      "S12.prose-candidate.P056L019",
+      "S12.prose-candidate.P056L025",
+      "S12.prose-candidate.P056L031",
+      "S12.prose-candidate.P056L036"
+    ]
+  },
+  "57": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "80f8d607db09c624792d45bd6ed10001d35fb522989b45296803852f4f0af935",
+    "scope_note": "Completion of recursion proof and all four exercise assertions; displaced exercise heading mapped to first assertion without inventing subpart labels.",
+    "item_ids": [
+      "S12.prose-candidate.P057L021",
+      "S12.prose-candidate.P057L024",
+      "S12.prose-candidate.P057L025",
+      "S12.exercise.P057L028",
+      "S12.exercise.P057L024O02"
+    ],
+    "excluded_ids": [
+      "S12.prose-candidate.P057L009",
+      "S12.prose-candidate.P057L010",
+      "S12.prose-candidate.P057L023",
+      "S12.prose-candidate.P057L026"
+    ]
+  },
+  "58": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "8c0355e0b91794a2e026f8138ccdae5fe5889cece7c947c16c5193158f5710ae",
+    "scope_note": "Addition and multiplication definitions, associativity/commutativity and auxiliary identities; detached plus signs restored from the image.",
+    "item_ids": [
+      "S13.prose-candidate.P058L008",
+      "S13.prose-candidate.P058L039",
+      "S13.prose-candidate.P058L048",
+      "S13.theorem.P058L011",
+      "S13.theorem.P058L040",
+      "S13.theorem.P058L036",
+      "S13.theorem.P058L049",
+      "S13.theorem.P058L049O02"
+    ],
+    "excluded_ids": [
+      "S13.prose-candidate.P058L005",
+      "S13.prose-candidate.P058L006",
+      "S13.prose-candidate.P058L012",
+      "S13.prose-candidate.P058L021",
+      "S13.prose-candidate.P058L031",
+      "S13.prose-candidate.P058L033",
+      "S13.prose-candidate.P058L043",
+      "S13.prose-candidate.P058L045"
+    ]
+  },
+  "59": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "60e91872dabd127fb8cbf9eddfbc2a61d140c42ef2f50d6aa81628cedfe83d21",
+    "scope_note": "Distributivity, recursive power, open-ended power-law exercise, comparability and trichotomy. Unenumerated exercise scope remains open.",
+    "item_ids": [
+      "S13.prose-candidate.P059L013",
+      "S13.prose-candidate.P059L018",
+      "S13.theorem.P059L007",
+      "S13.exercise.P059L014",
+      "S13.theorem.P059L019",
+      "S13.theorem.P059L039"
+    ],
+    "excluded_ids": [
+      "S13.prose-candidate.P059L028",
+      "S13.prose-candidate.P059L037"
+    ]
+  },
+  "60": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "58de993714d9b98156bef9dac9d1b73710d9faac88d0b4e14037c8eb95af6e6e",
+    "scope_note": "Natural order and its properties, three exercise assertions, equinumerosity, smaller representatives, Omega proper-subset bijection, finite-ordinal prohibition.",
+    "item_ids": [
+      "S13.prose-candidate.P060L013",
+      "S13.exercise.P060L020",
+      "S13.prose-candidate.P060L022",
+      "S13.prose-candidate.P060L025",
+      "S13.prose-candidate.P060L036",
+      "S13.theorem.P060L009",
+      "S13.definition.P060L012",
+      "S13.theorem.P060L014",
+      "S13.theorem.P060L015",
+      "S13.theorem.P060L015O02",
+      "S13.theorem.P060L015O03",
+      "S13.theorem.P060L015O04",
+      "S13.theorem.P060L016",
+      "S13.exercise.P060L022O02",
+      "S13.theorem.P060L027",
+      "S13.theorem.P060L028",
+      "S13.theorem.P060L040"
+    ],
+    "excluded_ids": [
+      "S13.prose-candidate.P060L021",
+      "S13.prose-candidate.P060L023",
+      "S13.prose-candidate.P060L026",
+      "S13.prose-candidate.P060L032",
+      "S13.prose-candidate.P060L034"
+    ]
+  },
+  "61": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "f5a07e7f72abedff29809d0e92c13d66d90fc603ab498d97e116f2072d66be41",
+    "scope_note": "Finite/infinite definitions, both infinity exercises, unique finite cardinality, closure/cardinality laws, and all three final exercise assertions. Empty function-set cases retained.",
+    "item_ids": [
+      "S13.prose-candidate.P061L010",
+      "S13.exercise.P061L011",
+      "S13.exercise.P061L021",
+      "S13.prose-candidate.P061L024",
+      "S13.prose-candidate.P061L025",
+      "S13.prose-candidate.P061L038",
+      "S13.exercise.P061L049",
+      "S13.definition.P061L010O02",
+      "S13.theorem.P061L015",
+      "S13.theorem.P061L019",
+      "S13.theorem.P061L027",
+      "S13.theorem.P061L030",
+      "S13.theorem.P061L037",
+      "S13.theorem.P061L035",
+      "S13.theorem.P061L035O02",
+      "S13.theorem.P061L039",
+      "S13.theorem.P061L038O02",
+      "S13.theorem.P061L039O02",
+      "S13.exercise.P061L046",
+      "S13.exercise.P061L046O02"
+    ],
+    "excluded_ids": [
+      "S13.prose-candidate.P061L009",
+      "S13.prose-candidate.P061L013",
+      "S13.prose-candidate.P061L017",
+      "S13.prose-candidate.P061L026",
+      "S13.prose-candidate.P061L033",
+      "S13.prose-candidate.P061L047"
+    ]
   }
 }

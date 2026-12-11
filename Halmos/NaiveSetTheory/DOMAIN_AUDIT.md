@@ -1,4 +1,4 @@
-# Domain audit: sections 6-8
+# Domain audit: sections 6-13
 
 These are reviewed statement specifications and counterexamples, not completed
 Lean proofs. Authoritative source: SRC-000486; all pages below were checked
@@ -68,3 +68,56 @@ before order is defined. The exercise is retained, with its formal scope and
 later source dependencies still open. A family of principal inclusive initial
 segments must not be replaced by an arbitrary inclusion chain. The finite
 four-point example and ordered-pair construction have independent records.
+
+## Partial products (printed 36, PDF 44, line 40)
+
+For J included in I, restriction from the I-product to the J-product is onto
+exactly when the J-product is empty or the product over I minus J is nonempty.
+A complementary tuple extends every J-tuple by gluing. Conversely, if the
+J-product is nonempty and restriction is onto, an extension supplies a
+complementary tuple. No choice over a family of witnesses is required.
+
+Take I a singleton with an empty factor and J empty. The full product is empty,
+whereas the J-product contains the empty function, so restriction is not onto.
+A fixed full tuple suffices for surjectivity; merely nonempty factors do not
+justify it before the choice axiom.
+
+## Family intersections and extremal properties (printed 35-39, PDF 43-47)
+
+Unrestricted family intersection requires a nonempty index set. Nested
+intersection identities retain nonempty outer and inner families; mixed
+intersection identities retain nonempty indices for both families. Bounded
+preimage/intersection identities can include empty families when their ambient
+domain and codomain are explicit.
+
+The union's least-upper-bound characterization includes both being an upper
+bound and inclusion in every upper bound. Minimality alone does not characterize
+the union. The intersection characterization has the dual two requirements.
+
+## Natural numbers and recursion (printed 44-49, PDF 52-57)
+
+Omega is constructed by intersecting the successor subsets of one infinity
+witness, not a purported set of all successor sets. Minimality proves independence
+of the witness. Peano properties I-V are derived from this construction. Natural
+transitivity and lack of self-membership are proved by induction; they do not
+license unrestricted Foundation or a claim that arbitrary sets lack cycles.
+
+The recursion proof's least closed relation needs a value at every natural
+number as well as at most one value there. Totality follows by induction from
+the initial pair and closure. The inventory records it separately from the
+source's deletion argument for single-valuedness. Existence and uniqueness of
+the recursively defined function remain distinct proof obligations.
+
+## Finite cardinality (printed 50-53, PDF 58-61)
+
+Finite means bijective with some natural number. Cardinality here is defined
+only for finite sets, with uniqueness of the natural representative proved
+first. This suffices for the earlier power-set exercises; transfinite cardinal
+arithmetic is not a prerequisite.
+
+For finite E and F, E^F is the set of functions from F to E, and its cardinality
+is (#E)^(#F). The recursive power convention gives m^0=1, including 0^0=1.
+This agrees with the unique empty function. A nonempty domain has no function
+into empty. Strict multiplication monotonicity retains its nonzero factor
+hypothesis. The source's unenumerated power-law exercise remains an open scope
+item rather than a fabricated numbered list.

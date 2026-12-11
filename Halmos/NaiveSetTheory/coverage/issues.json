@@ -84,14 +84,15 @@
   },
   {
     "id": "finite-cardinality-forward-dependencies",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "pdf_page": 28,
       "printed_page": "20",
       "line_start": 14
     },
     "issue": "The finite-power-set exercise uses finiteness, cardinality and exponentiation before their official definitions. Current dependency lists cover opening constructions but not yet the later source definitions.",
-    "next_action": "During sections 11-13 and 24-25 audit, bind the forward dependencies to their exact source IDs; prove the cardinality exercises after those definitions."
+    "next_action": "During sections 11-13 and 24-25 audit, bind the forward dependencies to their exact source IDs; prove the cardinality exercises after those definitions.",
+    "resolution": "Sections 11-13 have now been image-reviewed. Both opening cardinality entries explicitly depend on FiniteSet (PDF 61 line 10), FiniteCardinality (PDF 61 line 25), and NaturalPower (PDF 59 line 13). Finite cardinality suffices for these statements; no transfinite cardinal arithmetic is needed. Proofs remain pending."
   },
   {
     "id": "product-relation-empty-factors",
@@ -147,5 +148,115 @@
     },
     "issue": "The exercise asks for intrinsic characterization of order-prefix families before order is defined, and explicitly calls its current formulation unofficial.",
     "next_action": "During section 14 audit, fix its intended order notion, specify principal inclusive initial segments and their recovery, and bind exact source dependencies. Do not identify these families with arbitrary inclusion chains."
+  },
+  {
+    "id": "partial-product-projection-onto",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 44,
+      "printed_page": "36",
+      "line_start": 40
+    },
+    "issue": "The partial-product projection is called onto without an existence hypothesis on extensions.",
+    "resolution": "For J included in I, the restriction map is onto iff the J-product is empty or the complementary product over I minus J is nonempty. A fixed full tuple also suffices by gluing. Take I a singleton with empty factor and J empty: the full product is empty but the partial product contains the empty function. Do not invoke later choice to assert products of nonempty factors are nonempty."
+  },
+  {
+    "id": "family-intersection-nonempty-indices",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 43,
+      "printed_page": "35",
+      "line_start": 30
+    },
+    "issue": "Generalized intersection identities omit repeated nonemptiness provisos after defining unrestricted intersection only for nonempty families.",
+    "resolution": "Use nonempty outer and inner index sets for nested unrestricted intersections; use nonempty index sets for both families in mixed intersection laws. For preimages, retain the nonempty unrestricted version and distinguish the bounded domain/codomain version valid for empty families."
+  },
+  {
+    "id": "family-distributive-formula-omitted",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 43,
+      "printed_page": "35",
+      "line_start": 44
+    },
+    "issue": "The second displayed equation in the family distributivity exercise is missing from the text extraction.",
+    "resolution": "Image confirms that the union of the two family intersections is the intersection over pairs of the binary unions. Registered separately with a source anchor at the preceding and."
+  },
+  {
+    "id": "inverse-image-formula-omitted",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 46,
+      "printed_page": "38",
+      "line_start": 16
+    },
+    "issue": "The displayed inverse-image definition is absent from the text layer.",
+    "resolution": "Image confirms the subset of X consisting of x with f(x) in B. Preserve separate inverse-image, injective inverse-function, and converse-relation operations."
+  },
+  {
+    "id": "exercise-heading-extraction-order",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 49,
+      "printed_page": "41",
+      "line_start": 34
+    },
+    "issue": "The text extraction places the EXERCISE heading after its four labelled parts.",
+    "resolution": "Image confirms a single exercise with parts (i)-(iv). Retain all original subpart labels; the heading record anchors part (i), with a locator note pointing to lines 27-28."
+  },
+  {
+    "id": "union-minimality-full-characterization",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 45,
+      "printed_page": "37",
+      "line_start": 14
+    },
+    "issue": "The text abbreviates uniqueness as satisfaction of the minimality condition.",
+    "resolution": "The unique least upper bound must itself bound every family member as well as be included in every other upper bound. Mere inclusion in every upper bound also holds for empty and is insufficient. The dual greatest-lower-bound characterization includes both clauses."
+  },
+  {
+    "id": "peano-properties-derived",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 54,
+      "printed_page": "46",
+      "line_start": 13
+    },
+    "issue": "The heading Peano axioms could be mistaken for extra assumptions.",
+    "resolution": "Register I-V as derived theorems about the least successor set. Retain their Roman labels. The no-self-membership and transitivity proofs use induction rather than Foundation."
+  },
+  {
+    "id": "recursion-implicit-totality",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 56,
+      "printed_page": "48",
+      "line_start": 32
+    },
+    "issue": "The proof reduces functionhood to at-most-one values, while totality is implicit.",
+    "resolution": "Register totality as a separate proof obligation: by induction, the least closed relation contains a pair over every natural number. Together with the deletion argument for single-valuedness this yields a function on all of Omega."
+  },
+  {
+    "id": "natural-power-laws-open-scope",
+    "status": "open",
+    "source": {
+      "pdf_page": 59,
+      "printed_page": "51",
+      "line_start": 13
+    },
+    "issue": "The source asks the reader to discover and establish properties of powers without enumerating them.",
+    "next_action": "Retain NaturalPowerLawsQuery as an explicit unimplemented exercise. Specify a finite, reviewable set of standard laws and mark that selection as project-supplied, not original source numbering, before claiming exercise completion."
+  },
+  {
+    "id": "finite-cardinality-empty-function-set",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 61,
+      "printed_page": "53",
+      "line_start": 39
+    },
+    "issue": "The finite function-set cardinality formula must preserve exponent orientation and empty cases.",
+    "resolution": "E^F denotes functions from F to E, so its size is (#E)^(#F). The recursive exponent convention gives 0^0=1, agreeing with the unique empty function; a nonempty domain admits no function into empty."
   }
 ]

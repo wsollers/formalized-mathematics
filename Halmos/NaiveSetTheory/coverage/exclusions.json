@@ -846,5 +846,764 @@
       "S08.notation.P041L017"
     ],
     "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P042L006": {
+    "reason": "Index, index-set, indexed-set and term terminology are included in the registered family definition.",
+    "covered_by": [
+      "S09.definition.P042L005"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P042L007": {
+    "reason": "Index, index-set, indexed-set and term terminology are included in the registered family definition.",
+    "covered_by": [
+      "S09.definition.P042L005"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P042L008": {
+    "reason": "Index, index-set, indexed-set and term terminology are included in the registered family definition.",
+    "covered_by": [
+      "S09.definition.P042L005"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P042L018": {
+    "reason": "Continuation of the family-union definition.",
+    "covered_by": [
+      "S09.definition.P042L017"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P043L012": {
+    "reason": "Continuation of the nested union law and its domain assumptions.",
+    "covered_by": [
+      "S09.theorem.P043L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P043L016": {
+    "reason": "Continuation of the generalized commutativity exercise.",
+    "covered_by": [
+      "S09.exercise.P043L015"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P043L020": {
+    "reason": "Continuation of the intersection definition and notation.",
+    "covered_by": [
+      "S09.definition.P043L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L011": {
+    "reason": "Reminder of the previous binary-product definition.",
+    "covered_by": [
+      "S06.prose-candidate.P032L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L015": {
+    "reason": "The evaluation bijection and discussion of identifying different encodings.",
+    "covered_by": [
+      "S09.theorem.P044L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L020": {
+    "reason": "Continuation and notation of the family-product definition.",
+    "covered_by": [
+      "S09.definition.P044L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L021": {
+    "reason": "Continuation and notation of the family-product definition.",
+    "covered_by": [
+      "S09.definition.P044L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L029": {
+    "reason": "Identifications use evaluation bijections, not literal equality of encodings.",
+    "covered_by": [
+      "S09.theorem.P044L028",
+      "S09.theorem.P044L030"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L036": {
+    "reason": "Construction by restricting the tuple-function to the smaller index set.",
+    "covered_by": [
+      "S09.definition.P044L033"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L039": {
+    "reason": "Construction by restricting the tuple-function to the smaller index set.",
+    "covered_by": [
+      "S09.definition.P044L033"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L043": {
+    "reason": "Coordinate/value terminology for the projection to a singleton factor.",
+    "covered_by": [
+      "S09.prose-candidate.P044L041"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P045L011": {
+    "reason": "Continuation of the nonempty-index provisos in the exercise.",
+    "covered_by": [
+      "S09.exercise.P045L010",
+      "S09.exercise.P045L013",
+      "S09.exercise.P045L013O02"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P046L005": {
+    "reason": "Continuation of the induced function between power sets.",
+    "covered_by": [
+      "S10.definition.P046L004"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P046L018": {
+    "reason": "Naming the inverse image just defined.",
+    "covered_by": [
+      "S10.definition.P046L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P047L015": {
+    "reason": "Proof of the image-preimage inclusion.",
+    "covered_by": [
+      "S10.theorem.P047L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P047L021": {
+    "reason": "Proof continuation for equality when onto.",
+    "covered_by": [
+      "S10.theorem.P047L017"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P047L024": {
+    "reason": "Proof of the preimage-image inclusion.",
+    "covered_by": [
+      "S10.theorem.P047L022"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P047L029": {
+    "reason": "Proof continuation for equality when injective.",
+    "covered_by": [
+      "S10.theorem.P047L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P048L011": {
+    "reason": "Continuation and notation of functional composition.",
+    "covered_by": [
+      "S10.definition.P048L008"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P048L012": {
+    "reason": "Continuation and notation of functional composition.",
+    "covered_by": [
+      "S10.definition.P048L008"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P048L017": {
+    "reason": "Domain/range compatibility is already explicit in the definition and directional example.",
+    "covered_by": [
+      "S10.theorem.P048L016",
+      "S10.definition.P048L008"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P048L041": {
+    "reason": "Continuation of the relative-product definition across the page boundary.",
+    "covered_by": [
+      "S10.definition.P048L040"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P049L008": {
+    "reason": "Continuation of the relative-product definition across the page boundary.",
+    "covered_by": [
+      "S10.definition.P048L040"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P049L011": {
+    "reason": "Human kinship mnemonics motivate the retained symbolic relational exercise; they are not extra axioms about pure sets.",
+    "covered_by": [
+      "S10.exercise.P049L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P049L012": {
+    "reason": "Human kinship mnemonics motivate the retained symbolic relational exercise; they are not extra axioms about pure sets.",
+    "covered_by": [
+      "S10.exercise.P049L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P049L015": {
+    "reason": "Proof of agreement on function graphs.",
+    "covered_by": [
+      "S10.theorem.P049L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P049L017": {
+    "reason": "Relative product is a synonym for relational composition.",
+    "covered_by": [
+      "S10.definition.P048L040"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P050L004": {
+    "reason": "Motivating and rejected definitions of twoness, not additional adopted definitions.",
+    "covered_by": [
+      "S11.definition.P050L005"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P050L007": {
+    "reason": "Motivating and rejected definitions of twoness, not additional adopted definitions.",
+    "covered_by": [
+      "S11.definition.P050L005"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P050L008": {
+    "reason": "Motivating and rejected definitions of twoness, not additional adopted definitions.",
+    "covered_by": [
+      "S11.definition.P050L005"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P050L012": {
+    "reason": "Motivating and rejected definitions of twoness, not additional adopted definitions.",
+    "covered_by": [
+      "S11.definition.P050L005"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P050L014": {
+    "reason": "Motivating and rejected definitions of twoness, not additional adopted definitions.",
+    "covered_by": [
+      "S11.definition.P050L005"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P050L023": {
+    "reason": "Continuation of the no-set assertion and discussion of a different class theory not used here.",
+    "covered_by": [
+      "S11.theorem.P050L022"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P050L027": {
+    "reason": "Meter-standard analogy motivating the later successor construction, not a set-theoretic theorem.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L009": {
+    "reason": "Meter-standard analogy, outside the mathematical theory being defined.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L010": {
+    "reason": "Meter-standard analogy, outside the mathematical theory being defined.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L013": {
+    "reason": "Meter-standard analogy, outside the mathematical theory being defined.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L014": {
+    "reason": "Meter-standard analogy, outside the mathematical theory being defined.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L015": {
+    "reason": "Meter-standard analogy, outside the mathematical theory being defined.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L016": {
+    "reason": "Meter-standard analogy, outside the mathematical theory being defined.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L018": {
+    "reason": "Meter-standard analogy, outside the mathematical theory being defined.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L020": {
+    "reason": "Meter-standard analogy, outside the mathematical theory being defined.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L026": {
+    "reason": "Meter-standard analogy, outside the mathematical theory being defined.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L027": {
+    "reason": "Recall of the previously defined two.",
+    "covered_by": [
+      "S08.definition.P040L046"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L034": {
+    "reason": "Motivating numeral examples subsumed by the successor construction and numeral convention.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L035": {
+    "reason": "Motivating numeral examples subsumed by the successor construction and numeral convention.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L038": {
+    "reason": "Motivating numeral examples subsumed by the successor construction and numeral convention.",
+    "covered_by": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P052L011": {
+    "reason": "Recall of zero as the empty set, already registered.",
+    "covered_by": [
+      "S08.definition.P040L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P052L022": {
+    "reason": "Continuation of the numeral convention.",
+    "covered_by": [
+      "S11.prose-candidate.P052L021"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P052L030": {
+    "reason": "Motivation for the name infinity; the actual definition of infinite occurs in section 13.",
+    "covered_by": [
+      "S11.axiom.P052L026"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P052L031": {
+    "reason": "Motivation for the name infinity; the actual definition of infinite occurs in section 13.",
+    "covered_by": [
+      "S11.axiom.P052L026"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P052L037": {
+    "reason": "Intermediate step in the minimality proof, not a separate statement.",
+    "covered_by": [
+      "S11.theorem.P052L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P052L042": {
+    "reason": "Continuation of the natural-number definition.",
+    "covered_by": [
+      "S11.prose-candidate.P052L041"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P053L009": {
+    "reason": "Notation and writer-preference commentary for the already registered Omega.",
+    "covered_by": [
+      "S11.definition.P052L034O02"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P053L010": {
+    "reason": "Commentary on the set encoding of numbers and ordered pairs; concrete successor properties are separately registered.",
+    "covered_by": [
+      "S11.theorem.P053L013",
+      "S11.theorem.P053L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P053L012": {
+    "reason": "Commentary on the set encoding of numbers and ordered pairs; concrete successor properties are separately registered.",
+    "covered_by": [
+      "S11.theorem.P053L013",
+      "S11.theorem.P053L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P053L016": {
+    "reason": "Continuation of the sequence definition.",
+    "covered_by": [
+      "S11.definition.P053L015"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P054L009": {
+    "reason": "Restatement of minimal successor property before the separately registered Peano assertions.",
+    "covered_by": [
+      "S11.theorem.P052L035",
+      "S12.theorem.P054L011",
+      "S12.theorem.P054L018"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L008": {
+    "reason": "Introductory commentary to the two auxiliary propositions.",
+    "covered_by": [
+      "S12.prose-candidate.P055L011",
+      "S12.theorem.P055L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L013": {
+    "reason": "Beginning of the transitive-set definition completed on line 14.",
+    "covered_by": [
+      "S12.prose-candidate.P055L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L020": {
+    "reason": "Induction proof steps and its local set S, accounted for by auxiliary (i).",
+    "covered_by": [
+      "S12.prose-candidate.P055L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L022": {
+    "reason": "Induction proof steps and its local set S, accounted for by auxiliary (i).",
+    "covered_by": [
+      "S12.prose-candidate.P055L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L025": {
+    "reason": "Induction proof steps and its local set S, accounted for by auxiliary (i).",
+    "covered_by": [
+      "S12.prose-candidate.P055L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L026": {
+    "reason": "Induction proof steps and its local set S, accounted for by auxiliary (i).",
+    "covered_by": [
+      "S12.prose-candidate.P055L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L029": {
+    "reason": "Induction proof steps and its local set S, accounted for by auxiliary (ii).",
+    "covered_by": [
+      "S12.theorem.P055L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L033": {
+    "reason": "Induction proof steps and its local set S, accounted for by auxiliary (ii).",
+    "covered_by": [
+      "S12.theorem.P055L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L035": {
+    "reason": "Proof of Peano (V) using the auxiliary propositions, not additional axioms.",
+    "covered_by": [
+      "S12.theorem.P054L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L036": {
+    "reason": "Proof of Peano (V) using the auxiliary propositions, not additional axioms.",
+    "covered_by": [
+      "S12.theorem.P054L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P055L038": {
+    "reason": "Proof of Peano (V) using the auxiliary propositions, not additional axioms.",
+    "covered_by": [
+      "S12.theorem.P054L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P056L008": {
+    "reason": "The source explicitly places development of integers, rationals, reals and complex numbers outside this book; this is a scope remark before recursion.",
+    "covered_by": [
+      "S12.theorem.P056L024"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P056L012": {
+    "reason": "Motivation and proposed recursive equations, subsumed by the separate existence and uniqueness statements.",
+    "covered_by": [
+      "S12.theorem.P056L024",
+      "S12.prose-candidate.P056L021"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P056L014": {
+    "reason": "Motivation and proposed recursive equations, subsumed by the separate existence and uniqueness statements.",
+    "covered_by": [
+      "S12.theorem.P056L024",
+      "S12.prose-candidate.P056L021"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P056L018": {
+    "reason": "Motivation and proposed recursive equations, subsumed by the separate existence and uniqueness statements.",
+    "covered_by": [
+      "S12.theorem.P056L024",
+      "S12.prose-candidate.P056L021"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P056L019": {
+    "reason": "Motivation and proposed recursive equations, subsumed by the separate existence and uniqueness statements.",
+    "covered_by": [
+      "S12.theorem.P056L024",
+      "S12.prose-candidate.P056L021"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P056L025": {
+    "reason": "Continuation of the named recursion theorem.",
+    "covered_by": [
+      "S12.theorem.P056L024"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P056L031": {
+    "reason": "Closure of the intersection, included in the least-closed-relation entry.",
+    "covered_by": [
+      "S12.theorem.P056L030"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P056L036": {
+    "reason": "Inductive proof setup for single-valuedness.",
+    "covered_by": [
+      "S12.prose-candidate.P056L033"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P057L009": {
+    "reason": "Inductive proof steps; totality prerequisite is explicitly registered separately.",
+    "covered_by": [
+      "S12.prose-candidate.P056L032",
+      "S12.prose-candidate.P056L033"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P057L010": {
+    "reason": "Inductive proof steps; totality prerequisite is explicitly registered separately.",
+    "covered_by": [
+      "S12.prose-candidate.P056L032",
+      "S12.prose-candidate.P056L033"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P057L023": {
+    "reason": "Exercise body associated with the displaced heading; both assertions registered separately.",
+    "covered_by": [
+      "S12.exercise.P057L028",
+      "S12.prose-candidate.P057L024"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P057L026": {
+    "reason": "Continuation of the least-member exercise.",
+    "covered_by": [
+      "S12.prose-candidate.P057L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L005": {
+    "reason": "Existence construction incorporated in the addition definition.",
+    "covered_by": [
+      "S13.prose-candidate.P058L008"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L006": {
+    "reason": "Existence construction incorporated in the addition definition.",
+    "covered_by": [
+      "S13.prose-candidate.P058L008"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L012": {
+    "reason": "Displayed formula and proof steps belonging to associativity; damaged plus signs checked against image.",
+    "covered_by": [
+      "S13.theorem.P058L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L021": {
+    "reason": "Displayed formula and proof steps belonging to associativity; damaged plus signs checked against image.",
+    "covered_by": [
+      "S13.theorem.P058L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L031": {
+    "reason": "Displayed formula and proof steps belonging to associativity; damaged plus signs checked against image.",
+    "covered_by": [
+      "S13.theorem.P058L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L033": {
+    "reason": "Displayed formula and proof steps belonging to associativity; damaged plus signs checked against image.",
+    "covered_by": [
+      "S13.theorem.P058L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L043": {
+    "reason": "End of the commutativity proof plan.",
+    "covered_by": [
+      "S13.theorem.P058L036"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L045": {
+    "reason": "Transition to the separately registered multiplication and power constructions.",
+    "covered_by": [
+      "S13.prose-candidate.P058L048",
+      "S13.prose-candidate.P059L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P059L028": {
+    "reason": "Inductive proof step in comparability.",
+    "covered_by": [
+      "S13.theorem.P059L019"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P059L037": {
+    "reason": "Introduction to the trichotomy conclusion registered at line 39.",
+    "covered_by": [
+      "S13.theorem.P059L039"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P060L021": {
+    "reason": "Continuation of the exercise inequality.",
+    "covered_by": [
+      "S13.exercise.P060L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P060L023": {
+    "reason": "Continuation of the least-natural exercise.",
+    "covered_by": [
+      "S13.exercise.P060L022O02"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P060L026": {
+    "reason": "Continuation of the equivalence definition.",
+    "covered_by": [
+      "S13.prose-candidate.P060L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P060L032": {
+    "reason": "Intermediate injection and induction steps for smaller representatives.",
+    "covered_by": [
+      "S13.theorem.P060L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P060L034": {
+    "reason": "Intermediate injection and induction steps for smaller representatives.",
+    "covered_by": [
+      "S13.theorem.P060L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P061L009": {
+    "reason": "Final contradiction of the proof begun on the preceding page.",
+    "covered_by": [
+      "S13.theorem.P060L040"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P061L013": {
+    "reason": "Body of the exercise whose heading is at line 11.",
+    "covered_by": [
+      "S13.exercise.P061L011"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P061L017": {
+    "reason": "Proof step in uniqueness of the natural representative.",
+    "covered_by": [
+      "S13.theorem.P061L015"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P061L026": {
+    "reason": "Continuation and notation for the cardinality definition.",
+    "covered_by": [
+      "S13.prose-candidate.P061L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P061L033": {
+    "reason": "Proof step for monotonicity.",
+    "covered_by": [
+      "S13.theorem.P061L030"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P061L047": {
+    "reason": "Continuation of the greatest-element exercise.",
+    "covered_by": [
+      "S13.exercise.P061L046O02"
+    ],
+    "source_review": "image-reviewed"
   }
 }

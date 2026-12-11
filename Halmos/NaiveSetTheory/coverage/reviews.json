@@ -1244,7 +1244,10 @@
     "summary": "For three distinct entries the power set of their triple has eight elements. The intended three-element-set reading is recorded explicitly.",
     "dependencies": [
       "S05.prose-candidate.P027L042",
-      "S04.prose-candidate.P022L012"
+      "S04.prose-candidate.P022L012",
+      "S13.prose-candidate.P061L010",
+      "S13.prose-candidate.P061L025",
+      "S13.prose-candidate.P059L013"
     ],
     "status": "inventoried",
     "source_review": "image-reviewed"
@@ -1254,7 +1257,10 @@
     "readable_alias": "Halmos.NaiveSetTheory.Section05.FinitePowerSetCardinality",
     "summary": "A finite set of n elements has a power set with 2^n elements. Finiteness and exponentiation are used in advance of their later definitions.",
     "dependencies": [
-      "S05.prose-candidate.P027L042"
+      "S05.prose-candidate.P027L042",
+      "S13.prose-candidate.P061L010",
+      "S13.prose-candidate.P061L025",
+      "S13.prose-candidate.P059L013"
     ],
     "status": "inventoried",
     "source_review": "image-reviewed"
@@ -2604,5 +2610,2005 @@
     "status": "inventoried",
     "source_review": "image-reviewed",
     "original_subpart": "ii"
+  },
+  "S09.definition.P042L005": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.IndexedFamily",
+    "summary": "A family in X is a function from an index set I to X; members of I are indices, its values are terms, and its range is the indexed set.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S08.notation.P038L010",
+      "S07.definition.P035L026O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.definition.P042L015": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyOfSubsets",
+    "summary": "A family of subsets of X is a function from its index set to PowerSet(X).",
+    "dependencies": [
+      "S09.definition.P042L005",
+      "S05.prose-candidate.P027L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.definition.P042L017": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyUnion",
+    "summary": "The union of a family of sets is the union of its range.",
+    "dependencies": [
+      "S09.definition.P042L005",
+      "S07.definition.P035L026O02",
+      "S04.prose-candidate.P020L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P042L026": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyUnionMembership",
+    "summary": "An element belongs to the family union exactly when it belongs to at least one indexed set.",
+    "dependencies": [
+      "S09.definition.P042L017"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P042L027": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.TwoIndexedUnion",
+    "summary": "For index set Two, the family union is the binary union of its terms at Zero and One.",
+    "dependencies": [
+      "S09.definition.P042L017",
+      "S08.definition.P040L046",
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P042L029": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.CollectionIsFamilyRange",
+    "summary": "Every collection is the range of a family, namely its identity map.",
+    "dependencies": [
+      "S09.definition.P042L005",
+      "S08.prose-candidate.P039L034",
+      "S07.definition.P035L026O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P043L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyUnionAssociative",
+    "summary": "If K is the union of index sets I_j over j in J, union of A_k over K equals union over j of union over i in I_j of A_i; empty index sets are allowed.",
+    "dependencies": [
+      "S09.definition.P042L017",
+      "S09.prose-candidate.P042L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.exercise.P043L015": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyUnionReindexing",
+    "summary": "Formulate generalized commutativity as invariance of the union under a bijective relabelling of the index set and prove it.",
+    "dependencies": [
+      "S09.definition.P042L017",
+      "S08.definition.P040L032",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P043L017": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.EmptyFamilyUnion",
+    "summary": "The union of an empty-index family is empty.",
+    "dependencies": [
+      "S09.definition.P042L017",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.definition.P043L019": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyIntersection",
+    "summary": "For a family with nonempty domain, its intersection is the unrestricted intersection of its range.",
+    "dependencies": [
+      "S09.definition.P042L005",
+      "S07.definition.P035L026O02",
+      "S04.prose-candidate.P023L040"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.definition.P043L025": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.NonemptyFamily",
+    "summary": "A family is nonempty when its index set, equivalently its function domain, is nonempty; this does not assert that its terms are nonempty sets.",
+    "dependencies": [
+      "S09.definition.P042L005",
+      "S07.definition.P035L026",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P043L026": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyIntersectionMembership",
+    "summary": "For a nonempty-index family, membership in its intersection is equivalent to membership in every term.",
+    "dependencies": [
+      "S09.definition.P043L019",
+      "S09.definition.P043L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P043L030": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyIntersectionReindexing",
+    "summary": "A bijective relabelling of a nonempty index set preserves the unrestricted intersection.",
+    "dependencies": [
+      "S09.definition.P043L019",
+      "S08.definition.P040L032",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P043L030O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyIntersectionAssociative",
+    "summary": "For nonempty J and nonempty I_j for each j, intersection over their union equals the iterated unrestricted intersection. These conditions ensure all displayed intersections are defined.",
+    "dependencies": [
+      "S09.definition.P043L019",
+      "S09.definition.P042L017",
+      "S09.definition.P043L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P043L036": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.IntersectionDistributesOverFamilyUnion",
+    "summary": "B intersect the union of A_i equals the union of B intersect A_i, including empty index sets.",
+    "dependencies": [
+      "S09.definition.P042L017",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P043L038": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.UnionDistributesOverFamilyIntersection",
+    "summary": "For a nonempty-index family, B union its intersection equals the intersection of B union each term.",
+    "dependencies": [
+      "S09.definition.P043L019",
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.exercise.P043L043": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.IntersectionOfFamilyUnions",
+    "summary": "The intersection of the union of A_i and the union of B_j equals the union over pairs (i,j) of A_i intersect B_j.",
+    "dependencies": [
+      "S09.definition.P042L017",
+      "S04.definition.P022L024",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.exercise.P043L044": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.UnionOfFamilyIntersections",
+    "summary": "For two nonempty index sets, the union of the two family intersections equals the intersection over pairs (i,j) of A_i union B_j. The complete second equation is omitted from the text extraction after the word and.",
+    "dependencies": [
+      "S09.definition.P043L019",
+      "S04.definition.P021L039",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.notation.P044L007": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.DoubleIndexNotation",
+    "summary": "A double index i,j means a single index (i,j) in the Cartesian product of the two index sets.",
+    "dependencies": [
+      "S09.definition.P042L005",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P044L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.PairIndexedFamiliesCorrespondToPairs",
+    "summary": "For distinct indices a,b, families z on {a,b} with z_a in X and z_b in Y correspond bijectively to X times Y via z mapped to (z_a,z_b).",
+    "dependencies": [
+      "S09.definition.P042L005",
+      "S06.prose-candidate.P032L012",
+      "S06.prose-candidate.P031L028",
+      "S08.definition.P040L032",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.definition.P044L019": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyProduct",
+    "summary": "The Cartesian product of a family X_i is the set of function graphs on I whose value at each i lies in X_i. It can be specified inside the function set from I to the union of the family's range.",
+    "dependencies": [
+      "S09.definition.P042L005",
+      "S08.definition.P038L020",
+      "S09.definition.P042L017",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P044L027": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.ConstantFamilyProduct",
+    "summary": "When every term of the family equals X, its product is the function set from I to X, including empty I.",
+    "dependencies": [
+      "S09.definition.P044L019",
+      "S08.definition.P038L020"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P044L028": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.TwoIndexedProductCorrespondence",
+    "summary": "For two distinct indices, the family product corresponds bijectively to the earlier binary Cartesian product; the encodings need not be equal.",
+    "dependencies": [
+      "S09.definition.P044L019",
+      "S09.theorem.P044L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.theorem.P044L030": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.SingletonIndexedProductCorrespondence",
+    "summary": "A product indexed by a singleton corresponds bijectively to its sole factor by evaluation.",
+    "dependencies": [
+      "S09.definition.P044L019",
+      "S03.definition.P018L013",
+      "S08.notation.P038L010",
+      "S08.definition.P040L032",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L031": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FiniteIndexedTuple",
+    "summary": "Ordered triples, quadruples and other finite tuples are families on specified index sets of the corresponding size.",
+    "dependencies": [
+      "S09.definition.P042L005",
+      "S04.definition.P022L023"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.definition.P044L033": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.PartialProductProjection",
+    "summary": "For J included in I, the projection from the full product to the J-indexed product sends each tuple to its restriction to J; this is a function for all families.",
+    "dependencies": [
+      "S09.definition.P044L019",
+      "S08.definition.P039L039",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L040": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.PartialProductProjectionOntoCriterion",
+    "summary": "The restriction projection onto the J-indexed product is onto exactly when that target product is empty or the product over I minus J has a member. In particular, a member of the full product suffices; no choice principle is presumed.",
+    "dependencies": [
+      "S09.definition.P044L033",
+      "S09.definition.P044L019",
+      "S08.prose-candidate.P039L012",
+      "S05.definition.P025L004",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P044L041": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyCoordinateProjection",
+    "summary": "Projection to a singleton subindex set, identified by its evaluation bijection with the factor, gives the coordinate map x mapped to x_j.",
+    "dependencies": [
+      "S09.definition.P044L033",
+      "S09.theorem.P044L030",
+      "S08.notation.P038L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P045L007": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FunctionOfSeveralVariables",
+    "summary": "A function on a Cartesian product is called a function of several variables; one on a binary product is a function of two variables.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S09.definition.P044L019",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.exercise.P045L009": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.ProductOfFamilyUnions",
+    "summary": "The product of the union of A_i and the union of B_j is the union over (i,j) of A_i times B_j, including empty index sets.",
+    "dependencies": [
+      "S09.definition.P042L017",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.exercise.P045L010": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.ProductOfFamilyIntersections",
+    "summary": "For two nonempty index sets, the product of the two unrestricted family intersections is the intersection over (i,j) of A_i times B_j.",
+    "dependencies": [
+      "S09.definition.P043L019",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.exercise.P045L013": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyIntersectionLowerBound",
+    "summary": "The intersection of a nonempty-index family is included in each term.",
+    "dependencies": [
+      "S09.definition.P043L019",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.exercise.P045L013O02": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyUnionUpperBound",
+    "summary": "Every term of a family is included in its union.",
+    "dependencies": [
+      "S09.definition.P042L017",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.prose-candidate.P045L014": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyUnionLeastUpperBound",
+    "summary": "The family union is the unique upper bound included in every upper bound of its terms; the upper-bound requirement is part of the characterization, including for the empty family.",
+    "dependencies": [
+      "S09.definition.P042L017",
+      "S01.prose-candidate.P011L014",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S09.exercise.P045L016": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section09.FamilyIntersectionGreatestLowerBound",
+    "summary": "For a nonempty-index family, its intersection is the unique lower bound including every lower bound of its terms.",
+    "dependencies": [
+      "S09.definition.P043L019",
+      "S01.prose-candidate.P011L014",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.definition.P046L004": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.DirectImageOperator",
+    "summary": "For f from X to Y, direct image defines a function from PowerSet(X) to PowerSet(Y).",
+    "dependencies": [
+      "S08.definition.P039L013",
+      "S08.definition.P038L004",
+      "S05.prose-candidate.P027L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P046L008": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.DirectImagePreservesFamilyUnions",
+    "summary": "The direct image of a family union is the union of the direct images, including the empty family.",
+    "dependencies": [
+      "S08.definition.P039L013",
+      "S09.definition.P042L017"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.exercise.P046L009": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.DirectImageNeedNotPreserveIntersections",
+    "summary": "Exhibit a function and two domain subsets whose image of intersection differs from the intersection of images; a constant function on Two and its two singleton subsets suffice.",
+    "dependencies": [
+      "S08.definition.P039L013",
+      "S04.definition.P022L024",
+      "S08.definition.P040L046",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.exercise.P046L009O02": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.DirectImageNeedNotPreserveComplements",
+    "summary": "Exhibit failure of direct image to commute with domain/codomain complements, for example a constant map from Two to One and one singleton subset.",
+    "dependencies": [
+      "S08.definition.P039L013",
+      "S05.definition.P025L004",
+      "S08.definition.P040L046",
+      "S08.definition.P040L044",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.definition.P046L014": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.InverseImage",
+    "summary": "For f from X to Y and B included in Y, its inverse image is the set of x in X with f(x) in B. The displayed defining formula is absent from the text extraction.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S08.notation.P038L010",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.definition.P046L015": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.InverseImageOperator",
+    "summary": "The inverse-image operator is a function from PowerSet(Y) to PowerSet(X); it exists for every function f, without injectivity.",
+    "dependencies": [
+      "S10.definition.P046L014",
+      "S05.prose-candidate.P027L042",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P046L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.OntoIffNonemptyInverseImages",
+    "summary": "A function is onto its codomain iff the inverse image of every nonempty subset of that codomain is nonempty.",
+    "dependencies": [
+      "S10.definition.P046L014",
+      "S08.prose-candidate.P039L012",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P046L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.OneToOneIffSingletonFibers",
+    "summary": "A function is one-to-one iff the inverse image of each singleton of an element of its range is a singleton.",
+    "dependencies": [
+      "S10.definition.P046L014",
+      "S07.definition.P035L026O02",
+      "S03.definition.P018L013",
+      "S08.definition.P040L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.definition.P046L024": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.InverseFunctionOnRange",
+    "summary": "For an injective function, the inverse function has domain its range and sends y to the unique x with f(x)=y. Distinguish this from the inverse-image operator.",
+    "dependencies": [
+      "S08.definition.P040L032",
+      "S07.definition.P035L026O02",
+      "S08.notation.P038L010",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P046L027": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.InverseFunctionValueIff",
+    "summary": "For x in the domain and y in the range of an injective function, its inverse at y equals x iff f(x)=y.",
+    "dependencies": [
+      "S10.definition.P046L024",
+      "S08.notation.P038L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P047L013": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.ImageOfInverseImageSubset",
+    "summary": "For B included in the codomain, its inverse image followed by direct image is included in B.",
+    "dependencies": [
+      "S10.definition.P046L014",
+      "S08.definition.P039L013",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P047L017": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.OntoImageOfInverseImage",
+    "summary": "If f is onto, the direct image of the inverse image of each codomain subset B equals B.",
+    "dependencies": [
+      "S10.definition.P046L014",
+      "S08.definition.P039L013",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P047L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.SubsetInverseImageOfImage",
+    "summary": "Every domain subset A is included in the inverse image of its direct image.",
+    "dependencies": [
+      "S10.definition.P046L014",
+      "S08.definition.P039L013",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P047L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.InjectiveInverseImageOfImage",
+    "summary": "For injective f, the inverse image of the direct image of every domain subset A equals A.",
+    "dependencies": [
+      "S10.definition.P046L014",
+      "S08.definition.P039L013",
+      "S08.definition.P040L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P047L032": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.InverseImagePreservesFamilyUnions",
+    "summary": "Inverse image of a family union equals the union of inverse images, including empty families.",
+    "dependencies": [
+      "S10.definition.P046L014",
+      "S09.definition.P042L017"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P047L034": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.InverseImagePreservesFamilyIntersections",
+    "summary": "For nonempty families, inverse image commutes with unrestricted intersection; for arbitrary families it commutes with intersections bounded respectively by the codomain and domain.",
+    "dependencies": [
+      "S10.definition.P046L014",
+      "S09.definition.P043L019",
+      "S05.definition.P027L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P047L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.InverseImageComplement",
+    "summary": "For B included in Y and f from X to Y, inverse image of Y minus B equals X minus the inverse image of B.",
+    "dependencies": [
+      "S10.definition.P046L014",
+      "S05.definition.P025L004",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.definition.P048L008": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.FunctionComposition",
+    "summary": "For f from X to Y and g from Y to Z, their composite gf is the function from X to Z with value g(f(x)). More generally, require the range of f to be included in the domain of g.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S08.notation.P038L010",
+      "S07.definition.P035L026O02",
+      "S07.definition.P035L026",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P048L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.CompositionCompatibilityIsDirectional",
+    "summary": "Give functions for which the range/domain inclusion permits gf but does not permit fg; compatibility is directional.",
+    "dependencies": [
+      "S10.definition.P048L008",
+      "S07.definition.P035L026O02",
+      "S07.definition.P035L026",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P048L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.FunctionCompositionNotCommutative",
+    "summary": "Even when both composites exist, function composition need not commute; two different constant self-maps on Two provide a counterexample.",
+    "dependencies": [
+      "S10.definition.P048L008",
+      "S08.definition.P040L046"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P048L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.FunctionCompositionAssociative",
+    "summary": "For compatible functions f,g,h, h(gf)=(hg)f.",
+    "dependencies": [
+      "S10.definition.P048L008",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P048L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.InverseImageOfComposite",
+    "summary": "For compatible functions, the inverse-image operator of gf is the composite of the inverse-image operators of g then f.",
+    "dependencies": [
+      "S10.definition.P048L008",
+      "S10.definition.P046L015"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.definition.P048L033": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.ConverseRelation",
+    "summary": "For a relation R from X to Y, its converse is the relation from Y to X with y related to x exactly when x R y.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S07.definition.P035L044",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P048L035": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.MembershipConverseIsContaining",
+    "summary": "The converse of bounded membership from X to PowerSet(X) is the relation of a subset containing an element of X.",
+    "dependencies": [
+      "S10.definition.P048L033",
+      "S07.definition.P035L019"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P048L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.ConverseSwapsDomainAndRange",
+    "summary": "The domain of the converse is the original range, and its range is the original domain.",
+    "dependencies": [
+      "S10.definition.P048L033",
+      "S07.definition.P035L026",
+      "S07.definition.P035L026O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P048L038": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.ConverseFunctionGraphAndSingletonPreimage",
+    "summary": "For a function graph, y related to x by its converse is equivalent to f(x)=y, hence to x belonging to the inverse image of the singleton of y.",
+    "dependencies": [
+      "S10.definition.P048L033",
+      "S08.notation.P038L010",
+      "S10.definition.P046L014",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.definition.P048L040": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.RelationComposition",
+    "summary": "For R from X to Y and S from Y to Z, SR relates x to z iff some y in Y satisfies x R y and y S z; this is the relative product.",
+    "dependencies": [
+      "S07.definition.P035L044",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.exercise.P049L013": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.KinshipRelationExpressionQuery",
+    "summary": "Expand the converses of R and S and the products RS and converse(R) converse(S) using their membership conditions, with son/brother labels as illustrative mnemonics rather than additional pure-set axioms.",
+    "dependencies": [
+      "S10.definition.P048L033",
+      "S10.definition.P048L040"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P049L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.FunctionCompositionIsRelationComposition",
+    "summary": "For compatible function graphs, their relational composite equals their functional composite.",
+    "dependencies": [
+      "S10.definition.P048L040",
+      "S10.definition.P048L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P049L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.RelationCompositionNotCommutative",
+    "summary": "Relational composition is not generally commutative; compatible function counterexamples also apply.",
+    "dependencies": [
+      "S10.definition.P048L040",
+      "S10.theorem.P049L014",
+      "S10.prose-candidate.P048L019"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P049L019O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.RelationCompositionAssociative",
+    "summary": "For compatible relations R,S,T, T(SR)=(TS)R.",
+    "dependencies": [
+      "S10.definition.P048L040",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P049L019O03": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.ConverseOfComposite",
+    "summary": "The converse of SR equals converse(R) composed after converse(S).",
+    "dependencies": [
+      "S10.definition.P048L040",
+      "S10.definition.P048L033",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P049L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.IdentityRelationIsCompositionUnit",
+    "summary": "For each relation R in X, composing on either side with equality in X leaves R unchanged.",
+    "dependencies": [
+      "S10.definition.P048L040",
+      "S07.definition.P035L015",
+      "S07.definition.P035L044"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P049L024": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.IdentityAndConverseProductsQuery",
+    "summary": "Characterize the diagonal parts of converse(R)R and R converse(R): they are equality restricted to dom R and ran R respectively. Consequently equality on X is included in these products iff dom R=X or ran R=X respectively.",
+    "dependencies": [
+      "S10.definition.P048L040",
+      "S10.definition.P048L033",
+      "S07.definition.P035L015",
+      "S07.definition.P035L026",
+      "S07.definition.P035L026O02",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.prose-candidate.P049L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.ReflexiveIffContainsIdentity",
+    "summary": "A relation in X is reflexive iff equality on X is included in it.",
+    "dependencies": [
+      "S07.definition.P035L049",
+      "S07.definition.P035L015",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P049L025O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.SymmetricIffIncludedInConverse",
+    "summary": "A relation is symmetric iff it is included in its converse.",
+    "dependencies": [
+      "S07.prose-candidate.P035L050",
+      "S10.definition.P048L033",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.theorem.P049L025O03": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.TransitiveIffCompositeIncluded",
+    "summary": "A relation in X is transitive iff its composite with itself is included in itself.",
+    "dependencies": [
+      "S07.definition.P035L050O02",
+      "S10.definition.P048L040",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S10.exercise.P049L029": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.ImagePreservesBinaryIntersectionsIffInjective",
+    "summary": "For f:X to Y, preservation of binary intersections of all domain subsets by direct image is equivalent to injectivity; source part (ii).",
+    "dependencies": [
+      "S08.definition.P039L013",
+      "S04.definition.P022L024",
+      "S08.definition.P040L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "ii"
+  },
+  "S10.exercise.P049L031": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.ImageComplementInclusionIffInjective",
+    "summary": "For f:X to Y, f(X minus A) included in Y minus f(A) for every A included in X is equivalent to injectivity; source part (iii).",
+    "dependencies": [
+      "S08.definition.P039L013",
+      "S05.definition.P025L004",
+      "S01.prose-candidate.P011L014",
+      "S08.definition.P040L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "iii"
+  },
+  "S10.exercise.P049L032": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.ComplementImageInclusionIffOnto",
+    "summary": "For f:X to Y, Y minus f(A) included in f(X minus A) for every A included in X is equivalent to onto; source part (iv).",
+    "dependencies": [
+      "S08.definition.P039L013",
+      "S05.definition.P025L004",
+      "S01.prose-candidate.P011L014",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "iv"
+  },
+  "S10.exercise.P049L034": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section10.LeftInverseImpliesInjectiveAndOnto",
+    "summary": "If f:X to Y and g:Y to X satisfy gf=identity on X, then f is one-to-one and g is onto X; source part (i).",
+    "dependencies": [
+      "S10.definition.P048L008",
+      "S08.prose-candidate.P039L034",
+      "S08.definition.P040L032",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "i",
+    "source_locator_note": "The EXERCISE heading is extracted after all four parts at line 34; part (i) is in lines 27-28. Image review confirms the heading precedes the parts."
+  },
+  "S11.definition.P050L005": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.DistinctPairsInSet",
+    "summary": "Collection of pairs {a,b} with distinct a,b in a fixed X, bounded by the power set of X.",
+    "dependencies": [
+      "S03.prose-candidate.P017L032",
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.theorem.P050L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.NoSetOfAllDistinctPairs",
+    "summary": "There is no set whose elements are exactly all unordered pairs of distinct sets. Union would yield a universal set; two distinct sets suffice to supply a partner for each set.",
+    "dependencies": [
+      "S02.prose-candidate.P014L038",
+      "S03.prose-candidate.P018L016",
+      "S04.prose-candidate.P020L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P051L042": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.Successor",
+    "summary": "For any set x, successor x+ is x union {x}; no natural-number restriction.",
+    "dependencies": [
+      "S04.definition.P021L039",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.notation.P052L010": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.SuccessorPrimeNotation",
+    "summary": "Prime is an alternative notation for successor.",
+    "dependencies": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.theorem.P052L018": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.OneIsSuccessorZero",
+    "summary": "The previously defined one equals the successor of zero.",
+    "dependencies": [
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.theorem.P052L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.TwoIsSuccessorOne",
+    "summary": "The previously defined two equals the successor of one.",
+    "dependencies": [
+      "S08.definition.P040L044",
+      "S08.definition.P040L046",
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.definition.P052L020": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.Three",
+    "summary": "Three is the successor of two and equals {0,1,2}.",
+    "dependencies": [
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S08.definition.P040L046",
+      "S11.prose-candidate.P051L042",
+      "S04.prose-candidate.P022L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P052L021": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.FiniteNumeralNotation",
+    "summary": "Ordinary finite numeral strings abbreviate successive applications of successor to zero; no new infinite construction is assumed.",
+    "dependencies": [
+      "S08.definition.P040L042",
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.axiom.P052L026": {
+    "kind": "axiom",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.Infinity",
+    "summary": "There exists a set containing zero and containing x+ whenever it contains x. This is an encoded source axiom, not an unrestricted comprehension principle.",
+    "dependencies": [
+      "S08.definition.P040L042",
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.definition.P052L032": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.SuccessorSet",
+    "summary": "A is a successor set iff zero belongs to A and x+ belongs to A whenever x belongs to A.",
+    "dependencies": [
+      "S08.definition.P040L042",
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P052L034": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.SuccessorSetIntersection",
+    "summary": "The intersection of a nonempty set of successor sets is a successor set.",
+    "dependencies": [
+      "S11.definition.P052L032",
+      "S04.prose-candidate.P023L040"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.definition.P052L034O02": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.Omega",
+    "summary": "Using a successor-set witness A, form the intersection of all successor subsets of A; this bounded family exists and is nonempty since it contains A.",
+    "dependencies": [
+      "S11.axiom.P052L026",
+      "S11.definition.P052L032",
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013",
+      "S04.prose-candidate.P023L040"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.theorem.P052L035": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.OmegaIsLeastSuccessorSet",
+    "summary": "Omega is a successor set included in every successor set; use intersection with the chosen witness to obtain global minimality.",
+    "dependencies": [
+      "S11.definition.P052L034O02",
+      "S11.prose-candidate.P052L034",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.theorem.P052L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.OmegaUnique",
+    "summary": "There is exactly one least successor set; hence Omega is independent of the infinity witness.",
+    "dependencies": [
+      "S11.theorem.P052L035",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.prose-candidate.P052L041": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.NaturalNumber",
+    "summary": "A natural number is an element of Omega.",
+    "dependencies": [
+      "S11.definition.P052L034O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.theorem.P053L013": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.SubsetSuccessor",
+    "summary": "Every set is included in its successor; the displayed 7 and 8 example is an instance.",
+    "dependencies": [
+      "S11.prose-candidate.P051L042",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.theorem.P053L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.MemberSuccessor",
+    "summary": "Every set belongs to its successor; the displayed 7 and 8 example is an instance.",
+    "dependencies": [
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.definition.P053L015": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.Sequence",
+    "summary": "A sequence is a family indexed by a natural number (finite) or by Omega (infinite). This classification concerns the domain, not the range.",
+    "dependencies": [
+      "S11.prose-candidate.P052L041",
+      "S11.definition.P052L034O02",
+      "S09.definition.P042L005"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S11.notation.P053L017": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section11.SequenceOperationNotation",
+    "summary": "Finite unions, intersections and products indexed from 0 through n mean index n+; infinite versions mean index Omega. These displayed intersections have nonempty domains. Starting at 1 uses Omega minus {0}.",
+    "dependencies": [
+      "S11.definition.P053L015",
+      "S09.definition.P042L017",
+      "S09.definition.P043L019",
+      "S09.definition.P044L019",
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.theorem.P054L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.ZeroIsNatural",
+    "summary": "Peano property (I): zero belongs to Omega, derived from its successor-set property.",
+    "dependencies": [
+      "S11.theorem.P052L035",
+      "S08.definition.P040L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "I"
+  },
+  "S12.theorem.P054L018": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.SuccessorIsNatural",
+    "summary": "Peano property (II): the successor of every natural number is natural.",
+    "dependencies": [
+      "S11.theorem.P052L035",
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "II"
+  },
+  "S12.theorem.P054L024": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.NaturalInduction",
+    "summary": "Peano property (III): every subset S of Omega containing zero and closed under successor equals Omega. Source set induction, with formula instances obtained by specification.",
+    "dependencies": [
+      "S11.theorem.P052L035",
+      "S01.theorem.P011L028",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "III"
+  },
+  "S12.theorem.P054L032": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.NaturalSuccessorNonzero",
+    "summary": "Peano property (IV): for natural n its successor is not zero, since n belongs to it.",
+    "dependencies": [
+      "S11.theorem.P053L014",
+      "S08.definition.P040L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "IV"
+  },
+  "S12.prose-candidate.P055L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.NaturalNotSubsetOfMember",
+    "summary": "For natural n and x in n, n is not included in x. Source auxiliary (i), proved by induction without Foundation.",
+    "dependencies": [
+      "S12.theorem.P054L024",
+      "S11.prose-candidate.P051L042",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "i"
+  },
+  "S12.prose-candidate.P055L014": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.TransitiveSet",
+    "summary": "E is transitive iff every member of E is included in E; equivalently x in y and y in E imply x in E. Distinguish transitivity of a binary relation.",
+    "dependencies": [
+      "S01.prose-candidate.P011L014",
+      "S01.primitive.P010L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.theorem.P055L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.NaturalIsTransitive",
+    "summary": "Every natural number is a transitive set. Source auxiliary (ii), derived by induction.",
+    "dependencies": [
+      "S12.theorem.P054L024",
+      "S12.prose-candidate.P055L014",
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "ii"
+  },
+  "S12.theorem.P055L023": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.NaturalNotSelfMember",
+    "summary": "No natural number belongs to itself, as a consequence of not being included in any of its members.",
+    "dependencies": [
+      "S12.prose-candidate.P055L011",
+      "S01.prose-candidate.P011L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.theorem.P054L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.NaturalSuccessorInjective",
+    "summary": "Peano property (V): equal successors of two natural numbers imply equal predecessors. Use the two auxiliary propositions, not Foundation.",
+    "dependencies": [
+      "S12.prose-candidate.P055L011",
+      "S12.theorem.P055L012",
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "V"
+  },
+  "S12.prose-candidate.P056L021": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.NaturalRecursionUnique",
+    "summary": "Given a in X and f:X to X, at most one u:Omega to X satisfies u(0)=a and u(n+)=f(u(n)).",
+    "dependencies": [
+      "S12.theorem.P054L024",
+      "S08.definition.P038L004",
+      "S08.notation.P038L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.definition.P056L028": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.RecursionClosedRelations",
+    "summary": "For a in X and f:X to X, the family C consists of subsets A of Omega times X containing (0,a) and closed under (n,x) mapping to (n+,f(x)).",
+    "dependencies": [
+      "S11.definition.P052L034O02",
+      "S06.prose-candidate.P032L012",
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013",
+      "S08.notation.P038L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.theorem.P056L030": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.RecursionLeastClosedRelation",
+    "summary": "C contains Omega times X, and its intersection u belongs to C and is included in every member of C.",
+    "dependencies": [
+      "S12.definition.P056L028",
+      "S04.prose-candidate.P023L040",
+      "S12.theorem.P054L037",
+      "S12.theorem.P054L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P056L032": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.RecursionRelationTotal",
+    "summary": "The least closed relation has a value in X at every natural number; this implicit prerequisite to the source's at-most-one proof follows by induction from its initial pair and closure.",
+    "dependencies": [
+      "S12.theorem.P056L030",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P056L033": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.RecursionRelationSingleValued",
+    "summary": "The least closed relation has at most one value per natural number; prove by induction and deletion of a putative extra pair, using nonzero and injective successor.",
+    "dependencies": [
+      "S12.theorem.P056L030",
+      "S12.theorem.P054L024",
+      "S12.theorem.P054L032",
+      "S12.theorem.P054L037",
+      "S05.definition.P025L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.theorem.P056L024": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.Recursion",
+    "summary": "For a in X and f:X to X, there exists a function u:Omega to X with u(0)=a and u(n+)=f(u(n)) for every natural n.",
+    "dependencies": [
+      "S12.prose-candidate.P056L032",
+      "S12.prose-candidate.P056L033",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P057L021": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.DefinitionByInduction",
+    "summary": "Definition by induction denotes an application of the recursion theorem; existence and uniqueness must be justified.",
+    "dependencies": [
+      "S12.theorem.P056L024",
+      "S12.prose-candidate.P056L021"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.exercise.P057L028": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.NaturalDiffersFromSuccessor",
+    "summary": "Every natural number differs from its successor.",
+    "dependencies": [
+      "S12.theorem.P055L023",
+      "S11.theorem.P053L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "source_locator_note": "Exercise heading is extracted at line 28 after its body; the first assertion is at line 23, confirmed from the image."
+  },
+  "S12.prose-candidate.P057L024": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.NonzeroNaturalIsSuccessor",
+    "summary": "Every nonzero natural number is the successor of some natural number.",
+    "dependencies": [
+      "S12.theorem.P054L024",
+      "S12.theorem.P054L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.exercise.P057L024O02": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.OmegaIsTransitive",
+    "summary": "Omega is a transitive set.",
+    "dependencies": [
+      "S12.theorem.P054L024",
+      "S12.prose-candidate.P055L014",
+      "S11.definition.P052L034O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S12.prose-candidate.P057L025": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section12.SubsetOfNaturalHasLeastMember",
+    "summary": "Every nonempty subset E of a natural number has k in E with k in m for every m in E distinct from k.",
+    "dependencies": [
+      "S12.theorem.P054L024",
+      "S12.theorem.P055L012",
+      "S12.theorem.P055L023"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L008": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalAddition",
+    "summary": "For natural m, recursion defines s_m:Omega to Omega with s_m(0)=m and s_m(n+)=(s_m(n))+; define m+n=s_m(n).",
+    "dependencies": [
+      "S12.theorem.P056L024",
+      "S12.prose-candidate.P056L021",
+      "S12.theorem.P054L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P058L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalAdditionAssociative",
+    "summary": "For natural k,m,n, (k+m)+n=k+(m+n), by induction on n.",
+    "dependencies": [
+      "S13.prose-candidate.P058L008",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.ZeroAddNatural",
+    "summary": "For natural n, 0+n=n; source auxiliary (i) for commutativity.",
+    "dependencies": [
+      "S13.prose-candidate.P058L008",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "i"
+  },
+  "S13.theorem.P058L040": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.SuccessorAddNatural",
+    "summary": "For natural m,n, m+ + n=(m+n)+; source auxiliary (ii).",
+    "dependencies": [
+      "S13.prose-candidate.P058L008",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "ii"
+  },
+  "S13.theorem.P058L036": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalAdditionCommutative",
+    "summary": "For natural m,n, m+n=n+m.",
+    "dependencies": [
+      "S13.prose-candidate.P058L039",
+      "S13.theorem.P058L040",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P058L048": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalMultiplication",
+    "summary": "For natural m, recursion defines p_m(0)=0 and p_m(n+)=p_m(n)+m; define m*n=p_m(n).",
+    "dependencies": [
+      "S13.prose-candidate.P058L008",
+      "S12.theorem.P056L024",
+      "S12.prose-candidate.P056L021",
+      "S12.theorem.P054L011"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P058L049": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalMultiplicationAssociative",
+    "summary": "Multiplication of natural numbers is associative; source leaves proof to the reader.",
+    "dependencies": [
+      "S13.prose-candidate.P058L048",
+      "S13.theorem.P058L011",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P058L049O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalMultiplicationCommutative",
+    "summary": "Multiplication of natural numbers is commutative; source leaves proof to the reader.",
+    "dependencies": [
+      "S13.prose-candidate.P058L048",
+      "S13.theorem.P058L036",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P059L007": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalMultiplicationDistributes",
+    "summary": "For natural k,m,n, k*(m+n)=k*m+k*n.",
+    "dependencies": [
+      "S13.prose-candidate.P058L048",
+      "S13.prose-candidate.P058L008",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P059L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalPower",
+    "summary": "Recursion defines e_m(0)=1 and e_m(n+)=e_m(n)*m; m^n=e_m(n). In particular the zero-exponent convention includes 0^0=1.",
+    "dependencies": [
+      "S13.prose-candidate.P058L048",
+      "S12.theorem.P056L024",
+      "S12.prose-candidate.P056L021",
+      "S11.theorem.P052L018",
+      "S12.theorem.P054L018",
+      "S12.theorem.P054L011"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.exercise.P059L014": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalPowerLawsQuery",
+    "summary": "Discover and establish the properties of natural powers; source does not enumerate the laws. Detailed multiplication proofs are represented by their individual theorem entries.",
+    "dependencies": [
+      "S13.prose-candidate.P059L013",
+      "S13.theorem.P058L049",
+      "S13.theorem.P058L049O02",
+      "S13.theorem.P059L007"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P059L018": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.ComparableNaturals",
+    "summary": "Natural m,n are comparable iff m belongs to n, m=n, or n belongs to m.",
+    "dependencies": [
+      "S11.prose-candidate.P052L041",
+      "S01.primitive.P010L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P059L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalsComparable",
+    "summary": "Every two natural numbers are comparable; double induction with source auxiliary sets S(n) and S.",
+    "dependencies": [
+      "S13.prose-candidate.P059L018",
+      "S12.theorem.P054L024",
+      "S12.prose-candidate.P055L011",
+      "S12.theorem.P055L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P059L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalTrichotomy",
+    "summary": "For natural m,n exactly one of m in n, m=n, n in m holds.",
+    "dependencies": [
+      "S13.theorem.P059L019",
+      "S12.prose-candidate.P055L011",
+      "S12.theorem.P055L023"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P060L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalMembershipIffProperSubset",
+    "summary": "For natural m,n, m in n iff m is a proper subset of n. Source first states inclusion under the distinctness hypothesis.",
+    "dependencies": [
+      "S13.theorem.P059L039",
+      "S12.theorem.P055L012",
+      "S01.definition.P011L024O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.definition.P060L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalLess",
+    "summary": "For natural m,n, m<n means m in n, equivalently proper inclusion.",
+    "dependencies": [
+      "S13.theorem.P060L009"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P060L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalLessEqual",
+    "summary": "For natural m,n, m<=n means m<n or m=n.",
+    "dependencies": [
+      "S13.definition.P060L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P060L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalLessEqualReflexive",
+    "summary": "Natural less-or-equal is reflexive on Omega.",
+    "dependencies": [
+      "S13.prose-candidate.P060L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P060L015": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalLessIrreflexive",
+    "summary": "No natural is strictly less than itself; hence strict order is not reflexive on nonempty Omega.",
+    "dependencies": [
+      "S13.definition.P060L012",
+      "S12.theorem.P055L023",
+      "S12.theorem.P054L011"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P060L015O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalOrdersNotSymmetric",
+    "summary": "Neither strict nor non-strict natural order is symmetric; witness zero and one.",
+    "dependencies": [
+      "S13.definition.P060L012",
+      "S13.prose-candidate.P060L013",
+      "S08.definition.P040L042",
+      "S08.definition.P040L044",
+      "S11.theorem.P052L018",
+      "S13.theorem.P059L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P060L015O03": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalLessTransitive",
+    "summary": "Strict natural order is transitive.",
+    "dependencies": [
+      "S13.definition.P060L012",
+      "S12.theorem.P055L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P060L015O04": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalLessEqualTransitive",
+    "summary": "Non-strict natural order is transitive.",
+    "dependencies": [
+      "S13.prose-candidate.P060L013",
+      "S13.theorem.P060L015O03"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P060L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalLessEqualAntisymmetric",
+    "summary": "For natural m,n, m<=n and n<=m imply m=n.",
+    "dependencies": [
+      "S13.prose-candidate.P060L013",
+      "S13.theorem.P059L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.exercise.P060L020": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalAdditionStrictMonotone",
+    "summary": "For natural m,n,k, m<n implies m+k<n+k.",
+    "dependencies": [
+      "S13.definition.P060L012",
+      "S13.prose-candidate.P058L008",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P060L022": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalMultiplicationStrictMonotone",
+    "summary": "For natural m,n,k, m<n and k nonzero imply m*k<n*k. Preserve the nonzero factor hypothesis.",
+    "dependencies": [
+      "S13.definition.P060L012",
+      "S13.prose-candidate.P058L048",
+      "S13.exercise.P060L020",
+      "S12.prose-candidate.P057L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.exercise.P060L022O02": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NonemptyNaturalsHaveLeast",
+    "summary": "Every nonempty subset E of Omega contains k with k<=m for all m in E.",
+    "dependencies": [
+      "S13.prose-candidate.P060L013",
+      "S12.prose-candidate.P057L025",
+      "S13.theorem.P059L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P060L025": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.Equinumerous",
+    "summary": "Sets E,F are equivalent (equinumerous) iff a bijection between them exists; neither is required to be a subset of Omega.",
+    "dependencies": [
+      "S08.definition.P040L032",
+      "S08.prose-candidate.P039L012",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P060L027": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.EquinumerosityOnPowerSetIsEquivalence",
+    "summary": "Equinumerosity restricted to subsets of a fixed set X is an equivalence relation on its power set.",
+    "dependencies": [
+      "S13.prose-candidate.P060L025",
+      "S05.prose-candidate.P027L042",
+      "S07.definition.P036L007",
+      "S10.definition.P046L024",
+      "S10.definition.P048L008",
+      "S08.prose-candidate.P039L034"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P060L028": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.ProperSubsetOfNaturalEquinumerousSmaller",
+    "summary": "Every proper subset E of natural n is equinumerous with a member of n.",
+    "dependencies": [
+      "S13.prose-candidate.P060L025",
+      "S12.theorem.P054L024",
+      "S13.definition.P060L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P060L036": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.OmegaEquinumerousNonzeroNaturals",
+    "summary": "Successor gives a bijection between Omega and its proper subset Omega minus {0}.",
+    "dependencies": [
+      "S13.prose-candidate.P060L025",
+      "S12.theorem.P054L037",
+      "S12.theorem.P054L032",
+      "S12.prose-candidate.P057L024",
+      "S12.theorem.P054L011"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P060L040": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalNotEquinumerousProperSubset",
+    "summary": "No natural number is equinumerous with a proper subset of itself; induction with removal of a matched point.",
+    "dependencies": [
+      "S13.prose-candidate.P060L025",
+      "S12.theorem.P054L024",
+      "S08.definition.P039L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P061L010": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteSet",
+    "summary": "E is finite iff E is equinumerous with some natural number.",
+    "dependencies": [
+      "S13.prose-candidate.P060L025",
+      "S11.prose-candidate.P052L041"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.definition.P061L010O02": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.InfiniteSet",
+    "summary": "E is infinite iff E is not finite.",
+    "dependencies": [
+      "S13.prose-candidate.P061L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.exercise.P061L011": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.OmegaInfiniteByDefinition",
+    "summary": "Prove directly from the definition of finite that Omega is infinite.",
+    "dependencies": [
+      "S13.definition.P061L010O02",
+      "S13.theorem.P060L040",
+      "S12.exercise.P057L024O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P061L015": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NaturalRepresentativeUnique",
+    "summary": "A set is equinumerous with at most one natural number.",
+    "dependencies": [
+      "S13.prose-candidate.P060L025",
+      "S13.theorem.P059L039",
+      "S13.theorem.P060L009",
+      "S13.theorem.P060L040"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P061L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteNotEquinumerousProperSubset",
+    "summary": "A finite set is not equinumerous with any of its proper subsets.",
+    "dependencies": [
+      "S13.prose-candidate.P061L010",
+      "S13.theorem.P060L040",
+      "S13.prose-candidate.P060L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.exercise.P061L021": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.OmegaInfiniteByProperSubset",
+    "summary": "Prove Omega infinite using its bijection with a proper subset and the finite-set prohibition.",
+    "dependencies": [
+      "S13.definition.P061L010O02",
+      "S13.theorem.P061L019",
+      "S13.prose-candidate.P060L036"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P061L024": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.SubsetOfFiniteIsFinite",
+    "summary": "Every subset of a finite set is finite.",
+    "dependencies": [
+      "S13.prose-candidate.P061L010",
+      "S13.theorem.P060L028"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P061L025": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteCardinality",
+    "summary": "For finite E, #E is the unique natural number equinumerous with E. It is not defined here for infinite sets.",
+    "dependencies": [
+      "S13.prose-candidate.P061L010",
+      "S13.theorem.P061L015"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P061L027": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteCardinalityOperator",
+    "summary": "For fixed X the cardinality assignment is a function from the finite subsets of X to Omega, constructed inside PowerSet(X) times Omega.",
+    "dependencies": [
+      "S13.prose-candidate.P061L025",
+      "S05.prose-candidate.P027L042",
+      "S08.definition.P038L004",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P061L030": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteCardinalityMonotone",
+    "summary": "For finite E,F with E included in F, #E<=#F.",
+    "dependencies": [
+      "S13.prose-candidate.P061L025",
+      "S13.prose-candidate.P060L013",
+      "S13.theorem.P060L028"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P061L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.SumTailEquinumerousRight",
+    "summary": "For natural m,n, the difference (m+n) minus m is equinumerous with n.",
+    "dependencies": [
+      "S13.prose-candidate.P058L008",
+      "S13.prose-candidate.P060L025",
+      "S05.definition.P025L004",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P061L035": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteBinaryUnion",
+    "summary": "The union of two finite sets is finite.",
+    "dependencies": [
+      "S13.prose-candidate.P061L010",
+      "S13.theorem.P061L037",
+      "S13.prose-candidate.P061L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P061L035O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteDisjointUnionCardinality",
+    "summary": "For disjoint finite E,F, #(E union F)=#E+#F.",
+    "dependencies": [
+      "S13.prose-candidate.P061L025",
+      "S04.definition.P023L009",
+      "S13.theorem.P061L037",
+      "S13.theorem.P061L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.prose-candidate.P061L038": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteCartesianProduct",
+    "summary": "The Cartesian product of finite E,F is finite.",
+    "dependencies": [
+      "S13.prose-candidate.P061L010",
+      "S06.prose-candidate.P032L012",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P061L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteProductCardinality",
+    "summary": "For finite E,F, #(E times F)=#E*#F, including empty factors.",
+    "dependencies": [
+      "S13.prose-candidate.P061L025",
+      "S13.prose-candidate.P061L038",
+      "S13.prose-candidate.P058L048"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P061L038O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteFunctionSet",
+    "summary": "For finite E,F the set E^F of functions from F to E is finite, including empty domains and codomains.",
+    "dependencies": [
+      "S13.prose-candidate.P061L010",
+      "S08.definition.P038L020",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.theorem.P061L039O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteFunctionSetCardinality",
+    "summary": "For finite E,F, #(E^F)=(#E)^(#F); the exponent is the domain's cardinality and 0^0=1.",
+    "dependencies": [
+      "S13.prose-candidate.P061L025",
+      "S13.theorem.P061L038O02",
+      "S13.prose-candidate.P059L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.exercise.P061L049": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FiniteUnionOfFiniteSets",
+    "summary": "The union of a finite set of finite sets is finite; no choice axiom is required.",
+    "dependencies": [
+      "S13.prose-candidate.P061L010",
+      "S13.theorem.P061L035",
+      "S12.theorem.P054L024",
+      "S04.prose-candidate.P020L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "source_locator_note": "Exercise heading is extracted at line 49 after its body; the first assertion is at line 45, confirmed from the image."
+  },
+  "S13.exercise.P061L046": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.FinitePowerSetCardinalityRevisited",
+    "summary": "For finite E its power set is finite with cardinality 2^(#E); explicit reprise of the section 5 exercise.",
+    "dependencies": [
+      "S05.exercise.P028L014",
+      "S13.prose-candidate.P061L025",
+      "S13.prose-candidate.P059L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S13.exercise.P061L046O02": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section13.NonemptyFiniteNaturalsHaveGreatest",
+    "summary": "Every nonempty finite subset E of Omega contains k with m<=k for every m in E.",
+    "dependencies": [
+      "S13.prose-candidate.P061L010",
+      "S13.prose-candidate.P060L013",
+      "S13.theorem.P059L039",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
   }
 }
