@@ -254,3 +254,11 @@ Exercise 4(b) incorrectly asks for failure of the “only if” direction withou
 Exercise 10 needs a nonempty family of functions. On the empty space the empty family satisfies multiplication closure and the local condition vacuously but has no zero function. For nonempty spaces, the local condition already forces the family nonempty.
 
 Theorem 72 includes the empty finite subfamily. Theorem 74(e) quantifies every positive epsilon; its (c)-to-(d) proof needs balls of radius epsilon/3, since epsilon/2 gives only a non-strict diameter bound. Exercise 5 retains extended set distance, so empty sets have infinite distance and satisfy positivity.
+
+## Section 6.1: products
+
+PDF images 120–122 were inspected. The established nonempty-factor correction to Theorem 76 also applies to its finite-product extension. The empty indexed product is a singleton, so an empty finite index set remains permitted. Empty spaces are allowed in the projection and closed-graph exercises.
+
+The diameter exception in the introductory uniform-equivalence discussion includes finiteness of diameter: the naturals with their usual metric and with the discrete distance one are uniformly equivalent, but only the latter is bounded. The other four listed properties are invariant under uniform equivalence.
+
+Exercise 3(c) is interpreted as asking whether the compact codomain hypothesis in part (b) is needed. The marked-over letter in the page image is not a separate instruction or an additional hypothesis.

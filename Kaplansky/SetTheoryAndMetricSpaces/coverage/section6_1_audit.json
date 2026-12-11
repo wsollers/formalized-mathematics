@@ -1,0 +1,29 @@
+{
+  "section": "6.1",
+  "source_span": {
+    "start": [
+      120,
+      5
+    ],
+    "end": [
+      122,
+      9
+    ]
+  },
+  "review": "complete",
+  "evidence": "PDF images 120–122 inspected alongside cached text; Section 6.2 on page 122 is not yet audited.",
+  "paragraph_accounting": {
+    "120:7-25": "All three proposed product metrics, their uniform equivalence, invariance of four qualitative properties, diameter exception, chosen product metric and maximum-distance formula retained.",
+    "121:3-17": "Non-Euclidean maximum metric example, open/closed rectangles and their converse failures, coordinate convergence/continuity, separate-versus-joint continuity and continuity of distance retained.",
+    "121:18-25": "Finite-product generalization of all five properties retained. Infinite-product discussion is an explicit deferral to Appendix 3.",
+    "121:26-35": "Theorem 76 retained with the established nonempty-factor correction. Introductory and continued lines excluded as duplicate candidates.",
+    "121:40-122:9": "All four exercises, including all three parts of Exercise 3, retained. Part 3(c) concerns the compact codomain in part (b); a marked-over letter in the image does not change that mathematical dependency."
+  },
+  "domain_decisions": [
+    "Empty spaces remain allowed generally; Theorem 76 and finite-product equivalences require nonempty factors for their reverse implications.",
+    "An empty finite index set gives a singleton product and satisfies all five properties.",
+    "Uniform equivalence need not preserve finiteness of diameter: bounded discrete naturals and the usual unbounded discrete metric are uniformly equivalent. The source diameter exception covers this.",
+    "Projection openness, the projection-closed compactness criterion and the closed graph statements allow empty spaces.",
+    "The general infinite-product discussion remains for Appendix 3."
+  ]
+}

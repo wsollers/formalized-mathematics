@@ -59,14 +59,14 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 5.1 | 58 | 56 | 31 | 25 | 2 |
 | 5.2 | 30 | 30 | 9 | 21 | 0 |
 | 5.3 | 39 | 39 | 16 | 23 | 0 |
-| 6.1 | 9 | 0 | 0 | 0 | 9 |
+| 6.1 | 17 | 13 | 4 | 9 | 4 |
 | 6.2 | 11 | 0 | 0 | 0 | 11 |
 | 6.3 | 15 | 0 | 0 | 0 | 15 |
 | A1 | 13 | 0 | 0 | 0 | 13 |
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **75/79**.
+Numbered theorems verified: **76/79**.
 
 Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 419 source
 declarations, one supporting theorem, and their 420 direct aliases pass the
@@ -165,3 +165,5 @@ Section 5.2 core was committed as `dabc618`. All thirty items are now verified, 
 Section 5.2 was completed in `b3d79f8`. Section 5.3 is fully audited (39 items); all thirteen numbered theorems, four definitions and five bridges/claims are verified. Theorem 74 retains all five equivalent conditions, including the infinite-subset condition. Theorem 75 explicitly requires a nonempty cover to handle empty spaces correctly. The exercise audit records the reversed direction in Exercise 4(b) and the empty-family correction in Exercise 10. Seventeen exercises remain. The build and checker verified 708 source items plus one supporting theorem (1418 declarations and aliases); all recorded Mathlib references in this increment were checked by Lean.
 
 Section 5.3 core was committed as `c609154`. All 39 items are now verified, including all seventeen exercises and all five starred exercises. The proofs include the corrected diagonal-convergence counterexample, positive closed/compact set distance, Dini convergence, the countable dense nonclosed sum of two closed real sets, both compact isometry results, and the irredundant infinite-cover characterization. No new deferrals. Chapter 5 has 125/127 verified items; the Section 5.1 midpoint deferral and Appendix 1 completion discussion remain recorded. The build and checker verified 725 source items plus one supporting theorem (1452 declarations and aliases). Section 6.1 PDF images 120–122 have been reviewed.
+
+Section 5.3 was completed in `af1e88a`. Section 6.1 is fully audited (17 items); its definition, Theorem 76 and all eleven remaining claims/examples are verified. The product and finite-product equivalences retain their nonempty-factor hypotheses. Explicit examples separate the maximum and Euclidean metrics, show boundedness is not a uniform invariant, and disprove the converse from separate to joint continuity. Four exercises remain in progress. The build and checker verified 738 source items plus one supporting theorem (1478 declarations and aliases).

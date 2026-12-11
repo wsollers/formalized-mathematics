@@ -9992,7 +9992,7 @@
     },
     {
       "id": "6.1.prose-candidate.P121L010",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "6.1",
@@ -10002,17 +10002,19 @@
         "printed_page": "107",
         "line_start": 10
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.prose_candidate_P121L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.productConvergence",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductConvergence",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductTopology.lean",
+      "summary": "A sequence in a product converges iff both coordinate sequences converge.",
+      "mathlib_reference": "Prod.tendsto_iff",
+      "proof_origin": "mathlib"
     },
     {
       "id": "6.1.prose-candidate.P121L019",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "section": "6.1",
@@ -10022,33 +10024,15 @@
         "printed_page": "107",
         "line_start": 19
       },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.prose_candidate_P121L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
-    },
-    {
-      "id": "6.1.prose-candidate.P121L027",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "6.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 121,
-        "printed_page": "107",
-        "line_start": 27
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.prose_candidate_P121L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.finiteProductProperties",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.FiniteProductProperties",
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/FiniteProducts.lean",
+      "summary": "For a finite family of nonempty metric spaces, each of completeness, compactness, separability, total boundedness and finite diameter is equivalent to that property for every factor. Empty index sets are permitted.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "theorem-76",
@@ -10064,34 +10048,16 @@
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.theorem_76",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductMetricSpaceProperties",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
+      "dependencies": [],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductProperties.lean",
+      "summary": "For nonempty factors, the maximum-metric product is complete, compact, separable, totally bounded, or of finite diameter iff both factors have the corresponding property. Nonemptiness is required only for the converse implications.",
+      "mathlib_reference": null,
+      "proof_origin": "local",
       "domain_correction": "Require both factors nonempty for all five equivalences; retain unrestricted forward implications separately.",
       "domain_audit": "DOMAIN_AUDIT.md",
-      "domain_issue": "metric-nonempty",
-      "mathlib_reference": null
-    },
-    {
-      "id": "6.1.prose-candidate.P121L031",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "section": "6.1",
-      "source": {
-        "source_id": "SRC-000402",
-        "pdf_page": 121,
-        "printed_page": "107",
-        "line_start": 31
-      },
-      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.prose_candidate_P121L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null,
-      "mathlib_reference": null
+      "domain_issue": "metric-nonempty"
     },
     {
       "id": "6.1.exercise-1",
@@ -10106,12 +10072,14 @@
         "line_start": 40
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.exercise_1",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProjectionOpen",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The first coordinate projection of a metric product is an open map.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.1.exercise-2",
@@ -10126,12 +10094,14 @@
         "line_start": 42
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.exercise_2",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.CompactIffProjectionsClosed",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "A metric space A is compact iff for every metric space B, the projection from A times B to B is a closed map.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.1.exercise-3",
@@ -10146,12 +10116,14 @@
         "line_start": 3
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.exercise_3",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ClosedGraphCriterion",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "Continuous maps between metric spaces have closed graphs; closed graphs imply continuity when the codomain is compact, and a counterexample shows compactness cannot be dropped.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.1.exercise-4",
@@ -10166,12 +10138,14 @@
         "line_start": 8
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.exercise_4",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.DiagonalClosed",
+      "dependencies": [],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
       "lean_file": null,
-      "mathlib_reference": null
+      "summary": "The diagonal of the square of a metric space is closed.",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "6.2.prose-candidate.P122L017",
@@ -18187,6 +18161,226 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_3.UpperSemicontinuousCriterion",
       "mathlib_reference": "upperSemicontinuous_iff_isClosed_preimage",
       "proof_origin": "mathlib"
+    },
+    {
+      "id": "6.1.definition.P120L021O01",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 120,
+        "printed_page": "106",
+        "line_start": 21
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductProperties.lean",
+      "source_review": "image-reviewed",
+      "summary": "The chosen product metric is Mathlib's maximum metric.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.productMetric",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductMetric",
+      "mathlib_reference": "Prod.metricSpaceMax",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "6.1.theorem.P120L025O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 120,
+        "printed_page": "106",
+        "line_start": 25
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductMetrics.lean",
+      "source_review": "image-reviewed",
+      "summary": "The product distance is the maximum of the two coordinate distances.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.productDistance",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductDistance",
+      "mathlib_reference": "Prod.dist_eq",
+      "proof_origin": "mathlib"
+    },
+    {
+      "id": "6.1.theorem.P120L012O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 120,
+        "printed_page": "106",
+        "line_start": 12
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductMetrics.lean",
+      "source_review": "image-reviewed",
+      "summary": "The sum, Euclidean and maximum product metrics are Mathlib WithLp metrics for p=1,2,infinity and induce the same uniform structure.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.alternativeProductMetrics",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.AlternativeProductMetrics",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.1.theorem.P120L018O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 120,
+        "printed_page": "106",
+        "line_start": 18
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductMetrics.lean",
+      "source_review": "image-reviewed",
+      "summary": "A uniform equivalence preserves completeness, compactness, separability and total boundedness.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.uniformEquivalenceProperties",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.UniformEquivalenceProperties",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.1.example.P120L019O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 120,
+        "printed_page": "106",
+        "line_start": 19
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/BoundedUniformMetric.lean",
+      "source_review": "image-reviewed",
+      "summary": "Diameter and its finiteness need not be invariant under a uniform equivalence: bounded and unbounded discrete metrics on the naturals witness this.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.diameterNotUniformInvariant",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.DiameterNotUniformInvariant",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.1.example.P121L003O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 121,
+        "printed_page": "107",
+        "line_start": 3
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductMetrics.lean",
+      "source_review": "image-reviewed",
+      "summary": "The maximum product distance on the real plane differs from its Euclidean distance.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.productPlaneNotEuclidean",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductPlaneNotEuclidean",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.1.theorem.P121L006O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 121,
+        "printed_page": "107",
+        "line_start": 6
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductTopology.lean",
+      "source_review": "image-reviewed",
+      "summary": "Products of open sets are open and products of closed sets are closed; there exist open and closed subsets of a product which are not rectangles.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.productOpenClosed",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductOpenClosed",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.1.theorem.P121L011O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 121,
+        "printed_page": "107",
+        "line_start": 11
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductTopology.lean",
+      "source_review": "image-reviewed",
+      "summary": "A map into a metric product is continuous iff both coordinates are continuous.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.continuousIntoProduct",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ContinuousIntoProduct",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.1.example.P121L013O01",
+      "kind": "example",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 121,
+        "printed_page": "107",
+        "line_start": 13
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/SeparateContinuity.lean",
+      "source_review": "image-reviewed",
+      "summary": "Joint continuity implies separate continuity, but the converse fails.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.separateContinuityInsufficient",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.SeparateContinuityInsufficient",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "6.1.theorem.P121L016O01",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "section": "6.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 121,
+        "printed_page": "107",
+        "line_start": 16
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductTopology.lean",
+      "source_review": "image-reviewed",
+      "summary": "The distance function is jointly continuous on the square of a metric space.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.distanceContinuous",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.DistanceContinuous",
+      "mathlib_reference": "continuous_dist",
+      "proof_origin": "mathlib"
     }
   ],
   "excluded_candidates": {
@@ -18295,7 +18489,9 @@
     "5.3.prose-candidate.P116L044": "Continuation of Theorem 74 proof-local diagonal construction.",
     "5.3.prose-candidate.P117L027": "Proof-local subsequence argument in Theorem 75.",
     "5.3.prose-candidate.P118L004": "Continuation of Exercise 4(a), retained with both exercise parts.",
-    "5.3.prose-candidate.P118L036": "Hint for Exercise 12, retained as part of that exercise."
+    "5.3.prose-candidate.P118L036": "Hint for Exercise 12, retained as part of that exercise.",
+    "6.1.prose-candidate.P121L027": "Introduction to Theorem 76, not an additional assertion.",
+    "6.1.prose-candidate.P121L031": "Continuation of Theorem 76, all five properties retained there."
   },
   "supporting_declarations": [
     {
@@ -19153,14 +19349,14 @@
       "printed_page": "106",
       "librarian_printed_page": "106",
       "librarian_text_sha256": "a2b271dfd85691251d73f059e576c631128932af5cceb417557494380238224d",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 121,
       "printed_page": "107",
       "librarian_printed_page": "107",
       "librarian_text_sha256": "f4ecde46279e116720c1c64109d8660194f5f7550d9a47aac53071cbbf98f369",
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 122,

@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 726,
-  "checked_constants_including_aliases": 1452,
+  "checked_declarations": 739,
+  "checked_constants_including_aliases": 1478,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -3588,6 +3588,36 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.productConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.finiteProductProperties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.FiniteProductProperties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.theorem_76": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductMetricSpaceProperties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -5750,6 +5780,106 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.productMetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductMetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.productDistance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductDistance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.alternativeProductMetrics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.AlternativeProductMetrics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.uniformEquivalenceProperties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.UniformEquivalenceProperties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.diameterNotUniformInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.DiameterNotUniformInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.productPlaneNotEuclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductPlaneNotEuclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.productOpenClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ProductOpenClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.continuousIntoProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.ContinuousIntoProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.separateContinuityInsufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.SeparateContinuityInsufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.distanceContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section6_1.DistanceContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -6126,7 +6256,13 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/IrredundantCovers.lean": "00023fe8a08e7ca909f7e781811c425c07dd2f7f72be702a5c1dc8206698ae07",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/LebesgueExercises.lean": "93d570159500483e85b502467fa75d5201c80273cbe187ca8242c2057fb8db44",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_3/Precompactness.lean": "3207878f56e99a6a45b4eeb305c1de929de14fcaa1146942979ba0ae8e8c12f7",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "b511634b6bc0ed4a48811e88c553d6e86e5dcb61b338d725afd2f8d9cc224a0d",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/BoundedUniformMetric.lean": "c4e30ebe7dd955d1441e4a13fd074e12e36babaf5e94f57985a0d773bef4f986",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/FiniteProducts.lean": "10d3dddb02dd776bc38bdb19638f435a85f57fc0521d209d7cf85d4b86d01b1f",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductMetrics.lean": "e8a59f29de65dfefa021958fd3af6a3ae249ac0ffb32099928636b75635cf504",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductProperties.lean": "528cd01a1664c3ea4f14a5d621181b0a330d6f715f804f116d09825f95965e1b",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/ProductTopology.lean": "325d35250557eb1399eaf4c34cdd920e4dfa69a5c2790ed9bc5a66354ec0eb1e",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section6_1/SeparateContinuity.lean": "7ca799940c67cf4ce0f548d08378c7d305f310ad23c851c32ebb6ec51be8fc91",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "a5404f76694eeb3e3059f89a33a97f378996f0932ace86886a3ac679eeb378c4",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
