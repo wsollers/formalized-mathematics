@@ -1,3 +1,7 @@
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompactnessExamples
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CountabilityExamples
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SequentialClosure
+import Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ProductMetrizable
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix3.TopologyCounterexamples
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix3.Definitions
 import Kaplansky.SetTheoryAndMetricSpaces.Appendix3.TopologyBasics

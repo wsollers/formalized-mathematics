@@ -64,13 +64,13 @@ Statuses:
 - `implemented`: declaration and alias written, awaiting current verification.
 - `verified`: compiler and axiom audit succeeded for the implementation.
 
-Sections 1.1-1.3 have been reviewed against PDF images 15-28. The thirteen
-pages PDF 15-27 are fully audited; PDF 28 is audited through line 36.
-`opening_audit.json` and `section1_3_audit.json` record paragraph accounting and
-scope decisions. Definitions, defining properties, laws, examples, exercises
-and representation claims have source records. Inventory completion is distinct
-from proof completion: all previous implementations were withdrawn on
-2026-12-10; the reviewed source entries remain inventoried.
+All 154 PDF pages have been audited against page images as of 2026-12-11.
+The section audits cover every section through 6.3 and Appendixes 1–3;
+`coverage/book_audit.json` accounts for the front matter, blank pages,
+bibliography and index. All candidates are classified or excluded with reasons.
+Inventory completion is distinct from proof completion: 889 of 893 source
+items are verified; four unproved items have explicit reasons in
+`coverage/issues.json`.
 `exclusions.json` records reviewed duplicate candidates and nonmathematical
 prose, with reasons; excluded items cannot also have review overlays.
 

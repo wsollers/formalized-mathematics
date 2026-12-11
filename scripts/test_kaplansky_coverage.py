@@ -28,6 +28,7 @@ class KaplanskyCoverageTests(unittest.TestCase):
 
     def test_missing_review_cannot_be_promoted(self):
         row = next(i for i in self.manifest["items"] if i["id"] == "theorem-79")
+        row["source_review"] = "located"
         row["status"] = "verified"
         self.assertTrue(any("missing source review" in e for e in coverage.validate_manifest(self.manifest)))
 

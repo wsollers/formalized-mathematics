@@ -1,0 +1,22 @@
+{
+  "source_id": "SRC-000402",
+  "date": "2026-12-11",
+  "page_count": 154,
+  "review": "complete",
+  "evidence": "All main-text and appendix pages are accounted for by the section audits. The remaining front matter, divider, bibliography and index images were inspected alongside cached text.",
+  "nonmathematical_pages": {
+    "1-5": "Cover, series list, title/copyright pages and dedication.",
+    "6": "Blank.",
+    "7-9": "Contents; references to audited body sections, not additional statements.",
+    "10": "Blank.",
+    "11-12": "Preface: course history, pedagogical intentions, starred-exercise convention and acknowledgments; no separate mathematical assertions.",
+    "13": "Half-title.",
+    "14": "Blank.",
+    "129": "Appendixes divider.",
+    "130": "Blank.",
+    "147-149": "Annotated bibliography: descriptions of external books, not mathematical statements of this book.",
+    "150": "Blank.",
+    "151-154": "Index: references to already audited body and appendix notions, not new definitions or claims."
+  },
+  "proof_completion": "Separate from source audit: four reviewed items remain unproved with reasons in issues.json."
+}

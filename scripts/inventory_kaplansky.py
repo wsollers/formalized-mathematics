@@ -211,11 +211,18 @@ def generate(source, reviews=None, additions=None, page_reviews=None, exclusions
     for row in rows:
         row.update(reviews.get(row["id"], {}))
         row.setdefault("mathlib_reference", None)
+    inventory_complete = (
+        all(page_reviews.get(str(p["pdf_page"])) == "complete" for p in source["pages"])
+        and all(r.get("source_review") in ("text-reviewed", "image-reviewed")
+                and r["kind"] != "prose-candidate" and r["status"] != "located" for r in rows)
+    )
     roman = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv"]
     return {"schema_version": 1, "source_id": SOURCE_ID, "source_sha256": SOURCE_SHA,
             "pdf_pages": 154, "numbered_heading_inventory_complete": True,
-            "full_source_inventory_complete": False,
-            "note": "Candidate locations only; prose detection is not exhaustive, and exercise subparts need review.",
+            "full_source_inventory_complete": inventory_complete,
+            "note": ("All pages and mathematical items audited; proof completion is recorded separately."
+                     if inventory_complete else
+                     "Candidate locations only; prose detection is not exhaustive, and exercise subparts need review."),
             "items": rows, "excluded_candidates": exclusions, "supporting_declarations": [],
             "pages": [{"pdf_page": p["pdf_page"],
                        "printed_page": roman[p["pdf_page"]-1] if p["pdf_page"] <= 14 else str(p["pdf_page"]-14),

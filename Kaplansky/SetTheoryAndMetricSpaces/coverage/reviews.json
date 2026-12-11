@@ -11181,14 +11181,18 @@
   },
   "A3.prose-candidate.P145L018": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "For nontrivial factors, the product is metrizable iff all factors are metrizable and the index type is countable.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.productMetrizableCriterion",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ProductMetrizableCriterion",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/ProductMetrizable.lean",
+    "mathlib_reference": [
+      "Topology.IsEmbedding.metrizableSpace",
+      "exists_finset_piecewise_mem_of_mem_nhds",
+      "Filter.exists_antitone_basis"
+    ],
     "proof_origin": "local"
   },
   "A3.definition.P142L005O01": {
@@ -11493,14 +11497,18 @@
   },
   "A3.theorem.P142L020O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "There exists a topological space with a sequentially closed nonclosed subset.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.sequentiallyClosedNotClosed",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SequentiallyClosedNotClosed",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/SequentialClosure.lean",
+    "mathlib_reference": [
+      "TopologicalSpace",
+      "IsSeqClosed",
+      "Set.countable_range"
+    ],
     "proof_origin": "local"
   },
   "A3.theorem.P142L026O01": {
@@ -11563,26 +11571,36 @@
   },
   "A3.theorem.P143L003O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Separability, Lindelofness and second countability are distinct outside metric spaces: retain witnesses separating separability from Lindelofness and showing that their conjunction need not imply second countability.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.countabilityPropertiesDistinct",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CountabilityPropertiesDistinct",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/CountabilityExamples.lean",
+    "mathlib_reference": [
+      "IsLindelof.elim_countable_subcover",
+      "CofiniteTopology",
+      "Filter.countable_compl_ker"
+    ],
     "proof_origin": "local"
   },
   "A3.theorem.P143L021O01": {
     "kind": "theorem",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Compactness, sequential compactness and the countable compactness condition are not all equivalent for general topological spaces; retain witnesses for compact not sequentially compact and sequentially compact not compact.",
     "dependencies": [],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.compactnessPropertiesDistinct",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompactnessPropertiesDistinct",
-    "lean_file": null,
-    "mathlib_reference": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/CompactnessExamples.lean",
+    "mathlib_reference": [
+      "wellQuasiOrdered_le",
+      "WellQuasiOrdered.exists_monotone_subseq",
+      "tendsto_atTop_ciSup",
+      "Ordinal.bddAbove_of_small",
+      "IsCompact.bddAbove"
+    ],
     "proof_origin": "local"
   },
   "A3.theorem.P143L026O01": {

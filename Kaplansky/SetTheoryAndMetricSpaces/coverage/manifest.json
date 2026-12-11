@@ -4,8 +4,8 @@
   "source_sha256": "ed6b85f0e33430dd1d68644a4020fff532a00290f6efd4f7d033499851155bd1",
   "pdf_pages": 154,
   "numbered_heading_inventory_complete": true,
-  "full_source_inventory_complete": false,
-  "note": "Candidate locations only; prose detection is not exhaustive, and exercise subparts need review.",
+  "full_source_inventory_complete": true,
+  "note": "All pages and mathematical items audited; proof completion is recorded separately.",
   "items": [
     {
       "id": "1.1.prose-candidate.P015L012",
@@ -11207,11 +11207,15 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.productMetrizableCriterion",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.ProductMetrizableCriterion",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/ProductMetrizable.lean",
       "summary": "For nontrivial factors, the product is metrizable iff all factors are metrizable and the index type is countable.",
-      "mathlib_reference": null,
+      "mathlib_reference": [
+        "Topology.IsEmbedding.metrizableSpace",
+        "exists_finset_piecewise_mem_of_mem_nhds",
+        "Filter.exists_antitone_basis"
+      ],
       "proof_origin": "local"
     },
     {
@@ -20225,14 +20229,18 @@
         "printed_page": "128",
         "line_start": 20
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/SequentialClosure.lean",
       "source_review": "image-reviewed",
       "summary": "There exists a topological space with a sequentially closed nonclosed subset.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.sequentiallyClosedNotClosed",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.SequentiallyClosedNotClosed",
-      "mathlib_reference": null,
+      "mathlib_reference": [
+        "TopologicalSpace",
+        "IsSeqClosed",
+        "Set.countable_range"
+      ],
       "proof_origin": "local"
     },
     {
@@ -20345,14 +20353,18 @@
         "printed_page": "129",
         "line_start": 3
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/CountabilityExamples.lean",
       "source_review": "image-reviewed",
       "summary": "Separability, Lindelofness and second countability are distinct outside metric spaces: retain witnesses separating separability from Lindelofness and showing that their conjunction need not imply second countability.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.countabilityPropertiesDistinct",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CountabilityPropertiesDistinct",
-      "mathlib_reference": null,
+      "mathlib_reference": [
+        "IsLindelof.elim_countable_subcover",
+        "CofiniteTopology",
+        "Filter.countable_compl_ker"
+      ],
       "proof_origin": "local"
     },
     {
@@ -20367,14 +20379,20 @@
         "printed_page": "129",
         "line_start": 21
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix3/CompactnessExamples.lean",
       "source_review": "image-reviewed",
       "summary": "Compactness, sequential compactness and the countable compactness condition are not all equivalent for general topological spaces; retain witnesses for compact not sequentially compact and sequentially compact not compact.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.compactnessPropertiesDistinct",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix3.CompactnessPropertiesDistinct",
-      "mathlib_reference": null,
+      "mathlib_reference": [
+        "wellQuasiOrdered_le",
+        "WellQuasiOrdered.exists_monotone_subseq",
+        "tendsto_atTop_ciSup",
+        "Ordinal.bddAbove_of_small",
+        "IsCompact.bddAbove"
+      ],
       "proof_origin": "local"
     },
     {
@@ -20782,98 +20800,98 @@
       "printed_page": "i",
       "librarian_printed_page": "i",
       "librarian_text_sha256": "256d2afccdd6b9efa52b93eeec49afe484c5929a77578b017a09e50e343f2dab",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 2,
       "printed_page": "ii",
       "librarian_printed_page": "ii",
       "librarian_text_sha256": "603805dad27f9e5702a5b6ea7c0db0085a3a2cf9cf29646f66e9ba8cea34049b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 3,
       "printed_page": "iii",
       "librarian_printed_page": "iii",
       "librarian_text_sha256": "059df4c42bc236e786654e041c51fe0141e08fa3e567422d96d8bd448128e07b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 4,
       "printed_page": "iv",
       "librarian_printed_page": "iv",
       "librarian_text_sha256": "2999ff20b6d98d440aa9a2be2afafccde67ee3745e9908ef093590baa08c82cb",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 5,
       "printed_page": "v",
       "librarian_printed_page": "v",
       "librarian_text_sha256": "4d31461e873f2614b61ea31bf00f5ad904efd793aff6f6ab50a0db0278b06b13",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 6,
       "printed_page": "vi",
       "librarian_printed_page": "vi",
       "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 7,
       "printed_page": "vii",
       "librarian_printed_page": "1",
       "librarian_text_sha256": "28629525cc6a4f287bd1e7d72d17134121bb61f29ebed2e2264c56c1ac8a9f2f",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 8,
       "printed_page": "viii",
       "librarian_printed_page": "2",
       "librarian_text_sha256": "b002fffa2ba8f5780a81350d107e8be870c144839f9f20d428bd3f55ec45129a",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 9,
       "printed_page": "ix",
       "librarian_printed_page": "3",
       "librarian_text_sha256": "7ed1a3acc4a5e2e7203d3f1f6b10c6dd96cb0881eaf63c758390dc90548429aa",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 10,
       "printed_page": "x",
       "librarian_printed_page": "4",
       "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 11,
       "printed_page": "xi",
       "librarian_printed_page": "5",
       "librarian_text_sha256": "294b6e458bbdcf117a9ccc6a544581ff5224d028fef79478c0c7e4cd294eadb2",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 12,
       "printed_page": "xii",
       "librarian_printed_page": "6",
       "librarian_text_sha256": "1054dc246827918004accdba6cc96bda108343602da57b206f814fd1584b6e60",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 13,
       "printed_page": "xiii",
       "librarian_printed_page": "xiii",
       "librarian_text_sha256": "5c312d0c4b8661bd2fcb42724f1201b25868b5cb9dc9a65da2cc2dfdf60b5aa0",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 14,
       "printed_page": "xiv",
       "librarian_printed_page": "xiv",
       "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 15,
@@ -21678,14 +21696,14 @@
       "printed_page": "115",
       "librarian_printed_page": "115",
       "librarian_text_sha256": "2fb3efb5e570a3a7ffb6e3e17d1c19b35ebb29b0ba16e068395bfe00cd47c836",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 130,
       "printed_page": "116",
       "librarian_printed_page": "116",
       "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 131,
@@ -21804,56 +21822,56 @@
       "printed_page": "133",
       "librarian_printed_page": "133",
       "librarian_text_sha256": "0a8941ca78b1ce40a592f0b403efc79699a3d5059c26d149ca637c1c8b8dc074",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 148,
       "printed_page": "134",
       "librarian_printed_page": "134",
       "librarian_text_sha256": "0378162ab39e049ae8c89b748babe491320a9fe9e3db0d65795b4b7995c8b7b4",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 149,
       "printed_page": "135",
       "librarian_printed_page": "135",
       "librarian_text_sha256": "5817bd8e37d05d591ce11a4ce2f96a48568681bb508c75fe6568d03233f71a37",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 150,
       "printed_page": "136",
       "librarian_printed_page": "136",
       "librarian_text_sha256": "7446e89419a3be95a90b99f51004624f1ffe50927caa033472888c26e50bc504",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 151,
       "printed_page": "137",
       "librarian_printed_page": "137",
       "librarian_text_sha256": "9ecb1eb4e5d1bc60fe0762ecfaf4c7a0ff6b0019d0ced063b5a8e0bba6f1eafd",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 152,
       "printed_page": "138",
       "librarian_printed_page": "138",
       "librarian_text_sha256": "997a7cd6e38d54270840588a09c85b2433516167a90d36c1eca0d18e60bfcf04",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 153,
       "printed_page": "139",
       "librarian_printed_page": "139",
       "librarian_text_sha256": "0c8a7729e88eed07bce9c4d9b373cd4dd3ed5a55de523c43e10377150909797b",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 154,
       "printed_page": "140",
       "librarian_printed_page": "140",
       "librarian_text_sha256": "4fbff8e46e8741158a5ab447ca18cb41ad195b8543fb3c281f1d8c98304ee947",
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     }
   ]
 }
