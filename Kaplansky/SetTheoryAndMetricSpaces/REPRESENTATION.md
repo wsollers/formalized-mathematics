@@ -88,8 +88,8 @@ in Figure 4 and pairwise non-isomorphism. An arbitrary partial order on `Fin 3`
 is encoded using classical decidability; the final theorem transports the
 result along an exhaustive bijection to any universe-polymorphic carrier.
 No order axioms or classification assertions are assumed in that encoding.
-Exercise 7 supplies the four-element classification below; the five-element
-lattice classification remains open.
+Exercises 7 and 8 supply the four-element order and five-element lattice
+classifications below.
 
 Figure 6 is represented on `Fin 4`: 0 and 1 are the lower points, 2 and 3 the
 upper points. Its order axioms and lack of a least upper bound are proved with
@@ -161,3 +161,26 @@ from the repository root to regenerate the tables, certificate witnesses,
 data and SVG. The script preserves the hand-written transport proof section.
 Byte-for-byte regeneration was checked. Generated certificates must still
 pass the Kaplansky build and axiom audit before being counted as verified.
+
+## Five-element lattice classification
+
+Exercise 8 uses the verified finite-subset bound theorem to obtain distinct
+bottom and top elements. After labeling them 0 and 4, the remaining three
+elements inherit a partial order. The three-element classification gives
+exactly five possibilities, and adjoining the endpoints reconstructs every
+comparison. Order isomorphisms preserve the endpoints; a finite kernel check
+then proves pairwise distinction of the five representatives. The source
+theorem handles an arbitrary carrier with an exhaustive bijection from Fin 5.
+
+Explicit join and meet tables are generated and checked against all six
+universal-property laws. Both distributive identities are then checked for
+every triple. Exactly representative 0 (M3) and representative 1 (N5) fail;
+the other three are distributive. For example, in M3 the triple (1,2,3)
+violates meet-over-join, and in N5 the triple (2,1,3) violates that identity.
+The [five Hasse diagrams](Section1_3/FiveLattices.svg) use the same labels.
+
+Run `python Kaplansky/SetTheoryAndMetricSpaces/tools/generate_five_lattices.py`
+from the repository root to regenerate operation tables and SVG, preserving
+the hand-written source theorem. Byte-for-byte regeneration and visual
+inspection were completed. Generated tables are untrusted inputs to the Lean
+proofs; no custom or native-evaluation axioms are used.

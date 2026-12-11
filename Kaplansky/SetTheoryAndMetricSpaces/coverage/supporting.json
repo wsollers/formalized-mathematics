@@ -741,5 +741,239 @@
     "status": "verified",
     "purpose": "Kernel check: exactly representative 13 (diamond) and 15 (chain) are lattices.",
     "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveRelation",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveRelation",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Extend a three-point relation by bottom 0 and top 4.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveRelationDecidable",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveRelationDecidable",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Decidability of the endpoint extension relation.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveMiddle",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveMiddle",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Embed three middle indices as 1, 2, 3 in Fin 5.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveMiddleInjective",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveMiddleInjective",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "The middle-index embedding is injective.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveMap",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveMap",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Encode a function on five points by its five values.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveLift",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveLift",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Extend a map of middle points by fixing the endpoints.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveCases",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCases",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Exhaustive case split for Fin 5.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveEndpointEnumeration",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveEndpointEnumeration",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Distinct chosen endpoints can be completed to an exhaustive bijection on five points.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveLiftBijectionCertificate",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveLiftBijectionCertificate",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Kernel enumeration checks that injective middle maps extend to bijections.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveLiftBijection",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveLiftBijection",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Lift any injective function on Fin 3 to an endpoint-fixing bijection on Fin 5.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveRelationMiddle",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveRelationMiddle",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "The extended relation restricts to the original middle relation.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveLiftRelation",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveLiftRelation",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Lift a middle order isomorphism while preserving and reflecting all comparisons.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveCanonicalValid",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCanonicalValid",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Kernel proof that the five extended representatives are partial orders.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveCanonicalOrder",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCanonicalOrder",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "The five concrete lattice-order representatives.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveReconstruction",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveReconstruction",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "A bounded five-point order is determined by its middle relation and endpoints.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveBoundedClassification",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveBoundedClassification",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Reduce bounded five-point order classification to the verified three-point classification.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveFinLatticeClassification",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveFinLatticeClassification",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Finite lattice bounds supply endpoints and hence classification on Fin 5.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveCanonicalEndpoints",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCanonicalEndpoints",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Kernel verification of bottom and top in every representative.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveFixedEndpointDistinct",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveFixedEndpointDistinct",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Kernel enumeration distinguishes the representatives under endpoint-fixing bijections.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveCanonicalDistinct",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCanonicalDistinct",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Every order isomorphism preserves endpoints; the five representatives are pairwise distinct.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.orderIsomorphismReflectsLattice",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderIsomorphismReflectsLattice",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean",
+    "status": "verified",
+    "purpose": "Pull back pairwise least upper and greatest lower bounds along an order isomorphism.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveJoin",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveJoin",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLatticeTables.lean",
+    "status": "verified",
+    "purpose": "Generated join tables for the five representatives.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveMeet",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveMeet",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLatticeTables.lean",
+    "status": "verified",
+    "purpose": "Generated meet tables for the five representatives.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveOperationLaws",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveOperationLaws",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLatticeTables.lean",
+    "status": "verified",
+    "purpose": "Kernel verification of all six join and meet universal properties.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveCanonicalOperations",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCanonicalOperations",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLatticeTables.lean",
+    "status": "verified",
+    "purpose": "Explicit lattice operations built from the verified tables.",
+    "dependencies": []
+  },
+  {
+    "id": "support:Section1_3.fiveDistributivity",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveDistributivity",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLatticeTables.lean",
+    "status": "verified",
+    "purpose": "Kernel verification that exactly representatives 0 (M3) and 1 (N5) fail distributivity.",
+    "dependencies": []
   }
 ]

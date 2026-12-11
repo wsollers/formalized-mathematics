@@ -1934,7 +1934,7 @@
   },
   "1.3.exercise-8": {
     "kind": "exercise",
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "summary": "Classify the five five-element lattices up to isomorphism and identify the two nondistributive types.",
     "dependencies": [
@@ -1943,7 +1943,7 @@
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_8",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiveElementLatticeClassification",
-    "lean_file": null
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLatticeTables.lean"
   },
   "1.3.exercise-9": {
     "kind": "exercise",

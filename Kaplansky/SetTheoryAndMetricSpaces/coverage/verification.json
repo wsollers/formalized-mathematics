@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 198,
-  "checked_constants_including_aliases": 314,
+  "checked_declarations": 225,
+  "checked_constants_including_aliases": 342,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.exercise_1": [
       "propext",
@@ -146,6 +146,16 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourElementPosetClassification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.exercise_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiveElementLatticeClassification": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -624,6 +634,93 @@
       "propext",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveRelation": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveRelationDecidable": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveMiddle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveMiddleInjective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveLift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCases": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveEndpointEnumeration": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveLiftBijectionCertificate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveLiftBijection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveRelationMiddle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveLiftRelation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCanonicalValid": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCanonicalOrder": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveReconstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveBoundedClassification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveFinLatticeClassification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCanonicalEndpoints": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveFixedEndpointDistinct": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCanonicalDistinct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveJoin": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveMeet": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveOperationLaws": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveCanonicalOperations": [
+      "propext"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveDistributivity": [
+      "propext"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.Membership": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.inclusion": [],
@@ -796,7 +893,9 @@
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourMap": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourCanonicalValid": [],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourCanonicalOrder": [],
-    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourTableDistinct": []
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourTableDistinct": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fiveMap": [],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.orderIsomorphismReflectsLattice": []
   },
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "f75db24b70bbdb5c6bd5b6415892d8cc4b0b41f772d14b063f6a0db8ecaa7c26",
@@ -807,6 +906,8 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteChainCriterion.lean": "4a0ef800b3bfd2b8d7ca1251592645dcd9d5beee5f1cba0dce3778ed8e495fce",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteExamples.lean": "3db58f1c8771078d4b1c4ea92c4740fb1646b1e5fb95f623936cbf1c2e1011c7",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiniteOrderType.lean": "34e3c2aa5bd1738fa9c25b7603f8d9a2d2ab50265836584b524f0e8d847d957f",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLattices.lean": "dcc241e49db37c1c23acc1077e7e6e4db75b82cea009b5b8581019d335bd65e7",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FiveLatticeTables.lean": "3dc61c228f61ce7ccfd18e030c7cfa9068d2ecc177faac4881500af464290e62",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/FourOrders.lean": "256e3cee7e66626dbf096276908f301849114c00d03d1917aedfebc11ec56a4d",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Lattices.lean": "3f145bcaf139e50c8290297d35f2c38dbbd39b29e4cc25ffe4082067b2fd23c8",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Order.lean": "a498f44f133e521cadcc71c092f485c0a0a3bb88fe5e82b2fa07e2ed8a9751b6",
@@ -815,7 +916,7 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Segments.lean": "380268642972fa43b1dbd2849c26074b694cd5d7c6a852c44d1a66e9deb831a9",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean": "2bcb7253c89e576c315b9146a341b6b2e2f7583d8c3cc5efce1f965bd168b072",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean": "643476c1c6dcb7488ccbda1659a2f4c44ff4ba6e2052fadcf20c216342dbbcc0",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "4d41622e8facc719c0e5e35237b10a0cb2a0e389e03dd87d9d04ad8909b2186b",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "058c69a9d6ef40cb44fafab7208dbda3f88eb15f2b843f016e6bf6c51dcd48f0",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
