@@ -48,7 +48,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 2.4 | 9 | 9 | 4 | 5 | 0 |
 | 2.5 | 9 | 9 | 5 | 4 | 0 |
 | 2.6 | 30 | 30 | 15 | 15 | 0 |
-| 3.1 | 27 | 25 | 10 | 15 | 2 |
+| 3.1 | 27 | 27 | 10 | 17 | 0 |
 | 3.2 | 15 | 0 | 0 | 0 | 15 |
 | 3.3 | 17 | 0 | 0 | 0 | 17 |
 | 3.4 | 6 | 0 | 0 | 0 | 6 |
@@ -68,9 +68,9 @@ or tactics, including the concrete examples. Every cited name is recorded in
 
 Numbered theorems verified: **23/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 385 source
-declarations, one supporting theorem, and their 386 direct aliases pass the
-transitive axiom audit (772 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 387 source
+declarations, one supporting theorem, and their 388 direct aliases pass the
+transitive axiom audit (776 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -122,10 +122,9 @@ finite exponents and the Exercise 11 label correction are explicit.
 
 Chapter 2’s audited inventory is complete: 143 verified entries and
 Theorems 1–16. No starred exercise was deferred.
-Section 3.1 has 25/27 entries verified: all definitions, Theorems 17–23,
-all five claims/examples, and Exercises 1–9. The rational example has an
-explicit two-block order embedding; finite well-orders are counted by
-permutations. Exercise 8 uses a countable greedy construction, and Exercise
-9 extracts cofinal records from a well-order. Exercises 10–11 remain open;
-no exercise has been deferred.
+Section 3.1 is complete: all 27 entries, including all eleven exercises and
+all four starred exercises. Permutations supply the lower bound for the
+number of orders; relations supply the upper bound. Exercise 11 separates
+the accessible initial part from the reverse-well-founded final part.
+No starred exercise has been deferred. Next: Section 3.2, whose images are reviewed.
 The rest of the book remains open; a successful build is not full coverage.

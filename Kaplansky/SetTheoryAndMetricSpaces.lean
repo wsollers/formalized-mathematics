@@ -21,3 +21,5 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionCounts
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrders
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.Examples
 import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.Exercises
+import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.OrderCounts
+import Kaplansky.SetTheoryAndMetricSpaces.Section3_1.Decomposition

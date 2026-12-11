@@ -5046,9 +5046,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_10",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.CardinalityOfOrders",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/OrderCounts.lean",
       "summary": "For infinite D, each of the collections of partial, linear, and well-orders on D has cardinality 2^#D.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -5068,9 +5068,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_11",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrderReverseWellOrderDecomposition",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/Decomposition.lean",
       "summary": "If every nonempty subset of a linear order has a greatest or least element, a lower well-ordered part and an upper reverse-well-ordered part partition the order.",
       "mathlib_reference": null,
       "proof_origin": "local"

@@ -191,3 +191,6 @@ aliases pass the build and axiom audit; remaining claims and exercises are open.
 Section 3.1 now has all five prose claims/examples and Exercises 1–9
 verified. The finite-union exercise includes an explicit infinite-union
 counterexample. The two remaining starred exercises are still in progress.
+
+Section 3.1 is complete: all 27 items, Theorems 17–23 and all eleven
+exercises are verified. All four starred exercises have proofs.

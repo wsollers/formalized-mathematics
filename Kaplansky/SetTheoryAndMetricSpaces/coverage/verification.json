@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 386,
-  "checked_constants_including_aliases": 772,
+  "checked_declarations": 388,
+  "checked_constants_including_aliases": 776,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -1500,6 +1500,26 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.CardinalityOfOrders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.exercise_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section3_1.WellOrderReverseWellOrderDecomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -2829,10 +2849,12 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_5/Multiplication.lean": "3a978cdba5ac965fdca5ed5ed0bebb3850ad0bce14d8e3e59f746a2b17bfa20d",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean": "3fcd103b50a93567a867a308144a23f70194def7108ebd3f7e631e8533333a4b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/FunctionCounts.lean": "9501e1636f6a205ad7704b41680aafa78129a2e27c047b2a6a857b5fc32a736d",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/Decomposition.lean": "a0c2e239b68882ef120c30481d962e0480409bc8164e506fe7f09fa0ecc65565",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/Examples.lean": "1934225f5bb1b4e221569f5c2eb397eb4a995118e6114b02f0eeaa9e63b7dba8",
-    "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/Exercises.lean": "0653c90b28e7cabaa069d5898585463b8ae21792e01080baf7add16f6a1d7f03",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/Exercises.lean": "265274646862449bcd95b795618b45790a643b60e48483617357e71b09e82939",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/OrderCounts.lean": "7e8673b22a479f0591f46470f982e28322f754a2d7aa6ea8fefc611a6eb366e8",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_1/WellOrders.lean": "3ac41d7194bb0f189cf7f40c28a8b754b42a951414436e9e7096f12f2f809dd7",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "925d81f72d6ff1b804a9a7f8dad663963254833e3546173daa4761de5495d878",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "3818033f0e7cff5190410f817841b5862ea132927d8db032212576ab85d83520",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
