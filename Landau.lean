@@ -1,1 +1,1 @@
-import Landau.FoundationsOfAnalysis.ChapterV.FiniteFolds
+import Landau.FoundationsOfAnalysis.ChapterV.FiniteSumLaws

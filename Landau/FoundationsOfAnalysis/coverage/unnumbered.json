@@ -2059,5 +2059,32 @@
       "theorem-168"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/AbsoluteValue.lean"
+  },
+  {
+    "id": "V.S8.supporting-result.P131L006O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "V",
+    "section": 8,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 131,
+      "printed_page": "117",
+      "line_start": 6
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.Section8.unnumbered_supporting_result_p131_l006_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.Section8.FourTermSumOrProductInterchange",
+    "source_review": "image-reviewed",
+    "summary": "Four Term Sum Or Product Interchange.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_interchange"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
   }
 ]

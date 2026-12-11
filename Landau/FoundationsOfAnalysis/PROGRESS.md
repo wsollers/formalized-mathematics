@@ -3,7 +3,7 @@
 **The whole-book formalization is incomplete.** All numbered results in
 Chapters I-II, through Theorem 115 and Definition 27, are verified. Chapter III now has
 Theorems 116-162 and Definitions 28-42 verified. Chapter IV has Theorems
-163-205 and Definitions 43-56 verified. Chapter V has Theorems 206-278
+163-205 and Definitions 43-56 verified. Chapter V has Theorems 206-282
 and Definitions 57-69 verified. The
 unnumbered and notation-convention audits remain open, so no claim of complete
 chapter or book coverage is made.
@@ -14,26 +14,26 @@ chapter or book coverage is made.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 80; exhaustive total still unknown |
-| Numbered theorems verified | 278 / 301 |
+| Unnumbered candidates recorded | 81; exhaustive total still unknown |
+| Numbered theorems verified | 282 / 301 |
 | Numbered definitions verified | 69 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 60 |
-| Implementation helpers and instances checked separately | 194 |
+| Unnumbered mathematical definitions/results verified | 61 |
+| Implementation helpers and instances checked separately | 208 |
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
 Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and
 Chapter III sections 1-5, Theorems 116-162 and Definitions 28-42; and Chapter IV
 sections 1-5, Theorems 163-205 and Definitions 43-56; and Chapter V
-sections 1-8 (partial), Theorems 206-278 and Definitions 57-69.
-There are 412 verified source records, 194 checked implementation helpers, and
-47 located source records still awaiting further work.
+sections 1-8 (partial), Theorems 206-282 and Definitions 57-69.
+There are 417 verified source records, 208 checked implementation helpers, and
+43 located source records still awaiting further work.
 
 Validation:
 
 - `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
 - `python scripts/test_coverage.py`: all 13 regression tests passed.
-- `python scripts/check_coverage.py --build`: checked 606 declarations plus their
+- `python scripts/check_coverage.py --build`: checked 625 declarations plus their
   source aliases, with no proof placeholders or custom axioms.
 - The compiler axiom report and Lean-source hashes are in
   `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.
@@ -43,7 +43,7 @@ Validation:
 
 1. Continue gathering and reviewing the remaining source statements, including
    unnumbered content, before formalizing each affected dependency group.
-2. Continue with Theorem 279 in Chapter V section 8 and the remaining complex-number results. Chapters I-II have all their numbered results verified,
+2. Continue with Theorem 283 in Chapter V section 8 and the remaining complex-number results. Chapters I-II have all their numbered results verified,
    including the positive-integer identification, but the unnumbered audit
    is still open. This is not complete chapter coverage.
 3. Complete the notation-convention audit without assigning vacuous propositions
@@ -152,3 +152,10 @@ The correspondence proof uses explicit inverse conversions between positive
 initial segments and `Fin`; the fold construction supplies existence and
 uniqueness for each of addition and multiplication. Source review covers
 printed pp. 112–115 (PDF 126–129). Theorem 279 is the next numbered proof.
+
+The finite-fold identities increment verifies Theorems 279–282 and the
+unnumbered four-term interchange identity used in the proof of Theorem 282.
+Natural scalar multiplication uses the explicit fraction-to-cut-to-real-to-pair
+embedding, with addition and successor compatibility proved. Splitting and
+termwise combination are proved for each of sums and products. Source pages
+115–117 (PDF 129–131) were visually reviewed; Theorem 283 remains unimplemented.

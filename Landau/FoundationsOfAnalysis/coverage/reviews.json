@@ -4737,5 +4737,75 @@
       "theorem-276"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+  },
+  "theorem-279": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOfConstantTerms",
+    "summary": "Finite Sum Of Constant Terms.",
+    "status": "verified",
+    "dependencies": [
+      "axiom-5",
+      "definition-57",
+      "definition-60",
+      "definition-63",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_one",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_successor",
+      "theorem-222",
+      "theorem-227",
+      "theorem-277",
+      "theorem-278"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  "theorem-280": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProductOfTwoTerms",
+    "summary": "Finite Sum Or Product Of Two Terms.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  "theorem-281": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumOrProductSplitsAtAnIndex",
+    "summary": "Finite Sum Or Product Splits At An Index.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-58",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_foldNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.firstSequence",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.foldNatural_split",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.lastSequence"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  "theorem-282": {
+    "source_review": "image-reviewed",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterV.FiniteSumsOrProductsCombineTermwise",
+    "summary": "Finite Sums Or Products Combine Termwise.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold_combine"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
   }
 }

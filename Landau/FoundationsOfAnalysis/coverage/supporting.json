@@ -2961,5 +2961,228 @@
       "support:Landau.FoundationsOfAnalysis.ChapterV.restrictSequence"
     ],
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteFolds.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "complex Of Natural.",
+    "status": "verified",
+    "dependencies": [
+      "definition-26",
+      "definition-41",
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_one",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_one",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex Of Natural one.",
+    "status": "verified",
+    "dependencies": [
+      "definition-59",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_add",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_add",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex Of Natural add.",
+    "status": "verified",
+    "dependencies": [
+      "definition-22",
+      "definition-26",
+      "definition-34",
+      "definition-37",
+      "definition-43",
+      "definition-60",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_add_ofFraction",
+      "support:Landau.FoundationsOfAnalysis.ChapterII.rational_eq_iff",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.rationalCut_add",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural",
+      "theorem-112",
+      "theorem-38"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_successor",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_successor",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "complex Of Natural successor.",
+    "status": "verified",
+    "dependencies": [
+      "definition-59",
+      "definition-60",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.natural_ext",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.successor",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_add",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.complexOfNatural_one"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_assoc",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_assoc",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "arithmetic Operation assoc.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "theorem-211",
+      "theorem-226"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_comm",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_comm",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "arithmetic Operation comm.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "theorem-209",
+      "theorem-220"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.foldNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.foldNatural",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "fold Natural.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold_eq_foldNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.prefixFold_eq_foldNatural",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "prefix Fold eq fold Natural.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.foldNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_foldNatural",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.finiteFold_eq_foldNatural",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "finite Fold eq fold Natural.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "definition-69",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.foldNatural",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold_eq_foldNatural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.foldNatural_split",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.foldNatural_split",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "fold Natural split.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_assoc",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.foldNatural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.firstSequence",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.firstSequence",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "first Sequence.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.lastSequence",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.lastSequence",
+    "readable_alias": null,
+    "kind": "def",
+    "purpose": "last Sequence.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterI.Natural"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_interchange",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_interchange",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "arithmetic Operation interchange.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_assoc",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_comm"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold_combine",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterV.prefixFold_combine",
+    "readable_alias": null,
+    "kind": "theorem",
+    "purpose": "prefix Fold combine.",
+    "status": "verified",
+    "dependencies": [
+      "definition-57",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.ArithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.arithmeticOperation_interchange",
+      "support:Landau.FoundationsOfAnalysis.ChapterV.prefixFold"
+    ],
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterV/FiniteSumLaws.lean"
   }
 ]
