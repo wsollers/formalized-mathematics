@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 490,
-  "checked_constants_including_aliases": 980,
+  "checked_declarations": 499,
+  "checked_constants_including_aliases": 998,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -2010,6 +2010,76 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ZeroOneThreeEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.PrescribedPositiveDistances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.AntimetricSubsingleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.IsometryIntoProperSubset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ExtendRealSubsetIsometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.PseudometricQuotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.FiniteUnionsHaveFiniteDiameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -3542,6 +3612,26 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_13a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.RealTrianglesDegenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_13c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.FourPointDegenerateCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -3834,11 +3924,15 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_3/Principles.lean": "1c018e3c6b7e6f4f53c3984faf1f6d505dc1edb22337dadc823fe4bc88ea7c9d",
     "Kaplansky/SetTheoryAndMetricSpaces/Section3_4/Continuum.lean": "2e31ba053aae3142e73e49c586d4993e7f50fb5dcc128116089dfba118307d6e",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Combinations.lean": "fb67b75ac10ace84f1f544d92ae8145cf6ad84bbd2c6b5d21790ad4a2c2a98dc",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Constructions.lean": "ea84223a7d91f12b9cd47bc60f0f1faa912d8abefc4dfe5adb8d7967fdff3331",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Definitions.lean": "78a3dd3eb8d53bd769803734d09630571b47377c07b7c1f03269a2e38051ddec",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Degenerate.lean": "ef3055376ab0d1133d8437178b7d5827941357415e9943a35e4b261302fd59fa",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Exercises.lean": "573203e409ddb13a5c8d44ac137a8ebf314bfab769fa8cea64c207439e2cc01d",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Extension.lean": "c3a45f532be21666ebbf65e39ffb80115b57604dd31ce30c7c9f6bae69339fbb",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/QuotientDiameter.lean": "2fc24d7f8e29b7e23c32f98742712e1adfb4b896dbb3a89c28862dbca8cfff97",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/RealIsometries.lean": "4a8fde0438e38e22f6646bc349bb17e6bf653fd1b73a3b8664ae020b49144b9a",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Transforms.lean": "41e32d896fa15ef0cb0552adac14bdf31aca7a1802d369ee1c18df0b28ffdc1a",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "49171cbc1c95b409785b05adca90602db0fdb623dfc23213d2af065e1ec50e6c",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "5d92cc63629cf9b1b8756bd711bdceecc5a83922c1a4cc19d13f05479a2fee75",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

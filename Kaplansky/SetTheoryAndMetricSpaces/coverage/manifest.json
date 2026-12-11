@@ -6201,7 +6201,7 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Real subsets have degenerate triangles. Conversely any metric space of at least five points with all triangles degenerate embeds isometrically in the real line; give a four-point counterexample.",
+      "summary": "Exercise 13(b), converse: every metric space with at least five points and all triangles degenerate admits an isometric embedding into the real line. The real-line direction and four-point counterexample are separately tracked as parts a and c.",
       "mathlib_reference": null,
       "proof_origin": "local"
     },
@@ -6220,9 +6220,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_14",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ZeroOneThreeEquivalence",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Constructions.lean",
       "summary": "For a metric with distances in {0,1,3}, dist\u22641 is an equivalence relation and determines the metric.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -6242,9 +6242,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_15",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.PrescribedPositiveDistances",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Constructions.lean",
       "summary": "Every set A of positive reals is exactly the nonzero-distance set of some metric space, including empty A.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -6264,9 +6264,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_16",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.AntimetricSubsingleton",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Constructions.lean",
       "summary": "Symmetry, diagonal zero, positivity and the reverse triangle inequality force a subsingleton.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -6286,9 +6286,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_17",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.IsometryIntoProperSubset",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Constructions.lean",
       "summary": "A metric space can be isometric to a proper subset of itself.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -6308,9 +6308,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_18",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.ExtendRealSubsetIsometry",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Extension.lean",
       "summary": "Any isometry between subsets of the real line extends to a surjective isometry of the line, including empty subsets.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -6330,11 +6330,14 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_19",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.PseudometricQuotient",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/QuotientDiameter.lean",
       "summary": "Zero distance is an equivalence relation in a pseudometric space, and the separation quotient carries the induced metric.",
-      "mathlib_reference": null,
+      "mathlib_reference": [
+        "SeparationQuotient.instMetricSpace",
+        "SeparationQuotient.dist_mk"
+      ],
       "proof_origin": "local"
     },
     {
@@ -6352,11 +6355,15 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_20",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.FiniteUnionsHaveFiniteDiameter",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/QuotientDiameter.lean",
       "summary": "Bounded sets are closed under binary and finite unions; intersecting sets have union diameter at most the sum of diameters.",
-      "mathlib_reference": null,
+      "mathlib_reference": [
+        "Bornology.IsBounded.union",
+        "Bornology.isBounded_sUnion",
+        "Metric.ediam_union_le"
+      ],
       "proof_origin": "local"
     },
     {
@@ -16945,6 +16952,50 @@
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.IsometryDistanceCriterion",
       "mathlib_reference": "isometry_iff_dist_eq",
       "proof_origin": "mathlib"
+    },
+    {
+      "id": "4.1.exercise-13a",
+      "kind": "exercise-part",
+      "original_identifier": "Exercise 13(a)",
+      "original_number": 13,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 84,
+        "printed_page": "70",
+        "line_start": 53
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Degenerate.lean",
+      "source_review": "image-reviewed",
+      "summary": "Every triangle in a real subset is degenerate: one distance is the sum of the other two.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_13a",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.RealTrianglesDegenerate",
+      "mathlib_reference": null,
+      "proof_origin": "local"
+    },
+    {
+      "id": "4.1.exercise-13c",
+      "kind": "exercise-part",
+      "original_identifier": "Exercise 13(c)",
+      "original_number": 13,
+      "section": "4.1",
+      "source": {
+        "source_id": "SRC-000402",
+        "pdf_page": 85,
+        "printed_page": "71",
+        "line_start": 6
+      },
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_1/Degenerate.lean",
+      "source_review": "image-reviewed",
+      "summary": "The four vertices of the unit square with the L1 metric have degenerate triangles but admit no isometric embedding into the real line.",
+      "dependencies": [],
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.exercise_13c",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_1.FourPointDegenerateCounterexample",
+      "mathlib_reference": null,
+      "proof_origin": "local"
     }
   ],
   "excluded_candidates": {

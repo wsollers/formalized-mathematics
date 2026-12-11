@@ -3463,5 +3463,35 @@
     },
     "status": "located",
     "lean_file": null
+  },
+  {
+    "id": "4.1.exercise-13a",
+    "kind": "exercise-part",
+    "original_identifier": "Exercise 13(a)",
+    "original_number": 13,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 84,
+      "printed_page": "70",
+      "line_start": 53
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.1.exercise-13c",
+    "kind": "exercise-part",
+    "original_identifier": "Exercise 13(c)",
+    "original_number": 13,
+    "section": "4.1",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 85,
+      "printed_page": "71",
+      "line_start": 6
+    },
+    "status": "located",
+    "lean_file": null
   }
 ]

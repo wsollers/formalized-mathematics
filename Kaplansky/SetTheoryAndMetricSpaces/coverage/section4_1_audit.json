@@ -18,7 +18,8 @@
     "82:23-83:5": "All four examples retained, splitting the three plane metrics. Figure 10 illustrates their unit spheres and is accounted for by the coordinate distance formulas.",
     "83:7-17": "Theorem 26 retained; displayed equation (15) is its statement, not an extra item.",
     "83:19-37": "Diameter, boundedness and isometry retained; notation remarks excluded.",
-    "84:5-85:39": "All twenty exercises retained, including every multipart conclusion and requested counterexample."
+    "84:5-85:39": "All twenty exercises retained, including every multipart conclusion and requested counterexample.",
+    "84:53-85:7": "Exercise 13 split into the real-line direction (part a), five-point converse (original exercise item, deferred with issue), and explicit four-point counterexample (part c)."
   },
   "domain_decisions": [
     "The real conditional completeness statement requires nonempty sets: the empty set has no real LUB or GLB.",
