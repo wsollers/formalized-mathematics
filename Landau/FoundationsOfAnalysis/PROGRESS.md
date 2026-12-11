@@ -3,7 +3,7 @@
 **The whole-book formalization is incomplete.** All numbered results in
 Chapters I-II, through Theorem 115 and Definition 27, are verified. Chapter III now has
 Theorems 116-162 and Definitions 28-42 verified. Chapter IV has Theorems
-163-174 and Definitions 43-51 verified. The
+163-191 and Definitions 43-54 verified. The
 unnumbered and notation-convention audits remain open, so no claim of complete
 chapter or book coverage is made.
 
@@ -13,25 +13,25 @@ chapter or book coverage is made.
 | Numbered theorem headings located | 301 / 301 |
 | Numbered definition headings located | 73 / 73 |
 | Axiom headings located | 5 / 5 |
-| Unnumbered candidates recorded | 66; exhaustive total still unknown |
-| Numbered theorems verified | 174 / 301 |
-| Numbered definitions verified | 51 / 73 |
+| Unnumbered candidates recorded | 69; exhaustive total still unknown |
+| Numbered theorems verified | 191 / 301 |
+| Numbered definitions verified | 54 / 73 |
 | Peano axioms represented and checked | 5 / 5 |
-| Unnumbered mathematical definitions/results verified | 42 |
-| Implementation helpers and instances checked separately | 96 |
+| Unnumbered mathematical definitions/results verified | 45 |
+| Implementation helpers and instances checked separately | 112 |
 
 Verified numbered scope: Chapter I, Theorems 1-36, Definitions 1-6, Axioms 1-5;
 Chapter II sections 1-5, Theorems 37-115 and Definitions 7-27; and
 Chapter III sections 1-5, Theorems 116-162 and Definitions 28-42; and Chapter IV
-sections 1-2, Theorems 163-174 and Definitions 43-51.
-There are 272 verified source records, 96 checked implementation helpers, and
-173 located source records still awaiting further work.
+sections 1-3, Theorems 163-191 and Definitions 43-54.
+There are 295 verified source records, 112 checked implementation helpers, and
+153 located source records still awaiting further work.
 
 Validation:
 
 - `lake build`: passed on Lean 4.32.1 with the mathematical modules imported.
 - `python scripts/test_coverage.py`: all 13 regression tests passed.
-- `python scripts/check_coverage.py --build`: checked 368 declarations plus their
+- `python scripts/check_coverage.py --build`: checked 407 declarations plus their
   source aliases, with no proof placeholders or custom axioms.
 - The compiler axiom report and Lean-source hashes are in
   `coverage/verification.json`; see `REPRESENTATION.md` for their interpretation.
@@ -41,7 +41,7 @@ Validation:
 
 1. Continue gathering and reviewing the remaining source statements, including
    unnumbered content, before formalizing each affected dependency group.
-2. Continue with Chapter IV section 3: addition of signed reals, followed by the
+2. Continue with Chapter IV section 4: multiplication of signed reals, followed by the
    remaining real arithmetic and complex pairs. Chapters I-II have all their numbered results verified,
    including the positive-integer identification, but the unnumbered audit
    is still open. This is not complete chapter coverage.
@@ -78,7 +78,7 @@ Commit `31e6591` verifies cut subtraction. The multiplication increment
 verifies Theorems 141-149 and Definition 36, including both parts of the
 product construction and distributivity. The rational-cut and reciprocal construction through Theorem 153 and
 Definitions 37-38 is now verified. The rational and integral identifications through Theorem 156 and
-Definition 41 are now verified. Theorems 157-162 are now verified; Theorem 175 onward remains unimplemented.
+Definition 41 are now verified. Theorems 157-162 are now verified; Theorem 192 onward remains unimplemented.
 
 Commit `6410774` contains rational cuts, reciprocal cuts and unique division.
 The identification increment proves all four arithmetic correspondences in
@@ -100,3 +100,10 @@ positive cuts, zero, and negative copies. Theorems 163-174 and Definitions 44-51
 are verified, together with three unnumbered assertions: equality dichotomy,
 compatibility of positive order, and positive/negative irrational rational
 translates. Full-book coverage and the exhaustive unnumbered audit remain open.
+
+The signed-addition increment verifies Theorems 175-191 and Definitions 52-54.
+It includes all sign cases, comparison by difference, positive-difference
+representations, associativity, unique subtraction, and additive order laws.
+Three compatibility assertions are tracked separately. Sixteen implementation
+helpers include a proved positive-cut balance characterization; no new number
+system or arithmetic axioms are assumed. Multiplication remains next.

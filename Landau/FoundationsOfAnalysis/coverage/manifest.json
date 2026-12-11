@@ -5940,11 +5940,16 @@
         "line_start": 9
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.definition_52",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAddition",
+      "dependencies": [
+        "definition-34",
+        "definition-43",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Extend cut addition to signed reals by adding same-sign magnitudes and subtracting opposite-sign magnitudes, with zero as identity."
     },
     {
       "id": "theorem-175",
@@ -5960,11 +5965,16 @@
         "line_start": 47
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_175",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAdditionIsCommutative",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "theorem-130"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Real addition is commutative."
     },
     {
       "id": "definition-53",
@@ -5980,11 +5990,14 @@
         "line_start": 30
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.definition_53",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealNegation",
+      "dependencies": [
+        "definition-43"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Extend negation to zero and negative numbers; the total operation exchanges signs and fixes zero."
     },
     {
       "id": "theorem-176",
@@ -6000,11 +6013,17 @@
         "line_start": 42
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_176",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealNegationReversesSign",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-46",
+        "definition-53"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Negation reverses positive and negative sign and preserves zero, in both directions."
     },
     {
       "id": "theorem-177",
@@ -6020,11 +6039,15 @@
         "line_start": 50
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_177",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealNegationIsInvolutive",
+      "dependencies": [
+        "definition-43",
+        "definition-53"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Negating a real number twice recovers it."
     },
     {
       "id": "theorem-178",
@@ -6040,11 +6063,16 @@
         "line_start": 52
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_178",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealNegationPreservesAbsoluteValue",
+      "dependencies": [
+        "definition-43",
+        "definition-44",
+        "definition-53"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Negation preserves absolute value."
     },
     {
       "id": "theorem-179",
@@ -6060,11 +6088,17 @@
         "line_start": 57
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_179",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealPlusItsNegativeIsZero",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-53",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "A real number plus its negative is zero."
     },
     {
       "id": "theorem-180",
@@ -6080,11 +6114,17 @@
         "line_start": 59
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_180",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealNegationDistributesOverAddition",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-53",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_swap"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Negation distributes over real addition."
     },
     {
       "id": "definition-54",
@@ -6100,11 +6140,16 @@
         "line_start": 5
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.definition_54",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealSubtraction",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-53"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Subtract a real number by adding its negative."
     },
     {
       "id": "theorem-181",
@@ -6120,11 +6165,19 @@
         "line_start": 15
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_181",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.NegatingRealDifferenceReversesOperands",
+      "dependencies": [
+        "definition-43",
+        "definition-53",
+        "definition-54",
+        "theorem-175",
+        "theorem-177",
+        "theorem-180"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Negating a real difference reverses its operands."
     },
     {
       "id": "theorem-182",
@@ -6140,11 +6193,21 @@
         "line_start": 21
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_182",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealDifferenceSignCharacterizesOrder",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-46",
+        "definition-52",
+        "definition-53",
+        "definition-54",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_reverse_iff",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_signs"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "The sign of a real difference characterizes comparison of its operands, in both directions."
     },
     {
       "id": "theorem-183",
@@ -6160,11 +6223,21 @@
         "line_start": 56
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_183",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealNegationReversesOrder",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-46",
+        "definition-53",
+        "definition-54",
+        "theorem-175",
+        "theorem-177",
+        "theorem-182"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Negation reverses both strict comparisons and preserves equality, in both directions."
     },
     {
       "id": "theorem-184",
@@ -6180,11 +6253,24 @@
         "line_start": 20
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_184",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.EveryRealIsDifferenceOfPositiveNumbers",
+      "dependencies": [
+        "definition-26",
+        "definition-34",
+        "definition-41",
+        "definition-43",
+        "definition-54",
+        "support:Landau.FoundationsOfAnalysis.ChapterI.Natural",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_add_cancel",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_swap"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Every real number can be represented as the difference of two positive numbers."
     },
     {
       "id": "theorem-185",
@@ -6200,11 +6286,21 @@
         "line_start": 48
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_185",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAdditionCombinesPositiveDifferences",
+      "dependencies": [
+        "definition-34",
+        "definition-43",
+        "definition-52",
+        "definition-54",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_add",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_unique",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_balance"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "summary": "Addition combines arbitrary positive-difference representations by separately adding their first and second terms."
     },
     {
       "id": "theorem-186",
@@ -6220,11 +6316,18 @@
         "line_start": 46
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_186",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAdditionIsAssociative",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "theorem-131",
+        "theorem-184",
+        "theorem-185"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "summary": "Real addition is associative."
     },
     {
       "id": "theorem-187",
@@ -6240,11 +6343,21 @@
         "line_start": 57
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_187",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealDifferenceIsUniqueAdditionSolution",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-53",
+        "definition-54",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+        "theorem-175",
+        "theorem-179",
+        "theorem-186"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "summary": "The equation H plus Y equals X has the unique solution Y equal to X minus H."
     },
     {
       "id": "theorem-188",
@@ -6260,11 +6373,19 @@
         "line_start": 25
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_188",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAdditionPreservesComparison",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-46",
+        "definition-52",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifference_add_cancel",
+        "theorem-182"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "summary": "Adding the same real number preserves greater-than, equality, and less-than."
     },
     {
       "id": "theorem-189",
@@ -6280,11 +6401,19 @@
         "line_start": 44
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_189",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAdditionPreservesTwoStrictComparisons",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-52",
+        "theorem-171",
+        "theorem-175",
+        "theorem-188"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "summary": "Adding two strict greater-than comparisons preserves strict greater-than."
     },
     {
       "id": "theorem-190",
@@ -6300,11 +6429,20 @@
         "line_start": 5
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_190",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAdditionPreservesMixedComparisons",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-47",
+        "definition-52",
+        "theorem-175",
+        "theorem-188",
+        "theorem-189"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "summary": "Adding a strict and a non-strict comparison gives a strict comparison."
     },
     {
       "id": "theorem-191",
@@ -6320,11 +6458,17 @@
         "line_start": 14
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_191",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAdditionPreservesNonStrictComparisons",
+      "dependencies": [
+        "definition-43",
+        "definition-47",
+        "definition-52",
+        "theorem-190"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "summary": "Adding two non-strict comparisons preserves non-strict comparison."
     },
     {
       "id": "definition-55",
@@ -10570,6 +10714,86 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/NumberClasses.lean",
       "summary": "Adding any positive rational to an irrational cut gives both a positive irrational real and, by taking its negative copy, a negative irrational real."
+    },
+    {
+      "id": "IV.S3.supporting-result.P089L033O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "IV",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 33
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p089_l033_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.RealAdditionExtendsCutAddition",
+      "dependencies": [
+        "definition-34",
+        "definition-52",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "The positive case of real addition agrees with the earlier cut addition."
+    },
+    {
+      "id": "IV.S3.supporting-result.P089L041O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "IV",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 89,
+        "printed_page": "75",
+        "line_start": 41
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p089_l041_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.RealAdditionZeroClausesAgree",
+      "dependencies": [
+        "definition-52"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "The two zero clauses of real addition agree when both operands are zero."
+    },
+    {
+      "id": "IV.S3.supporting-result.P092L009O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "IV",
+      "section": 3,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 92,
+        "printed_page": "78",
+        "line_start": 9
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p092_l009_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.RealSubtractionExtendsPositiveCutSubtraction",
+      "dependencies": [
+        "definition-30",
+        "definition-35",
+        "definition-52",
+        "definition-53",
+        "definition-54",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "summary": "Real subtraction agrees with positive cut subtraction when the first positive operand is greater."
     }
   ],
   "supporting_declarations": [
@@ -11939,6 +12163,277 @@
         "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
         "theorem-121",
         "theorem-122"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_irrefl",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_irrefl",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Exclude a cut being greater than itself.",
+      "dependencies": [
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-123"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_asymm",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_asymm",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Exclude opposite strict cut comparisons.",
+      "dependencies": [
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-121",
+        "theorem-123"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Represent a difference of positive cuts with its sign, using cut subtraction.",
+      "dependencies": [
+        "definition-30",
+        "definition-35",
+        "definition-43",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Equal cut magnitudes give zero.",
+      "dependencies": [
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_irrefl",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_swap",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_swap",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Exchanging positive-difference operands negates the signed result.",
+      "dependencies": [
+        "definition-30",
+        "definition-53",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_asymm",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_signs",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_signs",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Characterize the sign of a signed cut difference by cut comparison.",
+      "dependencies": [
+        "definition-30",
+        "definition-31",
+        "definition-45",
+        "definition-46",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_asymm",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_irrefl",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self",
+        "theorem-122",
+        "theorem-123"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_add_cancel",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_add_cancel",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Recover a positive cut by subtracting the other positive summand.",
+      "dependencies": [
+        "definition-30",
+        "definition-34",
+        "definition-35",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+        "theorem-130",
+        "theorem-133"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_add_left_comm",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.cut_add_left_comm",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Reorder nested cut sums using proved commutativity and associativity.",
+      "dependencies": [
+        "definition-34",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-130",
+        "theorem-131"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Record the positive-cut equation represented by a signed number and two positive cuts.",
+      "dependencies": [
+        "definition-34",
+        "definition-43",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_balance",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_balance",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove the balance equation for every signed cut difference.",
+      "dependencies": [
+        "definition-30",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+        "theorem-122",
+        "theorem-123"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_unique",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_unique",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Show that a balance equation identifies the signed cut difference.",
+      "dependencies": [
+        "definition-34",
+        "definition-43",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_add_cancel",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_swap",
+        "theorem-130"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_mixed",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_mixed",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Combine the balance equations of a positive and a negative real.",
+      "dependencies": [
+        "definition-30",
+        "definition-34",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_add_left_comm",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+        "theorem-122",
+        "theorem-123",
+        "theorem-130",
+        "theorem-131"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_add",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_add",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Combine arbitrary signed balance equations under real addition.",
+      "dependencies": [
+        "definition-34",
+        "definition-43",
+        "definition-52",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_add_left_comm",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_mixed",
+        "theorem-130"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove the right-zero identity uniformly for all real constructors.",
+      "dependencies": [
+        "definition-43",
+        "definition-52"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_left_comm",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_add_left_comm",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Reorder nested real sums using proved commutativity and associativity.",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "theorem-175",
+        "theorem-186"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifference_add_cancel",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realDifference_add_cancel",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Cancel a common real summand in a difference.",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-53",
+        "definition-54",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_left_comm",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+        "theorem-179",
+        "theorem-180",
+        "theorem-186"
       ]
     }
   ],

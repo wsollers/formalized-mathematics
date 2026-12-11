@@ -1366,5 +1366,276 @@
       "theorem-121",
       "theorem-122"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_irrefl",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_irrefl",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Exclude a cut being greater than itself.",
+    "dependencies": [
+      "definition-30",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-123"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_asymm",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_asymm",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Exclude opposite strict cut comparisons.",
+    "dependencies": [
+      "definition-30",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-121",
+      "theorem-123"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Represent a difference of positive cuts with its sign, using cut subtraction.",
+    "dependencies": [
+      "definition-30",
+      "definition-35",
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Equal cut magnitudes give zero.",
+    "dependencies": [
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_irrefl",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_swap",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_swap",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Exchanging positive-difference operands negates the signed result.",
+    "dependencies": [
+      "definition-30",
+      "definition-53",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_asymm",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_signs",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_signs",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Characterize the sign of a signed cut difference by cut comparison.",
+    "dependencies": [
+      "definition-30",
+      "definition-31",
+      "definition-45",
+      "definition-46",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_asymm",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_irrefl",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self",
+      "theorem-122",
+      "theorem-123"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_add_cancel",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_add_cancel",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Recover a positive cut by subtracting the other positive summand.",
+    "dependencies": [
+      "definition-30",
+      "definition-34",
+      "definition-35",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+      "theorem-130",
+      "theorem-133"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_add_left_comm",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.cut_add_left_comm",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Reorder nested cut sums using proved commutativity and associativity.",
+    "dependencies": [
+      "definition-34",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-130",
+      "theorem-131"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Record the positive-cut equation represented by a signed number and two positive cuts.",
+    "dependencies": [
+      "definition-34",
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_balance",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_balance",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove the balance equation for every signed cut difference.",
+    "dependencies": [
+      "definition-30",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+      "theorem-122",
+      "theorem-123"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_unique",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_unique",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Show that a balance equation identifies the signed cut difference.",
+    "dependencies": [
+      "definition-34",
+      "definition-43",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_add_cancel",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_swap",
+      "theorem-130"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_mixed",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_mixed",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Combine the balance equations of a positive and a negative real.",
+    "dependencies": [
+      "definition-30",
+      "definition-34",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_add_left_comm",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+      "theorem-122",
+      "theorem-123",
+      "theorem-130",
+      "theorem-131"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_add",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_add",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Combine arbitrary signed balance equations under real addition.",
+    "dependencies": [
+      "definition-34",
+      "definition-43",
+      "definition-52",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_add_left_comm",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifferenceBalance_mixed",
+      "theorem-130"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove the right-zero identity uniformly for all real constructors.",
+    "dependencies": [
+      "definition-43",
+      "definition-52"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_left_comm",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_add_left_comm",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Reorder nested real sums using proved commutativity and associativity.",
+    "dependencies": [
+      "definition-43",
+      "definition-52",
+      "theorem-175",
+      "theorem-186"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realDifference_add_cancel",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realDifference_add_cancel",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/AdditionLaws.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Cancel a common real summand in a difference.",
+    "dependencies": [
+      "definition-43",
+      "definition-52",
+      "definition-53",
+      "definition-54",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_left_comm",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_add_zero",
+      "theorem-179",
+      "theorem-180",
+      "theorem-186"
+    ]
   }
 ]

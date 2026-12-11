@@ -1663,5 +1663,85 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/NumberClasses.lean",
     "summary": "Adding any positive rational to an irrational cut gives both a positive irrational real and, by taking its negative copy, a negative irrational real."
+  },
+  {
+    "id": "IV.S3.supporting-result.P089L033O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 33
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p089_l033_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.RealAdditionExtendsCutAddition",
+    "dependencies": [
+      "definition-34",
+      "definition-52",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+    "summary": "The positive case of real addition agrees with the earlier cut addition."
+  },
+  {
+    "id": "IV.S3.supporting-result.P089L041O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 89,
+      "printed_page": "75",
+      "line_start": 41
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p089_l041_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.RealAdditionZeroClausesAgree",
+    "dependencies": [
+      "definition-52"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+    "summary": "The two zero clauses of real addition agree when both operands are zero."
+  },
+  {
+    "id": "IV.S3.supporting-result.P092L009O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 3,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 92,
+      "printed_page": "78",
+      "line_start": 9
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.unnumbered_supporting_result_p092_l009_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section3.RealSubtractionExtendsPositiveCutSubtraction",
+    "dependencies": [
+      "definition-30",
+      "definition-35",
+      "definition-52",
+      "definition-53",
+      "definition-54",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
+    "summary": "Real subtraction agrees with positive cut subtraction when the first positive operand is greater."
   }
 ]

@@ -211,3 +211,17 @@ classifications. Zero is rational and integral, and is not irrational; negative
 classification is determined by the underlying positive cut. The unnumbered
 rational-translate argument uses positive rational subtraction and cut-addition
 cancellation. It does not assume later signed-real addition.
+
+## Signed addition and subtraction
+
+Definition 52 uses positive cut subtraction when signs differ, retaining zero
+when magnitudes agree. Definition 53 exchanges the positive and negative copies
+and fixes zero; Definition 54 adds this negative. Cut subtraction remains
+restricted to strictly ordered positive magnitudes.
+
+Theorem 184 constructs positive-difference representations using a positive
+offset of one. For Theorem 185, a balance predicate records an equation solely
+between positive cuts. Its characterization and compatibility with real addition
+are proved in all sign cases. Theorem 186 then follows from associativity of cut
+addition, as in the source. Theorem 187 identifies the unique solution explicitly
+as the defined difference; Theorems 188-191 establish additive order laws.
