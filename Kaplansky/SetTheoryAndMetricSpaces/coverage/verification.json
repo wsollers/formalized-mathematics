@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 630,
-  "checked_constants_including_aliases": 1260,
+  "checked_declarations": 640,
+  "checked_constants_including_aliases": 1280,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -2832,6 +2832,16 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.alternatingReciprocalMapContinuousNotUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.AlternatingReciprocalMapContinuousNotUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.theorem_51": [
       "propext",
       "Classical.choice",
@@ -4824,6 +4834,96 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.reciprocalSubsequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ReciprocalSubsequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.zeroSubsequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ZeroSubsequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.rationalCauchyNoLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.RationalCauchyNoLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.boundedMonotoneRealSequenceConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedMonotoneRealSequenceConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.monotoneSubsequenceWithRepetitions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.MonotoneSubsequenceWithRepetitions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.reciprocalSpaceDiscrete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ReciprocalSpaceDiscrete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.uniformContinuityImpliesContinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.UniformContinuityImpliesContinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.boundedFunctionMetricSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedFunctionMetricSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.boundedFunctionMetricConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedFunctionMetricConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteChainColoring": [
       "propext",
       "Classical.choice",
@@ -5163,10 +5263,13 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/OpenClosedMaps.lean": "459a0471e2c8a517cf144b284e69c1671725faa54fd0d766eb3c47057e483b2b",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_4/Pasting.lean": "5b82181174d4e842927b99ebeeffbc06d385b8627e2300b0b8a15e9d4c8f1377",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Completeness.lean": "4454f24a37092ff5fe3c14e555aa13eeb57727bc0e8d7d43d7313aba4bab0e12",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompletenessExamples.lean": "c69422661924178c9aea6d678eb3525d6c7e47fb2247df4e2f8c3ae63e5140e9",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/Extensions.lean": "e4368ded44f3ed9fc0d60d75b8014e7362449d99485b1bb31f8132267e854a96",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/FunctionSpaces.lean": "63e72a3abdb9e8ab4e35203803040f3d80408761c126f9405581cedbfd20bb8f",
     "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/NestedSets.lean": "39f73b2cf942b5683587d38d947a7caf8c2d50673d59e0738b58fef7e94acbec",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "a0b60a28f55aa51a90fe64ac1562fa4117fb68ee09f7f06b320357e29940fb6c",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/RationalCauchy.lean": "a89a00eea6c42bb9b92499da17b2aabfb05ebfdcf6dcd9d53cb2561e52b613b0",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/ReciprocalSpace.lean": "0c866781bc089949e7eca7ead24e9403983b7342b11fbedcba35cf10aaa73a8c",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "57b6070dcd1edb3dcd1234f57747db9f031ffa4f5d652bc0fce4ebfe1ba640a0",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }

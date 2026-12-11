@@ -8241,9 +8241,9 @@
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.alternatingReciprocalMapContinuousNotUniform",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.AlternatingReciprocalMapContinuousNotUniform",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/ReciprocalSpace.lean",
       "summary": "The function taking alternating values 1 and 0 on positive integer reciprocals is continuous but not uniformly continuous.",
       "mathlib_reference": null,
       "proof_origin": "local"
@@ -17666,8 +17666,8 @@
         "printed_page": "85",
         "line_start": 13
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompletenessExamples.lean",
       "source_review": "image-reviewed",
       "summary": "The reciprocal sequence is the even-indexed subsequence of the interleaving of reciprocals and zeros.",
       "dependencies": [],
@@ -17688,8 +17688,8 @@
         "printed_page": "85",
         "line_start": 17
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompletenessExamples.lean",
       "source_review": "image-reviewed",
       "summary": "The constant zero sequence is the odd-indexed subsequence of the interleaving of reciprocals and zeros.",
       "dependencies": [],
@@ -17710,8 +17710,8 @@
         "printed_page": "85",
         "line_start": 49
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/RationalCauchy.lean",
       "source_review": "image-reviewed",
       "summary": "There exists a rational Cauchy sequence converging in the reals to sqrt 2, with no rational limit.",
       "dependencies": [],
@@ -17732,8 +17732,8 @@
         "printed_page": "86",
         "line_start": 12
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompletenessExamples.lean",
       "source_review": "image-reviewed",
       "summary": "Every bounded monotone real sequence converges, with either monotonicity direction allowed.",
       "dependencies": [],
@@ -17754,8 +17754,8 @@
         "printed_page": "86",
         "line_start": 14
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompletenessExamples.lean",
       "source_review": "image-reviewed",
       "summary": "Any sequence in a linear order has a monotone or antitone subsequence, allowing repetitions.",
       "dependencies": [],
@@ -17776,8 +17776,8 @@
         "printed_page": "88",
         "line_start": 28
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/ReciprocalSpace.lean",
       "source_review": "image-reviewed",
       "summary": "The real subspace consisting of positive integer reciprocals is discrete.",
       "dependencies": [],
@@ -17798,15 +17798,15 @@
         "printed_page": "88",
         "line_start": 16
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompletenessExamples.lean",
       "source_review": "image-reviewed",
       "summary": "Uniform continuity implies continuity.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.uniformContinuityImpliesContinuity",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.UniformContinuityImpliesContinuity",
-      "mathlib_reference": null,
-      "proof_origin": "local"
+      "mathlib_reference": "UniformContinuous.continuous",
+      "proof_origin": "mathlib"
     },
     {
       "id": "5.1.theorem.P105L022O01",
@@ -17820,15 +17820,15 @@
         "printed_page": "91",
         "line_start": 22
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompletenessExamples.lean",
       "source_review": "image-reviewed",
       "summary": "The bounded-function metric is the supremum of pointwise distances, with zero on an empty domain.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.boundedFunctionMetricSup",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedFunctionMetricSup",
-      "mathlib_reference": null,
-      "proof_origin": "local"
+      "mathlib_reference": "BoundedContinuousFunction.dist_eq_iSup",
+      "proof_origin": "mathlib"
     },
     {
       "id": "5.1.theorem.P105L023O01",
@@ -17842,15 +17842,15 @@
         "printed_page": "91",
         "line_start": 23
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section5_1/CompletenessExamples.lean",
       "source_review": "image-reviewed",
       "summary": "Convergence in the bounded-function metric is equivalent to uniform convergence.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.boundedFunctionMetricConvergence",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section5_1.BoundedFunctionMetricConvergence",
-      "mathlib_reference": null,
-      "proof_origin": "local"
+      "mathlib_reference": "BoundedContinuousFunction.tendsto_iff_tendstoUniformly",
+      "proof_origin": "mathlib"
     }
   ],
   "excluded_candidates": {

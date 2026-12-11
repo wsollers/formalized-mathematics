@@ -56,7 +56,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 4.2 | 31 | 31 | 17 | 14 | 0 |
 | 4.3 | 47 | 47 | 21 | 26 | 0 |
 | 4.4 | 24 | 24 | 14 | 10 | 0 |
-| 5.1 | 58 | 29 | 22 | 7 | 29 |
+| 5.1 | 58 | 39 | 25 | 14 | 19 |
 | 5.2 | 19 | 0 | 0 | 0 | 19 |
 | 5.3 | 40 | 0 | 0 | 0 | 40 |
 | 6.1 | 9 | 0 | 0 | 0 | 9 |
@@ -153,3 +153,5 @@ Section 4.3’s core was committed as `6660dc7`. All 47 items are now verified, 
 Section 4.3 was completed in `a1b18f4`. Section 4.4 is fully audited and verified: 24 items, including Theorems 38–42 and all ten exercises. The proofs include preservation of unspecified sequential convergence, pasting and its infinite-cover counterexample, both continuum counts, a bounded homeomorphic metric, and all open/closed-map distinctions. Exercise 3 records the nonempty-set requirement for a real-valued infimum. Chapter 4 now has 142/143 verified items; only the previously documented Section 4.1 Exercise 13(b) deferral remains. The build and checker verified 600 source items and one supporting theorem (1202 declarations and aliases).
 
 Section 4.4 was committed as `1e03bb6`. Section 5.1 is audited (58 items). Its nine definitions, Theorems 43–57 and five bridge/diameter claims are verified. The extension theorem retains uniqueness, uniform continuity and isometry; the bounded-function embedding has the stated distance-difference formula. Empty spaces remain allowed. The remaining examples and eighteen exercises are in progress; the forward-referenced Appendix 1 completion claims remain explicitly inventoried. The build and checker verified 629 source items and one supporting theorem (1260 declarations and aliases).
+
+Section 5.1 core was committed as `6c3fd3e`. Ten further claims/examples are verified: both interleaved subsequences, the rational Cauchy counterexample, monotone convergence and subsequences with repetitions, uniform continuity implying continuity, both bounded-function metric bridges, and the discrete reciprocal-space alternating counterexample. The build and checker verified 639 source items and one supporting theorem (1280 declarations and aliases). Eighteen exercises and the tracked Appendix 1 completion discussion remain open in this section.

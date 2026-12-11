@@ -58,3 +58,6 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Completeness
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.NestedSets
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.Extensions
 import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.FunctionSpaces
+import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.CompletenessExamples
+import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.RationalCauchy
+import Kaplansky.SetTheoryAndMetricSpaces.Section5_1.ReciprocalSpace
