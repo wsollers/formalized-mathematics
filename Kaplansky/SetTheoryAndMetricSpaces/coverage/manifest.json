@@ -990,9 +990,9 @@
       "dependencies": [
         "1.3.definition.P026L036O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean",
       "summary": "The positive-integer chain is not complete; adjoining a greatest element makes it complete."
     },
     {
@@ -1013,9 +1013,9 @@
         "1.3.definition.P026L029",
         "1.3.definition.P026L036O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean",
       "summary": "Divisibility orders the positive integers as a lattice (gcd and lcm), but not as a complete lattice."
     },
     {
@@ -13813,6 +13813,69 @@
       "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/ThreeOrders.lean",
       "status": "verified",
       "purpose": "Every isomorphism between the canonical three-point orders forces their indices equal.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.PositiveInteger",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PositiveInteger",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean",
+      "status": "verified",
+      "purpose": "Positive natural-number subtype; zero is excluded as required in Exercises 3 and 4.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.positiveIntegerOrder",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.positiveIntegerOrder",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean",
+      "status": "verified",
+      "purpose": "Usual order on the positive integers.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.positiveIntegerWithTopOrder",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.positiveIntegerWithTopOrder",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean",
+      "status": "verified",
+      "purpose": "Extend the positive integers by a new greatest element represented by none.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.natPredicateMinimum",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.natPredicateMinimum",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean",
+      "status": "verified",
+      "purpose": "Strong induction proves every nonempty predicate on natural numbers has a least member.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.positiveIntegerWithTopSuprema",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.positiveIntegerWithTopSuprema",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean",
+      "status": "verified",
+      "purpose": "Every subset, including the empty subset, has a supremum after adjoining a top.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.positiveDivisibilityOrder",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.positiveDivisibilityOrder",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean",
+      "status": "verified",
+      "purpose": "Divisibility is a partial order on positive integers.",
+      "dependencies": []
+    },
+    {
+      "id": "support:Section1_3.positiveDivisibilityOperations",
+      "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.positiveDivisibilityOperations",
+      "readable_alias": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/PositiveIntegers.lean",
+      "status": "verified",
+      "purpose": "Positive lcm and gcd satisfy the join and meet universal properties.",
       "dependencies": []
     }
   ],

@@ -93,3 +93,18 @@ Four-element poset and five-element lattice classifications remain open.
 Figure 6 is represented on `Fin 4`: 0 and 1 are the lower points, 2 and 3 the
 upper points. Its order axioms and lack of a least upper bound are proved with
 kernel-checked `decide`; no native evaluation axiom is used.
+
+## Positive-integer examples
+
+Exercises 3 and 4 use the subtype of natural numbers strictly greater than
+zero. The usual order is numeric comparison; divisibility is a separate order.
+Its meet and join are positive gcd and lcm with their universal properties.
+Both original orders lack an upper bound for the whole carrier: any proposed
+bound n is contradicted by n+1 (divisibility into positive n implies numeric
+inequality). No completeness claim relies only on missing notation or structure.
+
+Adjoining infinity uses `Option PositiveInteger`, with `none` above every
+finite value. A subset with a finite upper bound has a least such bound by
+strong induction on natural numbers; otherwise infinity is its supremum.
+Exercise 10 supplies infima as well. This construction includes empty subsets
+and has bottom 1, so no nonempty-subset restriction is added to completeness.
