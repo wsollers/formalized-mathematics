@@ -1,4 +1,4 @@
-# Domain audit: sections 6-21
+# Domain audit: sections 6-23
 
 These are reviewed statement specifications and counterexamples, not completed
 Lean proofs. Authoritative source: SRC-000486; all pages below were checked
@@ -335,3 +335,56 @@ particular the ordinal 2^omega equals omega, whereas the set of all functions
 from omega to 2 is a different object. The example (2*2)^omega=omega but
 2^omega*2^omega=omega^2 also prevents importing the usual commutative
 power-of-product law into ordinal arithmetic.
+
+## Domination and Schroder-Bernstein (printed 86-89, PDF 94-97)
+
+The introductory comparison of A and A+ concerns arbitrary sets. Since the
+source axioms here do not include Foundation, retain the possibility A in A;
+then A+=A. A new element is adjoined only when A is outside A. The comparison
+of self-injections with finite subsets is separately registered for later
+finite and infinite cardinal-arithmetic analysis.
+
+Domination is a preorder on sets, not a partial order under literal equality.
+Mutual domination implies equinumerosity. Its total comparability proof uses
+the well-ordering theorem, whereas Schroder-Bernstein does not require Choice.
+
+The alternating parent map in the ancestry proof is injective on the disjoint
+union. Finite iterates may cycle; descendants are not assumed distinct. The
+class without a parentless ancestor includes cyclic components. The three
+classes on each side may be empty, so they are registered as disjoint covering
+triples; omit empty blocks when invoking the earlier definition of partition.
+
+The alternative exercise assumes arbitrary f:X to Y and g:Y to X. The map
+T(A)=X minus g(Y minus f(A)) is monotone on PowerSet(X). Intersect all P with
+T(P) included in P; this is a nonempty collection since it contains X. Its
+intersection is a fixed point, giving the two required equations with B=f(A).
+Injectivity is needed only to combine f and the inverse of g into a bijection.
+
+## Countability, empty sets, and choice (printed 90-93, PDF 98-101)
+
+Countable and denumerable both include finite sets here; countably infinite
+means equinumerous with Omega. Surjections from a fixed countably infinite set
+characterize only nonempty countable targets. The source subsequently omits
+that qualification when enumerating summands. Handle empty summands separately
+for binary unions. For an indexed countable union, selecting injections Xn to
+Omega avoids trying to map an infinite block onto an empty Xn.
+
+Given those injections, send each element of the union to the pair consisting
+of its least containing index and its injection value there. A diagonal pairing
+then gives an injection into Omega. Choice is retained to select the family
+of injections. Individual countability assertions alone do not supply that
+family. In contrast, an onto map from Omega has a canonical section using the
+least preimage; no Choice is needed. Binary and finite unions, two-factor
+products, and finite-subset encodings also admit constructions from finitely
+many fixed injections.
+
+The displayed diagonal array has entry T(i+j)+i in row i and column j, where
+T(0)=0 and T(n+1)=T(n)+n+1. The image starts with rows 0,1,3,6 and 2,4,7,11.
+The alternative dyadic partition includes zero only in its first block.
+
+The exercise detecting well ordering from countable subsets assumes a total
+order. A descending sequence from a nonempty subset without a least point
+uses the available choice function and recursion. Cantor's diagonal argument,
+on the other hand, proves non-surjectivity without either Choice or an
+injectivity assumption on the candidate map. It applies to function-set
+2^Omega, which is uncountable; ordinal 2^Omega remains Omega.

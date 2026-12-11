@@ -582,5 +582,104 @@
     },
     "issue": "Well ordered family could be misread as requiring the ordinal summands to increase in value.",
     "resolution": "The order belongs to the index set I. Arbitrary ordinal summands are allowed, including zero, with tagged pairwise-disjoint copies and order by index. No monotonicity of i -> alpha_i is assumed; empty sums are allowed."
+  },
+  {
+    "id": "arbitrary-set-successor-self-membership",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 94,
+      "printed_page": "86",
+      "line_start": 19
+    },
+    "issue": "The comparison A versus A+ concerns an arbitrary set, not an ordinal; without Foundation it is not justified to assume A is outside A.",
+    "resolution": "Preserve A in A as a separate case, where A+=A. Only when A is not in A does successor adjoin a new element. The source question is retained without imposing ordinal or Foundation hypotheses."
+  },
+  {
+    "id": "schroder-bernstein-cycles-and-empty-classes",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 96,
+      "printed_page": "88",
+      "line_start": 39
+    },
+    "issue": "Ancestry may cycle, and the three origin classes may be empty despite the source calling them a partition.",
+    "resolution": "Use finite iterates of the injective alternating parent map. The no-parentless-ancestor class includes cycles as well as infinite backward paths. Register pairwise disjoint triples covering each carrier; discard empty classes only when using the earlier nonempty-block partition definition. No choice or distinct-descendant assumption is needed."
+  },
+  {
+    "id": "domination-is-preorder-on-sets",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 97,
+      "printed_page": "89",
+      "line_start": 19
+    },
+    "issue": "The source calls domination essentially a partial order and then total, although literal set equality is not antisymmetric.",
+    "resolution": "Domination is reflexive, transitive and, using choice, comparable on sets. Mutual domination gives equinumerosity by Schroder-Bernstein, not equality. Any genuine partial order must pass to suitable equivalence classes or later canonical cardinals."
+  },
+  {
+    "id": "two-map-exercise-no-injectivity",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 97,
+      "printed_page": "89",
+      "line_start": 13
+    },
+    "issue": "The alternative proof exercise assumes arbitrary maps, while the surrounding Schroder-Bernstein proof assumes injections.",
+    "resolution": "Keep the stronger arbitrary-map exercise. For T(A)=X minus g(Y minus f(A)), monotonicity gives a fixed point by intersecting all P with T(P) included in P; X is one such P. Then B=f(A) satisfies both equations. Injectivity is used only when converting that partition into a bijection."
+  },
+  {
+    "id": "countable-surjections-empty-summands",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 99,
+      "printed_page": "91",
+      "line_start": 34
+    },
+    "issue": "The union proofs request surjections from nonempty even/odd blocks or infinite An onto arbitrary countable sets, which may be empty.",
+    "resolution": "For binary unions handle empty summands separately. For countable unions select injections Xn to Omega, available even for empty Xn; map each union element using its least containing index and the selected injection, then use diagonal pairing. Alternatively restrict the enumeration proof to nonempty summands. Do not assert a map from a nonempty domain into empty."
+  },
+  {
+    "id": "countability-choice-dependencies",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 100,
+      "printed_page": "92",
+      "line_start": 48
+    },
+    "issue": "An individually available enumeration for each countable set does not by itself provide a set-indexed family of enumerations.",
+    "resolution": "Retain Choice for the general countable union theorem. The image of a surjection from Omega is countable without Choice by taking least preimages. Binary unions, finite unions, two-set products and finite-subset encodings can use finitely many fixed injections and explicit natural-number encodings. Schroder-Bernstein and Cantor diagonalization are choice-free; arbitrary set comparability uses WellOrdering."
+  },
+  {
+    "id": "diagonal-array-orientation",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 100,
+      "printed_page": "92",
+      "line_start": 11
+    },
+    "issue": "Text extraction loses the array row/column structure.",
+    "resolution": "The image has first row 0,1,3,6,10,15 and second row 2,4,7,11,16. Record entry T(i+j)+i at row i,column j, with T defined recursively, and verify it bijects Omega times Omega with Omega. The alternative dyadic partition puts zero only in A0."
+  },
+  {
+    "id": "countable-versus-countably-infinite",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 99,
+      "printed_page": "91",
+      "line_start": 9
+    },
+    "issue": "The source uses denumerable as a synonym for countable, including finite sets, and reserves countably infinite for equivalence with Omega.",
+    "resolution": "Retain these definitions explicitly. Every statement using a surjection from a fixed countably infinite domain keeps a nonempty-target hypothesis. Uncountable means not countable. Function-set 2^Omega is uncountable, whereas ordinal 2^Omega is Omega."
+  },
+  {
+    "id": "self-injections-comparison-forward-dependencies",
+    "status": "open",
+    "source": {
+      "pdf_page": 94,
+      "printed_page": "86",
+      "line_start": 19
+    },
+    "issue": "The introductory comparison of injective self-maps with finite subsets needs finite enumeration and later infinite cardinal arithmetic.",
+    "next_action": "During sections 24-25 audit bind exact cardinal dependencies and classify the finite cases by n! versus 2^n, including n=0, and the infinite case using the available choice framework. Preserve the source subpart (iii); do not treat it as already answered by Schroder-Bernstein alone."
   }
 ]

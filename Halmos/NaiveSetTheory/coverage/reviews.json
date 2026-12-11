@@ -8443,5 +8443,897 @@
     ],
     "status": "inventoried",
     "source_review": "image-reviewed"
+  },
+  "S22.exercise.P094L019": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.CompareSetWithSuccessor",
+    "summary": "Source comparison (i): classify the sizes of A and A+=A union {A}. Preserve the case A in A, when they are equal; no Foundation assumption excludes it. Otherwise distinguish finite from infinite A, using the later domination definitions.",
+    "dependencies": [
+      "S11.prose-candidate.P051L042",
+      "S13.prose-candidate.P060L025",
+      "S13.prose-candidate.P061L010",
+      "S13.definition.P061L010O02",
+      "S22.definition.P095L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "i"
+  },
+  "S22.exercise.P094L019O02": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.ComparePowerSetWithBinaryFunctions",
+    "summary": "Source comparison (ii): PowerSet(A) and the function set 2^A are equinumerous via characteristic functions.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S08.definition.P038L020",
+      "S08.theorem.P041L013",
+      "S13.prose-candidate.P060L025",
+      "S22.definition.P095L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "ii"
+  },
+  "S22.exercise.P094L019O03": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.CompareSelfInjectionsWithFiniteSubsets",
+    "summary": "Source comparison (iii): compare injective self-maps of A with the finite subsets of A. Retain separate finite-cardinality cases and an infinite-set case; later cardinal-arithmetic dependencies remain to be bound.",
+    "dependencies": [
+      "S08.definition.P040L032",
+      "S08.definition.P038L020",
+      "S15.definition.P069L015",
+      "S13.prose-candidate.P060L025",
+      "S13.prose-candidate.P061L025",
+      "S22.definition.P095L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "iii"
+  },
+  "S22.definition.P095L011": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.NaturalsZeroLastOrder",
+    "summary": "Reorder Omega by the usual order on nonzero naturals and put zero after all of them.",
+    "dependencies": [
+      "S11.definition.P052L034O02",
+      "S14.theorem.P063L007",
+      "S14.definition.P062L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P095L013": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.NaturalsZeroLastHasSuccessorType",
+    "summary": "The zero-last order on Omega is a well order of type Omega+1, illustrating that the ordinal type depends on the order rather than just the carrier.",
+    "dependencies": [
+      "S22.definition.P095L011",
+      "S21.definition.P090L036",
+      "S17.theorem.P075L021",
+      "S12.prose-candidate.P057L024",
+      "S18.prose-candidate.P079L041"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P095L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.OrderTypeLessIffInitialSegmentSimilarity",
+    "summary": "For well ordered X,Y, ord(X)<ord(Y) iff X is similar to a strict principal initial segment of Y.",
+    "dependencies": [
+      "S21.definition.P090L036",
+      "S20.definition.P087L017",
+      "S20.theorem.P087L009",
+      "S18.theorem.P081L014",
+      "S18.prose-candidate.P079L041"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.definition.P095L025": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.DominatedBy",
+    "summary": "X is dominated by Y iff X is equinumerous with a subset of Y, equivalently an injection X to Y exists. Direction is X no larger than Y.",
+    "dependencies": [
+      "S13.prose-candidate.P060L025",
+      "S01.prose-candidate.P011L014",
+      "S08.definition.P040L032",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P095L033": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.DominationRelationOnPowerSet",
+    "summary": "For fixed E, domination between subsets of E forms a set relation on PowerSet(E), bounded by its Cartesian square.",
+    "dependencies": [
+      "S22.definition.P095L025",
+      "S05.prose-candidate.P027L042",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P095L038": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.DominationReflexive",
+    "summary": "Every set is dominated by itself, using the identity map.",
+    "dependencies": [
+      "S22.definition.P095L025",
+      "S08.prose-candidate.P039L034"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P096L008": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.DominationTransitive",
+    "summary": "If X is dominated by Y and Y by Z, then X is dominated by Z, by composing injections with appropriate range restriction.",
+    "dependencies": [
+      "S22.definition.P095L025",
+      "S10.definition.P048L008",
+      "S08.definition.P039L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P096L010": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.DominationNotSetAntisymmetric",
+    "summary": "Mutual domination need not imply literal set equality; distinct singleton sets are equinumerous. Domination is a preorder on subsets, with antisymmetry only up to equinumerosity.",
+    "dependencies": [
+      "S22.definition.P095L025",
+      "S13.prose-candidate.P060L025",
+      "S03.definition.P018L013",
+      "S03.prose-candidate.P018L016"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P096L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.EquinumerousImpliesMutualDomination",
+    "summary": "Equinumerous sets dominate each other.",
+    "dependencies": [
+      "S22.definition.P095L025",
+      "S13.prose-candidate.P060L025",
+      "S10.definition.P046L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P096L020": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.SchroderBernsteinDisjointReduction",
+    "summary": "For injections X to Y and Y to X, canonical tagging permits replacement by disjoint carriers, transports the injections and transfers any resulting bijection back.",
+    "dependencies": [
+      "S21.definition.P089L026",
+      "S21.theorem.P089L028",
+      "S21.theorem.P089L030",
+      "S10.definition.P048L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.definition.P096L023": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.AlternatingParentMap",
+    "summary": "On disjoint X,Y with injections f:X to Y and g:Y to X, combine f and g into an injective endomap h of X union Y; x parents f(x) and y parents g(y).",
+    "dependencies": [
+      "S08.notation.P038L024",
+      "S08.definition.P040L032",
+      "S04.definition.P023L009",
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.definition.P096L025": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.AlternatingDescendants",
+    "summary": "Descendants are positive finite iterates of h, and ancestors reverse that relation. Iterates exist by ordinary recursion on the set X union Y; they need not be distinct and may cycle.",
+    "dependencies": [
+      "S22.definition.P096L023",
+      "S12.theorem.P056L024",
+      "S11.prose-candidate.P052L041"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.definition.P096L033": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.ParentlessElements",
+    "summary": "The parentless X-elements are X minus g(Y), and parentless Y-elements are Y minus f(X).",
+    "dependencies": [
+      "S22.definition.P096L023",
+      "S08.definition.P039L013",
+      "S05.definition.P025L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.definition.P096L035": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.AncestryOriginClasses",
+    "summary": "Define X-origin and Y-origin classes as all finite iterates, including iteration zero, of the respective parentless sets; intersect with X and Y to form Xx,Xy,Yx,Yy. Define Xinf,Yinf as complements of the two origin classes in each carrier.",
+    "dependencies": [
+      "S22.definition.P096L025",
+      "S22.definition.P096L033",
+      "S02.axiom.P014L013",
+      "S04.definition.P022L024",
+      "S05.definition.P025L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P096L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.AncestryClassesDecomposeCarriers",
+    "summary": "The three X-classes are pairwise disjoint and cover X, and likewise for Y. Empty classes are permitted; omit them if treating this as a partition in the earlier nonempty-block sense. The no-orphan class includes cyclic components.",
+    "dependencies": [
+      "S22.definition.P096L035",
+      "S22.definition.P096L023",
+      "S04.definition.P023L011"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P096L040": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.ForwardBijectionOnXOrigin",
+    "summary": "Restriction of f gives a bijection Xx to Yx.",
+    "dependencies": [
+      "S22.definition.P096L035",
+      "S22.definition.P096L023",
+      "S08.definition.P039L039",
+      "S13.prose-candidate.P060L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P097L007": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.BackwardBijectionOnYOrigin",
+    "summary": "Every x in Xy is in range(g), and restriction of g inverse gives a bijection Xy to Yy.",
+    "dependencies": [
+      "S22.definition.P096L035",
+      "S22.definition.P096L023",
+      "S10.definition.P046L024",
+      "S08.definition.P039L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P097L008": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.ForwardBijectionOnNoOrphanClass",
+    "summary": "Restriction of f gives a bijection Xinf to Yinf, including cyclic ancestry components.",
+    "dependencies": [
+      "S22.definition.P096L035",
+      "S22.definition.P096L023",
+      "S08.definition.P039L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P097L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.BackwardBijectionOnNoOrphanClass",
+    "summary": "Alternatively, g inverse restricts to a bijection Xinf to Yinf.",
+    "dependencies": [
+      "S22.definition.P096L035",
+      "S22.definition.P096L023",
+      "S10.definition.P046L024",
+      "S08.definition.P039L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P097L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.AncestryBijectionsCombine",
+    "summary": "Combine f on Xx and Xinf with g inverse on Xy; the disjoint domain/range decompositions give a bijection X to Y without Choice.",
+    "dependencies": [
+      "S22.theorem.P096L039",
+      "S22.theorem.P096L040",
+      "S22.theorem.P097L007",
+      "S22.theorem.P097L008",
+      "S08.notation.P038L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P096L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.SchroderBernstein",
+    "summary": "If X is dominated by Y and Y by X, then X and Y are equinumerous. The ancestry proof is choice-free and includes empty carriers.",
+    "dependencies": [
+      "S22.definition.P095L025",
+      "S22.theorem.P096L020",
+      "S22.theorem.P097L012",
+      "S13.prose-candidate.P060L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.exercise.P097L017": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.TwoMapsComplementPartition",
+    "summary": "For arbitrary functions f:X to Y and g:Y to X, find A included in X and B included in Y with f(A)=B and g(Y minus B)=X minus A. Injectivity is not assumed. A fixed point of the monotone map T(A)=X minus g(Y minus f(A)) suffices.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S08.definition.P039L013",
+      "S05.definition.P025L004",
+      "S05.prose-candidate.P027L042",
+      "S04.prose-candidate.P023L040",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "source_locator_note": "Exercise heading is extracted at PDF 97 line 17 after its body at lines 13-16; image confirms the association."
+  },
+  "S22.theorem.P097L015": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.ComplementPartitionGivesSchroderBernstein",
+    "summary": "For injective f,g the preceding decomposition gives a bijection by f on A and g inverse on X minus A, providing the source's alternative proof route.",
+    "dependencies": [
+      "S22.exercise.P097L017",
+      "S08.definition.P040L032",
+      "S10.definition.P046L024",
+      "S08.notation.P038L024",
+      "S13.prose-candidate.P060L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S22.theorem.P097L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section22.SetDominationComparable",
+    "summary": "Any sets X,Y satisfy X dominated by Y or Y dominated by X. The source proof uses the well-ordering theorem and well-order comparison, unlike the choice-free Schroder-Bernstein theorem.",
+    "dependencies": [
+      "S17.theorem.P076L041",
+      "S18.theorem.P081L014",
+      "S22.definition.P095L025",
+      "S18.prose-candidate.P079L041"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.definition.P098L006": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.StrictlyDominatedBy",
+    "summary": "X is strictly dominated by Y iff X is dominated by Y and Y is not dominated by X; equivalently domination without equinumerosity by Schroder-Bernstein.",
+    "dependencies": [
+      "S22.definition.P095L025",
+      "S22.theorem.P096L014",
+      "S13.prose-candidate.P060L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P098L013": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.DominatedByFiniteIsFinite",
+    "summary": "If X is dominated by finite Y, then X is finite.",
+    "dependencies": [
+      "S22.definition.P095L025",
+      "S13.prose-candidate.P061L010",
+      "S13.prose-candidate.P061L024",
+      "S13.prose-candidate.P060L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P098L020": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.InfiniteIffDominatesOmega",
+    "summary": "A set X is infinite iff Omega is dominated by X. The forward direction uses choice via InfiniteHasOmegaSubset; the reverse follows from finite-subset closure and Omega's infinitude.",
+    "dependencies": [
+      "S15.theorem.P068L037",
+      "S22.definition.P095L025",
+      "S13.definition.P061L010O02",
+      "S23.theorem.P098L013",
+      "S13.exercise.P061L011"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P098L023": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.StrictDominationMixedTransitive",
+    "summary": "If X is dominated by Y and Y by Z, and either comparison is strict, then X is strictly dominated by Z.",
+    "dependencies": [
+      "S23.definition.P098L006",
+      "S22.theorem.P096L008",
+      "S22.theorem.P096L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P098L021": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.FiniteIffStrictlyBelowOmega",
+    "summary": "X is finite iff X is strictly dominated by Omega.",
+    "dependencies": [
+      "S13.prose-candidate.P061L010",
+      "S23.prose-candidate.P098L020",
+      "S23.theorem.P098L023",
+      "S22.definition.P095L025",
+      "S23.definition.P098L006"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P099L009": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CountableSet",
+    "summary": "A set is countable or denumerable in this source iff it is dominated by Omega. Includes finite and empty sets.",
+    "dependencies": [
+      "S22.definition.P095L025",
+      "S11.definition.P052L034O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.definition.P099L010": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CountablyInfiniteSet",
+    "summary": "A set is countably infinite iff it is equinumerous with Omega.",
+    "dependencies": [
+      "S13.prose-candidate.P060L025",
+      "S11.definition.P052L034O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P099L010O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CountableFiniteOrCountablyInfinite",
+    "summary": "A countable set is either finite or countably infinite.",
+    "dependencies": [
+      "S23.prose-candidate.P099L009",
+      "S23.definition.P099L010",
+      "S23.prose-candidate.P098L021",
+      "S22.theorem.P096L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P099L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.SubsetOfOmegaCountable",
+    "summary": "Every subset of Omega is countable, including empty.",
+    "dependencies": [
+      "S23.prose-candidate.P099L009",
+      "S22.definition.P095L025",
+      "S08.prose-candidate.P039L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P099L015": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.SubsetOfCountableCountable",
+    "summary": "Every subset of a countable set is countable.",
+    "dependencies": [
+      "S23.prose-candidate.P099L009",
+      "S22.theorem.P096L008",
+      "S08.prose-candidate.P039L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P099L017": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.SurjectiveOmegaImageCountable",
+    "summary": "If f:Omega onto X, then X is countable. A section of f is an injection X to Omega; it can be chosen canonically by least fibers without Choice.",
+    "dependencies": [
+      "S23.prose-candidate.P099L009",
+      "S22.definition.P095L025",
+      "S08.prose-candidate.P039L012",
+      "S13.exercise.P060L022O02",
+      "S10.definition.P046L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.exercise.P099L024": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.LeastPreimageSectionWithoutChoice",
+    "summary": "For a surjection f:Omega to X, choose g(x) as the least n with f(n)=x. Its graph is specified inside X times Omega, f(g(x))=x, and g is injective. This supplies the explicitly mentioned choice-free alternative.",
+    "dependencies": [
+      "S13.exercise.P060L022O02",
+      "S02.axiom.P014L013",
+      "S06.prose-candidate.P032L012",
+      "S08.prose-candidate.P039L012",
+      "S08.definition.P040L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P099L028": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CountableIffCountableSurjectiveSource",
+    "summary": "X is countable iff there exists some countable D and a surjection D to X; empty X is witnessed by empty D.",
+    "dependencies": [
+      "S23.prose-candidate.P099L009",
+      "S23.theorem.P099L017",
+      "S23.exercise.P099L024",
+      "S08.prose-candidate.P039L034",
+      "S10.definition.P048L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P099L030": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.NonemptyCountableIffInfiniteCountableSurjection",
+    "summary": "For a fixed countably infinite Y and nonempty X, X is countable iff a surjection Y to X exists. Preserve nonempty X; a retraction from Omega onto an injected nonempty subset extends by a fixed element.",
+    "dependencies": [
+      "S23.definition.P099L010",
+      "S23.prose-candidate.P099L009",
+      "S23.theorem.P099L017",
+      "S10.definition.P048L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P099L033": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.EvenNaturalsCountablyInfinite",
+    "summary": "Doubling is a bijection Omega to the even naturals, so they are countably infinite.",
+    "dependencies": [
+      "S18.theorem.P080L025",
+      "S23.definition.P099L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P099L035": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.OddNatural",
+    "summary": "A natural m is odd iff m=2*n+1 for some natural n.",
+    "dependencies": [
+      "S13.prose-candidate.P058L048",
+      "S13.prose-candidate.P058L008",
+      "S08.definition.P040L046",
+      "S08.definition.P040L044"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P099L035O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.OddNaturalsCountablyInfinite",
+    "summary": "The map n -> 2*n+1 is a bijection from Omega to its odd naturals.",
+    "dependencies": [
+      "S23.prose-candidate.P099L035",
+      "S23.definition.P099L010",
+      "S12.theorem.P054L024",
+      "S13.prose-candidate.P060L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P099L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.ParityEnumerationsCombine",
+    "summary": "For nonempty countable X,Y, choose enumerations from even and odd naturals and combine them into a surjection Omega to X union Y. If either summand is empty, handle it separately; the claimed enumerations otherwise need not exist.",
+    "dependencies": [
+      "S23.theorem.P099L030",
+      "S23.prose-candidate.P099L033",
+      "S23.theorem.P099L035O02",
+      "S08.notation.P038L024",
+      "S04.definition.P021L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P099L038": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.BinaryUnionOfCountableSets",
+    "summary": "The union of two countable sets is countable, including empty summands. Two existential witnesses do not require the choice axiom.",
+    "dependencies": [
+      "S23.theorem.P099L037",
+      "S23.theorem.P099L017",
+      "S23.prose-candidate.P099L009"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P099L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.FiniteUnionOfCountableSets",
+    "summary": "The union of a finite set of countable sets is countable, by finite induction including the empty collection.",
+    "dependencies": [
+      "S23.theorem.P099L038",
+      "S13.prose-candidate.P061L010",
+      "S12.theorem.P054L024",
+      "S04.theorem.P021L023",
+      "S23.prose-candidate.P099L009"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P099L041": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.FinitePartitionOmegaIntoInfiniteSets",
+    "summary": "For every nonzero natural n there is a pairwise disjoint family of n infinite subsets of Omega whose union is Omega; residue classes give witnesses. The nonzero n condition is essential.",
+    "dependencies": [
+      "S11.prose-candidate.P052L041",
+      "S13.definition.P061L010O02",
+      "S04.definition.P023L011",
+      "S09.definition.P042L017",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.definition.P100L011": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.DiagonalNaturalArray",
+    "summary": "The displayed array has entry T(i+j)+i in row i,column j, where T(0)=0 and T(n+1)=T(n)+n+1. Thus rows begin 0,1,3,6 and 2,4,7,11. The coordinate formula is a project-explicit rendering of the pictured diagonal enumeration.",
+    "dependencies": [
+      "S13.prose-candidate.P058L008",
+      "S12.theorem.P056L024",
+      "S11.prose-candidate.P052L041"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P100L042": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.DiagonalRowsPartitionOmega",
+    "summary": "The diagonal array enumerates each natural exactly once; its rows form a pairwise disjoint Omega-indexed family of infinite subsets whose union is Omega.",
+    "dependencies": [
+      "S23.definition.P100L011",
+      "S04.definition.P023L011",
+      "S09.definition.P042L017",
+      "S13.definition.P061L010O02",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.definition.P100L043": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.DyadicValuationPartition",
+    "summary": "A0 contains zero and all odd naturals; A1 is the double of its nonzero part; for n>=1 let A(n+1) be the doubles of A(n). Equivalently A(n)={2^n*(2*k+1):k natural} for n>=1.",
+    "dependencies": [
+      "S23.prose-candidate.P099L035",
+      "S13.prose-candidate.P059L013",
+      "S13.prose-candidate.P058L048",
+      "S08.definition.P040L042",
+      "S02.axiom.P014L013",
+      "S12.theorem.P056L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P100L046": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.DyadicClassesPartitionOmega",
+    "summary": "The dyadic-valuation sets form an Omega-indexed pairwise disjoint family of infinite subsets with union Omega; zero belongs only to A0.",
+    "dependencies": [
+      "S23.definition.P100L043",
+      "S04.definition.P023L011",
+      "S13.definition.P061L010O02",
+      "S09.definition.P042L017",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P100L047": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CountableSequenceUnionCountable",
+    "summary": "For an Omega-indexed family of countable sets Xn, its union is countable, using choice to collect injections Xn to Omega. Empty Xn admit empty injections; no surjection from an infinite block to empty is asserted.",
+    "dependencies": [
+      "S23.prose-candidate.P099L009",
+      "S15.axiom.P067L020",
+      "S08.definition.P038L020",
+      "S23.theorem.P100L042",
+      "S09.definition.P042L017",
+      "S13.exercise.P060L022O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P100L051": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CountableUnionOfCountableSets",
+    "summary": "The union of a countable set of countable sets is countable. Includes finite and empty collections; the general theorem here retains Choice.",
+    "dependencies": [
+      "S23.theorem.P100L047",
+      "S23.theorem.P099L039",
+      "S23.theorem.P099L010O02",
+      "S04.prose-candidate.P020L024",
+      "S23.prose-candidate.P099L009"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P100L054": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.ProductAsUnionOfSlices",
+    "summary": "For sets X,Y, X times Y is the union over y in Y of X times {y}, including empty Y.",
+    "dependencies": [
+      "S06.prose-candidate.P032L012",
+      "S09.definition.P042L017",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P100L056": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CountableProductSlice",
+    "summary": "If X is countable and y is any set, X times {y} is countable via x -> (x,y).",
+    "dependencies": [
+      "S23.prose-candidate.P099L009",
+      "S21.theorem.P089L030",
+      "S06.prose-candidate.P031L028",
+      "S06.prose-candidate.P032L012",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P100L052": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.ProductOfTwoCountableSets",
+    "summary": "The Cartesian product of two countable sets is countable. The source derives this via countable unions; a choice-free alternative uses two fixed injections into Omega and the diagonal pairing.",
+    "dependencies": [
+      "S23.theorem.P100L054",
+      "S23.theorem.P100L056",
+      "S23.theorem.P100L051",
+      "S23.prose-candidate.P099L009",
+      "S23.theorem.P100L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.exercise.P100L059": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.FiniteSubsetsOfCountableSetCountable",
+    "summary": "The set of finite subsets of a countable set is countable. A fixed injection into Omega permits a choice-free encoding by finite binary sums or sorted finite lists.",
+    "dependencies": [
+      "S15.definition.P069L015",
+      "S23.prose-candidate.P099L009",
+      "S13.prose-candidate.P059L013",
+      "S13.prose-candidate.P058L008",
+      "S13.prose-candidate.P061L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P100L060": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CountableSubsetsTestWellOrdering",
+    "summary": "If every countable subset of a totally ordered X is well ordered in its inherited order, then X is well ordered. From a nonempty subset with no least point, choice plus recursion constructs a descending Omega-sequence; totality is essential.",
+    "dependencies": [
+      "S23.prose-candidate.P099L009",
+      "S17.prose-candidate.P074L006",
+      "S14.prose-candidate.P062L021",
+      "S15.prose-candidate.P068L013",
+      "S12.theorem.P056L024",
+      "S23.theorem.P099L017"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P101L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.SingletonInjectionIntoPowerSet",
+    "summary": "The singleton map embeds any set X into PowerSet(X), including empty X.",
+    "dependencies": [
+      "S03.definition.P018L013",
+      "S05.prose-candidate.P027L042",
+      "S08.definition.P040L032",
+      "S22.definition.P095L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.definition.P101L018": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CantorDiagonalSubset",
+    "summary": "For a function f:X to PowerSet(X), let D={x in X : x not in f(x)}, formed by specification.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S08.definition.P038L004",
+      "S08.notation.P038L010",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P101L020": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CantorDiagonalNotInRange",
+    "summary": "No a in X satisfies f(a)=D: a in D iff a not in f(a) yields contradiction. Thus no function X to PowerSet(X) is onto, without an injectivity hypothesis.",
+    "dependencies": [
+      "S23.definition.P101L018",
+      "S08.prose-candidate.P039L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P101L007": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.CantorsTheorem",
+    "summary": "Every set X is strictly dominated by PowerSet(X). Combine the singleton injection and the diagonal non-surjection result with Schroder-Bernstein; no Choice is needed.",
+    "dependencies": [
+      "S23.theorem.P101L014",
+      "S23.prose-candidate.P101L020",
+      "S22.theorem.P096L014",
+      "S23.definition.P098L006"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P101L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.SetStrictlyBelowBinaryFunctionSet",
+    "summary": "Every set X is strictly dominated by the set of functions from X to 2, using characteristic functions to identify that function set with PowerSet(X).",
+    "dependencies": [
+      "S23.theorem.P101L007",
+      "S08.theorem.P041L013",
+      "S08.definition.P038L020",
+      "S23.definition.P098L006"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.definition.P101L027": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.UncountableSet",
+    "summary": "A set is uncountable (non-denumerable) iff it is not countable.",
+    "dependencies": [
+      "S23.prose-candidate.P099L009"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P101L027O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.PowerSetOmegaUncountable",
+    "summary": "The power set of Omega is uncountable.",
+    "dependencies": [
+      "S23.theorem.P101L007",
+      "S23.prose-candidate.P099L009",
+      "S23.definition.P101L027",
+      "S23.definition.P098L006"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P101L028": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.BinarySequencesUncountable",
+    "summary": "The set of all Omega-indexed sequences of zeroes and ones is uncountable; this is the function set 2^Omega.",
+    "dependencies": [
+      "S23.prose-candidate.P101L025",
+      "S23.prose-candidate.P099L009",
+      "S23.definition.P101L027",
+      "S08.definition.P038L020",
+      "S11.definition.P053L015"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S23.theorem.P101L030": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section23.OrdinalTwoPowerOmegaCountable",
+    "summary": "In contrast, the ordinal power 2^Omega is Omega itself and is countably infinite.",
+    "dependencies": [
+      "S21.theorem.P093L008",
+      "S23.definition.P099L010",
+      "S22.prose-candidate.P095L038"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
   }
 }

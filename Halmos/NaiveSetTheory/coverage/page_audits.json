@@ -1801,5 +1801,165 @@
       "S21.theorem.P093L013"
     ],
     "excluded_ids": []
+  },
+  "94": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "772cd04105d2f51e57f8de8f055235b01c8fb6785b69433f86ffd280941b90cb",
+    "scope_note": "Three explicit size-comparison questions retained with original (i)-(iii) labels. Arbitrary-set successor preserves possible self-membership; self-injections comparison retains forward dependencies.",
+    "item_ids": [
+      "S22.exercise.P094L019",
+      "S22.exercise.P094L019O02",
+      "S22.exercise.P094L019O03"
+    ],
+    "excluded_ids": [
+      "S22.prose-candidate.P094L009",
+      "S22.prose-candidate.P094L018"
+    ]
+  },
+  "95": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "1f79c65ee482bac34a540dc8765eeaa3de1846d7c2c2331f8e005aa75fa5132e",
+    "scope_note": "Zero-last natural well order, ordinal-type comparison, domination definition, bounded relation and reflexivity; equivalence and similarity kept distinct.",
+    "item_ids": [
+      "S22.prose-candidate.P095L038",
+      "S22.definition.P095L011",
+      "S22.theorem.P095L013",
+      "S22.theorem.P095L016",
+      "S22.definition.P095L025",
+      "S22.theorem.P095L033"
+    ],
+    "excluded_ids": [
+      "S22.prose-candidate.P095L017",
+      "S22.prose-candidate.P095L019",
+      "S22.prose-candidate.P095L021"
+    ]
+  },
+  "96": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "f0bfa34ec78bc684444e3835d5ec3e6e77682a9d1459596e5f6280b523aa4b30",
+    "scope_note": "Domination transitivity and failure of literal antisymmetry, named Schroder-Bernstein theorem, disjoint reduction, alternating ancestry and class decomposition. Cycles and empty classes retained.",
+    "item_ids": [
+      "S22.theorem.P096L014",
+      "S22.prose-candidate.P096L016",
+      "S22.theorem.P096L008",
+      "S22.theorem.P096L010",
+      "S22.theorem.P096L020",
+      "S22.definition.P096L023",
+      "S22.definition.P096L025",
+      "S22.definition.P096L033",
+      "S22.definition.P096L035",
+      "S22.theorem.P096L039",
+      "S22.theorem.P096L040"
+    ],
+    "excluded_ids": [
+      "S22.prose-candidate.P096L012",
+      "S22.prose-candidate.P096L017",
+      "S22.prose-candidate.P096L027"
+    ]
+  },
+  "97": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "77468adb232e0b1a564c0fb801de18a63154ad7a506ee293bfe9807dcd6d52da",
+    "scope_note": "All three ancestry bijections and the alternative inverse on the no-orphan class, gluing, arbitrary-map complement exercise with displaced heading, and choice-dependent set comparability.",
+    "item_ids": [
+      "S22.exercise.P097L017",
+      "S22.theorem.P097L007",
+      "S22.theorem.P097L008",
+      "S22.theorem.P097L011",
+      "S22.theorem.P097L012",
+      "S22.theorem.P097L015",
+      "S22.theorem.P097L022"
+    ],
+    "excluded_ids": [
+      "S22.prose-candidate.P097L013"
+    ]
+  },
+  "98": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "61e71118ca2c2b952a87c9bc265d40dbbb09e5a107612c8c8b639d5a6abe28f6",
+    "scope_note": "Strict domination, finite downward closure, infinite iff dominates Omega, mixed transitivity and finite iff strictly below Omega, with inherited choice dependency visible.",
+    "item_ids": [
+      "S23.prose-candidate.P098L020",
+      "S23.prose-candidate.P098L021",
+      "S23.definition.P098L006",
+      "S23.theorem.P098L013",
+      "S23.theorem.P098L023"
+    ],
+    "excluded_ids": [
+      "S23.prose-candidate.P098L012"
+    ]
+  },
+  "99": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "adca401a3c9b51ec3dcd1b6ae5975470ea92dc39b0912d94ff49405ab59e1212",
+    "scope_note": "Countability conventions, subset and surjective-image closure, explicit choice-free least-preimage alternative, nonempty-target characterization, parity enumeration and finite unions with empty cases repaired.",
+    "item_ids": [
+      "S23.prose-candidate.P099L009",
+      "S23.prose-candidate.P099L028",
+      "S23.prose-candidate.P099L033",
+      "S23.prose-candidate.P099L035",
+      "S23.prose-candidate.P099L041",
+      "S23.definition.P099L010",
+      "S23.theorem.P099L010O02",
+      "S23.theorem.P099L014",
+      "S23.theorem.P099L015",
+      "S23.theorem.P099L017",
+      "S23.exercise.P099L024",
+      "S23.theorem.P099L030",
+      "S23.theorem.P099L035O02",
+      "S23.theorem.P099L037",
+      "S23.theorem.P099L038",
+      "S23.theorem.P099L039"
+    ],
+    "excluded_ids": [
+      "S23.prose-candidate.P099L027",
+      "S23.prose-candidate.P099L034",
+      "S23.prose-candidate.P099L036",
+      "S23.prose-candidate.P099L043"
+    ]
+  },
+  "100": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "b1620e20260fb7dee9f6c6b44ff4bf0a761c49cf6bb1822572167b6226dcc24e",
+    "scope_note": "Image-reviewed diagonal array and dyadic partition, countable unions with choice and empty-summand handling, product slices and closure, both concluding exercises.",
+    "item_ids": [
+      "S23.exercise.P100L059",
+      "S23.prose-candidate.P100L060",
+      "S23.definition.P100L011",
+      "S23.theorem.P100L042",
+      "S23.definition.P100L043",
+      "S23.theorem.P100L046",
+      "S23.theorem.P100L047",
+      "S23.theorem.P100L051",
+      "S23.theorem.P100L054",
+      "S23.theorem.P100L056",
+      "S23.theorem.P100L052"
+    ],
+    "excluded_ids": [
+      "S23.prose-candidate.P100L010",
+      "S23.prose-candidate.P100L048",
+      "S23.prose-candidate.P100L050",
+      "S23.prose-candidate.P100L058"
+    ]
+  },
+  "101": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "28c2d32fb20667ced379fddfb42eacb2e7318684e17b92e831170e13439b2961",
+    "scope_note": "Named Cantor theorem, singleton injection, diagonal subset and stronger non-surjection conclusion, binary function-set consequence and uncountability; ordinal exponent notation remains distinct.",
+    "item_ids": [
+      "S23.theorem.P101L007",
+      "S23.prose-candidate.P101L020",
+      "S23.prose-candidate.P101L025",
+      "S23.theorem.P101L014",
+      "S23.definition.P101L018",
+      "S23.definition.P101L027",
+      "S23.theorem.P101L027O02",
+      "S23.theorem.P101L028",
+      "S23.theorem.P101L030"
+    ],
+    "excluded_ids": [
+      "S23.prose-candidate.P101L015",
+      "S23.prose-candidate.P101L021"
+    ]
   }
 }

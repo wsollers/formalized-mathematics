@@ -2479,5 +2479,153 @@
       "S21.theorem.P092L054"
     ],
     "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P094L009": {
+    "reason": "Expository transition from ordinal order types to size comparison; alternative approaches are not additional axioms.",
+    "covered_by": [
+      "S22.definition.P095L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P094L018": {
+    "reason": "Introduction to the three labelled comparison questions, separately registered.",
+    "covered_by": [
+      "S22.exercise.P094L019",
+      "S22.exercise.P094L019O02",
+      "S22.exercise.P094L019O03"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P095L017": {
+    "reason": "Explanation of the order-type comparison and recall of similarity.",
+    "covered_by": [
+      "S22.theorem.P095L016",
+      "S18.prose-candidate.P079L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P095L019": {
+    "reason": "Explanation of the order-type comparison and recall of similarity.",
+    "covered_by": [
+      "S22.theorem.P095L016",
+      "S18.prose-candidate.P079L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P095L021": {
+    "reason": "Recall of the earlier equivalence definition.",
+    "covered_by": [
+      "S13.prose-candidate.P060L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P096L012": {
+    "reason": "Transition from failure of literal antisymmetry to the named theorem.",
+    "covered_by": [
+      "S22.theorem.P096L014",
+      "S22.theorem.P096L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P096L017": {
+    "reason": "Continuation of the converse remark.",
+    "covered_by": [
+      "S22.prose-candidate.P096L016"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P096L027": {
+    "reason": "Continuation of the finite-iterate descendant and ancestor definition.",
+    "covered_by": [
+      "S22.definition.P096L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S22.prose-candidate.P097L013": {
+    "reason": "Exercise body associated with the displaced heading at line 17.",
+    "covered_by": [
+      "S22.exercise.P097L017"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P098L012": {
+    "reason": "Recall of finite and infinite definitions.",
+    "covered_by": [
+      "S13.prose-candidate.P061L010",
+      "S13.definition.P061L010O02"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P099L027": {
+    "reason": "Introduction to the characterization completed at line 28.",
+    "covered_by": [
+      "S23.prose-candidate.P099L028"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P099L034": {
+    "reason": "Enumeration claims in the two-set union argument; the registered construction explicitly adds nonempty summands and handles empty cases separately.",
+    "covered_by": [
+      "S23.theorem.P099L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P099L036": {
+    "reason": "Enumeration claims in the two-set union argument; the registered construction explicitly adds nonempty summands and handles empty cases separately.",
+    "covered_by": [
+      "S23.theorem.P099L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P099L043": {
+    "reason": "Introduction to the countably infinite partition assertion on the next page.",
+    "covered_by": [
+      "S23.theorem.P100L042",
+      "S23.theorem.P100L046"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P100L010": {
+    "reason": "Continuation of the partition assertion and introduction of the array.",
+    "covered_by": [
+      "S23.theorem.P100L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P100L048": {
+    "reason": "Source enumeration proof step; choice and empty-summand repairs are explicit in the theorem entry.",
+    "covered_by": [
+      "S23.theorem.P100L047"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P100L050": {
+    "reason": "Transition from indexed sequences to arbitrary countable collections.",
+    "covered_by": [
+      "S23.theorem.P100L051"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P100L058": {
+    "reason": "Conclusion of the slice-union proof.",
+    "covered_by": [
+      "S23.theorem.P100L052"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P101L015": {
+    "reason": "Statement of the remaining non-equivalence goal before diagonalization.",
+    "covered_by": [
+      "S23.theorem.P101L007",
+      "S23.prose-candidate.P101L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S23.prose-candidate.P101L021": {
+    "reason": "The two contradiction cases in the diagonal proof.",
+    "covered_by": [
+      "S23.prose-candidate.P101L020"
+    ],
+    "source_review": "image-reviewed"
   }
 }

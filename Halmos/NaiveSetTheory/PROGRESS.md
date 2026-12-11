@@ -1,6 +1,6 @@
 # Halmos: Naive Set Theory
 
-Sections 1-21 source-audit checkpoint, 2026-12-10. **The book is not formalized.**
+Sections 1-23 source-audit checkpoint, 2026-12-10. **The book is not formalized.**
 
 | Measure | Count |
 |---|---:|
@@ -9,44 +9,43 @@ Sections 1-21 source-audit checkpoint, 2026-12-10. **The book is not formalized.
 | Named source axioms located | 8 |
 | Additional temporary set-existence assumption | 1 |
 | Named results located | 7 |
-| Active inventory entries, including remaining candidates | 806 |
-| Reviewed mathematical items | 705 |
-| Remaining entries with located status | 101 |
-| Unclassified prose candidates | 89 |
-| Excluded duplicate/explanatory candidates, with reasons | 341 |
-| Completed source page audits | 85 / 112 |
+| Active inventory entries, including remaining candidates | 838 |
+| Reviewed mathematical items | 773 |
+| Remaining entries with located status | 65 |
+| Unclassified prose candidates | 57 |
+| Excluded duplicate/explanatory candidates, with reasons | 361 |
+| Completed source page audits | 93 / 112 |
 | Implemented book declarations | 0 |
 | Verified book declarations | 0 |
 
-Sections 1-21 (printed 1-85, PDF 9-93) now have a page-by-page inventory of
+Sections 1-23 (printed 1-93, PDF 9-101) now have a page-by-page inventory of
 statements, definitions, axioms, notation and exercises. PDF 9 and 15 were
 text-reviewed; the other completed pages were checked against their images.
 
-This increment adds 53 reviewed items in section 21: tagged disjoint copies,
-well-order sums and products, ordinal addition and multiplication, power
-recursion, all displayed arithmetic laws, and explicit counterexamples to
-commutativity, right distributivity, and the power-of-product law.
+This increment adds 68 reviewed items in sections 22-23: size comparison,
+domination, the Schroder-Bernstein ancestry proof and alternative exercise,
+countability, countable constructions, and Cantor diagonalization. All eight
+named source axioms and all seven named results now have reviewed statements.
 
-The ordinal-arithmetic preview now names the exact reviewed operations.
-Epsilon_0 is specified as the supremum of the finite tower sequence beginning
-at 1 and repeatedly applying omega exponentiation. These bindings resolve the
-source-scope issue; the constructions and arithmetic identifications are not
-proved in Lean yet.
+The ancestry proof retains cycles and permits empty origin classes. Domination
+is a preorder on sets, with antisymmetry only up to equinumerosity. The
+alternative two-map exercise keeps its stronger arbitrary-map hypotheses,
+using injectivity only for the subsequent bijection construction.
 
-The power sketch requires a zero-base qualification: its literal limit formula
-would include 0^0=1, contradicting the stated positive-exponent zero law.
-The registered definition treats zero separately and uses the supremum formula
-for nonzero bases. Power-history existence also remains an explicit proof
-obligation; no set of all ordinals is used as a recursion codomain. Ordinal
-powers and function sets have separate definitions. See DOMAIN_AUDIT.md.
+Countable includes finite and empty sets in this source. The enumeration
+proofs of union closure now handle empty summands explicitly. Least-preimage
+selection proves countability of an Omega-image without Choice; the general
+countable-union theorem retains Choice for selecting a family of enumerations.
+The diagonal array was checked against its page image. See DOMAIN_AUDIT.md.
 
-All eight named source axioms have reviewed statements. Open scope issues are
-the earlier unenumerated natural power-law exercise, substitution-necessity
-metatheory, and final-section CH/GCH classification. No source-audit completion
-is claimed beyond section 21.
+The new introductory comparison of self-injections and finite subsets retains
+forward dependencies on cardinal arithmetic. Earlier open issues are the
+unenumerated natural power-law exercise, substitution-necessity metatheory,
+and final-section CH/GCH classification. No source-audit completion is claimed
+beyond section 23.
 
 Page audits retain extraction fingerprints, item lists, candidate exclusions,
-and narrative scope. The 341 exclusions retain provenance and links to curated
+and narrative scope. The 361 exclusions retain provenance and links to curated
 items; they do not count as verified mathematics. Completed page audits certify
 source accounting, not proof completion or complete dependency analysis.
 
@@ -72,8 +71,9 @@ also records the current manifest hash. See BUILD.md for reproduction commands.
 
 ## Next work
 
-1. Continue the page-by-page audit at section 22, the Schroder-Bernstein
-   theorem (printed 86, PDF 94), followed by countable sets.
+1. Continue the page-by-page audit at section 24, cardinal arithmetic
+   (printed 94, PDF 102), followed by cardinal numbers. Bind the earlier
+   self-injections comparison and classify the final CH/GCH discussion.
 2. Finish the inventory through section 25, audit front matter and index, and
    resolve open source issues before implementing book proofs.
 3. Implement and verify the selected first-order calculus and soundness theorem,
