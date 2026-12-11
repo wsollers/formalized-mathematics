@@ -225,3 +225,17 @@ between positive cuts. Its characterization and compatibility with real addition
 are proved in all sign cases. Theorem 186 then follows from associativity of cut
 addition, as in the source. Theorem 187 identifies the unique solution explicitly
 as the defined difference; Theorems 188-191 establish additive order laws.
+
+## Signed multiplication and division
+
+Definition 55 retains positive cut products and applies the source sign rules.
+Theorem 200 handles a positive factor times a difference of positive numbers,
+including negative and zero differences. Theorem 201 uses the arbitrary
+positive-difference representations from Theorem 184; no ring structure or
+distributivity axiom is imported.
+
+Theorem 204 constructs inverses from signed copies of positive cut quotients.
+Uniqueness follows from the proved zero-product law and distributivity.
+Definition 56 takes a proof that the denominator is nonzero and selects this
+unique solution. A separately tracked theorem establishes agreement with
+Definition 38 on positive inputs.

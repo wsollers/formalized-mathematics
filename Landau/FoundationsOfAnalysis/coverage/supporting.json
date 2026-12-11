@@ -1637,5 +1637,138 @@
       "theorem-180",
       "theorem-186"
     ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+    "kind": "def",
+    "status": "verified",
+    "purpose": "Embed the previously constructed positive integer one in the signed reals.",
+    "dependencies": [
+      "definition-26",
+      "definition-41",
+      "definition-43"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_mul_subtraction",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.cut_mul_subtraction",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove multiplication distributes over positive cut subtraction on its strict domain.",
+    "dependencies": [
+      "definition-30",
+      "definition-35",
+      "definition-36",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+      "theorem-142",
+      "theorem-144",
+      "theorem-145"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.positive_real_mul_add",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.positive_real_mul_add",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove distributivity for a positive real factor using arbitrary positive-difference representations.",
+    "dependencies": [
+      "definition-43",
+      "definition-52",
+      "definition-55",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "theorem-144",
+      "theorem-184",
+      "theorem-185",
+      "theorem-200"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_neg_mul",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_neg_mul",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Express negation of the first factor as negation of the product.",
+    "dependencies": [
+      "definition-43",
+      "definition-53",
+      "definition-55",
+      "theorem-197"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_difference_mul",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_difference_mul",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Express a difference of products as the product of a difference.",
+    "dependencies": [
+      "definition-43",
+      "definition-54",
+      "definition-55",
+      "theorem-194",
+      "theorem-202"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_inverse_exists",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_inverse_exists",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Construct an inverse of a nonzero real using positive cut division and its sign.",
+    "dependencies": [
+      "definition-26",
+      "definition-38",
+      "definition-41",
+      "definition-43",
+      "definition-55",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_mul_left_cancel",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_mul_left_cancel",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Prove cancellation of a nonzero real factor using distributivity and the zero-product characterization.",
+    "dependencies": [
+      "definition-43",
+      "definition-54",
+      "definition-55",
+      "theorem-182",
+      "theorem-192",
+      "theorem-202"
+    ]
+  },
+  {
+    "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec",
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec",
+    "readable_alias": null,
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+    "kind": "theorem",
+    "status": "verified",
+    "purpose": "Record the equation and uniqueness property of the chosen real quotient.",
+    "dependencies": [
+      "definition-43",
+      "definition-55",
+      "definition-56",
+      "theorem-204"
+    ]
   }
 ]

@@ -1743,5 +1743,60 @@
     "source_review": "image-reviewed",
     "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
     "summary": "Real subtraction agrees with positive cut subtraction when the first positive operand is greater."
+  },
+  {
+    "id": "IV.S4.supporting-result.P098L019O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 98,
+      "printed_page": "84",
+      "line_start": 19
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section4.unnumbered_supporting_result_p098_l019_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section4.RealMultiplicationExtendsCutMultiplication",
+    "dependencies": [
+      "definition-36",
+      "definition-55",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+    "summary": "The positive-positive case of real multiplication agrees with cut multiplication."
+  },
+  {
+    "id": "IV.S4.supporting-result.P102L025O01",
+    "kind": "supporting-result",
+    "original_identifier": null,
+    "original_number": null,
+    "synthetic_identifier": true,
+    "chapter": "IV",
+    "section": 4,
+    "source": {
+      "source_id": "SRC-000372",
+      "pdf_page": 102,
+      "printed_page": "88",
+      "line_start": 25
+    },
+    "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section4.unnumbered_supporting_result_p102_l025_o01",
+    "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section4.RealDivisionExtendsPositiveCutDivision",
+    "dependencies": [
+      "definition-38",
+      "definition-43",
+      "definition-56",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+      "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec",
+      "support:Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec"
+    ],
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+    "summary": "The quotient of two positive reals agrees with their earlier positive cut quotient."
   }
 ]

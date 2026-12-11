@@ -6484,11 +6484,15 @@
         "line_start": 7
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.definition_55",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealMultiplication",
+      "dependencies": [
+        "definition-36",
+        "definition-43"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "Extend positive cut multiplication to signed reals by the sign rules, with zero absorbing."
     },
     {
       "id": "theorem-192",
@@ -6504,11 +6508,15 @@
         "line_start": 21
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_192",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealProductIsZeroExactlyWhenFactorIsZero",
+      "dependencies": [
+        "definition-43",
+        "definition-55"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "A product of real numbers is zero exactly when at least one factor is zero."
     },
     {
       "id": "theorem-193",
@@ -6524,11 +6532,16 @@
         "line_start": 26
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_193",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealAbsoluteValuePreservesMultiplication",
+      "dependencies": [
+        "definition-43",
+        "definition-44",
+        "definition-55"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "The absolute value of a product is the product of the absolute values."
     },
     {
       "id": "theorem-194",
@@ -6544,11 +6557,16 @@
         "line_start": 28
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_194",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealMultiplicationIsCommutative",
+      "dependencies": [
+        "definition-43",
+        "definition-55",
+        "theorem-142"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "Real multiplication is commutative."
     },
     {
       "id": "theorem-195",
@@ -6564,11 +6582,18 @@
         "line_start": 37
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_195",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealMultiplicationByOne",
+      "dependencies": [
+        "definition-41",
+        "definition-43",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+        "theorem-151"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "Multiplication by the positive integer one preserves every real number."
     },
     {
       "id": "theorem-196",
@@ -6584,11 +6609,18 @@
         "line_start": 45
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_196",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealProductSignIsDeterminedByFactorSigns",
+      "dependencies": [
+        "definition-43",
+        "definition-44",
+        "definition-53",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.IsNegative"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "For nonzero factors, a product equals the product of magnitudes for equal signs and its negative for opposite signs."
     },
     {
       "id": "theorem-197",
@@ -6604,11 +6636,16 @@
         "line_start": 7
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_197",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealProductWithOneNegatedFactor",
+      "dependencies": [
+        "definition-43",
+        "definition-53",
+        "definition-55"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "Negating either factor gives the negative of the product."
     },
     {
       "id": "theorem-198",
@@ -6624,11 +6661,18 @@
         "line_start": 18
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_198",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealProductWithBothFactorsNegated",
+      "dependencies": [
+        "definition-43",
+        "definition-53",
+        "definition-55",
+        "theorem-177",
+        "theorem-197"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "Negating both factors leaves the product unchanged."
     },
     {
       "id": "theorem-199",
@@ -6644,11 +6688,16 @@
         "line_start": 22
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_199",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealMultiplicationIsAssociative",
+      "dependencies": [
+        "definition-43",
+        "definition-55",
+        "theorem-143"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "Real multiplication is associative."
     },
     {
       "id": "theorem-200",
@@ -6664,11 +6713,27 @@
         "line_start": 35
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_200",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.PositiveMultiplicationDistributesOverPositiveDifferences",
+      "dependencies": [
+        "definition-30",
+        "definition-36",
+        "definition-43",
+        "definition-54",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_greater_asymm",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_mul_subtraction",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.signedCutDifference_self",
+        "theorem-122",
+        "theorem-123",
+        "theorem-142",
+        "theorem-145"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "A positive real factor distributes over the real difference of two positive numbers, without requiring the difference to be positive."
     },
     {
       "id": "theorem-201",
@@ -6684,11 +6749,20 @@
         "line_start": 13
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_201",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealMultiplicationDistributesOverAddition",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-53",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.positive_real_mul_add",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_neg_mul",
+        "theorem-180"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "Real multiplication distributes over addition."
     },
     {
       "id": "theorem-202",
@@ -6704,11 +6778,18 @@
         "line_start": 50
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_202",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealMultiplicationDistributesOverSubtraction",
+      "dependencies": [
+        "definition-43",
+        "definition-54",
+        "definition-55",
+        "theorem-197",
+        "theorem-201"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "Real multiplication distributes over subtraction."
     },
     {
       "id": "theorem-203",
@@ -6724,11 +6805,20 @@
         "line_start": 55
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_203",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealMultiplicationComparisonDependsOnFactorSign",
+      "dependencies": [
+        "definition-43",
+        "definition-45",
+        "definition-46",
+        "definition-54",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_difference_mul",
+        "theorem-182"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "Given a strict greater-than comparison, multiplication preserves it for a positive factor, gives equality for a zero factor, and reverses it for a negative factor."
     },
     {
       "id": "theorem-204",
@@ -6744,11 +6834,21 @@
         "line_start": 25
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.theorem_204",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.NonzeroRealDivisionHasUniqueSolution",
+      "dependencies": [
+        "definition-43",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_inverse_exists",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_mul_left_cancel",
+        "support:Landau.FoundationsOfAnalysis.UniqueExists",
+        "theorem-194",
+        "theorem-195",
+        "theorem-199"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+      "summary": "Multiplication by a nonzero real has a unique solution for every prescribed real product."
     },
     {
       "id": "definition-56",
@@ -6764,11 +6864,15 @@
         "line_start": 22
       },
       "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.definition_56",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.RealQuotient",
+      "dependencies": [
+        "definition-43",
+        "theorem-204"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+      "summary": "The quotient by a nonzero real is the unique solution of the corresponding multiplication equation."
     },
     {
       "id": "theorem-205",
@@ -10794,6 +10898,61 @@
       "source_review": "image-reviewed",
       "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Addition.lean",
       "summary": "Real subtraction agrees with positive cut subtraction when the first positive operand is greater."
+    },
+    {
+      "id": "IV.S4.supporting-result.P098L019O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "IV",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 98,
+        "printed_page": "84",
+        "line_start": 19
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section4.unnumbered_supporting_result_p098_l019_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section4.RealMultiplicationExtendsCutMultiplication",
+      "dependencies": [
+        "definition-36",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "summary": "The positive-positive case of real multiplication agrees with cut multiplication."
+    },
+    {
+      "id": "IV.S4.supporting-result.P102L025O01",
+      "kind": "supporting-result",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "chapter": "IV",
+      "section": 4,
+      "source": {
+        "source_id": "SRC-000372",
+        "pdf_page": 102,
+        "printed_page": "88",
+        "line_start": 25
+      },
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.Section4.unnumbered_supporting_result_p102_l025_o01",
+      "readable_alias": "Landau.FoundationsOfAnalysis.ChapterIV.Section4.RealDivisionExtendsPositiveCutDivision",
+      "dependencies": [
+        "definition-38",
+        "definition-43",
+        "definition-56",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec"
+      ],
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+      "summary": "The quotient of two positive reals agrees with their earlier positive cut quotient."
     }
   ],
   "supporting_declarations": [
@@ -12434,6 +12593,139 @@
         "theorem-179",
         "theorem-180",
         "theorem-186"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.realOne",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "kind": "def",
+      "status": "verified",
+      "purpose": "Embed the previously constructed positive integer one in the signed reals.",
+      "dependencies": [
+        "definition-26",
+        "definition-41",
+        "definition-43"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.cut_mul_subtraction",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.cut_mul_subtraction",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove multiplication distributes over positive cut subtraction on its strict domain.",
+      "dependencies": [
+        "definition-30",
+        "definition-35",
+        "definition-36",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_subtraction_spec",
+        "theorem-142",
+        "theorem-144",
+        "theorem-145"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.positive_real_mul_add",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.positive_real_mul_add",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove distributivity for a positive real factor using arbitrary positive-difference representations.",
+      "dependencies": [
+        "definition-43",
+        "definition-52",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.Cut",
+        "theorem-144",
+        "theorem-184",
+        "theorem-185",
+        "theorem-200"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_neg_mul",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_neg_mul",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Express negation of the first factor as negation of the product.",
+      "dependencies": [
+        "definition-43",
+        "definition-53",
+        "definition-55",
+        "theorem-197"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_difference_mul",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_difference_mul",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Multiplication.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Express a difference of products as the product of a difference.",
+      "dependencies": [
+        "definition-43",
+        "definition-54",
+        "definition-55",
+        "theorem-194",
+        "theorem-202"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_inverse_exists",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_inverse_exists",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Construct an inverse of a nonzero real using positive cut division and its sign.",
+      "dependencies": [
+        "definition-26",
+        "definition-38",
+        "definition-41",
+        "definition-43",
+        "definition-55",
+        "support:Landau.FoundationsOfAnalysis.ChapterIII.cut_division_spec",
+        "support:Landau.FoundationsOfAnalysis.ChapterIV.realOne"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_mul_left_cancel",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_mul_left_cancel",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Prove cancellation of a nonzero real factor using distributivity and the zero-product characterization.",
+      "dependencies": [
+        "definition-43",
+        "definition-54",
+        "definition-55",
+        "theorem-182",
+        "theorem-192",
+        "theorem-202"
+      ]
+    },
+    {
+      "id": "support:Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec",
+      "lean_declaration": "Landau.FoundationsOfAnalysis.ChapterIV.real_division_spec",
+      "readable_alias": null,
+      "lean_file": "Landau/FoundationsOfAnalysis/ChapterIV/Division.lean",
+      "kind": "theorem",
+      "status": "verified",
+      "purpose": "Record the equation and uniqueness property of the chosen real quotient.",
+      "dependencies": [
+        "definition-43",
+        "definition-55",
+        "definition-56",
+        "theorem-204"
       ]
     }
   ],
