@@ -2751,7 +2751,7 @@
     },
     {
       "id": "S14.prose-candidate.P062L012",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2763,55 +2763,18 @@
         "line_start": 12
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P062L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P062L013",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 62,
-        "printed_page": "54",
-        "line_start": 13
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P062L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P062L018",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 62,
-        "printed_page": "54",
-        "line_start": 18
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P062L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.AntisymmetricRelation",
+      "dependencies": [
+        "S07.prose-candidate.P034L027"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A relation R in X is antisymmetric iff xRy and yRx imply x=y for x,y in X."
     },
     {
       "id": "S14.prose-candidate.P062L021",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2823,15 +2786,18 @@
         "line_start": 21
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P062L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.TotalOrder",
+      "dependencies": [
+        "S14.definition.P062L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A total (simple or linear) order is a partial order R in X with xRy or yRx for every x,y in X."
     },
     {
       "id": "S14.prose-candidate.P062L022",
-      "kind": "prose-candidate",
+      "kind": "notation",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2843,11 +2809,14 @@
         "line_start": 22
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P062L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.ChainTerminology",
+      "dependencies": [
+        "S14.prose-candidate.P062L021"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A totally ordered set is also called a chain; later a chain inside a poset uses the restricted order."
     },
     {
       "id": "S14.exercise.P062L023",
@@ -2863,35 +2832,22 @@
         "line_start": 23
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.exercise_P062L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P062L024",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 62,
-        "printed_page": "54",
-        "line_start": 24
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P062L024",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.AntisymmetryConverseEquation",
+      "dependencies": [
+        "S14.prose-candidate.P062L012",
+        "S10.definition.P048L033",
+        "S10.prose-candidate.P049L022",
+        "S04.definition.P022L024",
+        "S05.definition.P025L004"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For R included in X times X, antisymmetry is equivalent to (R intersect converse(R)) minus identity(X) being empty. Equality of that intersection with identity requires reflexivity additionally."
     },
     {
       "id": "S14.prose-candidate.P062L027",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -2903,115 +2859,21 @@
         "line_start": 27
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P062L027",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P063L011",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 63,
-        "printed_page": "55",
-        "line_start": 11
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P063L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P063L013",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 63,
-        "printed_page": "55",
-        "line_start": 13
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P063L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P063L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 63,
-        "printed_page": "55",
-        "line_start": 15
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P063L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P063L017",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 63,
-        "printed_page": "55",
-        "line_start": 17
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P063L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P063L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 63,
-        "printed_page": "55",
-        "line_start": 19
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P063L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.PowerSetInclusionTotalIff",
+      "dependencies": [
+        "S14.theorem.P062L026",
+        "S14.prose-candidate.P062L021",
+        "S03.definition.P018L013",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Inclusion on PowerSet(X) is total iff X is empty or a singleton."
     },
     {
       "id": "S14.prose-candidate.P063L021",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3023,15 +2885,19 @@
         "line_start": 21
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P063L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.PartialOrderRecoversCarrier",
+      "dependencies": [
+        "S14.definition.P062L014",
+        "S07.definition.P035L026"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a partial order R in X, its relation domain is X; reflexivity recovers even the empty carrier."
     },
     {
       "id": "S14.prose-candidate.P063L031",
-      "kind": "prose-candidate",
+      "kind": "notation",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3043,35 +2909,19 @@
         "line_start": 31
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P063L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P063L032",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 63,
-        "printed_page": "55",
-        "line_start": 32
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P063L032",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.ReverseOrderNotation",
+      "dependencies": [
+        "S10.definition.P048L033",
+        "S14.definition.P062L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Write y>=x for x<=y; this relation is the converse order."
     },
     {
       "id": "S14.prose-candidate.P063L033",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3083,35 +2933,18 @@
         "line_start": 33
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P063L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P063L034",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 63,
-        "printed_page": "55",
-        "line_start": 34
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P063L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictOrderPart",
+      "dependencies": [
+        "S14.definition.P062L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "In a poset, x<y means x<=y and x differs from y; x is a predecessor and y a successor in the order sense."
     },
     {
       "id": "S14.prose-candidate.P064L011",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3123,115 +2956,19 @@
         "line_start": 11
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P064L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P064L012",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 64,
-        "printed_page": "56",
-        "line_start": 12
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P064L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P064L014",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 64,
-        "printed_page": "56",
-        "line_start": 14
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P064L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P064L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 64,
-        "printed_page": "56",
-        "line_start": 21
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P064L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P064L023",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 64,
-        "printed_page": "56",
-        "line_start": 23
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P064L023",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P064L031",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 64,
-        "printed_page": "56",
-        "line_start": 31
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P064L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.AsymmetricTransitiveGivesPartialOrder",
+      "dependencies": [
+        "S14.definition.P062L014",
+        "S07.definition.P035L050O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If S is asymmetric and transitive on X, define xRy iff xSy or x=y; then R is a partial order."
     },
     {
       "id": "S14.prose-candidate.P064L033",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3243,15 +2980,18 @@
         "line_start": 33
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P064L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.LeastElement",
+      "dependencies": [
+        "S14.definition.P063L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a is a least element of poset X iff a belongs to X and a<=x for every x in X; smallest and first are synonyms."
     },
     {
       "id": "S14.prose-candidate.P064L034",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3263,15 +3003,19 @@
         "line_start": 34
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P064L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.LeastElementUnique",
+      "dependencies": [
+        "S14.prose-candidate.P064L033",
+        "S14.prose-candidate.P062L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A poset has at most one least element."
     },
     {
       "id": "S14.prose-candidate.P064L042",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3283,15 +3027,19 @@
         "line_start": 42
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P064L042",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.MinimalElement",
+      "dependencies": [
+        "S14.prose-candidate.P063L033",
+        "S14.definition.P063L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a in poset X is minimal iff there is no x in X with x<a."
     },
     {
       "id": "S14.prose-candidate.P064L043",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3303,15 +3051,19 @@
         "line_start": 43
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P064L043",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.MinimalIffWeakPredecessorsEqual",
+      "dependencies": [
+        "S14.prose-candidate.P064L042",
+        "S14.prose-candidate.P063L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a in X, minimality is equivalent to every x<=a being equal to a."
     },
     {
       "id": "S14.prose-candidate.P065L011",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3323,35 +3075,19 @@
         "line_start": 11
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P065L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P065L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 65,
-        "printed_page": "57",
-        "line_start": 22
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P065L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.MaximalIffWeakSuccessorsEqual",
+      "dependencies": [
+        "S14.definition.P065L010",
+        "S14.prose-candidate.P063L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a in X, maximality is equivalent to every x with a<=x being equal to a."
     },
     {
       "id": "S14.prose-candidate.P065L028",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3363,35 +3099,19 @@
         "line_start": 28
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P065L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P065L035",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 65,
-        "printed_page": "57",
-        "line_start": 35
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P065L035",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.SupremumUnique",
+      "dependencies": [
+        "S14.definition.P065L027",
+        "S14.prose-candidate.P064L034"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A supremum, when it exists, is unique in the ambient poset."
     },
     {
       "id": "S14.prose-candidate.P065L037",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3403,35 +3123,23 @@
         "line_start": 37
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P065L037",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P065L041",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 65,
-        "printed_page": "57",
-        "line_start": 41
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P065L041",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.DyadicPairOrder",
+      "dependencies": [
+        "S13.prose-candidate.P058L048",
+        "S13.prose-candidate.P058L008",
+        "S13.prose-candidate.P059L013",
+        "S13.prose-candidate.P060L013",
+        "S06.prose-candidate.P032L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "On Omega times Omega define (a,b) R (x,y) iff (2*a+1)*2^y <= (2*x+1)*2^b; source example (i).",
+      "original_subpart": "i"
     },
     {
       "id": "S14.prose-candidate.P066L007",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3443,35 +3151,21 @@
         "line_start": 7
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P066L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S14.prose-candidate.P066L009",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 14,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 66,
-        "printed_page": "58",
-        "line_start": 9
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P066L009",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.LexicographicNaturalPairOrder",
+      "dependencies": [
+        "S13.definition.P060L012",
+        "S13.prose-candidate.P060L013",
+        "S06.prose-candidate.P032L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "On Omega times Omega, (a,b) S (x,y) iff a<x or a=x and b<=y; source example (ii).",
+      "original_subpart": "ii"
     },
     {
       "id": "S14.prose-candidate.P066L011",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3483,15 +3177,20 @@
         "line_start": 11
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section14.prose_candidate_P066L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.CoordinatewiseNaturalPairOrder",
+      "dependencies": [
+        "S13.prose-candidate.P060L013",
+        "S06.prose-candidate.P032L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "On Omega times Omega, (a,b) T (x,y) iff a<=x and b<=y; source example (iii).",
+      "original_subpart": "iii"
     },
     {
       "id": "S15.prose-candidate.P067L007",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3503,51 +3202,15 @@
         "line_start": 7
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P067L007",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S15.prose-candidate.P067L011",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 15,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 67,
-        "printed_page": "59",
-        "line_start": 11
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P067L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S15.prose-candidate.P067L016",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 15,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 67,
-        "printed_page": "59",
-        "line_start": 16
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P067L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.NonemptyIffHasMember",
+      "dependencies": [
+        "S03.prose-candidate.P016L018",
+        "S01.axiom.P010L035"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A set is nonempty iff it has an element; classical logic supplies the empty-or-nonempty dichotomy."
     },
     {
       "id": "S15.axiom.P067L020",
@@ -3564,14 +3227,18 @@
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.axiom_P067L020",
       "readable_alias": "Halmos.NaiveSetTheory.Section15.Choice",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "dependencies": [
+        "S09.definition.P044L019",
+        "S09.definition.P043L025"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The product of a nonempty family of nonempty sets is nonempty. Encode this source axiom with its explicit nonempty index condition."
     },
     {
       "id": "S15.prose-candidate.P067L022",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3583,35 +3250,20 @@
         "line_start": 22
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P067L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S15.prose-candidate.P068L008",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 15,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 68,
-        "printed_page": "60",
-        "line_start": 8
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P068L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceAsIndexedSelection",
+      "dependencies": [
+        "S15.axiom.P067L020",
+        "S09.definition.P044L019",
+        "S08.definition.P038L004"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a nonempty indexed family of nonempty sets there exists a function selecting a member from every factor."
     },
     {
       "id": "S15.prose-candidate.P068L010",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3623,15 +3275,20 @@
         "line_start": 10
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P068L010",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceForCollection",
+      "dependencies": [
+        "S15.prose-candidate.P067L022",
+        "S08.prose-candidate.P039L034",
+        "S08.exercise.P041L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a collection C of nonempty sets there is a function f with domain C and f(A) in A for every A in C. Nonempty C uses choice; empty C uses the empty function."
     },
     {
       "id": "S15.prose-candidate.P068L013",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3643,15 +3300,19 @@
         "line_start": 13
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P068L013",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceFunctionExists",
+      "dependencies": [
+        "S15.prose-candidate.P068L010",
+        "S15.prose-candidate.P068L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every set X has a choice function; the source discusses nonempty X, and empty X is handled by the empty function."
     },
     {
       "id": "S15.prose-candidate.P068L018",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3663,15 +3324,21 @@
         "line_start": 18
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P068L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceFunction",
+      "dependencies": [
+        "S08.definition.P038L004",
+        "S05.prose-candidate.P027L042",
+        "S05.definition.P025L004",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A choice function for X has domain PowerSet(X) minus {empty} and assigns to each A in its domain a member of A; its range is included in X."
     },
     {
       "id": "S15.prose-candidate.P068L033",
-      "kind": "prose-candidate",
+      "kind": "exercise",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3683,35 +3350,22 @@
         "line_start": 33
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P068L033",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S15.prose-candidate.P068L038",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 15,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 68,
-        "printed_page": "60",
-        "line_start": 38
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P068L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceIffDisjointTransversal",
+      "dependencies": [
+        "S04.definition.P023L011",
+        "S03.definition.P018L013",
+        "S04.definition.P022L024",
+        "S06.prose-candidate.P032L012",
+        "S09.definition.P044L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Over the choice-free source base, choice is equivalent to every collection C of pairwise disjoint nonempty sets admitting a set A with A intersect C a singleton for each C in the collection. Empty collections are allowed; tagged fibers reduce general choice to this form."
     },
     {
       "id": "S15.prose-candidate.P069L016",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3723,35 +3377,20 @@
         "line_start": 16
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S15.prose-candidate.P069L017",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 15,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 69,
-        "printed_page": "61",
-        "line_start": 17
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.InfiniteMinusFiniteNonempty",
+      "dependencies": [
+        "S13.definition.P061L010O02",
+        "S13.prose-candidate.P061L010",
+        "S05.definition.P025L004"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For infinite X and finite A included in X, X minus A is nonempty."
     },
     {
       "id": "S15.prose-candidate.P069L018",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3763,55 +3402,22 @@
         "line_start": 18
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L018",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S15.prose-candidate.P069L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 15,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 69,
-        "printed_page": "61",
-        "line_start": 22
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S15.prose-candidate.P069L026",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 15,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 69,
-        "printed_page": "61",
-        "line_start": 26
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L026",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceAdjoinMap",
+      "dependencies": [
+        "S15.definition.P069L015",
+        "S15.prose-candidate.P068L018",
+        "S15.prose-candidate.P069L016",
+        "S13.theorem.P061L035",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Given infinite X and a choice function f for X, g(A)=A union {f(X minus A)} defines an endomap of the finite subsets of X."
     },
     {
       "id": "S15.prose-candidate.P069L031",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3823,35 +3429,22 @@
         "line_start": 31
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S15.prose-candidate.P069L034",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 15,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 69,
-        "printed_page": "61",
-        "line_start": 34
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.InfiniteIffEquinumerousProperSubset",
+      "dependencies": [
+        "S15.theorem.P068L037",
+        "S13.theorem.P061L019",
+        "S13.definition.P061L010O02",
+        "S13.prose-candidate.P060L025",
+        "S15.theorem.P069L037"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Assuming choice, a set is infinite iff it is equinumerous with a proper subset of itself. The finite-to-no-proper-bijection implication does not use choice."
     },
     {
       "id": "S15.prose-candidate.P069L039",
-      "kind": "prose-candidate",
+      "kind": "notation",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3863,31 +3456,14 @@
         "line_start": 39
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section15.prose_candidate_P069L039",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P070L008",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 70,
-        "printed_page": "62",
-        "line_start": 8
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P070L008",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.DedekindInfinityConvention",
+      "dependencies": [
+        "S15.prose-candidate.P069L031"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The proper-self-bijection condition is attributed to Dedekind as a definition of infinity; its equivalence with the adopted not-finite definition here uses choice."
     },
     {
       "id": "S16.theorem.P070L009",
@@ -3904,34 +3480,22 @@
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P070L009",
       "readable_alias": "Halmos.NaiveSetTheory.Section16.ZornsLemma",
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P070L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 70,
-        "printed_page": "62",
-        "line_start": 19
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P070L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "dependencies": [
+        "S16.theorem.P070L018",
+        "S16.theorem.P071L019",
+        "S16.theorem.P071L021",
+        "S16.theorem.P071L026",
+        "S16.theorem.P071L031O02",
+        "S16.theorem.P071L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If every chain in poset X has an upper bound in X, then X has a maximal element. Quantify over the empty chain too, so the hypothesis entails nonempty X; no bound inside the chain is required."
     },
     {
       "id": "S16.prose-candidate.P071L016",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3943,35 +3507,20 @@
         "line_start": 16
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P071L016",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P071L028",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 71,
-        "printed_page": "63",
-        "line_start": 28
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P071L028",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.PrincipalSegmentsTransferMaximality",
+      "dependencies": [
+        "S16.theorem.P071L014",
+        "S16.theorem.P071L015",
+        "S14.definition.P065L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "x is maximal in X iff its weak initial segment is maximal in the range S ordered by inclusion."
     },
     {
       "id": "S16.prose-candidate.P071L031",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -3983,15 +3532,19 @@
         "line_start": 31
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P071L031",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ClosedFamilyContainsEmpty",
+      "dependencies": [
+        "S16.definition.P071L029",
+        "S03.theorem.P016L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A nonempty downward-closed family of sets contains the empty set."
     },
     {
       "id": "S16.prose-candidate.P071L036",
-      "kind": "prose-candidate",
+      "kind": "definition",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4003,15 +3556,21 @@
         "line_start": 36
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P071L036",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionMap",
+      "dependencies": [
+        "S16.definition.P071L034",
+        "S15.prose-candidate.P068L018",
+        "S05.definition.P025L004",
+        "S08.definition.P038L004"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Given a choice function f for X, set g(A)=A union {f(hat(A) minus A)} when that difference is nonempty, and g(A)=A otherwise. This defines an endomap of K."
     },
     {
       "id": "S16.prose-candidate.P071L037",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4023,55 +3582,20 @@
         "line_start": 37
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P071L037",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P071L038",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 71,
-        "printed_page": "63",
-        "line_start": 38
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P071L038",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P072L011",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 72,
-        "printed_page": "64",
-        "line_start": 11
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P072L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.NoAdmissibleNewPointIffMaximal",
+      "dependencies": [
+        "S16.definition.P071L034",
+        "S14.definition.P065L010",
+        "S16.definition.P071L029"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For A in downward-closed K, hat(A) minus A is empty iff A is inclusion-maximal in K."
     },
     {
       "id": "S16.prose-candidate.P072L017",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4083,135 +3607,20 @@
         "line_start": 17
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P072L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P072L019",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 72,
-        "printed_page": "64",
-        "line_start": 19
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P072L019",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P072L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 72,
-        "printed_page": "64",
-        "line_start": 21
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P072L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P072L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 72,
-        "printed_page": "64",
-        "line_start": 22
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P072L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P072L034",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 72,
-        "printed_page": "64",
-        "line_start": 34
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P072L034",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P072L040",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 72,
-        "printed_page": "64",
-        "line_start": 40
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P072L040",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P072L044",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 72,
-        "printed_page": "64",
-        "line_start": 44
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P072L044",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.WholeFamilyIsTower",
+      "dependencies": [
+        "S16.definition.P072L012",
+        "S16.prose-candidate.P071L031",
+        "S16.definition.P071L029"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The ambient downward-closed chain-union-closed family K is a tower."
     },
     {
       "id": "S16.prose-candidate.P073L011",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4223,15 +3632,21 @@
         "line_start": 11
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P073L011",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ComparableMembersFormTower",
+      "dependencies": [
+        "S16.theorem.P072L023",
+        "S16.theorem.P072L043",
+        "S16.theorem.P073L010",
+        "S16.definition.P072L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The members of T0 comparable with every member form a tower."
     },
     {
       "id": "S16.prose-candidate.P073L012",
-      "kind": "prose-candidate",
+      "kind": "theorem",
       "original_identifier": null,
       "original_number": null,
       "synthetic_identifier": true,
@@ -4243,51 +3658,16 @@
         "line_start": 12
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P073L012",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P073L014",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 73,
-        "printed_page": "65",
-        "line_start": 14
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P073L014",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P073L015",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 73,
-        "printed_page": "65",
-        "line_start": 15
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P073L015",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.LeastTowerIsChain",
+      "dependencies": [
+        "S16.prose-candidate.P073L011",
+        "S16.theorem.P072L018O02",
+        "S16.definition.P070L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every member of T0 is comparable with every other, since the comparable members form a tower included in T0."
     },
     {
       "id": "S16.exercise.P073L017",
@@ -4303,51 +3683,20 @@
         "line_start": 17
       },
       "lean_declaration": "Halmos.NaiveSetTheory.Section16.exercise_P073L017",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P073L021",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 73,
-        "printed_page": "65",
-        "line_start": 21
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P073L021",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
-    },
-    {
-      "id": "S16.prose-candidate.P073L022",
-      "kind": "prose-candidate",
-      "original_identifier": null,
-      "original_number": null,
-      "synthetic_identifier": true,
-      "section": 16,
-      "source": {
-        "source_id": "SRC-000486",
-        "pdf_page": 73,
-        "printed_page": "65",
-        "line_start": 22
-      },
-      "lean_declaration": "Halmos.NaiveSetTheory.Section16.prose_candidate_P073L022",
-      "readable_alias": null,
-      "dependencies": null,
-      "status": "located",
-      "source_review": "pending",
-      "lean_file": null
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ZornIffChoice",
+      "dependencies": [
+        "S14.definition.P063L018",
+        "S16.definition.P070L012",
+        "S14.definition.P065L013",
+        "S14.definition.P065L010",
+        "S15.prose-candidate.P068L018",
+        "S14.definition.P063L010",
+        "S14.theorem.P063L016O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Over the source theory without choice, the Zorn sentence is equivalent to choice. Forward choice-to-Zorn is the preceding proof; reverse uses partial selectors ordered by extension and proves a maximal selector has all nonempty subsets in its domain."
     },
     {
       "id": "S17.prose-candidate.P074L006",
@@ -11201,12 +10550,16 @@
       "readable_alias": "Halmos.NaiveSetTheory.Section06.CharacterizeOrderPrefixFamilies",
       "dependencies": [
         "S01.prose-candidate.P011L014",
-        "S05.prose-candidate.P027L042"
+        "S05.prose-candidate.P027L042",
+        "S14.prose-candidate.P062L021",
+        "S14.definition.P064L022",
+        "S08.definition.P040L032",
+        "S08.prose-candidate.P039L012"
       ],
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "Characterize intrinsically the families of subsets of A that arise as principal inclusive initial segments of an order. The source explicitly defers a formal definition of order; later order dependencies remain open."
+      "summary": "Characterize the families F of principal weak initial segments of a total order on A, the reading suggested by the source finite ordered list. Intrinsic criterion: F is an inclusion chain covering A; every a in A has a least member P(a) of F containing it; and a mapping to P(a) is a bijection from A onto F. Recover a<=b iff P(a) is included in P(b), equivalently a belongs to P(b). Covers empty A with empty F. This explicit formal scope resolves the source unofficial wording; arbitrary chains do not suffice."
     },
     {
       "id": "S06.definition.P031L022",
@@ -16136,6 +15489,2320 @@
       "source_review": "image-reviewed",
       "lean_file": null,
       "summary": "Every nonempty finite subset E of Omega contains k with m<=k for every m in E."
+    },
+    {
+      "id": "S14.definition.P062L014",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 62,
+        "printed_page": "54",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P062L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.PartialOrder",
+      "dependencies": [
+        "S07.definition.P035L049",
+        "S14.prose-candidate.P062L012",
+        "S07.definition.P035L050O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A partial order in X is a reflexive, antisymmetric, transitive relation in X. The source uses non-strict order as primary."
+    },
+    {
+      "id": "S14.exercise.P062L023O02",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 62,
+        "printed_page": "54",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.exercise_P062L023O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.TotalityConverseEquation",
+      "dependencies": [
+        "S10.definition.P048L033",
+        "S04.definition.P021L039",
+        "S06.prose-candidate.P032L012",
+        "S14.prose-candidate.P062L021"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For R included in X times X, comparability of every pair (including equal pairs) is equivalent to R union converse(R)=X times X. Being a total order additionally requires partial-order axioms."
+    },
+    {
+      "id": "S14.theorem.P062L026",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 62,
+        "printed_page": "54",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P062L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.InclusionOrdersPowerSet",
+      "dependencies": [
+        "S14.definition.P062L014",
+        "S05.prose-candidate.P027L042",
+        "S01.prose-candidate.P011L022",
+        "S01.theorem.P011L028",
+        "S01.theorem.P011L025"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Inclusion restricted to PowerSet(X) is a partial order."
+    },
+    {
+      "id": "S14.theorem.P063L007",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 7
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P063L007",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.NaturalOrderIsTotal",
+      "dependencies": [
+        "S14.prose-candidate.P062L021",
+        "S13.theorem.P060L014",
+        "S13.theorem.P060L016",
+        "S13.theorem.P060L015O04",
+        "S13.theorem.P059L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Natural less-or-equal is a total order on Omega."
+    },
+    {
+      "id": "S14.definition.P063L010",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P063L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.PartialFunctions",
+      "dependencies": [
+        "S08.notation.P038L024",
+        "S05.prose-candidate.P027L042",
+        "S06.prose-candidate.P032L012",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For sets X,Y, form the set of functions with domain included in X and range included in Y, as a subset of PowerSet(X times Y)."
+    },
+    {
+      "id": "S14.definition.P063L012",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P063L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.FunctionExtensionOrder",
+      "dependencies": [
+        "S14.definition.P063L010",
+        "S08.definition.P039L039",
+        "S08.notation.P038L010"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For partial functions f,g, f precedes g iff dom(f) is included in dom(g) and g agrees with f there; g extends f."
+    },
+    {
+      "id": "S14.theorem.P063L016",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P063L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.FunctionExtensionIffInclusion",
+      "dependencies": [
+        "S14.definition.P063L012",
+        "S01.prose-candidate.P011L014",
+        "S08.notation.P038L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For partial functions f,g, g extends f iff f is included in g as a graph."
+    },
+    {
+      "id": "S14.theorem.P063L016O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P063L016O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.FunctionExtensionIsPartialOrder",
+      "dependencies": [
+        "S14.theorem.P063L016",
+        "S14.theorem.P062L026",
+        "S14.definition.P062L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Extension is a partial order on partial functions from X to Y, inherited from inclusion of their graphs."
+    },
+    {
+      "id": "S14.definition.P063L018",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P063L018",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.PartiallyOrderedSet",
+      "dependencies": [
+        "S06.definition.P031L022",
+        "S14.definition.P062L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A partially ordered set is the ordered pair (X,R), where R is a partial order in X; suppressing R in prose does not discard it."
+    },
+    {
+      "id": "S14.definition.P063L027",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 27
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P063L027",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.TotallyOrderedSet",
+      "dependencies": [
+        "S14.definition.P063L018",
+        "S14.prose-candidate.P062L021"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A totally ordered set is a partially ordered set whose order is total."
+    },
+    {
+      "id": "S14.theorem.P063L035",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 35
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P063L035",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictOrderAsymmetric",
+      "dependencies": [
+        "S14.prose-candidate.P063L033",
+        "S14.prose-candidate.P062L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The strict part of a partial order never has both x<y and y<x, including x=y."
+    },
+    {
+      "id": "S14.theorem.P064L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P064L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictOrderTransitive",
+      "dependencies": [
+        "S14.prose-candidate.P063L033",
+        "S14.definition.P062L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The strict part of a partial order is transitive."
+    },
+    {
+      "id": "S14.definition.P064L013",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P064L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictRelation",
+      "dependencies": [
+        "S07.prose-candidate.P034L027",
+        "S05.definition.P025L004",
+        "S10.prose-candidate.P049L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For arbitrary R in X, its strict relation is R minus identity(X)."
+    },
+    {
+      "id": "S14.definition.P064L015",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P064L015",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.WeakRelation",
+      "dependencies": [
+        "S07.prose-candidate.P034L027",
+        "S04.definition.P021L039",
+        "S10.prose-candidate.P049L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For arbitrary S in X, its weak relation is S union identity(X). No claim that the two transformations are inverse on arbitrary relations."
+    },
+    {
+      "id": "S14.definition.P064L018",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P064L018",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.PartiallyOrders",
+      "dependencies": [
+        "S14.definition.P062L014",
+        "S14.definition.P064L015"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The source says R partially orders X if R itself is a partial order or its corresponding weak relation is a partial order; preserve this convention literally."
+    },
+    {
+      "id": "S14.definition.P064L020",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P064L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictInitialSegment",
+      "dependencies": [
+        "S14.prose-candidate.P063L033",
+        "S02.axiom.P014L013",
+        "S14.definition.P063L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a in poset X, s(a) is the subset of X consisting of x<a."
+    },
+    {
+      "id": "S14.definition.P064L022",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 22
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P064L022",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.WeakInitialSegment",
+      "dependencies": [
+        "S14.definition.P062L014",
+        "S02.axiom.P014L013",
+        "S14.definition.P063L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a in poset X, barred s(a) is the subset of X consisting of x<=a. The bar is significant and was lost in extraction."
+    },
+    {
+      "id": "S14.definition.P064L028",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 28
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P064L028",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.Between",
+      "dependencies": [
+        "S14.definition.P063L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "In a poset, y is between x and z iff x<=y and y<=z."
+    },
+    {
+      "id": "S14.definition.P064L029",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 29
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P064L029",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictlyBetween",
+      "dependencies": [
+        "S14.prose-candidate.P063L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "In a poset, y is strictly between x and z iff x<y and y<z."
+    },
+    {
+      "id": "S14.definition.P064L030",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 30
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P064L030",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.ImmediatePredecessor",
+      "dependencies": [
+        "S14.prose-candidate.P063L033",
+        "S14.definition.P064L029"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "x is an immediate predecessor of y (and y an immediate successor of x) iff x<y and there is no element strictly between them."
+    },
+    {
+      "id": "S14.definition.P064L036",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 36
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P064L036",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.GreatestElement",
+      "dependencies": [
+        "S14.definition.P063L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a is a greatest element of poset X iff a belongs to X and x<=a for every x in X; largest and last are synonyms."
+    },
+    {
+      "id": "S14.theorem.P064L037",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 37
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P064L037",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.GreatestElementUnique",
+      "dependencies": [
+        "S14.definition.P064L036",
+        "S14.prose-candidate.P062L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A poset has at most one greatest element."
+    },
+    {
+      "id": "S14.theorem.P064L038",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 38
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P064L038",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.NaturalsLeastZeroNoGreatest",
+      "dependencies": [
+        "S14.theorem.P063L007",
+        "S14.prose-candidate.P064L033",
+        "S14.definition.P064L036",
+        "S11.theorem.P053L014",
+        "S12.theorem.P054L018",
+        "S13.prose-candidate.P060L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Under its usual order Omega has least element zero and no greatest element."
+    },
+    {
+      "id": "S14.theorem.P064L039",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 39
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P064L039",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.ReverseNaturalsGreatestZeroNoLeast",
+      "dependencies": [
+        "S14.theorem.P064L038",
+        "S14.prose-candidate.P063L031"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Under the converse of its usual order Omega has greatest element zero and no least element."
+    },
+    {
+      "id": "S14.theorem.P065L007",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 7
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P065L007",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.SingletonMinimalNonemptySubsets",
+      "dependencies": [
+        "S14.prose-candidate.P064L042",
+        "S14.theorem.P062L026",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For nonempty X, every singleton subset of X is minimal in the inclusion-ordered nonempty subsets of X."
+    },
+    {
+      "id": "S14.theorem.P065L008",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 8
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P065L008",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.NonemptySubsetsLeastIffSingleton",
+      "dependencies": [
+        "S14.prose-candidate.P064L033",
+        "S03.definition.P018L013",
+        "S14.theorem.P062L026"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For nonempty X, its nonempty subsets under inclusion have a least member iff X is a singleton."
+    },
+    {
+      "id": "S14.definition.P065L010",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P065L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.MaximalElement",
+      "dependencies": [
+        "S14.prose-candidate.P063L033",
+        "S14.definition.P063L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "a in poset X is maximal iff there is no x in X with a<x."
+    },
+    {
+      "id": "S14.definition.P065L012",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P065L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.LowerBound",
+      "dependencies": [
+        "S14.definition.P063L018",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For E included in poset X, a lower bound is a in X satisfying a<=x for every x in E; membership in E is not required."
+    },
+    {
+      "id": "S14.definition.P065L013",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P065L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.UpperBound",
+      "dependencies": [
+        "S14.definition.P063L018",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For E included in poset X, an upper bound is a in X satisfying x<=a for every x in E."
+    },
+    {
+      "id": "S14.exercise.P065L016",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.exercise_P065L016",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.OrderBoundExamplesQuery",
+      "dependencies": [
+        "S14.definition.P065L012",
+        "S14.definition.P065L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Supply examples of subsets having no lower or upper bounds, many bounds, and bounds all outside the subset. Record the specific source-requested cases, not an invented universal existence claim."
+    },
+    {
+      "id": "S14.definition.P065L016O02",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 16
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P065L016O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.LowerBounds",
+      "dependencies": [
+        "S14.definition.P065L012",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "E subscript star is the set of all lower bounds of E in its ambient poset X."
+    },
+    {
+      "id": "S14.definition.P065L017",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P065L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.UpperBounds",
+      "dependencies": [
+        "S14.definition.P065L013",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "E superscript star is the set of all upper bounds of E in its ambient poset X."
+    },
+    {
+      "id": "S14.theorem.P065L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P065L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.LowerBoundsMeetingSubset",
+      "dependencies": [
+        "S14.definition.P065L016O02",
+        "S14.prose-candidate.P064L033",
+        "S14.prose-candidate.P064L034",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If the lower-bound set of E meets E, that intersection is the singleton containing the unique least element of E with restricted order."
+    },
+    {
+      "id": "S14.theorem.P065L020",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P065L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.UpperBoundsMeetingSubset",
+      "dependencies": [
+        "S14.definition.P065L017",
+        "S14.definition.P064L036",
+        "S14.theorem.P064L037",
+        "S04.definition.P022L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If the upper-bound set of E meets E, that intersection is the singleton containing the unique greatest element of E with restricted order."
+    },
+    {
+      "id": "S14.definition.P065L021",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 21
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P065L021",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.Infimum",
+      "dependencies": [
+        "S14.definition.P065L016O02",
+        "S14.definition.P064L036"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "An infimum of E in poset X is a greatest element of its lower-bound set; it need not belong to E. The image has subscript star here, not the extracted superscript."
+    },
+    {
+      "id": "S14.theorem.P065L025",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P065L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.InfimumUnique",
+      "dependencies": [
+        "S14.definition.P065L021",
+        "S14.theorem.P064L037"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "An infimum, when it exists, is unique in the ambient poset."
+    },
+    {
+      "id": "S14.definition.P065L027",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 27
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.definition_P065L027",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.Supremum",
+      "dependencies": [
+        "S14.definition.P065L017",
+        "S14.prose-candidate.P064L033"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A supremum of E in poset X is a least element of its upper-bound set; it need not belong to E."
+    },
+    {
+      "id": "S14.exercise.P065L030",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 30
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.exercise_P065L030",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.PosetExamplesQuery",
+      "dependencies": [
+        "S14.exercise.P065L016",
+        "S14.prose-candidate.P064L042",
+        "S14.definition.P065L010",
+        "S14.definition.P065L021",
+        "S14.definition.P065L027"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Source advises constructing examples of the various bound and extremum behaviors just described. This general practice prompt is tracked with the concrete bound cases, without claiming an exhaustive enumerated task."
+    },
+    {
+      "id": "S14.theorem.P065L034",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P065L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.DyadicPairOrderIsPartial",
+      "dependencies": [
+        "S14.prose-candidate.P065L037",
+        "S14.definition.P062L014",
+        "S12.theorem.P054L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The dyadic-pair relation is a partial order; antisymmetry requires uniqueness of odd numerator and power-of-two denominator, not just a preorder comparison."
+    },
+    {
+      "id": "S14.notation.P065L038",
+      "kind": "notation",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 38
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.notation_P065L038",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.DyadicFractionInterpretation",
+      "dependencies": [
+        "S14.prose-candidate.P065L037"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The arithmetic inequality is the usual comparison of positive dyadic fractions (2*a+1)/2^b and (2*x+1)/2^y. This is explanatory notation, not a construction of rational numbers."
+    },
+    {
+      "id": "S14.theorem.P066L010",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 66,
+        "printed_page": "58",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P066L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.LexicographicNaturalPairOrderIsPartial",
+      "dependencies": [
+        "S14.prose-candidate.P066L007",
+        "S14.definition.P062L014",
+        "S14.theorem.P063L007"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The lexicographic natural-pair relation is a partial order, as asserted by the introduction to the three examples."
+    },
+    {
+      "id": "S14.theorem.P066L011O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 14,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 66,
+        "printed_page": "58",
+        "line_start": 11
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section14.theorem_P066L011O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section14.CoordinatewiseNaturalPairOrderIsPartial",
+      "dependencies": [
+        "S14.prose-candidate.P066L011",
+        "S14.definition.P062L014",
+        "S14.theorem.P063L007"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The coordinatewise natural-pair relation is a partial order."
+    },
+    {
+      "id": "S15.theorem.P067L015",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 67,
+        "printed_page": "59",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P067L015",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.FiniteProductEmptyIffFactorEmpty",
+      "dependencies": [
+        "S09.definition.P044L019",
+        "S11.definition.P053L015",
+        "S12.theorem.P054L024",
+        "S06.theorem.P033L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For a sequence of sets indexed by natural n, its product is empty iff some factor is empty. Includes n=0; the empty product is the singleton empty function."
+    },
+    {
+      "id": "S15.theorem.P067L017",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 67,
+        "printed_page": "59",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P067L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.EmptyIndexedProduct",
+      "dependencies": [
+        "S09.definition.P044L019",
+        "S08.exercise.P041L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The product of an empty family consists of the empty function, so is nonempty without choice."
+    },
+    {
+      "id": "S15.theorem.P068L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 68,
+        "printed_page": "60",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P068L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.FiniteCollectionChoiceWithoutChoiceAxiom",
+      "dependencies": [
+        "S15.theorem.P067L015",
+        "S13.prose-candidate.P061L010",
+        "S13.prose-candidate.P060L025"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A finite collection of nonempty sets admits a simultaneous selection by finite enumeration and induction, independently of the choice axiom."
+    },
+    {
+      "id": "S15.theorem.P068L025",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 68,
+        "printed_page": "60",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P068L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceIffCollectionSelection",
+      "dependencies": [
+        "S09.definition.P044L019",
+        "S09.definition.P042L005",
+        "S08.definition.P039L013",
+        "S10.definition.P048L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Over the other source axioms, the nonempty-product choice sentence is equivalent to selection from every collection of nonempty sets. Prove both implications without assuming choice globally in the reverse direction; use range of the indexed family."
+    },
+    {
+      "id": "S15.theorem.P068L025O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 68,
+        "printed_page": "60",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P068L025O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceIffChoiceFunctions",
+      "dependencies": [
+        "S15.prose-candidate.P068L018",
+        "S04.prose-candidate.P020L024",
+        "S09.definition.P044L019",
+        "S10.definition.P048L008"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Over the choice-free source base, choice is equivalent to existence of a choice function for every nonempty set X. For the reverse implication choose from the union of the family and restrict to its nonempty factors."
+    },
+    {
+      "id": "S15.exercise.P068L031",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 68,
+        "printed_page": "60",
+        "line_start": 31
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.exercise_P068L031",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceIffRelationUniformization",
+      "dependencies": [
+        "S07.prose-candidate.P034L027",
+        "S07.definition.P035L026",
+        "S08.notation.P038L024",
+        "S09.definition.P044L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Over the choice-free source base, choice is equivalent to every relation including a function with exactly the same domain. Use nonempty fibers in one direction and the membership relation on a collection of nonempty sets in the other."
+    },
+    {
+      "id": "S15.theorem.P068L037",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 68,
+        "printed_page": "60",
+        "line_start": 37
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P068L037",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.InfiniteHasOmegaSubset",
+      "dependencies": [
+        "S15.prose-candidate.P068L013",
+        "S12.theorem.P056L024",
+        "S13.definition.P061L010O02",
+        "S13.theorem.P061L035",
+        "S13.prose-candidate.P060L025",
+        "S13.theorem.P059L039",
+        "S15.theorem.P069L025"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Assuming choice, every infinite set X has a subset equinumerous with Omega; the exhibited map Omega to X is injective, not necessarily onto X."
+    },
+    {
+      "id": "S15.definition.P069L015",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.definition_P069L015",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.FiniteSubsets",
+      "dependencies": [
+        "S13.prose-candidate.P061L010",
+        "S05.prose-candidate.P027L042",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For fixed X, its finite subsets form a subset of PowerSet(X)."
+    },
+    {
+      "id": "S15.theorem.P069L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P069L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.RecursiveFiniteChoiceSequence",
+      "dependencies": [
+        "S15.prose-candidate.P069L018",
+        "S12.theorem.P056L024",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Given infinite X and a choice function f, recursion supplies U:Omega to finite subsets of X with U(0)=empty and U(n+)=U(n) union {f(X minus U(n))}."
+    },
+    {
+      "id": "S15.definition.P069L020",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.definition_P069L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.RecursiveSelectedSequence",
+      "dependencies": [
+        "S15.theorem.P069L019",
+        "S15.prose-candidate.P068L018",
+        "S15.prose-candidate.P069L016"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "In the recursive finite-subset construction set v(n)=f(X minus U(n)), a function from Omega to X."
+    },
+    {
+      "id": "S15.theorem.P069L023",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P069L023",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.SelectedValueOutsideCurrentSet",
+      "dependencies": [
+        "S15.definition.P069L020",
+        "S15.prose-candidate.P068L018",
+        "S05.definition.P025L004"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every natural n, v(n) is not in U(n)."
+    },
+    {
+      "id": "S15.theorem.P069L023O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P069L023O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.SelectedValueInNextSet",
+      "dependencies": [
+        "S15.definition.P069L020",
+        "S15.theorem.P069L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every natural n, v(n) belongs to U(n+)."
+    },
+    {
+      "id": "S15.theorem.P069L024",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 24
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P069L024",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.RecursiveFiniteSetsMonotone",
+      "dependencies": [
+        "S15.theorem.P069L019",
+        "S12.theorem.P054L024",
+        "S13.prose-candidate.P060L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For natural n<=m, U(n) is included in U(m)."
+    },
+    {
+      "id": "S15.theorem.P069L025",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P069L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.RecursiveSelectedSequenceInjective",
+      "dependencies": [
+        "S15.theorem.P069L023",
+        "S15.theorem.P069L023O02",
+        "S15.theorem.P069L024",
+        "S13.theorem.P059L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For n<m, v(n) differs from v(m), since the former belongs to U(m) and the latter does not. Natural trichotomy gives injectivity on Omega."
+    },
+    {
+      "id": "S15.definition.P069L035",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 35
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.definition_P069L035",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ShiftAlongOmegaEmbedding",
+      "dependencies": [
+        "S08.definition.P040L032",
+        "S08.notation.P038L024",
+        "S08.notation.P038L010",
+        "S11.prose-candidate.P051L042"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Given an injection v:Omega to X, define h(v(n))=v(n+) and h(x)=x outside the range of v; injectivity of v makes the rule well-defined."
+    },
+    {
+      "id": "S15.theorem.P069L037",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 15,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 37
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section15.theorem_P069L037",
+      "readable_alias": "Halmos.NaiveSetTheory.Section15.ShiftEmbeddingIsProperSelfInjection",
+      "dependencies": [
+        "S15.definition.P069L035",
+        "S12.theorem.P054L037",
+        "S12.theorem.P054L032",
+        "S12.prose-candidate.P057L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The shift map along an Omega embedding is injective with range exactly X minus {v(0)}, a proper subset of X. It is a bijection onto that range, not onto X."
+    },
+    {
+      "id": "S16.definition.P070L012",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 70,
+        "printed_page": "62",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.definition_P070L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainInPoset",
+      "dependencies": [
+        "S14.definition.P063L018",
+        "S14.prose-candidate.P062L021",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A chain in a poset X is a subset of X totally ordered by the restricted ambient relation; the empty subset is a chain."
+    },
+    {
+      "id": "S16.theorem.P070L018",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 70,
+        "printed_page": "62",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P070L018",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainUpperBoundHypothesisNonempty",
+      "dependencies": [
+        "S16.definition.P070L012",
+        "S14.definition.P065L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If every chain in X has an upper bound in X, then X is nonempty: apply the hypothesis to the empty chain."
+    },
+    {
+      "id": "S16.definition.P071L013",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.definition_P071L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.PrincipalSegmentMap",
+      "dependencies": [
+        "S14.definition.P064L022",
+        "S08.definition.P038L004",
+        "S05.prose-candidate.P027L042",
+        "S08.definition.P039L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For poset X, send x to its weak initial segment, with codomain PowerSet(X); denote the range by S."
+    },
+    {
+      "id": "S16.theorem.P071L015",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 15
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P071L015",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.PrincipalSegmentsReflectOrder",
+      "dependencies": [
+        "S16.definition.P071L013",
+        "S14.definition.P062L014",
+        "S14.definition.P064L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For x,y in a poset X, the weak segment at x is included in the weak segment at y iff x<=y."
+    },
+    {
+      "id": "S16.theorem.P071L014",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 14
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P071L014",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.PrincipalSegmentMapInjective",
+      "dependencies": [
+        "S16.theorem.P071L015",
+        "S14.prose-candidate.P062L012",
+        "S08.definition.P040L032"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The weak-initial-segment map of any poset is injective."
+    },
+    {
+      "id": "S16.theorem.P071L017",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P071L017",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.PrincipalSegmentsTransferChainBounds",
+      "dependencies": [
+        "S16.theorem.P071L014",
+        "S16.theorem.P071L015",
+        "S16.definition.P070L012",
+        "S14.definition.P065L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every chain in X has an upper bound in X iff every inclusion chain in the range S has an upper bound in S."
+    },
+    {
+      "id": "S16.definition.P071L018",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.definition_P071L018",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainsOfPoset",
+      "dependencies": [
+        "S16.definition.P070L012",
+        "S05.prose-candidate.P027L042",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The chains in a poset X form a subset K of PowerSet(X), ordered by inclusion."
+    },
+    {
+      "id": "S16.theorem.P071L019",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P071L019",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainsCollectionNonempty",
+      "dependencies": [
+        "S16.definition.P071L018",
+        "S16.definition.P070L012",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The chain collection K is nonempty because it contains the empty chain."
+    },
+    {
+      "id": "S16.theorem.P071L019O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 19
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P071L019O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainBoundedByPrincipalSegment",
+      "dependencies": [
+        "S16.definition.P071L018",
+        "S14.definition.P065L013",
+        "S14.definition.P064L022"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Under the chain-upper-bound hypothesis, every chain C in X is included in a weak initial segment of some x in X."
+    },
+    {
+      "id": "S16.theorem.P071L021",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 21
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P071L021",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.UnionOfInclusionChainOfChains",
+      "dependencies": [
+        "S16.definition.P071L018",
+        "S16.definition.P070L012",
+        "S04.prose-candidate.P020L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union of an inclusion chain of chains in X is itself a chain in X, including an empty family."
+    },
+    {
+      "id": "S16.theorem.P071L026",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P071L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.SubsetOfChainIsChain",
+      "dependencies": [
+        "S16.definition.P070L012",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Every subset of a chain in X is a chain in X."
+    },
+    {
+      "id": "S16.theorem.P071L022",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 22
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P071L022",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.MaximalChainYieldsMaximalElement",
+      "dependencies": [
+        "S16.theorem.P071L019O02",
+        "S16.definition.P070L012",
+        "S14.definition.P065L010",
+        "S14.definition.P065L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If every chain in X has an upper bound and C is an inclusion-maximal chain, any upper bound u of C lies in C and is maximal in X: adjoining u or an element above it preserves the chain. This supplies the precise reduction omitted by the source's no-new-maximal-elements wording."
+    },
+    {
+      "id": "S16.definition.P071L029",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 29
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.definition_P071L029",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.DownwardChainUnionClosedFamily",
+      "dependencies": [
+        "S05.prose-candidate.P027L042",
+        "S01.prose-candidate.P011L014",
+        "S16.definition.P070L012",
+        "S04.prose-candidate.P020L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "K is a nonempty family of subsets of nonempty X, closed under taking subsets and under unions of inclusion chains, including the empty chain."
+    },
+    {
+      "id": "S16.definition.P071L034",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 34
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.definition_P071L034",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.AdmissibleAdjunctionSet",
+      "dependencies": [
+        "S16.definition.P071L029",
+        "S02.axiom.P014L013",
+        "S04.definition.P021L039",
+        "S03.definition.P018L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For A in K, define hat(A)={x in X: A union {x} belongs to K}; distinguish hat(A) from A in the damaged extraction."
+    },
+    {
+      "id": "S16.theorem.P071L039",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 39
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P071L039",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionFixedIffMaximal",
+      "dependencies": [
+        "S16.prose-candidate.P071L036",
+        "S16.prose-candidate.P071L037",
+        "S15.prose-candidate.P068L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For A in K, g(A)=A iff A is inclusion-maximal in K."
+    },
+    {
+      "id": "S16.theorem.P072L009",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 9
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P072L009",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionAddsAtMostOne",
+      "dependencies": [
+        "S16.prose-candidate.P071L036",
+        "S03.definition.P018L013",
+        "S05.definition.P025L004"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For every A in K, A is included in g(A), and g(A) minus A is empty or a singleton."
+    },
+    {
+      "id": "S16.definition.P072L012",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 12
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.definition_P072L012",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.Tower",
+      "dependencies": [
+        "S16.prose-candidate.P071L036",
+        "S16.definition.P070L012",
+        "S04.prose-candidate.P020L024",
+        "S03.prose-candidate.P016L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A tower is a subcollection T of K containing empty, closed under g, and closed under unions of inclusion chains in T. Retain source conditions (i)-(iii).",
+      "source_condition_labels": [
+        "i",
+        "ii",
+        "iii"
+      ]
+    },
+    {
+      "id": "S16.theorem.P072L017O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 17
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P072L017O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.IntersectionOfTowers",
+      "dependencies": [
+        "S16.definition.P072L012",
+        "S04.prose-candidate.P023L040",
+        "S05.definition.P027L012",
+        "S16.prose-candidate.P072L017"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The intersection of a nonempty collection of towers is a tower. Alternatively bound the intersection by K to include an empty collection."
+    },
+    {
+      "id": "S16.definition.P072L018",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.definition_P072L018",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.LeastTower",
+      "dependencies": [
+        "S16.theorem.P072L017O02",
+        "S16.prose-candidate.P072L017",
+        "S05.prose-candidate.P027L042",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "T0 is the intersection of all towers, a nonempty subcollection of PowerSet(K) since K is a tower; this is a bounded set construction."
+    },
+    {
+      "id": "S16.theorem.P072L018O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 18
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P072L018O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.LeastTowerMinimal",
+      "dependencies": [
+        "S16.definition.P072L018",
+        "S16.theorem.P072L017O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "T0 is a tower included in every tower."
+    },
+    {
+      "id": "S16.definition.P072L020",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 20
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.definition_P072L020",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.TowerComparableMember",
+      "dependencies": [
+        "S16.definition.P072L018",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "C in T0 is comparable iff every A in T0 is included in C or includes C. This means comparable with all members, not merely one other member."
+    },
+    {
+      "id": "S16.theorem.P072L023",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P072L023",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.EmptyTowerMemberComparable",
+      "dependencies": [
+        "S16.theorem.P072L018O02",
+        "S16.definition.P072L020",
+        "S03.theorem.P016L019"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Empty belongs to T0 and is comparable with every member of T0."
+    },
+    {
+      "id": "S16.theorem.P072L026",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P072L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ExtensionBelowComparableMember",
+      "dependencies": [
+        "S16.definition.P072L020",
+        "S16.theorem.P072L018O02",
+        "S16.theorem.P072L009",
+        "S01.definition.P011L024O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If C is a comparable member of T0 and A in T0 is a proper subset of C, then g(A) is included in C; otherwise two proper inclusions contradict adding at most one element."
+    },
+    {
+      "id": "S16.definition.P072L031",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 31
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.definition_P072L031",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ComparableMemberAuxiliaryFamily",
+      "dependencies": [
+        "S16.definition.P072L020",
+        "S16.prose-candidate.P071L036",
+        "S02.axiom.P014L013"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "For comparable C in T0, let U be the sets A in T0 satisfying A included in C or g(C) included in A."
+    },
+    {
+      "id": "S16.theorem.P072L033",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 33
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P072L033",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ComparableAuxiliaryFamilyIsTower",
+      "dependencies": [
+        "S16.definition.P072L031",
+        "S16.theorem.P072L026",
+        "S16.theorem.P072L009",
+        "S16.definition.P072L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The auxiliary family U is a tower. Verify g-closure by A proper below C, A=C, or A above g(C), and chain-union closure including the empty chain."
+    },
+    {
+      "id": "S16.theorem.P072L041",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 41
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P072L041",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ComparableAuxiliaryFamilyEqualsLeastTower",
+      "dependencies": [
+        "S16.theorem.P072L033",
+        "S16.theorem.P072L018O02",
+        "S01.theorem.P011L028"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The auxiliary tower U equals T0, by its inclusion in T0 and T0's minimality."
+    },
+    {
+      "id": "S16.theorem.P072L043",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 43
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P072L043",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionPreservesComparability",
+      "dependencies": [
+        "S16.theorem.P072L041",
+        "S16.definition.P072L020",
+        "S16.theorem.P072L009"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "If C in T0 is comparable with all its members, then so is g(C). This is preservation, not surjectivity onto comparable members."
+    },
+    {
+      "id": "S16.theorem.P073L010",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 73,
+        "printed_page": "65",
+        "line_start": 10
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P073L010",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.UnionOfComparableTowerChainComparable",
+      "dependencies": [
+        "S16.definition.P072L020",
+        "S16.theorem.P072L018O02",
+        "S16.definition.P072L012",
+        "S04.prose-candidate.P020L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union of an inclusion chain of comparable members of T0 is a comparable member of T0; include empty chains explicitly."
+    },
+    {
+      "id": "S16.theorem.P073L013",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 73,
+        "printed_page": "65",
+        "line_start": 13
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P073L013",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.UnionOfLeastTowerFixed",
+      "dependencies": [
+        "S16.prose-candidate.P073L012",
+        "S16.theorem.P072L018O02",
+        "S16.theorem.P072L009",
+        "S04.prose-candidate.P020L024"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "The union A of all members of T0 belongs to T0 and satisfies g(A)=A: closure puts g(A) in T0, so it is included in the union, and g is inflationary."
+    },
+    {
+      "id": "S16.theorem.P071L031O02",
+      "kind": "theorem",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 31
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.theorem_P071L031O02",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ClosedFamilyHasMaximalMember",
+      "dependencies": [
+        "S16.definition.P071L029",
+        "S15.prose-candidate.P068L013",
+        "S16.theorem.P073L013",
+        "S16.theorem.P071L039"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Assuming choice, every nonempty downward-closed chain-union-closed family K of subsets of nonempty X contains an inclusion-maximal member."
+    },
+    {
+      "id": "S16.definition.P073L024",
+      "kind": "definition",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 73,
+        "printed_page": "65",
+        "line_start": 24
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.definition_P073L024",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.MaximalChain",
+      "dependencies": [
+        "S16.definition.P070L012",
+        "S01.definition.P011L024O02"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "A maximal chain in a poset is a chain not properly included in any other chain in that poset."
+    },
+    {
+      "id": "S16.exercise.P073L023",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 73,
+        "printed_page": "65",
+        "line_start": 23
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.exercise_P073L023",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.MaximalChainPrincipleIffChoice",
+      "dependencies": [
+        "S16.definition.P073L024",
+        "S15.prose-candidate.P068L018",
+        "S16.definition.P070L012"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Source (i): every poset has a maximal chain is equivalent to choice over the choice-free source base. Empty posets have the empty maximal chain.",
+      "original_subpart": "i"
+    },
+    {
+      "id": "S16.exercise.P073L025",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 73,
+        "printed_page": "65",
+        "line_start": 25
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.exercise_P073L025",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainExtensionPrincipleIffChoice",
+      "dependencies": [
+        "S16.definition.P073L024",
+        "S15.prose-candidate.P068L018",
+        "S01.prose-candidate.P011L014"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Source (ii): every chain in a poset is included in some maximal chain is equivalent to choice over the choice-free source base.",
+      "original_subpart": "ii"
+    },
+    {
+      "id": "S16.exercise.P073L026",
+      "kind": "exercise",
+      "original_identifier": null,
+      "original_number": null,
+      "synthetic_identifier": true,
+      "section": 16,
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 73,
+        "printed_page": "65",
+        "line_start": 26
+      },
+      "lean_declaration": "Halmos.NaiveSetTheory.Section16.exercise_P073L026",
+      "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainSupremumPrincipleIffChoice",
+      "dependencies": [
+        "S16.definition.P070L012",
+        "S14.definition.P065L027",
+        "S14.definition.P065L010",
+        "S15.prose-candidate.P068L018"
+      ],
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "lean_file": null,
+      "summary": "Source (iii): every poset in which each chain has a least upper bound has a maximal element is equivalent to choice over the choice-free base. Include the empty chain; its supremum is a least element, excluding the empty poset.",
+      "original_subpart": "iii"
     }
   ],
   "supporting_declarations": [],
@@ -19293,6 +20960,604 @@
         "S13.exercise.P061L046O02"
       ],
       "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P062L013",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 62,
+        "printed_page": "54",
+        "line_start": 13
+      },
+      "reason": "Continuation of antisymmetry definition.",
+      "covered_by": [
+        "S14.prose-candidate.P062L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P062L018",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 62,
+        "printed_page": "54",
+        "line_start": 18
+      },
+      "reason": "Restatement of the same three partial-order conditions.",
+      "covered_by": [
+        "S14.definition.P062L014"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P062L024",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 62,
+        "printed_page": "54",
+        "line_start": 24
+      },
+      "reason": "Continuation of the two-part exercise, separately registered.",
+      "covered_by": [
+        "S14.exercise.P062L023",
+        "S14.exercise.P062L023O02"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P063L011",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 11
+      },
+      "reason": "Opening and restatement of the extension definition.",
+      "covered_by": [
+        "S14.definition.P063L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P063L013",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 13
+      },
+      "reason": "Opening and restatement of the extension definition.",
+      "covered_by": [
+        "S14.definition.P063L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P063L015",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 15
+      },
+      "reason": "Explanation of the graph-inclusion equivalence completed at line 16.",
+      "covered_by": [
+        "S14.theorem.P063L016"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P063L017",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 17
+      },
+      "reason": "Introductory and explanatory wording of the ordered-pair structure definition.",
+      "covered_by": [
+        "S14.definition.P063L018"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P063L019",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 19
+      },
+      "reason": "Introductory and explanatory wording of the ordered-pair structure definition.",
+      "covered_by": [
+        "S14.definition.P063L018"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P063L032",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 32
+      },
+      "reason": "Transition between converse notation and strict-order definition.",
+      "covered_by": [
+        "S14.prose-candidate.P063L031",
+        "S14.prose-candidate.P063L033"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P063L034",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 63,
+        "printed_page": "55",
+        "line_start": 34
+      },
+      "reason": "Greater/successor synonyms already included in the strict-order entry.",
+      "covered_by": [
+        "S14.prose-candidate.P063L033"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P064L012",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 12
+      },
+      "reason": "Introduction of the strict-relation construction.",
+      "covered_by": [
+        "S14.definition.P064L013"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P064L014",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 14
+      },
+      "reason": "Introduction of the weak-relation construction.",
+      "covered_by": [
+        "S14.definition.P064L015"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P064L021",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 21
+      },
+      "reason": "Continuation and notation for the strict initial segment.",
+      "covered_by": [
+        "S14.definition.P064L020"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P064L023",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 23
+      },
+      "reason": "Continuation and barred notation, checked against image.",
+      "covered_by": [
+        "S14.definition.P064L022"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P064L031",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 64,
+        "printed_page": "56",
+        "line_start": 31
+      },
+      "reason": "Continuation of the immediate-predecessor/successor definition.",
+      "covered_by": [
+        "S14.definition.P064L030"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P065L022",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 22
+      },
+      "reason": "Continuation and abbreviations of the infimum definition.",
+      "covered_by": [
+        "S14.definition.P065L021"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P065L035",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 35
+      },
+      "reason": "Choice of the symbol R for example (i), not an additional definition.",
+      "covered_by": [
+        "S14.prose-candidate.P065L037"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P065L041",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 65,
+        "printed_page": "57",
+        "line_start": 41
+      },
+      "reason": "Fraction comparison commentary whose notation is accounted for separately.",
+      "covered_by": [
+        "S14.notation.P065L038"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S14.prose-candidate.P066L009",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 66,
+        "printed_page": "58",
+        "line_start": 9
+      },
+      "reason": "Name and dictionary analogy for the lexicographic relation.",
+      "covered_by": [
+        "S14.prose-candidate.P066L007"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S15.prose-candidate.P067L011",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 67,
+        "printed_page": "59",
+        "line_start": 11
+      },
+      "reason": "Recalled binary-product nonemptiness argument already registered in section 6.",
+      "covered_by": [
+        "S06.theorem.P033L042"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S15.prose-candidate.P067L016",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 67,
+        "printed_page": "59",
+        "line_start": 16
+      },
+      "reason": "Induction proof instruction and zero-factor case, both registered.",
+      "covered_by": [
+        "S15.theorem.P067L015",
+        "S15.theorem.P067L017"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S15.prose-candidate.P068L008",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 68,
+        "printed_page": "60",
+        "line_start": 8
+      },
+      "reason": "Product-element interpretation in the proof of collection selection.",
+      "covered_by": [
+        "S15.prose-candidate.P068L010"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S15.prose-candidate.P068L038",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 68,
+        "printed_page": "60",
+        "line_start": 38
+      },
+      "reason": "Informal choice sketch followed by the precise recursion construction on the next page.",
+      "covered_by": [
+        "S15.theorem.P068L037"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S15.prose-candidate.P069L017",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 17
+      },
+      "reason": "Introduction of the map defined explicitly at line 18.",
+      "covered_by": [
+        "S15.prose-candidate.P069L018"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S15.prose-candidate.P069L022",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 22
+      },
+      "reason": "Range qualification in the injection argument, accounted for in the theorem statement.",
+      "covered_by": [
+        "S15.theorem.P068L037"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S15.prose-candidate.P069L026",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 26
+      },
+      "reason": "Reason and conclusion of the injectivity proof.",
+      "covered_by": [
+        "S15.theorem.P069L025"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S15.prose-candidate.P069L034",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 69,
+        "printed_page": "61",
+        "line_start": 34
+      },
+      "reason": "Setup of the shift proof of the reverse implication.",
+      "covered_by": [
+        "S15.prose-candidate.P069L031",
+        "S15.definition.P069L035"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P070L008",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 70,
+        "printed_page": "62",
+        "line_start": 8
+      },
+      "reason": "Motivation and informal repeated-choice sketch; the source itself warns that this is not the precise proof.",
+      "covered_by": [
+        "S16.theorem.P070L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P070L019",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 70,
+        "printed_page": "62",
+        "line_start": 19
+      },
+      "reason": "Motivation and informal repeated-choice sketch; the source itself warns that this is not the precise proof.",
+      "covered_by": [
+        "S16.theorem.P070L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P071L028",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 28
+      },
+      "reason": "Transition to the abstract family used in the tower argument.",
+      "covered_by": [
+        "S16.definition.P071L029"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P071L038",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 71,
+        "printed_page": "63",
+        "line_start": 38
+      },
+      "reason": "Restatement of the maximality goal as a fixed-point problem.",
+      "covered_by": [
+        "S16.theorem.P071L039"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P072L011",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 11
+      },
+      "reason": "Introduction to the temporary tower definition.",
+      "covered_by": [
+        "S16.definition.P072L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P072L019",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 19
+      },
+      "reason": "Announcement of the later proved chain property.",
+      "covered_by": [
+        "S16.prose-candidate.P073L012"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P072L021",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 21
+      },
+      "reason": "Continuation of the comparable-member definition and restatement of its purpose.",
+      "covered_by": [
+        "S16.definition.P072L020"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P072L022",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 22
+      },
+      "reason": "Continuation of the comparable-member definition and restatement of its purpose.",
+      "covered_by": [
+        "S16.definition.P072L020"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P072L034",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 34
+      },
+      "reason": "Proof steps for tower closure and equality with the least tower, separately registered.",
+      "covered_by": [
+        "S16.theorem.P072L033",
+        "S16.theorem.P072L041"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P072L040",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 40
+      },
+      "reason": "Proof steps for tower closure and equality with the least tower, separately registered.",
+      "covered_by": [
+        "S16.theorem.P072L033",
+        "S16.theorem.P072L041"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P072L044",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 72,
+        "printed_page": "64",
+        "line_start": 44
+      },
+      "reason": "Continuation of the comparability-preservation argument.",
+      "covered_by": [
+        "S16.theorem.P072L043"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P073L014",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 73,
+        "printed_page": "65",
+        "line_start": 14
+      },
+      "reason": "Final fixed-point inclusions and conclusion of the main proof.",
+      "covered_by": [
+        "S16.theorem.P073L013",
+        "S16.theorem.P070L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P073L015",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 73,
+        "printed_page": "65",
+        "line_start": 15
+      },
+      "reason": "Final fixed-point inclusions and conclusion of the main proof.",
+      "covered_by": [
+        "S16.theorem.P073L013",
+        "S16.theorem.P070L009"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P073L021",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 73,
+        "printed_page": "65",
+        "line_start": 21
+      },
+      "reason": "End of the reverse-direction hint; total domain of the maximal partial selector is included in the exercise obligation.",
+      "covered_by": [
+        "S16.exercise.P073L017"
+      ],
+      "source_review": "image-reviewed"
+    },
+    {
+      "id": "S16.prose-candidate.P073L022",
+      "source": {
+        "source_id": "SRC-000486",
+        "pdf_page": 73,
+        "printed_page": "65",
+        "line_start": 22
+      },
+      "reason": "Introduction to the three separately registered labelled equivalences.",
+      "covered_by": [
+        "S16.exercise.P073L023",
+        "S16.exercise.P073L025",
+        "S16.exercise.P073L026"
+      ],
+      "source_review": "image-reviewed"
     }
   ],
   "page_audits": {
@@ -20384,6 +22649,286 @@
         "S13.prose-candidate.P061L033",
         "S13.prose-candidate.P061L047"
       ]
+    },
+    "62": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "15b468db8aa0d278d8b9324977db68c3883b198d22d7345813a082c916bf06f6",
+      "scope_note": "Antisymmetry, partial/total orders, chain terminology, both relation-equation exercise parts, and inclusion order with its empty/singleton totality criterion.",
+      "item_ids": [
+        "S14.prose-candidate.P062L012",
+        "S14.prose-candidate.P062L021",
+        "S14.prose-candidate.P062L022",
+        "S14.exercise.P062L023",
+        "S14.prose-candidate.P062L027",
+        "S14.definition.P062L014",
+        "S14.exercise.P062L023O02",
+        "S14.theorem.P062L026"
+      ],
+      "excluded_ids": [
+        "S14.prose-candidate.P062L013",
+        "S14.prose-candidate.P062L018",
+        "S14.prose-candidate.P062L024"
+      ]
+    },
+    "63": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "9cbd803ef939cd0b76015df92c4828f0a6f6e8b5a6f2aac2c4ac28c0ea12f181",
+      "scope_note": "Natural total order, partial functions and extension, ordered structures and carrier recovery, converse and strict-order terminology.",
+      "item_ids": [
+        "S14.prose-candidate.P063L021",
+        "S14.prose-candidate.P063L031",
+        "S14.prose-candidate.P063L033",
+        "S14.theorem.P063L007",
+        "S14.definition.P063L010",
+        "S14.definition.P063L012",
+        "S14.theorem.P063L016",
+        "S14.theorem.P063L016O02",
+        "S14.definition.P063L018",
+        "S14.definition.P063L027",
+        "S14.theorem.P063L035"
+      ],
+      "excluded_ids": [
+        "S14.prose-candidate.P063L011",
+        "S14.prose-candidate.P063L013",
+        "S14.prose-candidate.P063L015",
+        "S14.prose-candidate.P063L017",
+        "S14.prose-candidate.P063L019",
+        "S14.prose-candidate.P063L032",
+        "S14.prose-candidate.P063L034"
+      ]
+    },
+    "64": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "a323eb4bde0939ccd37fac513cf05f7e69c96d8690c7a232a44267c612c9a6d3",
+      "scope_note": "Strict/weak relations, precise partially-orders convention, strict and weak principal segments, between and immediate neighbors, extrema and minimality. No arbitrary-relation round-trip claim.",
+      "item_ids": [
+        "S14.prose-candidate.P064L011",
+        "S14.prose-candidate.P064L033",
+        "S14.prose-candidate.P064L034",
+        "S14.prose-candidate.P064L042",
+        "S14.prose-candidate.P064L043",
+        "S14.theorem.P064L009",
+        "S14.definition.P064L013",
+        "S14.definition.P064L015",
+        "S14.definition.P064L018",
+        "S14.definition.P064L020",
+        "S14.definition.P064L022",
+        "S14.definition.P064L028",
+        "S14.definition.P064L029",
+        "S14.definition.P064L030",
+        "S14.definition.P064L036",
+        "S14.theorem.P064L037",
+        "S14.theorem.P064L038",
+        "S14.theorem.P064L039"
+      ],
+      "excluded_ids": [
+        "S14.prose-candidate.P064L012",
+        "S14.prose-candidate.P064L014",
+        "S14.prose-candidate.P064L021",
+        "S14.prose-candidate.P064L023",
+        "S14.prose-candidate.P064L031"
+      ]
+    },
+    "65": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "9a7db6966b2dfe0bd5f260b1406b35bac87c25f4c9467507cfc27ce442f065b1",
+      "scope_note": "Minimal/maximal versus least/greatest, ambient lower/upper bounds and examples, infimum/supremum, dyadic-pair order and its required partial-order proof. Subscripts and exponents checked visually.",
+      "item_ids": [
+        "S14.prose-candidate.P065L011",
+        "S14.prose-candidate.P065L028",
+        "S14.prose-candidate.P065L037",
+        "S14.theorem.P065L007",
+        "S14.theorem.P065L008",
+        "S14.definition.P065L010",
+        "S14.definition.P065L012",
+        "S14.definition.P065L013",
+        "S14.exercise.P065L016",
+        "S14.definition.P065L016O02",
+        "S14.definition.P065L017",
+        "S14.theorem.P065L019",
+        "S14.theorem.P065L020",
+        "S14.definition.P065L021",
+        "S14.theorem.P065L025",
+        "S14.definition.P065L027",
+        "S14.exercise.P065L030",
+        "S14.theorem.P065L034",
+        "S14.notation.P065L038"
+      ],
+      "excluded_ids": [
+        "S14.prose-candidate.P065L022",
+        "S14.prose-candidate.P065L035",
+        "S14.prose-candidate.P065L041"
+      ]
+    },
+    "66": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "bedd501c84e70c6199cf13b1df426763f50a7da3994e7dfd6be929b4f2ed7fa3",
+      "scope_note": "Lexicographic and coordinatewise orders on natural pairs, with separate partial-order obligations for source examples (ii) and (iii).",
+      "item_ids": [
+        "S14.prose-candidate.P066L007",
+        "S14.prose-candidate.P066L011",
+        "S14.theorem.P066L010",
+        "S14.theorem.P066L011O02"
+      ],
+      "excluded_ids": [
+        "S14.prose-candidate.P066L009"
+      ]
+    },
+    "67": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "ae8a71856f963475db48e270458f6b7c523d049bf0914072e304bea0a1876d65",
+      "scope_note": "Finite products including the empty product, source axiom Choice with nonempty indices, and indexed selector interpretation.",
+      "item_ids": [
+        "S15.prose-candidate.P067L007",
+        "S15.axiom.P067L020",
+        "S15.prose-candidate.P067L022",
+        "S15.theorem.P067L015",
+        "S15.theorem.P067L017"
+      ],
+      "excluded_ids": [
+        "S15.prose-candidate.P067L011",
+        "S15.prose-candidate.P067L016"
+      ]
+    },
+    "68": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "8bdd06ad9e0a74e7e0c3918d21b71540f7813dd8c8951e5e2ab04aa6635454bc",
+      "scope_note": "Collection and power-set selectors, choice-function definition, finite choice without Choice, four equivalences over the choice-free base, and the infinite-subset theorem.",
+      "item_ids": [
+        "S15.prose-candidate.P068L010",
+        "S15.prose-candidate.P068L013",
+        "S15.prose-candidate.P068L018",
+        "S15.prose-candidate.P068L033",
+        "S15.theorem.P068L019",
+        "S15.theorem.P068L025",
+        "S15.theorem.P068L025O02",
+        "S15.exercise.P068L031",
+        "S15.theorem.P068L037"
+      ],
+      "excluded_ids": [
+        "S15.prose-candidate.P068L008",
+        "S15.prose-candidate.P068L038"
+      ]
+    },
+    "69": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "34b637b264a782183c86459c4577b01b244d27a1f3c0f604fa7a74f2aa1d167d",
+      "scope_note": "Finite-subset recursion, four elementary observations giving injectivity, and the shift proof of infinite iff proper-self-equivalence under choice. Correspondence means bijective onto range, not onto the stated ambient set.",
+      "item_ids": [
+        "S15.prose-candidate.P069L016",
+        "S15.prose-candidate.P069L018",
+        "S15.prose-candidate.P069L031",
+        "S15.prose-candidate.P069L039",
+        "S15.definition.P069L015",
+        "S15.theorem.P069L019",
+        "S15.definition.P069L020",
+        "S15.theorem.P069L023",
+        "S15.theorem.P069L023O02",
+        "S15.theorem.P069L024",
+        "S15.theorem.P069L025",
+        "S15.definition.P069L035",
+        "S15.theorem.P069L037"
+      ],
+      "excluded_ids": [
+        "S15.prose-candidate.P069L017",
+        "S15.prose-candidate.P069L022",
+        "S15.prose-candidate.P069L026",
+        "S15.prose-candidate.P069L034"
+      ]
+    },
+    "70": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "6e8f3fbe9a27f5fe4532217f523340930a153b49ba6d127bb6550df8c85d01f5",
+      "scope_note": "Zorn statement, chains as totally ordered subsets including empty, ambient upper-bound condition and implicit nonempty consequence. Informal iteration is motivation, not a proof.",
+      "item_ids": [
+        "S16.theorem.P070L009",
+        "S16.definition.P070L012",
+        "S16.theorem.P070L018"
+      ],
+      "excluded_ids": [
+        "S16.prose-candidate.P070L008",
+        "S16.prose-candidate.P070L019"
+      ]
+    },
+    "71": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "09351ca67865fb24a26e272462591fc17695274d023f76c98c91b1b66f430e07",
+      "scope_note": "Principal-segment embedding, all-chains collection, chain-union/subset closure, repaired maximal-chain reduction, adjunction set and choice extension with fixed-point characterization.",
+      "item_ids": [
+        "S16.prose-candidate.P071L016",
+        "S16.prose-candidate.P071L031",
+        "S16.prose-candidate.P071L036",
+        "S16.prose-candidate.P071L037",
+        "S16.definition.P071L013",
+        "S16.theorem.P071L015",
+        "S16.theorem.P071L014",
+        "S16.theorem.P071L017",
+        "S16.definition.P071L018",
+        "S16.theorem.P071L019",
+        "S16.theorem.P071L019O02",
+        "S16.theorem.P071L021",
+        "S16.theorem.P071L026",
+        "S16.theorem.P071L022",
+        "S16.definition.P071L029",
+        "S16.definition.P071L034",
+        "S16.theorem.P071L039",
+        "S16.theorem.P071L031O02"
+      ],
+      "excluded_ids": [
+        "S16.prose-candidate.P071L028",
+        "S16.prose-candidate.P071L038"
+      ]
+    },
+    "72": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "13c085af5f08c56885a49e5a371b7c77447c2df7ba78a16e9324c9ce5d0b8029",
+      "scope_note": "All three tower clauses, nonempty intersection and least tower, comparable members, the one-point-extension argument and auxiliary tower. Hats and T0 subscripts verified visually.",
+      "item_ids": [
+        "S16.prose-candidate.P072L017",
+        "S16.theorem.P072L009",
+        "S16.definition.P072L012",
+        "S16.theorem.P072L017O02",
+        "S16.definition.P072L018",
+        "S16.theorem.P072L018O02",
+        "S16.definition.P072L020",
+        "S16.theorem.P072L023",
+        "S16.theorem.P072L026",
+        "S16.definition.P072L031",
+        "S16.theorem.P072L033",
+        "S16.theorem.P072L041",
+        "S16.theorem.P072L043"
+      ],
+      "excluded_ids": [
+        "S16.prose-candidate.P072L011",
+        "S16.prose-candidate.P072L019",
+        "S16.prose-candidate.P072L021",
+        "S16.prose-candidate.P072L022",
+        "S16.prose-candidate.P072L034",
+        "S16.prose-candidate.P072L040",
+        "S16.prose-candidate.P072L044"
+      ]
+    },
+    "73": {
+      "method": "image-reviewed",
+      "librarian_text_sha256": "8d51da3f9c0707031066d4e89f485c7e6f3d88dcb1784e2a4422f9b2a8e29c7f",
+      "scope_note": "Comparable-member closure, least tower chain and union fixed point, plus all four choice-equivalence exercises. Original (i)-(iii) labels retained; the source onto wording is corrected to preservation.",
+      "item_ids": [
+        "S16.prose-candidate.P073L011",
+        "S16.prose-candidate.P073L012",
+        "S16.exercise.P073L017",
+        "S16.theorem.P073L010",
+        "S16.theorem.P073L013",
+        "S16.definition.P073L024",
+        "S16.exercise.P073L023",
+        "S16.exercise.P073L025",
+        "S16.exercise.P073L026"
+      ],
+      "excluded_ids": [
+        "S16.prose-candidate.P073L014",
+        "S16.prose-candidate.P073L015",
+        "S16.prose-candidate.P073L021",
+        "S16.prose-candidate.P073L022"
+      ]
     }
   },
   "pages": [
@@ -20881,7 +23426,7 @@
       "librarian_printed_page": "54",
       "librarian_text_sha256": "15b468db8aa0d278d8b9324977db68c3883b198d22d7345813a082c916bf06f6",
       "line_count": 29,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 63,
@@ -20889,7 +23434,7 @@
       "librarian_printed_page": "55",
       "librarian_text_sha256": "9cbd803ef939cd0b76015df92c4828f0a6f6e8b5a6f2aac2c4ac28c0ea12f181",
       "line_count": 36,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 64,
@@ -20897,7 +23442,7 @@
       "librarian_printed_page": "56",
       "librarian_text_sha256": "a323eb4bde0939ccd37fac513cf05f7e69c96d8690c7a232a44267c612c9a6d3",
       "line_count": 44,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 65,
@@ -20905,7 +23450,7 @@
       "librarian_printed_page": "57",
       "librarian_text_sha256": "9a7db6966b2dfe0bd5f260b1406b35bac87c25f4c9467507cfc27ce442f065b1",
       "line_count": 48,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 66,
@@ -20913,7 +23458,7 @@
       "librarian_printed_page": "58",
       "librarian_text_sha256": "bedd501c84e70c6199cf13b1df426763f50a7da3994e7dfd6be929b4f2ed7fa3",
       "line_count": 12,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 67,
@@ -20921,7 +23466,7 @@
       "librarian_printed_page": "59",
       "librarian_text_sha256": "ae8a71856f963475db48e270458f6b7c523d049bf0914072e304bea0a1876d65",
       "line_count": 29,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 68,
@@ -20929,7 +23474,7 @@
       "librarian_printed_page": "60",
       "librarian_text_sha256": "8bdd06ad9e0a74e7e0c3918d21b71540f7813dd8c8951e5e2ab04aa6635454bc",
       "line_count": 45,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 69,
@@ -20937,7 +23482,7 @@
       "librarian_printed_page": "61",
       "librarian_text_sha256": "34b637b264a782183c86459c4577b01b244d27a1f3c0f604fa7a74f2aa1d167d",
       "line_count": 40,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 70,
@@ -20945,7 +23490,7 @@
       "librarian_printed_page": "62",
       "librarian_text_sha256": "6e8f3fbe9a27f5fe4532217f523340930a153b49ba6d127bb6550df8c85d01f5",
       "line_count": 31,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 71,
@@ -20953,7 +23498,7 @@
       "librarian_printed_page": "63",
       "librarian_text_sha256": "09351ca67865fb24a26e272462591fc17695274d023f76c98c91b1b66f430e07",
       "line_count": 40,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 72,
@@ -20961,7 +23506,7 @@
       "librarian_printed_page": "64",
       "librarian_text_sha256": "13c085af5f08c56885a49e5a371b7c77447c2df7ba78a16e9324c9ce5d0b8029",
       "line_count": 46,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 73,
@@ -20969,7 +23514,7 @@
       "librarian_printed_page": "65",
       "librarian_text_sha256": "8d51da3f9c0707031066d4e89f485c7e6f3d88dcb1784e2a4422f9b2a8e29c7f",
       "line_count": 28,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 74,

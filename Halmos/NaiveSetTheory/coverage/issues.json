@@ -140,14 +140,15 @@
   },
   {
     "id": "order-prefix-exercise-forward-scope",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "pdf_page": 31,
       "printed_page": "23",
       "line_start": 14
     },
     "issue": "The exercise asks for intrinsic characterization of order-prefix families before order is defined, and explicitly calls its current formulation unofficial.",
-    "next_action": "During section 14 audit, fix its intended order notion, specify principal inclusive initial segments and their recovery, and bind exact source dependencies. Do not identify these families with arbitrary inclusion chains."
+    "next_action": "During section 14 audit, fix its intended order notion, specify principal inclusive initial segments and their recovery, and bind exact source dependencies. Do not identify these families with arbitrary inclusion chains.",
+    "resolution": "Use total orders, matching the earlier finite ordered-list example, and the principal weak initial segments defined at PDF 64 line 22. For F included in PowerSet(A), require F to be an inclusion chain covering A, each a to have a least containing member P(a), and a -> P(a) to be bijective onto F. Then recover a<=b iff P(a) is included in P(b), equivalently a belongs to P(b). Conversely a total order gives these properties. This fixes an explicit interpretation of the source unofficial exercise; empty A corresponds to empty F. Dependency IDs now name TotalOrder, WeakInitialSegment, injection and surjection. Proof remains unimplemented."
   },
   {
     "id": "partial-product-projection-onto",
@@ -258,5 +259,115 @@
     },
     "issue": "The finite function-set cardinality formula must preserve exponent orientation and empty cases.",
     "resolution": "E^F denotes functions from F to E, so its size is (#E)^(#F). The recursive exponent convention gives 0^0=1, agreeing with the unique empty function; a nonempty domain admits no function into empty."
+  },
+  {
+    "id": "antisymmetry-equation-reflexivity",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 62,
+      "printed_page": "54",
+      "line_start": 23
+    },
+    "issue": "An equation R intersect inverse(R)=identity silently adds reflexivity if used for an arbitrary relation.",
+    "resolution": "Use (R intersect inverse(R)) minus identity=empty to characterize antisymmetry alone. Use union with inverse equal to X times X for total comparability; retain the separate partial-order hypotheses for a total order."
+  },
+  {
+    "id": "strict-weak-relation-roundtrip",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 64,
+      "printed_page": "56",
+      "line_start": 13
+    },
+    "issue": "The strict and weak transformations are discussed for arbitrary relations and could be mistaken for inverse operations.",
+    "resolution": "Strict removes the diagonal and weak adjoins the whole diagonal. Their round trips recover R only if R was reflexive, and S only if S was irreflexive. Preserve the source literal partially-orders convention separately."
+  },
+  {
+    "id": "infimum-and-segment-text-layer",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 65,
+      "printed_page": "57",
+      "line_start": 21
+    },
+    "issue": "Extraction confuses E subscript star (lower bounds) with E superscript star and drops the bar distinguishing weak from strict initial segments.",
+    "resolution": "Images confirm infimum uses the greatest lower bound and supremum the least upper bound; PDF 64 uses s(a) and barred s(a). Store distinct definitions and retain ambient-poset bounds."
+  },
+  {
+    "id": "choice-equivalence-base-theory",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 68,
+      "printed_page": "60",
+      "line_start": 25
+    },
+    "issue": "Equivalence claims must not be proved by already assuming choice in both directions.",
+    "resolution": "Each biconditional is an obligation over the source axioms excluding Choice. Forward derivations assume the product-choice sentence; reverse derivations assume only the respective selector, uniformization, or disjoint-transversal principle. Include empty collections via the empty function."
+  },
+  {
+    "id": "infinite-subset-correspondence-range",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 69,
+      "printed_page": "61",
+      "line_start": 21
+    },
+    "issue": "One-to-one correspondence from Omega to X and from X into itself can be misread as surjectivity onto those codomains.",
+    "resolution": "The constructed v is injective and bijective onto its range, a subset of X. The shift h is injective with range exactly X minus {v(0)}. Neither argument claims onto X."
+  },
+  {
+    "id": "finite-product-zero-index",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 67,
+      "printed_page": "59",
+      "line_start": 17
+    },
+    "issue": "The source permits skipping the zero-factor induction case, but the registered theorem includes it.",
+    "resolution": "The empty indexed product is the singleton empty function, so both product-is-empty and some-factor-is-empty are false for n=0. Register the base case explicitly without using Choice."
+  },
+  {
+    "id": "zorn-empty-chain",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 70,
+      "printed_page": "62",
+      "line_start": 9
+    },
+    "issue": "Ignoring the empty chain would make the stated maximal-element conclusion false for the empty poset.",
+    "resolution": "Every chain includes the empty chain in the quantifier. Its upper bound belongs to X, proving X nonempty. The chain-supremum exercise likewise includes the empty chain; its supremum is a least element."
+  },
+  {
+    "id": "zorn-chain-principal-segment-reduction",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 71,
+      "printed_page": "63",
+      "line_start": 22
+    },
+    "issue": "The claim that passage to all chains introduces no new maximal elements is not literal: a maximal chain need not be a principal weak initial segment.",
+    "resolution": "In the three-element poset with incomparable a,b below t, {a,t} is a maximal chain but is not a principal segment: the segment at t is {a,b,t}. Replace the abbreviated passage by MaximalChainYieldsMaximalElement: given an upper bound u of a maximal chain C, C union {u} is a chain, so u belongs to C; any element strictly above u could also be adjoined, contradicting maximality. This supplies the reduction required for Zorn without identifying chains with segments."
+  },
+  {
+    "id": "tower-comparability-not-onto",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 73,
+      "printed_page": "65",
+      "line_start": 9
+    },
+    "issue": "The source says g maps comparable sets onto comparable sets, although the proof only establishes preservation.",
+    "resolution": "Register g(C) comparable when C is comparable, not surjectivity. For X={x}, K=PowerSet(X), g(empty)={x} and g({x})={x}. Both members of the least tower are comparable, but empty has no preimage under g."
+  },
+  {
+    "id": "tower-symbols-and-nonempty-intersection",
+    "status": "resolved",
+    "source": {
+      "pdf_page": 72,
+      "printed_page": "64",
+      "line_start": 17
+    },
+    "issue": "Text extraction drops hats and least-tower subscripts; an unrestricted empty intersection would also be invalid.",
+    "resolution": "Image confirms hat(A) as the adjunction set and A in T0 at line 26. The family of towers is a nonempty subset of PowerSet(K), since K is a tower. Use a nonempty intersection for T0, or an intersection explicitly bounded by K for arbitrary tower collections."
   }
 ]

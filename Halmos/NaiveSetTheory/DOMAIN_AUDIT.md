@@ -1,4 +1,4 @@
-# Domain audit: sections 6-13
+# Domain audit: sections 6-16
 
 These are reviewed statement specifications and counterexamples, not completed
 Lean proofs. Authoritative source: SRC-000486; all pages below were checked
@@ -63,11 +63,20 @@ the empty-to-empty case. No arbitrary nonempty fiber is supplied by choice.
 
 ## Forward reference (printed 23, PDF 31, lines 14-17)
 
-The intrinsic characterization of order-prefix families is explicitly posed
-before order is defined. The exercise is retained, with its formal scope and
-later source dependencies still open. A family of principal inclusive initial
-segments must not be replaced by an arbitrary inclusion chain. The finite
-four-point example and ordered-pair construction have independent records.
+The source poses this before defining order and calls its formulation
+unofficial. The audited interpretation uses total orders, as in its finite
+ordered-list example, and the principal weak initial segments of section 14.
+For a family F of subsets of A, an intrinsic criterion is:
+
+- F is linearly ordered by inclusion and its union is A.
+- For every a in A there is a least member P(a) of F containing a.
+- The assignment a -> P(a) is a bijection from A onto F.
+
+Recover a<=b exactly when P(a) is included in P(b), equivalently a belongs
+to P(b). These conditions are also necessary for principal weak segments of
+a total order. Empty A corresponds to empty F. An arbitrary inclusion chain
+need not satisfy the criterion. This settles statement scope and dependencies;
+it does not constitute a Lean proof.
 
 ## Partial products (printed 36, PDF 44, line 40)
 
@@ -121,3 +130,63 @@ This agrees with the unique empty function. A nonempty domain has no function
 into empty. Strict multiplication monotonicity retains its nonzero factor
 hypothesis. The source's unenumerated power-law exercise remains an open scope
 item rather than a fabricated numbered list.
+
+## Relation equations and order bounds (printed 54-57, PDF 62-65)
+
+For an arbitrary relation R in X, antisymmetry says that R intersect its
+converse is included in the identity, equivalently that the difference from
+the identity is empty. Equality with the identity additionally asserts
+reflexivity. Total comparability says R union its converse equals X times X;
+being a total order also requires the partial-order conditions.
+
+Removing and adjoining the diagonal are not inverse operations on arbitrary
+relations. Their round trips require reflexivity or irreflexivity respectively.
+The literal source convention for a relation that partially orders X is retained
+separately from the usual strict-part definition.
+
+Lower and upper bounds always belong to the ambient poset. Infimum is a
+greatest lower bound and supremum a least upper bound; neither need belong to
+the bounded subset. The image resolves a subscript/superscript confusion in
+the infimum text and preserves the bar on weak initial segments.
+
+## Choice formulations and infinite sets (printed 59-61, PDF 67-69)
+
+The source Choice axiom specifies a nonempty family of nonempty sets. Empty
+indexed products contain exactly the empty function, independently of Choice.
+Finite choice is recorded without a dependency on Choice.
+
+The selector, relation-uniformization, and disjoint-transversal equivalences
+are obligations over the source theory excluding Choice. Reverse directions
+must derive Choice from the alternative principle, not assume it. The same
+base-theory restriction applies to the later Zorn equivalences.
+
+The selected sequence v from Omega to an infinite X is injective and hence
+bijective onto its range. It is not asserted to be onto X. Shifting along this
+sequence produces an injection h from X to itself with range exactly
+X minus {v(0)}. The proper-self-equivalence characterization of infinity uses
+Choice in the direction starting from an arbitrary infinite set.
+
+## Zorn's lemma and towers (printed 62-65, PDF 70-73)
+
+Every chain includes the empty chain in Zorn's hypothesis. An upper bound of
+the empty chain belongs to X, so the hypothesis entails that X is nonempty.
+The least-upper-bound variant also includes the empty chain; its supremum is
+a least element. Omitting it would admit the empty poset as a counterexample.
+
+The source's passage from principal segments to all chains needs explicit
+maximal-chain reasoning. In the poset with incomparable a,b below t, the chain
+{a,t} is maximal, but is not a principal weak segment: the segment at t is
+{a,b,t}. A maximal chain C nevertheless yields a maximal element: take an
+upper bound u; adjoining u preserves the chain, so u belongs to C. Any element
+strictly above u could also be adjoined, contradicting maximality.
+
+The tower proof uses a bounded, nonempty family of towers inside PowerSet(K).
+The ambient family K is itself a tower. Its least tower T0 is therefore a
+legitimate nonempty intersection. The image distinguishes the adjunction set
+hat(A) from A and confirms membership in T0 in the comparable-member argument.
+
+The extension map g preserves comparability; the word onto on printed page 65
+cannot mean surjective here. For X={x} and K=PowerSet(X), both empty and {x}
+belong to T0 and are comparable, while g sends both to {x}. Empty has no
+preimage. Only preservation is required to show the comparable members form
+a tower, which makes T0 a chain and its union a fixed point of g.

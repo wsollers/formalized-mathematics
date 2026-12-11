@@ -1,6 +1,6 @@
 # Halmos: Naive Set Theory
 
-Sections 1-13 source-audit checkpoint, 2026-12-10. **The book is not formalized.**
+Sections 1-16 source-audit checkpoint, 2026-12-10. **The book is not formalized.**
 
 | Measure | Count |
 |---|---:|
@@ -9,40 +9,41 @@ Sections 1-13 source-audit checkpoint, 2026-12-10. **The book is not formalized.
 | Named source axioms located | 8 |
 | Additional temporary set-existence assumption | 1 |
 | Named results located | 7 |
-| Active inventory entries, including remaining candidates | 708 |
-| Reviewed mathematical items | 397 |
-| Remaining entries with located status | 311 |
-| Unclassified prose candidates | 287 |
-| Excluded duplicate/explanatory candidates, with reasons | 221 |
-| Completed source page audits | 53 / 112 |
+| Active inventory entries, including remaining candidates | 758 |
+| Reviewed mathematical items | 527 |
+| Remaining entries with located status | 231 |
+| Unclassified prose candidates | 211 |
+| Excluded duplicate/explanatory candidates, with reasons | 263 |
+| Completed source page audits | 65 / 112 |
 | Implemented book declarations | 0 |
 | Verified book declarations | 0 |
 
-Sections 1-13 (printed 1-53, PDF 9-61) now have a page-by-page inventory of
+Sections 1-16 (printed 1-65, PDF 9-73) now have a page-by-page inventory of
 statements, definitions, axioms, notation and exercises. PDF 9 and 15 were
 text-reviewed; the other completed pages were checked against their images.
 
-This increment adds 166 reviewed items in sections 9-13: indexed families,
-products, inverse images, composition, successor sets, natural numbers,
-induction, recursion, arithmetic, order, equinumerosity and finite cardinality.
-Original exercise and Peano labels are retained. Formula omissions and
-extraction-order problems have explicit source notes and dispositions.
+This increment adds 130 reviewed items in sections 14-16: partial and total
+orders, principal segments, bounds and extrema, order examples, choice and its
+equivalent formulations, infinite subsets, Zorn's lemma and its tower proof.
+Original exercise labels and tower-condition labels are retained.
 
-The partial-product projection claim now includes its exact surjectivity
-condition, with an empty-factor counterexample. Intersection identities retain
-nonempty index conditions. The five Peano properties are derived statements,
-not additional source axioms; recursion records both totality and uniqueness
-obligations. Finite function-set cardinality preserves the domain/exponent
-orientation and the empty cases. See DOMAIN_AUDIT.md.
+The earlier order-prefix exercise now has an explicit total-order scope and
+an intrinsic criterion: an inclusion chain covering A, with a least containing
+member P(a) for each a, and a bijection a -> P(a) onto the family. This excludes
+arbitrary chains that are not families of principal weak initial segments.
 
-The opening power-set cardinality exercises now reference the reviewed
-finite-set, cardinality and natural-power definitions. The source's request
-to discover properties of powers is not enumerated; its exercise scope remains
-explicitly open. The order-prefix exercise and CH/GCH classification also
-remain open.
+The Zorn inventory includes the empty chain, the choice-free base for converse
+equivalence arguments, and explicit maximal-chain-to-maximal-element reasoning.
+Two source abbreviations are qualified with counterexamples: maximal chains
+need not be principal segments, and the extension map preserves comparable
+tower members without necessarily mapping onto them. See DOMAIN_AUDIT.md.
+
+Finite-cardinality forward dependencies and order-prefix scope are resolved.
+The unenumerated power-law exercise and the final-section CH/GCH classification
+remain open. No source-audit completion is claimed beyond section 16.
 
 Page audits retain extraction fingerprints, item lists, candidate exclusions,
-and narrative scope. The 221 exclusions retain provenance and links to curated
+and narrative scope. The 263 exclusions retain provenance and links to curated
 items; they do not count as verified mathematics. Completed page audits certify
 source accounting, not proof completion or complete dependency analysis.
 
@@ -68,8 +69,8 @@ also records the current manifest hash. See BUILD.md for reproduction commands.
 
 ## Next work
 
-1. Continue the page-by-page audit at section 14, order (printed 54, PDF 62).
-   Resolve the earlier order-prefix exercise using its source definitions.
+1. Continue the page-by-page audit at section 17, well ordering (printed 66,
+   PDF 74), followed by transfinite recursion.
 2. Finish the inventory through section 25, audit front matter and index, and
    resolve open source issues before implementing book proofs.
 3. Implement and verify the selected first-order calculus and soundness theorem,

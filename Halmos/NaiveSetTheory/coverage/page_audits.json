@@ -1087,5 +1087,285 @@
       "S13.prose-candidate.P061L033",
       "S13.prose-candidate.P061L047"
     ]
+  },
+  "62": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "15b468db8aa0d278d8b9324977db68c3883b198d22d7345813a082c916bf06f6",
+    "scope_note": "Antisymmetry, partial/total orders, chain terminology, both relation-equation exercise parts, and inclusion order with its empty/singleton totality criterion.",
+    "item_ids": [
+      "S14.prose-candidate.P062L012",
+      "S14.prose-candidate.P062L021",
+      "S14.prose-candidate.P062L022",
+      "S14.exercise.P062L023",
+      "S14.prose-candidate.P062L027",
+      "S14.definition.P062L014",
+      "S14.exercise.P062L023O02",
+      "S14.theorem.P062L026"
+    ],
+    "excluded_ids": [
+      "S14.prose-candidate.P062L013",
+      "S14.prose-candidate.P062L018",
+      "S14.prose-candidate.P062L024"
+    ]
+  },
+  "63": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "9cbd803ef939cd0b76015df92c4828f0a6f6e8b5a6f2aac2c4ac28c0ea12f181",
+    "scope_note": "Natural total order, partial functions and extension, ordered structures and carrier recovery, converse and strict-order terminology.",
+    "item_ids": [
+      "S14.prose-candidate.P063L021",
+      "S14.prose-candidate.P063L031",
+      "S14.prose-candidate.P063L033",
+      "S14.theorem.P063L007",
+      "S14.definition.P063L010",
+      "S14.definition.P063L012",
+      "S14.theorem.P063L016",
+      "S14.theorem.P063L016O02",
+      "S14.definition.P063L018",
+      "S14.definition.P063L027",
+      "S14.theorem.P063L035"
+    ],
+    "excluded_ids": [
+      "S14.prose-candidate.P063L011",
+      "S14.prose-candidate.P063L013",
+      "S14.prose-candidate.P063L015",
+      "S14.prose-candidate.P063L017",
+      "S14.prose-candidate.P063L019",
+      "S14.prose-candidate.P063L032",
+      "S14.prose-candidate.P063L034"
+    ]
+  },
+  "64": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "a323eb4bde0939ccd37fac513cf05f7e69c96d8690c7a232a44267c612c9a6d3",
+    "scope_note": "Strict/weak relations, precise partially-orders convention, strict and weak principal segments, between and immediate neighbors, extrema and minimality. No arbitrary-relation round-trip claim.",
+    "item_ids": [
+      "S14.prose-candidate.P064L011",
+      "S14.prose-candidate.P064L033",
+      "S14.prose-candidate.P064L034",
+      "S14.prose-candidate.P064L042",
+      "S14.prose-candidate.P064L043",
+      "S14.theorem.P064L009",
+      "S14.definition.P064L013",
+      "S14.definition.P064L015",
+      "S14.definition.P064L018",
+      "S14.definition.P064L020",
+      "S14.definition.P064L022",
+      "S14.definition.P064L028",
+      "S14.definition.P064L029",
+      "S14.definition.P064L030",
+      "S14.definition.P064L036",
+      "S14.theorem.P064L037",
+      "S14.theorem.P064L038",
+      "S14.theorem.P064L039"
+    ],
+    "excluded_ids": [
+      "S14.prose-candidate.P064L012",
+      "S14.prose-candidate.P064L014",
+      "S14.prose-candidate.P064L021",
+      "S14.prose-candidate.P064L023",
+      "S14.prose-candidate.P064L031"
+    ]
+  },
+  "65": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "9a7db6966b2dfe0bd5f260b1406b35bac87c25f4c9467507cfc27ce442f065b1",
+    "scope_note": "Minimal/maximal versus least/greatest, ambient lower/upper bounds and examples, infimum/supremum, dyadic-pair order and its required partial-order proof. Subscripts and exponents checked visually.",
+    "item_ids": [
+      "S14.prose-candidate.P065L011",
+      "S14.prose-candidate.P065L028",
+      "S14.prose-candidate.P065L037",
+      "S14.theorem.P065L007",
+      "S14.theorem.P065L008",
+      "S14.definition.P065L010",
+      "S14.definition.P065L012",
+      "S14.definition.P065L013",
+      "S14.exercise.P065L016",
+      "S14.definition.P065L016O02",
+      "S14.definition.P065L017",
+      "S14.theorem.P065L019",
+      "S14.theorem.P065L020",
+      "S14.definition.P065L021",
+      "S14.theorem.P065L025",
+      "S14.definition.P065L027",
+      "S14.exercise.P065L030",
+      "S14.theorem.P065L034",
+      "S14.notation.P065L038"
+    ],
+    "excluded_ids": [
+      "S14.prose-candidate.P065L022",
+      "S14.prose-candidate.P065L035",
+      "S14.prose-candidate.P065L041"
+    ]
+  },
+  "66": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "bedd501c84e70c6199cf13b1df426763f50a7da3994e7dfd6be929b4f2ed7fa3",
+    "scope_note": "Lexicographic and coordinatewise orders on natural pairs, with separate partial-order obligations for source examples (ii) and (iii).",
+    "item_ids": [
+      "S14.prose-candidate.P066L007",
+      "S14.prose-candidate.P066L011",
+      "S14.theorem.P066L010",
+      "S14.theorem.P066L011O02"
+    ],
+    "excluded_ids": [
+      "S14.prose-candidate.P066L009"
+    ]
+  },
+  "67": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "ae8a71856f963475db48e270458f6b7c523d049bf0914072e304bea0a1876d65",
+    "scope_note": "Finite products including the empty product, source axiom Choice with nonempty indices, and indexed selector interpretation.",
+    "item_ids": [
+      "S15.prose-candidate.P067L007",
+      "S15.axiom.P067L020",
+      "S15.prose-candidate.P067L022",
+      "S15.theorem.P067L015",
+      "S15.theorem.P067L017"
+    ],
+    "excluded_ids": [
+      "S15.prose-candidate.P067L011",
+      "S15.prose-candidate.P067L016"
+    ]
+  },
+  "68": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "8bdd06ad9e0a74e7e0c3918d21b71540f7813dd8c8951e5e2ab04aa6635454bc",
+    "scope_note": "Collection and power-set selectors, choice-function definition, finite choice without Choice, four equivalences over the choice-free base, and the infinite-subset theorem.",
+    "item_ids": [
+      "S15.prose-candidate.P068L010",
+      "S15.prose-candidate.P068L013",
+      "S15.prose-candidate.P068L018",
+      "S15.prose-candidate.P068L033",
+      "S15.theorem.P068L019",
+      "S15.theorem.P068L025",
+      "S15.theorem.P068L025O02",
+      "S15.exercise.P068L031",
+      "S15.theorem.P068L037"
+    ],
+    "excluded_ids": [
+      "S15.prose-candidate.P068L008",
+      "S15.prose-candidate.P068L038"
+    ]
+  },
+  "69": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "34b637b264a782183c86459c4577b01b244d27a1f3c0f604fa7a74f2aa1d167d",
+    "scope_note": "Finite-subset recursion, four elementary observations giving injectivity, and the shift proof of infinite iff proper-self-equivalence under choice. Correspondence means bijective onto range, not onto the stated ambient set.",
+    "item_ids": [
+      "S15.prose-candidate.P069L016",
+      "S15.prose-candidate.P069L018",
+      "S15.prose-candidate.P069L031",
+      "S15.prose-candidate.P069L039",
+      "S15.definition.P069L015",
+      "S15.theorem.P069L019",
+      "S15.definition.P069L020",
+      "S15.theorem.P069L023",
+      "S15.theorem.P069L023O02",
+      "S15.theorem.P069L024",
+      "S15.theorem.P069L025",
+      "S15.definition.P069L035",
+      "S15.theorem.P069L037"
+    ],
+    "excluded_ids": [
+      "S15.prose-candidate.P069L017",
+      "S15.prose-candidate.P069L022",
+      "S15.prose-candidate.P069L026",
+      "S15.prose-candidate.P069L034"
+    ]
+  },
+  "70": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "6e8f3fbe9a27f5fe4532217f523340930a153b49ba6d127bb6550df8c85d01f5",
+    "scope_note": "Zorn statement, chains as totally ordered subsets including empty, ambient upper-bound condition and implicit nonempty consequence. Informal iteration is motivation, not a proof.",
+    "item_ids": [
+      "S16.theorem.P070L009",
+      "S16.definition.P070L012",
+      "S16.theorem.P070L018"
+    ],
+    "excluded_ids": [
+      "S16.prose-candidate.P070L008",
+      "S16.prose-candidate.P070L019"
+    ]
+  },
+  "71": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "09351ca67865fb24a26e272462591fc17695274d023f76c98c91b1b66f430e07",
+    "scope_note": "Principal-segment embedding, all-chains collection, chain-union/subset closure, repaired maximal-chain reduction, adjunction set and choice extension with fixed-point characterization.",
+    "item_ids": [
+      "S16.prose-candidate.P071L016",
+      "S16.prose-candidate.P071L031",
+      "S16.prose-candidate.P071L036",
+      "S16.prose-candidate.P071L037",
+      "S16.definition.P071L013",
+      "S16.theorem.P071L015",
+      "S16.theorem.P071L014",
+      "S16.theorem.P071L017",
+      "S16.definition.P071L018",
+      "S16.theorem.P071L019",
+      "S16.theorem.P071L019O02",
+      "S16.theorem.P071L021",
+      "S16.theorem.P071L026",
+      "S16.theorem.P071L022",
+      "S16.definition.P071L029",
+      "S16.definition.P071L034",
+      "S16.theorem.P071L039",
+      "S16.theorem.P071L031O02"
+    ],
+    "excluded_ids": [
+      "S16.prose-candidate.P071L028",
+      "S16.prose-candidate.P071L038"
+    ]
+  },
+  "72": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "13c085af5f08c56885a49e5a371b7c77447c2df7ba78a16e9324c9ce5d0b8029",
+    "scope_note": "All three tower clauses, nonempty intersection and least tower, comparable members, the one-point-extension argument and auxiliary tower. Hats and T0 subscripts verified visually.",
+    "item_ids": [
+      "S16.prose-candidate.P072L017",
+      "S16.theorem.P072L009",
+      "S16.definition.P072L012",
+      "S16.theorem.P072L017O02",
+      "S16.definition.P072L018",
+      "S16.theorem.P072L018O02",
+      "S16.definition.P072L020",
+      "S16.theorem.P072L023",
+      "S16.theorem.P072L026",
+      "S16.definition.P072L031",
+      "S16.theorem.P072L033",
+      "S16.theorem.P072L041",
+      "S16.theorem.P072L043"
+    ],
+    "excluded_ids": [
+      "S16.prose-candidate.P072L011",
+      "S16.prose-candidate.P072L019",
+      "S16.prose-candidate.P072L021",
+      "S16.prose-candidate.P072L022",
+      "S16.prose-candidate.P072L034",
+      "S16.prose-candidate.P072L040",
+      "S16.prose-candidate.P072L044"
+    ]
+  },
+  "73": {
+    "method": "image-reviewed",
+    "librarian_text_sha256": "8d51da3f9c0707031066d4e89f485c7e6f3d88dcb1784e2a4422f9b2a8e29c7f",
+    "scope_note": "Comparable-member closure, least tower chain and union fixed point, plus all four choice-equivalence exercises. Original (i)-(iii) labels retained; the source onto wording is corrected to preservation.",
+    "item_ids": [
+      "S16.prose-candidate.P073L011",
+      "S16.prose-candidate.P073L012",
+      "S16.exercise.P073L017",
+      "S16.theorem.P073L010",
+      "S16.theorem.P073L013",
+      "S16.definition.P073L024",
+      "S16.exercise.P073L023",
+      "S16.exercise.P073L025",
+      "S16.exercise.P073L026"
+    ],
+    "excluded_ids": [
+      "S16.prose-candidate.P073L014",
+      "S16.prose-candidate.P073L015",
+      "S16.prose-candidate.P073L021",
+      "S16.prose-candidate.P073L022"
+    ]
   }
 }

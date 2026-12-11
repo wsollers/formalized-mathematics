@@ -1466,10 +1466,14 @@
   "S06.exercise.P031L014": {
     "kind": "exercise",
     "readable_alias": "Halmos.NaiveSetTheory.Section06.CharacterizeOrderPrefixFamilies",
-    "summary": "Characterize intrinsically the families of subsets of A that arise as principal inclusive initial segments of an order. The source explicitly defers a formal definition of order; later order dependencies remain open.",
+    "summary": "Characterize the families F of principal weak initial segments of a total order on A, the reading suggested by the source finite ordered list. Intrinsic criterion: F is an inclusion chain covering A; every a in A has a least member P(a) of F containing it; and a mapping to P(a) is a bijection from A onto F. Recover a<=b iff P(a) is included in P(b), equivalently a belongs to P(b). Covers empty A with empty F. This explicit formal scope resolves the source unofficial wording; arbitrary chains do not suffice.",
     "dependencies": [
       "S01.prose-candidate.P011L014",
-      "S05.prose-candidate.P027L042"
+      "S05.prose-candidate.P027L042",
+      "S14.prose-candidate.P062L021",
+      "S14.definition.P064L022",
+      "S08.definition.P040L032",
+      "S08.prose-candidate.P039L012"
     ],
     "status": "inventoried",
     "source_review": "image-reviewed"
@@ -4610,5 +4614,1578 @@
     ],
     "status": "inventoried",
     "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P062L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.AntisymmetricRelation",
+    "summary": "A relation R in X is antisymmetric iff xRy and yRx imply x=y for x,y in X.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P062L014": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.PartialOrder",
+    "summary": "A partial order in X is a reflexive, antisymmetric, transitive relation in X. The source uses non-strict order as primary.",
+    "dependencies": [
+      "S07.definition.P035L049",
+      "S14.prose-candidate.P062L012",
+      "S07.definition.P035L050O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P062L021": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.TotalOrder",
+    "summary": "A total (simple or linear) order is a partial order R in X with xRy or yRx for every x,y in X.",
+    "dependencies": [
+      "S14.definition.P062L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P062L022": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.ChainTerminology",
+    "summary": "A totally ordered set is also called a chain; later a chain inside a poset uses the restricted order.",
+    "dependencies": [
+      "S14.prose-candidate.P062L021"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.exercise.P062L023": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.AntisymmetryConverseEquation",
+    "summary": "For R included in X times X, antisymmetry is equivalent to (R intersect converse(R)) minus identity(X) being empty. Equality of that intersection with identity requires reflexivity additionally.",
+    "dependencies": [
+      "S14.prose-candidate.P062L012",
+      "S10.definition.P048L033",
+      "S10.prose-candidate.P049L022",
+      "S04.definition.P022L024",
+      "S05.definition.P025L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.exercise.P062L023O02": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.TotalityConverseEquation",
+    "summary": "For R included in X times X, comparability of every pair (including equal pairs) is equivalent to R union converse(R)=X times X. Being a total order additionally requires partial-order axioms.",
+    "dependencies": [
+      "S10.definition.P048L033",
+      "S04.definition.P021L039",
+      "S06.prose-candidate.P032L012",
+      "S14.prose-candidate.P062L021"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P062L026": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.InclusionOrdersPowerSet",
+    "summary": "Inclusion restricted to PowerSet(X) is a partial order.",
+    "dependencies": [
+      "S14.definition.P062L014",
+      "S05.prose-candidate.P027L042",
+      "S01.prose-candidate.P011L022",
+      "S01.theorem.P011L028",
+      "S01.theorem.P011L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P062L027": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.PowerSetInclusionTotalIff",
+    "summary": "Inclusion on PowerSet(X) is total iff X is empty or a singleton.",
+    "dependencies": [
+      "S14.theorem.P062L026",
+      "S14.prose-candidate.P062L021",
+      "S03.definition.P018L013",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P063L007": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.NaturalOrderIsTotal",
+    "summary": "Natural less-or-equal is a total order on Omega.",
+    "dependencies": [
+      "S14.prose-candidate.P062L021",
+      "S13.theorem.P060L014",
+      "S13.theorem.P060L016",
+      "S13.theorem.P060L015O04",
+      "S13.theorem.P059L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P063L010": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.PartialFunctions",
+    "summary": "For sets X,Y, form the set of functions with domain included in X and range included in Y, as a subset of PowerSet(X times Y).",
+    "dependencies": [
+      "S08.notation.P038L024",
+      "S05.prose-candidate.P027L042",
+      "S06.prose-candidate.P032L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P063L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.FunctionExtensionOrder",
+    "summary": "For partial functions f,g, f precedes g iff dom(f) is included in dom(g) and g agrees with f there; g extends f.",
+    "dependencies": [
+      "S14.definition.P063L010",
+      "S08.definition.P039L039",
+      "S08.notation.P038L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P063L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.FunctionExtensionIffInclusion",
+    "summary": "For partial functions f,g, g extends f iff f is included in g as a graph.",
+    "dependencies": [
+      "S14.definition.P063L012",
+      "S01.prose-candidate.P011L014",
+      "S08.notation.P038L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P063L016O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.FunctionExtensionIsPartialOrder",
+    "summary": "Extension is a partial order on partial functions from X to Y, inherited from inclusion of their graphs.",
+    "dependencies": [
+      "S14.theorem.P063L016",
+      "S14.theorem.P062L026",
+      "S14.definition.P062L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P063L018": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.PartiallyOrderedSet",
+    "summary": "A partially ordered set is the ordered pair (X,R), where R is a partial order in X; suppressing R in prose does not discard it.",
+    "dependencies": [
+      "S06.definition.P031L022",
+      "S14.definition.P062L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P063L021": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.PartialOrderRecoversCarrier",
+    "summary": "For a partial order R in X, its relation domain is X; reflexivity recovers even the empty carrier.",
+    "dependencies": [
+      "S14.definition.P062L014",
+      "S07.definition.P035L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P063L027": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.TotallyOrderedSet",
+    "summary": "A totally ordered set is a partially ordered set whose order is total.",
+    "dependencies": [
+      "S14.definition.P063L018",
+      "S14.prose-candidate.P062L021"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P063L031": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.ReverseOrderNotation",
+    "summary": "Write y>=x for x<=y; this relation is the converse order.",
+    "dependencies": [
+      "S10.definition.P048L033",
+      "S14.definition.P062L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P063L033": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictOrderPart",
+    "summary": "In a poset, x<y means x<=y and x differs from y; x is a predecessor and y a successor in the order sense.",
+    "dependencies": [
+      "S14.definition.P062L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P063L035": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictOrderAsymmetric",
+    "summary": "The strict part of a partial order never has both x<y and y<x, including x=y.",
+    "dependencies": [
+      "S14.prose-candidate.P063L033",
+      "S14.prose-candidate.P062L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P064L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictOrderTransitive",
+    "summary": "The strict part of a partial order is transitive.",
+    "dependencies": [
+      "S14.prose-candidate.P063L033",
+      "S14.definition.P062L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P064L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.AsymmetricTransitiveGivesPartialOrder",
+    "summary": "If S is asymmetric and transitive on X, define xRy iff xSy or x=y; then R is a partial order.",
+    "dependencies": [
+      "S14.definition.P062L014",
+      "S07.definition.P035L050O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P064L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictRelation",
+    "summary": "For arbitrary R in X, its strict relation is R minus identity(X).",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S05.definition.P025L004",
+      "S10.prose-candidate.P049L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P064L015": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.WeakRelation",
+    "summary": "For arbitrary S in X, its weak relation is S union identity(X). No claim that the two transformations are inverse on arbitrary relations.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S04.definition.P021L039",
+      "S10.prose-candidate.P049L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P064L018": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.PartiallyOrders",
+    "summary": "The source says R partially orders X if R itself is a partial order or its corresponding weak relation is a partial order; preserve this convention literally.",
+    "dependencies": [
+      "S14.definition.P062L014",
+      "S14.definition.P064L015"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P064L020": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictInitialSegment",
+    "summary": "For a in poset X, s(a) is the subset of X consisting of x<a.",
+    "dependencies": [
+      "S14.prose-candidate.P063L033",
+      "S02.axiom.P014L013",
+      "S14.definition.P063L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P064L022": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.WeakInitialSegment",
+    "summary": "For a in poset X, barred s(a) is the subset of X consisting of x<=a. The bar is significant and was lost in extraction.",
+    "dependencies": [
+      "S14.definition.P062L014",
+      "S02.axiom.P014L013",
+      "S14.definition.P063L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P064L028": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.Between",
+    "summary": "In a poset, y is between x and z iff x<=y and y<=z.",
+    "dependencies": [
+      "S14.definition.P063L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P064L029": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.StrictlyBetween",
+    "summary": "In a poset, y is strictly between x and z iff x<y and y<z.",
+    "dependencies": [
+      "S14.prose-candidate.P063L033"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P064L030": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.ImmediatePredecessor",
+    "summary": "x is an immediate predecessor of y (and y an immediate successor of x) iff x<y and there is no element strictly between them.",
+    "dependencies": [
+      "S14.prose-candidate.P063L033",
+      "S14.definition.P064L029"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P064L033": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.LeastElement",
+    "summary": "a is a least element of poset X iff a belongs to X and a<=x for every x in X; smallest and first are synonyms.",
+    "dependencies": [
+      "S14.definition.P063L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P064L034": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.LeastElementUnique",
+    "summary": "A poset has at most one least element.",
+    "dependencies": [
+      "S14.prose-candidate.P064L033",
+      "S14.prose-candidate.P062L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P064L036": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.GreatestElement",
+    "summary": "a is a greatest element of poset X iff a belongs to X and x<=a for every x in X; largest and last are synonyms.",
+    "dependencies": [
+      "S14.definition.P063L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P064L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.GreatestElementUnique",
+    "summary": "A poset has at most one greatest element.",
+    "dependencies": [
+      "S14.definition.P064L036",
+      "S14.prose-candidate.P062L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P064L038": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.NaturalsLeastZeroNoGreatest",
+    "summary": "Under its usual order Omega has least element zero and no greatest element.",
+    "dependencies": [
+      "S14.theorem.P063L007",
+      "S14.prose-candidate.P064L033",
+      "S14.definition.P064L036",
+      "S11.theorem.P053L014",
+      "S12.theorem.P054L018",
+      "S13.prose-candidate.P060L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P064L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.ReverseNaturalsGreatestZeroNoLeast",
+    "summary": "Under the converse of its usual order Omega has greatest element zero and no least element.",
+    "dependencies": [
+      "S14.theorem.P064L038",
+      "S14.prose-candidate.P063L031"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P064L042": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.MinimalElement",
+    "summary": "a in poset X is minimal iff there is no x in X with x<a.",
+    "dependencies": [
+      "S14.prose-candidate.P063L033",
+      "S14.definition.P063L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P064L043": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.MinimalIffWeakPredecessorsEqual",
+    "summary": "For a in X, minimality is equivalent to every x<=a being equal to a.",
+    "dependencies": [
+      "S14.prose-candidate.P064L042",
+      "S14.prose-candidate.P063L033"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P065L007": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.SingletonMinimalNonemptySubsets",
+    "summary": "For nonempty X, every singleton subset of X is minimal in the inclusion-ordered nonempty subsets of X.",
+    "dependencies": [
+      "S14.prose-candidate.P064L042",
+      "S14.theorem.P062L026",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P065L008": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.NonemptySubsetsLeastIffSingleton",
+    "summary": "For nonempty X, its nonempty subsets under inclusion have a least member iff X is a singleton.",
+    "dependencies": [
+      "S14.prose-candidate.P064L033",
+      "S03.definition.P018L013",
+      "S14.theorem.P062L026"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P065L010": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.MaximalElement",
+    "summary": "a in poset X is maximal iff there is no x in X with a<x.",
+    "dependencies": [
+      "S14.prose-candidate.P063L033",
+      "S14.definition.P063L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P065L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.MaximalIffWeakSuccessorsEqual",
+    "summary": "For a in X, maximality is equivalent to every x with a<=x being equal to a.",
+    "dependencies": [
+      "S14.definition.P065L010",
+      "S14.prose-candidate.P063L033"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P065L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.LowerBound",
+    "summary": "For E included in poset X, a lower bound is a in X satisfying a<=x for every x in E; membership in E is not required.",
+    "dependencies": [
+      "S14.definition.P063L018",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P065L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.UpperBound",
+    "summary": "For E included in poset X, an upper bound is a in X satisfying x<=a for every x in E.",
+    "dependencies": [
+      "S14.definition.P063L018",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.exercise.P065L016": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.OrderBoundExamplesQuery",
+    "summary": "Supply examples of subsets having no lower or upper bounds, many bounds, and bounds all outside the subset. Record the specific source-requested cases, not an invented universal existence claim.",
+    "dependencies": [
+      "S14.definition.P065L012",
+      "S14.definition.P065L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P065L016O02": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.LowerBounds",
+    "summary": "E subscript star is the set of all lower bounds of E in its ambient poset X.",
+    "dependencies": [
+      "S14.definition.P065L012",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P065L017": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.UpperBounds",
+    "summary": "E superscript star is the set of all upper bounds of E in its ambient poset X.",
+    "dependencies": [
+      "S14.definition.P065L013",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P065L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.LowerBoundsMeetingSubset",
+    "summary": "If the lower-bound set of E meets E, that intersection is the singleton containing the unique least element of E with restricted order.",
+    "dependencies": [
+      "S14.definition.P065L016O02",
+      "S14.prose-candidate.P064L033",
+      "S14.prose-candidate.P064L034",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P065L020": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.UpperBoundsMeetingSubset",
+    "summary": "If the upper-bound set of E meets E, that intersection is the singleton containing the unique greatest element of E with restricted order.",
+    "dependencies": [
+      "S14.definition.P065L017",
+      "S14.definition.P064L036",
+      "S14.theorem.P064L037",
+      "S04.definition.P022L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P065L021": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.Infimum",
+    "summary": "An infimum of E in poset X is a greatest element of its lower-bound set; it need not belong to E. The image has subscript star here, not the extracted superscript.",
+    "dependencies": [
+      "S14.definition.P065L016O02",
+      "S14.definition.P064L036"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.theorem.P065L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.InfimumUnique",
+    "summary": "An infimum, when it exists, is unique in the ambient poset.",
+    "dependencies": [
+      "S14.definition.P065L021",
+      "S14.theorem.P064L037"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.definition.P065L027": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.Supremum",
+    "summary": "A supremum of E in poset X is a least element of its upper-bound set; it need not belong to E.",
+    "dependencies": [
+      "S14.definition.P065L017",
+      "S14.prose-candidate.P064L033"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P065L028": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.SupremumUnique",
+    "summary": "A supremum, when it exists, is unique in the ambient poset.",
+    "dependencies": [
+      "S14.definition.P065L027",
+      "S14.prose-candidate.P064L034"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.exercise.P065L030": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.PosetExamplesQuery",
+    "summary": "Source advises constructing examples of the various bound and extremum behaviors just described. This general practice prompt is tracked with the concrete bound cases, without claiming an exhaustive enumerated task.",
+    "dependencies": [
+      "S14.exercise.P065L016",
+      "S14.prose-candidate.P064L042",
+      "S14.definition.P065L010",
+      "S14.definition.P065L021",
+      "S14.definition.P065L027"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P065L037": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.DyadicPairOrder",
+    "summary": "On Omega times Omega define (a,b) R (x,y) iff (2*a+1)*2^y <= (2*x+1)*2^b; source example (i).",
+    "dependencies": [
+      "S13.prose-candidate.P058L048",
+      "S13.prose-candidate.P058L008",
+      "S13.prose-candidate.P059L013",
+      "S13.prose-candidate.P060L013",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "i"
+  },
+  "S14.theorem.P065L034": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.DyadicPairOrderIsPartial",
+    "summary": "The dyadic-pair relation is a partial order; antisymmetry requires uniqueness of odd numerator and power-of-two denominator, not just a preorder comparison.",
+    "dependencies": [
+      "S14.prose-candidate.P065L037",
+      "S14.definition.P062L014",
+      "S12.theorem.P054L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.notation.P065L038": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.DyadicFractionInterpretation",
+    "summary": "The arithmetic inequality is the usual comparison of positive dyadic fractions (2*a+1)/2^b and (2*x+1)/2^y. This is explanatory notation, not a construction of rational numbers.",
+    "dependencies": [
+      "S14.prose-candidate.P065L037"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P066L007": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.LexicographicNaturalPairOrder",
+    "summary": "On Omega times Omega, (a,b) S (x,y) iff a<x or a=x and b<=y; source example (ii).",
+    "dependencies": [
+      "S13.definition.P060L012",
+      "S13.prose-candidate.P060L013",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "ii"
+  },
+  "S14.theorem.P066L010": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.LexicographicNaturalPairOrderIsPartial",
+    "summary": "The lexicographic natural-pair relation is a partial order, as asserted by the introduction to the three examples.",
+    "dependencies": [
+      "S14.prose-candidate.P066L007",
+      "S14.definition.P062L014",
+      "S14.theorem.P063L007"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P066L011": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.CoordinatewiseNaturalPairOrder",
+    "summary": "On Omega times Omega, (a,b) T (x,y) iff a<=x and b<=y; source example (iii).",
+    "dependencies": [
+      "S13.prose-candidate.P060L013",
+      "S06.prose-candidate.P032L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "iii"
+  },
+  "S14.theorem.P066L011O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section14.CoordinatewiseNaturalPairOrderIsPartial",
+    "summary": "The coordinatewise natural-pair relation is a partial order.",
+    "dependencies": [
+      "S14.prose-candidate.P066L011",
+      "S14.definition.P062L014",
+      "S14.theorem.P063L007"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P067L007": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.NonemptyIffHasMember",
+    "summary": "A set is nonempty iff it has an element; classical logic supplies the empty-or-nonempty dichotomy.",
+    "dependencies": [
+      "S03.prose-candidate.P016L018",
+      "S01.axiom.P010L035"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P067L015": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.FiniteProductEmptyIffFactorEmpty",
+    "summary": "For a sequence of sets indexed by natural n, its product is empty iff some factor is empty. Includes n=0; the empty product is the singleton empty function.",
+    "dependencies": [
+      "S09.definition.P044L019",
+      "S11.definition.P053L015",
+      "S12.theorem.P054L024",
+      "S06.theorem.P033L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P067L017": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.EmptyIndexedProduct",
+    "summary": "The product of an empty family consists of the empty function, so is nonempty without choice.",
+    "dependencies": [
+      "S09.definition.P044L019",
+      "S08.exercise.P041L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.axiom.P067L020": {
+    "kind": "axiom",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.Choice",
+    "summary": "The product of a nonempty family of nonempty sets is nonempty. Encode this source axiom with its explicit nonempty index condition.",
+    "dependencies": [
+      "S09.definition.P044L019",
+      "S09.definition.P043L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P067L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceAsIndexedSelection",
+    "summary": "For a nonempty indexed family of nonempty sets there exists a function selecting a member from every factor.",
+    "dependencies": [
+      "S15.axiom.P067L020",
+      "S09.definition.P044L019",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P068L010": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceForCollection",
+    "summary": "For a collection C of nonempty sets there is a function f with domain C and f(A) in A for every A in C. Nonempty C uses choice; empty C uses the empty function.",
+    "dependencies": [
+      "S15.prose-candidate.P067L022",
+      "S08.prose-candidate.P039L034",
+      "S08.exercise.P041L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P068L018": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceFunction",
+    "summary": "A choice function for X has domain PowerSet(X) minus {empty} and assigns to each A in its domain a member of A; its range is included in X.",
+    "dependencies": [
+      "S08.definition.P038L004",
+      "S05.prose-candidate.P027L042",
+      "S05.definition.P025L004",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P068L013": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceFunctionExists",
+    "summary": "Every set X has a choice function; the source discusses nonempty X, and empty X is handled by the empty function.",
+    "dependencies": [
+      "S15.prose-candidate.P068L010",
+      "S15.prose-candidate.P068L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P068L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.FiniteCollectionChoiceWithoutChoiceAxiom",
+    "summary": "A finite collection of nonempty sets admits a simultaneous selection by finite enumeration and induction, independently of the choice axiom.",
+    "dependencies": [
+      "S15.theorem.P067L015",
+      "S13.prose-candidate.P061L010",
+      "S13.prose-candidate.P060L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P068L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceIffCollectionSelection",
+    "summary": "Over the other source axioms, the nonempty-product choice sentence is equivalent to selection from every collection of nonempty sets. Prove both implications without assuming choice globally in the reverse direction; use range of the indexed family.",
+    "dependencies": [
+      "S09.definition.P044L019",
+      "S09.definition.P042L005",
+      "S08.definition.P039L013",
+      "S10.definition.P048L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P068L025O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceIffChoiceFunctions",
+    "summary": "Over the choice-free source base, choice is equivalent to existence of a choice function for every nonempty set X. For the reverse implication choose from the union of the family and restrict to its nonempty factors.",
+    "dependencies": [
+      "S15.prose-candidate.P068L018",
+      "S04.prose-candidate.P020L024",
+      "S09.definition.P044L019",
+      "S10.definition.P048L008"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.exercise.P068L031": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceIffRelationUniformization",
+    "summary": "Over the choice-free source base, choice is equivalent to every relation including a function with exactly the same domain. Use nonempty fibers in one direction and the membership relation on a collection of nonempty sets in the other.",
+    "dependencies": [
+      "S07.prose-candidate.P034L027",
+      "S07.definition.P035L026",
+      "S08.notation.P038L024",
+      "S09.definition.P044L019"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P068L033": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceIffDisjointTransversal",
+    "summary": "Over the choice-free source base, choice is equivalent to every collection C of pairwise disjoint nonempty sets admitting a set A with A intersect C a singleton for each C in the collection. Empty collections are allowed; tagged fibers reduce general choice to this form.",
+    "dependencies": [
+      "S04.definition.P023L011",
+      "S03.definition.P018L013",
+      "S04.definition.P022L024",
+      "S06.prose-candidate.P032L012",
+      "S09.definition.P044L019"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P068L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.InfiniteHasOmegaSubset",
+    "summary": "Assuming choice, every infinite set X has a subset equinumerous with Omega; the exhibited map Omega to X is injective, not necessarily onto X.",
+    "dependencies": [
+      "S15.prose-candidate.P068L013",
+      "S12.theorem.P056L024",
+      "S13.definition.P061L010O02",
+      "S13.theorem.P061L035",
+      "S13.prose-candidate.P060L025",
+      "S13.theorem.P059L039",
+      "S15.theorem.P069L025"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.definition.P069L015": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.FiniteSubsets",
+    "summary": "For fixed X, its finite subsets form a subset of PowerSet(X).",
+    "dependencies": [
+      "S13.prose-candidate.P061L010",
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P069L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.InfiniteMinusFiniteNonempty",
+    "summary": "For infinite X and finite A included in X, X minus A is nonempty.",
+    "dependencies": [
+      "S13.definition.P061L010O02",
+      "S13.prose-candidate.P061L010",
+      "S05.definition.P025L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P069L018": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ChoiceAdjoinMap",
+    "summary": "Given infinite X and a choice function f for X, g(A)=A union {f(X minus A)} defines an endomap of the finite subsets of X.",
+    "dependencies": [
+      "S15.definition.P069L015",
+      "S15.prose-candidate.P068L018",
+      "S15.prose-candidate.P069L016",
+      "S13.theorem.P061L035",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P069L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.RecursiveFiniteChoiceSequence",
+    "summary": "Given infinite X and a choice function f, recursion supplies U:Omega to finite subsets of X with U(0)=empty and U(n+)=U(n) union {f(X minus U(n))}.",
+    "dependencies": [
+      "S15.prose-candidate.P069L018",
+      "S12.theorem.P056L024",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.definition.P069L020": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.RecursiveSelectedSequence",
+    "summary": "In the recursive finite-subset construction set v(n)=f(X minus U(n)), a function from Omega to X.",
+    "dependencies": [
+      "S15.theorem.P069L019",
+      "S15.prose-candidate.P068L018",
+      "S15.prose-candidate.P069L016"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P069L023": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.SelectedValueOutsideCurrentSet",
+    "summary": "For every natural n, v(n) is not in U(n).",
+    "dependencies": [
+      "S15.definition.P069L020",
+      "S15.prose-candidate.P068L018",
+      "S05.definition.P025L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P069L023O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.SelectedValueInNextSet",
+    "summary": "For every natural n, v(n) belongs to U(n+).",
+    "dependencies": [
+      "S15.definition.P069L020",
+      "S15.theorem.P069L019"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P069L024": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.RecursiveFiniteSetsMonotone",
+    "summary": "For natural n<=m, U(n) is included in U(m).",
+    "dependencies": [
+      "S15.theorem.P069L019",
+      "S12.theorem.P054L024",
+      "S13.prose-candidate.P060L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P069L025": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.RecursiveSelectedSequenceInjective",
+    "summary": "For n<m, v(n) differs from v(m), since the former belongs to U(m) and the latter does not. Natural trichotomy gives injectivity on Omega.",
+    "dependencies": [
+      "S15.theorem.P069L023",
+      "S15.theorem.P069L023O02",
+      "S15.theorem.P069L024",
+      "S13.theorem.P059L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P069L031": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.InfiniteIffEquinumerousProperSubset",
+    "summary": "Assuming choice, a set is infinite iff it is equinumerous with a proper subset of itself. The finite-to-no-proper-bijection implication does not use choice.",
+    "dependencies": [
+      "S15.theorem.P068L037",
+      "S13.theorem.P061L019",
+      "S13.definition.P061L010O02",
+      "S13.prose-candidate.P060L025",
+      "S15.theorem.P069L037"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.definition.P069L035": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ShiftAlongOmegaEmbedding",
+    "summary": "Given an injection v:Omega to X, define h(v(n))=v(n+) and h(x)=x outside the range of v; injectivity of v makes the rule well-defined.",
+    "dependencies": [
+      "S08.definition.P040L032",
+      "S08.notation.P038L024",
+      "S08.notation.P038L010",
+      "S11.prose-candidate.P051L042"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.theorem.P069L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.ShiftEmbeddingIsProperSelfInjection",
+    "summary": "The shift map along an Omega embedding is injective with range exactly X minus {v(0)}, a proper subset of X. It is a bijection onto that range, not onto X.",
+    "dependencies": [
+      "S15.definition.P069L035",
+      "S12.theorem.P054L037",
+      "S12.theorem.P054L032",
+      "S12.prose-candidate.P057L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P069L039": {
+    "kind": "notation",
+    "readable_alias": "Halmos.NaiveSetTheory.Section15.DedekindInfinityConvention",
+    "summary": "The proper-self-bijection condition is attributed to Dedekind as a definition of infinity; its equivalence with the adopted not-finite definition here uses choice.",
+    "dependencies": [
+      "S15.prose-candidate.P069L031"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.definition.P070L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainInPoset",
+    "summary": "A chain in a poset X is a subset of X totally ordered by the restricted ambient relation; the empty subset is a chain.",
+    "dependencies": [
+      "S14.definition.P063L018",
+      "S14.prose-candidate.P062L021",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P070L018": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainUpperBoundHypothesisNonempty",
+    "summary": "If every chain in X has an upper bound in X, then X is nonempty: apply the hypothesis to the empty chain.",
+    "dependencies": [
+      "S16.definition.P070L012",
+      "S14.definition.P065L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.definition.P071L013": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.PrincipalSegmentMap",
+    "summary": "For poset X, send x to its weak initial segment, with codomain PowerSet(X); denote the range by S.",
+    "dependencies": [
+      "S14.definition.P064L022",
+      "S08.definition.P038L004",
+      "S05.prose-candidate.P027L042",
+      "S08.definition.P039L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P071L015": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.PrincipalSegmentsReflectOrder",
+    "summary": "For x,y in a poset X, the weak segment at x is included in the weak segment at y iff x<=y.",
+    "dependencies": [
+      "S16.definition.P071L013",
+      "S14.definition.P062L014",
+      "S14.definition.P064L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P071L014": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.PrincipalSegmentMapInjective",
+    "summary": "The weak-initial-segment map of any poset is injective.",
+    "dependencies": [
+      "S16.theorem.P071L015",
+      "S14.prose-candidate.P062L012",
+      "S08.definition.P040L032"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P071L016": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.PrincipalSegmentsTransferMaximality",
+    "summary": "x is maximal in X iff its weak initial segment is maximal in the range S ordered by inclusion.",
+    "dependencies": [
+      "S16.theorem.P071L014",
+      "S16.theorem.P071L015",
+      "S14.definition.P065L010"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P071L017": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.PrincipalSegmentsTransferChainBounds",
+    "summary": "Every chain in X has an upper bound in X iff every inclusion chain in the range S has an upper bound in S.",
+    "dependencies": [
+      "S16.theorem.P071L014",
+      "S16.theorem.P071L015",
+      "S16.definition.P070L012",
+      "S14.definition.P065L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.definition.P071L018": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainsOfPoset",
+    "summary": "The chains in a poset X form a subset K of PowerSet(X), ordered by inclusion.",
+    "dependencies": [
+      "S16.definition.P070L012",
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P071L019": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainsCollectionNonempty",
+    "summary": "The chain collection K is nonempty because it contains the empty chain.",
+    "dependencies": [
+      "S16.definition.P071L018",
+      "S16.definition.P070L012",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P071L019O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainBoundedByPrincipalSegment",
+    "summary": "Under the chain-upper-bound hypothesis, every chain C in X is included in a weak initial segment of some x in X.",
+    "dependencies": [
+      "S16.definition.P071L018",
+      "S14.definition.P065L013",
+      "S14.definition.P064L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P071L021": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.UnionOfInclusionChainOfChains",
+    "summary": "The union of an inclusion chain of chains in X is itself a chain in X, including an empty family.",
+    "dependencies": [
+      "S16.definition.P071L018",
+      "S16.definition.P070L012",
+      "S04.prose-candidate.P020L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P071L026": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.SubsetOfChainIsChain",
+    "summary": "Every subset of a chain in X is a chain in X.",
+    "dependencies": [
+      "S16.definition.P070L012",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P071L022": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.MaximalChainYieldsMaximalElement",
+    "summary": "If every chain in X has an upper bound and C is an inclusion-maximal chain, any upper bound u of C lies in C and is maximal in X: adjoining u or an element above it preserves the chain. This supplies the precise reduction omitted by the source's no-new-maximal-elements wording.",
+    "dependencies": [
+      "S16.theorem.P071L019O02",
+      "S16.definition.P070L012",
+      "S14.definition.P065L010",
+      "S14.definition.P065L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.definition.P071L029": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.DownwardChainUnionClosedFamily",
+    "summary": "K is a nonempty family of subsets of nonempty X, closed under taking subsets and under unions of inclusion chains, including the empty chain.",
+    "dependencies": [
+      "S05.prose-candidate.P027L042",
+      "S01.prose-candidate.P011L014",
+      "S16.definition.P070L012",
+      "S04.prose-candidate.P020L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P071L031": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ClosedFamilyContainsEmpty",
+    "summary": "A nonempty downward-closed family of sets contains the empty set.",
+    "dependencies": [
+      "S16.definition.P071L029",
+      "S03.theorem.P016L019"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.definition.P071L034": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.AdmissibleAdjunctionSet",
+    "summary": "For A in K, define hat(A)={x in X: A union {x} belongs to K}; distinguish hat(A) from A in the damaged extraction.",
+    "dependencies": [
+      "S16.definition.P071L029",
+      "S02.axiom.P014L013",
+      "S04.definition.P021L039",
+      "S03.definition.P018L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P071L036": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionMap",
+    "summary": "Given a choice function f for X, set g(A)=A union {f(hat(A) minus A)} when that difference is nonempty, and g(A)=A otherwise. This defines an endomap of K.",
+    "dependencies": [
+      "S16.definition.P071L034",
+      "S15.prose-candidate.P068L018",
+      "S05.definition.P025L004",
+      "S08.definition.P038L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P071L037": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.NoAdmissibleNewPointIffMaximal",
+    "summary": "For A in downward-closed K, hat(A) minus A is empty iff A is inclusion-maximal in K.",
+    "dependencies": [
+      "S16.definition.P071L034",
+      "S14.definition.P065L010",
+      "S16.definition.P071L029"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P071L039": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionFixedIffMaximal",
+    "summary": "For A in K, g(A)=A iff A is inclusion-maximal in K.",
+    "dependencies": [
+      "S16.prose-candidate.P071L036",
+      "S16.prose-candidate.P071L037",
+      "S15.prose-candidate.P068L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P072L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionAddsAtMostOne",
+    "summary": "For every A in K, A is included in g(A), and g(A) minus A is empty or a singleton.",
+    "dependencies": [
+      "S16.prose-candidate.P071L036",
+      "S03.definition.P018L013",
+      "S05.definition.P025L004"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.definition.P072L012": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.Tower",
+    "summary": "A tower is a subcollection T of K containing empty, closed under g, and closed under unions of inclusion chains in T. Retain source conditions (i)-(iii).",
+    "dependencies": [
+      "S16.prose-candidate.P071L036",
+      "S16.definition.P070L012",
+      "S04.prose-candidate.P020L024",
+      "S03.prose-candidate.P016L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "source_condition_labels": [
+      "i",
+      "ii",
+      "iii"
+    ]
+  },
+  "S16.prose-candidate.P072L017": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.WholeFamilyIsTower",
+    "summary": "The ambient downward-closed chain-union-closed family K is a tower.",
+    "dependencies": [
+      "S16.definition.P072L012",
+      "S16.prose-candidate.P071L031",
+      "S16.definition.P071L029"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P072L017O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.IntersectionOfTowers",
+    "summary": "The intersection of a nonempty collection of towers is a tower. Alternatively bound the intersection by K to include an empty collection.",
+    "dependencies": [
+      "S16.definition.P072L012",
+      "S04.prose-candidate.P023L040",
+      "S05.definition.P027L012",
+      "S16.prose-candidate.P072L017"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.definition.P072L018": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.LeastTower",
+    "summary": "T0 is the intersection of all towers, a nonempty subcollection of PowerSet(K) since K is a tower; this is a bounded set construction.",
+    "dependencies": [
+      "S16.theorem.P072L017O02",
+      "S16.prose-candidate.P072L017",
+      "S05.prose-candidate.P027L042",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P072L018O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.LeastTowerMinimal",
+    "summary": "T0 is a tower included in every tower.",
+    "dependencies": [
+      "S16.definition.P072L018",
+      "S16.theorem.P072L017O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.definition.P072L020": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.TowerComparableMember",
+    "summary": "C in T0 is comparable iff every A in T0 is included in C or includes C. This means comparable with all members, not merely one other member.",
+    "dependencies": [
+      "S16.definition.P072L018",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P072L023": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.EmptyTowerMemberComparable",
+    "summary": "Empty belongs to T0 and is comparable with every member of T0.",
+    "dependencies": [
+      "S16.theorem.P072L018O02",
+      "S16.definition.P072L020",
+      "S03.theorem.P016L019"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P072L026": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ExtensionBelowComparableMember",
+    "summary": "If C is a comparable member of T0 and A in T0 is a proper subset of C, then g(A) is included in C; otherwise two proper inclusions contradict adding at most one element.",
+    "dependencies": [
+      "S16.definition.P072L020",
+      "S16.theorem.P072L018O02",
+      "S16.theorem.P072L009",
+      "S01.definition.P011L024O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.definition.P072L031": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ComparableMemberAuxiliaryFamily",
+    "summary": "For comparable C in T0, let U be the sets A in T0 satisfying A included in C or g(C) included in A.",
+    "dependencies": [
+      "S16.definition.P072L020",
+      "S16.prose-candidate.P071L036",
+      "S02.axiom.P014L013"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P072L033": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ComparableAuxiliaryFamilyIsTower",
+    "summary": "The auxiliary family U is a tower. Verify g-closure by A proper below C, A=C, or A above g(C), and chain-union closure including the empty chain.",
+    "dependencies": [
+      "S16.definition.P072L031",
+      "S16.theorem.P072L026",
+      "S16.theorem.P072L009",
+      "S16.definition.P072L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P072L041": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ComparableAuxiliaryFamilyEqualsLeastTower",
+    "summary": "The auxiliary tower U equals T0, by its inclusion in T0 and T0's minimality.",
+    "dependencies": [
+      "S16.theorem.P072L033",
+      "S16.theorem.P072L018O02",
+      "S01.theorem.P011L028"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P072L043": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChoiceExtensionPreservesComparability",
+    "summary": "If C in T0 is comparable with all its members, then so is g(C). This is preservation, not surjectivity onto comparable members.",
+    "dependencies": [
+      "S16.theorem.P072L041",
+      "S16.definition.P072L020",
+      "S16.theorem.P072L009"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P073L010": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.UnionOfComparableTowerChainComparable",
+    "summary": "The union of an inclusion chain of comparable members of T0 is a comparable member of T0; include empty chains explicitly.",
+    "dependencies": [
+      "S16.definition.P072L020",
+      "S16.theorem.P072L018O02",
+      "S16.definition.P072L012",
+      "S04.prose-candidate.P020L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P073L011": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ComparableMembersFormTower",
+    "summary": "The members of T0 comparable with every member form a tower.",
+    "dependencies": [
+      "S16.theorem.P072L023",
+      "S16.theorem.P072L043",
+      "S16.theorem.P073L010",
+      "S16.definition.P072L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P073L012": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.LeastTowerIsChain",
+    "summary": "Every member of T0 is comparable with every other, since the comparable members form a tower included in T0.",
+    "dependencies": [
+      "S16.prose-candidate.P073L011",
+      "S16.theorem.P072L018O02",
+      "S16.definition.P070L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P073L013": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.UnionOfLeastTowerFixed",
+    "summary": "The union A of all members of T0 belongs to T0 and satisfies g(A)=A: closure puts g(A) in T0, so it is included in the union, and g is inflationary.",
+    "dependencies": [
+      "S16.prose-candidate.P073L012",
+      "S16.theorem.P072L018O02",
+      "S16.theorem.P072L009",
+      "S04.prose-candidate.P020L024"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P071L031O02": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ClosedFamilyHasMaximalMember",
+    "summary": "Assuming choice, every nonempty downward-closed chain-union-closed family K of subsets of nonempty X contains an inclusion-maximal member.",
+    "dependencies": [
+      "S16.definition.P071L029",
+      "S15.prose-candidate.P068L013",
+      "S16.theorem.P073L013",
+      "S16.theorem.P071L039"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.theorem.P070L009": {
+    "kind": "theorem",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ZornsLemma",
+    "summary": "If every chain in poset X has an upper bound in X, then X has a maximal element. Quantify over the empty chain too, so the hypothesis entails nonempty X; no bound inside the chain is required.",
+    "dependencies": [
+      "S16.theorem.P070L018",
+      "S16.theorem.P071L019",
+      "S16.theorem.P071L021",
+      "S16.theorem.P071L026",
+      "S16.theorem.P071L031O02",
+      "S16.theorem.P071L022"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.exercise.P073L017": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ZornIffChoice",
+    "summary": "Over the source theory without choice, the Zorn sentence is equivalent to choice. Forward choice-to-Zorn is the preceding proof; reverse uses partial selectors ordered by extension and proves a maximal selector has all nonempty subsets in its domain.",
+    "dependencies": [
+      "S14.definition.P063L018",
+      "S16.definition.P070L012",
+      "S14.definition.P065L013",
+      "S14.definition.P065L010",
+      "S15.prose-candidate.P068L018",
+      "S14.definition.P063L010",
+      "S14.theorem.P063L016O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.definition.P073L024": {
+    "kind": "definition",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.MaximalChain",
+    "summary": "A maximal chain in a poset is a chain not properly included in any other chain in that poset.",
+    "dependencies": [
+      "S16.definition.P070L012",
+      "S01.definition.P011L024O02"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed"
+  },
+  "S16.exercise.P073L023": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.MaximalChainPrincipleIffChoice",
+    "summary": "Source (i): every poset has a maximal chain is equivalent to choice over the choice-free source base. Empty posets have the empty maximal chain.",
+    "dependencies": [
+      "S16.definition.P073L024",
+      "S15.prose-candidate.P068L018",
+      "S16.definition.P070L012"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "i"
+  },
+  "S16.exercise.P073L025": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainExtensionPrincipleIffChoice",
+    "summary": "Source (ii): every chain in a poset is included in some maximal chain is equivalent to choice over the choice-free source base.",
+    "dependencies": [
+      "S16.definition.P073L024",
+      "S15.prose-candidate.P068L018",
+      "S01.prose-candidate.P011L014"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "ii"
+  },
+  "S16.exercise.P073L026": {
+    "kind": "exercise",
+    "readable_alias": "Halmos.NaiveSetTheory.Section16.ChainSupremumPrincipleIffChoice",
+    "summary": "Source (iii): every poset in which each chain has a least upper bound has a maximal element is equivalent to choice over the choice-free base. Include the empty chain; its supremum is a least element, excluding the empty poset.",
+    "dependencies": [
+      "S16.definition.P070L012",
+      "S14.definition.P065L027",
+      "S14.definition.P065L010",
+      "S15.prose-candidate.P068L018"
+    ],
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_subpart": "iii"
   }
 }

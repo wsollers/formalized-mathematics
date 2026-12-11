@@ -1605,5 +1605,309 @@
       "S13.exercise.P061L046O02"
     ],
     "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P062L013": {
+    "reason": "Continuation of antisymmetry definition.",
+    "covered_by": [
+      "S14.prose-candidate.P062L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P062L018": {
+    "reason": "Restatement of the same three partial-order conditions.",
+    "covered_by": [
+      "S14.definition.P062L014"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P062L024": {
+    "reason": "Continuation of the two-part exercise, separately registered.",
+    "covered_by": [
+      "S14.exercise.P062L023",
+      "S14.exercise.P062L023O02"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P063L011": {
+    "reason": "Opening and restatement of the extension definition.",
+    "covered_by": [
+      "S14.definition.P063L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P063L013": {
+    "reason": "Opening and restatement of the extension definition.",
+    "covered_by": [
+      "S14.definition.P063L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P063L015": {
+    "reason": "Explanation of the graph-inclusion equivalence completed at line 16.",
+    "covered_by": [
+      "S14.theorem.P063L016"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P063L017": {
+    "reason": "Introductory and explanatory wording of the ordered-pair structure definition.",
+    "covered_by": [
+      "S14.definition.P063L018"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P063L019": {
+    "reason": "Introductory and explanatory wording of the ordered-pair structure definition.",
+    "covered_by": [
+      "S14.definition.P063L018"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P063L032": {
+    "reason": "Transition between converse notation and strict-order definition.",
+    "covered_by": [
+      "S14.prose-candidate.P063L031",
+      "S14.prose-candidate.P063L033"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P063L034": {
+    "reason": "Greater/successor synonyms already included in the strict-order entry.",
+    "covered_by": [
+      "S14.prose-candidate.P063L033"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P064L012": {
+    "reason": "Introduction of the strict-relation construction.",
+    "covered_by": [
+      "S14.definition.P064L013"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P064L014": {
+    "reason": "Introduction of the weak-relation construction.",
+    "covered_by": [
+      "S14.definition.P064L015"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P064L021": {
+    "reason": "Continuation and notation for the strict initial segment.",
+    "covered_by": [
+      "S14.definition.P064L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P064L023": {
+    "reason": "Continuation and barred notation, checked against image.",
+    "covered_by": [
+      "S14.definition.P064L022"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P064L031": {
+    "reason": "Continuation of the immediate-predecessor/successor definition.",
+    "covered_by": [
+      "S14.definition.P064L030"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P065L022": {
+    "reason": "Continuation and abbreviations of the infimum definition.",
+    "covered_by": [
+      "S14.definition.P065L021"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P065L035": {
+    "reason": "Choice of the symbol R for example (i), not an additional definition.",
+    "covered_by": [
+      "S14.prose-candidate.P065L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P065L041": {
+    "reason": "Fraction comparison commentary whose notation is accounted for separately.",
+    "covered_by": [
+      "S14.notation.P065L038"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S14.prose-candidate.P066L009": {
+    "reason": "Name and dictionary analogy for the lexicographic relation.",
+    "covered_by": [
+      "S14.prose-candidate.P066L007"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P067L011": {
+    "reason": "Recalled binary-product nonemptiness argument already registered in section 6.",
+    "covered_by": [
+      "S06.theorem.P033L042"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P067L016": {
+    "reason": "Induction proof instruction and zero-factor case, both registered.",
+    "covered_by": [
+      "S15.theorem.P067L015",
+      "S15.theorem.P067L017"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P068L008": {
+    "reason": "Product-element interpretation in the proof of collection selection.",
+    "covered_by": [
+      "S15.prose-candidate.P068L010"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P068L038": {
+    "reason": "Informal choice sketch followed by the precise recursion construction on the next page.",
+    "covered_by": [
+      "S15.theorem.P068L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P069L017": {
+    "reason": "Introduction of the map defined explicitly at line 18.",
+    "covered_by": [
+      "S15.prose-candidate.P069L018"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P069L022": {
+    "reason": "Range qualification in the injection argument, accounted for in the theorem statement.",
+    "covered_by": [
+      "S15.theorem.P068L037"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P069L026": {
+    "reason": "Reason and conclusion of the injectivity proof.",
+    "covered_by": [
+      "S15.theorem.P069L025"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S15.prose-candidate.P069L034": {
+    "reason": "Setup of the shift proof of the reverse implication.",
+    "covered_by": [
+      "S15.prose-candidate.P069L031",
+      "S15.definition.P069L035"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P070L008": {
+    "reason": "Motivation and informal repeated-choice sketch; the source itself warns that this is not the precise proof.",
+    "covered_by": [
+      "S16.theorem.P070L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P070L019": {
+    "reason": "Motivation and informal repeated-choice sketch; the source itself warns that this is not the precise proof.",
+    "covered_by": [
+      "S16.theorem.P070L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P071L028": {
+    "reason": "Transition to the abstract family used in the tower argument.",
+    "covered_by": [
+      "S16.definition.P071L029"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P071L038": {
+    "reason": "Restatement of the maximality goal as a fixed-point problem.",
+    "covered_by": [
+      "S16.theorem.P071L039"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P072L011": {
+    "reason": "Introduction to the temporary tower definition.",
+    "covered_by": [
+      "S16.definition.P072L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P072L019": {
+    "reason": "Announcement of the later proved chain property.",
+    "covered_by": [
+      "S16.prose-candidate.P073L012"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P072L021": {
+    "reason": "Continuation of the comparable-member definition and restatement of its purpose.",
+    "covered_by": [
+      "S16.definition.P072L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P072L022": {
+    "reason": "Continuation of the comparable-member definition and restatement of its purpose.",
+    "covered_by": [
+      "S16.definition.P072L020"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P072L034": {
+    "reason": "Proof steps for tower closure and equality with the least tower, separately registered.",
+    "covered_by": [
+      "S16.theorem.P072L033",
+      "S16.theorem.P072L041"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P072L040": {
+    "reason": "Proof steps for tower closure and equality with the least tower, separately registered.",
+    "covered_by": [
+      "S16.theorem.P072L033",
+      "S16.theorem.P072L041"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P072L044": {
+    "reason": "Continuation of the comparability-preservation argument.",
+    "covered_by": [
+      "S16.theorem.P072L043"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P073L014": {
+    "reason": "Final fixed-point inclusions and conclusion of the main proof.",
+    "covered_by": [
+      "S16.theorem.P073L013",
+      "S16.theorem.P070L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P073L015": {
+    "reason": "Final fixed-point inclusions and conclusion of the main proof.",
+    "covered_by": [
+      "S16.theorem.P073L013",
+      "S16.theorem.P070L009"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P073L021": {
+    "reason": "End of the reverse-direction hint; total domain of the maximal partial selector is included in the exercise obligation.",
+    "covered_by": [
+      "S16.exercise.P073L017"
+    ],
+    "source_review": "image-reviewed"
+  },
+  "S16.prose-candidate.P073L022": {
+    "reason": "Introduction to the three separately registered labelled equivalences.",
+    "covered_by": [
+      "S16.exercise.P073L023",
+      "S16.exercise.P073L025",
+      "S16.exercise.P073L026"
+    ],
+    "source_review": "image-reviewed"
   }
 }
