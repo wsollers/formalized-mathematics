@@ -7135,13 +7135,14 @@
         "line_start": 31
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_1",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise1",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.UniqueSequenceLimit",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedExercises.lean",
       "summary": "Limits of a convergent sequence are unique.",
-      "mathlib_reference": null
+      "mathlib_reference": "tendsto_nhds_unique",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.3.exercise-2",
@@ -7156,13 +7157,14 @@
         "line_start": 32
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_2",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise2",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ConvergenceIffDistanceToZero",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedExercises.lean",
       "summary": "Convergence to x is equivalent to convergence of distances to zero.",
-      "mathlib_reference": null
+      "mathlib_reference": "tendsto_iff_dist_tendsto_zero",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.3.exercise-3",
@@ -7177,13 +7179,14 @@
         "line_start": 33
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_3",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise3",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosureOperations",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedExercises.lean",
       "summary": "Closure is monotone and preserves binary unions; binary intersection equality fails in general.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-4",
@@ -7198,13 +7201,14 @@
         "line_start": 35
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_4",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise4",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.DisjointClosedNeighborhoods",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedExercises.lean",
       "summary": "Distinct points have open neighborhoods with disjoint closures.",
-      "mathlib_reference": null
+      "mathlib_reference": "exists_open_nhds_disjoint_closure",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.3.exercise-5",
@@ -7219,13 +7223,14 @@
         "line_start": 38
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_5",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise5",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.LimitPointStrictDistanceSequence",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedExercises.lean",
       "summary": "A limit point is the limit of a sequence in the set avoiding that point, and the distances can be strictly decreasing.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-6",
@@ -7240,13 +7245,14 @@
         "line_start": 45
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_6",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise6",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosedBallsSpheresAnnuli",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedExercises.lean",
       "summary": "Closed balls, spheres and closed annuli are closed.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-7",
@@ -7261,13 +7267,14 @@
         "line_start": 2
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_7",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise7",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SingletonClosed",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedExercises.lean",
       "summary": "Singletons are closed, independently of the complement argument.",
-      "mathlib_reference": null
+      "mathlib_reference": "isClosed_singleton",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.3.exercise-8",
@@ -7282,13 +7289,14 @@
         "line_start": 5
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_8",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise8",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosurePreservesDiameter",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedExercises.lean",
       "summary": "A set and its closure have the same extended diameter.",
-      "mathlib_reference": null
+      "mathlib_reference": "Metric.ediam_closure",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.3.exercise-9",
@@ -7303,13 +7311,14 @@
         "line_start": 7
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_9",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise9",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SubspaceOpenClosedSets",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedExercises.lean",
       "summary": "Open and closed sets in a subspace are exactly restrictions of ambient open and closed sets.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-10",
@@ -7324,13 +7333,14 @@
         "line_start": 13
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_10",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise10",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.DistanceBetweenSets",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/SetDistance.lean",
       "summary": "Intersecting sets have distance zero; distance to a singleton vanishes exactly on closure; disjoint closed sets can have distance zero.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-11",
@@ -7345,13 +7355,14 @@
         "line_start": 21
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_11",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise11",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.CountableClosureCardinality",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosureCardinality.lean",
       "summary": "The closure of a countable set has cardinal at most continuum.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-12",
@@ -7366,13 +7377,14 @@
         "line_start": 23
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_12",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise12",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.EverySetOpenOrClosed",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/AlmostDiscrete.lean",
       "summary": "Every subset is open or closed iff at most one point is nonisolated.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-13",
@@ -7387,13 +7399,16 @@
         "line_start": 26
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_13",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise13",
-      "dependencies": [],
-      "status": "inventoried",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.OpenClosuresForceDiscrete",
+      "dependencies": [
+        "4.3.exercise-5"
+      ],
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/Extremal.lean",
       "summary": "If closures of open sets are open, the metric space is discrete.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-14",
@@ -7408,13 +7423,14 @@
         "line_start": 28
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_14",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise14",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.CountableClosedOpenRepresentations",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/RemainingClosed.lean",
       "summary": "Every open set is a countable union of closed sets and every closed set a countable intersection of open sets.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-15",
@@ -7429,13 +7445,14 @@
         "line_start": 31
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_15",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise15",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.InfiniteDiscreteSubspace",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/RemainingClosed.lean",
       "summary": "Every infinite metric space contains an infinite discrete subspace.",
-      "mathlib_reference": null
+      "mathlib_reference": "exists_infinite_discreteTopology",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.3.exercise-16",
@@ -7450,13 +7467,14 @@
         "line_start": 33
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_16",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise16",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.DiscreteIffEventuallyConstantSequences",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/RemainingClosed.lean",
       "summary": "A metric space is discrete iff all convergent sequences are eventually constant.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-17",
@@ -7471,13 +7489,14 @@
         "line_start": 35
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_17",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise17",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.DiscreteIffNoLimitPoints",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/RemainingClosed.lean",
       "summary": "A metric space is discrete iff it has no limit points.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-18",
@@ -7492,13 +7511,14 @@
         "line_start": 36
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_18",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise18",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.InjectiveReorderingPreservesLimit",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/RemainingClosed.lean",
       "summary": "An injective self-map of the range of an injective convergent sequence preserves its limit.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-19",
@@ -7513,13 +7533,14 @@
         "line_start": 39
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_19",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise19",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.CountablyManyOpenSets",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/RemainingClosed.lean",
       "summary": "A metric space with countably many open sets is countable.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "4.3.exercise-20",
@@ -7534,13 +7555,14 @@
         "line_start": 41
       },
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_20",
-      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Exercise20",
+      "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SeparateDisjointClosedSets",
       "dependencies": [],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/RemainingClosed.lean",
       "summary": "Disjoint closed sets admit disjoint open supersets.",
-      "mathlib_reference": null
+      "mathlib_reference": "normal_separation",
+      "proof_origin": "mathlib"
     },
     {
       "id": "4.4.definition.P094L007",

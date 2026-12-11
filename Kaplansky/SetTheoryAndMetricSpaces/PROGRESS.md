@@ -54,7 +54,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 3.4 | 12 | 12 | 4 | 8 | 0 |
 | 4.1 | 41 | 40 | 12 | 28 | 1 |
 | 4.2 | 31 | 31 | 17 | 14 | 0 |
-| 4.3 | 47 | 27 | 14 | 13 | 20 |
+| 4.3 | 47 | 47 | 21 | 26 | 0 |
 | 4.4 | 25 | 0 | 0 | 0 | 25 |
 | 5.1 | 44 | 0 | 0 | 0 | 44 |
 | 5.2 | 19 | 0 | 0 | 0 | 19 |
@@ -147,3 +147,5 @@ Section 4.1 Exercises 9–12 were committed as `a1f7ed5`. The remaining incremen
 Section 4.1’s final increment was committed as `f9db73b`. Section 4.2 is complete: all 31 items, including Theorems 27–31 and all twelve exercises, are verified. Both starred exercises are proved: an infinite open set with infinite complement, and the decomposition of any bounded open real set into countably many disjoint open intervals. No new deferrals. The build and checker verified 529 source items and one supporting theorem (1060 declarations and aliases).
 
 Section 4.2 was committed as `d7d83c0`. Section 4.3 is fully audited: 47 items. Its seven definition aliases, Theorems 32–37 and fourteen claims/examples are verified. The closedness, limit-point and convergence bridges use Mathlib topology; the book connectedness convention uses PreconnectedSpace and permits the empty space. Exercises 1–20 remain in progress. The build and checker verified 556 source items and one supporting theorem (1114 declarations and aliases).
+
+Section 4.3’s core was committed as `6660dc7`. All 47 items are now verified, including all twenty exercises and every starred exercise. The proofs include strictly decreasing distances to a limit point, the hyperbola/axis zero-distance example, the continuum bound for countable closures, and both discreteness characterizations. Exercise 13 separates the even and odd subsequences and uses the open-closure hypothesis to contradict their common limit. No new deferrals. The build and checker verified 576 source items and one supporting theorem (1154 declarations and aliases).

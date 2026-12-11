@@ -42,3 +42,9 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section4_2.OpenSets
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_2.Exercises
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_2.RealIntervals
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosedSets
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosedExercises
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SetDistance
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosureCardinality
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.AlmostDiscrete
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.Extremal
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_3.RemainingClosed

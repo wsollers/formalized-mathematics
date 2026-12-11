@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 557,
-  "checked_constants_including_aliases": 1114,
+  "checked_declarations": 577,
+  "checked_constants_including_aliases": 1154,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -2364,6 +2364,206 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.UniqueSequenceLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ConvergenceIffDistanceToZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosureOperations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.DisjointClosedNeighborhoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.LimitPointStrictDistanceSequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosedBallsSpheresAnnuli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SingletonClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.ClosurePreservesDiameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SubspaceOpenClosedSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.DistanceBetweenSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.CountableClosureCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.EverySetOpenOrClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.OpenClosuresForceDiscrete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.CountableClosedOpenRepresentations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.InfiniteDiscreteSubspace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.DiscreteIffEventuallyConstantSequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.DiscreteIffNoLimitPoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.InjectiveReorderingPreservesLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.CountablyManyOpenSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.exercise_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section4_3.SeparateDisjointClosedSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.properInclusion": [
       "propext",
       "Classical.choice",
@@ -4469,8 +4669,14 @@
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_2/Exercises.lean": "46a719bc963799ba8d9123c72bf58b904cddba6511b3125f6b152377d8023587",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_2/OpenSets.lean": "659ad6ef0573a1762be2f5f1add375d0fb9ab923685cfd8f33309db56bdcc3f3",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_2/RealIntervals.lean": "7d468dac88381738456d21c1f8307d5d751f8a6cf6488459043501a5a8071031",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/AlmostDiscrete.lean": "0834facf5007ad762c9f3d2b06fcbeb6816afa073f95b77d4b43fbee7c9e38d6",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedExercises.lean": "61c2a6c2c43e73d6962536ec6fd6d13d082c6748e6e8e408f37e74c8447ded84",
     "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosedSets.lean": "323358b18e7d49006a332333a1644444533394d2916a8ea43ed872c8e012a67c",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "6e0faa23b7f41362bcd50c3dadcd41914ab84ecfb9283cc97933c33dd400bb9c",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/ClosureCardinality.lean": "62140c85995c116ea874d2afbfa78aa5089af247e7c5f0d2184bd67adb41ea9f",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/Extremal.lean": "0cd415564767015caa7223c58ab5045013ba61198151e8dd0ea4e760f53c0399",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/RemainingClosed.lean": "45f6f40f49bc0201e3dc040ffb985be32839ca192dbb152266179e6ba8bd7732",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section4_3/SetDistance.lean": "30dcb8f860f5edbd1082b68d55f58abfd2ecac27556ab14b26f5f752101388d0",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "6172c01fa2a1cb244aa217e7bf1660ec3f7cbece399c3fff269f45629a817bf9",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
