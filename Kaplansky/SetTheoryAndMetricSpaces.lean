@@ -16,3 +16,4 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section2_3.InjectionCycles
 import Kaplansky.SetTheoryAndMetricSpaces.Section2_3.Exercises
 import Kaplansky.SetTheoryAndMetricSpaces.Section2_4.Addition
 import Kaplansky.SetTheoryAndMetricSpaces.Section2_5.Multiplication
+import Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionCounts

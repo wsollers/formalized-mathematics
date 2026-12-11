@@ -174,3 +174,9 @@ The extension obstruction is proved for any nonempty smaller complement,
 covering both warnings in the source. Division includes all zero/finite cases.
 The explicitly out-of-scope continuity and Peano-curve aside is documented
 as external historical context rather than a developed result of this book.
+
+Section 2.6 is audited against images 58–62 and fully verified (30 entries).
+All eleven exercises and all table entries are included. DOMAIN_AUDIT records
+the positive-exponent restriction and the transposed labels in Exercise 11.
+The fixed-size-subset proof uses function graphs and includes cardinal zero.
+This completes the audited Chapter 2 inventory with no deferred exercises.

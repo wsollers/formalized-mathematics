@@ -50,5 +50,8 @@
   "2.3.prose-candidate.P052L017": "Transitivity check within the local order construction in Theorem 10 proof.",
   "2.3.prose-candidate.P052L025": "Definition of the union map within the proof of Theorem 10; its well-definedness is a proof step.",
   "2.3.prose-candidate.P052L033": "Injectivity check on the local union map within Theorem 10 proof.",
-  "2.3.prose-candidate.P053L010": "Local extension of a maximal partial bijection in the contradiction proving Theorem 10."
+  "2.3.prose-candidate.P053L010": "Local extension of a maximal partial bijection in the contradiction proving Theorem 10.",
+  "2.6.prose-candidate.P058L041": "Repeats the powerset/characteristic-bijection conclusion at P058L031.",
+  "2.6.prose-candidate.P060L006": "Local LS/RS cardinal interpretation within the proof of equation (10); the equation and explicit product projection bijection are retained.",
+  "2.6.prose-candidate.P060L022": "Local LS/RS abbreviations and proof narration within the retained currying bijection."
 }

@@ -1,0 +1,28 @@
+{
+  "section": "2.6",
+  "source_span": {
+    "start": [
+      58,
+      6
+    ],
+    "end": [
+      62,
+      21
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 58–62 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "58:8-30": "Finite 3^5 example, exponentiation and function-space definitions; Mathlib extends the nonzero-only discussion consistently to zero cardinals.",
+    "58:31-59:29": "Characteristic-function identification and continuum identity. Decimal and binary encoding constructions are proof-local witnesses, not independent definitions.",
+    "59:30-60:31": "Semiring identities, all three numbered equations, both projections, and explicit product/currying bijections.",
+    "60:32-47": "Finite-base powers, exponent proof of continuum square, Exercise 4 preview, and strict lower bound by the exponent.",
+    "60:48-61:8": "Forward references to 3.2 Exercise 3 and 3.4 Exercise 2, not duplicate current-section results; surrounding discussion is outlook.",
+    "61:12-62:21": "All eleven exercises, all nine table entries, graph definition and both parts of Exercise 7. Positive finite exponents and Exercise 11 label correction recorded in DOMAIN_AUDIT."
+  },
+  "domain_decisions": [
+    "Exercises 2 and 5 require positive finite exponents; exponent zero gives one.",
+    "Exercise 11 reverses the domain/codomain cardinal labels; use infinite domain E, #D≤#E, and #D^#E.",
+    "Empty codomains and e=0 are allowed wherever the actual statement remains true."
+  ]
+}

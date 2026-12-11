@@ -47,7 +47,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 2.3 | 34 | 34 | 14 | 20 | 0 |
 | 2.4 | 9 | 9 | 4 | 5 | 0 |
 | 2.5 | 9 | 9 | 5 | 4 | 0 |
-| 2.6 | 21 | 0 | 0 | 0 | 21 |
+| 2.6 | 30 | 30 | 15 | 15 | 0 |
 | 3.1 | 29 | 0 | 0 | 0 | 29 |
 | 3.2 | 15 | 0 | 0 | 0 | 15 |
 | 3.3 | 17 | 0 | 0 | 0 | 17 |
@@ -68,9 +68,9 @@ or tactics, including the concrete examples. Every cited name is recorded in
 
 Numbered theorems verified: **16/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 330 source
-declarations, one supporting theorem, and their 331 direct aliases pass the
-transitive axiom audit (662 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 360 source
+declarations, one supporting theorem, and their 361 direct aliases pass the
+transitive axiom audit (722 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -115,5 +115,12 @@ partial-square-bijection extension obstruction and both exercises. Division
 includes zero and finite cases. The explicitly external continuity/Peano
 aside is documented as historical context in its source audit.
 
-Next: Section 2.6; its page images have been reviewed.
+Section 2.6 is complete: all 30 entries and eleven exercises, including all
+nine table entries and all starred parts. Function graphs prove the counts
+of subsets of fixed and bounded size, including cardinal zero. Positive
+finite exponents and the Exercise 11 label correction are explicit.
+
+Chapter 2’s audited inventory is complete: 143 verified entries and
+Theorems 1–16. No starred exercise was deferred.
+Next: Section 3.1; its page images have been reviewed.
 The rest of the book remains open; a successful build is not full coverage.

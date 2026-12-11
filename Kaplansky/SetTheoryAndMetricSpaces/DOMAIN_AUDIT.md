@@ -180,3 +180,19 @@ singleton orders are additional possibilities otherwise. Exercise 9 likewise
 needs nontriviality: a singleton is conditionally complete and dense but
 countable. Its proof only requires suprema of nonempty bounded countable
 sets, and the formal statement retains that weaker hypothesis.
+
+## Section 2.6: finite exponent zero and transposed cardinal labels
+
+PDF images 58–62 were checked. Exercise 2 and the finite-exponent column
+of Exercise 5 need a positive finite exponent. For example, aleph zero to
+exponent zero is one, not aleph zero. The section initially excludes zero
+cardinals; the formal statements make this restriction explicit where needed.
+Mathlib's exponentiation itself is retained for all cardinals.
+
+Exercise 11 on PDF 62 literally assigns d to E and e to D, then assumes
+e infinite and e≥d while asserting d^e surjections E onto D. With E a
+singleton and D the naturals, its assumptions hold and the asserted number
+is one, but no such surjection exists. The letters are transposed: the
+correct statement has infinite domain E of cardinal e, codomain D of
+cardinal d≤e, and counts surjections by d^e. This also handles empty D
+correctly (both sides zero when E is infinite).

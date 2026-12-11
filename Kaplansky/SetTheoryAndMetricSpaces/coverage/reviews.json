@@ -4837,5 +4837,438 @@
       "Cardinal.mul_eq_self"
     ],
     "proof_origin": "local"
+  },
+  "2.6.definition.P058L017": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Cardinal exponentiation is Mathlib power, including its consistent empty-domain/codomain conventions.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.cardinalPower",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.CardinalExponentiation",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Cardinal.instPowCardinal",
+    "proof_origin": "mathlib"
+  },
+  "2.6.prose-candidate.P058L018": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Functions from E to D have cardinal #D raised to #E.",
+    "dependencies": [
+      "2.6.definition.P058L017",
+      "2.6.prose-candidate.P058L028"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.functionCardinal",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionCardinal",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Cardinal.power_def",
+    "proof_origin": "mathlib"
+  },
+  "2.6.prose-candidate.P058L028": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "H(E,D) denotes the ordinary function type E to D.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.functionSpace",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionSpace",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  "2.6.prose-candidate.P058L031": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Taking the characteristic function gives a bijection from subsets to functions into the two-element type.",
+    "dependencies": [
+      "2.6.prose-candidate.P058L037"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.characteristicBijection",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.CharacteristicBijection",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Set.indicator",
+    "proof_origin": "local"
+  },
+  "2.6.prose-candidate.P058L037": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The characteristic function is Mathlib indicator of the constant one, valued in Fin 2.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.characteristic",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.CharacteristicFunction",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Set.indicator",
+    "proof_origin": "mathlib"
+  },
+  "2.6.prose-candidate.P060L012": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The first projection is Prod.fst.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.firstProjection",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FirstProjection",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Prod.fst",
+    "proof_origin": "mathlib"
+  },
+  "2.6.prose-candidate.P060L028": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The explicit map f(b,c) to g(c)(b) is a bijection of function spaces.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.curryingBijection",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.CurryingBijection",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Equiv.curry",
+    "proof_origin": "local"
+  },
+  "2.6.exercise-1": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "One to any cardinal power is one; any cardinal to the power one equals itself.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_1",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.UnitPowerIdentities",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": [
+      "Cardinal.one_power",
+      "Cardinal.power_one"
+    ],
+    "proof_origin": "mathlib"
+  },
+  "2.6.exercise-2": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "An infinite cardinal raised to a positive finite cardinal equals itself. Zero exponent excluded explicitly.",
+    "dependencies": [
+      "theorem-15"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_2",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.InfiniteCardinalPositiveFinitePower",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Cardinal.power_nat_eq",
+    "proof_origin": "mathlib"
+  },
+  "2.6.exercise-3": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The explicit restriction bijection from functions on a disjoint sum to pairs of functions, together with equation (11).",
+    "dependencies": [
+      "2.6.equation.P059L041"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_3",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.PowerSumByFunctionRestriction",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": [
+      "Equiv.sumArrowEquivProdArrow",
+      "Cardinal.power_add"
+    ],
+    "proof_origin": "local"
+  },
+  "2.6.exercise-4": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For infinite e and 2≤d≤2^e, d^e=2^e.",
+    "dependencies": [
+      "2.6.equation.P059L042"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_4",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.PowerBetweenTwoAndPowerSet",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": [
+      "Cardinal.power_le_power_right",
+      "Cardinal.power_mul"
+    ],
+    "proof_origin": "local"
+  },
+  "2.6.exercise-5": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "All nine entries of the three-by-three table, with finite n≥2 and positive finite m.",
+    "dependencies": [
+      "2.6.exercise-2",
+      "2.6.exercise-4",
+      "2.6.theorem.P059L003"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_5",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.CardinalExponentiationTable",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": [
+      "Cardinal.nat_power_eq",
+      "Cardinal.power_nat_eq",
+      "Cardinal.aleph0_power_aleph0",
+      "Cardinal.continuum_power_aleph0"
+    ],
+    "proof_origin": "local"
+  },
+  "2.6.exercise-6": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For infinite d1,e with 2^e≤2^d1, (2^d1)^e=2^d1.",
+    "dependencies": [
+      "2.6.equation.P059L042"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_6",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.PowerSetCardinalAbsorbsSmallerExponent",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": [
+      "Cardinal.power_mul",
+      "Cardinal.mul_eq_max"
+    ],
+    "proof_origin": "local"
+  },
+  "2.6.exercise-7": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The graph embedding is bijective onto its graph; for infinite D and #E≤#D the embeddings E into D have cardinal #D^#E.",
+    "dependencies": [
+      "2.6.definition.P061L035",
+      "2.6.prose-candidate.P058L018"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_7",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.GraphsAndInjectionCardinality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/FunctionCounts.lean",
+    "mathlib_reference": [
+      "Set.InjOn.bijOn_image",
+      "Cardinal.mk_embedding_eq_arrow_of_le"
+    ],
+    "proof_origin": "local"
+  },
+  "2.6.exercise-8": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "An infinite type D has 2^#D subsets equinumerous with D.",
+    "dependencies": [
+      "2.6.prose-candidate.P058L018"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_8",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.EquinumerousSubsetsCardinality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/FunctionCounts.lean",
+    "mathlib_reference": [
+      "Equiv.ofInjective",
+      "Cardinal.power_self_eq"
+    ],
+    "proof_origin": "local"
+  },
+  "2.6.exercise-9": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "An infinite type D has 2^#D permutations.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_9",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.PermutationsCardinality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/FunctionCounts.lean",
+    "mathlib_reference": "Cardinal.mk_perm_eq_two_power",
+    "proof_origin": "mathlib"
+  },
+  "2.6.exercise-10": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For infinite D and e≤#D, both subsets of cardinal exactly e and at most e have cardinal #D^e, including e=0.",
+    "dependencies": [
+      "2.6.prose-candidate.P058L018"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_10",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FixedAndBoundedSizeSubsetsCardinality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/FunctionCounts.lean",
+    "mathlib_reference": [
+      "Cardinal.mk_bounded_set_le_of_infinite",
+      "Equiv.ofInjective"
+    ],
+    "proof_origin": "local"
+  },
+  "2.6.exercise-11": {
+    "kind": "exercise",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For infinite domain E and codomain D with #D≤#E, surjections E onto D have cardinal #D^#E. Corrects the source transposition of d,e.",
+    "dependencies": [
+      "2.6.prose-candidate.P058L018"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.exercise_11",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.SurjectionsCardinality",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/FunctionCounts.lean",
+    "mathlib_reference": "Cardinal.mk_surjective_eq_arrow_of_le",
+    "proof_origin": "local"
+  },
+  "2.6.example.P058L012": {
+    "kind": "example",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "There are 3^5=243 functions from a five-element type to a three-element type.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.finiteFunctionExample",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FiniteFunctionExample",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Fintype.card_fun",
+    "proof_origin": "local"
+  },
+  "2.6.theorem.P059L003": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Two to aleph zero equals the continuum.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.twoPowerAlephZero",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.TwoPowerAlephZero",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Cardinal.two_power_aleph0",
+    "proof_origin": "mathlib"
+  },
+  "2.6.theorem.P059L033": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Addition and multiplication are commutative and associative, and multiplication distributes over addition.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.cardinalSemiringLaws",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.CardinalSemiringLaws",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": [
+      "add_comm",
+      "add_assoc",
+      "mul_comm",
+      "mul_assoc",
+      "mul_add",
+      "add_mul"
+    ],
+    "proof_origin": "local"
+  },
+  "2.6.equation.P059L040": {
+    "kind": "equation",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Equation (10): (d1*d2)^e=d1^e*d2^e.",
+    "dependencies": [
+      "2.6.definition.P058L017"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.equation_10",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.PowerOfProduct",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Cardinal.mul_power",
+    "proof_origin": "mathlib"
+  },
+  "2.6.equation.P059L041": {
+    "kind": "equation",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Equation (11): d^(e1+e2)=d^e1*d^e2.",
+    "dependencies": [
+      "2.6.definition.P058L017"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.equation_11",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.PowerOfSum",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Cardinal.power_add",
+    "proof_origin": "mathlib"
+  },
+  "2.6.equation.P059L042": {
+    "kind": "equation",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "Equation (12): (d^e)^f=d^(e*f).",
+    "dependencies": [
+      "2.6.definition.P058L017"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.equation_12",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.IteratedPower",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Cardinal.power_mul",
+    "proof_origin": "mathlib"
+  },
+  "2.6.definition.P060L013": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The second projection is Prod.snd.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.secondProjection",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.SecondProjection",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Prod.snd",
+    "proof_origin": "mathlib"
+  },
+  "2.6.theorem.P060L016": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The map from a product-valued function to its two coordinate functions is bijective.",
+    "dependencies": [
+      "2.6.prose-candidate.P060L012",
+      "2.6.definition.P060L013"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.productFunctionBijection",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.ProductFunctionBijection",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Equiv.arrowProdEquivProdArrow",
+    "proof_origin": "mathlib"
+  },
+  "2.6.theorem.P060L032": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For finite n≥2, n to aleph zero equals the continuum.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.finiteBaseAlephZero",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FiniteBaseAlephZero",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Cardinal.nat_power_aleph0",
+    "proof_origin": "mathlib"
+  },
+  "2.6.theorem.P060L036": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The continuum square equals the continuum by the exponent-addition identity.",
+    "dependencies": [
+      "2.6.equation.P059L041",
+      "2.6.theorem.P059L003"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.continuumSquareByExponentiation",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.ContinuumSquareByExponentiation",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Cardinal.power_add",
+    "proof_origin": "local"
+  },
+  "2.6.theorem.P060L046": {
+    "kind": "theorem",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "For base at least two, cardinal exponentiation is strictly greater than its exponent.",
+    "dependencies": [
+      "theorem-6"
+    ],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.powerAboveExponent",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.PowerAboveExponent",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Cardinal.cantor",
+    "proof_origin": "local"
+  },
+  "2.6.definition.P061L035": {
+    "kind": "definition",
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "summary": "The graph is Mathlib Set.graphOn on the whole domain.",
+    "dependencies": [],
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.functionGraph",
+    "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section2_6.FunctionGraph",
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section2_6/Exponentiation.lean",
+    "mathlib_reference": "Set.graphOn",
+    "proof_origin": "mathlib"
   }
 }
