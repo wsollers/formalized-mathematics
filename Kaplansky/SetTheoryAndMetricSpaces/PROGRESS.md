@@ -53,7 +53,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 3.3 | 27 | 27 | 9 | 18 | 0 |
 | 3.4 | 12 | 12 | 4 | 8 | 0 |
 | 4.1 | 41 | 40 | 12 | 28 | 1 |
-| 4.2 | 25 | 0 | 0 | 0 | 25 |
+| 4.2 | 31 | 31 | 17 | 14 | 0 |
 | 4.3 | 40 | 0 | 0 | 0 | 40 |
 | 4.4 | 25 | 0 | 0 | 0 | 25 |
 | 5.1 | 44 | 0 | 0 | 0 | 44 |
@@ -66,7 +66,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | A2 | 4 | 0 | 0 | 0 | 4 |
 | A3 | 9 | 0 | 0 | 0 | 9 |
 
-Numbered theorems verified: **26/79**.
+Numbered theorems verified: **31/79**.
 
 Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 419 source
 declarations, one supporting theorem, and their 420 direct aliases pass the
@@ -143,3 +143,5 @@ Chapter 3 was completed in `0252b8f`. Section 4.1 is fully audited (39 items); i
 Section 4.1’s first increment was committed as `a944442`. Exercises 9–12 are now verified: three metric transforms; the squared-distance counterexample; metric sums and maxima with a three-point minimum counterexample; and the exact two real-line isometries fixing a point. The build and checker verified 489 source items and one supporting theorem (980 declarations and aliases).
 
 Section 4.1 Exercises 9–12 were committed as `a1f7ed5`. The remaining increment verifies Exercise 13’s real-line direction and four-point counterexample, and Exercises 14–20, including prescribed distances, extension of subset isometries, the pseudometric quotient and all finite-union diameter claims. The starred Exercise 13(b) five-point converse remains inventoried with a detailed deferral in coverage/issues.json; no placeholder theorem is present. Section 4.1 therefore has 40/41 verified items, one documented deferral. The build and checker verified 498 source items and one supporting theorem (998 declarations and aliases).
+
+Section 4.1’s final increment was committed as `f9db73b`. Section 4.2 is complete: all 31 items, including Theorems 27–31 and all twelve exercises, are verified. Both starred exercises are proved: an infinite open set with infinite complement, and the decomposition of any bounded open real set into countably many disjoint open intervals. No new deferrals. The build and checker verified 529 source items and one supporting theorem (1060 declarations and aliases).

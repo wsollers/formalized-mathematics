@@ -3493,5 +3493,125 @@
     },
     "status": "located",
     "lean_file": null
+  },
+  {
+    "id": "4.2.openBallCriterion",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 86,
+      "printed_page": "72",
+      "line_start": 6
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.2.emptyOpen",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 86,
+      "printed_page": "72",
+      "line_start": 9
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.2.univOpen",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 86,
+      "printed_page": "72",
+      "line_start": 11
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.2.neighborhoodOpenCriterion",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 87,
+      "printed_page": "73",
+      "line_start": 35
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.2.neighborhoodBallCriterion",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 87,
+      "printed_page": "73",
+      "line_start": 38
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.2.neighborhoodContainingBall",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 87,
+      "printed_page": "73",
+      "line_start": 38
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.2.closedBallNeighborhood",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 87,
+      "printed_page": "73",
+      "line_start": 44
+    },
+    "status": "located",
+    "lean_file": null
+  },
+  {
+    "id": "4.2.discreteCriteria",
+    "kind": "claim",
+    "original_identifier": null,
+    "original_number": null,
+    "section": "4.2",
+    "source": {
+      "source_id": "SRC-000402",
+      "pdf_page": 88,
+      "printed_page": "74",
+      "line_start": 11
+    },
+    "status": "located",
+    "lean_file": null
   }
 ]

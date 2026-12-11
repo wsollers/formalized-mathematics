@@ -1,0 +1,29 @@
+{
+  "section": "4.2",
+  "source_span": {
+    "start": [
+      85,
+      42
+    ],
+    "end": [
+      88,
+      41
+    ]
+  },
+  "review": "complete",
+  "evidence": "Full PDF images 85–88 inspected alongside cached text.",
+  "paragraph_accounting": {
+    "85:44-53": "Motivation is context. Open and closed ball aliases retained, with their defining distance conditions supplied by Mathlib.",
+    "86:3-15": "Open-set alias and exact metric bridge retained, plus empty/universal openness. Figure 11 and the radius-minus-distance inclusion are proof-local illustrations of Theorem 27.",
+    "86:25-87:27": "Theorems 27–30 retained. Infinite-intersection warning is accounted for by Exercise 3, together with the nondiscreteness of the real line in Exercise 5.",
+    "87:29-45": "Disjoint-ball caveat is qualitative context and a preview of Exercise 11. Neighborhood alias, open-set bridge, both ball characterizations, and closed-ball example retained. Open-neighborhood wording means a neighborhood satisfying IsOpen, not a new notion.",
+    "88:3-12": "Theorem 31, isolated/discrete aliases and both discrete criteria retained.",
+    "88:16-41": "All twelve exercises retained, including both parts of Exercise 1, both starred exercises, the nonempty hypothesis in Exercise 12, and the bounded hypothesis in Exercise 11."
+  },
+  "domain_decisions": [
+    "Ball aliases allow all real radii as in Mathlib. Positive radii are explicit in neighborhood statements and the union-of-balls characterization.",
+    "A closed ball is a neighborhood of its center when the radius is positive; radius zero is not sufficient in general.",
+    "Empty spaces, empty unions and empty finite intersections are allowed.",
+    "Exercise 11 uses a countable index type, allowing finite or empty decompositions without introducing empty nondegenerate intervals."
+  ]
+}

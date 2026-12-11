@@ -38,3 +38,6 @@ import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Degenerate
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Constructions
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.Extension
 import Kaplansky.SetTheoryAndMetricSpaces.Section4_1.QuotientDiameter
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_2.OpenSets
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_2.Exercises
+import Kaplansky.SetTheoryAndMetricSpaces.Section4_2.RealIntervals

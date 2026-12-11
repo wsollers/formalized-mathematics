@@ -75,5 +75,7 @@
   "4.1.prose-candidate.P083L036": "Notation convention for two metric spaces, not a mathematical claim.",
   "4.1.prose-candidate.P084L012": "Continuation of Exercise 2, retained in full there.",
   "4.1.prose-candidate.P085L010": "Relation definition inside Exercise 14, retained with its equivalence and metric-recovery conclusions.",
-  "4.1.prose-candidate.P085L031": "Continuation of Exercise 19, retained with its quotient construction."
+  "4.1.prose-candidate.P085L031": "Continuation of Exercise 19, retained with its quotient construction.",
+  "4.2.prose-candidate.P085L050": "Continuation of the retained open-ball definition.",
+  "4.2.prose-candidate.P085L053": "Notation commentary after the retained closed-ball definition."
 }
