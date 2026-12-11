@@ -20,12 +20,15 @@ uses Mathlib's Boolean-algebra-to-Boolean-ring construction on `Set A`, the
 sets of elements of A; its unit is the full subtype A. No new foundations
 or implementation helpers were introduced.
 
-Section 1.3 has 46 verified source entries: all definition aliases and the
+Section 1.3 has 53 verified source entries: all definition aliases and the
 initial general order/lattice results, real and extended-real examples, finite
 chain order type, finite lattice bounds, powerset properties, and equivalence
 of the two distributive laws. All statements use Mathlib order notions.
-The remaining 24 entries (further examples, representation results and all
-16 exercises) remain inventoried, not verified.
+The two- and three-point order classifications, two concrete failures of
+completeness, finite Boolean representation, general Boolean representation
+via prime ideals, and the infinite finite/cofinite counterexample are verified.
+The infinite finite-width decomposition claim and all 16 exercises remain
+inventoried, not verified.
 
 “Cited from Mathlib” counts direct definition aliases and direct theorem
 citations. “Proved here” counts local arguments composed with Mathlib lemmas
@@ -36,7 +39,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 |---|---:|---:|---:|---:|---:|
 | 1.1 | 27 | 27 | 18 | 9 | 0 |
 | 1.2 | 57 | 57 | 36 | 21 | 0 |
-| 1.3 | 70 | 46 | 40 | 6 | 24 |
+| 1.3 | 70 | 53 | 40 | 13 | 17 |
 | 1.4 | 39 | 0 | 0 | 0 | 39 |
 | 1.5 | 17 | 0 | 0 | 0 | 17 |
 | 2.1 | 27 | 0 | 0 | 0 | 27 |
@@ -65,13 +68,13 @@ or tactics, including the concrete examples. Every cited name is recorded in
 
 Numbered theorems verified: **0/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 130 source
-declarations and 130 direct aliases pass the transitive axiom audit. The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 137 source
+declarations and 137 direct aliases pass the transitive axiom audit. The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
 
-Next: complete the remaining Section 1.3 examples and representation claims,
+Next: resolve the Section 1.3 infinite finite-width decomposition claim,
 then its exercises, using the existing reviewed summaries and corrections.
 Sections 1.4 onward will be audited individually just before formalization.
 The rest of the book remains open; a successful build is not full coverage.

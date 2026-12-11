@@ -13385,8 +13385,8 @@
         "printed_page": "10",
         "line_start": 23
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "Up to order isomorphism, a two-element partial order is either an antichain or a chain.",
       "dependencies": [
@@ -13396,7 +13396,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoElementPartialOrders",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TwoElementPartialOrders",
-      "mathlib_reference": null
+      "mathlib_reference": "OrderIso",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.example.P024L024O01",
@@ -13410,8 +13411,8 @@
         "printed_page": "10",
         "line_start": 24
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean",
       "source_review": "image-reviewed",
       "summary": "There are five order-isomorphism types of three-element partial orders, as in Figure 4.",
       "dependencies": [
@@ -13419,7 +13420,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeElementPartialOrders",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ThreeElementPartialOrders",
-      "mathlib_reference": null
+      "mathlib_reference": "OrderIso",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.definition.P024L026O01",
@@ -13707,8 +13709,8 @@
         "printed_page": "11",
         "line_start": 47
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "The rational interval from zero to two has endpoints, but its elements with square less than two have no rational least upper bound.",
       "dependencies": [
@@ -13718,7 +13720,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.boundedRationalIntervalNotComplete",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BoundedRationalIntervalNotComplete",
-      "mathlib_reference": null
+      "mathlib_reference": "irrational_sqrt_two",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.example.P026L006O01",
@@ -13732,8 +13735,8 @@
         "printed_page": "12",
         "line_start": 6
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Examples.lean",
       "source_review": "image-reviewed",
       "summary": "In Figure 6, both upper points bound the pair of lower points, but no least upper bound exists.",
       "dependencies": [
@@ -13742,7 +13745,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourPointSetWithoutLeastUpperBound",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourPointSetWithoutLeastUpperBound",
-      "mathlib_reference": null
+      "mathlib_reference": "IsLUB",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.definition.P026L031O01",
@@ -13938,8 +13942,8 @@
         "printed_page": "13",
         "line_start": 12
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Representation.lean",
       "source_review": "image-reviewed",
       "summary": "Every finite Boolean algebra is isomorphic to the full powerset algebra of a finite set.",
       "dependencies": [
@@ -13947,7 +13951,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteBooleanAlgebraRepresentation",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteBooleanAlgebraRepresentation",
-      "mathlib_reference": null
+      "mathlib_reference": "CompleteAtomicBooleanAlgebra.toSetOfIsAtom",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.theorem.P027L015O01",
@@ -13961,8 +13966,8 @@
         "printed_page": "13",
         "line_start": 15
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Representation.lean",
       "source_review": "image-reviewed",
       "summary": "Every Boolean algebra embeds as a family of subsets containing the empty and full sets and closed under finite unions, finite intersections and complements.",
       "dependencies": [
@@ -13970,7 +13975,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.booleanAlgebraSetRepresentation",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BooleanAlgebraSetRepresentation",
-      "mathlib_reference": null
+      "mathlib_reference": "DistribLattice.prime_ideal_of_disjoint_filter_ideal",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.theorem.P027L015O02",
@@ -13984,8 +13990,8 @@
         "printed_page": "13",
         "line_start": 15
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Representation.lean",
       "source_review": "image-reviewed",
       "summary": "The finite full-powerset representation need not extend to infinite Boolean algebras.",
       "dependencies": [
@@ -13994,7 +14000,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteBooleanAlgebraNeedNotBePowerSet",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteBooleanAlgebraNeedNotBePowerSet",
-      "mathlib_reference": null
+      "mathlib_reference": "Function.cantor_injective",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.definition.P028L010O01",

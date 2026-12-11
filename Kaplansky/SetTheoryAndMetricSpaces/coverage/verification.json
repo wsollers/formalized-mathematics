@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 130,
-  "checked_constants_including_aliases": 260,
+  "checked_declarations": 137,
+  "checked_constants_including_aliases": 274,
   "axiom_dependencies": {
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_1.definition_P015L016_EnumeratedSet": [
       "propext",
@@ -656,6 +656,26 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.twoElementPartialOrders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.TwoElementPartialOrders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.threeElementPartialOrders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.ThreeElementPartialOrders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.powerSetPartialOrder": [
       "propext",
       "Classical.choice",
@@ -694,6 +714,26 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.boundedRationalIntervalNotComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BoundedRationalIntervalNotComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.fourPointSetWithoutLeastUpperBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FourPointSetWithoutLeastUpperBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.nonemptyFiniteSubsetHasBounds": [
       "propext",
       "Classical.choice",
@@ -716,6 +756,36 @@
       "Quot.sound"
     ],
     "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.PowerSetCompleteComplementedDistributive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.finiteBooleanAlgebraRepresentation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.FiniteBooleanAlgebraRepresentation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.booleanAlgebraSetRepresentation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.BooleanAlgebraSetRepresentation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.infiniteBooleanAlgebraNeedNotBePowerSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kaplansky.SetTheoryAndMetricSpaces.Section1_3.InfiniteBooleanAlgebraNeedNotBePowerSet": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -830,8 +900,11 @@
   "lean_source_sha256": {
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_1/Inclusion.lean": "a8407023440836b1322a8fe96a46f9d4be18bc6a582f2ec9ad840dc0a9dedcdb",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean": "24535ec6e446079e76ec2be59a2fbe54ce353105794df7b27dbabea0d9f7c63e",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Examples.lean": "cb113e210b9991a9315f49e47739147aa5560279abbe54134e4bb5f93c13e681",
     "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Orders.lean": "2b0e8b4c4132697987799802e7af81515e55ee2f92e2983d0611ea0024910e67",
-    "Kaplansky/SetTheoryAndMetricSpaces.lean": "cc49b70048d3a959fa7ec18d4c78c66fd309b4a91cd1eeb5a5a7ae2148dca7ef",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/Representation.lean": "019c19ec40f9136d35b516c27119daa7eafc5199586eb9ff71758c4d3fd8630a",
+    "Kaplansky/SetTheoryAndMetricSpaces/Section1_3/SmallOrders.lean": "b3b1e28af718f9208aa76182901b321c61957e596c75fab1af2d73bd4c6b3a3d",
+    "Kaplansky/SetTheoryAndMetricSpaces.lean": "c7cd8942d232d04adf05cd2815872412f32858968e59425cdce831bd226739af",
     "Kaplansky.lean": "840ad3d7e356216597ff8a6a4e216ad4aef56cd05d6de5a73520451dccb1ddff"
   }
 }
