@@ -3660,7 +3660,12 @@
       "S11.prose-candidate.P051L042"
     ],
     "status": "inventoried",
-    "source_review": "image-reviewed"
+    "source_review": "image-reviewed",
+    "encoding_declarations": [
+      "Halmos.NaiveSetTheory.Foundation.InfinitySentence",
+      "Halmos.NaiveSetTheory.Foundation.InfinityMeaning"
+    ],
+    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
   },
   "S11.definition.P052L032": {
     "kind": "definition",
@@ -5384,7 +5389,12 @@
       "S09.definition.P043L025"
     ],
     "status": "inventoried",
-    "source_review": "image-reviewed"
+    "source_review": "image-reviewed",
+    "encoding_declarations": [
+      "Halmos.NaiveSetTheory.Foundation.ChoiceSentence",
+      "Halmos.NaiveSetTheory.Foundation.ChoiceMeaning"
+    ],
+    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
   },
   "S15.prose-candidate.P067L022": {
     "kind": "theorem",
@@ -7144,7 +7154,12 @@
       "S01.axiom.P010L035"
     ],
     "status": "inventoried",
-    "source_review": "image-reviewed"
+    "source_review": "image-reviewed",
+    "encoding_declarations": [
+      "Halmos.NaiveSetTheory.Foundation.SubstitutionInstance",
+      "Halmos.NaiveSetTheory.Foundation.SubstitutionMeaning"
+    ],
+    "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
   },
   "S19.prose-candidate.P083L020": {
     "kind": "theorem",

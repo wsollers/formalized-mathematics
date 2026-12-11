@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 47,
-  "checked_constants_including_aliases": 47,
+  "checked_declarations": 80,
+  "checked_constants_including_aliases": 80,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Foundation.ExtendLift": [
       "Quot.sound"
@@ -98,6 +98,69 @@
       "propext",
       "Quot.sound"
     ],
+    "Halmos.NaiveSetTheory.Foundation.PairMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.OrderedPairMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.GraphValueMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.FunctionOnMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.NonemptyMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.EmptyMeaning": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.SuccessorMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.InfinityMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.ChoiceMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.FiberValuation": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.FiberMeaning": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.FiberGraphValuation": [
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.SubstitutionMeaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Halmos.NaiveSetTheory.Foundation.UsedRegisteredSources": [
+      "propext",
+      "Quot.sound"
+    ],
     "Halmos.NaiveSetTheory.Foundation.Formula": [],
     "Halmos.NaiveSetTheory.Foundation.Negation": [],
     "Halmos.NaiveSetTheory.Foundation.Disjunction": [],
@@ -122,15 +185,36 @@
     "Halmos.NaiveSetTheory.Foundation.PowersSentence": [],
     "Halmos.NaiveSetTheory.Foundation.EarlySourceInstance": [],
     "Halmos.NaiveSetTheory.Foundation.EarlySourceTheory": [],
-    "Halmos.NaiveSetTheory.Foundation.FreeOccurs": []
+    "Halmos.NaiveSetTheory.Foundation.FreeOccurs": [],
+    "Halmos.NaiveSetTheory.Foundation.PairFormula": [],
+    "Halmos.NaiveSetTheory.Foundation.IsPair": [],
+    "Halmos.NaiveSetTheory.Foundation.OrderedPairFormula": [],
+    "Halmos.NaiveSetTheory.Foundation.IsOrderedPair": [],
+    "Halmos.NaiveSetTheory.Foundation.GraphValueFormula": [],
+    "Halmos.NaiveSetTheory.Foundation.GraphValue": [],
+    "Halmos.NaiveSetTheory.Foundation.FunctionOnFormula": [],
+    "Halmos.NaiveSetTheory.Foundation.IsFunctionOn": [],
+    "Halmos.NaiveSetTheory.Foundation.NonemptyFormula": [],
+    "Halmos.NaiveSetTheory.Foundation.GraphDomainExact": [],
+    "Halmos.NaiveSetTheory.Foundation.EmptyDomainGraphEmpty": [],
+    "Halmos.NaiveSetTheory.Foundation.EmptyFormula": [],
+    "Halmos.NaiveSetTheory.Foundation.SuccessorFormula": [],
+    "Halmos.NaiveSetTheory.Foundation.InfinitySentence": [],
+    "Halmos.NaiveSetTheory.Foundation.ChoiceSentence": [],
+    "Halmos.NaiveSetTheory.Foundation.FiberInstance": [],
+    "Halmos.NaiveSetTheory.Foundation.SubstitutionInstance": [],
+    "Halmos.NaiveSetTheory.Foundation.SourceInstance": [],
+    "Halmos.NaiveSetTheory.Foundation.SourceTheory": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Foundation/Dependencies.lean": "0148f22842b5a8c14cdcd50240d8e04a79e2f79dd6d70d9edb2681d8541271fe",
+    "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean": "abc00c21e2e435bba5f13796ed7684f4c31cd286b2027b01aeffc66d9fdb60ed",
     "Halmos/NaiveSetTheory/Foundation/Logic.lean": "24047e12bc2fb6fa1e87d10efb3d5c6c559932848d7b09959cb150e1a41bb461",
+    "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean": "0f8cd57d68d93712104e19c1c77e2d91d4d9cdc46eee91ee2b424ac009966758",
     "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean": "37df7d7f16dc9765495ef614ce8b2f89556f4bb6672ddedae82886e25be39e1c",
-    "Halmos/NaiveSetTheory.lean": "a0b4477f757d23966602a2e6e89f9c652b4c70f199d35b3f09c685d19dd56705",
+    "Halmos/NaiveSetTheory.lean": "76dcd7545453b636f8c3c66ac7df171e85940c40e1e17a7ef1586812a691f9be",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
-  "scope": "All pages audited; 47 verified logic/source-encoding helpers; first five named axioms encoded; zero verified book declarations.",
-  "manifest_sha256": "a1e9547927984569e1de6d58c3d455649ee3028006bd9fd2ef04d9ad1f63b85d"
+  "scope": "All pages audited; 80 verified logic/source-encoding helpers; all eight named source axioms encoded; zero verified book declarations.",
+  "manifest_sha256": "7e8f55e2b494bb1967ba9e7311e74b4383e55059eab8b8e02b43a249cb265861"
 }

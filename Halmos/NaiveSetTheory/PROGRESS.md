@@ -1,6 +1,6 @@
 # Halmos: Naive Set Theory
 
-Source audit and early-axiom encoding checkpoint, 2026-12-10. **The book is not formalized.**
+Source audit and eight-axiom encoding checkpoint, 2026-12-10. **The book is not formalized.**
 
 | Measure | Count |
 |---|---:|
@@ -17,7 +17,7 @@ Source audit and early-axiom encoding checkpoint, 2026-12-10. **The book is not 
 | Open source metatheory issues | 2 |
 | Implemented book declarations | 0 |
 | Verified book declarations | 0 |
-| Verified supporting logic declarations | 47 |
+| Verified supporting logic declarations | 80 |
 
 The preceding source increment added 85 reviewed items in sections 24-25
 and audited the front matter and index. All 25 sections now have page-level accounting. PDF 9 and
@@ -45,17 +45,19 @@ The chosen representation is explicit first-order syntax and derivations from
 registered source axioms, preserving untyped membership and sentence schemes
 without adding Foundation or unrestricted comprehension. The first logic module now implements syntax, interpretation,
 capture-safe variable substitution, classical deduction and soundness, with
-47 verified helpers. The first five named source axioms now have encoded formulas and
-proved semantic bridges. Source-instance tracing and pruning are checked.
-Infinity, Choice, Substitution, and conservative definition extensions remain
-unimplemented. See REPRESENTATION.md for the proof obligations.
+80 verified helpers. All eight named source axioms now have encoded formulas
+and proved semantic bridges. Source-instance tracing and pruning are checked.
+Conservative definitions, the temporary existence assumption, and integration
+of source declarations/aliases with derivations remain outstanding. See
+REPRESENTATION.md for the proof obligations.
 
-The current increment adds 24 verified helpers: exact source-occurrence lists,
-proof-preserving theory pruning, soundness using only those occurrences,
-semantic encodings of Extension, Specification, Pairing, Unions and Powers,
-and a restricted source-instance register. The source's weaker containing-set
-forms and specification free-variable convention are preserved. Source entries
-link their encoding bridges but remain inventoried, not claimed proved.
+The current increment adds 33 verified helpers: exact pair and Kuratowski-pair
+encodings, graph values and exact-domain functions, Infinity, Choice and the
+Substitution scheme, and a full source-instance register. Choice retains the
+nonempty-index hypothesis. Substitution collects whole fiber sets; its input
+condition is an encoded formula, and fresh fiber/graph variables cannot capture
+its parameters. Exact-domain and empty-domain graph properties are proved.
+Source entries link encoding bridges but remain inventoried, not claimed proved.
 
 ## Validation
 
@@ -65,10 +67,10 @@ link their encoding bridges but remain inventoried, not claimed proved.
 - All 858 dependency entries were checked for cycles; none were found.
 - Full-book acceptance correctly fails for unfinished source scope and proofs.
 - Root README remains empty; source text and PDF images remain outside Git.
-- Changes are confined to Halmos files and its dedicated regression test.
-- All 47 logic helper declarations pass the compiler axiom audit.
+- This increment changes only Halmos files.
+- All 80 logic helper declarations pass the compiler axiom audit.
 
-The compiler audit verifies 47 supporting logic declarations and zero book
+The compiler audit verifies 80 supporting logic declarations and zero book
 declarations. The soundness proof covers every inference constructor; concrete
 models additionally refute empty-theory contradiction and capture-unsafe
 generalization. These checks do not prove source-theory consistency. The verification checkpoint
@@ -78,8 +80,9 @@ records the current manifest hash. See BUILD.md for reproduction commands.
 
 1. Specify the two remaining metatheoretic claims with explicit theories and
    hypotheses; settle the final source-inventory acceptance scope.
-2. Encode Infinity, Choice and Substitution, integrate source declarations
-   with the checked register, and add syntactic substitution/closedness machinery.
+2. Integrate source declarations and their aliases with the checked register,
+   encode the temporary existence assumption, and add syntactic substitution
+   and closedness machinery.
    Then formalize source statements and conservative definitions in dependency
    order. Maintain both Lean and source-axiom audits.
 3. Run full-book acceptance only after all source and proof work is complete.

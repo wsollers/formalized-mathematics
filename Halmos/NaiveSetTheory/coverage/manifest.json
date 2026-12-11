@@ -2049,7 +2049,12 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "There exists a set containing zero and containing x+ whenever it contains x. This is an encoded source axiom, not an unrestricted comprehension principle."
+      "summary": "There exists a set containing zero and containing x+ whenever it contains x. This is an encoded source axiom, not an unrestricted comprehension principle.",
+      "encoding_declarations": [
+        "Halmos.NaiveSetTheory.Foundation.InfinitySentence",
+        "Halmos.NaiveSetTheory.Foundation.InfinityMeaning"
+      ],
+      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
     },
     {
       "id": "S11.prose-candidate.P052L034",
@@ -3260,7 +3265,12 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "The product of a nonempty family of nonempty sets is nonempty. Encode this source axiom with its explicit nonempty index condition."
+      "summary": "The product of a nonempty family of nonempty sets is nonempty. Encode this source axiom with its explicit nonempty index condition.",
+      "encoding_declarations": [
+        "Halmos.NaiveSetTheory.Foundation.ChoiceSentence",
+        "Halmos.NaiveSetTheory.Foundation.ChoiceMeaning"
+      ],
+      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
     },
     {
       "id": "S15.prose-candidate.P067L022",
@@ -4405,7 +4415,12 @@
       "status": "inventoried",
       "source_review": "image-reviewed",
       "lean_file": null,
-      "summary": "For each encoded sentence S(a,b) with parameters: if for every a in A there is a set B with b in B iff S(a,b), there is a function F with domain A assigning exactly that set B to a. Respect free-variable and parameter side conditions; this is the source set-valued substitution scheme."
+      "summary": "For each encoded sentence S(a,b) with parameters: if for every a in A there is a set B with b in B iff S(a,b), there is a function F with domain A assigning exactly that set B to a. Respect free-variable and parameter side conditions; this is the source set-valued substitution scheme.",
+      "encoding_declarations": [
+        "Halmos.NaiveSetTheory.Foundation.SubstitutionInstance",
+        "Halmos.NaiveSetTheory.Foundation.SubstitutionMeaning"
+      ],
+      "encoding_status": "Semantic encoding bridge verified; source item remains inventoried pending its declaration/alias and derivation integration."
     },
     {
       "id": "S19.prose-candidate.P083L020",
@@ -22089,6 +22104,303 @@
       "readable_alias": null,
       "purpose": "Track free occurrences through binders and enforce the source specification convention that x occurs freely.",
       "lean_file": "Halmos/NaiveSetTheory/Foundation/SourceAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.PairFormula",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.PairFormula",
+      "readable_alias": null,
+      "purpose": "Formula for an exact unordered pair.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.IsPair",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.IsPair",
+      "readable_alias": null,
+      "purpose": "Independent semantic unordered-pair predicate.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.PairMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.PairMeaning",
+      "readable_alias": null,
+      "purpose": "Interpretation agrees with unordered-pair membership.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.OrderedPairFormula",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.OrderedPairFormula",
+      "readable_alias": null,
+      "purpose": "Kuratowski ordered-pair formula using two exact pair witnesses.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.IsOrderedPair",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.IsOrderedPair",
+      "readable_alias": null,
+      "purpose": "Independent semantic Kuratowski-pair predicate.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.OrderedPairMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.OrderedPairMeaning",
+      "readable_alias": null,
+      "purpose": "Interpretation agrees with the Kuratowski pair predicate.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.GraphValueFormula",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.GraphValueFormula",
+      "readable_alias": null,
+      "purpose": "Graph value encoded as membership of an ordered pair.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.GraphValue",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.GraphValue",
+      "readable_alias": null,
+      "purpose": "Independent semantic graph-value predicate.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.GraphValueMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.GraphValueMeaning",
+      "readable_alias": null,
+      "purpose": "Interpretation agrees with graph evaluation.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.FunctionOnFormula",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.FunctionOnFormula",
+      "readable_alias": null,
+      "purpose": "Function graph formula with purity, totality, uniqueness and exact domain.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.IsFunctionOn",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.IsFunctionOn",
+      "readable_alias": null,
+      "purpose": "Independent semantic function-graph predicate.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.FunctionOnMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.FunctionOnMeaning",
+      "readable_alias": null,
+      "purpose": "Interpretation agrees with function-graph semantics.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.NonemptyFormula",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.NonemptyFormula",
+      "readable_alias": null,
+      "purpose": "Nonempty-set formula.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.NonemptyMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.NonemptyMeaning",
+      "readable_alias": null,
+      "purpose": "Interpretation agrees with having a member.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.GraphDomainExact",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.GraphDomainExact",
+      "readable_alias": null,
+      "purpose": "A function graph has exactly its prescribed domain.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.EmptyDomainGraphEmpty",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.EmptyDomainGraphEmpty",
+      "readable_alias": null,
+      "purpose": "A function graph on an empty domain has no junk members.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/GraphEncoding.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.EmptyFormula",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.EmptyFormula",
+      "readable_alias": null,
+      "purpose": "Empty-set formula.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.SuccessorFormula",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.SuccessorFormula",
+      "readable_alias": null,
+      "purpose": "Exact von Neumann successor formula.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.EmptyMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.EmptyMeaning",
+      "readable_alias": null,
+      "purpose": "Interpretation of empty-set formula.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.SuccessorMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.SuccessorMeaning",
+      "readable_alias": null,
+      "purpose": "Interpretation of successor formula.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.InfinitySentence",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InfinitySentence",
+      "readable_alias": null,
+      "purpose": "Expanded source Infinity sentence.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.InfinityMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.InfinityMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of Infinity.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.ChoiceSentence",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ChoiceSentence",
+      "readable_alias": null,
+      "purpose": "Source Choice with nonempty indexed family and selection graph.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.ChoiceMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.ChoiceMeaning",
+      "readable_alias": null,
+      "purpose": "Independent semantic interpretation of Choice.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.FiberInstance",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.FiberInstance",
+      "readable_alias": null,
+      "purpose": "Fiber-set formula with a fresh fiber witness.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.FiberValuation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.FiberValuation",
+      "readable_alias": null,
+      "purpose": "The fiber witness does not enter the condition valuation.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.FiberMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.FiberMeaning",
+      "readable_alias": null,
+      "purpose": "Interpretation of a whole fiber set.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.FiberGraphValuation",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.FiberGraphValuation",
+      "readable_alias": null,
+      "purpose": "Inserting a function graph does not capture condition parameters.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.SubstitutionInstance",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.SubstitutionInstance",
+      "readable_alias": null,
+      "purpose": "Source Substitution scheme over encoded formulas.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.SubstitutionMeaning",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.SubstitutionMeaning",
+      "readable_alias": null,
+      "purpose": "Independent interpretation collecting whole fibers into a function graph.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.SourceInstance",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.SourceInstance",
+      "readable_alias": null,
+      "purpose": "Register containing all eight named source principles.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.SourceTheory",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.SourceTheory",
+      "readable_alias": null,
+      "purpose": "Every theory formula is a registered source instance.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "logic.UsedRegisteredSources",
+      "lean_declaration": "Halmos.NaiveSetTheory.Foundation.UsedRegisteredSources",
+      "readable_alias": null,
+      "purpose": "Dependency pruning preserves full source-instance registration.",
+      "lean_file": "Halmos/NaiveSetTheory/Foundation/RemainingAxioms.lean",
       "status": "verified",
       "dependencies": []
     }

@@ -3,9 +3,9 @@
 No Halmos book declaration has been implemented. The first logic module now
 implements explicit first-order syntax, semantic interpretation, capture-safe
 variable substitution, a classical deduction calculus, and its soundness proof.
-The 47 supporting declarations are verified separately from book coverage.
-Five named source axioms have semantic encodings; the remaining axioms and
-book derivations are outstanding.
+The 80 supporting declarations are verified separately from book coverage.
+All eight named source axioms have semantic encodings; source declaration
+integration and book derivations remain outstanding.
 
 Halmos studies pure, untyped sets with sets as members. A single ambient
 `Set alpha` cannot replace this: it does not provide the book's same-domain
@@ -123,9 +123,9 @@ empty-theory contradiction. `NoCapturedGeneralization` uses a two-element
 structure to refute a capture-unsafe inference. These checks are not proofs of
 consistency, model existence, or completeness for Halmos's source theory.
 
-Still required: Infinity, Choice and Substitution encodings, further closedness
-bookkeeping, syntactic substitution laws for manipulating derivations, and
-conservative definitions. The sound calculus is infrastructure;
+Still required: source declaration integration, the temporary existence
+assumption, further closedness bookkeeping, syntactic substitution laws for
+manipulating derivations, and conservative definitions. The sound calculus is infrastructure;
 no source entry is promoted to verified because this module compiles.
 
 ## Remaining metatheory targets
@@ -183,8 +183,51 @@ The semantic bridge holds for any formula, but registration enforces the
 source condition. No scheme over arbitrary Lean predicates is introduced.
 
 `EarlySourceInstance` accepts only these five principles, and `UsedEarlySources`
-proves that pruning preserves this restriction. Infinity, Choice, Substitution,
-and the temporary existence assumption are not yet registered. The five source
-inventory entries reference their verified encoding helpers while retaining
+proves that pruning preserves this restriction. The early register remains available as a
+restricted theory; the full register below includes the remaining three named
+principles. The temporary existence assumption is not yet registered. The
+source inventory entries reference their verified encoding helpers while retaining
 inventoried status: source declaration/alias and derivation integration are
 still needed. No global Lean axiom or set-theory model has been introduced.
+
+## Graphs and the remaining three named axioms
+
+`Foundation/GraphEncoding.lean` defines formula macros and independently written
+semantic predicates for exact unordered pairs, Kuratowski ordered pairs,
+graph values, and function graphs. Every macro has a proved interpretation
+biconditional. A function graph contains only ordered pairs, is total on its
+specified domain, is globally single-valued, and has no values outside that
+domain. The explicit last condition avoids relying on unproved pair-coordinate
+uniqueness during this encoding stage. `GraphDomainExact` proves the domain
+biconditional; `EmptyDomainGraphEmpty` rules out junk in an empty-domain graph.
+The usual existence/uniqueness and conservative-definition bridges from earlier
+source axioms still require derivations. These formulas do not assert those
+bridges or introduce set constructors as primitive function symbols.
+
+`Foundation/RemainingAxioms.lean` expands Infinity into existence of a set
+containing an empty set and an exact successor of every member. Empty sets and
+successors use membership formulas, with no primitive numerals or successor
+functions. Uniqueness will be supplied from Extension in the derivation layer.
+
+Choice uses an actual family graph on a nonempty index set, with nonempty
+values, and asserts a selection graph on exactly the same domain whose value
+belongs to each family value. It does not silently replace the source axiom by
+an assertion about arbitrary Lean families, and it does not drop the source's
+nonempty-index hypothesis. Empty-index products remain a separate theorem.
+
+Substitution takes an encoded formula with distinguished indices for the fiber
+element, input, and ambient input set, followed by free parameters. The
+antecedent requires each fiber to exist as a set; the conclusion supplies a
+function graph whose values are those whole fibers. `FiberValuation` proves
+that the fiber witness is fresh, and `FiberGraphValuation` proves that inserting
+the function graph preserves the condition's parameters. `SubstitutionMeaning`
+checks the complete formula against the independently written semantic claim.
+It is not the relation of individual input/element pairs and is not a scheme
+over arbitrary Lean predicates.
+
+`SourceInstance` registers the five early principles plus Infinity, Choice,
+and formula instances of Substitution. `UsedRegisteredSources` verifies that
+source-dependency pruning preserves this full register. All eight source
+inventory entries link their checked encoding declarations. They remain
+inventoried until source-specific declaration/alias and proof integration is
+finished; this checkpoint does not inflate book proof counts.
