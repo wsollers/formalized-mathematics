@@ -12,6 +12,13 @@ The mixed-depth enumeration uses Mathlib's existing ZFSet, not a new set theory.
 The inclusion tables state every inclusion, and both small powerset exercises
 list all subsets as well as their counts. No section was re-audited.
 
+Section 1.2 is complete: all 57 source entries, including all ten exercises
+and their separately tracked parts, use Mathlib set operations. The indexed
+complement identities explicitly handle empty families inside U. Exercise 9
+uses Mathlib's Boolean-algebra-to-Boolean-ring construction on `Set A`, the
+sets of elements of A; its unit is the full subtype A. No new foundations
+or implementation helpers were introduced.
+
 “Cited from Mathlib” counts direct definition aliases and direct theorem
 citations. “Proved here” counts local arguments composed with Mathlib lemmas
 or tactics, including the concrete examples. Every cited name is recorded in
@@ -20,7 +27,7 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | Section | Items | Verified | Cited from Mathlib | Proved here | Open |
 |---|---:|---:|---:|---:|---:|
 | 1.1 | 27 | 27 | 18 | 9 | 0 |
-| 1.2 | 57 | 0 | 0 | 0 | 57 |
+| 1.2 | 57 | 57 | 36 | 21 | 0 |
 | 1.3 | 70 | 0 | 0 | 0 | 70 |
 | 1.4 | 39 | 0 | 0 | 0 | 39 |
 | 1.5 | 17 | 0 | 0 | 0 | 17 |
@@ -50,12 +57,12 @@ or tactics, including the concrete examples. Every cited name is recorded in
 
 Numbered theorems verified: **0/79**.
 
-Validation: the full `lake build` and Kaplansky checker pass. All 27 source
-declarations and 27 direct aliases pass the transitive axiom audit. The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 84 source
+declarations and 84 direct aliases pass the transitive axiom audit. The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
 
-Next: Section 1.2, using its existing reviewed summaries and corrections.
+Next: Section 1.3, using its existing reviewed summaries and corrections.
 Sections 1.4 onward will be audited individually just before formalization.
 The rest of the book remains open; a successful build is not full coverage.

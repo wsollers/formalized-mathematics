@@ -316,11 +316,12 @@
       "dependencies": [
         "1.2.definition.P018L006O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "An element lies in the intersection exactly when it belongs to both sets.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.mem_inter_iff",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.prose-candidate.P018L027",
@@ -341,11 +342,12 @@
         "1.1.prose-candidate.P016L032",
         "1.1.theorem.P016L040O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "The intersection equals A exactly when A is included in B.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_eq_left",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.prose-candidate.P018L042",
@@ -366,11 +368,12 @@
         "1.1.prose-candidate.P016L032",
         "1.1.theorem.P016L040O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "The union equals A exactly when B is included in A.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.union_eq_left",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.prose-candidate.P020L038",
@@ -389,11 +392,12 @@
       "dependencies": [
         "1.1.prose-candidate.P015L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "Relative to a specified ambient set U, the complement of A consists of elements in U that do not belong to A.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.diff",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.prose-candidate.P021L025",
@@ -412,11 +416,12 @@
       "dependencies": [
         "1.1.prose-candidate.P015L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "A minus B consists of elements of A outside B; B need not be included in A.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.diff",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.prose-candidate.P021L029",
@@ -436,11 +441,12 @@
         "1.2.prose-candidate.P020L038",
         "1.2.prose-candidate.P021L025"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "Relative complementation of A in U is the difference U minus A.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.diff",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.prose-candidate.P021L039",
@@ -459,11 +465,12 @@
       "dependencies": [
         "1.1.prose-candidate.P015L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "The intersection of three sets consists of the elements common to all three.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.prose-candidate.P022L009",
@@ -482,11 +489,12 @@
       "dependencies": [
         "1.1.prose-candidate.P015L012"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "For any index type, including an empty one, intersection consists of ambient elements belonging to every member of the family.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.iInter",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.exercise-1",
@@ -505,11 +513,12 @@
       "dependencies": [
         "1.2.equation.P020L018O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "Prove equation (5-prime).",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.union_inter_distrib_left",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.exercise-2",
@@ -531,11 +540,12 @@
         "1.2.equation.P020L043O01",
         "1.2.equation.P020L044O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "Prove equations (6), (7), (8), and (9), retaining the ambient inclusion hypotheses.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-3",
@@ -557,11 +567,12 @@
         "1.2.definition.P018L030O01",
         "1.2.prose-candidate.P020L038"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "Describe the three set combinations of positive even, odd, and multiple-of-three integers and verify distributivity.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-4",
@@ -583,11 +594,12 @@
         "1.1.prose-candidate.P016L032",
         "1.1.theorem.P016L040O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "The union of A intersect B with C equals A intersect the union of B and C exactly when C is included in A.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_union_distrib_left",
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-5",
@@ -609,11 +621,12 @@
         "1.1.definition.P016L009O01",
         "1.1.prose-candidate.P016L032"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "For subsets A and B of U, A intersects the relative complement of B trivially exactly when A is included in B.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-6",
@@ -633,11 +646,12 @@
         "1.2.definition.P018L006O01",
         "1.2.definition.P018L030O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "For finite sets A and B, the cardinalities of their intersection and union sum to the sum of their cardinalities.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.ncard_inter_add_ncard_union",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.exercise-7",
@@ -658,11 +672,12 @@
         "1.2.definition.P018L030O01",
         "1.2.definition.P018L006O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "Prove both difference De Morgan laws, double difference, and the symmetric-difference identity.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-8",
@@ -685,11 +700,12 @@
         "1.2.definition.P018L006O01",
         "1.2.definition.P018L030O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "Prove the two indexed distributive laws and both indexed De Morgan laws, with intersections relative to U for the complement clauses.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-9",
@@ -710,11 +726,12 @@
         "1.2.definition.P023L008O01",
         "1.2.definition.P018L006O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "Symmetric difference distributes under intersection, and the power set with these operations is a commutative ring with identity and every element idempotent.",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-10",
@@ -734,11 +751,12 @@
         "1.2.definition.P023L017O01",
         "1.2.definition.P018L006O01"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "summary": "The intersection of two cofinite subsets of A is cofinite in A.",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.Finite.union",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.definition.P023L027",
@@ -11911,14 +11929,15 @@
         "printed_page": "4",
         "line_start": 6
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Intersection consists of the elements common to both sets.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.intersection",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.Intersection",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.definition.P018L030O01",
@@ -11932,14 +11951,15 @@
         "printed_page": "4",
         "line_start": 30
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Union consists of elements in at least one of the two sets.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.union",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.Union",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.union",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P018L020O01",
@@ -11953,8 +11973,8 @@
         "printed_page": "4",
         "line_start": 20
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Interchanging the two sets preserves intersection.",
       "dependencies": [
@@ -11963,7 +11983,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_1",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionIsCommutative",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_comm",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P018L021O01",
@@ -11977,8 +11998,8 @@
         "printed_page": "4",
         "line_start": 21
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The two bracketings of a triple intersection coincide.",
       "dependencies": [
@@ -11987,7 +12008,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_2",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionIsAssociative",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_assoc",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P018L028O01",
@@ -12001,8 +12023,8 @@
         "printed_page": "4",
         "line_start": 28
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Intersecting any set with the empty set yields the empty set.",
       "dependencies": [
@@ -12012,7 +12034,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_4",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionWithEmptySet",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_empty",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P018L040O01",
@@ -12026,8 +12049,8 @@
         "printed_page": "4",
         "line_start": 40
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Interchanging the two sets preserves union.",
       "dependencies": [
@@ -12036,7 +12059,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_1_prime",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.UnionIsCommutative",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.union_comm",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P018L041O01",
@@ -12050,8 +12074,8 @@
         "printed_page": "4",
         "line_start": 41
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The two bracketings of a triple union coincide.",
       "dependencies": [
@@ -12060,7 +12084,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_2_prime",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.UnionIsAssociative",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.union_assoc",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P018L043O01",
@@ -12074,8 +12099,8 @@
         "printed_page": "4",
         "line_start": 43
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The union of a set and the empty set equals the original set.",
       "dependencies": [
@@ -12085,7 +12110,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_4_prime",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.UnionWithEmptySet",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.union_empty",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.1.example.P015L018O01",
@@ -12266,8 +12292,8 @@
         "printed_page": "4",
         "line_start": 12
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The intersection of {2,4} and {2,7} is {2}.",
       "dependencies": [
@@ -12276,7 +12302,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.example_P018L012_IntersectionExampleA",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionExampleA",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.2.example.P018L013O01",
@@ -12290,8 +12317,8 @@
         "printed_page": "4",
         "line_start": 13
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The intersection of {2,3,7} and {2,7} is {2,7}.",
       "dependencies": [
@@ -12300,7 +12327,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.example_P018L013_IntersectionExampleB",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionExampleB",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.2.example.P018L014O01",
@@ -12314,8 +12342,8 @@
         "printed_page": "4",
         "line_start": 14
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The intersection of {2,3} and {4,7} is empty.",
       "dependencies": [
@@ -12324,7 +12352,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.example_P018L014_IntersectionExampleC",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionExampleC",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.2.example.P018L036O01",
@@ -12338,8 +12367,8 @@
         "printed_page": "4",
         "line_start": 36
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "For the three preceding pairs, the unions are {2,4,7}, {2,3,7}, and {2,3,4,7}.",
       "dependencies": [
@@ -12348,7 +12377,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.example_P018L036_UnionExamples",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.UnionExamples",
-      "mathlib_reference": null
+      "mathlib_reference": null,
+      "proof_origin": "local"
     },
     {
       "id": "1.2.equation.P019L021O01",
@@ -12362,8 +12392,8 @@
         "printed_page": "5",
         "line_start": 21
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Intersection distributes over binary union.",
       "dependencies": [
@@ -12373,7 +12403,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_5",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionDistributesOverUnion",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_union_distrib_left",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P020L018O01",
@@ -12387,8 +12418,8 @@
         "printed_page": "6",
         "line_start": 18
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Union distributes over binary intersection.",
       "dependencies": [
@@ -12398,7 +12429,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_5_prime",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.UnionDistributesOverIntersection",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.union_inter_distrib_left",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P020L040O01",
@@ -12412,8 +12444,8 @@
         "printed_page": "6",
         "line_start": 40
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "For A included in U, complementing A twice relative to U yields A.",
       "dependencies": [
@@ -12423,7 +12455,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_6",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.RelativeComplementInvolution",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.sdiff_sdiff_cancel_left",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P020L041O01",
@@ -12437,8 +12470,8 @@
         "printed_page": "6",
         "line_start": 41
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "For A included in U, A meets its relative complement in the empty set and their union is U.",
       "dependencies": [
@@ -12451,7 +12484,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_7",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.RelativeComplementPartition",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.sdiff_union_of_subset",
+      "proof_origin": "local"
     },
     {
       "id": "1.2.equation.P020L043O01",
@@ -12465,8 +12499,8 @@
         "printed_page": "6",
         "line_start": 43
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Relative complement of an intersection equals the union of the relative complements for subsets of U.",
       "dependencies": [
@@ -12477,7 +12511,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_8",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.RelativeComplementOfIntersection",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.sdiff_inter",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P020L044O01",
@@ -12491,8 +12526,8 @@
         "printed_page": "6",
         "line_start": 44
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Relative complement of a union equals the intersection of relative complements for subsets of U.",
       "dependencies": [
@@ -12503,7 +12538,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_9",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.RelativeComplementOfUnion",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.sdiff_inter_sdiff",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.theorem.P021L007O01",
@@ -12517,8 +12553,8 @@
         "printed_page": "7",
         "line_start": 7
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Two subsets of U with equal complements relative to U are equal.",
       "dependencies": [
@@ -12526,7 +12562,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.relativeComplementDeterminesSubset",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.RelativeComplementDeterminesSubset",
-      "mathlib_reference": null
+      "mathlib_reference": "sdiff_right_inj",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.theorem.P021L027O01",
@@ -12540,8 +12577,8 @@
         "printed_page": "7",
         "line_start": 27
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Subtracting B from A equals subtracting the intersection of A and B from A.",
       "dependencies": [
@@ -12551,7 +12588,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.differenceRestrictsRightOperand",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.DifferenceRestrictsRightOperand",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.sdiff_inter_self_eq_sdiff",
+      "proof_origin": "local"
     },
     {
       "id": "1.2.theorem.P021L040O01",
@@ -12565,8 +12603,8 @@
         "printed_page": "7",
         "line_start": 40
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The direct three-set intersection agrees with both bracketings of binary intersection.",
       "dependencies": [
@@ -12576,7 +12614,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.tripleIntersectionRegrouping",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.TripleIntersectionRegrouping",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_assoc",
+      "proof_origin": "local"
     },
     {
       "id": "1.2.definition.P022L011O01",
@@ -12590,8 +12629,8 @@
         "printed_page": "8",
         "line_start": 11
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "For any index type, union consists of elements belonging to at least one indexed set.",
       "dependencies": [
@@ -12599,7 +12638,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.indexedUnion",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IndexedUnion",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.iUnion",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.definition.P021L043O01",
@@ -12613,8 +12653,8 @@
         "printed_page": "7",
         "line_start": 43
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Finite intersections are the indexed intersections over a finite index set.",
       "dependencies": [
@@ -12622,7 +12662,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.finiteIntersection",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.FiniteIntersection",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.iInter",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.definition.P022L029O01",
@@ -12636,14 +12677,15 @@
         "printed_page": "8",
         "line_start": 29
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "For a finite set A, o(A) denotes its number of elements.",
       "dependencies": [],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.definition_P022L029_FiniteSetCardinalityNotation",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.FiniteSetCardinalityNotation",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.ncard",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.definition.P023L008O01",
@@ -12657,8 +12699,8 @@
         "printed_page": "9",
         "line_start": 8
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The symmetric difference of A and B is the union of A minus B and B minus A.",
       "dependencies": [
@@ -12667,7 +12709,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.symmetricDifference",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.SymmetricDifference",
-      "mathlib_reference": null
+      "mathlib_reference": "symmDiff",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.definition.P023L017O01",
@@ -12681,8 +12724,8 @@
         "printed_page": "9",
         "line_start": 17
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "A subset B of A is cofinite in A if A minus B is finite.",
       "dependencies": [
@@ -12691,7 +12734,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.definition_P023L017_CofiniteSubset",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.CofiniteSubset",
-      "mathlib_reference": null
+      "mathlib_reference": "Filter.cofinite",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.exercise-part.P022L023O01",
@@ -12705,8 +12749,8 @@
         "printed_page": "8",
         "line_start": 23
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The three requested sets are positive multiples of six, positive odd integers not divisible by three, and positive integers odd or divisible by three.",
       "dependencies": [
@@ -12717,7 +12761,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_3_a",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.PositiveIntegerSetDescriptions",
-      "mathlib_reference": null
+      "mathlib_reference": "Nat.even_iff",
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-part.P022L025O01",
@@ -12731,8 +12776,8 @@
         "printed_page": "8",
         "line_start": 25
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Verify intersection distributivity for the specified arithmetic subsets.",
       "dependencies": [
@@ -12740,7 +12785,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_3_b",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.PositiveIntegerDistributivity",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_union_distrib_left",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.exercise-part.P022L035O01",
@@ -12754,8 +12800,8 @@
         "printed_page": "8",
         "line_start": 35
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Subtracting a union from C gives the intersection of the two differences.",
       "dependencies": [
@@ -12765,7 +12811,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_7_a",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.DifferenceOfUnion",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.sdiff_inter_sdiff",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.exercise-part.P022L036O01",
@@ -12779,8 +12826,8 @@
         "printed_page": "8",
         "line_start": 36
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Subtracting an intersection from C gives the union of the two differences.",
       "dependencies": [
@@ -12790,7 +12837,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_7_b",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.DifferenceOfIntersection",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.sdiff_inter",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.exercise-part.P022L037O01",
@@ -12804,8 +12852,8 @@
         "printed_page": "8",
         "line_start": 37
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "B minus the difference B minus A equals A intersect B.",
       "dependencies": [
@@ -12814,7 +12862,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_7_c",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.DoubleDifference",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.sdiff_sdiff_right",
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-part.P022L038O01",
@@ -12828,8 +12877,8 @@
         "printed_page": "8",
         "line_start": 38
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The union of the two directed differences equals the union minus the intersection.",
       "dependencies": [
@@ -12839,7 +12888,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_7_d",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.SymmetricDifferenceAsUnionMinusIntersection",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.symmDiff_def",
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-part.P022L043O01",
@@ -12853,8 +12903,8 @@
         "printed_page": "8",
         "line_start": 43
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Union with a fixed set commutes with arbitrary indexed intersection in an ambient type.",
       "dependencies": [
@@ -12863,7 +12913,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_8_a",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.UnionDistributesOverIndexedIntersection",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.union_iInter",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.exercise-part.P022L044O01",
@@ -12877,8 +12928,8 @@
         "printed_page": "8",
         "line_start": 44
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Intersection with a fixed set commutes with arbitrary indexed union.",
       "dependencies": [
@@ -12887,7 +12938,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_8_b",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionDistributesOverIndexedUnion",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_iUnion",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.exercise-part.P023L005O01",
@@ -12901,8 +12953,8 @@
         "printed_page": "9",
         "line_start": 5
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Inside U, complement of an indexed union equals the intersection inside U of the complements; valid for an empty index family.",
       "dependencies": [
@@ -12912,7 +12964,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_8_c",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.RelativeComplementOfIndexedUnion",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.mem_iUnion",
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-part.P023L006O01",
@@ -12926,8 +12979,8 @@
         "printed_page": "9",
         "line_start": 6
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Inside U, complement of an indexed intersection equals the union of the complements; valid for an empty index family.",
       "dependencies": [
@@ -12937,7 +12990,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_8_d",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.RelativeComplementOfIndexedIntersection",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.sdiff_iInter",
+      "proof_origin": "local"
     },
     {
       "id": "1.2.exercise-part.P023L011O01",
@@ -12951,8 +13005,8 @@
         "printed_page": "9",
         "line_start": 11
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Intersection distributes over symmetric difference.",
       "dependencies": [
@@ -12961,7 +13015,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_9_a",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.IntersectionDistributesOverSymmetricDifference",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_symmDiff_distrib_left",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.exercise-part.P023L012O01",
@@ -12975,8 +13030,8 @@
         "printed_page": "9",
         "line_start": 12
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "Subsets of A form a commutative ring with unit A under symmetric difference and intersection; every element is idempotent.",
       "dependencies": [
@@ -12986,7 +13041,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.exercise_9_b",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.BooleanRingOfSubsets",
-      "mathlib_reference": null
+      "mathlib_reference": "BooleanAlgebra.toBooleanRing",
+      "proof_origin": "mathlib"
     },
     {
       "id": "1.2.equation.P021L014O01",
@@ -13000,8 +13056,8 @@
         "printed_page": "7",
         "line_start": 14
       },
-      "status": "inventoried",
-      "lean_file": null,
+      "status": "verified",
+      "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Section1_2/Operations.lean",
       "source_review": "image-reviewed",
       "summary": "The complements of the two distributive expressions agree inside the union of A, B and C.",
       "dependencies": [
@@ -13010,7 +13066,8 @@
       ],
       "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.equation_5_double_prime",
       "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Section1_2.ComplementsOfDistributiveExpressionsAgree",
-      "mathlib_reference": null
+      "mathlib_reference": "Set.inter_union_distrib_left",
+      "proof_origin": "local"
     },
     {
       "id": "1.3.defining-property.P023L031O01",

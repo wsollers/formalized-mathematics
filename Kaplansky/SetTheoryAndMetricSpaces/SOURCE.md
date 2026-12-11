@@ -98,3 +98,10 @@ The reviewed Section 1.1 items now use Mathlib notions and proofs, with
 `proof_origin` distinguishes direct citations/aliases from local arguments.
 Source identifiers, summaries, dependencies and completed audit decisions
 remain unchanged. The mixed-depth empty-set example uses Mathlib ZFSet.
+
+Section 1.2 now has 57 verified entries using the existing audited summaries.
+The arithmetic exercise and all separately inventoried subparts are included.
+Mathlib references were checked in Lean. Powersets in the ring exercise are
+`Set A`, where A is the subtype of elements of the ambient set; the ring unit
+is `Set.univ` of that subtype, namely A itself. The relative complement and
+empty-index corrections from the audit are retained.
