@@ -63,14 +63,14 @@ or tactics, including the concrete examples. Every cited name is recorded in
 | 6.2 | 16 | 16 | 4 | 12 | 0 |
 | 6.3 | 25 | 25 | 6 | 19 | 0 |
 | A1 | 27 | 27 | 6 | 21 | 0 |
-| A2 | 29 | 26 | 16 | 10 | 3 |
-| A3 | 9 | 0 | 0 | 0 | 9 |
+| A2 | 29 | 27 | 16 | 11 | 2 |
+| A3 | 51 | 0 | 0 | 0 | 51 |
 
 Numbered theorems verified: **79/79**.
 
-Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 837 source
-declarations, one supporting theorem, and their 838 direct aliases pass the
-transitive axiom audit (1676 constants total). The
+Validation: `lake build Kaplansky` and the Kaplansky checker pass. All 838 source
+declarations, one supporting theorem, and their 839 direct aliases pass the
+transitive axiom audit (1678 constants total). The
 11 Kaplansky checker tests pass, including the new import/search-tactic
 restrictions and dependency-cycle check. No forbidden proof construct or
 Landau import occurs in Kaplansky; Landau has no Mathlib imports.
@@ -193,3 +193,5 @@ The Section 5.1 completion discussion was verified in `1a457bd`. Appendix 2 is f
 Appendix 2 definitions and initial algebra results were committed as `40a3c25`. Four further claims are verified: maximal extension of proper subgroups in finitely generated groups, descending finite p-power subgroups, stabilization of the transfinite Ulm filtration, and the quotient ZMod p module. Stabilization uses noninjectivity of an ordinal-indexed map into a small subgroup lattice. The build and checker verified 835 source items plus one supporting theorem (1672 declarations and aliases). Five Appendix 2 claims/examples remain.
 
 Appendix 2 subgroup and filtration results were committed as `5cec898`. Both nonexistence examples are now verified: the additive rationals have no maximal proper subgroup, and their zero-multiplication nonunital ring has no maximal proper two-sided ideal. The proof transports the subgroup result through an order isomorphism of ideal and subgroup lattices. The build and checker verified 837 source items plus one supporting theorem (1676 declarations and aliases). Three Appendix 2 results remain.
+
+Appendix 2 counterexamples were committed as `f41e21a`. The arbitrary-rank free-subgroup theorem is now verified: a well-order on an ambient basis supplies leading-coefficient ideals, chosen generators give an independent family, and well-founded descent proves spanning. No finite-rank hypothesis is added. The build and checker verified 838 source items plus one supporting theorem (1678 declarations and aliases). The two external Ulm classification claims remain unproved with explicit reasons in issues.json. Appendix 3 is fully image-audited, recovering 51 items and recording the empty-space, isometry-surjectivity and T1 conventions.

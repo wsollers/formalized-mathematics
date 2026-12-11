@@ -290,3 +290,9 @@ The passage from (31) to an infinite inner product needs absolute summability: b
 PDF images 136–140 were inspected. The initial ring definition does not assume a unit. The printed ideal conditions are insufficient: the empty subset is closed under the two stated operations, and the nonnegative integers are closed under addition and absorption in the zero-multiplication integer ring but not additive inverses. Use Mathlib TwoSidedIdeal, with its additive subgroup requirements.
 
 Basis statements include zero vector spaces. Maximal-extension statements assume the starting ideal or subgroup is proper. The transfinite p-power filtration starts at the whole group at ordinal zero; its successor rule does not apply to zero. Ulm classification retains the source assumption that the stabilized subgroup is zero, namely reduced p-primary groups. Without it, a nonzero divisible primary group and the zero group both have all Ulm invariants zero, so simply discarding the divisible component is not a harmless isomorphism-preserving normalization.
+
+## Appendix 3: topology conventions
+
+PDF images 141–146 were inspected (146 is blank). The printed connectedness condition allows the empty space; use Mathlib PreconnectedSpace, with ConnectedSpace reserved for nonempty spaces. An isometry need not be surjective (the inclusion of a singleton into a two-point metric space is a counterexample), so the homeomorphism statement explicitly requires bijectivity.
+
+The equivalence between countable compactness and every infinite subset having an ordinary accumulation point requires T1. Without it, a countably infinite discrete family of indiscrete two-point fibers has the latter property (the partner of any selected point is an accumulation point) but its countable cover by fibers has no finite subcover. Compactness and normality otherwise do not acquire unstated separation hypotheses. Product metrizability keeps nontrivial factors and permits an empty index type.

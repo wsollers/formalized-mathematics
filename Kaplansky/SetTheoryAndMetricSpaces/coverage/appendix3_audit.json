@@ -1,0 +1,35 @@
+{
+  "section": "A3",
+  "source_span": {
+    "start": [
+      141,
+      6
+    ],
+    "end": [
+      145,
+      24
+    ]
+  },
+  "review": "complete",
+  "evidence": "PDF images 141–146 inspected alongside cached text; page 146 is blank.",
+  "paragraph_accounting": {
+    "141:6-24": "Introduction excluded; topology, open axioms, metric topology and indiscrete counterexample retained.",
+    "142:3-27": "Closed sets/axioms, closed-set topology construction, neighborhoods, sequences, closed/sequence implication and failed converse, continuity definitions and criteria retained.",
+    "142:28-45": "UniformSpace alias retained; explanatory discussion about choosing additional structure is context. Homeomorphism definition, bijective-isometry comparison, compactness invariance and failure for completeness retained.",
+    "143:3-11": "Four countability definitions and separation claims retained.",
+    "143:12-26": "Three compactness notions, nonequivalence examples and corrected T1 accumulation-point bridge retained. Historical terminology is context.",
+    "143:27-43": "Local compactness and properness, implication and counterexamples retained. Connectedness/discreteness definitions and real/discrete examples retained. Pedagogical rationale excluded.",
+    "143:44-144:28": "Hausdorff/subspace definitions, compact-nonclosed example and compact-Hausdorff closedness retained. Proof-local neighborhoods not separate results; Bourbaki nomenclature is historical.",
+    "144:29-45": "Normality, Tietze and metric specialization retained. Nagata–Smirnov is explicitly not stated in the source and is an external reading suggestion, not an extractable theorem.",
+    "145:3-18": "Product basis, Tychonoff and exact metrizability criterion retained.",
+    "145:19-24": "Historical survey and external Cocompactness citation; no concrete mathematical statement is given.",
+    "146": "Blank page, reviewed."
+  },
+  "domain_decisions": [
+    "Connectedness as printed allows the empty space and is PreconnectedSpace.",
+    "The isometry/homeomorphism claim requires a bijective isometry; arbitrary isometries need not be onto.",
+    "Countable compactness versus the ordinary accumulation-point property needs T1 for equivalence.",
+    "Compact and normal do not implicitly impose Hausdorff/T1.",
+    "Product metrizability retains nontrivial factors; empty index sets are allowed."
+  ]
+}

@@ -109,5 +109,6 @@
   "6.1.prose-candidate.P121L031": "Continuation of Theorem 76, all five properties retained there.",
   "A1.prose-candidate.P132L013": "Continuation of the unnumbered metric theorem at A1.theorem.P132L012; no separate claim.",
   "A2.prose-candidate.P137L025": "Proof-local enumeration of supports in the proof of basis-cardinality invariance; retained in the full theorem at PDF 137 line 12.",
-  "A2.prose-candidate.P138L043": "Proof-local leading-coefficient subgroup in the proof that subgroups of free abelian groups are free; the full subgroup theorem is retained at PDF 138 line 24."
+  "A2.prose-candidate.P138L043": "Proof-local leading-coefficient subgroup in the proof that subgroups of free abelian groups are free; the full subgroup theorem is retained at PDF 138 line 24.",
+  "A3.prose-candidate.P141L006": "Introductory statement of the purpose of Appendix 3; the topology definition and claims are separately retained."
 }

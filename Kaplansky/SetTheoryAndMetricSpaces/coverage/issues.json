@@ -336,5 +336,47 @@
     "review": "PDF images 136–140 inspected.",
     "problem": "The printed ideal closure conditions omit nonemptiness and, for nonunital rings, additive inverses. The normalization G_lambda=0 excludes divisible components and must not be silently dropped from Ulm classification.",
     "resolution": "Use TwoSidedIdeal in possibly nonunital rings. Require reduced groups in the classification theorem; retain G_0=G and distinguish successor from nonzero limit stages."
+  },
+  {
+    "id": "appendix2-ulm-classification-open",
+    "status": "open",
+    "affected_items": [
+      "A2.theorem.P140L014O01",
+      "A2.example.P140L016O01"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 140,
+        "line_start": 14
+      }
+    ],
+    "problem": "The two external Ulm classification assertions are not yet proved.",
+    "review": "Mathlib was searched for Ulm classification and uncountable equal-invariant counterexamples; neither is available. The filtration, stabilization and invariant quotient module are proved locally.",
+    "resolution": "Retain both items as inventoried. Classification still needs extension of finite height-preserving partial isomorphisms and a countable back-and-forth construction. The failure without countability needs an actual pair of reduced uncountable primary groups with equal invariants and a nonisomorphism proof. No placeholder theorem or weakened finite-height/nonreduced statement is substituted."
+  },
+  {
+    "id": "appendix3-domain-conventions",
+    "status": "resolved",
+    "affected_items": [
+      "A3.definition.P143L034O01",
+      "A3.theorem.P142L041O01",
+      "A3.theorem.P143L026O01"
+    ],
+    "source_locations": [
+      {
+        "pdf_page": 142,
+        "line_start": 41
+      },
+      {
+        "pdf_page": 143,
+        "line_start": 26
+      },
+      {
+        "pdf_page": 143,
+        "line_start": 34
+      }
+    ],
+    "problem": "The source allows empty connected spaces, uses isometry as a comparison between whole spaces, and calls the accumulation-point property countable compactness without T1.",
+    "resolution": "Use PreconnectedSpace, require bijectivity for an isometry to yield a homeomorphism, and state the Mathlib countable-compactness/accumulation-point bridge under T1. A countably infinite discrete family of indiscrete two-point spaces witnesses why T1 cannot be omitted: every infinite set has an accumulation point but the countable cover by fibers has no finite subcover."
   }
 ]
