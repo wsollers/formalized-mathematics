@@ -1,0 +1,15 @@
+[
+  {
+    "id": "OCR-PROVENANCE",
+    "status": "open",
+    "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
+    "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
+    "reviewed_scope": "PDF 1-16 fully audited; PDF 17 partially audited. No library repair or alternate edition substitution performed."
+  },
+  {
+    "id": "FULL-BOOK-INVENTORY",
+    "status": "open",
+    "reason": "All body OCR paragraphs are registered, but this is not an exhaustive reviewed mathematical inventory. Named results, exercise subparts, proof-only claims, and unnumbered statements after the initial increment require page review.",
+    "resolution_required": "Proceed in book order, split/merge candidates with explicit image-reviewed dispositions, audit all pages and all numbered headings before full-inventory acceptance."
+  }
+]

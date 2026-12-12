@@ -1,0 +1,977 @@
+{
+  "P010L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed introductory motivation or assumed background; the irrationality announcement is counted at Example 1.1. The decimal sequence is presented as a motivating question, not an additional convergence theorem. Heading and notation introduce no additional result.",
+    "covered_by": []
+  },
+  "P010L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed introductory motivation or assumed background; the irrationality announcement is counted at Example 1.1. The decimal sequence is presented as a motivating question, not an additional convergence theorem. Heading and notation introduce no additional result.",
+    "covered_by": []
+  },
+  "P010L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed introductory motivation or assumed background; the irrationality announcement is counted at Example 1.1. The decimal sequence is presented as a motivating question, not an additional convergence theorem. Heading and notation introduce no additional result.",
+    "covered_by": []
+  },
+  "P010L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed introductory motivation or assumed background; the irrationality announcement is counted at Example 1.1. The decimal sequence is presented as a motivating question, not an additional convergence theorem. Heading and notation introduce no additional result.",
+    "covered_by": [
+      "P012L024.definition_1_4"
+    ]
+  },
+  "P010L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed introductory motivation or assumed background; the irrationality announcement is counted at Example 1.1. The decimal sequence is presented as a motivating question, not an additional convergence theorem. Heading and notation introduce no additional result.",
+    "covered_by": [
+      "P011L006.example_1_1"
+    ]
+  },
+  "P010L021": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed introductory motivation or assumed background; the irrationality announcement is counted at Example 1.1. The decimal sequence is presented as a motivating question, not an additional convergence theorem. Heading and notation introduce no additional result.",
+    "covered_by": []
+  },
+  "P010L023": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed introductory motivation or assumed background; the irrationality announcement is counted at Example 1.1. The decimal sequence is presented as a motivating question, not an additional convergence theorem. Heading and notation introduce no additional result.",
+    "covered_by": []
+  },
+  "P011L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed running header, section heading, continuation, proof step, or explanatory prose; no additional independent assertion beyond the linked reviewed items.",
+    "covered_by": []
+  },
+  "P011L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed running header, section heading, continuation, proof step, or explanatory prose; no additional independent assertion beyond the linked reviewed items.",
+    "covered_by": [
+      "P011L006.example_1_1"
+    ]
+  },
+  "P011L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L006.example_1_1"
+    ]
+  },
+  "P011L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L006.example_1_1"
+    ]
+  },
+  "P011L013": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L006.example_1_1"
+    ]
+  },
+  "P011L015": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L006.example_1_1"
+    ]
+  },
+  "P011L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L006.example_1_1"
+    ]
+  },
+  "P011L023": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L023.definition_P011L023",
+      "P011L024.definition_P011L024"
+    ]
+  },
+  "P011L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L028.claim_P011L028",
+      "P011L029.claim_P011L029"
+    ]
+  },
+  "P011L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L031.definition_P011L031"
+    ]
+  },
+  "P011L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L031.definition_P011L031",
+      "P011L033.identity_P011L033",
+      "P011L037.identity_P011L037"
+    ]
+  },
+  "P011L041": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L041.claim_P011L041"
+    ]
+  },
+  "P011L044": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L044.claim_P011L044"
+    ]
+  },
+  "P011L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P011L047.remark_1_2"
+    ]
+  },
+  "P012L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed running header, section heading, continuation, proof step, or explanatory prose; no additional independent assertion beyond the linked reviewed items.",
+    "covered_by": []
+  },
+  "P012L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed running header, section heading, continuation, proof step, or explanatory prose; no additional independent assertion beyond the linked reviewed items.",
+    "covered_by": []
+  },
+  "P012L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed running header, section heading, continuation, proof step, or explanatory prose; no additional independent assertion beyond the linked reviewed items.",
+    "covered_by": []
+  },
+  "P012L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L009.definition_1_3_membership"
+    ]
+  },
+  "P012L012": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L012.definition_1_3_nonmembership"
+    ]
+  },
+  "P012L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L014.definition_1_3_empty",
+      "P012L014.definition_1_3_nonempty"
+    ]
+  },
+  "P012L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L017.definition_1_3_subset",
+      "P012L017.definition_1_3_proper"
+    ]
+  },
+  "P012L021": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L021.claim_P012L021",
+      "P012L022.definition_1_3_equality"
+    ]
+  },
+  "P012L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L024.definition_1_4"
+    ]
+  },
+  "P012L027": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed running header, section heading, continuation, proof step, or explanatory prose; no additional independent assertion beyond the linked reviewed items.",
+    "covered_by": []
+  },
+  "P012L029": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L029.definition_1_5"
+    ]
+  },
+  "P012L032": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L029.definition_1_5"
+    ]
+  },
+  "P012L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L029.definition_1_5"
+    ]
+  },
+  "P012L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L029.definition_1_5"
+    ]
+  },
+  "P012L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L029.definition_1_5"
+    ]
+  },
+  "P012L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed running header, section heading, continuation, proof step, or explanatory prose; no additional independent assertion beyond the linked reviewed items.",
+    "covered_by": [
+      "P012L029.definition_1_5"
+    ]
+  },
+  "P012L044": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L044.claim_P012L044"
+    ]
+  },
+  "P012L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L047.definition_1_6",
+      "P012L048.example_1_6",
+      "P012L048.claim_P012L048"
+    ]
+  },
+  "P012L051": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L051.definition_1_7_upper",
+      "P012L051.definition_1_7_bounded_above"
+    ]
+  },
+  "P012L055": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P012L055.definition_1_7_lower",
+      "P012L055.definition_1_7_bounded_below"
+    ]
+  },
+  "P013L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed running header, section heading, continuation, proof step, or explanatory prose; no additional independent assertion beyond the linked reviewed items.",
+    "covered_by": []
+  },
+  "P013L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L003.definition_1_8_supremum"
+    ]
+  },
+  "P013L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L003.definition_1_8_supremum"
+    ]
+  },
+  "P013L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L003.definition_1_8_supremum",
+      "P013L009.claim_P013L009"
+    ]
+  },
+  "P013L012": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L003.definition_1_8_supremum"
+    ]
+  },
+  "P013L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L014.definition_1_8_infimum"
+    ]
+  },
+  "P013L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L014.definition_1_8_infimum"
+    ]
+  },
+  "P013L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L014.definition_1_8_infimum"
+    ]
+  },
+  "P013L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed running header, section heading, continuation, proof step, or explanatory prose; no additional independent assertion beyond the linked reviewed items.",
+    "covered_by": []
+  },
+  "P013L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L024.example_1_9a_upperBounds",
+      "P013L024.example_1_9a_bddAbove",
+      "P013L024.example_1_9a_noSupremum"
+    ]
+  },
+  "P013L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L024.example_1_9a_upperBounds",
+      "P013L024.example_1_9a_bddAbove",
+      "P013L024.example_1_9a_noSupremum",
+      "P013L029.example_1_9a_lowerBounds",
+      "P013L029.example_1_9a_bddBelow",
+      "P013L029.example_1_9a_noInfimum"
+    ]
+  },
+  "P013L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L029.example_1_9a_lowerBounds",
+      "P013L029.example_1_9a_bddBelow",
+      "P013L029.example_1_9a_noInfimum"
+    ]
+  },
+  "P013L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L029.example_1_9a_lowerBounds",
+      "P013L029.example_1_9a_bddBelow",
+      "P013L029.example_1_9a_noInfimum",
+      "P013L034.definition_1_9b_open",
+      "P013L035.definition_1_9b_closed",
+      "P013L034.example_1_9b_open",
+      "P013L034.example_1_9b_closed"
+    ]
+  },
+  "P013L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L034.definition_1_9b_open",
+      "P013L035.definition_1_9b_closed",
+      "P013L034.example_1_9b_open",
+      "P013L034.example_1_9b_closed"
+    ]
+  },
+  "P013L040": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L034.example_1_9b_open",
+      "P013L034.example_1_9b_closed",
+      "P013L041.definition_1_9c",
+      "P013L041.example_1_9c_supremum",
+      "P013L041.example_1_9c_infimum"
+    ]
+  },
+  "P013L044": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph split into the listed source statements/definitions; OCR paragraph boundaries and display fragments are not independent mathematical items.",
+    "covered_by": [
+      "P013L044.definition_1_10",
+      "P013L047.example_1_10"
+    ]
+  },
+  "P014L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L003.theorem_1_11"
+    ]
+  },
+  "P014L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L003.theorem_1_11"
+    ]
+  },
+  "P014L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L003.theorem_1_11"
+    ]
+  },
+  "P014L016": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L003.theorem_1_11"
+    ]
+  },
+  "P014L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L003.theorem_1_11"
+    ]
+  },
+  "P014L021": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L003.theorem_1_11"
+    ]
+  },
+  "P014L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P014L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12"
+    ]
+  },
+  "P014L030": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12"
+    ]
+  },
+  "P014L032": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P014L032.field_A1"
+    ]
+  },
+  "P014L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P014L034.field_A2"
+    ]
+  },
+  "P014L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P014L036.field_A3",
+      "P014L037.field_A4"
+    ]
+  },
+  "P014L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P014L039.field_A5"
+    ]
+  },
+  "P014L041": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P014L039.field_A5"
+    ]
+  },
+  "P014L043": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12"
+    ]
+  },
+  "P014L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P014L045.field_M1"
+    ]
+  },
+  "P014L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P014L047.field_M2"
+    ]
+  },
+  "P014L049": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P014L049.field_M3",
+      "P014L050.field_M4",
+      "P014L051.field_M5"
+    ]
+  },
+  "P014L053": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P014L051.field_M5"
+    ]
+  },
+  "P015L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12"
+    ]
+  },
+  "P015L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P015L003.field_D"
+    ]
+  },
+  "P015L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P015L003.field_D"
+    ]
+  },
+  "P015L008": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P014L026.definition_1_12",
+      "P015L003.field_D"
+    ]
+  },
+  "P015L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P015L012": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P015L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P015L016": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P015L016.remark_1_13a"
+    ]
+  },
+  "P015L021": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P015L021.remark_1_13b"
+    ]
+  },
+  "P015L025": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P015L030": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P015L032.proposition_1_14a",
+      "P015L033.proposition_1_14b",
+      "P015L034.proposition_1_14c",
+      "P015L035.proposition_1_14d"
+    ]
+  },
+  "P015L032": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P015L032.proposition_1_14a",
+      "P015L033.proposition_1_14b",
+      "P015L034.proposition_1_14c",
+      "P015L035.proposition_1_14d"
+    ]
+  },
+  "P015L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P015L032.proposition_1_14a",
+      "P015L033.proposition_1_14b",
+      "P015L034.proposition_1_14c",
+      "P015L035.proposition_1_14d"
+    ]
+  },
+  "P015L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P015L032.proposition_1_14a",
+      "P015L033.proposition_1_14b",
+      "P015L034.proposition_1_14c",
+      "P015L035.proposition_1_14d"
+    ]
+  },
+  "P015L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P015L032.proposition_1_14a",
+      "P015L033.proposition_1_14b",
+      "P015L034.proposition_1_14c",
+      "P015L035.proposition_1_14d"
+    ]
+  },
+  "P015L044": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P015L032.proposition_1_14a",
+      "P015L033.proposition_1_14b",
+      "P015L034.proposition_1_14c",
+      "P015L035.proposition_1_14d"
+    ]
+  },
+  "P015L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P015L032.proposition_1_14a",
+      "P015L033.proposition_1_14b",
+      "P015L034.proposition_1_14c",
+      "P015L035.proposition_1_14d"
+    ]
+  },
+  "P016L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P016L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P016L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P016L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P016L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P016L012": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P016L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L014.proposition_1_15a",
+      "P016L015.proposition_1_15b"
+    ]
+  },
+  "P016L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L017.proposition_1_15c",
+      "P016L018.proposition_1_15d"
+    ]
+  },
+  "P016L020": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L024.proposition_1_16a",
+      "P016L026.proposition_1_16b",
+      "P016L028.proposition_1_16c",
+      "P016L030.proposition_1_16d"
+    ]
+  },
+  "P016L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L024.proposition_1_16a",
+      "P016L026.proposition_1_16b",
+      "P016L028.proposition_1_16c",
+      "P016L030.proposition_1_16d"
+    ]
+  },
+  "P016L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L024.proposition_1_16a"
+    ]
+  },
+  "P016L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L026.proposition_1_16b"
+    ]
+  },
+  "P016L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L028.proposition_1_16c"
+    ]
+  },
+  "P016L030": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L030.proposition_1_16d"
+    ]
+  },
+  "P016L032": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L024.proposition_1_16a",
+      "P016L026.proposition_1_16b",
+      "P016L028.proposition_1_16c",
+      "P016L030.proposition_1_16d"
+    ]
+  },
+  "P016L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L024.proposition_1_16a",
+      "P016L026.proposition_1_16b",
+      "P016L028.proposition_1_16c",
+      "P016L030.proposition_1_16d"
+    ]
+  },
+  "P016L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L024.proposition_1_16a",
+      "P016L026.proposition_1_16b",
+      "P016L028.proposition_1_16c",
+      "P016L030.proposition_1_16d"
+    ]
+  },
+  "P016L043": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L024.proposition_1_16a",
+      "P016L026.proposition_1_16b",
+      "P016L028.proposition_1_16c",
+      "P016L030.proposition_1_16d"
+    ]
+  },
+  "P016L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L024.proposition_1_16a",
+      "P016L026.proposition_1_16b",
+      "P016L028.proposition_1_16c",
+      "P016L030.proposition_1_16d"
+    ]
+  },
+  "P016L049": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L049.definition_1_17"
+    ]
+  },
+  "P016L051": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L049.definition_1_17",
+      "P016L051.orderedField_i",
+      "P016L052.orderedField_ii"
+    ]
+  },
+  "P016L054": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L054.definition_1_17_positive",
+      "P016L054.definition_1_17_negative"
+    ]
+  },
+  "P016L056": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P016L058": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P016L058.example_1_17",
+      "P016L062.claim_P016L062"
+    ]
+  },
+  "P016L062": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P017L005.proposition_1_18a",
+      "P017L007.proposition_1_18b",
+      "P017L009.proposition_1_18c",
+      "P017L011.proposition_1_18d",
+      "P017L012.proposition_1_18e",
+      "P016L062.claim_P016L062"
+    ]
+  },
+  "P017L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P017L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": []
+  },
+  "P017L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P017L005.proposition_1_18a"
+    ]
+  },
+  "P017L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P017L007.proposition_1_18b"
+    ]
+  },
+  "P017L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P017L009.proposition_1_18c"
+    ]
+  },
+  "P017L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P017L011.proposition_1_18d",
+      "P017L012.proposition_1_18e"
+    ]
+  },
+  "P017L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P017L005.proposition_1_18a",
+      "P017L007.proposition_1_18b",
+      "P017L009.proposition_1_18c",
+      "P017L011.proposition_1_18d",
+      "P017L012.proposition_1_18e"
+    ]
+  },
+  "P017L020": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P017L005.proposition_1_18a",
+      "P017L007.proposition_1_18b",
+      "P017L009.proposition_1_18c",
+      "P017L011.proposition_1_18d",
+      "P017L012.proposition_1_18e"
+    ]
+  },
+  "P017L023": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P017L005.proposition_1_18a",
+      "P017L007.proposition_1_18b",
+      "P017L009.proposition_1_18c",
+      "P017L011.proposition_1_18d",
+      "P017L012.proposition_1_18e"
+    ]
+  },
+  "P017L025": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P017L005.proposition_1_18a",
+      "P017L007.proposition_1_18b",
+      "P017L009.proposition_1_18c",
+      "P017L011.proposition_1_18d",
+      "P017L012.proposition_1_18e"
+    ]
+  },
+  "P017L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source paragraph, heading, display fragment, or proof continuation; statements and subparts are counted in the linked curated entries. Explanatory conventions and proof steps are not duplicate source results.",
+    "covered_by": [
+      "P017L005.proposition_1_18a",
+      "P017L007.proposition_1_18b",
+      "P017L009.proposition_1_18c",
+      "P017L011.proposition_1_18d",
+      "P017L012.proposition_1_18e"
+    ]
+  }
+}

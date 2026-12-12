@@ -1,0 +1,1966 @@
+[
+  {
+    "id": "P011L006.example_1_1",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 6,
+      "line_end": 21
+    },
+    "original_identifier": "1.1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "No rational number has square two.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NoRationalSquareIsTwo",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P011L023.definition_P011L023",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 23,
+      "line_end": 26
+    },
+    "original_identifier": "1.1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A consists of positive rational numbers with square less than two.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_P011L023",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsBelowSquareRootTwo",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P011L024.definition_P011L024",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 24,
+      "line_end": 26
+    },
+    "original_identifier": "1.1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "B consists of positive rational numbers with square greater than two.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_P011L024",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsAboveSquareRootTwo",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P011L031.definition_P011L031",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 31,
+      "line_end": 35
+    },
+    "original_identifier": "1.1 (3)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The rational transformation is (2p+2)/(p+2).",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_P011L031",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalGapTransform",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P011L033.identity_P011L033",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 33,
+      "line_end": 35
+    },
+    "original_identifier": "1.1 (3)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "For positive p the transformation equals p minus (p squared minus two)/(p+2).",
+    "dependencies": [
+      "P011L031.definition_P011L031"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.identity_P011L033",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalGapTransformCorrection",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P011L037.identity_P011L037",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 37,
+      "line_end": 39
+    },
+    "original_identifier": "1.1 (4)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The transformed square minus two equals 2(p squared minus two)/(p+2) squared.",
+    "dependencies": [
+      "P011L031.definition_P011L031"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.identity_P011L037",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalGapTransformSquare",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P011L041.claim_P011L041",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "original_identifier": "1.1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "For p in A, the specified transformation lies in A and is strictly greater than p.",
+    "dependencies": [
+      "P011L023.definition_P011L023",
+      "P011L031.definition_P011L031",
+      "P011L037.identity_P011L037"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P011L041",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalGapTransformIncreasesBelow",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P011L044.claim_P011L044",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 44,
+      "line_end": 45
+    },
+    "original_identifier": "1.1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "For p in B, the specified transformation lies in B and is strictly less than p.",
+    "dependencies": [
+      "P011L024.definition_P011L024",
+      "P011L031.definition_P011L031",
+      "P011L037.identity_P011L037"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P011L044",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalGapTransformDecreasesAbove",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P011L028.claim_P011L028",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 28,
+      "line_end": 29
+    },
+    "original_identifier": "1.1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Every element of A has a strictly greater element of A; A has no largest element.",
+    "dependencies": [
+      "P011L023.definition_P011L023",
+      "P011L031.definition_P011L031",
+      "P011L041.claim_P011L041"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P011L028",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsBelowSquareRootTwoHaveNoLargest",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P011L029.claim_P011L029",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 29,
+      "line_end": 29
+    },
+    "original_identifier": "1.1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Every element of B has a strictly smaller element of B; B has no smallest element.",
+    "dependencies": [
+      "P011L024.definition_P011L024",
+      "P011L031.definition_P011L031",
+      "P011L044.claim_P011L044"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P011L029",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsAboveSquareRootTwoHaveNoSmallest",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P011L047.remark_1_2",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 11,
+      "printed_page": "2",
+      "line_start": 47,
+      "line_end": 51
+    },
+    "original_identifier": "1.2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The arithmetic mean of two distinct ordered rationals lies strictly between them.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.remark_1_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalMidpointStrictlyBetween",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Introduction.lean"
+  },
+  {
+    "id": "P012L009.definition_1_3_membership",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 9,
+      "line_end": 10
+    },
+    "original_identifier": "1.3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Set membership is represented by Mathlib membership in Set.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_3_membership",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SetMembership",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L012.definition_1_3_nonmembership",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 12,
+      "line_end": 12
+    },
+    "original_identifier": "1.3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Nonmembership is negated set membership.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_3_nonmembership",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SetNonmembership",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L014.definition_1_3_empty",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 14,
+      "line_end": 15
+    },
+    "original_identifier": "1.3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A set is empty exactly when it has no elements.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_3_empty",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EmptySetCharacterization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L014.definition_1_3_nonempty",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 14,
+      "line_end": 15
+    },
+    "original_identifier": "1.3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A nonempty set has at least one element.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_3_nonempty",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonemptySet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L017.definition_1_3_subset",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 17,
+      "line_end": 20
+    },
+    "original_identifier": "1.3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Subset inclusion means every element of the first set belongs to the second.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_3_subset",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SubsetCharacterization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L017.definition_1_3_proper",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 17,
+      "line_end": 20
+    },
+    "original_identifier": "1.3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Proper inclusion is inclusion together with an element in the larger set absent from the smaller.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_3_proper",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ProperSubsetCharacterization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L021.claim_P012L021",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 21,
+      "line_end": 21
+    },
+    "original_identifier": "1.3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Every set is included in itself.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P012L021",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EverySetIsSubsetOfItself",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L022.definition_1_3_equality",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 22,
+      "line_end": 22
+    },
+    "original_identifier": "1.3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Set equality is equivalent to mutual inclusion.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_3_equality",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SetEqualityByMutualInclusion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L024.definition_1_4",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 24,
+      "line_end": 25
+    },
+    "original_identifier": "1.4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The rational number system is represented by the existing Mathlib rational type.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalNumbers",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L029.definition_1_5",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 29,
+      "line_end": 40
+    },
+    "original_identifier": "1.5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "An order is an irreflexive transitive trichotomous relation, equivalently a transitive relation satisfying exclusive trichotomy.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.StrictTotalOrderRelation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L047.definition_1_6",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 47,
+      "line_end": 47
+    },
+    "original_identifier": "1.6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "An ordered set is a carrier equipped with a strict total order relation.",
+    "dependencies": [
+      "P012L029.definition_1_5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.OrderedSetStructure",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L044.claim_P012L044",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 44,
+      "line_end": 45
+    },
+    "original_identifier": "1.5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Non-strict comparison means strict comparison or equality, equivalently the reverse strict comparison fails.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P012L044",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonStrictOrderCharacterizations",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L048.example_1_6",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 48,
+      "line_end": 49
+    },
+    "original_identifier": "1.6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Rational numbers with their usual strict order form a strict total order.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsAreStrictlyTotallyOrdered",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L048.claim_P012L048",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 48,
+      "line_end": 49
+    },
+    "original_identifier": "1.6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "One rational is less than another exactly when their difference is positive.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P012L048",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalOrderByPositiveDifference",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L051.definition_1_7_upper",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 51,
+      "line_end": 53
+    },
+    "original_identifier": "1.7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Upper bounds dominate every member of the set.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_7_upper",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.UpperBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L051.definition_1_7_bounded_above",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 51,
+      "line_end": 53
+    },
+    "original_identifier": "1.7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Boundedness above means existence of an upper bound in the ambient carrier.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_7_bounded_above",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.BoundedAbove",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L055.definition_1_7_lower",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 55,
+      "line_end": 55
+    },
+    "original_identifier": "1.7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Lower bounds are below every member of the set.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_7_lower",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.LowerBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P012L055.definition_1_7_bounded_below",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 12,
+      "printed_page": "3",
+      "line_start": 55,
+      "line_end": 55
+    },
+    "original_identifier": "1.7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Boundedness below means existence of a lower bound in the ambient carrier.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_7_bounded_below",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.BoundedBelow",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P013L003.definition_1_8_supremum",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 3,
+      "line_end": 12
+    },
+    "original_identifier": "1.8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A supremum is an upper bound with no strictly smaller upper bound.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_8_supremum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SupremumCharacterization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P013L009.claim_P013L009",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 9,
+      "line_end": 10
+    },
+    "original_identifier": "1.8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A set has at most one supremum.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P013L009",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SupremumIsUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P013L014.definition_1_8_infimum",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 14,
+      "line_end": 20
+    },
+    "original_identifier": "1.8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "An infimum is a lower bound with no strictly greater lower bound.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_8_infimum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.InfimumCharacterization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/OrderedSets.lean"
+  },
+  {
+    "id": "P013L024.example_1_9a_upperBounds",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 24,
+      "line_end": 28
+    },
+    "original_identifier": "1.9(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The rational upper bounds of A are exactly B.",
+    "dependencies": [
+      "P011L006.example_1_1",
+      "P011L023.definition_P011L023",
+      "P011L024.definition_P011L024",
+      "P011L028.claim_P011L028"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_9a_upperBounds",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.UpperBoundsOfRationalsBelowSquareRootTwo",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L024.example_1_9a_bddAbove",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 24,
+      "line_end": 28
+    },
+    "original_identifier": "1.9(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A is bounded above within the rationals.",
+    "dependencies": [
+      "P011L023.definition_P011L023",
+      "P011L024.definition_P011L024",
+      "P013L024.example_1_9a_upperBounds"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_9a_bddAbove",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsBelowSquareRootTwoAreBoundedAbove",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L024.example_1_9a_noSupremum",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 24,
+      "line_end": 28
+    },
+    "original_identifier": "1.9(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A has no supremum within the rationals.",
+    "dependencies": [
+      "P011L023.definition_P011L023",
+      "P011L024.definition_P011L024",
+      "P011L029.claim_P011L029",
+      "P013L024.example_1_9a_upperBounds"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_9a_noSupremum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsBelowSquareRootTwoHaveNoSupremum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L029.example_1_9a_lowerBounds",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 29,
+      "line_end": 33
+    },
+    "original_identifier": "1.9(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The rational lower bounds of B are A together with all nonpositive rationals.",
+    "dependencies": [
+      "P011L006.example_1_1",
+      "P011L023.definition_P011L023",
+      "P011L024.definition_P011L024",
+      "P011L029.claim_P011L029"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_9a_lowerBounds",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.LowerBoundsOfRationalsAboveSquareRootTwo",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L029.example_1_9a_bddBelow",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 29,
+      "line_end": 33
+    },
+    "original_identifier": "1.9(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "B is bounded below within the rationals.",
+    "dependencies": [
+      "P011L024.definition_P011L024",
+      "P013L029.example_1_9a_lowerBounds"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_9a_bddBelow",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsAboveSquareRootTwoAreBoundedBelow",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L029.example_1_9a_noInfimum",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 29,
+      "line_end": 33
+    },
+    "original_identifier": "1.9(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "B has no infimum within the rationals.",
+    "dependencies": [
+      "P011L023.definition_P011L023",
+      "P011L024.definition_P011L024",
+      "P011L028.claim_P011L028",
+      "P013L029.example_1_9a_lowerBounds"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_9a_noInfimum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsAboveSquareRootTwoHaveNoInfimum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L034.definition_1_9b_open",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 34,
+      "line_end": 37
+    },
+    "original_identifier": "1.9(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The first example set consists of strictly negative rationals.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_9b_open",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NegativeRationals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L035.definition_1_9b_closed",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 35,
+      "line_end": 37
+    },
+    "original_identifier": "1.9(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The second example set consists of nonpositive rationals.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_9b_closed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonpositiveRationals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L034.example_1_9b_open",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 34,
+      "line_end": 40
+    },
+    "original_identifier": "1.9(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Zero is the supremum of the negative rationals but is not in that set.",
+    "dependencies": [
+      "P013L034.definition_1_9b_open"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_9b_open",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SupremumNeedNotBelongToSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L034.example_1_9b_closed",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 34,
+      "line_end": 40
+    },
+    "original_identifier": "1.9(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Zero is the supremum of the nonpositive rationals and is in that set.",
+    "dependencies": [
+      "P013L035.definition_1_9b_closed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_9b_closed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SupremumCanBelongToSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L041.definition_1_9c",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "original_identifier": "1.9(c)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The example set consists of reciprocals of positive integers, interpreted in the rationals.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_9c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveIntegerReciprocals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L041.example_1_9c_supremum",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "original_identifier": "1.9(c)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The positive integer reciprocals have supremum one, attained in the set.",
+    "dependencies": [
+      "P013L041.definition_1_9c"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_9c_supremum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ReciprocalsHaveMaximumOne",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L041.example_1_9c_infimum",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "original_identifier": "1.9(c)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The positive integer reciprocals have infimum zero, not attained in the set.",
+    "dependencies": [
+      "P013L041.definition_1_9c"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_9c_infimum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ReciprocalsHaveUnattainedInfimumZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L044.definition_1_10",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 44,
+      "line_end": 46
+    },
+    "original_identifier": "1.10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The least-upper-bound property requires a supremum for every nonempty bounded-above subset.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.LeastUpperBoundProperty",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P013L047.example_1_10",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 13,
+      "printed_page": "4",
+      "line_start": 47,
+      "line_end": 47
+    },
+    "original_identifier": "1.10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The rational order lacks the least-upper-bound property.",
+    "dependencies": [
+      "P011L023.definition_P011L023",
+      "P013L024.example_1_9a_bddAbove",
+      "P013L024.example_1_9a_noSupremum",
+      "P013L044.definition_1_10"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsLackLeastUpperBoundProperty",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P014L003.theorem_1_11",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 3,
+      "line_end": 22
+    },
+    "original_identifier": "1.11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "In a linearly ordered carrier with the least-upper-bound property, a nonempty bounded-below set has an infimum equal to the supremum of its lower bounds.",
+    "dependencies": [
+      "P013L044.definition_1_10"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.LeastUpperBoundPropertyGivesGreatestLowerBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Bounds.lean"
+  },
+  {
+    "id": "P014L026.definition_1_12",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 26,
+      "line_end": 8,
+      "pdf_page_end": 15
+    },
+    "original_identifier": "1.12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A field is represented by Mathlib Field on a carrier; source operations and laws are registered separately.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldStructure",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P014L032.field_A1",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 32,
+      "line_end": 32
+    },
+    "original_identifier": "1.12 (A1)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Field addition is a binary operation on the carrier.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_A1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldAdditionOperation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P014L034.field_A2",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 34,
+      "line_end": 34
+    },
+    "original_identifier": "1.12 (A2)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Addition is commutative.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_A2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldAdditionCommutative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P014L036.field_A3",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 36,
+      "line_end": 36
+    },
+    "original_identifier": "1.12 (A3)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Addition is associative.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_A3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldAdditionAssociative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P014L037.field_A4",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 37,
+      "line_end": 37
+    },
+    "original_identifier": "1.12 (A4)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Zero is an additive identity.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_A4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldAdditiveIdentity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P014L039.field_A5",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 39,
+      "line_end": 41
+    },
+    "original_identifier": "1.12 (A5)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Every element has an additive inverse.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_A5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldAdditiveInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P014L045.field_M1",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 45,
+      "line_end": 45
+    },
+    "original_identifier": "1.12 (M1)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Field multiplication is a binary operation on the carrier.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_M1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldMultiplicationOperation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P014L047.field_M2",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 47,
+      "line_end": 47
+    },
+    "original_identifier": "1.12 (M2)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Multiplication is commutative.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_M2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldMultiplicationCommutative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P014L049.field_M3",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 49,
+      "line_end": 49
+    },
+    "original_identifier": "1.12 (M3)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Multiplication is associative.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_M3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldMultiplicationAssociative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P014L050.field_M4",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 50,
+      "line_end": 50
+    },
+    "original_identifier": "1.12 (M4)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "One is a nonzero multiplicative identity.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_M4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldNonzeroMultiplicativeIdentity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P014L051.field_M5",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 14,
+      "printed_page": "5",
+      "line_start": 51,
+      "line_end": 53
+    },
+    "original_identifier": "1.12 (M5)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A nonzero element multiplied by its reciprocal is one.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_M5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldMultiplicativeInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P015L003.field_D",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 15,
+      "printed_page": "6",
+      "line_start": 3,
+      "line_end": 8
+    },
+    "original_identifier": "1.12 (D)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Multiplication distributes over addition.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.field_D",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldDistributiveLaw",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P015L016.remark_1_13a",
+    "kind": "notation",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 15,
+      "printed_page": "6",
+      "line_start": 16,
+      "line_end": 19
+    },
+    "original_identifier": "1.13(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Standard subtraction, division, association, squares, cubes and multiplication by two or three abbreviate the displayed field expressions.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.remark_1_13a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FieldArithmeticNotation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P015L021.remark_1_13b",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 15,
+      "printed_page": "6",
+      "line_start": 21,
+      "line_end": 23
+    },
+    "original_identifier": "1.13(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The rational numbers with usual operations form a field.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.remark_1_13b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsFormAField",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P015L032.proposition_1_14a",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 15,
+      "printed_page": "6",
+      "line_start": 32,
+      "line_end": 32
+    },
+    "original_identifier": "1.14(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Addition has left cancellation.",
+    "dependencies": [
+      "P014L034.field_A2",
+      "P014L036.field_A3",
+      "P014L037.field_A4",
+      "P014L039.field_A5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_14a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.AdditiveCancellation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P015L033.proposition_1_14b",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 15,
+      "printed_page": "6",
+      "line_start": 33,
+      "line_end": 33
+    },
+    "original_identifier": "1.14(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "An element that leaves a sum unchanged is zero.",
+    "dependencies": [
+      "P014L034.field_A2",
+      "P014L036.field_A3",
+      "P014L037.field_A4",
+      "P014L039.field_A5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_14b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.AdditiveIdentityUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P015L034.proposition_1_14c",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 15,
+      "printed_page": "6",
+      "line_start": 34,
+      "line_end": 34
+    },
+    "original_identifier": "1.14(c)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "An element summing with x to zero is the negative of x.",
+    "dependencies": [
+      "P014L034.field_A2",
+      "P014L036.field_A3",
+      "P014L037.field_A4",
+      "P014L039.field_A5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_14c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.AdditiveInverseUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P015L035.proposition_1_14d",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 15,
+      "printed_page": "6",
+      "line_start": 35,
+      "line_end": 35
+    },
+    "original_identifier": "1.14(d)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Double negation is the identity.",
+    "dependencies": [
+      "P014L034.field_A2",
+      "P014L036.field_A3",
+      "P014L037.field_A4",
+      "P014L039.field_A5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_14d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NegationIsInvolutive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L014.proposition_1_15a",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 14,
+      "line_end": 14
+    },
+    "original_identifier": "1.15(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Nonzero multiplication has left cancellation.",
+    "dependencies": [
+      "P014L047.field_M2",
+      "P014L049.field_M3",
+      "P014L050.field_M4",
+      "P014L051.field_M5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_15a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonzeroMultiplicativeCancellation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L015.proposition_1_15b",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 15,
+      "line_end": 15
+    },
+    "original_identifier": "1.15(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A factor leaving a nonzero element unchanged is one.",
+    "dependencies": [
+      "P014L047.field_M2",
+      "P014L049.field_M3",
+      "P014L050.field_M4",
+      "P014L051.field_M5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_15b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.MultiplicativeIdentityUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L017.proposition_1_15c",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 17,
+      "line_end": 17
+    },
+    "original_identifier": "1.15(c)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A factor multiplying a nonzero element to one is its reciprocal.",
+    "dependencies": [
+      "P014L047.field_M2",
+      "P014L049.field_M3",
+      "P014L050.field_M4",
+      "P014L051.field_M5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_15c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonzeroMultiplicativeInverseUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L018.proposition_1_15d",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 18,
+      "line_end": 18
+    },
+    "original_identifier": "1.15(d)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Taking the reciprocal twice recovers a nonzero element.",
+    "dependencies": [
+      "P014L047.field_M2",
+      "P014L049.field_M3",
+      "P014L050.field_M4",
+      "P014L051.field_M5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_15d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ReciprocalIsInvolutive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L024.proposition_1_16a",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 24,
+      "line_end": 24
+    },
+    "original_identifier": "1.16(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Multiplication by zero gives zero.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_16a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.MultiplicationByZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L026.proposition_1_16b",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 26,
+      "line_end": 26
+    },
+    "original_identifier": "1.16(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The product of two nonzero field elements is nonzero.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_16b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ProductOfNonzeroElementsIsNonzero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L028.proposition_1_16c",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 28,
+      "line_end": 28
+    },
+    "original_identifier": "1.16(c)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Negation of a product can be taken in either factor.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_16c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NegationCommutesWithMultiplication",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L030.proposition_1_16d",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 30,
+      "line_end": 30
+    },
+    "original_identifier": "1.16(d)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Negating both factors leaves their product unchanged.",
+    "dependencies": [
+      "P014L026.definition_1_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_16d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ProductOfNegatives",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L049.definition_1_17",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 49,
+      "line_end": 52
+    },
+    "original_identifier": "1.17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A field with a linear order is an ordered field when addition and multiplication satisfy the compatible strict-order laws.",
+    "dependencies": [
+      "P014L026.definition_1_12",
+      "P012L029.definition_1_5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.OrderedFieldCompatibility",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L051.orderedField_i",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 51,
+      "line_end": 51
+    },
+    "original_identifier": "1.17(i)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Translation by an element preserves strict comparison.",
+    "dependencies": [
+      "P016L049.definition_1_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.orderedField_i",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.OrderedFieldAdditionPreservesStrictOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L052.orderedField_ii",
+    "kind": "field-law",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 52,
+      "line_end": 52
+    },
+    "original_identifier": "1.17(ii)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A product of positive elements is positive.",
+    "dependencies": [
+      "P016L049.definition_1_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.orderedField_ii",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.OrderedFieldPositiveProduct",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L054.definition_1_17_positive",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 54,
+      "line_end": 54
+    },
+    "original_identifier": "1.17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A positive element is strictly greater than zero.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_17_positive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveElement",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L054.definition_1_17_negative",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 54,
+      "line_end": 54
+    },
+    "original_identifier": "1.17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A negative element is strictly less than zero.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_17_negative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NegativeElement",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L058.example_1_17",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 58,
+      "line_end": 58
+    },
+    "original_identifier": "1.17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The rational field with its usual order is an ordered field.",
+    "dependencies": [
+      "P016L049.definition_1_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.example_1_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsFormAnOrderedField",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P017L005.proposition_1_18a",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 17,
+      "printed_page": "8",
+      "line_start": 5,
+      "line_end": 5
+    },
+    "original_identifier": "1.18(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Negation exchanges positive and negative signs.",
+    "dependencies": [
+      "P016L049.definition_1_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_18a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NegationReversesSign",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P017L007.proposition_1_18b",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 17,
+      "printed_page": "8",
+      "line_start": 7,
+      "line_end": 7
+    },
+    "original_identifier": "1.18(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Multiplication by a positive element preserves strict comparison.",
+    "dependencies": [
+      "P016L049.definition_1_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_18b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveMultiplicationPreservesStrictOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P017L009.proposition_1_18c",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 17,
+      "printed_page": "8",
+      "line_start": 9,
+      "line_end": 9
+    },
+    "original_identifier": "1.18(c)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Multiplication by a negative element reverses strict comparison.",
+    "dependencies": [
+      "P016L049.definition_1_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_18c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NegativeMultiplicationReversesStrictOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P017L011.proposition_1_18d",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 17,
+      "printed_page": "8",
+      "line_start": 11,
+      "line_end": 11
+    },
+    "original_identifier": "1.18(d)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A nonzero square is positive; in particular one is positive.",
+    "dependencies": [
+      "P016L049.definition_1_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_18d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonzeroSquaresAndOneArePositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P017L012.proposition_1_18e",
+    "kind": "proposition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 17,
+      "printed_page": "8",
+      "line_start": 12,
+      "line_end": 12
+    },
+    "original_identifier": "1.18(e)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "If zero is less than x and x is less than y, then zero is less than the reciprocal of y, which is less than the reciprocal of x.",
+    "dependencies": [
+      "P016L049.definition_1_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.proposition_1_18e",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ReciprocalReversesPositiveStrictOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  },
+  {
+    "id": "P016L062.claim_P016L062",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 16,
+      "printed_page": "7",
+      "line_start": 62,
+      "line_end": 63
+    },
+    "original_identifier": null,
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Every square in an ordered field is nonnegative, including the square of zero.",
+    "dependencies": [
+      "P016L049.definition_1_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P016L062",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.OrderedFieldSquaresAreNonnegative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
+  }
+]
