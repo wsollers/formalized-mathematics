@@ -66,3 +66,9 @@ cast preserving arithmetic and order. Upper/lower bounds and least/greatest
 bounds are upperBounds, lowerBounds, IsLUB and IsGLB. Supremum notation
 uses sSup only with nonempty and bounded-above hypotheses when identifying
 it with the source least-upper-bound predicate.
+
+Example 1.3.3 uses Set.range over positive naturals for the reciprocal set.
+Both order predicates (IsLUB and IsGLB) and the sSup/sInf equalities are
+proved. Although the book defers the proof that the infimum is zero, this
+checkpoint proves it using the existing PositiveReciprocalSmall lemma and
+records that dependency explicitly. No new axiom or placeholder is used.

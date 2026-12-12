@@ -49,3 +49,8 @@ PDF pages 27-28 (printed 14-15) now have complete image audits. Page 27
 includes the final subpart 1.2.13(c) before section 1.3. The opening section
 1.3 statements through uniqueness of the least upper bound are inventoried.
 Figure 1.3 illustrates the bounds defined in the adjacent text.
+
+Example 1.3.3 and its immediate membership discussion (PDF 29, printed 16,
+lines 5-37) are now image-reviewed and inventoried. The page audit remains
+in progress: the paragraph candidate starting at line 25 also contains
+Definition 1.3.4 and later material, which remains pending.

@@ -834,5 +834,43 @@
       "C01.definition.P028L040",
       "C01.theorem.P028L042"
     ]
+  },
+  "P029L001": {
+    "reason": "Page number or running header.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P029L003": {
+    "reason": "Page number or running header.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P029L005": {
+    "reason": "Reviewed set-builder display defining Example 1.3.3.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.1.3.3"
+    ]
+  },
+  "P029L010": {
+    "reason": "Reviewed set-builder display defining Example 1.3.3.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.1.3.3"
+    ]
+  },
+  "P029L016": {
+    "reason": "Reviewed set-builder display defining Example 1.3.3.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.1.3.3"
+    ]
+  },
+  "P029L021": {
+    "reason": "Reviewed set-builder display defining Example 1.3.3.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.1.3.3"
+    ]
   }
 }

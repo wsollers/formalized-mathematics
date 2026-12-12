@@ -3451,5 +3451,201 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Completeness.lean",
     "mathlib_reference": "IsLUB.unique",
     "representation_note": "Use Mathlib real/rational arithmetic and order predicates directly. Completeness is proved for Mathlib reals, not introduced as a new axiom. Supremum notation is related to IsLUB only for nonempty bounded-above sets, avoiding totalized sSup values outside the source domain."
+  },
+  {
+    "id": "C01.example.1.3.3",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 5,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.3.3",
+    "summary": "Define the set of reciprocals of positive natural numbers.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_3_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalReciprocals",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/ReciprocalBounds.lean",
+    "mathlib_reference": "Set.range",
+    "representation_note": "Use the range of n ↦ 1/n over positive naturals, excluding zero. Both IsLUB/IsGLB and sSup/sInf equalities are proved. The source defers the infimum proof to later Archimedean results; the proof here reuses the existing positive-reciprocal-small lemma, which is proved using Mathlib."
+  },
+  {
+    "id": "C01.example.P029L025",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 25,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The reciprocal set is bounded above and below.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L025",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalReciprocalsBounded",
+    "dependencies": [
+      "C01.example.1.3.3",
+      "C01.example.P029L028"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/ReciprocalBounds.lean",
+    "mathlib_reference": "BddAbove; BddBelow",
+    "representation_note": "Use the range of n ↦ 1/n over positive naturals, excluding zero. Both IsLUB/IsGLB and sSup/sInf equalities are proved. The source defers the infimum proof to later Archimedean results; the proof here reuses the existing positive-reciprocal-small lemma, which is proved using Mathlib."
+  },
+  {
+    "id": "C01.example.P029L026",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 25,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The numbers 3, 2 and 3/2 are upper bounds.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L026",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ReciprocalUpperBoundExamples",
+    "dependencies": [
+      "C01.example.1.3.3",
+      "C01.example.P029L028"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/ReciprocalBounds.lean",
+    "mathlib_reference": "upperBounds",
+    "representation_note": "Use the range of n ↦ 1/n over positive naturals, excluding zero. Both IsLUB/IsGLB and sSup/sInf equalities are proved. The source defers the infimum proof to later Archimedean results; the proof here reuses the existing positive-reciprocal-small lemma, which is proved using Mathlib."
+  },
+  {
+    "id": "C01.example.P029L028",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Every positive-natural reciprocal is at most one.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L028",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalReciprocalAtMostOne",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/ReciprocalBounds.lean",
+    "mathlib_reference": "div_le_one",
+    "representation_note": "Use the range of n ↦ 1/n over positive naturals, excluding zero. Both IsLUB/IsGLB and sSup/sInf equalities are proved. The source defers the infimum proof to later Archimedean results; the proof here reuses the existing positive-reciprocal-small lemma, which is proved using Mathlib."
+  },
+  {
+    "id": "C01.example.P029L030",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 29,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The value one belongs to the reciprocal set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L030",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.OneBelongsToPositiveNaturalReciprocals",
+    "dependencies": [
+      "C01.example.1.3.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/ReciprocalBounds.lean",
+    "mathlib_reference": "Set.mem_range",
+    "representation_note": "Use the range of n ↦ 1/n over positive naturals, excluding zero. Both IsLUB/IsGLB and sSup/sInf equalities are proved. The source defers the infimum proof to later Archimedean results; the proof here reuses the existing positive-reciprocal-small lemma, which is proved using Mathlib."
+  },
+  {
+    "id": "C01.example.P029L027",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 26,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "One is the least upper bound and supremum of the reciprocal set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L027",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalReciprocalsSupremum",
+    "dependencies": [
+      "C01.example.P029L025",
+      "C01.example.P029L028",
+      "C01.example.P029L030"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/ReciprocalBounds.lean",
+    "mathlib_reference": "IsLUB; isLUB_csSup; IsLUB.unique",
+    "representation_note": "Use the range of n ↦ 1/n over positive naturals, excluding zero. Both IsLUB/IsGLB and sSup/sInf equalities are proved. The source defers the infimum proof to later Archimedean results; the proof here reuses the existing positive-reciprocal-small lemma, which is proved using Mathlib."
+  },
+  {
+    "id": "C01.example.P029L033",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 32,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Zero is the greatest lower bound and infimum of the reciprocal set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L033",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalReciprocalsInfimum",
+    "dependencies": [
+      "C01.example.P029L025",
+      "C01.example.P029L030",
+      "bridge.PositiveReciprocalSmall"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/ReciprocalBounds.lean",
+    "mathlib_reference": "IsGLB; isGLB_csInf; IsGLB.unique",
+    "representation_note": "Use the range of n ↦ 1/n over positive naturals, excluding zero. Both IsLUB/IsGLB and sSup/sInf equalities are proved. The source defers the infimum proof to later Archimedean results; the proof here reuses the existing positive-reciprocal-small lemma, which is proved using Mathlib."
+  },
+  {
+    "id": "C01.example.P029L034",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 34,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The reciprocal set contains its supremum but does not contain its infimum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L034",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ReciprocalSupremumAttainedButInfimumNotAttained",
+    "dependencies": [
+      "C01.example.P029L027",
+      "C01.example.P029L033",
+      "C01.example.P029L030"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/ReciprocalBounds.lean",
+    "mathlib_reference": "sSup; sInf",
+    "representation_note": "Use the range of n ↦ 1/n over positive naturals, excluding zero. Both IsLUB/IsGLB and sSup/sInf equalities are proved. The source defers the infimum proof to later Archimedean results; the proof here reuses the existing positive-reciprocal-small lemma, which is proved using Mathlib."
   }
 ]
