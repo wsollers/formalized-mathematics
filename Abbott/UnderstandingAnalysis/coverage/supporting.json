@@ -4353,5 +4353,765 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RiemannRearrangement.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.RationalPoints",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.RationalPoints",
+    "readable_alias": null,
+    "purpose": "Supporting result for OpenClosed: Rational Points.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.DenseLimitPoints",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.DenseLimitPoints",
+    "readable_alias": null,
+    "purpose": "Supporting result for OpenClosed: Dense Limit Points.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "status": "verified",
+    "dependencies": [
+      "C03.definition.3.2.4"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.OpenCoverOf",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.OpenCoverOf",
+    "readable_alias": null,
+    "purpose": "Supporting result for Compact: Open Cover Of.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.FiniteCoverOf",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FiniteCoverOf",
+    "readable_alias": null,
+    "purpose": "Supporting result for Compact: Finite Cover Of.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.FSigma",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FSigma",
+    "readable_alias": null,
+    "purpose": "Supporting result for Category: FSigma.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.RationalComplement",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.RationalComplement",
+    "readable_alias": null,
+    "purpose": "Supporting result for Category: Rational Complement.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.RationalMeagre",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.RationalMeagre",
+    "readable_alias": null,
+    "purpose": "Supporting result for Category: Rational Meagre.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.SeparatedParts",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.SeparatedParts",
+    "readable_alias": null,
+    "purpose": "Supporting result for PerfectSets: Separated Parts.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.PartitionCriterion",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.PartitionCriterion",
+    "readable_alias": null,
+    "purpose": "Supporting result for PerfectSets: Partition Criterion.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.DiscreteIsolated",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.DiscreteIsolated",
+    "readable_alias": null,
+    "purpose": "Supporting result for SetExercises: Discrete Isolated.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "status": "verified",
+    "dependencies": [
+      "C03.definition.3.2.4"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.EscapingClosed",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.EscapingClosed",
+    "readable_alias": null,
+    "purpose": "Supporting result for SequenceSets: Escaping Closed.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.NoOpenMinimum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.NoOpenMinimum",
+    "readable_alias": null,
+    "purpose": "Supporting result for SequenceSets: No Open Minimum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "C03.definition.3.2.1"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.ConvergentRangeDerived",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.ConvergentRangeDerived",
+    "readable_alias": null,
+    "purpose": "Supporting result for SequenceSets: Convergent Range Derived.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "C03.theorem.3.2.5"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.Reciprocals",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.Reciprocals",
+    "readable_alias": null,
+    "purpose": "Supporting result for SequenceSets: Reciprocals.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.PositiveIntegers",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.PositiveIntegers",
+    "readable_alias": null,
+    "purpose": "Supporting result for SequenceSets: Positive Integers.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.SquaresPartial",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.SquaresPartial",
+    "readable_alias": null,
+    "purpose": "Supporting result for SequenceSets: Squares Partial.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.HarmonicSums",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.HarmonicSums",
+    "readable_alias": null,
+    "purpose": "Supporting result for SequenceSets: Harmonic Sums.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositivePartialSum"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.NaturalEscape",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.NaturalEscape",
+    "readable_alias": null,
+    "purpose": "Supporting result for SequenceSets: Natural Escape.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.SquareLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.SquareLimit",
+    "readable_alias": null,
+    "purpose": "Supporting result for SequenceSets: Square Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.SquaresPartial"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.OddBranch",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.OddBranch",
+    "readable_alias": null,
+    "purpose": "Supporting result for MixedSets: Odd Branch.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.EvenBranch",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.EvenBranch",
+    "readable_alias": null,
+    "purpose": "Supporting result for MixedSets: Even Branch.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.AlternatingPoints",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.AlternatingPoints",
+    "readable_alias": null,
+    "purpose": "Supporting result for MixedSets: Alternating Points.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.EvenBranch",
+      "bridge.Chapter03.OddBranch"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.RationalInterval",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.RationalInterval",
+    "readable_alias": null,
+    "purpose": "Supporting result for MixedSets: Rational Interval.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.BranchReindex",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.BranchReindex",
+    "readable_alias": null,
+    "purpose": "Supporting result for MixedSets: Branch Reindex.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.AlternatingPoints",
+      "bridge.Chapter03.EvenBranch",
+      "bridge.Chapter03.OddBranch"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.IntervalDerived",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.IntervalDerived",
+    "readable_alias": null,
+    "purpose": "Supporting result for MixedSets: Interval Derived.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.OddRangeLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.OddRangeLimit",
+    "readable_alias": null,
+    "purpose": "Supporting result for MixedSets: Odd Range Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.ConvergentRangeDerived",
+      "bridge.Chapter03.OddBranch"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.EvenRangeLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.EvenRangeLimit",
+    "readable_alias": null,
+    "purpose": "Supporting result for MixedSets: Even Range Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.ConvergentRangeDerived",
+      "bridge.Chapter03.EvenBranch"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.HalfIntervalNotClosed",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.HalfIntervalNotClosed",
+    "readable_alias": null,
+    "purpose": "Supporting result for CompactExercises: Half Interval Not Closed.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.FiniteIntersectionProperty",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FiniteIntersectionProperty",
+    "readable_alias": null,
+    "purpose": "Supporting result for CompactExercises: Finite Intersection Property.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.CompactFamilyIntersection",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.CompactFamilyIntersection",
+    "readable_alias": null,
+    "purpose": "Supporting result for CompactExercises: Compact Family Intersection.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FiniteIntersectionProperty"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.BadOpenCover",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.BadOpenCover",
+    "readable_alias": null,
+    "purpose": "Supporting result for CompactExercises: Bad Open Cover.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "status": "verified",
+    "dependencies": [
+      "C03.theorem.3.3.8",
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.CoverMonotone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.CoverMonotone",
+    "readable_alias": null,
+    "purpose": "Supporting result for CoverArguments: Cover Monotone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CoverArguments.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FiniteCoverOf"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.CoverJoin",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.CoverJoin",
+    "readable_alias": null,
+    "purpose": "Supporting result for CoverArguments: Cover Join.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CoverArguments.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FiniteCoverOf"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.CoverOne",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.CoverOne",
+    "readable_alias": null,
+    "purpose": "Supporting result for CoverArguments: Cover One.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CoverArguments.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FiniteCoverOf"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.CoveredPrefixes",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.CoveredPrefixes",
+    "readable_alias": null,
+    "purpose": "Supporting result for CoverArguments: Covered Prefixes.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CoverArguments.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FiniteCoverOf"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.RationalBalls",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.RationalBalls",
+    "readable_alias": null,
+    "purpose": "Supporting result for IrrationalSets: Rational Balls.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/IrrationalSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.RationalBallsBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.RationalBallsBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for IrrationalSets: Rational Balls Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/IrrationalSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.RationalBalls"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.IrrationalRemainderLarge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.IrrationalRemainderLarge",
+    "readable_alias": null,
+    "purpose": "Supporting result for IrrationalSets: Irrational Remainder Large.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/IrrationalSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.RationalBalls",
+      "bridge.Chapter03.RationalBallsBound"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.RationalNegation",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.RationalNegation",
+    "readable_alias": null,
+    "purpose": "Supporting result for CategoryExercises: Rational Negation.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CategoryExercises.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.RationalHalfNotDelta",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.RationalHalfNotDelta",
+    "readable_alias": null,
+    "purpose": "Supporting result for CategoryExercises: Rational Half Not Delta.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CategoryExercises.lean",
+    "status": "verified",
+    "dependencies": [
+      "C03.exercise.3.5.6",
+      "bridge.Chapter03.RationalNegation",
+      "bridge.Chapter03.RationalPoints"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.ClosedSubinterval",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.ClosedSubinterval",
+    "readable_alias": null,
+    "purpose": "Supporting result for CategoryExercises: Closed Subinterval.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CategoryExercises.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.Dividers",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.Dividers",
+    "readable_alias": null,
+    "purpose": "Supporting result for CategoryExercises: Dividers.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CategoryExercises.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.ThinRays",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.ThinRays",
+    "readable_alias": null,
+    "purpose": "Supporting result for CategoryExercises: Thin Rays.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CategoryExercises.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.SpacedPoint",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.SpacedPoint",
+    "readable_alias": null,
+    "purpose": "Supporting result for DistanceExamples: Spaced Point.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/DistanceExamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.ShiftedPoint",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.ShiftedPoint",
+    "readable_alias": null,
+    "purpose": "Supporting result for DistanceExamples: Shifted Point.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/DistanceExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.SpacedPoint"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.SpacedClosed",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.SpacedClosed",
+    "readable_alias": null,
+    "purpose": "Supporting result for DistanceExamples: Spaced Closed.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/DistanceExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.EscapingClosed",
+      "bridge.Chapter03.ShiftedPoint",
+      "bridge.Chapter03.SpacedPoint"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.ShiftedDisjoint",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.ShiftedDisjoint",
+    "readable_alias": null,
+    "purpose": "Supporting result for DistanceExamples: Shifted Disjoint.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/DistanceExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.ShiftedPoint",
+      "bridge.Chapter03.SpacedPoint"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.ShiftedGap",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.ShiftedGap",
+    "readable_alias": null,
+    "purpose": "Supporting result for DistanceExamples: Shifted Gap.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/DistanceExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.ShiftedPoint",
+      "bridge.Chapter03.SpacedPoint"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.FourthStage",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FourthStage",
+    "readable_alias": null,
+    "purpose": "Supporting result for MiddleFourth: Fourth Stage.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MiddleFourth.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.FourthCantor",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FourthCantor",
+    "readable_alias": null,
+    "purpose": "Supporting result for MiddleFourth: Fourth Cantor.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MiddleFourth.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FourthStage"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.FourthStageCompact",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FourthStageCompact",
+    "readable_alias": null,
+    "purpose": "Supporting result for MiddleFourth: Fourth Stage Compact.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MiddleFourth.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FourthStage"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.FourthEndpoints",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FourthEndpoints",
+    "readable_alias": null,
+    "purpose": "Supporting result for MiddleFourth: Fourth Endpoints.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MiddleFourth.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FourthCantor",
+      "bridge.Chapter03.FourthStage"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.FourthCopies",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FourthCopies",
+    "readable_alias": null,
+    "purpose": "Supporting result for MiddleFourth: Fourth Copies.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MiddleFourth.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FourthCantor"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.FourthApproximation",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FourthApproximation",
+    "readable_alias": null,
+    "purpose": "Supporting result for MiddleFourth: Fourth Approximation.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MiddleFourth.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FourthCantor",
+      "bridge.Chapter03.FourthCopies",
+      "bridge.Chapter03.FourthEndpoints",
+      "bridge.Chapter03.FourthStage"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.Segment",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.Segment",
+    "readable_alias": null,
+    "purpose": "Supporting result for TypicalFunctions: Segment.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.Paths",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.Paths",
+    "readable_alias": null,
+    "purpose": "Supporting result for TypicalFunctions: Paths.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.Segment"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.DifferentiableSomewhere",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.DifferentiableSomewhere",
+    "readable_alias": null,
+    "purpose": "Supporting result for TypicalFunctions: Differentiable Somewhere.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.Paths",
+      "bridge.Chapter03.Segment"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.SlopeClass",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.SlopeClass",
+    "readable_alias": null,
+    "purpose": "Supporting result for TypicalFunctions: Slope Class.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.Paths",
+      "bridge.Chapter03.Segment"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.SlopeClassClosed",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.SlopeClassClosed",
+    "readable_alias": null,
+    "purpose": "Supporting result for TypicalFunctions: Slope Class Closed.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.Paths",
+      "bridge.Chapter03.Segment",
+      "bridge.Chapter03.SlopeClass"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.DerivativeSlopeBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.DerivativeSlopeBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for TypicalFunctions: Derivative Slope Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.DifferentiableSomewhere",
+      "bridge.Chapter03.Segment",
+      "bridge.Chapter03.SlopeClass"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.SineVariation",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.SineVariation",
+    "readable_alias": null,
+    "purpose": "Supporting result for TypicalFunctions: Sine Variation.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.SlopeClassThin",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.SlopeClassThin",
+    "readable_alias": null,
+    "purpose": "Supporting result for TypicalFunctions: Slope Class Thin.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.Paths",
+      "bridge.Chapter03.Segment",
+      "bridge.Chapter03.SineVariation",
+      "bridge.Chapter03.SlopeClass",
+      "bridge.Chapter03.SlopeClassClosed"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.SafeEnumeration",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.SafeEnumeration",
+    "readable_alias": null,
+    "purpose": "Supporting result for IsolatedRemainder: Safe Enumeration.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/IsolatedRemainder.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.FreshChoice",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FreshChoice",
+    "readable_alias": null,
+    "purpose": "Supporting result for BijectiveEnumeration: Fresh Choice.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/BijectiveEnumeration.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.FreshList",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FreshList",
+    "readable_alias": null,
+    "purpose": "Supporting result for BijectiveEnumeration: Fresh List.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/BijectiveEnumeration.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FreshChoice"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.FreshListSpec",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FreshListSpec",
+    "readable_alias": null,
+    "purpose": "Supporting result for BijectiveEnumeration: Fresh List Spec.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/BijectiveEnumeration.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FreshChoice",
+      "bridge.Chapter03.FreshList"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.FreshOccurrence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.FreshOccurrence",
+    "readable_alias": null,
+    "purpose": "Supporting result for BijectiveEnumeration: Fresh Occurrence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/BijectiveEnumeration.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FreshList",
+      "bridge.Chapter03.FreshListSpec"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.CantorVolumeBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.CantorVolumeBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for TopologyDetails: Cantor Volume Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TopologyDetails.lean",
+    "status": "verified",
+    "dependencies": [
+      "C03.theorem.P097L053"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.EscapeObstruction",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.EscapeObstruction",
+    "readable_alias": null,
+    "purpose": "Supporting result for ExplicitCovers: Escape Obstruction.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/ExplicitCovers.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.FiniteCoverOf"
+    ]
+  },
+  {
+    "id": "bridge.Chapter03.PunctureCover",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.PunctureCover",
+    "readable_alias": null,
+    "purpose": "Supporting result for ExplicitCovers: Puncture Cover.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/ExplicitCovers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter03.MissingLimitCover",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.MissingLimitCover",
+    "readable_alias": null,
+    "purpose": "Supporting result for ExplicitCovers: Missing Limit Cover.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/ExplicitCovers.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.EscapeObstruction",
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf",
+      "bridge.Chapter03.PunctureCover"
+    ]
   }
 ]

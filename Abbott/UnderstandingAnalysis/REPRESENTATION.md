@@ -191,3 +191,40 @@ their Cauchy product converge in order, the product limit is the product of the
 factor limits. Formal power series use Mathlib PowerSeries and its coefficient
 convolution identity. No conditional series is treated as unconditionally
 summable.
+
+## Chapter 3
+
+The middle-thirds construction uses Mathlib preCantorSet and cantorSet. Stage
+n has a family of intervals indexed by Fin (2^n), with distinct left endpoints,
+length (1/3)^n and endpoints in the limit set. The removed-length series and
+zero Lebesgue measure are separate results. Dimension means the similarity
+equation from Figure 3.3. The middle-fourth variant retains two copies scaled
+by 3/8. Its length is computed by the limit of the total stage lengths.
+
+Limit points use derivedSet and AccPt. Isolated points are the difference
+between a set and its derived set. Sequences use natural indices with shifts
+for positive indices. Countably infinite examples prove both countability and
+infinitude. Sequential compactness is related to IsCompact and the finite
+subcover criterion. Arbitrary intersections of compact sets require a nonempty
+index type, since the empty intersection is the whole real line. Maxima in
+Exercise 3.3.6 require nonempty sets. The bisection and supremum arguments
+are proved separately, and the Cantor sum uses nested compact sets of witnesses.
+
+Abbott's connectedness allows the empty set and corresponds to IsPreconnected.
+SeparatedParts records disjointness from the other set's closure. A partition
+theorem relates the book's total disconnection criterion to gaps between points.
+For Exercise 3.4.9, the complement of the rational balls has an uncountable
+closed part in [0,3] by a measure bound. It contains a nonempty perfect subset.
+An explicit enumeration can isolate a prescribed irrational. Replacing repeated
+rationals with unused distant ones makes that enumeration bijective while
+preserving the isolated point.
+
+FSigma is defined by IsGδ of the complement, with the countable closed union
+equivalence proved. Complete metric spaces are assumed nonempty in the
+second-category assertion. For the epilogue, Paths is the space of continuous
+real-valued functions on [0,1] with the uniform metric. Differentiability at a
+point means differentiability within [0,1] of an agreeing real function, so the
+endpoints have one-sided derivatives. Differentiability implies a local slope
+bound with integer constant n and radius 1/(n+1) for some n. Each such class
+is closed by compact projection and has empty interior by a small sine
+perturbation. Thus the nowhere differentiable paths form a dense residual set.

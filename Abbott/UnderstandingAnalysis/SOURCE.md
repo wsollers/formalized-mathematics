@@ -72,3 +72,10 @@ section. Images through page 50 are available in the external source cache.
 Pages 45-50 have complete image reviews. Every Chapter 1 exercise is inventoried
 and verified. The two metatheoretic reports on PDF50 remain inventoried/unproved
 with explicit source issues. Rendered Chapter 2 pages 51-96 are cached externally.
+
+Chapter 3, Basic Topology of R, occupies printed pages 85–109 (PDF 97–121).
+All 25 rendered pages were reviewed against the numbered text. In particular,
+the images restore the closure bars in Exercises 3.2.4, 3.2.8, 3.2.11, 3.2.14,
+3.3.4, and 3.5.8, the puncture in 3.2.3(c), and the nonempty intersection
+in 3.3.5(d). The next chapter begins on PDF 122. The source register counts
+mathematical statements and exercise parts independently of extraction blocks.

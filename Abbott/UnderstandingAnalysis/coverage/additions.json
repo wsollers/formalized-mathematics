@@ -16589,5 +16589,4463 @@
     "mathlib_reference": null,
     "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
     "issue_id": "remaining-conditional-series-constructions"
+  },
+  {
+    "id": "C03.definition.P097L016",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 97,
+      "printed_page": "85",
+      "line_start": 16,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Initial Cantor Interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_P097L016",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.InitialCantorInterval",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P097L017",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 97,
+      "printed_page": "85",
+      "line_start": 17,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "First Middle Third Removal.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P097L017",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.FirstMiddleThirdRemoval",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P097L032",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 97,
+      "printed_page": "85",
+      "line_start": 32,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Second Middle Third Removal.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P097L032",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SecondMiddleThirdRemoval",
+    "dependencies": [
+      "C03.theorem.P097L017"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.P097L055",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 97,
+      "printed_page": "85",
+      "line_start": 55,
+      "line_end": 63
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Intersection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_P097L055",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorIntersection",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P098L064",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 98,
+      "printed_page": "86",
+      "line_start": 64,
+      "line_end": 68
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Outer Endpoints.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P098L064",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorOuterEndpoints",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P097L053",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 97,
+      "printed_page": "85",
+      "line_start": 53,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Stage Intervals And Endpoints.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P097L053",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorStageIntervalsAndEndpoints",
+    "dependencies": [
+      "C03.theorem.P098L064"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P098L103",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 98,
+      "printed_page": "86",
+      "line_start": 103,
+      "line_end": 103
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Removed Lengths Sum To One.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P098L103",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RemovedLengthsSumToOne",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P098L109",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 98,
+      "printed_page": "86",
+      "line_start": 109,
+      "line_end": 111
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Binary Coding.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P098L109",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorBinaryCoding",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P099L027",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 99,
+      "printed_page": "87",
+      "line_start": 27,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Cardinality Continuum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P099L027",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorCardinalityContinuum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P099L023",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 99,
+      "printed_page": "87",
+      "line_start": 23,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Uncountable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P099L023",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorUncountable",
+    "dependencies": [
+      "C03.theorem.P099L027"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P100L054",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 100,
+      "printed_page": "88",
+      "line_start": 54,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Similarity Dimension.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P100L054",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorSimilarityDimension",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Cantor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P100L067",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 100,
+      "printed_page": "88",
+      "line_start": 66,
+      "line_end": 69
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Neighborhood Interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P100L067",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NeighborhoodInterval",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.2.1",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 100,
+      "printed_page": "88",
+      "line_start": 70,
+      "line_end": 71
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.2.1",
+    "summary": "Open Neighborhood Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_2_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.OpenNeighborhoodCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.example.3.2.2.i",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 100,
+      "printed_page": "88",
+      "line_start": 72,
+      "line_end": 76
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 3.2.2",
+    "summary": "Empty And Universal Open.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.example_3_2_2_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.EmptyAndUniversalOpen",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.example.3.2.2.ii",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 100,
+      "printed_page": "88",
+      "line_start": 77,
+      "line_end": 79
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 3.2.2",
+    "summary": "Open Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.example_3_2_2_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.OpenIntervals",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.2.3.i",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 101,
+      "printed_page": "89",
+      "line_start": 9,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.2.3",
+    "summary": "Open Unions.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_2_3_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.OpenUnions",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.2.3.ii",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 101,
+      "printed_page": "89",
+      "line_start": 13,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.2.3",
+    "summary": "Finite Open Intersections.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_2_3_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.FiniteOpenIntersections",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.2.4",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 101,
+      "printed_page": "89",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.2.4",
+    "summary": "Limit Point Neighborhoods.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_2_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.LimitPointNeighborhoods",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.2.5",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 101,
+      "printed_page": "89",
+      "line_start": 36,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.2.5",
+    "summary": "Limit Point Sequences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_2_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.LimitPointSequences",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.2.6",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 102,
+      "printed_page": "90",
+      "line_start": 15,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.2.6",
+    "summary": "Isolated Point Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_2_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IsolatedPointCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.2.7",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 102,
+      "printed_page": "90",
+      "line_start": 22,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.2.7",
+    "summary": "Closed Limit Point Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_2_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedLimitPointCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.2.8",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 102,
+      "printed_page": "90",
+      "line_start": 30,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.2.8",
+    "summary": "Closed Cauchy Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_2_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedCauchyCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.example.3.2.9.ii",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 103,
+      "printed_page": "91",
+      "line_start": 11,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 3.2.9",
+    "summary": "Closed Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.example_3_2_9_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedIntervals",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.example.3.2.9.iii",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 103,
+      "printed_page": "91",
+      "line_start": 21,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 3.2.9",
+    "summary": "Rational Limit Points.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.example_3_2_9_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RationalLimitPoints",
+    "dependencies": [
+      "bridge.Chapter03.DenseLimitPoints",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.2.10",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 103,
+      "printed_page": "91",
+      "line_start": 30,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.2.10",
+    "summary": "Rational Sequence Approximation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_2_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RationalSequenceApproximation",
+    "dependencies": [
+      "C03.example.3.2.9.iii",
+      "C03.theorem.3.2.5",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P103L034",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 103,
+      "printed_page": "91",
+      "line_start": 34,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Irrational Sequence Approximation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P103L034",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IrrationalSequenceApproximation",
+    "dependencies": [
+      "C03.theorem.3.2.5",
+      "bridge.Chapter03.DenseLimitPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.2.11",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 103,
+      "printed_page": "91",
+      "line_start": 40,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.2.11",
+    "summary": "Closure By Limit Points.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_2_11",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosureByLimitPoints",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.2.12",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 104,
+      "printed_page": "92",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.2.12",
+    "summary": "Least Closed Superset.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_2_12",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.LeastClosedSuperset",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.2.13",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 104,
+      "printed_page": "92",
+      "line_start": 26,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.2.13",
+    "summary": "Complement Duality.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_2_13",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ComplementDuality",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.2.14.i",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 104,
+      "printed_page": "92",
+      "line_start": 43,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.2.14",
+    "summary": "Finite Closed Unions.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_2_14_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.FiniteClosedUnions",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.2.14.ii",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 104,
+      "printed_page": "92",
+      "line_start": 47,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.2.14",
+    "summary": "Closed Intersections.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_2_14_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedIntersections",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/OpenClosed.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.3.1",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 108,
+      "printed_page": "96",
+      "line_start": 15,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.3.1",
+    "summary": "Sequential Compactness.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_3_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SequentialCompactness",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.example.3.3.2",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 108,
+      "printed_page": "96",
+      "line_start": 17,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 3.3.2",
+    "summary": "Compact Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.example_3_3_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CompactIntervals",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.3.3",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 108,
+      "printed_page": "96",
+      "line_start": 28,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.3.3",
+    "summary": "Absolute Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_3_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.AbsoluteBound",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.3.4",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 108,
+      "printed_page": "96",
+      "line_start": 30,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.3.4",
+    "summary": "Compact Closed Bounded.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_3_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CompactClosedBounded",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P109L012",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 109,
+      "printed_page": "97",
+      "line_start": 9,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Compact.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P109L012",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorCompact",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.3.5",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 109,
+      "printed_page": "97",
+      "line_start": 17,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.3.5",
+    "summary": "Nested Compact Intersection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_3_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NestedCompactIntersection",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.3.6",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 110,
+      "printed_page": "98",
+      "line_start": 5,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.3.6",
+    "summary": "Open Cover And Finite Subcover.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_3_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.OpenCoverAndFiniteSubcover",
+    "dependencies": [
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.example.3.3.7",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 110,
+      "printed_page": "98",
+      "line_start": 9,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 3.3.7",
+    "summary": "Shrinking Left Ends.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.example_3_3_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ShrinkingLeftEnds",
+    "dependencies": [
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.3.8",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 110,
+      "printed_page": "98",
+      "line_start": 65,
+      "line_end": 71
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.3.8",
+    "summary": "Heine Borel Equivalences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_3_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.HeineBorelEquivalences",
+    "dependencies": [
+      "C03.definition.3.3.1",
+      "C03.theorem.3.3.4",
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.1",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 111,
+      "printed_page": "99",
+      "line_start": 46,
+      "line_end": 47
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.1",
+    "summary": "Compact Extrema.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CompactExtrema",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.2.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 111,
+      "printed_page": "99",
+      "line_start": 54,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.2",
+    "summary": "Compact Cantor Example.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CompactCantorExample",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.3",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.3",
+    "summary": "Closed Bounded Compact.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedBoundedCompact",
+    "dependencies": [
+      "C03.theorem.3.3.4"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.4.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 9,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.4",
+    "summary": "Compact Intersect Closed.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CompactIntersectClosed",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.4.d",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 13,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.4",
+    "summary": "Compact Closure Difference.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_4_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CompactClosureDifference",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.5.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 17,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.5",
+    "summary": "Nonempty Compact Intersection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NonemptyCompactIntersection",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.7.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 51,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.7",
+    "summary": "Cantor Stage Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorStageSum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.7.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.7",
+    "summary": "Cantor Sum Interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorSumInterval",
+    "dependencies": [
+      "C03.exercise.3.3.7.a",
+      "C03.theorem.3.3.5"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.5.1",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 12,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.5.1",
+    "summary": "Countable Closed And Open Families.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_5_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CountableClosedAndOpenFamilies",
+    "dependencies": [
+      "bridge.Chapter03.FSigma"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.1",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 15,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.1",
+    "summary": "Sigma Delta Duality.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SigmaDeltaDuality",
+    "dependencies": [
+      "bridge.Chapter03.FSigma"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.2.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 20,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.2",
+    "summary": "Sigma Countable Union.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SigmaCountableUnion",
+    "dependencies": [
+      "bridge.Chapter03.FSigma"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.2.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 24,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.2",
+    "summary": "Sigma Finite Intersection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SigmaFiniteIntersection",
+    "dependencies": [
+      "bridge.Chapter03.FSigma"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.2.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 28,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.2",
+    "summary": "Delta Finite Union.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.DeltaFiniteUnion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.2.d",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 32,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.2",
+    "summary": "Delta Countable Intersection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_2_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.DeltaCountableIntersection",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.15.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 69,
+      "line_end": 69
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.15",
+    "summary": "Closed Interval Delta.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_15_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedIntervalDelta",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.15.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 70,
+      "line_end": 70
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.15",
+    "summary": "Half Open Interval Both.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_15_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.HalfOpenIntervalBoth",
+    "dependencies": [
+      "bridge.Chapter03.FSigma"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.15.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 71,
+      "line_end": 72
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.15",
+    "summary": "Rational Sigma Irrational Delta.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_15_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RationalSigmaIrrationalDelta",
+    "dependencies": [
+      "bridge.Chapter03.FSigma",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.3.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 37,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.3",
+    "summary": "Closed Interval Delta Again.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedIntervalDeltaAgain",
+    "dependencies": [
+      "C03.exercise.3.2.15.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.3.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 38,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.3",
+    "summary": "Half Open Interval Again.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.HalfOpenIntervalAgain",
+    "dependencies": [
+      "C03.exercise.3.2.15.b",
+      "bridge.Chapter03.FSigma"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.3.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 39,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.3",
+    "summary": "Rational Irrational Again.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_3_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RationalIrrationalAgain",
+    "dependencies": [
+      "C03.exercise.3.2.15.c",
+      "bridge.Chapter03.FSigma",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.5.2",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 47,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.5.2",
+    "summary": "Dense Open Intersection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_5_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.DenseOpenIntersection",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.6",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 16,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.6",
+    "summary": "Irrationals Not Sigma.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IrrationalsNotSigma",
+    "dependencies": [
+      "C03.exercise.3.5.1",
+      "bridge.Chapter03.FSigma",
+      "bridge.Chapter03.RationalMeagre",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P120L026",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 22,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Dense Closure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P120L026",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.DenseClosure",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.5.3",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 29,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.5.3",
+    "summary": "Nowhere Dense Interior.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_5_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NowhereDenseInterior",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.8",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.8",
+    "summary": "Dense Outside Closure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.DenseOutsideClosure",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.9.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 36,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.9",
+    "summary": "Irrationals Dense.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_9_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IrrationalsDense",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P121L032",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 121,
+      "printed_page": "109",
+      "line_start": 30,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Complete Metric Baire.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P121L032",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CompleteMetricBaire",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.5.4",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.5.4",
+    "summary": "Baire Category.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_5_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BaireCategory",
+    "dependencies": [
+      "C03.theorem.P121L032"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.5",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 5,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.5",
+    "summary": "Closed Thin Cover Impossible.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedThinCoverImpossible",
+    "dependencies": [
+      "C03.theorem.3.5.4"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.10",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 44,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.10",
+    "summary": "Baire Via Closures.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BaireViaClosures",
+    "dependencies": [
+      "C03.exercise.3.5.5"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.P121L016",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 121,
+      "printed_page": "109",
+      "line_start": 14,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Meagre Cover Characterization.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_P121L016",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.MeagreCoverCharacterization",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.7.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 14,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.7",
+    "summary": "Rational Total Disconnection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RationalTotalDisconnection",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.7.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 15,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.7",
+    "summary": "Irrational Total Disconnection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IrrationalTotalDisconnection",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/Category.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.4.1",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 114,
+      "printed_page": "102",
+      "line_start": 20,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.4.1",
+    "summary": "Perfect Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_4_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.PerfectCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.3.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 117,
+      "printed_page": "105",
+      "line_start": 48,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.3",
+    "summary": "Cantor Nearby Endpoints.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorNearbyEndpoints",
+    "dependencies": [
+      "C03.theorem.P097L053"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.3.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 117,
+      "printed_page": "105",
+      "line_start": 46,
+      "line_end": 47
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.3",
+    "summary": "First Cantor Neighbor.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.FirstCantorNeighbor",
+    "dependencies": [
+      "C03.exercise.3.4.3.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.example.3.4.2",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 114,
+      "printed_page": "102",
+      "line_start": 24,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 3.4.2",
+    "summary": "Perfect Cantor Set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.example_3_4_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.PerfectCantorSet",
+    "dependencies": [
+      "C03.definition.3.2.4",
+      "C03.exercise.3.4.3.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.4.3",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 114,
+      "printed_page": "102",
+      "line_start": 46,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.4.3",
+    "summary": "Nonempty Perfect Uncountable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_4_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NonemptyPerfectUncountable",
+    "dependencies": [
+      "C03.theorem.P099L023"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.1",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 117,
+      "printed_page": "105",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.1",
+    "summary": "Perfect Compact Intersection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.PerfectCompactIntersection",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.2",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 117,
+      "printed_page": "105",
+      "line_start": 43,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.2",
+    "summary": "Rational Perfect Empty.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RationalPerfectEmpty",
+    "dependencies": [
+      "C03.theorem.3.4.3",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.3.4.4",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 116,
+      "printed_page": "104",
+      "line_start": 12,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 3.4.4",
+    "summary": "Connected By Separation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_3_4_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ConnectedBySeparation",
+    "dependencies": [
+      "bridge.Chapter03.PartitionCriterion",
+      "bridge.Chapter03.SeparatedParts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.4.6",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 116,
+      "printed_page": "104",
+      "line_start": 38,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.4.6",
+    "summary": "Connected By Sequences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_4_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ConnectedBySequences",
+    "dependencies": [
+      "bridge.Chapter03.PartitionCriterion"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.3.4.7",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 117,
+      "printed_page": "105",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 3.4.7",
+    "summary": "Connected Interval Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_3_4_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ConnectedIntervalCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.5",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 8,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.5",
+    "summary": "Open Separation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.OpenSeparation",
+    "dependencies": [
+      "bridge.Chapter03.SeparatedParts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.6",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 11,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.6",
+    "summary": "Sequence Partition Exercise.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SequencePartitionExercise",
+    "dependencies": [
+      "C03.theorem.3.4.6"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.8.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 19,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.8",
+    "summary": "Cantor Components Shrink.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorComponentsShrink",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.8.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 23,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.8",
+    "summary": "Cantor Total Disconnection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorTotalDisconnection",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.9.d",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 37,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.9",
+    "summary": "Cantor Nowhere Dense.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_9_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorNowhereDense",
+    "dependencies": [
+      "C03.exercise.3.4.8.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/PerfectSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.1.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 45,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.1",
+    "summary": "Finite Common Radius.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.FiniteCommonRadius",
+    "dependencies": [
+      "C03.definition.3.2.1",
+      "C03.theorem.3.2.3.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.1.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 47,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.1",
+    "summary": "Countable Open Intersection Singleton.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CountableOpenIntersectionSingleton",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.3.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 70,
+      "line_end": 70
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.3",
+    "summary": "Rationals Neither.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RationalsNeither",
+    "dependencies": [
+      "C03.definition.3.2.7",
+      "C03.example.3.2.9.iii",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.3.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 72,
+      "line_end": 72
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.3",
+    "summary": "Punctured Real Line.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_3_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.PuncturedRealLine",
+    "dependencies": [
+      "C03.definition.3.2.7",
+      "bridge.Chapter03.DenseLimitPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.4.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.4",
+    "summary": "Supremum In Closure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SupremumInClosure",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.4.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 8,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.4",
+    "summary": "Open Supremum Excluded.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.OpenSupremumExcluded",
+    "dependencies": [
+      "C03.definition.3.2.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.5",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 9,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.5",
+    "summary": "Cauchy Exercise.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CauchyExercise",
+    "dependencies": [
+      "C03.theorem.3.2.8"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.6.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 13,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.6",
+    "summary": "Proper Open Containing Rationals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ProperOpenContainingRationals",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.6.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 15,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.6",
+    "summary": "Nested Closed Escape.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NestedClosedEscape",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.6.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 17,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.6",
+    "summary": "Rational In Open.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RationalInOpen",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.6.e",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 19,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.6",
+    "summary": "Closed Cantor Exercise.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_6_e",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedCantorExercise",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.7.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 20,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.7",
+    "summary": "Closed Derived Set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedDerivedSet",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.7.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 22,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.7",
+    "summary": "Closure Adds No Limit Points.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosureAddsNoLimitPoints",
+    "dependencies": [
+      "C03.definition.3.2.11",
+      "C03.theorem.3.2.12"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.8.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 26,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.8",
+    "summary": "Closure Union Closed.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosureUnionClosed",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.8.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.8",
+    "summary": "Open Minus Closed.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.OpenMinusClosed",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.8.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 29,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.8",
+    "summary": "Complement Closed Union.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_8_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ComplementClosedUnion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.8.d",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 30,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.8",
+    "summary": "Closed Partition Union.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_8_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedPartitionUnion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.8.e",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 31,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.8",
+    "summary": "Exterior And Complement Closure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_8_e",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ExteriorAndComplementClosure",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.9.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 4,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.9",
+    "summary": "General De Morgan.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.GeneralDeMorgan",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.9.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 39,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.9",
+    "summary": "Closed Families By Duality.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedFamiliesByDuality",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.10.iii",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 45,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.10",
+    "summary": "Countably Many Isolated.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_10_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CountablyManyIsolated",
+    "dependencies": [
+      "bridge.Chapter03.DiscreteIsolated"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.12",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 35,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.12",
+    "summary": "Bounded Infinite Limit Point.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_12",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BoundedInfiniteLimitPoint",
+    "dependencies": [
+      "C03.definition.3.2.7",
+      "C03.exercise.3.3.3",
+      "bridge.Chapter03.DiscreteIsolated"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.10.i",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 43,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.10",
+    "summary": "Bounded Infinite Cannot Be Without Limits.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_10_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BoundedInfiniteCannotBeWithoutLimits",
+    "dependencies": [
+      "C03.exercise.3.3.12"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.11.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 46,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.11",
+    "summary": "Binary Closure Union.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_11_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BinaryClosureUnion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.11.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 50,
+      "line_end": 50
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.11",
+    "summary": "Infinite Closure Union Fails.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_11_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.InfiniteClosureUnionFails",
+    "dependencies": [
+      "C03.exercise.3.2.3.a",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.13",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 55,
+      "line_end": 56
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.13",
+    "summary": "Real Clopen Sets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_13",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RealClopenSets",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.14.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 61,
+      "line_end": 62
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.14",
+    "summary": "Fixed Closure Interior.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_14_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.FixedClosureInterior",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.14.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 63,
+      "line_end": 65
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.14",
+    "summary": "Interior Closure Duality.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_14_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.InteriorClosureDuality",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SetExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.example.3.2.9.i",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 102,
+      "printed_page": "90",
+      "line_start": 33,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 3.2.9",
+    "summary": "Reciprocal Limit And Closure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.example_3_2_9_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ReciprocalLimitAndClosure",
+    "dependencies": [
+      "C03.definition.3.2.11",
+      "C03.definition.3.2.7",
+      "bridge.Chapter03.ConvergentRangeDerived",
+      "bridge.Chapter03.Reciprocals"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.9.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 35,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.9",
+    "summary": "Reciprocal Nowhere Dense.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ReciprocalNowhereDense",
+    "dependencies": [
+      "C03.example.3.2.9.i",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter03.Reciprocals"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.3.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 71,
+      "line_end": 71
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.3",
+    "summary": "Positive Integers Closed.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.PositiveIntegersClosed",
+    "dependencies": [
+      "bridge.Chapter03.EscapingClosed",
+      "bridge.Chapter03.NaturalEscape",
+      "bridge.Chapter03.NoOpenMinimum",
+      "bridge.Chapter03.PositiveIntegers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.3.d",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 73,
+      "line_end": 73
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.3",
+    "summary": "Square Sums Neither.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_3_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SquareSumsNeither",
+    "dependencies": [
+      "bridge.Chapter03.NoOpenMinimum",
+      "bridge.Chapter03.SquareLimit",
+      "bridge.Chapter03.SquaresPartial"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.3.e",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 74,
+      "line_end": 75
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.3",
+    "summary": "Harmonic Sums Closed.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_3_e",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.HarmonicSumsClosed",
+    "dependencies": [
+      "C02.theorem.P070L182",
+      "bridge.Chapter03.EscapingClosed",
+      "bridge.Chapter03.HarmonicSums",
+      "bridge.Chapter03.NoOpenMinimum",
+      "bridge.PositivePartialSum",
+      "bridge.PositiveSuccTendsto"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.2.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 111,
+      "printed_page": "99",
+      "line_start": 52,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.2",
+    "summary": "Integers Not Compact.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IntegersNotCompact",
+    "dependencies": [
+      "bridge.Chapter03.NaturalEscape",
+      "bridge.Chapter03.PositiveIntegers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.2.d",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 111,
+      "printed_page": "99",
+      "line_start": 55,
+      "line_end": 55
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.2",
+    "summary": "Square Sums Not Compact.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_2_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SquareSumsNotCompact",
+    "dependencies": [
+      "C03.exercise.3.2.3.d",
+      "bridge.Chapter03.SquaresPartial"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.2.e",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 111,
+      "printed_page": "99",
+      "line_start": 56,
+      "line_end": 57
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.2",
+    "summary": "Fraction Sequence Compact.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_2_e",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.FractionSequenceCompact",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/SequenceSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.2.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 50,
+      "line_end": 62
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.2",
+    "summary": "Both Limit Point Sets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BothLimitPointSets",
+    "dependencies": [
+      "bridge.Chapter03.AlternatingPoints",
+      "bridge.Chapter03.EvenRangeLimit",
+      "bridge.Chapter03.IntervalDerived",
+      "bridge.Chapter03.OddRangeLimit",
+      "bridge.Chapter03.RationalInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.2.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 64,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.2",
+    "summary": "Both Isolation Answers.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BothIsolationAnswers",
+    "dependencies": [
+      "C03.exercise.3.2.2.a",
+      "bridge.Chapter03.AlternatingPoints",
+      "bridge.Chapter03.EvenBranch",
+      "bridge.Chapter03.OddBranch",
+      "bridge.Chapter03.RationalInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.2.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 63,
+      "line_end": 63
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.2",
+    "summary": "Neither Open Nor Closed.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NeitherOpenNorClosed",
+    "dependencies": [
+      "C03.definition.3.2.7",
+      "C03.exercise.3.2.2.a",
+      "C03.exercise.3.2.2.c",
+      "bridge.Chapter03.AlternatingPoints",
+      "bridge.Chapter03.EvenBranch",
+      "bridge.Chapter03.OddBranch",
+      "bridge.Chapter03.RationalInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.2.d",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 105,
+      "printed_page": "93",
+      "line_start": 65,
+      "line_end": 65
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.2",
+    "summary": "Both Closures.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_2_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BothClosures",
+    "dependencies": [
+      "C03.definition.3.2.11",
+      "C03.exercise.3.2.2.a",
+      "bridge.Chapter03.AlternatingPoints",
+      "bridge.Chapter03.RationalInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.10.ii",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 44,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.10",
+    "summary": "Countably Infinite Without Isolates.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_10_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CountablyInfiniteWithoutIsolates",
+    "dependencies": [
+      "C03.exercise.3.2.2.b",
+      "C03.exercise.3.2.2.c",
+      "bridge.Chapter03.RationalInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.2.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 111,
+      "printed_page": "99",
+      "line_start": 53,
+      "line_end": 53
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.2",
+    "summary": "Rational Closed Interval Not Compact.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RationalClosedIntervalNotCompact",
+    "dependencies": [
+      "C03.exercise.3.2.2.d",
+      "bridge.Chapter03.RationalInterval",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.9.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 34,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.9",
+    "summary": "Restricted Rationals Intermediate.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RestrictedRationalsIntermediate",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MixedSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.4.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 10,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.4",
+    "summary": "Closure Complement Union.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosureComplementUnion",
+    "dependencies": [
+      "C03.exercise.3.2.3.b",
+      "C03.exercise.3.3.2.a",
+      "bridge.Chapter03.PositiveIntegers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.4.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 11,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.4",
+    "summary": "Difference May Fail Closed.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_4_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.DifferenceMayFailClosed",
+    "dependencies": [
+      "bridge.Chapter03.HalfIntervalNotClosed"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.5.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 18,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.5",
+    "summary": "Union May Fail Compact.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.UnionMayFailCompact",
+    "dependencies": [
+      "C03.exercise.3.3.2.a",
+      "bridge.Chapter03.PositiveIntegers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.5.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 19,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.5",
+    "summary": "Arbitrary Intersection Counterexample.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_5_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ArbitraryIntersectionCounterexample",
+    "dependencies": [
+      "C03.exercise.3.3.4.c"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.5.d",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 21,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.5",
+    "summary": "Closed Nested Counterexample.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_5_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedNestedCounterexample",
+    "dependencies": [
+      "C03.exercise.3.2.6.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.6.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 29,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.6",
+    "summary": "Maximum Classification.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.MaximumClassification",
+    "dependencies": [
+      "C03.exercise.3.3.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.6.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 40,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.6",
+    "summary": "Finite Intersection Classification.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.FiniteIntersectionClassification",
+    "dependencies": [
+      "C03.exercise.3.2.6.b",
+      "bridge.Chapter03.CompactFamilyIntersection",
+      "bridge.Chapter03.FiniteIntersectionProperty"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.8.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 8,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.8",
+    "summary": "Compact Distance Attained.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CompactDistanceAttained",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.11",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.11",
+    "summary": "Noncompact Covers.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_11",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NoncompactCovers",
+    "dependencies": [
+      "C03.exercise.3.3.2.a",
+      "C03.exercise.3.3.2.b",
+      "C03.exercise.3.3.2.d",
+      "bridge.Chapter03.BadOpenCover",
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf",
+      "bridge.Chapter03.PositiveIntegers",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter03.SquaresPartial"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.13",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 38,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.13",
+    "summary": "Clompact Exactly Finite.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_13",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClompactExactlyFinite",
+    "dependencies": [
+      "bridge.Chapter03.FiniteCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CompactExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.9.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 15,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.9",
+    "summary": "Bad Interval Bisection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BadIntervalBisection",
+    "dependencies": [
+      "bridge.Chapter03.CoverJoin",
+      "bridge.Chapter03.CoverMonotone",
+      "bridge.Chapter03.FiniteCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CoverArguments.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.9.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 22,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.9",
+    "summary": "Bad Intervals Common Point.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BadIntervalsCommonPoint",
+    "dependencies": [
+      "C03.theorem.3.3.5",
+      "bridge.Chapter03.FiniteCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CoverArguments.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.9.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.9",
+    "summary": "Shrinking Intervals Covered.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_9_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ShrinkingIntervalsCovered",
+    "dependencies": [
+      "C03.definition.3.2.1",
+      "bridge.Chapter03.CoverMonotone",
+      "bridge.Chapter03.CoverOne",
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CoverArguments.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.10.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 25,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.10",
+    "summary": "Prefix Supremum Exists.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_10_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.PrefixSupremumExists",
+    "dependencies": [
+      "bridge.Chapter03.CoverMonotone",
+      "bridge.Chapter03.CoverOne",
+      "bridge.Chapter03.CoveredPrefixes",
+      "bridge.Chapter03.OpenCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CoverArguments.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.10.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 31,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.10",
+    "summary": "Prefix Supremum Reaches End.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_10_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.PrefixSupremumReachesEnd",
+    "dependencies": [
+      "C03.definition.3.2.1",
+      "C03.exercise.3.3.10.a",
+      "bridge.Chapter03.CoverJoin",
+      "bridge.Chapter03.CoverMonotone",
+      "bridge.Chapter03.CoverOne",
+      "bridge.Chapter03.CoveredPrefixes",
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CoverArguments.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.10.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 32,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.10",
+    "summary": "Closed Bounded Subcover.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_10_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedBoundedSubcover",
+    "dependencies": [
+      "C03.exercise.3.3.3",
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CoverArguments.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.9.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 24,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.9",
+    "summary": "Irrational Closed Remainder.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IrrationalClosedRemainder",
+    "dependencies": [
+      "bridge.Chapter03.IrrationalRemainderLarge",
+      "bridge.Chapter03.RationalBalls"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/IrrationalSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.9.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 29,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.9",
+    "summary": "Irrational Remainder Disconnected.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IrrationalRemainderDisconnected",
+    "dependencies": [
+      "C03.exercise.3.4.7.b",
+      "C03.exercise.3.4.9.a",
+      "bridge.Chapter03.RationalBalls",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/IrrationalSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.9.c",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 31,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.9",
+    "summary": "Perfect Irrational Kernel.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_9_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.PerfectIrrationalKernel",
+    "dependencies": [
+      "C03.exercise.3.4.9.a",
+      "bridge.Chapter03.IrrationalRemainderLarge",
+      "bridge.Chapter03.RationalBalls"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/IrrationalSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.6.d",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 106,
+      "printed_page": "94",
+      "line_start": 18,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.6",
+    "summary": "Bounded Closed Without Rationals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_6_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BoundedClosedWithoutRationals",
+    "dependencies": [
+      "C03.exercise.3.4.9.a",
+      "bridge.Chapter03.IrrationalRemainderLarge",
+      "bridge.Chapter03.RationalBalls",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/IrrationalSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.7",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 18,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.7",
+    "summary": "Neither Sigma Nor Delta.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NeitherSigmaNorDelta",
+    "dependencies": [
+      "bridge.Chapter03.FSigma",
+      "bridge.Chapter03.RationalHalfNotDelta",
+      "bridge.Chapter03.RationalNegation",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CategoryExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.5.4",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 119,
+      "printed_page": "107",
+      "line_start": 56,
+      "line_end": 60
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.5.4",
+    "summary": "Nested Dense Open Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_5_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NestedDenseOpenIntervals",
+    "dependencies": [
+      "C03.theorem.3.3.5",
+      "bridge.Chapter03.ClosedSubinterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CategoryExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.2.12",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 51,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.2.12",
+    "summary": "Uncountable Dividers.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_2_12",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.UncountableDividers",
+    "dependencies": [
+      "bridge.Chapter03.Dividers",
+      "bridge.Chapter03.ThinRays"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/CategoryExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.8.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 13,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.8",
+    "summary": "Closed Distance Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosedDistanceZero",
+    "dependencies": [
+      "bridge.Chapter03.ShiftedDisjoint",
+      "bridge.Chapter03.ShiftedGap",
+      "bridge.Chapter03.ShiftedPoint",
+      "bridge.Chapter03.SpacedClosed",
+      "bridge.Chapter03.SpacedPoint"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/DistanceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.3.6.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 112,
+      "printed_page": "100",
+      "line_start": 33,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.3.6",
+    "summary": "Sum Classification.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_3_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SumClassification",
+    "dependencies": [
+      "bridge.Chapter03.ShiftedDisjoint",
+      "bridge.Chapter03.ShiftedGap",
+      "bridge.Chapter03.ShiftedPoint",
+      "bridge.Chapter03.SpacedClosed",
+      "bridge.Chapter03.SpacedPoint"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/DistanceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.4.a",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 5,
+      "line_end": 5
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.4",
+    "summary": "Middle Fourth Compact Perfect.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.MiddleFourthCompactPerfect",
+    "dependencies": [
+      "C03.definition.3.2.4",
+      "bridge.Chapter03.FourthApproximation",
+      "bridge.Chapter03.FourthCantor",
+      "bridge.Chapter03.FourthStageCompact"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MiddleFourth.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.exercise.3.4.4.b",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 6,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 3.4.4",
+    "summary": "Fourth Length And Dimension.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.exercise_3_4_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.FourthLengthAndDimension",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/MiddleFourth.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P121L035",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 121,
+      "printed_page": "109",
+      "line_start": 33,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Continuous Function Space Complete.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P121L035",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ContinuousFunctionSpaceComplete",
+    "dependencies": [
+      "bridge.Chapter03.Paths",
+      "bridge.Chapter03.Segment"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P121L038",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 121,
+      "printed_page": "109",
+      "line_start": 36,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Differentiability Somewhere Meagre.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P121L038",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.DifferentiabilitySomewhereMeagre",
+    "dependencies": [
+      "bridge.Chapter03.DerivativeSlopeBound",
+      "bridge.Chapter03.DifferentiableSomewhere",
+      "bridge.Chapter03.SlopeClassThin"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P121L040",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 121,
+      "printed_page": "109",
+      "line_start": 38,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Typical Paths Nowhere Differentiable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P121L040",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.TypicalPathsNowhereDifferentiable",
+    "dependencies": [
+      "C03.theorem.P121L038",
+      "bridge.Chapter03.Paths"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TypicalFunctions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P099L026",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 99,
+      "printed_page": "87",
+      "line_start": 24,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Irrational Points.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P099L026",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorIrrationalPoints",
+    "dependencies": [
+      "C03.theorem.P099L023",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P100L049",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 100,
+      "printed_page": "88",
+      "line_start": 49,
+      "line_end": 53
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Scaled Copies.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P100L049",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorScaledCopies",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P103L045",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 103,
+      "printed_page": "91",
+      "line_start": 42,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Closure Of Open Interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P103L045",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ClosureOfOpenInterval",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.P107L057",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 57,
+      "line_end": 60
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Interior Neighborhoods.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_P107L057",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.InteriorNeighborhoods",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.P107L066",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 107,
+      "printed_page": "95",
+      "line_start": 66,
+      "line_end": 68
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Sigma Delta Definitions.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_P107L066",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SigmaDeltaDefinitions",
+    "dependencies": [
+      "C03.definition.3.5.1",
+      "bridge.Chapter03.FSigma"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P110L064",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 110,
+      "printed_page": "98",
+      "line_start": 56,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Three Interval Subcover.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P110L064",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.ThreeIntervalSubcover",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P111L051",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 111,
+      "printed_page": "99",
+      "line_start": 48,
+      "line_end": 55
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Bad Subsequences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P111L051",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BadSubsequences",
+    "dependencies": [
+      "C03.exercise.3.3.2.a",
+      "C03.exercise.3.3.2.b",
+      "C03.exercise.3.3.2.d",
+      "bridge.Chapter03.PositiveIntegers",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter03.SquaresPartial"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.example.3.4.5.i",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 116,
+      "printed_page": "104",
+      "line_start": 16,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 3.4.5",
+    "summary": "Touching Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.example_3_4_5_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.TouchingIntervals",
+    "dependencies": [
+      "bridge.Chapter03.SeparatedParts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.example.3.4.5.ii",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 116,
+      "printed_page": "104",
+      "line_start": 23,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 3.4.5",
+    "summary": "Rational Square Root Separation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.example_3_4_5_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RationalSquareRootSeparation",
+    "dependencies": [
+      "C03.theorem.3.4.7",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.definition.P118L012",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 12,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Separated Partitions By Gaps.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.definition_P118L012",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.SeparatedPartitionsByGaps",
+    "dependencies": [
+      "C03.definition.3.4.4",
+      "C03.exercise.3.4.5",
+      "bridge.Chapter03.SeparatedParts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P118L041",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 38,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Countable Interval Basis.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P118L041",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CountableIntervalBasis",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P121L033",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 121,
+      "printed_page": "109",
+      "line_start": 22,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Real And Rational Completeness.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P121L033",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.RealAndRationalCompleteness",
+    "dependencies": [
+      "C03.exercise.3.2.3.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/FurtherExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P118L031",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 31,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Isolated Irrational Remainder.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P118L031",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IsolatedIrrationalRemainder",
+    "dependencies": [
+      "C03.definition.3.2.4",
+      "bridge.Chapter03.RationalBalls",
+      "bridge.Chapter03.SafeEnumeration"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/IsolatedRemainder.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P118L032",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 118,
+      "printed_page": "106",
+      "line_start": 31,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Bijective Enumeration Can Leave Isolates.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P118L032",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.BijectiveEnumerationCanLeaveIsolates",
+    "dependencies": [
+      "C03.theorem.P118L031",
+      "bridge.Chapter03.FreshList",
+      "bridge.Chapter03.FreshListSpec",
+      "bridge.Chapter03.FreshOccurrence",
+      "bridge.Chapter03.RationalBalls"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/BijectiveEnumeration.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P098L102",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 98,
+      "printed_page": "86",
+      "line_start": 74,
+      "line_end": 103
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Measure Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P098L102",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorMeasureZero",
+    "dependencies": [
+      "bridge.Chapter03.CantorVolumeBound"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TopologyDetails.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P098L071",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 98,
+      "printed_page": "86",
+      "line_start": 69,
+      "line_end": 73
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cantor Stage Rational Endpoints.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P098L071",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CantorStageRationalEndpoints",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TopologyDetails.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P099L025",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 99,
+      "printed_page": "87",
+      "line_start": 24,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Countable Stage Endpoints.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P099L025",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.CountableStageEndpoints",
+    "dependencies": [
+      "C03.theorem.P098L071"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TopologyDetails.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P104L017",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 104,
+      "printed_page": "92",
+      "line_start": 14,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Half Open Neither.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P104L017",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.HalfOpenNeither",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TopologyDetails.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P114L023",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 114,
+      "printed_page": "102",
+      "line_start": 22,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Nondegenerate Intervals Perfect.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P114L023",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NondegenerateIntervalsPerfect",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TopologyDetails.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P120L025",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 22,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Dense Limit Characterization.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P120L025",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.DenseLimitCharacterization",
+    "dependencies": [
+      "bridge.Chapter03.DenseLimitPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TopologyDetails.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P120L028",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Integers Nowhere Dense.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P120L028",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IntegersNowhereDense",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TopologyDetails.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P120L030",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 120,
+      "printed_page": "108",
+      "line_start": 29,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Nowhere Dense No Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P120L030",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.NowhereDenseNoIntervals",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/TopologyDetails.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P113L033",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Integer Initial Ray Cover.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P113L033",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IntegerInitialRayCover",
+    "dependencies": [
+      "bridge.Chapter03.EscapeObstruction",
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.NaturalEscape",
+      "bridge.Chapter03.OpenCoverOf",
+      "bridge.Chapter03.PositiveIntegers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/ExplicitCovers.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P113L034",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Missing Point Open Covers.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P113L034",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.MissingPointOpenCovers",
+    "dependencies": [
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.MissingLimitCover",
+      "bridge.Chapter03.OpenCoverOf",
+      "bridge.Chapter03.PunctureCover",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter03.SquareLimit",
+      "bridge.Chapter03.SquaresPartial"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/ExplicitCovers.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C03.theorem.P113L032",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 113,
+      "printed_page": "101",
+      "line_start": 32,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Interval Cover Reduction.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter03.theorem_P113L032",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter03.IntervalCoverReduction",
+    "dependencies": [
+      "C03.definition.3.3.3",
+      "C03.exercise.3.3.10.b",
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/ExplicitCovers.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
   }
 ]
