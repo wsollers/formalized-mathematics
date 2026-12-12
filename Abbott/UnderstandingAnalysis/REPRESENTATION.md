@@ -72,3 +72,9 @@ Both order predicates (IsLUB and IsGLB) and the sSup/sInf equalities are
 proved. Although the book defers the proof that the infimum is zero, this
 checkpoint proves it using the existing PositiveReciprocalSmall lemma and
 records that dependency explicitly. No new axiom or placeholder is used.
+
+Definition 1.3.4 uses IsGreatest and IsLeast, preserving the requirement that
+an extremum belongs to the set. Example 1.3.5 uses the real intervals Ioo 0 2
+and Icc 0 2. The least-upper-bound predicates and supremum equalities are
+proved for both intervals, and the open interval gives an explicit nonempty
+bounded set with no maximum.

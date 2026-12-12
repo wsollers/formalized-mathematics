@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 168,
-  "checked_constants_including_aliases": 329,
+  "checked_declarations": 178,
+  "checked_constants_including_aliases": 349,
   "axiom_dependencies": {
     "Abbott.UnderstandingAnalysis.Chapter01.theorem_P014L021": [
       "propext",
@@ -1360,6 +1360,106 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_1_3_4_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.MaximumDefinition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_1_3_4_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.MinimumDefinition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.example_1_3_5_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.OpenIntervalZeroTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.example_1_3_5_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.ClosedIntervalZeroTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.example_P029L045": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.OpenAndClosedIntervalsBounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.example_P029L046": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.OpenAndClosedIntervalsSameSupremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.example_P029L047": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.ClosedIntervalHasMaximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.example_P029L048": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.OpenIntervalHasNoMaximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P029L049": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.MaximumIsSupremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P029L052": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.NonemptyBoundedSetWithoutMaximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Abbott.UnderstandingAnalysis.Chapter01.EvenNaturalsSubset": [
       "propext",
       "Quot.sound"
@@ -1436,14 +1536,15 @@
     "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean": "272473bfc3b6e0f666d965113e0e000fe8796f3289dd7c0cb471be6b9f27b64c",
     "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean": "ae7924ee24d9fadb78dc4a391788afb5f730a93f278a6b5a0144dca5f84e0562",
     "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean": "645022c138c7782e1756407036fa6f3f63b58a014e372af3ef542bc597d81690",
+    "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean": "e70d0a6357f52dc6cb504bf7c6da7f506c61b1c0ce06c66c445a53876df6f2c1",
     "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean": "b0826282e466201a0ce0110c5691eaffafd8b971f9b753ce11d118f54a773390",
     "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean": "88ee022f5bd5cf5d9daf92be216b5f622803853222eabdcb32a67b2fa0a78599",
     "Abbott/UnderstandingAnalysis/Chapter01/Opening.lean": "9104baee7599c0475e3bc2630bd9eb138a9b650a91438e4e758550dbda5cf588",
     "Abbott/UnderstandingAnalysis/Chapter01/ReciprocalBounds.lean": "809b97df4032bcad13aac3d0f2d60aae678c311e6de271e643a47d3c66c1c7f8",
     "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean": "9d21be9b0c403ccdd267e5b5af3ccba4c9d6565ba39e6a6e6584cded41bbd343",
-    "Abbott/UnderstandingAnalysis.lean": "f4a264c17ec959e8f6a48086175878bbd80331bdee55a611574b77a080a85823",
+    "Abbott/UnderstandingAnalysis.lean": "f955ac0a5dbc754e46c200f529bd2248ed58ef65b9695c7b6a0c36e848b72ecf",
     "Abbott.lean": "87635522c8b1cd5ddd213cbaccdb9065e640b3ba7fd604aaa2667fedf36987ff"
   },
-  "scope": "Sections 1.1 and 1.2 and section 1.3 through Example 1.3.3: 161 verified source items and seven supporting declarations. Definition 1.3.4 and later material remain incomplete.",
-  "manifest_sha256": "924f9a897cdddc371623ee0873d0137626803bb47668ec2a9901cdd8fcb9eeb7"
+  "scope": "Sections 1.1 and 1.2 and section 1.3 through Definition 1.3.4 and Example 1.3.5: 171 verified source items and seven supporting declarations. Example 1.3.6, the closing rational-incompleteness claim on PDF 29 and later material remain incomplete.",
+  "manifest_sha256": "9dea38f75a91d4503dee36da34bcee8ec0b4df8f2fdf7d62dd552257a204278c"
 }

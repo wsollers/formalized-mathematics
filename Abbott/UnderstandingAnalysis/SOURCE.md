@@ -54,3 +54,7 @@ Example 1.3.3 and its immediate membership discussion (PDF 29, printed 16,
 lines 5-37) are now image-reviewed and inventoried. The page audit remains
 in progress: the paragraph candidate starting at line 25 also contains
 Definition 1.3.4 and later material, which remains pending.
+
+Definition 1.3.4 and Example 1.3.5 (PDF 29, lines 38-54) are now inventoried
+from the rendered page. Its final rational-incompleteness assertion will be
+accounted for with Example 1.3.6, so the page audit remains in progress.

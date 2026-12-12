@@ -423,6 +423,6 @@
     "status": "in-progress",
     "method": "image-reviewed",
     "source_text_sha256": "1d4d3daf9c0c066a597d8405c6732e07919eaf142590894520a9845abd448971",
-    "scope_note": "Rendered and inspected PDF 29. Example 1.3.3 and its following supremum/infimum membership discussion (lines 5-37) are inventoried. Definition 1.3.4 onward remains pending. Candidate P029L025 spans both reviewed and pending material and intentionally remains located."
+    "scope_note": "Image-reviewed PDF 29. Example 1.3.3, Definition 1.3.4, Example 1.3.5 and the distinction between maximum and supremum (lines 5-54) are inventoried. The closing claim that completeness fails for the rationals (lines 57-58) will be accounted for with Example 1.3.6 on the following page. Candidate P029L025 remains located until that continuation is handled."
   }
 }

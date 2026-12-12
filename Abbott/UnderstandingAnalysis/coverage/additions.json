@@ -3647,5 +3647,239 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/ReciprocalBounds.lean",
     "mathlib_reference": "sSup; sInf",
     "representation_note": "Use the range of n ↦ 1/n over positive naturals, excluding zero. Both IsLUB/IsGLB and sSup/sInf equalities are proved. The source defers the infimum proof to later Archimedean results; the proof here reuses the existing positive-reciprocal-small lemma, which is proved using Mathlib."
+  },
+  {
+    "id": "C01.definition.1.3.4.maximum",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 38,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 1.3.4",
+    "summary": "A maximum belongs to the set and is an upper bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_1_3_4_maximum",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.MaximumDefinition",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean",
+    "mathlib_reference": "IsGreatest",
+    "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
+  },
+  {
+    "id": "C01.definition.1.3.4.minimum",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 1.3.4",
+    "summary": "A minimum belongs to the set and is a lower bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_1_3_4_minimum",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.MinimumDefinition",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean",
+    "mathlib_reference": "IsLeast",
+    "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
+  },
+  {
+    "id": "C01.example.1.3.5.open",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.3.5",
+    "summary": "The open interval (0,2) consists of reals strictly between its endpoints.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_3_5_open",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.OpenIntervalZeroTwo",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean",
+    "mathlib_reference": "Set.Ioo",
+    "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
+  },
+  {
+    "id": "C01.example.1.3.5.closed",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 43,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.3.5",
+    "summary": "The closed interval [0,2] includes both endpoints.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_3_5_closed",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ClosedIntervalZeroTwo",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean",
+    "mathlib_reference": "Set.Icc",
+    "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
+  },
+  {
+    "id": "C01.example.P029L045",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 45,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Both the open and closed intervals are bounded above and below.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L045",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.OpenAndClosedIntervalsBounded",
+    "dependencies": [
+      "C01.example.1.3.5.open",
+      "C01.example.1.3.5.closed"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean",
+    "mathlib_reference": "BddAbove; BddBelow",
+    "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
+  },
+  {
+    "id": "C01.example.P029L046",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 45,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Both intervals have least upper bound and supremum two.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L046",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.OpenAndClosedIntervalsSameSupremum",
+    "dependencies": [
+      "C01.example.1.3.5.open",
+      "C01.example.1.3.5.closed"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean",
+    "mathlib_reference": "isLUB_Ioo; isLUB_Icc; IsLUB.csSup_eq",
+    "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
+  },
+  {
+    "id": "C01.example.P029L047",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 46,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The closed interval [0,2] has maximum two.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L047",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ClosedIntervalHasMaximum",
+    "dependencies": [
+      "C01.example.1.3.5.closed"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean",
+    "mathlib_reference": "isGreatest_Icc",
+    "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
+  },
+  {
+    "id": "C01.example.P029L048",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 47,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The open interval (0,2) has no maximum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P029L048",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.OpenIntervalHasNoMaximum",
+    "dependencies": [
+      "C01.example.P029L046"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean",
+    "mathlib_reference": "IsGreatest.isLUB; IsLUB.unique",
+    "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
+  },
+  {
+    "id": "C01.theorem.P029L049",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 49,
+      "line_end": 50
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Every maximum is also a least upper bound and equals the supremum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P029L049",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.MaximumIsSupremum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean",
+    "mathlib_reference": "IsGreatest.isLUB; IsGreatest.csSup_eq",
+    "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
+  },
+  {
+    "id": "C01.theorem.P029L052",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 29,
+      "printed_page": "16",
+      "line_start": 51,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A nonempty bounded set can have a least upper bound without having a maximum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P029L052",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NonemptyBoundedSetWithoutMaximum",
+    "dependencies": [
+      "C01.example.P029L045",
+      "C01.example.P029L046",
+      "C01.example.P029L048"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Extrema.lean",
+    "mathlib_reference": "Set.Ioo",
+    "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
   }
 ]

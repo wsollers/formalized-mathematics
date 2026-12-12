@@ -13,7 +13,7 @@ uniqueness on printed page 15.
 
 | Chapter | Verified items | Pending text blocks | Complete page audits |
 |---|---:|---:|---:|
-| 1 | 161 | 296 | 15 |
+| 1 | 171 | 296 | 15 |
 | 2 | 0 | 679 | 0 |
 | 3 | 0 | 250 | 0 |
 | 4 | 0 | 276 | 0 |
@@ -28,7 +28,7 @@ function, absolute-value inequalities, equality by positive tolerances
 (Theorem 1.2.6), and positive-index induction and recursion (Example 1.2.7).
 
 The full repository build passes. The declaration/alias axiom audit checks
-168 declarations: 161 source items and
+178 declarations: 171 source items and
 seven supporting declarations. All 19 checker regression tests pass. Full-book
 acceptance must still reject the unreviewed material. There are 3,569 pending
 text blocks; these do not yet give a mathematical-item count for the whole book.
@@ -50,8 +50,14 @@ Example 1.3.3 adds eight verified source items: the positive-natural reciprocal
 set, boundedness, the displayed upper bounds, the reciprocal inequality,
 membership of one, supremum one, infimum zero, and the distinction between
 attained supremum and unattained infimum. PDF 29 remains in progress because
-its later material is not yet inventoried; the mixed text block P029L025 is
-retained as pending rather than excluded in full.
+its closing claim about failure of rational completeness awaits Example 1.3.6;
+the mixed text block P029L025 is retained as pending rather than excluded in full.
 
-Next: Definition 1.3.4 on printed page 16 (PDF 29), followed by Example 1.3.5
-and the rest of section 1.3. Section 1.3 is not yet complete.
+Definition 1.3.4 and Example 1.3.5 add ten verified source items: maxima and
+minima, the two intervals, boundedness, their common supremum, absence of a
+maximum for the open interval, the closed interval maximum, the general
+maximum-implies-supremum result, and a nonempty bounded counterexample to
+existence of a maximum.
+
+Next: Example 1.3.6 on printed page 17 (PDF 30), including the rational
+incompleteness claim at the end of PDF 29. Section 1.3 is not yet complete.
