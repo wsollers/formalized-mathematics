@@ -80,3 +80,9 @@ Chapter 5 uses `Chapter05/build.ps1` and `Chapter05/build.sh`. The book
 imports the chapter aggregate. Derivative through VectorMeanValue cover
 the chapter body. ExercisesMean, ExercisesLimit and ExercisesSecond
 cover Exercises 1–12.
+PowerThreshold through ExercisesConvexity cover Exercises 13–14. LandauBound
+through SmoothZeroSets cover Exercises 15–21. FixedPoints, CubicIteration,
+RootIteration, NewtonStep, NewtonConvergence and CubeRoot cover Exercises
+22–25. InitialValues, DelayedSolutions and DifferentialSystems cover
+Exercises 26–29. The two disputed originals stay inventoried even when
+the chapter builds successfully.

@@ -1,9 +1,10 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. The Chapter 5 body and Exercises 1–12 are verified.
-All 17 pages of Chapter 5 have been reviewed against the PDF, including
-the 29 exercises. Exercises 13–29 and 14 earlier disputed originals
-remain unverified. Full-book completion is pending.
+Updated 2026-12-12. Reviewed through the end of Chapter 5, including all
+29 exercises. The chapter has 119 verified source declarations and 24
+verified supporting declarations. Two printed originals remain disputed,
+with separately checked interpretations or corrections. Fourteen earlier
+disputed originals remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -18,12 +19,13 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 128 (PDF 1–128) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,175 |
-| Inventoried disputed source statements | 14 |
-| Total inventoried unverified source entries | 31 (14 disputed, 17 pending) |
-| Direct aliases checked | 1,465 |
-| Verified supporting declarations counted separately | 290 |
-| Chapter 5 verified source / supporting declarations | 66 / 9 |
+| Verified source declarations | 1,228 |
+| Inventoried disputed source statements | 16 |
+| Total inventoried unverified source entries | 16 (all disputed) |
+| Direct aliases checked | 1,533 |
+| Verified supporting declarations counted separately | 305 |
+| Chapter 5 verified source / supporting declarations | 119 / 24 |
+| Chapter 5 disputed printed originals | 2 |
 | Chapter 4 verified source / supporting declarations | 158 / 20 |
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
@@ -35,7 +37,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,175 verified entries include definitions, examples, identities, claims,
+1,228 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -193,6 +195,13 @@ Chapter 3, including Theorem 3.55 and Exercises 1–25:
 
 ## Disputed source statements
 
+- **Exercise 5.13**, PDF 124 / printed 115. The real power on negative
+  inputs needs a convention. The explicit even interpretation has all seven
+  thresholds verified. The literal wording remains ambiguous.
+- **Exercise 5.25**, PDF 127 / printed 118. A linear counterexample refutes
+  perpetual strict descent. The checked version permits termination and
+  requires a positive A for the bound involving its reciprocal.
+
 - **Power estimate in 1.21**, PDF 19 / printed page 10, OCR lines 30–33:
   the printed strict bound fails at exponent one. The original remains
   `inventoried`. Supporting lemmas prove the valid non-strict estimate,
@@ -338,11 +347,19 @@ extended limits in the quotient rule of 5.13, Taylor's remainder on both
 orientations of an interval, vector estimates, and the counterexample
 to the converse of Exercise 11.
 
+Exercises 13–21 cover oscillatory powers, convexity, the sharp Landau
+inequality and its consequences, higher derivatives, moving secants,
+a vector Taylor estimate and smooth zero sets. Exercises 22–25 cover
+fixed points, cubic iteration, both square-root iterations and Newton's
+method. Exercises 26–29 include all delayed square-root solutions and
+uniqueness for systems and higher-order linear equations. The two disputed
+originals are the only unverified Chapter 5 entries.
+
 ## Validation
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-1,465 declarations, 2,930 constants including aliases. All 17 acceptance regression
+1,533 declarations, 3,066 constants including aliases. All 17 acceptance regression
 tests passed. Strict full-book acceptance returned exit code 1 because the
 later chapters remain unaudited and disputed originals remain open.
 
@@ -354,6 +371,5 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-The next source position is Exercise 5.13, printed page 115 / PDF 124.
-The factor x^a on negative inputs needs a convention for nonintegral a.
-The PDF and OCR are outside Git.
+The next source position is Chapter 6, PDF 129. The PDF and OCR remain
+outside Git.

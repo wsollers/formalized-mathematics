@@ -138740,7 +138740,6 @@
       "summary": "Ratio tends to one, derivative ratio tends to zero, explicit derivative and denominator bounds.",
       "status": "verified",
       "dependencies": [
-        "P066L038.squeeze_zero",
         "P121L034.example_5_17",
         "P121L047.example_5_18",
         "P121L047.example_5_18_D",
@@ -139145,7 +139144,159 @@
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_13",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.OscillatoryPowers",
-      "lean_file": null
+      "lean_file": null,
+      "issue_id": "OSCILLATORY-REAL-POWER",
+      "statement_validity": "ambiguous"
+    },
+    {
+      "id": "P124L033.exercise_5_13_ab",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 124,
+        "printed_page": "115",
+        "line_start": 33,
+        "line_end": 50
+      },
+      "original_identifier": "exercise 5 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Even real-valued interpretation using |x|^a. OscillatoryContinuityAndDifferentiability.",
+      "status": "verified",
+      "dependencies": [
+        "P124L033.exercise_5_13_even",
+        "support.ch05.helper_wave"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_13_ab",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.OscillatoryContinuityAndDifferentiability",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerDerivatives.lean",
+      "formal_statement": "theorem exercise_5_13_ab (a : \u211d) (hc : 0 < c) : (ContinuousAt (exercise_5_13_even a c) 0 \u2194 0 < a) \u2227 (DifferentiableAt \u211d (exercise_5_13_even a c) 0 \u2194 1 < a) \u2227 (1 < a \u2192 HasDerivAt (exercise_5_13_even a c) 0 0)"
+    },
+    {
+      "id": "P124L033.exercise_5_13_cde",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 124,
+        "printed_page": "115",
+        "line_start": 33,
+        "line_end": 50
+      },
+      "original_identifier": "exercise 5 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Even real-valued interpretation using |x|^a. FirstDerivativeAndSecondDerivativeThresholds.",
+      "status": "verified",
+      "dependencies": [
+        "P124L033.exercise_5_13_even",
+        "P124L033.exercise_5_13_first",
+        "P124L033.exercise_5_13_ab",
+        "support.ch05.helper_wave"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_13_cde",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.FirstDerivativeAndSecondDerivativeThresholds",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerRegularity.lean",
+      "formal_statement": "theorem exercise_5_13_cde (a : \u211d) (hc : 0 < c) : let f := exercise_5_13_even a c ((\u2203 M, \u2200 t \u2208 Icc (-1:\u211d) 1, |deriv f t| \u2264 M) \u2194 1+c \u2264 a) \u2227 (ContinuousAt (deriv f) 0 \u2194 1+c < a) \u2227 (DifferentiableAt \u211d f 0 \u2227 DifferentiableAt \u211d (deriv f) 0 \u2194 2+c < a) \u2227 (2+c < a \u2192 HasDerivAt (deriv f) 0 0)"
+    },
+    {
+      "id": "P124L033.exercise_5_13_even",
+      "kind": "definition",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 124,
+        "printed_page": "115",
+        "line_start": 33,
+        "line_end": 50
+      },
+      "original_identifier": "exercise 5 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Even real-valued interpretation using |x|^a. EvenOscillatoryPower.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_13_even",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.EvenOscillatoryPower",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerDerivatives.lean",
+      "formal_statement": "def exercise_5_13_even (a c t : \u211d) : \u211d"
+    },
+    {
+      "id": "P124L033.exercise_5_13_fg",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 124,
+        "printed_page": "115",
+        "line_start": 33,
+        "line_end": 50
+      },
+      "original_identifier": "exercise 5 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Even real-valued interpretation using |x|^a. SecondDerivativeBoundAndContinuity.",
+      "status": "verified",
+      "dependencies": [
+        "P124L033.exercise_5_13_even",
+        "P124L033.exercise_5_13_second",
+        "P124L033.exercise_5_13_cde",
+        "support.ch05.helper_wave"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_13_fg",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SecondDerivativeBoundAndContinuity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerRegularity.lean",
+      "formal_statement": "theorem exercise_5_13_fg (a : \u211d) (hc : 0 < c) : let f := exercise_5_13_even a c ((\u2203 M, \u2200 t \u2208 Icc (-1:\u211d) 1, |deriv (deriv f) t| \u2264 M) \u2194 2+2*c \u2264 a) \u2227 (ContinuousAt (deriv (deriv f)) 0 \u2194 2+2*c < a)"
+    },
+    {
+      "id": "P124L033.exercise_5_13_first",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 124,
+        "printed_page": "115",
+        "line_start": 33,
+        "line_end": 50
+      },
+      "original_identifier": "exercise 5 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Even real-valued interpretation using |x|^a. OscillatoryPowerDerivative.",
+      "status": "verified",
+      "dependencies": [
+        "P124L033.exercise_5_13_even"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_13_first",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.OscillatoryPowerDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerDerivatives.lean",
+      "formal_statement": "theorem exercise_5_13_first (a c : \u211d) (hx : x \u2260 0) {s : \u211d} (hs : HasDerivAt (|\u00b7|) s x) : HasDerivAt (exercise_5_13_even a c) (s * |x| ^ (a-1) * (a*sin (|x| ^ (-c)) - c*|x| ^ (-c)*cos (|x| ^ (-c)))) x"
+    },
+    {
+      "id": "P124L033.exercise_5_13_second",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 124,
+        "printed_page": "115",
+        "line_start": 33,
+        "line_end": 50
+      },
+      "original_identifier": "exercise 5 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Even real-valued interpretation using |x|^a. OscillatoryPowerSecondDerivative.",
+      "status": "verified",
+      "dependencies": [
+        "P124L033.exercise_5_13_even",
+        "P124L033.exercise_5_13_first"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_13_second",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.OscillatoryPowerSecondDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerDerivatives.lean",
+      "formal_statement": "theorem exercise_5_13_second (a c : \u211d) (hx : x \u2260 0) : HasDerivAt (deriv (exercise_5_13_even a c)) (|x| ^ (a-1-1) * ((a*(a-1)-c^2*(|x| ^ (-c))^2)*sin (|x| ^ (-c)) + c*(1+c-2*a)*|x| ^ (-c)*cos (|x| ^ (-c)))) x"
     },
     {
       "id": "P124L051.exercise_5_14",
@@ -139162,11 +139313,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Convexity iff derivative increasing and twice differentiable criterion by nonnegative second derivative.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_14",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ConvexDerivativeCriteria",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ConvexityEquivalentToMonotoneDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesConvexity.lean",
+      "formal_statement": "theorem exercise_5_14 (h : DifferentiableOn \u211d f (Ioo a b)) : ConvexOn \u211d (Ioo a b) f \u2194 MonotoneOn (deriv f) (Ioo a b)"
+    },
+    {
+      "id": "P124L051.exercise_5_14_second",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 124,
+        "printed_page": "115",
+        "line_start": 51,
+        "line_end": 54
+      },
+      "original_identifier": "exercise 5 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Convexity iff derivative increasing and twice differentiable criterion by nonnegative second derivative.",
+      "status": "verified",
+      "dependencies": [
+        "P124L051.exercise_5_14"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_14_second",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ConvexityEquivalentToNonnegativeSecondDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesConvexity.lean",
+      "formal_statement": "theorem exercise_5_14_second (h : DifferentiableOn \u211d f (Ioo a b)) (k : DifferentiableOn \u211d (deriv f) (Ioo a b)) : ConvexOn \u211d (Ioo a b) f \u2194 \u2200 x \u2208 Ioo a b, 0 \u2264 deriv (deriv f) x"
     },
     {
       "id": "P124L055.exercise_5_15",
@@ -139184,11 +139360,87 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Half-line derivative supremum squared bounded by four times function and second derivative suprema, sharp example and vector question.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P124L055.exercise_5_15_point"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_15",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.LandauInequality",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.LandauInequalityForNormedSpaces",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LandauBound.lean",
+      "formal_statement": "theorem exercise_5_15 (h : \u2200 t > a, HasDerivAt u (v t) t) (k : \u2200 t > a, HasDerivAt v (w t) t) (B : \u2200 t > a, \u2016w t\u2016 \u2264 N) (U : \u2200 t > a, \u2016u t\u2016 \u2264 M) (S : IsLUB ((fun t => \u2016v t\u2016) '' Ioi a) L) : L^2 \u2264 4*M*N"
+    },
+    {
+      "id": "P124L055.exercise_5_15_forward",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 124,
+        "printed_page": "115",
+        "line_start": 55,
+        "line_end": 21,
+        "pdf_page_end": 125
+      },
+      "original_identifier": "exercise 5 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Half-line derivative supremum squared bounded by four times function and second derivative suprema, sharp example and vector question.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_15_forward",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ForwardDerivativeEstimate",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LandauBound.lean",
+      "formal_statement": "theorem exercise_5_15_forward (h : \u2200 t > a, HasDerivAt u (v t) t) (k : \u2200 t > a, HasDerivAt v (w t) t) (B : \u2200 t > a, \u2016w t\u2016 \u2264 N) (U : \u2200 t > a, \u2016u t\u2016 \u2264 M) (hx : a < x) (hy : 0 < y) : y * \u2016v x\u2016 \u2264 N*y^2+M"
+    },
+    {
+      "id": "P124L055.exercise_5_15_point",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 124,
+        "printed_page": "115",
+        "line_start": 55,
+        "line_end": 21,
+        "pdf_page_end": 125
+      },
+      "original_identifier": "exercise 5 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Half-line derivative supremum squared bounded by four times function and second derivative suprema, sharp example and vector question.",
+      "status": "verified",
+      "dependencies": [
+        "P124L055.exercise_5_15_forward"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_15_point",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.PointwiseLandauInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LandauBound.lean",
+      "formal_statement": "theorem exercise_5_15_point (h : \u2200 t > a, HasDerivAt u (v t) t) (k : \u2200 t > a, HasDerivAt v (w t) t) (B : \u2200 t > a, \u2016w t\u2016 \u2264 N) (U : \u2200 t > a, \u2016u t\u2016 \u2264 M) (hx : a < x) : \u2016v x\u2016^2 \u2264 4*M*N"
+    },
+    {
+      "id": "P124L055.exercise_5_15_sharp",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 124,
+        "printed_page": "115",
+        "line_start": 55,
+        "line_end": 21,
+        "pdf_page_end": 125
+      },
+      "original_identifier": "exercise 5 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Half-line derivative supremum squared bounded by four times function and second derivative suprema, sharp example and vector question.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch05.helper_join"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_15_sharp",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.LandauSharpPiecewiseExample",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LandauSharp.lean",
+      "formal_statement": "theorem exercise_5_15_sharp : let u := fun t : \u211d => if t < 0 then 2*t^2-1 else (t^2-1)/(t^2+1) let v := fun t : \u211d => if t < 0 then 4*t else 4*t/(t^2+1)^2 let w := fun t : \u211d => if t < 0 then 4 else 4*(1-3*t^2)/(t^2+1)^3 (\u2200 t, HasDerivAt u (v t) t) \u2227 (\u2200 t, HasDerivAt v (w t) t) \u2227 IsLUB ((fun t => |u t|) '' Ioi (-1)) 1 \u2227 IsLUB ((fun t => |v t|) '' Ioi (-1)) 4 \u2227 IsLUB ((fun t => |w t|) '' Ioi (-1)) 4"
     },
     {
       "id": "P125L022.exercise_5_16",
@@ -139205,11 +139457,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Bounded second derivative and decay at infinity imply derivative decay.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P124L055.exercise_5_15_point"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_16",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DecayOfDerivative",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VanishingFunctionWithBoundedSecondDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LandauSharp.lean",
+      "formal_statement": "theorem exercise_5_16 {V : Type*} [NormedAddCommGroup V] [NormedSpace \u211d V] {u v w : \u211d \u2192 V} {N : \u211d} (h : \u2200 t > 0, HasDerivAt u (v t) t) (k : \u2200 t > 0, HasDerivAt v (w t) t) (B : \u2200 t > 0, \u2016w t\u2016 \u2264 N) (U : Tendsto u atTop (\ud835\udcdd 0)) : Tendsto v atTop (\ud835\udcdd 0)"
     },
     {
       "id": "P125L025.exercise_5_17",
@@ -139226,11 +139481,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Interpolation at minus one, zero and one forces third derivative at least three somewhere, sharp cubic and paired values.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch05.helper_third_remainder"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_17",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ThirdDerivativeBound",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ThirdDerivativeLowerBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesThird.lean",
+      "formal_statement": "theorem exercise_5_17 (h : ContinuousOn f (Icc (-1) 1)) (k : ContinuousOn F (Icc (-1) 1)) (l : ContinuousOn g (Icc (-1) 1)) (D : \u2200 t \u2208 Ioo (-1) 1, HasDerivAt f (F t) t \u2227 HasDerivAt F (g t) t \u2227 HasDerivAt g (G t) t) (e : f 0 = 0) (d : F 0 = 0) (hm : f (-1) = 0) (hp : f 1 = 1) : (\u2203 s \u2208 Ioo (0:\u211d) 1, \u2203 t \u2208 Ioo (-1:\u211d) 0, G s + G t = 6) \u2227 \u2203 t \u2208 Ioo (-1:\u211d) 1, 3 \u2264 G t"
+    },
+    {
+      "id": "P125L025.exercise_5_17_sharp",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 125,
+        "printed_page": "116",
+        "line_start": 25,
+        "line_end": 36
+      },
+      "original_identifier": "exercise 5 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Interpolation at minus one, zero and one forces third derivative at least three somewhere, sharp cubic and paired values.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_17_sharp",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SharpCubicForThirdDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesThird.lean",
+      "formal_statement": "theorem exercise_5_17_sharp : let u := fun t : \u211d => (t^3+t^2)/2 u (-1) = 0 \u2227 u 0 = 0 \u2227 u 1 = 1 \u2227 deriv u 0 = 0 \u2227 \u2200 t, deriv (deriv (deriv u)) t = 3"
     },
     {
       "id": "P125L037.exercise_5_18",
@@ -139247,11 +139527,65 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Taylor remainder expressed via derivative of divided difference with second point fixed.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch05.helper_quotient"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_18",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DividedDifferenceTaylor",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.TaylorRemainderUsingDividedDifferences",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DividedDifference.lean",
+      "formal_statement": "theorem exercise_5_18 (D : \u2115 \u2192 \u211d \u2192 \u211d) (n : \u2115) (hx : x \u2260 b) : D 0 b = (\u2211 k \u2208 Finset.range (n+1), D k x / k.factorial * (b-x)^k) + helper_quotient D b n x / n.factorial * (b-x)^(n+1)"
+    },
+    {
+      "id": "P125L037.exercise_5_18_derivatives",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 125,
+        "printed_page": "116",
+        "line_start": 37,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 5 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Taylor remainder expressed via derivative of divided difference with second point fixed.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch05.helper_quotient"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_18_derivatives",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DividedDifferenceDerivativeRecursion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DividedDifference.lean",
+      "formal_statement": "theorem exercise_5_18_derivatives {n : \u2115} {s : Set \u211d} {D : \u2115 \u2192 \u211d \u2192 \u211d} (h : \u2200 k < n, HasDerivWithinAt (D k) (D (k+1) x) s x) (hx : x \u2260 b) : \u2200 k < n, HasDerivWithinAt (helper_quotient D b k) (helper_quotient D b (k+1) x) s x"
+    },
+    {
+      "id": "P125L037.exercise_5_18_interval",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 125,
+        "printed_page": "116",
+        "line_start": 37,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 5 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Taylor remainder expressed via derivative of divided difference with second point fixed.",
+      "status": "verified",
+      "dependencies": [
+        "P125L037.exercise_5_18",
+        "P119L045.theorem_5_15_polynomial",
+        "P125L037.exercise_5_18_derivatives",
+        "support.ch05.helper_quotient"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_18_interval",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.TaylorDividedDifferenceOnAnInterval",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DividedDifference.lean",
+      "formal_statement": "theorem exercise_5_18_interval {s : Set \u211d} (n : \u2115) (hs : UniqueDiffOn \u211d s) (hx : x \u2208 s) (hne : x \u2260 b) (h : \u2200 k < n, DifferentiableOn \u211d (iteratedDerivWithin k f s) s) : f b = taylorWithinEval f n s x b + iteratedDerivWithin n (fun t => (f t - f b)/(t-b)) s x / n.factorial * (b-x)^(n+1)"
     },
     {
       "id": "P125L052.exercise_5_19",
@@ -139269,11 +139603,92 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Limits for straddling sequences, controlled positive sequences and continuous derivative, plus counterexample with discontinuous derivative.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch05.helper_weighted_secants"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_19",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.MovingSecants",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SecantsAcrossZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MovingSecants.lean",
+      "formal_statement": "theorem exercise_5_19 (h : HasDerivAt f m 0) (hu : Tendsto u atTop (\ud835\udcdd 0)) (hv : Tendsto v atTop (\ud835\udcdd 0)) (hn : \u2200 n, u n < 0) (hp : \u2200 n, 0 < v n) : Tendsto (fun n => (f (v n)-f (u n))/(v n-u n)) atTop (\ud835\udcdd m)"
+    },
+    {
+      "id": "P125L052.exercise_5_19_b",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 125,
+        "printed_page": "116",
+        "line_start": 52,
+        "line_end": 21,
+        "pdf_page_end": 126
+      },
+      "original_identifier": "exercise 5 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Limits for straddling sequences, controlled positive sequences and continuous derivative, plus counterexample with discontinuous derivative.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch05.helper_weighted_secants"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_19_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SecantsWithBoundedRelativeSpacing",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MovingSecants.lean",
+      "formal_statement": "theorem exercise_5_19_b (h : HasDerivAt f m 0) (hu : Tendsto u atTop (\ud835\udcdd 0)) (hv : Tendsto v atTop (\ud835\udcdd 0)) (hn : \u2200 n, 0 < u n) (lt : \u2200 n, u n < v n) (B : \u2200 n, v n/(v n-u n) \u2264 a) : Tendsto (fun n => (f (v n)-f (u n))/(v n-u n)) atTop (\ud835\udcdd m)"
+    },
+    {
+      "id": "P125L052.exercise_5_19_c",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 125,
+        "printed_page": "116",
+        "line_start": 52,
+        "line_end": 21,
+        "pdf_page_end": 126
+      },
+      "original_identifier": "exercise 5 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Limits for straddling sequences, controlled positive sequences and continuous derivative, plus counterexample with discontinuous derivative.",
+      "status": "verified",
+      "dependencies": [
+        "P117L010.theorem_5_10"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_19_c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SecantsAtContinuousDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MovingSecants.lean",
+      "formal_statement": "theorem exercise_5_19_c (h : \u2200 t \u2208 Ioo (-1:\u211d) 1, HasDerivAt f (F t) t) (k : ContinuousAt F 0) (hu : Tendsto u atTop (\ud835\udcdd 0)) (hv : Tendsto v atTop (\ud835\udcdd 0)) (H : \u2200 n, -1 < u n \u2227 u n < v n \u2227 v n < 1) : Tendsto (fun n => (f (v n)-f (u n))/(v n-u n)) atTop (\ud835\udcdd (F 0))"
+    },
+    {
+      "id": "P125L052.exercise_5_19_counter",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 125,
+        "printed_page": "116",
+        "line_start": 52,
+        "line_end": 21,
+        "pdf_page_end": 126
+      },
+      "original_identifier": "exercise 5 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Limits for straddling sequences, controlled positive sequences and continuous derivative, plus counterexample with discontinuous derivative.",
+      "status": "verified",
+      "dependencies": [
+        "P115L003.example_5_6",
+        "P115L003.example_5_6_zero",
+        "P115L003.example_5_6_discontinuous",
+        "support.ch05.helper_phase"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_19_counter",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.MovingSecantsConvergingToWrongDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MovingSecants.lean",
+      "formal_statement": "theorem exercise_5_19_counter : \u2203 (f : \u211d \u2192 \u211d) (u v : \u2115 \u2192 \u211d) (l : \u211d), Differentiable \u211d f \u2227 \u00acContinuousAt (deriv f) 0 \u2227 (\u2200 n, -1 < u n \u2227 u n < v n \u2227 v n < 1) \u2227 Tendsto u atTop (\ud835\udcdd 0) \u2227 Tendsto v atTop (\ud835\udcdd 0) \u2227 Tendsto (fun n => (f (v n)-f (u n))/(v n-u n)) atTop (\ud835\udcdd l) \u2227 l \u2260 deriv f 0"
     },
     {
       "id": "P126L022.exercise_5_20",
@@ -139290,11 +139705,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Formulate and prove a Taylor estimate for vector functions.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_20",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VectorTaylorBound",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VectorTaylorRemainderBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/SmoothZeroSets.lean",
+      "formal_statement": "theorem exercise_5_20 {V : Type*} [NormedAddCommGroup V] [NormedSpace \u211d V] {u : \u211d \u2192 V} {n : \u2115} (hab : a \u2264 b) (h : ContDiffOn \u211d (n+1) u (Icc a b)) (hx : x \u2208 Icc a b) (H : \u2200 t \u2208 Icc a b, \u2016iteratedDerivWithin (n+1) u (Icc a b) t\u2016 \u2264 m) : \u2016u x - taylorWithinEval u n (Icc a b) a x\u2016 \u2264 m*(x-a)^(n+1)/n.factorial"
     },
     {
       "id": "P126L025.exercise_5_21",
@@ -139311,11 +139727,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Every real closed set as zero set of differentiable, finitely differentiable and smooth functions.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_21",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SmoothZeroSets",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SmoothFunctionWithPrescribedClosedZeroSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/SmoothZeroSets.lean",
+      "formal_statement": "theorem exercise_5_21 {s : Set \u211d} (hs : IsClosed s) : \u2203 f : \u211d \u2192 \u211d, (\u2200 t, f t = 0 \u2194 t \u2208 s) \u2227 Differentiable \u211d f \u2227 (\u2200 n : \u2115, ContDiff \u211d n f) \u2227 ContDiff \u211d \u221e f"
     },
     {
       "id": "P126L029.exercise_5_22",
@@ -139332,11 +139749,80 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Uniqueness if derivative avoids one, no fixed point example, contraction convergence and zigzag construction.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P117L010.theorem_5_10"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_22",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.FixedPointIteration",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.UniquenessWhenDerivativeAvoidsOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/FixedPoints.lean",
+      "formal_statement": "theorem exercise_5_22 (h : Differentiable \u211d f) (k : \u2200 t, deriv f t \u2260 1) (hx : IsFixedPt f x) (hy : IsFixedPt f y) : x = y"
+    },
+    {
+      "id": "P126L029.exercise_5_22_b",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 126,
+        "printed_page": "117",
+        "line_start": 29,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 5 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Uniqueness if derivative avoids one, no fixed point example, contraction convergence and zigzag construction.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_22_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.StrictDerivativeBoundWithoutFixedPoint",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/FixedPoints.lean",
+      "formal_statement": "theorem exercise_5_22_b : let u := fun t : \u211d => t + (1+exp t)\u207b\u00b9 \u2200 t, \u00acIsFixedPt u t \u2227 DifferentiableAt \u211d u t \u2227 0 < deriv u t \u2227 deriv u t < 1"
+    },
+    {
+      "id": "P126L029.exercise_5_22_c",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 126,
+        "printed_page": "117",
+        "line_start": 29,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 5 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Uniqueness if derivative avoids one, no fixed point example, contraction convergence and zigzag construction.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_22_c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ConvergenceFromEveryStartingPoint",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/FixedPoints.lean",
+      "formal_statement": "theorem exercise_5_22_c (h : Differentiable \u211d f) (ha : a < 1) (H : \u2200 t, |deriv f t| \u2264 a) : \u2203 x, IsFixedPt f x \u2227 (\u2200 y, IsFixedPt f y \u2192 y = x) \u2227 \u2200 y, Tendsto (fun n : \u2115 => f^[n] y) atTop (\ud835\udcdd x)"
+    },
+    {
+      "id": "P126L029.exercise_5_22_d",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 126,
+        "printed_page": "117",
+        "line_start": 29,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 5 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Uniqueness if derivative avoids one, no fixed point example, contraction convergence and zigzag construction.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_22_d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.HorizontalAndVerticalIterationSteps",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/FixedPoints.lean",
+      "formal_statement": "theorem exercise_5_22_d (f : \u211d \u2192 \u211d) (x : \u211d) : let z := fun n : \u2115 => f^[n] x let p := fun n => (z n,z (n+1)) let q := fun n => (z (n+1),z (n+1)) \u2200 n, (p n).2 = f (p n).1 \u2227 (p n).2 = (q n).2 \u2227 (q n).1 = (q n).2 \u2227 (q n).1 = (p (n+1)).1 \u2227 (p (n+1)).2 = f (q n).1"
     },
     {
       "id": "P126L049.exercise_5_23",
@@ -139353,11 +139839,62 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Locate all three fixed points of the cubic iteration and prove convergence or escape on all complementary intervals.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_23",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.CubicIteration",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/CubicIteration.lean",
+      "formal_statement": "def exercise_5_23 (x : \u211d) := (x^3+1)/3"
+    },
+    {
+      "id": "P126L049.exercise_5_23_limits",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 126,
+        "printed_page": "117",
+        "line_start": 49,
+        "line_end": 66
+      },
+      "original_identifier": "exercise 5 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Locate all three fixed points of the cubic iteration and prove convergence or escape on all complementary intervals.",
+      "status": "verified",
+      "dependencies": [
+        "P126L049.exercise_5_23",
+        "support.ch05.helper_cubic_factor"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_23_limits",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.CubicIterationBasinsAndEscape",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/CubicIteration.lean",
+      "formal_statement": "theorem exercise_5_23_limits (hab : a < b) (hbc : b < c) (A : IsFixedPt exercise_5_23 a) (B : IsFixedPt exercise_5_23 b) (C : IsFixedPt exercise_5_23 c) (x : \u211d) : let z := fun n : \u2115 => exercise_5_23^[n] x (x < a \u2192 Tendsto z atTop atBot) \u2227 (x \u2208 Ioo a c \u2192 Tendsto z atTop (\ud835\udcdd b)) \u2227 (c < x \u2192 Tendsto z atTop atTop)"
+    },
+    {
+      "id": "P126L049.exercise_5_23_roots",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 126,
+        "printed_page": "117",
+        "line_start": 49,
+        "line_end": 66
+      },
+      "original_identifier": "exercise 5 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Locate all three fixed points of the cubic iteration and prove convergence or escape on all complementary intervals.",
+      "status": "verified",
+      "dependencies": [
+        "P102L035.theorem_4_23",
+        "P126L049.exercise_5_23"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_23_roots",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ThreeCubicFixedPoints",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/CubicIteration.lean",
+      "formal_statement": "theorem exercise_5_23_roots : \u2203 a \u2208 Ioo (-2:\u211d) (-1), \u2203 b \u2208 Ioo (0:\u211d) 1, \u2203 c \u2208 Ioo (1:\u211d) 2, IsFixedPt exercise_5_23 a \u2227 IsFixedPt exercise_5_23 b \u2227 IsFixedPt exercise_5_23 c"
     },
     {
       "id": "P127L003.exercise_5_24",
@@ -139374,11 +139911,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Unique positive fixed point and rate comparison of arithmetic and fractional linear updates for both parameter regimes.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_24",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SquareRootIterations",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SquareRootFixedPointsAndLocalRates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/RootIteration.lean",
+      "formal_statement": "theorem exercise_5_24 {s : \u211d} (hs : 0 < s) : let f := fun t : \u211d => (t+s^2/t)/2 let g := fun t : \u211d => (s^2+t)/(1+t) HasDerivAt f 0 s \u2227 HasDerivAt g ((1-s)/(1+s)) s \u2227 |(1-s)/(1+s)| < 1 \u2227 (\u2200 x > 0, (f x = x \u2194 x = s) \u2227 (g x = x \u2194 x = s) \u2227 f x-s = (x-s)^2/(2*x) \u2227 g x-s = (1-s)/(1+x)*(x-s))"
+    },
+    {
+      "id": "P127L003.exercise_5_24_convergence",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 127,
+        "printed_page": "118",
+        "line_start": 3,
+        "line_end": 15
+      },
+      "original_identifier": "exercise 5 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Unique positive fixed point and rate comparison of arithmetic and fractional linear updates for both parameter regimes.",
+      "status": "verified",
+      "dependencies": [
+        "P127L003.exercise_5_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_24_convergence",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.QuadraticAndGeometricSquareRootConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/RootIteration.lean",
+      "formal_statement": "theorem exercise_5_24_convergence {s : \u211d} (hs : 0 < s) (hx : 0 < x) : let f := fun t : \u211d => (t+s^2/t)/2 let g := fun t : \u211d => (s^2+t)/(1+t) let r := fun t : \u211d => (t-s)/(t+s) (\u2200 n : \u2115, r (f^[n] x) = (r x)^(2^n) \u2227 r (g^[n] x) = ((1-s)/(1+s))^n*r x) \u2227 Tendsto (fun n => f^[n] x) atTop (\ud835\udcdd s) \u2227 Tendsto (fun n => g^[n] x) atTop (\ud835\udcdd s)"
     },
     {
       "id": "P127L016.exercise_5_25",
@@ -139399,7 +139961,199 @@
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_25",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NewtonIteration",
-      "lean_file": null
+      "lean_file": null,
+      "issue_id": "NEWTON-STRICT-DESCENT",
+      "statement_validity": "false-as-stated"
+    },
+    {
+      "id": "P127L016.exercise_5_25_a",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 127,
+        "printed_page": "118",
+        "line_start": 16,
+        "line_end": 52
+      },
+      "original_identifier": "exercise 5 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Newton iteration with strict descent until termination and positive A for the divided estimate. TangentInterceptAndFixedPoint.",
+      "status": "verified",
+      "dependencies": [
+        "P127L016.exercise_5_25_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_25_a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.TangentInterceptAndFixedPoint",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/NewtonStep.lean",
+      "formal_statement": "theorem exercise_5_25_a (h : F x \u2260 0) : f x + F x*(exercise_5_25_step f F x-x) = 0 \u2227 (IsFixedPt (exercise_5_25_step f F) x \u2194 f x = 0)"
+    },
+    {
+      "id": "P127L016.exercise_5_25_b",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 127,
+        "printed_page": "118",
+        "line_start": 16,
+        "line_end": 52
+      },
+      "original_identifier": "exercise 5 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Newton iteration with strict descent until termination and positive A for the divided estimate. NewtonMonotoneConvergenceAndQuadraticBound.",
+      "status": "verified",
+      "dependencies": [
+        "P117L010.theorem_5_10",
+        "P127L016.exercise_5_25_step",
+        "P127L016.exercise_5_25_c"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_25_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NewtonMonotoneConvergenceAndQuadraticBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/NewtonConvergence.lean",
+      "formal_statement": "theorem exercise_5_25_b (hr : f r = 0) (hx : x \u2208 Ioo r b) (h : \u2200 t \u2208 Ico r b, HasDerivAt f (F t) t) (k : \u2200 t \u2208 Ico r b, HasDerivAt F (G t) t) (p : \u2200 t \u2208 Ico r b, \u03b4 \u2264 F t) (hd : 0 < \u03b4) (q : \u2200 t \u2208 Ico r b, G t \u2208 Icc 0 M) : let z := fun n : \u2115 => (exercise_5_25_step f F)^[n] x Antitone z \u2227 Tendsto z atTop (\ud835\udcdd r) \u2227 \u2200 n, r \u2264 z n \u2227 (r < z n \u2192 z (n+1) < z n) \u2227 z (n+1)-r \u2264 M/(2*\u03b4)*(z n-r)^2"
+    },
+    {
+      "id": "P127L016.exercise_5_25_c",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 127,
+        "printed_page": "118",
+        "line_start": 16,
+        "line_end": 52
+      },
+      "original_identifier": "exercise 5 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Newton iteration with strict descent until termination and positive A for the divided estimate. ExactNewtonError.",
+      "status": "verified",
+      "dependencies": [
+        "P127L016.exercise_5_25_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_25_c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ExactNewtonError",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/NewtonStep.lean",
+      "formal_statement": "theorem exercise_5_25_c (hr : f r = 0) (hx : r < x) (h : \u2200 t \u2208 Icc r x, HasDerivAt f (F t) t) (k : \u2200 t \u2208 Icc r x, HasDerivAt F (G t) t) (p : 0 < F x) : \u2203 t \u2208 Ioo r x, exercise_5_25_step f F x-r = G t/(2*F x)*(x-r)^2"
+    },
+    {
+      "id": "P127L016.exercise_5_25_d",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 127,
+        "printed_page": "118",
+        "line_start": 16,
+        "line_end": 52
+      },
+      "original_identifier": "exercise 5 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Newton iteration with strict descent until termination and positive A for the divided estimate. NewtonDoublyExponentialErrorEstimate.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_25_d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NewtonDoublyExponentialErrorEstimate",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/NewtonConvergence.lean",
+      "formal_statement": "theorem exercise_5_25_d {z : \u2115 \u2192 \u211d} {A : \u211d} (ha : 0 < A) (h : \u2200 n, r \u2264 z n) (k : \u2200 n, z (n+1)-r \u2264 A*(z n-r)^2) (n : \u2115) : 0 \u2264 z n-r \u2227 z n-r \u2264 1/A*(A*(z 0-r))^(2^n)"
+    },
+    {
+      "id": "P127L016.exercise_5_25_e",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 127,
+        "printed_page": "118",
+        "line_start": 16,
+        "line_end": 52
+      },
+      "original_identifier": "exercise 5 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Newton iteration with strict descent until termination and positive A for the divided estimate. NewtonMapDerivativeVanishesAtRoot.",
+      "status": "verified",
+      "dependencies": [
+        "P127L016.exercise_5_25_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_25_e",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NewtonMapDerivativeVanishesAtRoot",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/NewtonConvergence.lean",
+      "formal_statement": "theorem exercise_5_25_e (hr : f r = 0) (hd : 0 < \u03b4) (h : \u2200\u1da0 t in \ud835\udcdd r, HasDerivAt f (F t) t \u2227 HasDerivAt F (G t) t \u2227 \u03b4 \u2264 F t \u2227 |G t| \u2264 M) : (\u2200\u1da0 t in \ud835\udcdd r, HasDerivAt (exercise_5_25_step f F) (f t*G t/(F t)^2) t) \u2227 Tendsto (deriv (exercise_5_25_step f F)) (\ud835\udcdd r) (\ud835\udcdd 0)"
+    },
+    {
+      "id": "P127L016.exercise_5_25_f",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 127,
+        "printed_page": "118",
+        "line_start": 16,
+        "line_end": 52
+      },
+      "original_identifier": "exercise 5 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Newton iteration with strict descent until termination and positive A for the divided estimate. NewtonCubeRootAlternatingEscape.",
+      "status": "verified",
+      "dependencies": [
+        "P127L016.exercise_5_25_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_25_f",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NewtonCubeRootAlternatingEscape",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/CubeRoot.lean",
+      "formal_statement": "theorem exercise_5_25_f (h : \u2200 t, f t ^ 3 = t) (hx : x \u2260 0) : let z := fun n : \u2115 => (exercise_5_25_step f (deriv f))^[n] x (\u2200 n, z n = (-2:\u211d)^n*x) \u2227 Tendsto (fun n => |z n|) atTop atTop \u2227 \u00acDifferentiableAt \u211d f 0"
+    },
+    {
+      "id": "P127L016.exercise_5_25_root",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 127,
+        "printed_page": "118",
+        "line_start": 16,
+        "line_end": 52
+      },
+      "original_identifier": "exercise 5 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Newton iteration with strict descent until termination and positive A for the divided estimate. NewtonUniqueInteriorRoot.",
+      "status": "verified",
+      "dependencies": [
+        "P102L035.theorem_4_23"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_25_root",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NewtonUniqueInteriorRoot",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/NewtonStep.lean",
+      "formal_statement": "theorem exercise_5_25_root (hab : a < b) (ha : f a < 0) (hb : 0 < f b) (h : ContinuousOn f (Icc a b)) (d : \u2200 t \u2208 Ioo a b, HasDerivAt f (F t) t) (p : \u2200 t \u2208 Ioo a b, 0 < F t) : \u2203! r, r \u2208 Ioo a b \u2227 f r = 0"
+    },
+    {
+      "id": "P127L016.exercise_5_25_step",
+      "kind": "definition",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 127,
+        "printed_page": "118",
+        "line_start": 16,
+        "line_end": 52
+      },
+      "original_identifier": "exercise 5 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Newton iteration with strict descent until termination and positive A for the divided estimate. NewtonTangentIntercept.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_25_step",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NewtonTangentIntercept",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/NewtonStep.lean",
+      "formal_statement": "def exercise_5_25_step (f F : \u211d \u2192 \u211d) (t : \u211d) := t - f t/F t"
     },
     {
       "id": "P128L011.exercise_5_26",
@@ -139416,11 +140170,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Zero initial value and derivative norm bounded by constant times function norm force vanishing on interval.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_26",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DifferentialInequality",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VanishingUnderDerivativeGrowthBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/InitialValues.lean",
+      "formal_statement": "theorem exercise_5_26 {u v : \u211d \u2192 V} (h : \u2200 t \u2208 Icc a b, HasDerivWithinAt u (v t) (Icc a b) t) (z : u a = 0) (B : \u2200 t \u2208 Icc a b, \u2016v t\u2016 \u2264 m*\u2016u t\u2016) : \u2200 t \u2208 Icc a b, u t = 0"
     },
     {
       "id": "P128L020.exercise_5_27",
@@ -139437,11 +140192,131 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Scalar Lipschitz uniqueness, square root nonuniqueness and classification of all solutions.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P128L011.exercise_5_26",
+        "P128L020.exercise_5_27_solution"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_27",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.InitialValueUniqueness",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ScalarInitialValueUniqueness",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/InitialValues.lean",
+      "formal_statement": "theorem exercise_5_27 {\u03c6 : \u211d \u2192 \u211d \u2192 \u211d} {\u03b1 \u03b2 c : \u211d} (H : \u2200 t \u2208 Icc a b, \u2200 y \u2208 Icc \u03b1 \u03b2, \u2200 z \u2208 Icc \u03b1 \u03b2, |\u03c6 t y-\u03c6 t z| \u2264 m*|y-z|) (h : exercise_5_27_solution \u03c6 a b \u03b1 \u03b2 c f) (k : exercise_5_27_solution \u03c6 a b \u03b1 \u03b2 c g) : EqOn f g (Icc a b)"
+    },
+    {
+      "id": "P128L020.exercise_5_27_all",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 128,
+        "printed_page": "119",
+        "line_start": 20,
+        "line_end": 37
+      },
+      "original_identifier": "exercise 5 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Scalar Lipschitz uniqueness, square root nonuniqueness and classification of all solutions.",
+      "status": "verified",
+      "dependencies": [
+        "P117L010.theorem_5_10",
+        "P128L020.exercise_5_27_delay"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_27_all",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.AllSolutionsDeterminedByLastZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DelayedSolutions.lean",
+      "formal_statement": "theorem exercise_5_27_all (hb : 0 \u2264 b) (h0 : f 0 = 0) (D : \u2200 t \u2208 Icc 0 b, HasDerivWithinAt f (\u221a(f t)) (Icc 0 b) t) : \u2203 r \u2208 Icc 0 b, EqOn f (exercise_5_27_delay r) (Icc 0 b)"
+    },
+    {
+      "id": "P128L020.exercise_5_27_delay",
+      "kind": "definition",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 128,
+        "printed_page": "119",
+        "line_start": 20,
+        "line_end": 37
+      },
+      "original_identifier": "exercise 5 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Scalar Lipschitz uniqueness, square root nonuniqueness and classification of all solutions.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_27_delay",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DelayedQuadratic",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DelayedSolutions.lean",
+      "formal_statement": "def exercise_5_27_delay (r t : \u211d) := if t < r then 0 else (t-r)^2/4"
+    },
+    {
+      "id": "P128L020.exercise_5_27_family",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 128,
+        "printed_page": "119",
+        "line_start": 20,
+        "line_end": 37
+      },
+      "original_identifier": "exercise 5 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Scalar Lipschitz uniqueness, square root nonuniqueness and classification of all solutions.",
+      "status": "verified",
+      "dependencies": [
+        "P128L020.exercise_5_27_delay",
+        "support.ch05.helper_join"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_27_family",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.EveryDelaySolvesSquareRootEquation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DelayedSolutions.lean",
+      "formal_statement": "theorem exercise_5_27_family {r : \u211d} (hr : 0 \u2264 r) : exercise_5_27_delay r 0 = 0 \u2227 \u2200 t, HasDerivAt (exercise_5_27_delay r) (\u221a(exercise_5_27_delay r t)) t"
+    },
+    {
+      "id": "P128L020.exercise_5_27_nonunique",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 128,
+        "printed_page": "119",
+        "line_start": 20,
+        "line_end": 37
+      },
+      "original_identifier": "exercise 5 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Scalar Lipschitz uniqueness, square root nonuniqueness and classification of all solutions.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_27_nonunique",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DistinctZeroAndQuadraticSolutions",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DelayedSolutions.lean",
+      "formal_statement": "theorem exercise_5_27_nonunique (hb : 0 < b) : (\u2200 t \u2208 Icc 0 b, HasDerivWithinAt (fun _ : \u211d => (0:\u211d)) (\u221a0) (Icc 0 b) t) \u2227 (\u2200 t \u2208 Icc 0 b, HasDerivWithinAt (fun u : \u211d => u^2/4) (\u221a(t^2/4)) (Icc 0 b) t) \u2227 (0:\u211d) \u2260 b^2/4"
+    },
+    {
+      "id": "P128L020.exercise_5_27_solution",
+      "kind": "definition",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 128,
+        "printed_page": "119",
+        "line_start": 20,
+        "line_end": 37
+      },
+      "original_identifier": "exercise 5 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Scalar Lipschitz uniqueness, square root nonuniqueness and classification of all solutions.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_27_solution",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.RectangularInitialValueSolution",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/InitialValues.lean",
+      "formal_statement": "def exercise_5_27_solution (\u03c6 : \u211d \u2192 \u211d \u2192 \u211d) (a b \u03b1 \u03b2 c : \u211d) (f : \u211d \u2192 \u211d) : Prop"
     },
     {
       "id": "P128L038.exercise_5_28",
@@ -139458,11 +140333,38 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Vector Lipschitz uniqueness for systems with prescribed initial data.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P128L011.exercise_5_26"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_28",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SystemUniqueness",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VectorInitialValueUniqueness",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DifferentialSystems.lean",
+      "formal_statement": "theorem exercise_5_28 {\u03c6 : \u211d \u2192 V \u2192 V} {u v : \u211d \u2192 V} {s : Set V} (H : \u2200 t \u2208 Icc a b, \u2200 y \u2208 s, \u2200 z \u2208 s, \u2016\u03c6 t y-\u03c6 t z\u2016 \u2264 m*\u2016y-z\u2016) (hu : MapsTo u (Icc a b) s) (hv : MapsTo v (Icc a b) s) (e : u a = v a) (h : \u2200 t \u2208 Icc a b, HasDerivWithinAt u (\u03c6 t (u t)) (Icc a b) t) (k : \u2200 t \u2208 Icc a b, HasDerivWithinAt v (\u03c6 t (v t)) (Icc a b) t) : EqOn u v (Icc a b)"
+    },
+    {
+      "id": "P128L038.exercise_5_28_components",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 128,
+        "printed_page": "119",
+        "line_start": 38,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 5 28",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Vector Lipschitz uniqueness for systems with prescribed initial data.",
+      "status": "verified",
+      "dependencies": [
+        "P128L038.exercise_5_28"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_28_components",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.CoordinateSystemUniqueness",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DifferentialSystems.lean",
+      "formal_statement": "theorem exercise_5_28_components {\u03c6 : \u211d \u2192 (Fin n \u2192 \u211d) \u2192 Fin n \u2192 \u211d} {u v : \u211d \u2192 Fin n \u2192 \u211d} {s : Set (Fin n \u2192 \u211d)} (H : \u2200 t \u2208 Icc a b, \u2200 y \u2208 s, \u2200 z \u2208 s, \u2016\u03c6 t y-\u03c6 t z\u2016 \u2264 m*\u2016y-z\u2016) (hu : MapsTo u (Icc a b) s) (hv : MapsTo v (Icc a b) s) (e : \u2200 i, u a i = v a i) (h : \u2200 t \u2208 Icc a b, \u2200 i, HasDerivWithinAt (fun y => u y i) (\u03c6 t (u t) i) (Icc a b) t) (k : \u2200 t \u2208 Icc a b, \u2200 i, HasDerivWithinAt (fun y => v y i) (\u03c6 t (v t) i) (Icc a b) t) : EqOn u v (Icc a b)"
     },
     {
       "id": "P128L049.exercise_5_29",
@@ -139479,11 +140381,62 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Reduce scalar linear equation of order k with continuous coefficients to first-order companion system and prove uniqueness.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P128L038.exercise_5_28_components",
+        "P128L049.exercise_5_29_system",
+        "P128L049.exercise_5_29_lipschitz"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_29",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.HigherOrderUniqueness",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.HigherOrderLinearEquationUniqueness",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DifferentialSystems.lean",
+      "formal_statement": "theorem exercise_5_29 (f : \u211d \u2192 \u211d) (g : Fin (n+1) \u2192 \u211d \u2192 \u211d) (h : \u2200 j, ContinuousOn (g j) (Icc a b)) (D E : \u2115 \u2192 \u211d \u2192 \u211d) (d : \u2200 t \u2208 Icc a b, \u2200 i \u2264 n, HasDerivWithinAt (D i) (D (i+1) t) (Icc a b) t) (e : \u2200 t \u2208 Icc a b, \u2200 i \u2264 n, HasDerivWithinAt (E i) (E (i+1) t) (Icc a b) t) (p : \u2200 t \u2208 Icc a b, D (n+1) t + \u2211 i, g i t * D i.val t = f t) (q : \u2200 t \u2208 Icc a b, E (n+1) t + \u2211 i, g i t * E i.val t = f t) (c : \u2200 i \u2264 n, D i a = E i a) : \u2200 i \u2264 n, EqOn (D i) (E i) (Icc a b)"
+    },
+    {
+      "id": "P128L049.exercise_5_29_lipschitz",
+      "kind": "claim",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 128,
+        "printed_page": "119",
+        "line_start": 49,
+        "line_end": 61
+      },
+      "original_identifier": "exercise 5 29",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reduce scalar linear equation of order k with continuous coefficients to first-order companion system and prove uniqueness.",
+      "status": "verified",
+      "dependencies": [
+        "P128L049.exercise_5_29_system"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_29_lipschitz",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.UniformBoundForCompanionSystem",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DifferentialSystems.lean",
+      "formal_statement": "theorem exercise_5_29_lipschitz (f : \u211d \u2192 \u211d) (g : Fin (n+1) \u2192 \u211d \u2192 \u211d) (h : \u2200 j, ContinuousOn (g j) (Icc a b)) : \u2203 M : \u211d, \u2200 t \u2208 Icc a b, \u2200 y z, \u2016exercise_5_29_system f g t y - exercise_5_29_system f g t z\u2016 \u2264 M * \u2016y-z\u2016"
+    },
+    {
+      "id": "P128L049.exercise_5_29_system",
+      "kind": "definition",
+      "chapter": 5,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 128,
+        "printed_page": "119",
+        "line_start": 49,
+        "line_end": 61
+      },
+      "original_identifier": "exercise 5 29",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reduce scalar linear equation of order k with continuous coefficients to first-order companion system and prove uniqueness.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_29_system",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.CompanionDifferentialSystem",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DifferentialSystems.lean",
+      "formal_statement": "def exercise_5_29_system (f : \u211d \u2192 \u211d) (g : Fin (n+1) \u2192 \u211d \u2192 \u211d) (t : \u211d) (y : Fin (n+1) \u2192 \u211d) (i : Fin (n+1))"
     },
     {
       "id": "P129L001",
@@ -226577,7 +227530,17 @@
         "P124L033.exercise_5_13",
         "P124L051.exercise_5_14",
         "P124L055.exercise_5_15",
-        "P124L021.exercise_5_11_converse"
+        "P124L021.exercise_5_11_converse",
+        "P124L033.exercise_5_13_even",
+        "P124L033.exercise_5_13_first",
+        "P124L033.exercise_5_13_second",
+        "P124L033.exercise_5_13_ab",
+        "P124L033.exercise_5_13_cde",
+        "P124L033.exercise_5_13_fg",
+        "P124L051.exercise_5_14_second",
+        "P124L055.exercise_5_15_forward",
+        "P124L055.exercise_5_15_point",
+        "P124L055.exercise_5_15_sharp"
       ],
       "excluded_ids": [
         "P124L001",
@@ -226611,7 +227574,16 @@
         "P125L022.exercise_5_16",
         "P125L025.exercise_5_17",
         "P125L037.exercise_5_18",
-        "P125L052.exercise_5_19"
+        "P125L052.exercise_5_19",
+        "P124L055.exercise_5_15_forward",
+        "P124L055.exercise_5_15_point",
+        "P124L055.exercise_5_15_sharp",
+        "P125L025.exercise_5_17_sharp",
+        "P125L037.exercise_5_18_derivatives",
+        "P125L037.exercise_5_18_interval",
+        "P125L052.exercise_5_19_b",
+        "P125L052.exercise_5_19_c",
+        "P125L052.exercise_5_19_counter"
       ],
       "excluded_ids": [
         "P125L001",
@@ -226649,7 +227621,15 @@
         "P126L022.exercise_5_20",
         "P126L025.exercise_5_21",
         "P126L029.exercise_5_22",
-        "P126L049.exercise_5_23"
+        "P126L049.exercise_5_23",
+        "P125L052.exercise_5_19_b",
+        "P125L052.exercise_5_19_c",
+        "P125L052.exercise_5_19_counter",
+        "P126L029.exercise_5_22_b",
+        "P126L029.exercise_5_22_c",
+        "P126L029.exercise_5_22_d",
+        "P126L049.exercise_5_23_roots",
+        "P126L049.exercise_5_23_limits"
       ],
       "excluded_ids": [
         "P126L001",
@@ -226686,7 +227666,16 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P127L003.exercise_5_24",
-        "P127L016.exercise_5_25"
+        "P127L016.exercise_5_25",
+        "P127L003.exercise_5_24_convergence",
+        "P127L016.exercise_5_25_step",
+        "P127L016.exercise_5_25_root",
+        "P127L016.exercise_5_25_a",
+        "P127L016.exercise_5_25_c",
+        "P127L016.exercise_5_25_b",
+        "P127L016.exercise_5_25_d",
+        "P127L016.exercise_5_25_e",
+        "P127L016.exercise_5_25_f"
       ],
       "excluded_ids": [
         "P127L001",
@@ -226717,7 +227706,15 @@
         "P128L011.exercise_5_26",
         "P128L020.exercise_5_27",
         "P128L038.exercise_5_28",
-        "P128L049.exercise_5_29"
+        "P128L049.exercise_5_29",
+        "P128L020.exercise_5_27_solution",
+        "P128L020.exercise_5_27_delay",
+        "P128L020.exercise_5_27_family",
+        "P128L020.exercise_5_27_all",
+        "P128L020.exercise_5_27_nonunique",
+        "P128L038.exercise_5_28_components",
+        "P128L049.exercise_5_29_system",
+        "P128L049.exercise_5_29_lipschitz"
       ],
       "excluded_ids": [
         "P128L001",
@@ -230369,6 +231366,176 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesSecond.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NonzeroMultipleOfAbsoluteValueHasCorner",
       "purpose": "Nonzero Multiple Of Absolute Value Has Corner. Formal statement: theorem helper_multiple_abs (c : \u211d) (hc : c \u2260 0) : \u00acDifferentiableAt \u211d (fun t : \u211d => c*|t|) 0"
+    },
+    {
+      "id": "support.ch05.helper_phase",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_phase",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.RepeatedOscillationPhase",
+      "purpose": "Repeated Oscillation Phase. Formal statement: theorem helper_phase (hc : 0 < c) (t : \u211d) : \u2203 u : \u2115 \u2192 \u211d, Tendsto u atTop (\ud835\udcdd[>] 0) \u2227 \u2200\u1da0 n in atTop, sin (u n ^ (-c)) = sin t \u2227 cos (u n ^ (-c)) = cos t"
+    },
+    {
+      "id": "support.ch05.helper_power_zero",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_power_zero",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.AbsolutePositivePowerLimit",
+      "purpose": "Absolute Positive Power Limit. Formal statement: theorem helper_power_zero (hp : 0 < p) : Tendsto (fun t : \u211d => |t| ^ p) (\ud835\udcdd[\u2260] 0) (\ud835\udcdd 0)"
+    },
+    {
+      "id": "support.ch05.helper_envelope",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_envelope",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.PuncturedPowerBound",
+      "purpose": "Punctured Power Bound. Formal statement: def helper_envelope (f : \u211d \u2192 \u211d) (p : \u211d) : Prop"
+    },
+    {
+      "id": "support.ch05.helper_decay",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch05.helper_power_zero",
+        "support.ch05.helper_envelope"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_decay",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DecayUnderPowerBound",
+      "purpose": "Decay Under Power Bound. Formal statement: theorem helper_decay (h : helper_envelope f p) (hp : 0 < p) : Tendsto f (\ud835\udcdd[\u2260] 0) (\ud835\udcdd 0)"
+    },
+    {
+      "id": "support.ch05.helper_obstruction",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch05.helper_power_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_obstruction",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.GrowingPhasePrecludesBoundedness",
+      "purpose": "Growing Phase Precludes Boundedness. Formal statement: theorem helper_obstruction {u : \u2115 \u2192 \u211d} {r : \u211d} (hu : Tendsto u atTop (\ud835\udcdd[>] 0)) (hr : r \u2260 0) (h : Tendsto (fun n => u n ^ (-p) * f (u n)) atTop (\ud835\udcdd r)) (B : \u2203 M : \u211d, \u2200\u1da0 t in \ud835\udcdd[>] (0:\u211d), |f t| \u2264 M) : 0 \u2264 p"
+    },
+    {
+      "id": "support.ch05.helper_threshold",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch05.helper_phase",
+        "support.ch05.helper_obstruction"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_threshold",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SharpOscillationThreshold",
+      "purpose": "Sharp Oscillation Threshold. Formal statement: theorem helper_threshold {A B : \u211d \u2192 \u211d} (hc : 0 < c) (ha : ContinuousAt A 0) (hb : ContinuousAt B 0) (hn : A 0 \u2260 0 \u2228 B 0 \u2260 0) (he : \u2200 t : \u211d, 0 < t \u2192 t ^ (-p) * f t = A t * sin (t ^ (-c)) + B t * cos (t ^ (-c))) : ((\u2203 M : \u211d, \u2200\u1da0 t in \ud835\udcdd[>] (0:\u211d), |f t| \u2264 M) \u2192 0 \u2264 p) \u2227 ((\u2203 l, Tendsto f (\ud835\udcdd[\u2260] 0) (\ud835\udcdd l)) \u2192 0 < p)"
+    },
+    {
+      "id": "support.ch05.helper_classify",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch05.helper_envelope",
+        "support.ch05.helper_decay",
+        "support.ch05.helper_threshold"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_classify",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.PowerBoundAndDerivativeClassification",
+      "purpose": "Power Bound And Derivative Classification. Formal statement: theorem helper_classify {A B : \u211d \u2192 \u211d} (hc : 0 < c) (ha : ContinuousAt A 0) (hb : ContinuousAt B 0) (hn : A 0 \u2260 0 \u2228 B 0 \u2260 0) (he : \u2200 t : \u211d, 0 < t \u2192 t ^ (-p) * f t = A t * sin (t ^ (-c)) + B t * cos (t ^ (-c))) (h : helper_envelope f p) : ((\u2203 M, \u2200 t \u2208 Icc (-1:\u211d) 1, |f t| \u2264 M) \u2194 0 \u2264 p) \u2227 (ContinuousAt f 0 \u2194 0 < p \u2227 f 0 = 0) \u2227 (f 0 = 0 \u2192 (DifferentiableAt \u211d f 0 \u2194 1 < p) \u2227 (1 < p \u2192 HasDerivAt f 0 0))"
+    },
+    {
+      "id": "support.ch05.helper_wave",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch05.helper_classify"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_wave",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerDerivatives.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ClassificationByContinuousWaveCoefficients",
+      "purpose": "Classification By Continuous Wave Coefficients. Formal statement: theorem helper_wave {A B : \u211d \u2192 \u211d} (hc : 0 < c) (ha : Continuous A) (hb : Continuous B) (hn : A 0 \u2260 0 \u2228 B 0 \u2260 0) (hs : \u2200 t : \u211d, t \u2260 0 \u2192 |f t| = |f (|t|)|) (he : \u2200 t : \u211d, 0 < t \u2192 t ^ (-p) * f t = A t * sin (t ^ (-c)) + B t * cos (t ^ (-c))) : ((\u2203 M, \u2200 t \u2208 Icc (-1:\u211d) 1, |f t| \u2264 M) \u2194 0 \u2264 p) \u2227 (ContinuousAt f 0 \u2194 0 < p \u2227 f 0 = 0) \u2227 (f 0 = 0 \u2192 (DifferentiableAt \u211d f 0 \u2194 1 < p) \u2227 (1 < p \u2192 HasDerivAt f 0 0))"
+    },
+    {
+      "id": "support.ch05.helper_join",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_join",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LandauSharp.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.JoinMatchingDerivativesAtZero",
+      "purpose": "Join Matching Derivatives At Zero. Formal statement: theorem helper_join (h : \u2200 t, HasDerivAt f (F t) t) (k : \u2200 t, HasDerivAt g (G t) t) (e : f 0 = g 0) (d : F 0 = G 0) (x : \u211d) : HasDerivAt (fun t => if t < 0 then f t else g t) (if x < 0 then F x else G x) x"
+    },
+    {
+      "id": "support.ch05.helper_third_remainder",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_third_remainder",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesThird.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ThirdOrderRemainderAtZero",
+      "purpose": "Third Order Remainder At Zero. Formal statement: theorem helper_third_remainder (hb : b \u2260 0) (h : ContinuousOn f (uIcc 0 b)) (k : ContinuousOn F (uIcc 0 b)) (l : ContinuousOn g (uIcc 0 b)) (D : \u2200 t \u2208 uIoo 0 b, HasDerivAt f (F t) t \u2227 HasDerivAt F (g t) t \u2227 HasDerivAt g (G t) t) (e : f 0 = 0) (d : F 0 = 0) : \u2203 t \u2208 uIoo 0 b, 6*f b = 3*b^2*g 0 + b^3*G t"
+    },
+    {
+      "id": "support.ch05.helper_quotient",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_quotient",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DividedDifference.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SuccessiveDividedDifferenceCoefficients",
+      "purpose": "Successive Divided Difference Coefficients. Formal statement: def helper_quotient (D : \u2115 \u2192 \u211d \u2192 \u211d) (b : \u211d) : \u2115 \u2192 \u211d \u2192 \u211d | 0,t => (D 0 t-D 0 b)/(t-b) | n+1,t => (D (n+1) t - (n+1:\u211d)*helper_quotient D b n t)/(t-b)"
+    },
+    {
+      "id": "support.ch05.helper_weighted_secants",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_weighted_secants",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MovingSecants.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.WeightedSecantLimit",
+      "purpose": "Weighted Secant Limit. Formal statement: theorem helper_weighted_secants (h : HasDerivAt f m 0) (hu : Tendsto u atTop (\ud835\udcdd 0)) (hv : Tendsto v atTop (\ud835\udcdd 0)) (hn : \u2200 n, u n \u2260 0) (hp : \u2200 n, 0 < v n) (lt : \u2200 n, u n < v n) (B : \u2200 n, v n/(v n-u n) \u2264 a) : Tendsto (fun n => (f (v n)-f (u n))/(v n-u n)) atTop (\ud835\udcdd m)"
+    },
+    {
+      "id": "support.ch05.helper_cubic_factor",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P126L049.exercise_5_23"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_cubic_factor",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/CubicIteration.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.CubicDisplacementFactorization",
+      "purpose": "Cubic Displacement Factorization. Formal statement: theorem helper_cubic_factor (hab : a < b) (hbc : b < c) (A : IsFixedPt exercise_5_23 a) (B : IsFixedPt exercise_5_23 b) (C : IsFixedPt exercise_5_23 c) (t : \u211d) : 3*(exercise_5_23 t-t) = (t-a)*(t-b)*(t-c)"
+    },
+    {
+      "id": "support.ch05.helper_newton_linear",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P127L016.exercise_5_25_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_newton_linear",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/NewtonStep.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.LinearNewtonIterationStopsImmediately",
+      "purpose": "Linear Newton Iteration Stops Immediately. Formal statement: theorem helper_newton_linear : let u := fun t : \u211d => t let v := fun _ : \u211d => (1:\u211d) let z := fun n : \u2115 => (exercise_5_25_step u v)^[n] (1/2) u (-1) < 0 \u2227 0 < u 1 \u2227 u 0 = 0 \u2227 (\u2200 t, HasDerivAt u (v t) t \u2227 HasDerivAt v 0 t) \u2227 z 1 = 0 \u2227 z 2 = z 1 \u2227 \u00acz 2 < z 1"
+    },
+    {
+      "id": "support.ch05.helper_cube_root_exists",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P102L035.theorem_4_23"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_cube_root_exists",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/CubeRoot.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ExistenceOfRealCubeRoot",
+      "purpose": "Existence Of Real Cube Root. Formal statement: theorem helper_cube_root_exists : \u2203 u : \u211d \u2192 \u211d, \u2200 t, u t ^ 3 = t"
     }
   ],
   "source_issues": [
@@ -230468,6 +231635,19 @@
       "reason": "PDF 107 printed 98 lines 7\u201315 and 20\u201325. Definition 4.33 tests nonemptiness before excluding the approach point. At an isolated member a singleton domain admits every limit, violating finite agreement with 4.1 and uniqueness in 4.34(a).",
       "resolution_required": "Keep the printed consequences disputed. Check the literal predicate separately and require a nontrivial punctured approach for finite agreement and arithmetic.",
       "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_isolated_counterexample"
+    },
+    {
+      "id": "OSCILLATORY-REAL-POWER",
+      "status": "open",
+      "reason": "PDF 124, printed 115, lines 33\u201350 use x^a for arbitrary real a even when x is negative. For example the real square root is undefined at -1.",
+      "resolution_required": "Retain the literal statement as ambiguous. Check all seven thresholds for the explicit even interpretation with amplitude |x|^a."
+    },
+    {
+      "id": "NEWTON-STRICT-DESCENT",
+      "status": "open",
+      "reason": "PDF 127, printed 118, Exercise 25(b) claims strict descent for every iterate. The identity function on [-1,1] reaches zero at the first step and then stays there. In part (d), M=0 also permits A=0, so the printed reciprocal need not exist.",
+      "resolution_required": "Keep the original disputed. Use nonincrease, strict descent above the root, and A positive for the reciprocal estimate. The one-step estimate holds for M=0 as well.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_newton_linear"
     }
   ]
 }

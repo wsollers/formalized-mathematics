@@ -95,5 +95,18 @@
     "reason": "PDF 107 printed 98 lines 7–15 and 20–25. Definition 4.33 tests nonemptiness before excluding the approach point. At an isolated member a singleton domain admits every limit, violating finite agreement with 4.1 and uniqueness in 4.34(a).",
     "resolution_required": "Keep the printed consequences disputed. Check the literal predicate separately and require a nontrivial punctured approach for finite agreement and arithmetic.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_isolated_counterexample"
+  },
+  {
+    "id": "OSCILLATORY-REAL-POWER",
+    "status": "open",
+    "reason": "PDF 124, printed 115, lines 33–50 use x^a for arbitrary real a even when x is negative. For example the real square root is undefined at -1.",
+    "resolution_required": "Retain the literal statement as ambiguous. Check all seven thresholds for the explicit even interpretation with amplitude |x|^a."
+  },
+  {
+    "id": "NEWTON-STRICT-DESCENT",
+    "status": "open",
+    "reason": "PDF 127, printed 118, Exercise 25(b) claims strict descent for every iterate. The identity function on [-1,1] reaches zero at the first step and then stays there. In part (d), M=0 also permits A=0, so the printed reciprocal need not exist.",
+    "resolution_required": "Keep the original disputed. Use nonincrease, strict descent above the root, and A positive for the reciprocal estimate. The one-step estimate holds for M=0 as well.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_newton_linear"
   }
 ]

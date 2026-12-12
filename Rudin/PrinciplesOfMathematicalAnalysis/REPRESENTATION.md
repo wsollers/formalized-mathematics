@@ -577,3 +577,49 @@ lower derivative tower, with the extra derivative only in the interior.
 The vector estimate uses real inner products. For Exercise 11, the odd
 function x |x| has identically zero symmetric difference at zero, while
 its first derivative has a corner there.
+
+### Exercises 13–21
+
+Exercise 13 uses the even real amplitude |x|^a on nonzero inputs. The
+printed x^a lacks a real interpretation on all negative inputs for arbitrary
+a. The original is tracked under OSCILLATORY-REAL-POWER. The proof uses
+two positive sequences with different limiting phases to show necessity.
+An absolute envelope gives sufficiency on both sides. The powers controlling
+the function and its first two derivatives are a, a−1−c and a−2−2c.
+Differentiability at zero is checked explicitly. Derivative bounds on
+[-1,1] use the formulas away from zero, which already force parameters
+large enough for the relevant derivative to exist at zero.
+
+Exercise 15 uses normed real spaces and a quadratic upper bound for the
+first-order error. Taking the discriminant avoids dividing by the second
+derivative bound. The sharp scalar example uses actual least upper bounds.
+Exercise 18 uses n+1 for the positive order in the text, so the divided
+difference has derivative order n. It only needs differentiability of
+the preceding orders. Exercise 19 chooses two reciprocal phases whose
+secant limit is −2/π. Exercise 20 takes the vector Taylor bound with
+denominator n! and a uniform bound on derivative n+1. Exercise 21 applies
+the smooth support theorem to the open complement.
+
+### Exercises 22–29
+
+Iteration starts at index zero in Lean. The square-root parameter is s²
+with s positive. The coordinate (x−s)/(x+s) squares under Newton iteration
+and scales by (1−s)/(1+s) under the fractional iteration. This also
+explains the change of direction when the parameter crosses one.
+
+For Exercise 25, strict descent holds while the error is positive. The
+identity function reaches its root in one step. The unqualified original
+is tracked under NEWTON-STRICT-DESCENT. The one-step estimate permits
+M = 0, while the iterated expression with 1/A assumes A > 0. Only points
+from the root up to the initial iterate enter the convergence proof.
+The real cube root is characterized by the inverse equation, avoiding
+any convention for real powers of negative inputs.
+
+The differential inequalities use relative interval derivatives. The
+Gronwall estimate works in normed spaces. For the square-root equation
+on [0,b], the last zero r determines all values, including r = b for
+the zero solution. The coordinate version of the system theorem uses
+the maximum norm on finite tuples. For order n+1, the state contains
+the derivatives from zero through n. The last component uses the given
+forcing term minus the finite sum of coefficient products. A common
+forcing term cancels in the uniqueness proof.

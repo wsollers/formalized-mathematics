@@ -4509,7 +4509,17 @@
       "P124L033.exercise_5_13",
       "P124L051.exercise_5_14",
       "P124L055.exercise_5_15",
-      "P124L021.exercise_5_11_converse"
+      "P124L021.exercise_5_11_converse",
+      "P124L033.exercise_5_13_even",
+      "P124L033.exercise_5_13_first",
+      "P124L033.exercise_5_13_second",
+      "P124L033.exercise_5_13_ab",
+      "P124L033.exercise_5_13_cde",
+      "P124L033.exercise_5_13_fg",
+      "P124L051.exercise_5_14_second",
+      "P124L055.exercise_5_15_forward",
+      "P124L055.exercise_5_15_point",
+      "P124L055.exercise_5_15_sharp"
     ],
     "excluded_ids": [
       "P124L001",
@@ -4543,7 +4553,16 @@
       "P125L022.exercise_5_16",
       "P125L025.exercise_5_17",
       "P125L037.exercise_5_18",
-      "P125L052.exercise_5_19"
+      "P125L052.exercise_5_19",
+      "P124L055.exercise_5_15_forward",
+      "P124L055.exercise_5_15_point",
+      "P124L055.exercise_5_15_sharp",
+      "P125L025.exercise_5_17_sharp",
+      "P125L037.exercise_5_18_derivatives",
+      "P125L037.exercise_5_18_interval",
+      "P125L052.exercise_5_19_b",
+      "P125L052.exercise_5_19_c",
+      "P125L052.exercise_5_19_counter"
     ],
     "excluded_ids": [
       "P125L001",
@@ -4581,7 +4600,15 @@
       "P126L022.exercise_5_20",
       "P126L025.exercise_5_21",
       "P126L029.exercise_5_22",
-      "P126L049.exercise_5_23"
+      "P126L049.exercise_5_23",
+      "P125L052.exercise_5_19_b",
+      "P125L052.exercise_5_19_c",
+      "P125L052.exercise_5_19_counter",
+      "P126L029.exercise_5_22_b",
+      "P126L029.exercise_5_22_c",
+      "P126L029.exercise_5_22_d",
+      "P126L049.exercise_5_23_roots",
+      "P126L049.exercise_5_23_limits"
     ],
     "excluded_ids": [
       "P126L001",
@@ -4618,7 +4645,16 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P127L003.exercise_5_24",
-      "P127L016.exercise_5_25"
+      "P127L016.exercise_5_25",
+      "P127L003.exercise_5_24_convergence",
+      "P127L016.exercise_5_25_step",
+      "P127L016.exercise_5_25_root",
+      "P127L016.exercise_5_25_a",
+      "P127L016.exercise_5_25_c",
+      "P127L016.exercise_5_25_b",
+      "P127L016.exercise_5_25_d",
+      "P127L016.exercise_5_25_e",
+      "P127L016.exercise_5_25_f"
     ],
     "excluded_ids": [
       "P127L001",
@@ -4649,7 +4685,15 @@
       "P128L011.exercise_5_26",
       "P128L020.exercise_5_27",
       "P128L038.exercise_5_28",
-      "P128L049.exercise_5_29"
+      "P128L049.exercise_5_29",
+      "P128L020.exercise_5_27_solution",
+      "P128L020.exercise_5_27_delay",
+      "P128L020.exercise_5_27_family",
+      "P128L020.exercise_5_27_all",
+      "P128L020.exercise_5_27_nonunique",
+      "P128L038.exercise_5_28_components",
+      "P128L049.exercise_5_29_system",
+      "P128L049.exercise_5_29_lipschitz"
     ],
     "excluded_ids": [
       "P128L001",

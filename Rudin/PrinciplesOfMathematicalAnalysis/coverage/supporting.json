@@ -3625,5 +3625,175 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesSecond.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NonzeroMultipleOfAbsoluteValueHasCorner",
     "purpose": "Nonzero Multiple Of Absolute Value Has Corner. Formal statement: theorem helper_multiple_abs (c : ℝ) (hc : c ≠ 0) : ¬DifferentiableAt ℝ (fun t : ℝ => c*|t|) 0"
+  },
+  {
+    "id": "support.ch05.helper_phase",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_phase",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.RepeatedOscillationPhase",
+    "purpose": "Repeated Oscillation Phase. Formal statement: theorem helper_phase (hc : 0 < c) (t : ℝ) : ∃ u : ℕ → ℝ, Tendsto u atTop (𝓝[>] 0) ∧ ∀ᶠ n in atTop, sin (u n ^ (-c)) = sin t ∧ cos (u n ^ (-c)) = cos t"
+  },
+  {
+    "id": "support.ch05.helper_power_zero",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_power_zero",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.AbsolutePositivePowerLimit",
+    "purpose": "Absolute Positive Power Limit. Formal statement: theorem helper_power_zero (hp : 0 < p) : Tendsto (fun t : ℝ => |t| ^ p) (𝓝[≠] 0) (𝓝 0)"
+  },
+  {
+    "id": "support.ch05.helper_envelope",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_envelope",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.PuncturedPowerBound",
+    "purpose": "Punctured Power Bound. Formal statement: def helper_envelope (f : ℝ → ℝ) (p : ℝ) : Prop"
+  },
+  {
+    "id": "support.ch05.helper_decay",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch05.helper_power_zero",
+      "support.ch05.helper_envelope"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_decay",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DecayUnderPowerBound",
+    "purpose": "Decay Under Power Bound. Formal statement: theorem helper_decay (h : helper_envelope f p) (hp : 0 < p) : Tendsto f (𝓝[≠] 0) (𝓝 0)"
+  },
+  {
+    "id": "support.ch05.helper_obstruction",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch05.helper_power_zero"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_obstruction",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.GrowingPhasePrecludesBoundedness",
+    "purpose": "Growing Phase Precludes Boundedness. Formal statement: theorem helper_obstruction {u : ℕ → ℝ} {r : ℝ} (hu : Tendsto u atTop (𝓝[>] 0)) (hr : r ≠ 0) (h : Tendsto (fun n => u n ^ (-p) * f (u n)) atTop (𝓝 r)) (B : ∃ M : ℝ, ∀ᶠ t in 𝓝[>] (0:ℝ), |f t| ≤ M) : 0 ≤ p"
+  },
+  {
+    "id": "support.ch05.helper_threshold",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch05.helper_phase",
+      "support.ch05.helper_obstruction"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_threshold",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SharpOscillationThreshold",
+    "purpose": "Sharp Oscillation Threshold. Formal statement: theorem helper_threshold {A B : ℝ → ℝ} (hc : 0 < c) (ha : ContinuousAt A 0) (hb : ContinuousAt B 0) (hn : A 0 ≠ 0 ∨ B 0 ≠ 0) (he : ∀ t : ℝ, 0 < t → t ^ (-p) * f t = A t * sin (t ^ (-c)) + B t * cos (t ^ (-c))) : ((∃ M : ℝ, ∀ᶠ t in 𝓝[>] (0:ℝ), |f t| ≤ M) → 0 ≤ p) ∧ ((∃ l, Tendsto f (𝓝[≠] 0) (𝓝 l)) → 0 < p)"
+  },
+  {
+    "id": "support.ch05.helper_classify",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch05.helper_envelope",
+      "support.ch05.helper_decay",
+      "support.ch05.helper_threshold"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_classify",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerThreshold.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.PowerBoundAndDerivativeClassification",
+    "purpose": "Power Bound And Derivative Classification. Formal statement: theorem helper_classify {A B : ℝ → ℝ} (hc : 0 < c) (ha : ContinuousAt A 0) (hb : ContinuousAt B 0) (hn : A 0 ≠ 0 ∨ B 0 ≠ 0) (he : ∀ t : ℝ, 0 < t → t ^ (-p) * f t = A t * sin (t ^ (-c)) + B t * cos (t ^ (-c))) (h : helper_envelope f p) : ((∃ M, ∀ t ∈ Icc (-1:ℝ) 1, |f t| ≤ M) ↔ 0 ≤ p) ∧ (ContinuousAt f 0 ↔ 0 < p ∧ f 0 = 0) ∧ (f 0 = 0 → (DifferentiableAt ℝ f 0 ↔ 1 < p) ∧ (1 < p → HasDerivAt f 0 0))"
+  },
+  {
+    "id": "support.ch05.helper_wave",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch05.helper_classify"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_wave",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/PowerDerivatives.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ClassificationByContinuousWaveCoefficients",
+    "purpose": "Classification By Continuous Wave Coefficients. Formal statement: theorem helper_wave {A B : ℝ → ℝ} (hc : 0 < c) (ha : Continuous A) (hb : Continuous B) (hn : A 0 ≠ 0 ∨ B 0 ≠ 0) (hs : ∀ t : ℝ, t ≠ 0 → |f t| = |f (|t|)|) (he : ∀ t : ℝ, 0 < t → t ^ (-p) * f t = A t * sin (t ^ (-c)) + B t * cos (t ^ (-c))) : ((∃ M, ∀ t ∈ Icc (-1:ℝ) 1, |f t| ≤ M) ↔ 0 ≤ p) ∧ (ContinuousAt f 0 ↔ 0 < p ∧ f 0 = 0) ∧ (f 0 = 0 → (DifferentiableAt ℝ f 0 ↔ 1 < p) ∧ (1 < p → HasDerivAt f 0 0))"
+  },
+  {
+    "id": "support.ch05.helper_join",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_join",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LandauSharp.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.JoinMatchingDerivativesAtZero",
+    "purpose": "Join Matching Derivatives At Zero. Formal statement: theorem helper_join (h : ∀ t, HasDerivAt f (F t) t) (k : ∀ t, HasDerivAt g (G t) t) (e : f 0 = g 0) (d : F 0 = G 0) (x : ℝ) : HasDerivAt (fun t => if t < 0 then f t else g t) (if x < 0 then F x else G x) x"
+  },
+  {
+    "id": "support.ch05.helper_third_remainder",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_third_remainder",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesThird.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ThirdOrderRemainderAtZero",
+    "purpose": "Third Order Remainder At Zero. Formal statement: theorem helper_third_remainder (hb : b ≠ 0) (h : ContinuousOn f (uIcc 0 b)) (k : ContinuousOn F (uIcc 0 b)) (l : ContinuousOn g (uIcc 0 b)) (D : ∀ t ∈ uIoo 0 b, HasDerivAt f (F t) t ∧ HasDerivAt F (g t) t ∧ HasDerivAt g (G t) t) (e : f 0 = 0) (d : F 0 = 0) : ∃ t ∈ uIoo 0 b, 6*f b = 3*b^2*g 0 + b^3*G t"
+  },
+  {
+    "id": "support.ch05.helper_quotient",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_quotient",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/DividedDifference.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SuccessiveDividedDifferenceCoefficients",
+    "purpose": "Successive Divided Difference Coefficients. Formal statement: def helper_quotient (D : ℕ → ℝ → ℝ) (b : ℝ) : ℕ → ℝ → ℝ | 0,t => (D 0 t-D 0 b)/(t-b) | n+1,t => (D (n+1) t - (n+1:ℝ)*helper_quotient D b n t)/(t-b)"
+  },
+  {
+    "id": "support.ch05.helper_weighted_secants",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_weighted_secants",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MovingSecants.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.WeightedSecantLimit",
+    "purpose": "Weighted Secant Limit. Formal statement: theorem helper_weighted_secants (h : HasDerivAt f m 0) (hu : Tendsto u atTop (𝓝 0)) (hv : Tendsto v atTop (𝓝 0)) (hn : ∀ n, u n ≠ 0) (hp : ∀ n, 0 < v n) (lt : ∀ n, u n < v n) (B : ∀ n, v n/(v n-u n) ≤ a) : Tendsto (fun n => (f (v n)-f (u n))/(v n-u n)) atTop (𝓝 m)"
+  },
+  {
+    "id": "support.ch05.helper_cubic_factor",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P126L049.exercise_5_23"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_cubic_factor",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/CubicIteration.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.CubicDisplacementFactorization",
+    "purpose": "Cubic Displacement Factorization. Formal statement: theorem helper_cubic_factor (hab : a < b) (hbc : b < c) (A : IsFixedPt exercise_5_23 a) (B : IsFixedPt exercise_5_23 b) (C : IsFixedPt exercise_5_23 c) (t : ℝ) : 3*(exercise_5_23 t-t) = (t-a)*(t-b)*(t-c)"
+  },
+  {
+    "id": "support.ch05.helper_newton_linear",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P127L016.exercise_5_25_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_newton_linear",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/NewtonStep.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.LinearNewtonIterationStopsImmediately",
+    "purpose": "Linear Newton Iteration Stops Immediately. Formal statement: theorem helper_newton_linear : let u := fun t : ℝ => t let v := fun _ : ℝ => (1:ℝ) let z := fun n : ℕ => (exercise_5_25_step u v)^[n] (1/2) u (-1) < 0 ∧ 0 < u 1 ∧ u 0 = 0 ∧ (∀ t, HasDerivAt u (v t) t ∧ HasDerivAt v 0 t) ∧ z 1 = 0 ∧ z 2 = z 1 ∧ ¬z 2 < z 1"
+  },
+  {
+    "id": "support.ch05.helper_cube_root_exists",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P102L035.theorem_4_23"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_cube_root_exists",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/CubeRoot.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ExistenceOfRealCubeRoot",
+    "purpose": "Existence Of Real Cube Root. Formal statement: theorem helper_cube_root_exists : ∃ u : ℝ → ℝ, ∀ t, u t ^ 3 = t"
   }
 ]
