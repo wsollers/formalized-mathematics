@@ -1,14 +1,13 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-11. Source-ordered work reaches the **end of Chapter 2**, including
-Exercise 30 and its dense-open formulation. There are **599 verified source
-declarations**, **119 verified supporting declarations**, and **718 verified
-direct aliases**. Chapter 2 contributes 276 verified source declarations and
-63 supporting declarations. Four Chapter 2 originals remain inventoried due to
-false statements or convention ambiguities; their counterexamples and
-valid/corrected conclusions are proved separately. Together with three earlier
-Chapter 1 disputes, seven original entries remain unverified. No full-book
-inventory or unconditional printed-chapter completion claim is made.
+Updated 2026-12-12. Source-ordered verified work reaches **Theorem 3.19**.
+There are **661 verified source declarations**, **132 verified supporting
+declarations**, and **793 verified direct aliases**. Chapter 3 contributes
+62 source and 13 supporting declarations so far. All Chapter 3 pages have been
+image reviewed and its numbered items, exercise subparts and substantive claims
+inventoried at parent/claim level; finer formal splits retain those source IDs.
+The request through Chapter 3's end is still in progress. Ten printed originals
+across Chapters 1-3 remain disputed. No full-book completion claim is made.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -21,21 +20,21 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 55 (PDF 1–55) |
+| Fully image-audited pages | 91 (PDF 1–91) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 599 |
-| Inventoried disputed source statements | 7 |
-| Total inventoried unverified source entries | 7 |
-| Direct aliases checked | 718 |
-| Verified supporting declarations counted separately | 119 |
-| Remaining unreviewed OCR paragraph candidates | 4,855 |
-| Reviewed candidate dispositions | 797 |
+| Verified source declarations | 661 |
+| Inventoried disputed source statements | 10 |
+| Total inventoried unverified source entries | 77 |
+| Direct aliases checked | 793 |
+| Verified supporting declarations counted separately | 132 |
+| Remaining unreviewed OCR paragraph candidates | 4,214 |
+| Reviewed candidate dispositions | 1,438 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-599 verified entries include definitions, examples, identities, claims,
+661 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -176,6 +175,21 @@ Chapter 2, through Exercise 30:
   compactness, condensation kernels, perfect/countable decompositions, corrected
   real open-component decomposition, and both forms of Baire's theorem.
 
+Chapter 3, through Theorem 3.19:
+
+- Metric convergence and divergence, boundedness, all five source examples,
+  neighborhood criteria, uniqueness, limit-point approximation, complex limit
+  algebra and its error estimates, coordinatewise Euclidean limits.
+- Strictly increasing subsequences, finite-range constant subsequences,
+  limit-point index selection, compact/bounded subsequence existence, and
+  closedness of the subsequential-limit set.
+- Cauchy sequences, extended diameters, shrinking tails, closure invariance,
+  nested compact singleton intersections, completeness and its closed-subspace
+  inheritance, rational incompleteness, and monotone convergence.
+- Infinite limits, upper/lower limits as extrema of extended subsequential
+  limits, characterization and uniqueness, rational enumeration and alternating
+  examples, finite convergence criterion, and preservation of eventual order.
+
 ## Disputed source statements
 
 - **Power estimate in 1.21**, PDF 19 / printed page 10, OCR lines 30–33:
@@ -207,6 +221,16 @@ Chapter 2, through Exercise 30:
   intervals too. The original remains inventoried; the corrected open order-connected
   component decomposition and a counterexample for the whole line are verified.
 
+- **Strict maximum bound in 3.2(c)**, PDF 58 / printed 49: an initial
+  distance may attain the selected maximum. The original strict assertion
+  remains inventoried; a convergent-sequence counterexample is verified.
+- **Factorial geometric majorant**, PDF 73 / printed 64: the strict comparison
+  is equality at n=1 and n=2. Correction and counterexample are pending in
+  source order; the original remains inventoried.
+- **Ratio majorant at its initial index**, PDF 76 / printed 67: the strict
+  bound for n>=N becomes equality at n=N. Correction and counterexample are
+  pending in source order; the original remains inventoried.
+
 See `coverage/issues.json` and `REPRESENTATION.md` for exact scope and the
 separation between original statements, corrected helpers, and counterexamples.
 The checker now rejects promotion of these disputed entries to verified status.
@@ -215,7 +239,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-718 declarations, 1,436 constants including aliases. All 17 acceptance regression
+793 declarations, 1,586 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -227,14 +251,11 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-The requested source traversal through **Chapter 2 Exercise 30**, printed
-page 46 / PDF 55, is finished. Every reviewed valid source entry through
-Chapter 2 is verified. The four disputed Chapter 2 originals remain explicitly
-inventoried, with proved counterexamples and valid/corrected conclusions; they
-cannot honestly be promoted to verified as printed.
+Continue at **Theorem 3.20**, printed page 57 / PDF 66, then the series sections
+and all 25 Chapter 3 exercises. The later entries retain image-reviewed source
+locators and explicit pending statuses. They are not verified by inventory alone.
+The user request through the chapter's end is not yet complete.
 
-The next source position is **Chapter 3, PDF 56**. Its source-page review and
-mathematical inventory have not begun. No source-access blocker exists.
-Full-book inventory, later chapters, and the seven original source disputes
-remain open. Source PDFs and extracted text remain outside Git. Unrelated
-authors, pinned dependencies, and the empty root README are preserved.
+No source-access blocker exists. Chapter 4 onward remains unreviewed. Source
+PDFs and OCR stay outside Git. Unrelated authors, dependency pins, and the
+empty root README remain unchanged.

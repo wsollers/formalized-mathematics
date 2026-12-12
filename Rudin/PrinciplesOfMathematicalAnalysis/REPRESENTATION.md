@@ -364,3 +364,30 @@ open segments. The source's finite-endpoint statement is not silently changed.
 Exercise 30 uses the complete-metrizable Baire theorem, proving both the
 closed-cover conclusion and density/nonemptiness of dense-open intersections.
 All these proofs retain the same compiler-audited foundational assumptions.
+
+## Chapter 3: sequences, diameters and series
+
+Sequences use natural-number indices; source positive indices are shifted by
+one where formulas depend on the index. Finite initial shifts do not alter
+limits. Definitions 3.1 and 3.8 retain the epsilon-index and epsilon-pair
+predicates, with proved equivalences to Tendsto and CauchySeq. Subsequences
+use StrictMono maps on natural numbers, and subsequential limits are explicitly
+identified with filter cluster points. Concrete source examples retain all
+three requested properties: convergence/divergence, boundedness, and range
+finiteness/infiniteness. Powers of i start at exponent zero, a finite-index
+shift of the source, with the same range and divergence.
+
+Diameter uses the supremum of pairwise distances in the extended nonnegative
+reals, preserving infinity for unbounded sets. Mathlib's real-valued diameter
+returns zero on unbounded sets and therefore is not used as the source
+definition without a boundedness hypothesis. Empty-set diameter is an explicit
+extension; source assertions invoking Definition 3.9 carry nonempty-set
+hypotheses. Completeness is proved equivalent to Mathlib CompleteSpace, and
+rational incompleteness is proved from the dense rational embedding and the
+irrationality of sqrt(2).
+
+For the later series sections, ordered partial sums must be retained:
+Mathlib unconditional Summable alone is too strong for conditional convergence.
+The pinned library provides SummationFilter.conditional; any use will be
+connected to the source partial-sum predicate by a proof. Absolute convergence
+can then be related to unconditional summability in complete normed spaces.

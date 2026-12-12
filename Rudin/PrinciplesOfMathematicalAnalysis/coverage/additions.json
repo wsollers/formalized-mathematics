@@ -14293,5 +14293,3083 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_30_dense_open",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CountableIntersectionOfDenseOpenEuclideanSetsIsDenseAndNonempty",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesBaire.lean"
+  },
+  {
+    "id": "P056L012.definition_3_1",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 56,
+      "printed_page": "47",
+      "line_start": 12,
+      "line_end": 23
+    },
+    "original_identifier": "definition 3 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Epsilon-index definition of convergence in the specified metric space; existence of a limit defines convergence and its negation divergence.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MetricSequenceConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "def definition_3_1 {X : Type*} [MetricSpace X] (u : ℕ → X) (p : X) : Prop"
+  },
+  {
+    "id": "P057L003.ambient_convergence_example",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 3,
+      "line_end": 7
+    },
+    "original_identifier": "ambient convergence example",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive reciprocals converge to zero in the reals, but have no limit in the positive-real subtype.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P056L012.converges",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ambient_convergence_example",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergenceDependsOnAmbientSpace",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SequenceExamples.lean",
+    "formal_statement": "theorem ambient_convergence_example : definition_3_1 (fun n : ℕ => (1:ℝ)/(n+1)) 0 ∧ ¬ converges (fun n : ℕ => (⟨1/(n+1),by positivity⟩ : {x : ℝ // 0 < x}))"
+  },
+  {
+    "id": "P057L009.sequence_bounded",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 9,
+      "line_end": 11
+    },
+    "original_identifier": "sequence bounded",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The range is the set of sequence values; boundedness means bounded range.",
+    "status": "verified",
+    "dependencies": [
+      "P041L032.definition_2_18i"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.sequence_bounded",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SequenceBoundednessIsRangeBoundedness",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "def sequence_bounded {X : Type*} [MetricSpace X] (u : ℕ → X) : Prop"
+  },
+  {
+    "id": "P057L013.examples_3_1",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 13,
+      "line_end": 36
+    },
+    "original_identifier": "examples 3 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive reciprocals: limit zero, bounded, infinite range. Squares: unbounded, divergent, infinite range. One plus alternating reciprocals: limit one, bounded, infinite range. Powers of i: divergent, bounded, finite range. Constant one: limit one, bounded, finite range.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P057L009.sequence_bounded",
+      "P056L012.diverges",
+      "P057L013.example_3_1a",
+      "P057L013.example_3_1b",
+      "P057L013.example_3_1c",
+      "P057L013.example_3_1d",
+      "P057L013.example_3_1e"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FiveBasicSequenceExamples",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SequenceExamples.lean",
+    "formal_statement": "theorem examples_3_1 : (definition_3_1 (fun n : ℕ => (1:ℂ)/(n+1)) 0 ∧ sequence_bounded (fun n : ℕ => (1:ℂ)/(n+1)) ∧ (Set.range (fun n : ℕ => (1:ℂ)/(n+1))).Infinite) ∧ (¬ sequence_bounded (fun n : ℕ => ((n+1:ℕ):ℂ)^2) ∧ diverges (fun n : ℕ => ((n+1:ℕ):ℂ)^2) ∧ (Set.range (fun n : ℕ => ((n+1:ℕ):ℂ)^2)).Infinite) ∧ (definition_3_1 (fun n : ℕ => (1:ℂ)+(-1:ℂ)^(n+1)/(n+1)) 1 ∧ sequence_bounded (fun n : ℕ => (1:ℂ)+(-1:ℂ)^(n+1)/(n+1)) ∧ (Set.range (fun n : ℕ => (1:ℂ)+(-1:ℂ)^(n+1)/(n+1))).Infinite) ∧ (diverges (fun n : ℕ => Complex.I^n) ∧ sequence_bounded (fun n : ℕ => Complex.I^n) ∧ (Set.range (fun n : ℕ => Complex.I^n)).Finite) ∧ (definition_3_1 (fun _ : ℕ => (1:ℂ)) 1 ∧ sequence_bounded (fun _ : ℕ => (1:ℂ)) ∧ (Set.range (fun _ : ℕ => (1:ℂ))).Finite)"
+  },
+  {
+    "id": "P057L041.theorem_3_2",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 41,
+      "line_end": 57
+    },
+    "original_identifier": "theorem 3 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "All four parts: neighborhood eventual-membership criterion; uniqueness; boundedness of convergent sequences; approximation of a limit point of E by a sequence in E.",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P056L012.definition_3_1",
+      "P057L009.sequence_bounded",
+      "P056L012.converges",
+      "P057L041.theorem_3_2a",
+      "P057L041.theorem_3_2b",
+      "P057L041.theorem_3_2c",
+      "P057L041.theorem_3_2d"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BasicMetricSequenceLimitProperties",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_2 {X : Type*} [MetricSpace X] (u : ℕ → X) : (∀ p, definition_3_1 u p ↔ ∀ V ∈ 𝓝 p, {n | u n ∉ V}.Finite) ∧ (∀ p q, definition_3_1 u p → definition_3_1 u q → q = p) ∧ (converges u → sequence_bounded u) ∧ (∀ E p, definition_2_18b E p → ∃ v : ℕ → X, (∀ n, v n ∈ E) ∧ definition_3_1 v p)"
+  },
+  {
+    "id": "P058L015.bound_maximum_original",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 58,
+      "printed_page": "49",
+      "line_start": 15,
+      "line_end": 20
+    },
+    "original_identifier": "bound maximum original",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The proof sets r=max(1,d(p1,p),...,d(pN,p)) and asserts d(pn,p)<r for all n; initial maxima can attain r. Preserve the original separately from a corrected bound.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.bound_maximum_original",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrintedStrictMaximumBound",
+    "lean_file": null,
+    "statement_validity": "false-as-stated",
+    "issue_id": "CONVERGENT-BOUND-STRICT-MAXIMUM"
+  },
+  {
+    "id": "P058L032.theorem_3_3",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 58,
+      "printed_page": "49",
+      "line_start": 32,
+      "line_end": 49
+    },
+    "original_identifier": "theorem 3 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Limits preserve addition, constant multiplication, constant addition, multiplication and reciprocals when all terms and the limit are nonzero.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ComplexSequenceLimitAlgebra",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_3 (s t : ℕ → ℂ) (a b c : ℂ) (hs : definition_3_1 s a) (ht : definition_3_1 t b) : definition_3_1 (fun n => s n + t n) (a+b) ∧ definition_3_1 (fun n => c*s n) (c*a) ∧ definition_3_1 (fun n => c+s n) (c+a) ∧ definition_3_1 (fun n => s n*t n) (a*b) ∧ ((∀ n, s n ≠ 0) → a ≠ 0 → definition_3_1 (fun n => (s n)⁻¹) a⁻¹)"
+  },
+  {
+    "id": "P059L006.product_error_identity",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 59,
+      "printed_page": "50",
+      "line_start": 6,
+      "line_end": 20
+    },
+    "original_identifier": "product error identity",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "sn tn-st=(sn-s)(tn-t)+s(tn-t)+t(sn-s); the product of the two errors tends to zero.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.product_error_identity",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ProductLimitErrorDecomposition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem product_error_identity (s t a b : ℂ) : s*t-a*b = (s-a)*(t-b)+a*(t-b)+b*(s-a)"
+  },
+  {
+    "id": "P059L024.inverse_eventual_bound",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 59,
+      "printed_page": "50",
+      "line_start": 24,
+      "line_end": 29
+    },
+    "original_identifier": "inverse eventual bound",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Eventually norm(sn)>norm(s)/2; reciprocal error is at most 2 norm(sn-s)/norm(s)^2 when s is nonzero.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.inverse_eventual_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonzeroLimitBoundsReciprocalErrors",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/LimitEstimates.lean",
+    "formal_statement": "theorem inverse_eventual_bound (s : ℕ → ℂ) (a : ℂ) (hs : definition_3_1 s a) (ha : a ≠ 0) : ∀ᶠ n in atTop, ‖a‖/2 < ‖s n‖ ∧ ‖(s n)⁻¹-a⁻¹‖ ≤ 2*‖s n-a‖/‖a‖^2"
+  },
+  {
+    "id": "P059L031.theorem_3_4",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 59,
+      "printed_page": "50",
+      "line_start": 31,
+      "line_end": 8,
+      "pdf_page_end": 60
+    },
+    "original_identifier": "theorem 3 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Coordinatewise convergence is equivalent to Euclidean convergence; limits preserve vector sums, scalar products and varying scalar multiples.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P059L031.theorem_3_4a",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanCoordinateAndAlgebraicLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_4 {k : ℕ} (u v : ℕ → EuclideanSpace ℝ (Fin k)) (p q : EuclideanSpace ℝ (Fin k)) (b : ℕ → ℝ) (a : ℝ) (hu : definition_3_1 u p) (hv : definition_3_1 v q) (hb : definition_3_1 b a) : (definition_3_1 u p ↔ ∀ i, definition_3_1 (fun n => u n i) (p i)) ∧ definition_3_1 (fun n => u n+v n) (p+q) ∧ definition_3_1 (fun n => inner ℝ (u n) (v n)) (inner ℝ p q) ∧ definition_3_1 (fun n => b n • u n) (a • p)"
+  },
+  {
+    "id": "P060L010.coordinate_norm_estimates",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 60,
+      "printed_page": "51",
+      "line_start": 10,
+      "line_end": 27
+    },
+    "original_identifier": "coordinate norm estimates",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Each coordinate error is at most the Euclidean norm; if each of k positive coordinates has error less than epsilon/sqrt(k), the norm error is less than epsilon.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.coordinate_norm_estimates",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CoordinateAndEuclideanNormBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/LimitEstimates.lean",
+    "formal_statement": "theorem coordinate_norm_estimates {k : ℕ} (x : EuclideanSpace ℝ (Fin k)) : (∀ i, |x i| ≤ ‖x‖) ∧ (0 < k → ∀ ε > 0, (∀ i, |x i| < ε/Real.sqrt k) → ‖x‖ < ε)"
+  },
+  {
+    "id": "P060L032.definition_3_5",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 60,
+      "printed_page": "51",
+      "line_start": 32,
+      "line_end": 36
+    },
+    "original_identifier": "definition 3 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Subsequence indices are strictly increasing positive integers; a subsequential limit is a limit along such indices.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SubsequenceAndSubsequentialLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "def definition_3_5 {X : Type*} [MetricSpace X] (u : ℕ → X) (p : X) : Prop"
+  },
+  {
+    "id": "P060L038.all_subsequences_converge",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 60,
+      "printed_page": "51",
+      "line_start": 38,
+      "line_end": 40
+    },
+    "original_identifier": "all subsequences converge",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A sequence converges to p exactly when every subsequence converges to p.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.all_subsequences_converge",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergenceEquivalentToAllSubsequences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem all_subsequences_converge {X : Type*} [MetricSpace X] (u : ℕ → X) (p : X) : definition_3_1 u p ↔ ∀ φ : ℕ → ℕ, StrictMono φ → definition_3_1 (u ∘ φ) p"
+  },
+  {
+    "id": "P060L042.theorem_3_6",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 60,
+      "printed_page": "51",
+      "line_start": 42,
+      "line_end": 46
+    },
+    "original_identifier": "theorem 3 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every sequence in a compact metric space has a convergent subsequence; every bounded Euclidean sequence has one.",
+    "status": "verified",
+    "dependencies": [
+      "P057L009.sequence_bounded",
+      "P060L032.definition_3_5",
+      "support.ch02.helper_bounded_iff",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompactAndBoundedSequencesHaveConvergentSubsequences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_6 {k : ℕ} (u : ℕ → EuclideanSpace ℝ (Fin k)) (h : sequence_bounded u) : ∃ p, definition_3_5 u p"
+  },
+  {
+    "id": "P061L005.subsequence_selection",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 61,
+      "printed_page": "52",
+      "line_start": 5,
+      "line_end": 15
+    },
+    "original_identifier": "subsequence selection",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Finite range yields a constant subsequence; a limit point of an infinite range permits strictly increasing choices with distance less than 1/j.",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P041L056.theorem_2_20"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.subsequence_selection",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FiniteRangeAndLimitPointSubsequenceSelection",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/LimitEstimates.lean",
+    "formal_statement": "theorem subsequence_selection {X : Type*} [MetricSpace X] (u : ℕ → X) (p : X) (hp : definition_2_18b (Set.range u) p) : ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, dist (u (φ n)) p < 1/((n:ℝ)+1)"
+  },
+  {
+    "id": "P061L020.theorem_3_7",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 61,
+      "printed_page": "52",
+      "line_start": 20,
+      "line_end": 34
+    },
+    "original_identifier": "theorem 3 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The set of subsequential limits of a metric sequence is closed; the proof selects indices approximating a limit point of that set.",
+    "status": "verified",
+    "dependencies": [
+      "P060L032.definition_3_5",
+      "support.ch03.helper_subsequential_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SubsequentialLimitSetIsClosed",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_7 {X : Type*} [MetricSpace X] (u : ℕ → X) : IsClosed {p | definition_3_5 u p}"
+  },
+  {
+    "id": "P061L037.definition_3_8",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 61,
+      "printed_page": "52",
+      "line_start": 37,
+      "line_end": 39
+    },
+    "original_identifier": "definition 3 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For every positive epsilon, all sufficiently late pairs of terms have distance less than epsilon.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MetricCauchySequence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "def definition_3_8 {X : Type*} [MetricSpace X] (u : ℕ → X) : Prop"
+  },
+  {
+    "id": "P061L045.definition_3_9",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 61,
+      "printed_page": "52",
+      "line_start": 45,
+      "line_end": 47
+    },
+    "original_identifier": "definition 3 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For a nonempty set, diameter is the supremum of its pairwise distances; allow positive infinity for unbounded sets.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DiameterAsSupremumOfPairwiseDistances",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "def definition_3_9 {X : Type*} [MetricSpace X] (E : Set X) : ℝ≥0∞"
+  },
+  {
+    "id": "P062L003.cauchy_tail_diameter",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 62,
+      "printed_page": "53",
+      "line_start": 3,
+      "line_end": 13
+    },
+    "original_identifier": "cauchy tail diameter",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A sequence is Cauchy exactly when diameters of its tail ranges tend to zero.",
+    "status": "verified",
+    "dependencies": [
+      "P061L037.definition_3_8",
+      "P061L045.definition_3_9",
+      "P062L003.sequence_tail",
+      "support.ch03.helper_cauchy_iff",
+      "support.ch03.helper_diameter_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.cauchy_tail_diameter",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyExactlyWhenTailDiametersVanish",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem cauchy_tail_diameter {X : Type*} [MetricSpace X] (u : ℕ → X) : definition_3_8 u ↔ Tendsto (fun N => definition_3_9 (sequence_tail u N)) atTop (𝓝 0)"
+  },
+  {
+    "id": "P062L015.theorem_3_10",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 62,
+      "printed_page": "53",
+      "line_start": 15,
+      "line_end": 26
+    },
+    "original_identifier": "theorem 3 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Closure preserves diameter; nested nonempty compact sets with diameters tending to zero have singleton intersection. Nonemptiness follows the domain convention of Definition 3.9.",
+    "status": "verified",
+    "dependencies": [
+      "P061L045.definition_3_9",
+      "support.ch03.helper_diameter_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ClosureDiameterAndNestedCompactSingleton",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem theorem_3_10 {X : Type*} [MetricSpace X] (K : ℕ → Set X) (hc : ∀ n, IsCompact (K n)) (hne : ∀ n, (K n).Nonempty) (hn : Antitone K) (hd : Tendsto (fun n => definition_3_9 (K n)) atTop (𝓝 0)) : ∃ p, (⋂ n, K n) = {p}"
+  },
+  {
+    "id": "P062L047.theorem_3_11",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 62,
+      "printed_page": "53",
+      "line_start": 47,
+      "line_end": 54
+    },
+    "original_identifier": "theorem 3 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergent sequences are Cauchy; Cauchy sequences in compact metric spaces converge; Euclidean Cauchy sequences converge.",
+    "status": "verified",
+    "dependencies": [
+      "P061L037.definition_3_8",
+      "P056L012.converges",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_cauchy_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentSequencesAreCauchyAndCompleteExamples",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem theorem_3_11 {k : ℕ} (u : ℕ → EuclideanSpace ℝ (Fin k)) (h : definition_3_8 u) : converges u"
+  },
+  {
+    "id": "P063L008.euclidean_cauchy_criterion",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 63,
+      "printed_page": "54",
+      "line_start": 8,
+      "line_end": 10
+    },
+    "original_identifier": "euclidean cauchy criterion",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A Euclidean sequence converges if and only if it is Cauchy.",
+    "status": "verified",
+    "dependencies": [
+      "P061L037.definition_3_8",
+      "P062L047.theorem_3_11",
+      "P056L012.converges",
+      "P062L047.theorem_3_11a"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.euclidean_cauchy_criterion",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanConvergenceEquivalentToCauchy",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem euclidean_cauchy_criterion {k : ℕ} (u : ℕ → EuclideanSpace ℝ (Fin k)) : converges u ↔ definition_3_8 u := ⟨theorem_3_11a u,theorem_3_11 u⟩"
+  },
+  {
+    "id": "P063L040.cauchy_bounded",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 63,
+      "printed_page": "54",
+      "line_start": 40,
+      "line_end": 44
+    },
+    "original_identifier": "cauchy bounded",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A Cauchy sequence has a bounded tail and finitely many initial terms, hence bounded range.",
+    "status": "verified",
+    "dependencies": [
+      "P057L009.sequence_bounded",
+      "P061L037.definition_3_8",
+      "support.ch02.helper_bounded_iff",
+      "support.ch03.helper_cauchy_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.cauchy_bounded",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequencesAreBounded",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem cauchy_bounded {X : Type*} [MetricSpace X] (u : ℕ → X) (h : definition_3_8 u) : sequence_bounded u"
+  },
+  {
+    "id": "P063L046.definition_3_12",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 63,
+      "printed_page": "54",
+      "line_start": 46,
+      "line_end": 55
+    },
+    "original_identifier": "definition 3 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Completeness means every Cauchy sequence converges. Compact and Euclidean spaces are complete; closed subspaces of complete spaces are complete; rationals are not complete.",
+    "status": "verified",
+    "dependencies": [
+      "P061L037.definition_3_8",
+      "P056L012.converges"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompleteMetricSpace",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "def definition_3_12 (X : Type*) [MetricSpace X] : Prop"
+  },
+  {
+    "id": "P064L008.definition_3_13",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 64,
+      "printed_page": "55",
+      "line_start": 8,
+      "line_end": 14
+    },
+    "original_identifier": "definition 3 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Increasing means sn<=s(n+1), decreasing means sn>=s(n+1); monotone means either.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MonotoneRealSequences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "def definition_3_13 (u : ℕ → ℝ) : Prop"
+  },
+  {
+    "id": "P064L016.theorem_3_14",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 64,
+      "printed_page": "55",
+      "line_start": 16,
+      "line_end": 33
+    },
+    "original_identifier": "theorem 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A monotone real sequence converges iff bounded; increasing bounded sequences converge to the supremum of their ranges, with the dual infimum assertion for decreasing sequences.",
+    "status": "verified",
+    "dependencies": [
+      "P057L009.sequence_bounded",
+      "P064L008.definition_3_13",
+      "P056L012.converges",
+      "P057L041.theorem_3_2c",
+      "support.ch02.helper_bounded_iff",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_14",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MonotoneConvergenceExactlyWhenBounded",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem theorem_3_14 (u : ℕ → ℝ) (h : definition_3_13 u) : converges u ↔ sequence_bounded u"
+  },
+  {
+    "id": "P064L037.definition_3_15",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 64,
+      "printed_page": "55",
+      "line_start": 37,
+      "line_end": 45
+    },
+    "original_identifier": "definition 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive infinity means eventually at least every real bound; negative infinity means eventually at most every real bound. These do not change finite convergence.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DivergenceToPositiveAndNegativeInfinity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "def definition_3_15 (u : ℕ → ℝ) : Prop := ∀ M : ℝ, ∃ N : ℕ, ∀ n ≥ N, M ≤ u n"
+  },
+  {
+    "id": "P065L008.definition_3_16",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 65,
+      "printed_page": "56",
+      "line_start": 8,
+      "line_end": 21
+    },
+    "original_identifier": "definition 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Form the set of all extended-real subsequential limits; upper/lower limits are its supremum/infimum.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UpperAndLowerLimitsOfRealSequences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "def definition_3_16 (u : ℕ → ℝ) : Set EReal"
+  },
+  {
+    "id": "P065L023.theorem_3_17",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 65,
+      "printed_page": "56",
+      "line_start": 23,
+      "line_end": 31
+    },
+    "original_identifier": "theorem 3 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The upper limit is a subsequential limit and every larger extended-real value eventually strictly bounds the sequence; these properties uniquely characterize it. State and prove the dual lower-limit assertions.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16",
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower",
+      "support.ch03.helper_extended_subsequential_iff",
+      "support.ch03.helper_upper_eq_limsup",
+      "support.ch03.helper_lower_eq_liminf"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CharacterizationOfUpperAndLowerLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "theorem theorem_3_17 (u : ℕ → ℝ) : (definition_3_16_upper u ∈ definition_3_16 u ∧ ∀ x > definition_3_16_upper u, ∃ N : ℕ, ∀ n ≥ N, (u n : EReal) < x) ∧ (definition_3_16_lower u ∈ definition_3_16 u ∧ ∀ x < definition_3_16_lower u, ∃ N : ℕ, ∀ n ≥ N, x < (u n : EReal))"
+  },
+  {
+    "id": "P066L003.examples_3_18",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 66,
+      "printed_page": "57",
+      "line_start": 3,
+      "line_end": 23
+    },
+    "original_identifier": "examples 3 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A sequence containing all rationals has every real as subsequential limit and upper/lower limits plus/minus infinity. For (-1)^n/(1+1/n), they are 1 and -1. A real sequence converges to s iff both upper/lower limits equal finite s.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P065L008.definition_3_16",
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower",
+      "P066L003.examples_3_18c",
+      "P066L003.examples_3_18a",
+      "P066L003.examples_3_18_sequence",
+      "P066L003.examples_3_18b"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ExamplesOfUpperAndLowerLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "theorem examples_3_18 (u : ℕ → ℝ) (h : ∀ q : ℚ, ∃ n, u n = q) : ((∀ p : ℝ, (p:EReal) ∈ definition_3_16 u) ∧ definition_3_16_upper u = ⊤ ∧ definition_3_16_lower u = ⊥) ∧ (definition_3_16_upper examples_3_18_sequence = 1 ∧ definition_3_16_lower examples_3_18_sequence = -1) ∧ (∀ v : ℕ → ℝ, ∀ s : ℝ, definition_3_1 v s ↔ definition_3_16_upper v = (s:EReal) ∧ definition_3_16_lower v = (s:EReal))"
+  },
+  {
+    "id": "P066L025.theorem_3_19",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 66,
+      "printed_page": "57",
+      "line_start": 25,
+      "line_end": 34
+    },
+    "original_identifier": "theorem 3 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Eventual sn<=tn implies inequalities of lower limits and of upper limits.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower",
+      "support.ch03.helper_upper_eq_limsup",
+      "support.ch03.helper_lower_eq_liminf"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventualOrderPreservesUpperAndLowerLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "theorem theorem_3_19 (u v : ℕ → ℝ) (N : ℕ) (h : ∀ n ≥ N, u n ≤ v n) : definition_3_16_lower u ≤ definition_3_16_lower v ∧ definition_3_16_upper u ≤ definition_3_16_upper v"
+  },
+  {
+    "id": "P066L038.squeeze_zero",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 66,
+      "printed_page": "57",
+      "line_start": 38,
+      "line_end": 40
+    },
+    "original_identifier": "squeeze zero",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "If eventually 0<=sn<=tn and tn tends to zero, then sn tends to zero.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.squeeze_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeSqueezeToZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "theorem squeeze_zero (u v : ℕ → ℝ) (N : ℕ) (h : ∀ n ≥ N, 0 ≤ u n ∧ u n ≤ v n) (hv : definition_3_1 v 0) : definition_3_1 u 0"
+  },
+  {
+    "id": "P066L041.theorem_3_20",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 66,
+      "printed_page": "57",
+      "line_start": 41,
+      "line_end": 62
+    },
+    "original_identifier": "theorem 3 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For p>0, n^(-p) tends to zero and p^(1/n) tends to one; n^(1/n) tends to one; n^alpha/(1+p)^n tends to zero for real alpha and p>0; x^n tends to zero if abs x<1.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_20",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FiveSpecialSequenceLimits",
+    "lean_file": null
+  },
+  {
+    "id": "P067L003.special_sequence_estimates",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 67,
+      "printed_page": "58",
+      "line_start": 3,
+      "line_end": 40
+    },
+    "original_identifier": "special sequence estimates",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The printed binomial estimates: for p>1, 0<p^(1/n)-1<=(p-1)/n; 0<=n^(1/n)-1<=sqrt(2/(n-1)) for n>=2; for positive integer k>alpha and n>2k, (1+p)^n>p^k*n^k/(2^k*k!) and the resulting polynomial/geometric ratio bound.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.special_sequence_estimates",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BinomialBoundsForSpecialLimits",
+    "lean_file": null
+  },
+  {
+    "id": "P068L003.definition_3_21",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 68,
+      "printed_page": "59",
+      "line_start": 3,
+      "line_end": 41
+    },
+    "original_identifier": "definition 3 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Finite sums, partial sums, ordered series convergence and value, divergence, and zero-based variants. Every sequence is recovered as partial sums of its first term and successive differences.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_21",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SeriesAsLimitsOfOrderedPartialSums",
+    "lean_file": null
+  },
+  {
+    "id": "P068L046.theorem_3_22",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 68,
+      "printed_page": "59",
+      "line_start": 46,
+      "line_end": 56
+    },
+    "original_identifier": "theorem 3 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Series convergence iff every sufficiently late finite consecutive sum has norm at most epsilon, for every positive epsilon.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_22",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyCriterionForComplexSeries",
+    "lean_file": null
+  },
+  {
+    "id": "P069L007.theorem_3_23",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 69,
+      "printed_page": "60",
+      "line_start": 7,
+      "line_end": 13
+    },
+    "original_identifier": "theorem 3 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergent series have terms tending to zero; converse fails for the harmonic series.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_23",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentSeriesTermsTendToZero",
+    "lean_file": null
+  },
+  {
+    "id": "P069L018.theorem_3_24",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 69,
+      "printed_page": "60",
+      "line_start": 18,
+      "line_end": 19
+    },
+    "original_identifier": "theorem 3 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For nonnegative terms, convergence is equivalent to bounded partial sums.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_24",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeSeriesConvergeExactlyWhenPartialSumsBounded",
+    "lean_file": null
+  },
+  {
+    "id": "P069L023.theorem_3_25",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 69,
+      "printed_page": "60",
+      "line_start": 23,
+      "line_end": 31
+    },
+    "original_identifier": "theorem 3 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Eventually norm(an)<=cn and convergence of sum cn imply convergence of sum an. Eventually an>=dn>=0 and divergence of sum dn imply divergence of sum an.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_25",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ComparisonTestsForSeries",
+    "lean_file": null
+  },
+  {
+    "id": "P070L011.theorem_3_26",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 70,
+      "printed_page": "61",
+      "line_start": 11,
+      "line_end": 25
+    },
+    "original_identifier": "theorem 3 26",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For 0<=x<1 the zero-based geometric series sums to 1/(1-x); for x>=1 it diverges. Include the finite geometric-sum identity for x!=1.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_26",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.GeometricSeriesSumAndDivergence",
+    "lean_file": null
+  },
+  {
+    "id": "P070L030.theorem_3_27",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 70,
+      "printed_page": "61",
+      "line_start": 30,
+      "line_end": 18,
+      "pdf_page_end": 71
+    },
+    "original_identifier": "theorem 3 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For nonnegative decreasing positive-index terms, sum an converges iff sum 2^k*a(2^k) converges. Partial-sum comparisons sn<=tk for n<2^k and tk<=2sn for n>2^k are recorded.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_27",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyCondensationTest",
+    "lean_file": null
+  },
+  {
+    "id": "P071L020.theorem_3_28",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 71,
+      "printed_page": "62",
+      "line_start": 20,
+      "line_end": 26
+    },
+    "original_identifier": "theorem 3 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sum 1/n^p converges exactly when p>1, including nonpositive p divergence.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_28",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PSeriesConvergenceCriterion",
+    "lean_file": null
+  },
+  {
+    "id": "P071L029.theorem_3_29",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 71,
+      "printed_page": "62",
+      "line_start": 29,
+      "line_end": 14,
+      "pdf_page_end": 72
+    },
+    "original_identifier": "theorem 3 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The sum from n=2 of 1/(n*(log n)^p) converges exactly when p>1. The condensation identity reduces it to a constant times sum 1/k^p.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_29",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LogarithmicPSeriesCriterion",
+    "lean_file": null
+  },
+  {
+    "id": "P072L015.iterated_log_series",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 72,
+      "printed_page": "63",
+      "line_start": 15,
+      "line_end": 25
+    },
+    "original_identifier": "iterated log series",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The series from n=3 of 1/(n log n log log n) diverges, whereas 1/(n log n*(log log n)^2) converges.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.iterated_log_series",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IteratedLogarithmConvergenceBoundaryExamples",
+    "lean_file": null
+  },
+  {
+    "id": "P072L045.definition_3_30",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 72,
+      "printed_page": "63",
+      "line_start": 45,
+      "line_end": 49
+    },
+    "original_identifier": "definition 3 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define e as the zero-based sum of reciprocal factorials, with 0!=1.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_30",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerNumberAsFactorialSeries",
+    "lean_file": null
+  },
+  {
+    "id": "P073L003.factorial_series_bound",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 73,
+      "printed_page": "64",
+      "line_start": 3,
+      "line_end": 13
+    },
+    "original_identifier": "factorial series bound",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Factorial-series partial sums are below three and hence converge. The printed strict geometric majorant requires n>=3; its exceptional small indices are recorded separately.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.factorial_series_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialSeriesConvergesAndIsLessThanThree",
+    "lean_file": null
+  },
+  {
+    "id": "P073L017.theorem_3_31",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 73,
+      "printed_page": "64",
+      "line_start": 17,
+      "line_end": 56
+    },
+    "original_identifier": "theorem 3 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The sequence (1+1/n)^n tends to the factorial-series value e. Binomial expansion gives tn<=sn, finite truncation lower bounds, limsup tn<=e and e<=liminf tn.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_31",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerLimitOfOnePlusReciprocalPowers",
+    "lean_file": null
+  },
+  {
+    "id": "P074L003.factorial_series_remainder",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 74,
+      "printed_page": "65",
+      "line_start": 3,
+      "line_end": 21
+    },
+    "original_identifier": "factorial series remainder",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For positive n, 0<e-sn<1/(n!*n), and the n=10 truncation has error below 10^(-7).",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.factorial_series_remainder",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerFactorialRemainderBounds",
+    "lean_file": null
+  },
+  {
+    "id": "P074L023.theorem_3_32",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 74,
+      "printed_page": "65",
+      "line_start": 23,
+      "line_end": 37
+    },
+    "original_identifier": "theorem 3 32",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The factorial-series value e is irrational; factorial multiples of its finite partial sums are integers.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_32",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerNumberIsIrrational",
+    "lean_file": null
+  },
+  {
+    "id": "P074L039.e_transcendental",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 74,
+      "printed_page": "65",
+      "line_start": 39,
+      "line_end": 42
+    },
+    "original_identifier": "e transcendental",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The unnumbered remark asserts that e is not algebraic; this requires a full transcendence proof, not merely irrationality or a citation.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.e_transcendental",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerNumberIsTranscendental",
+    "lean_file": null
+  },
+  {
+    "id": "P074L045.theorem_3_33",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 74,
+      "printed_page": "65",
+      "line_start": 45,
+      "line_end": 28,
+      "pdf_page_end": 75
+    },
+    "original_identifier": "theorem 3 33",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Upper limit alpha of nth roots of term norms: convergence if alpha<1, divergence if alpha>1, and both possibilities at alpha=1 (harmonic and reciprocal squares).",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_33",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootTestForComplexSeries",
+    "lean_file": null
+  },
+  {
+    "id": "P075L030.theorem_3_34",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 75,
+      "printed_page": "66",
+      "line_start": 30,
+      "line_end": 12,
+      "pdf_page_end": 76
+    },
+    "original_identifier": "theorem 3 34",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Eventual nonzero denominators are required for the printed ratios. Upper ratio limit below one implies convergence; eventual ratio at least one implies divergence. Ratio tending to one is inconclusive.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_34",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioTestForComplexSeries",
+    "lean_file": null
+  },
+  {
+    "id": "P076L014.examples_3_35",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 76,
+      "printed_page": "67",
+      "line_start": 14,
+      "line_end": 49
+    },
+    "original_identifier": "examples 3 35",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "First interleaved geometric series has ratio lower/upper limits 0/infinity and root lower/upper limits 1/sqrt(3),1/sqrt(2). Second displayed series has ratio lower/upper limits 1/8 and 2 and root limit 1/2; both converge.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_35",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootTestSucceedsWhereRatioTestDoesNot",
+    "lean_file": null
+  },
+  {
+    "id": "P077L003.remarks_3_36",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 77,
+      "printed_page": "68",
+      "line_start": 3,
+      "line_end": 11
+    },
+    "original_identifier": "remarks 3 36",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ratio-test convergence implies root-test convergence; root-test inconclusiveness implies ratio-test inconclusiveness. Both divergence tests force failure of terms tending to zero.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_36",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootTestDominatesRatioTestAndDivergenceObstructsVanishing",
+    "lean_file": null
+  },
+  {
+    "id": "P077L013.theorem_3_37",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 77,
+      "printed_page": "68",
+      "line_start": 13,
+      "line_end": 5,
+      "pdf_page_end": 78
+    },
+    "original_identifier": "theorem 3 37",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For positive cn, liminf c(n+1)/cn <= liminf cn^(1/n), and limsup cn^(1/n) <= limsup c(n+1)/cn; include eventual geometric majorants used in proof.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_37",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioAndRootUpperLowerLimitInequalities",
+    "lean_file": null
+  },
+  {
+    "id": "P078L011.definition_3_38",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 78,
+      "printed_page": "69",
+      "line_start": 11,
+      "line_end": 26
+    },
+    "original_identifier": "definition 3 38",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A power series has terms cn*z^n; coefficient sequence and variable are explicit. Its convergence region has an open disk interior, exterior divergence, and separate boundary behavior.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_38",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ComplexPowerSeries",
+    "lean_file": null
+  },
+  {
+    "id": "P078L028.theorem_3_39",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 78,
+      "printed_page": "69",
+      "line_start": 28,
+      "line_end": 44
+    },
+    "original_identifier": "theorem 3 39",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define R as reciprocal of the extended upper root limit, with reciprocal zero/infinity conventions. Convergence for norm z<R and divergence for norm z>R; absolute convergence inside.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_39",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyHadamardRadiusOfConvergence",
+    "lean_file": null
+  },
+  {
+    "id": "P078L048.examples_3_40",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 78,
+      "printed_page": "69",
+      "line_start": 48,
+      "line_end": 10,
+      "pdf_page_end": 79
+    },
+    "original_identifier": "examples 3 40",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Five power series: coefficients n^n give radius zero; 1/n! gives infinite radius; 1 gives radius one with entire boundary divergent; 1/n gives radius one, divergent at one and convergent elsewhere on the unit circle; 1/n^2 gives radius one and convergence everywhere on the unit circle.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FivePowerSeriesRadiiAndBoundaryBehaviors",
+    "lean_file": null
+  },
+  {
+    "id": "P079L014.theorem_3_41",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 79,
+      "printed_page": "70",
+      "line_start": 14,
+      "line_end": 38
+    },
+    "original_identifier": "theorem 3 41",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "With A_n=sum from 0 to n an and A_-1=0, sum p..q an*bn equals sum p..q-1 A_n*(bn-b(n+1))+A_q*bq-A_(p-1)*bp, for 0<=p<=q.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_41",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SummationByPartsIdentity",
+    "lean_file": null
+  },
+  {
+    "id": "P079L040.theorem_3_42",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 79,
+      "printed_page": "70",
+      "line_start": 40,
+      "line_end": 18,
+      "pdf_page_end": 80
+    },
+    "original_identifier": "theorem 3 42",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded partial sums of an, decreasing real bn tending to zero imply convergence of sum an*bn. Late finite blocks have norm at most 2*M*bp.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_42",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DirichletTestForSeries",
+    "lean_file": null
+  },
+  {
+    "id": "P080L020.theorem_3_43",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 80,
+      "printed_page": "71",
+      "line_start": 20,
+      "line_end": 31
+    },
+    "original_identifier": "theorem 3 43",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nonincreasing absolute values, alternating nonnegative odd/nonpositive even terms, and terms tending to zero imply convergence.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_43",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingSeriesTest",
+    "lean_file": null
+  },
+  {
+    "id": "P080L032.theorem_3_44",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 80,
+      "printed_page": "71",
+      "line_start": 32,
+      "line_end": 46
+    },
+    "original_identifier": "theorem 3 44",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Decreasing real coefficients tending to zero give convergence on norm z=1, z!=1; source assumes radius one. Geometric partial sums are bounded by 2/norm(1-z).",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_44",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MonotonePowerCoefficientsConvergeOnPuncturedUnitCircle",
+    "lean_file": null
+  },
+  {
+    "id": "P080L048.absolute_convergence",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 80,
+      "printed_page": "71",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "absolute convergence",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Absolute convergence means convergence of the real series of term norms.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.absolute_convergence",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsoluteConvergenceOfSeries",
+    "lean_file": null
+  },
+  {
+    "id": "P080L052.theorem_3_45",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 80,
+      "printed_page": "71",
+      "line_start": 52,
+      "line_end": 52
+    },
+    "original_identifier": "theorem 3 45",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every absolutely convergent complex series converges.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_45",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsoluteConvergenceImpliesConvergence",
+    "lean_file": null
+  },
+  {
+    "id": "P081L012.remarks_3_46",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 81,
+      "printed_page": "72",
+      "line_start": 12,
+      "line_end": 34
+    },
+    "original_identifier": "remarks 3 46",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConditionalConvergenceAndAbsoluteTests",
+    "lean_file": null
+  },
+  {
+    "id": "P081L038.theorem_3_47",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 81,
+      "printed_page": "72",
+      "line_start": 38,
+      "line_end": 58
+    },
+    "original_identifier": "theorem 3 47",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ordered sums preserve addition and multiplication by any complex constant.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_47",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AdditionAndScalingOfConvergentSeries",
+    "lean_file": null
+  },
+  {
+    "id": "P082L009.definition_3_48",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 82,
+      "printed_page": "73",
+      "line_start": 9,
+      "line_end": 25
+    },
+    "original_identifier": "definition 3 48",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define cn=sum k=0..n ak*b(n-k), the coefficient formula from multiplying power series of like degree.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_48",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyProductCoefficients",
+    "lean_file": null
+  },
+  {
+    "id": "P082L027.example_3_49",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 82,
+      "printed_page": "73",
+      "line_start": 27,
+      "line_end": 21,
+      "pdf_page_end": 83
+    },
+    "original_identifier": "example 3 49",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The alternating reciprocal square-root series converges nonabsolutely, but its square Cauchy product diverges. cn=(-1)^n sum 1/sqrt((n-k+1)(k+1)); quadratic bound yields norm cn>=2(n+1)/(n+2).",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_49",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyProductOfConditionalSeriesCanDiverge",
+    "lean_file": null
+  },
+  {
+    "id": "P083L025.theorem_3_50",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 83,
+      "printed_page": "74",
+      "line_start": 25,
+      "line_end": 25,
+      "pdf_page_end": 84
+    },
+    "original_identifier": "theorem 3 50",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "If one complex series converges absolutely and the other converges, the Cauchy product converges to the product of sums. Include triangular partial-sum identity and vanishing convolution error.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_50",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MertensCauchyProductTheorem",
+    "lean_file": null
+  },
+  {
+    "id": "P084L027.theorem_3_51",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 84,
+      "printed_page": "75",
+      "line_start": 27,
+      "line_end": 36
+    },
+    "original_identifier": "theorem 3 51",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "If both original complex series and their Cauchy product converge, the product sum equals the product of sums; no absolute convergence hypothesis.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_51",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbelCauchyProductTheorem",
+    "lean_file": null
+  },
+  {
+    "id": "P084L040.definition_3_52",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 84,
+      "printed_page": "75",
+      "line_start": 40,
+      "line_end": 46
+    },
+    "original_identifier": "definition 3 52",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A rearrangement is composition with a permutation of positive integers.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_52",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SeriesRearrangementByPermutation",
+    "lean_file": null
+  },
+  {
+    "id": "P085L009.example_3_53",
+    "kind": "example",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 85,
+      "printed_page": "76",
+      "line_start": 9,
+      "line_end": 34
+    },
+    "original_identifier": "example 3 53",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingHarmonicRearrangementChangesSum",
+    "lean_file": null
+  },
+  {
+    "id": "P085L036.theorem_3_54",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 85,
+      "printed_page": "76",
+      "line_start": 36,
+      "line_end": 54,
+      "pdf_page_end": 86
+    },
+    "original_identifier": "theorem 3 54",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RiemannRearrangementWithPrescribedUpperAndLowerLimits",
+    "lean_file": null
+  },
+  {
+    "id": "P087L003.theorem_3_55",
+    "kind": "theorem",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 87,
+      "printed_page": "78",
+      "line_start": 3,
+      "line_end": 14
+    },
+    "original_identifier": "theorem 3 55",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every permutation of an absolutely convergent complex series converges to the same sum.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_55",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsoluteSeriesRearrangementsPreserveSum",
+    "lean_file": null
+  },
+  {
+    "id": "P087L018.exercise_3_1",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 87,
+      "printed_page": "78",
+      "line_start": 18,
+      "line_end": 18
+    },
+    "original_identifier": "exercise 3 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergence of a complex sequence implies convergence of its norms; provide a counterexample to the converse.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NormLimitsAndFailureOfConverse",
+    "lean_file": null
+  },
+  {
+    "id": "P087L019.exercise_3_2",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 87,
+      "printed_page": "78",
+      "line_start": 19,
+      "line_end": 21
+    },
+    "original_identifier": "exercise 3 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Compute the limit of sqrt(n^2+n)-n, namely one half.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootDifferenceLimit",
+    "lean_file": null
+  },
+  {
+    "id": "P087L023.exercise_3_3",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 87,
+      "printed_page": "78",
+      "line_start": 23,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 3 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "s1=sqrt(2), s(n+1)=sqrt(2+sqrt(sn)); prove all terms below two and convergence. Do not replace the inner square root by sn.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NestedSquareRootSequence",
+    "lean_file": null
+  },
+  {
+    "id": "P087L028.exercise_3_4",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 87,
+      "printed_page": "78",
+      "line_start": 28,
+      "line_end": 31
+    },
+    "original_identifier": "exercise 3 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "s1=0, s(2m)=s(2m-1)/2, s(2m+1)=1/2+s(2m); compute upper/lower limits.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingAffineRecursionUpperLowerLimits",
+    "lean_file": null
+  },
+  {
+    "id": "P087L033.exercise_3_5",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 87,
+      "printed_page": "78",
+      "line_start": 33,
+      "line_end": 39
+    },
+    "original_identifier": "exercise 3 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "limsup(an+bn)<=limsup an+limsup bn when the right-hand sum is not infinity minus infinity.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UpperLimitOfSumInequality",
+    "lean_file": null
+  },
+  {
+    "id": "P087L040.exercise_3_6",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 87,
+      "printed_page": "78",
+      "line_start": 40,
+      "line_end": 48
+    },
+    "original_identifier": "exercise 3 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify sqrt(n+1)-sqrt(n), that difference divided by n, (nth-root(n)-1)^n, and 1/(1+z^n) for complex z. Undefined denominators must be distinguished from convergence.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FourSeriesConvergenceInvestigations",
+    "lean_file": null
+  },
+  {
+    "id": "P087L049.exercise_3_7",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 87,
+      "printed_page": "78",
+      "line_start": 49,
+      "line_end": 54
+    },
+    "original_identifier": "exercise 3 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For nonnegative an with convergent sum, sum sqrt(an)/n converges.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootWeightedSeriesConverges",
+    "lean_file": null
+  },
+  {
+    "id": "P088L003.exercise_3_8",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 88,
+      "printed_page": "79",
+      "line_start": 3,
+      "line_end": 7
+    },
+    "original_identifier": "exercise 3 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A convergent series multiplied termwise by a bounded monotone real sequence converges.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbelTestForMonotoneBoundedFactors",
+    "lean_file": null
+  },
+  {
+    "id": "P088L008.exercise_3_9",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 88,
+      "printed_page": "79",
+      "line_start": 8,
+      "line_end": 12
+    },
+    "original_identifier": "exercise 3 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Find radii for coefficients n^3, 2^n/n!, 2^n/n^2, n^3/3^n: respectively 1,infinity,1/2,3.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FourExplicitPowerSeriesRadii",
+    "lean_file": null
+  },
+  {
+    "id": "P088L014.exercise_3_10",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 88,
+      "printed_page": "79",
+      "line_start": 14,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 3 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Infinitely many nonzero integer coefficients force radius at most one.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IntegerCoefficientsBoundRadiusByOne",
+    "lean_file": null
+  },
+  {
+    "id": "P088L021.exercise_3_11",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 88,
+      "printed_page": "79",
+      "line_start": 21,
+      "line_end": 42
+    },
+    "original_identifier": "exercise 3 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DivergentPositiveSeriesTransformations",
+    "lean_file": null
+  },
+  {
+    "id": "P088L044.exercise_3_12",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 88,
+      "printed_page": "79",
+      "line_start": 44,
+      "line_end": 7,
+      "pdf_page_end": 89
+    },
+    "original_identifier": "exercise 3 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For positive summable an and tails rn: (a) sum m..n ak/rk>1-rn/rm for m<n, and divergence of sum an/rn; (b) an/sqrt(rn)<2(sqrt(rn)-sqrt(r(n+1))) and convergence of sum an/sqrt(rn).",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentPositiveSeriesTailTransformations",
+    "lean_file": null
+  },
+  {
+    "id": "P089L009.exercise_3_13",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 9,
+      "line_end": 11
+    },
+    "original_identifier": "exercise 3 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The Cauchy product of two absolutely convergent series converges absolutely.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyProductPreservesAbsoluteConvergence",
+    "lean_file": null
+  },
+  {
+    "id": "P089L012.exercise_3_14",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CesaroMeansAndTauberianConverses",
+    "lean_file": null
+  },
+  {
+    "id": "P090L013.exercise_3_15",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanSeriesExtensions",
+    "lean_file": null
+  },
+  {
+    "id": "P090L018.exercise_3_16",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 18,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For alpha>0 and x1>sqrt(alpha), Newton averaging decreases to sqrt(alpha); exact quadratic error identity and double-exponential estimate with beta=2sqrt(alpha); alpha=3,x1=2 gives epsilon1/beta<1/10, epsilon5<4*10^(-16), epsilon6<4*10^(-32).",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonSquareRootIteration",
+    "lean_file": null
+  },
+  {
+    "id": "P090L034.exercise_3_17",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 34,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 3 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For alpha>1,x1>sqrt(alpha), x(n+1)=(alpha+xn)/(1+xn): odd subsequence decreases, even increases, both tend to sqrt(alpha). Compare linear convergence with Newton quadratic convergence.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingRationalSquareRootIteration",
+    "lean_file": null
+  },
+  {
+    "id": "P090L048.exercise_3_18",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 48,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Generalize Newton update to ((p-1)/p)xn+(alpha/p)xn^(1-p), for positive integer p and positive initial value as inherited; describe monotonicity after the first step and convergence to the positive pth root, including p=1.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonPositiveIntegerRootIteration",
+    "lean_file": null
+  },
+  {
+    "id": "P090L056.exercise_3_19",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 56,
+      "line_end": 58
+    },
+    "original_identifier": "exercise 3 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The image of all sequences of ternary digits zero or two under sum an/3^n is exactly the previously defined Cantor set.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CantorSetAsZeroTwoTernarySeries",
+    "lean_file": null
+  },
+  {
+    "id": "P091L009.exercise_3_20",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 91,
+      "printed_page": "82",
+      "line_start": 9,
+      "line_end": 10
+    },
+    "original_identifier": "exercise 3 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A Cauchy sequence with a subsequence converging to p itself converges to p.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_20",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequenceWithConvergentSubsequenceConverges",
+    "lean_file": null
+  },
+  {
+    "id": "P091L011.exercise_3_21",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 91,
+      "printed_page": "82",
+      "line_start": 11,
+      "line_end": 18
+    },
+    "original_identifier": "exercise 3 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nested nonempty closed bounded subsets of a complete metric space with diameters tending to zero have singleton intersection.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_21",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NestedClosedShrinkingSetsInCompleteMetricSpace",
+    "lean_file": null
+  },
+  {
+    "id": "P091L020.exercise_3_22",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 91,
+      "printed_page": "82",
+      "line_start": 20,
+      "line_end": 23
+    },
+    "original_identifier": "exercise 3 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "In a nonempty complete metric space, a countable intersection of dense open sets is nonempty and dense; the hint uses nested shrinking neighborhoods and Exercise21.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_22",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompleteMetricBaireCategoryTheorem",
+    "lean_file": null
+  },
+  {
+    "id": "P091L025.exercise_3_23",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 91,
+      "printed_page": "82",
+      "line_start": 25,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 3 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For Cauchy pn,qn, the real sequence d(pn,qn) converges; include the three-term triangle and reverse distance-difference estimates.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_23",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DistancesBetweenCauchySequencesConverge",
+    "lean_file": null
+  },
+  {
+    "id": "P091L033.exercise_3_24",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 91,
+      "printed_page": "82",
+      "line_start": 33,
+      "line_end": 64
+    },
+    "original_identifier": "exercise 3 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MetricCompletionByCauchySequenceClasses",
+    "lean_file": null
+  },
+  {
+    "id": "P091L066.exercise_3_25",
+    "kind": "exercise",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 91,
+      "printed_page": "82",
+      "line_start": 66,
+      "line_end": 67
+    },
+    "original_identifier": "exercise 3 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Identify the metric completion of the rational numbers with the real line by a surjective isometry preserving rational embeddings.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_25",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalMetricCompletionIsReal",
+    "lean_file": null
+  },
+  {
+    "id": "P056L012.converges",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 56,
+      "printed_page": "47",
+      "line_start": 12,
+      "line_end": 23
+    },
+    "original_identifier": "definition 3 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Epsilon-index definition of convergence in the specified metric space; existence of a limit defines convergence and its negation divergence.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.converges",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SequenceHasALimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "def converges {X : Type*} [MetricSpace X] (u : ℕ → X) : Prop := ∃ p, definition_3_1 u p"
+  },
+  {
+    "id": "P056L012.diverges",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 56,
+      "printed_page": "47",
+      "line_start": 12,
+      "line_end": 23
+    },
+    "original_identifier": "definition 3 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Epsilon-index definition of convergence in the specified metric space; existence of a limit defines convergence and its negation divergence.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.converges"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.diverges",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SequenceDivergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "def diverges {X : Type*} [MetricSpace X] (u : ℕ → X) : Prop := ¬ converges u"
+  },
+  {
+    "id": "P057L041.theorem_3_2a",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 41,
+      "line_end": 57
+    },
+    "original_identifier": "theorem 3 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "All four parts: neighborhood eventual-membership criterion; uniqueness; boundedness of convergent sequences; approximation of a limit point of E by a sequence in E.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_2a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergenceByCofiniteNeighborhoodMembership",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_2a {X : Type*} [MetricSpace X] (u : ℕ → X) (p : X) : definition_3_1 u p ↔ ∀ V ∈ 𝓝 p, {n | u n ∉ V}.Finite"
+  },
+  {
+    "id": "P057L041.theorem_3_2b",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 41,
+      "line_end": 57
+    },
+    "original_identifier": "theorem 3 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "All four parts: neighborhood eventual-membership criterion; uniqueness; boundedness of convergent sequences; approximation of a limit point of E by a sequence in E.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_2b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SequenceLimitIsUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_2b {X : Type*} [MetricSpace X] {u : ℕ → X} {p q : X} (hp : definition_3_1 u p) (hq : definition_3_1 u q) : q = p"
+  },
+  {
+    "id": "P057L041.theorem_3_2c",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 41,
+      "line_end": 57
+    },
+    "original_identifier": "theorem 3 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "All four parts: neighborhood eventual-membership criterion; uniqueness; boundedness of convergent sequences; approximation of a limit point of E by a sequence in E.",
+    "status": "verified",
+    "dependencies": [
+      "P057L009.sequence_bounded",
+      "P056L012.converges",
+      "support.ch02.helper_bounded_iff",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_2c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentSequenceIsBounded",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_2c {X : Type*} [MetricSpace X] (u : ℕ → X) (h : converges u) : sequence_bounded u"
+  },
+  {
+    "id": "P057L041.theorem_3_2d",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 41,
+      "line_end": 57
+    },
+    "original_identifier": "theorem 3 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "All four parts: neighborhood eventual-membership criterion; uniqueness; boundedness of convergent sequences; approximation of a limit point of E by a sequence in E.",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P056L012.definition_3_1",
+      "support.ch02.helper_closure_iff",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_2d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LimitPointsAreLimitsOfSequencesInTheSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_2d {X : Type*} [MetricSpace X] (E : Set X) (p : X) (hp : definition_2_18b E p) : ∃ u : ℕ → X, (∀ n, u n ∈ E) ∧ definition_3_1 u p"
+  },
+  {
+    "id": "P059L031.theorem_3_4a",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 59,
+      "printed_page": "50",
+      "line_start": 31,
+      "line_end": 8,
+      "pdf_page_end": 60
+    },
+    "original_identifier": "theorem 3 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Coordinatewise convergence is equivalent to Euclidean convergence; limits preserve vector sums, scalar products and varying scalar multiples.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_4a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanConvergenceIsCoordinatewise",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_4a {k : ℕ} (u : ℕ → EuclideanSpace ℝ (Fin k)) (p : EuclideanSpace ℝ (Fin k)) : definition_3_1 u p ↔ ∀ i, definition_3_1 (fun n => u n i) (p i)"
+  },
+  {
+    "id": "P060L042.theorem_3_6a",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 60,
+      "printed_page": "51",
+      "line_start": 42,
+      "line_end": 46
+    },
+    "original_identifier": "theorem 3 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every sequence in a compact metric space has a convergent subsequence; every bounded Euclidean sequence has one.",
+    "status": "verified",
+    "dependencies": [
+      "P060L032.definition_3_5",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_6a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompactMetricSequencesHaveConvergentSubsequences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "formal_statement": "theorem theorem_3_6a {X : Type*} [MetricSpace X] [CompactSpace X] (u : ℕ → X) : ∃ p, definition_3_5 u p"
+  },
+  {
+    "id": "P057L013.example_3_1a",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 13,
+      "line_end": 36
+    },
+    "original_identifier": "examples 3 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive reciprocals: limit zero, bounded, infinite range. Squares: unbounded, divergent, infinite range. One plus alternating reciprocals: limit one, bounded, infinite range. Powers of i: divergent, bounded, finite range. Constant one: limit one, bounded, finite range.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P057L009.sequence_bounded",
+      "P057L041.theorem_3_2c",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_1a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalSequenceConvergesWithInfiniteBoundedRange",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SequenceExamples.lean",
+    "formal_statement": "theorem example_3_1a : definition_3_1 (fun n : ℕ => (1:ℂ)/(n+1)) 0 ∧ sequence_bounded (fun n : ℕ => (1:ℂ)/(n+1)) ∧ (Set.range (fun n : ℕ => (1:ℂ)/(n+1))).Infinite"
+  },
+  {
+    "id": "P057L013.example_3_1b",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 13,
+      "line_end": 36
+    },
+    "original_identifier": "examples 3 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive reciprocals: limit zero, bounded, infinite range. Squares: unbounded, divergent, infinite range. One plus alternating reciprocals: limit one, bounded, infinite range. Powers of i: divergent, bounded, finite range. Constant one: limit one, bounded, finite range.",
+    "status": "verified",
+    "dependencies": [
+      "P057L009.sequence_bounded",
+      "P056L012.diverges",
+      "P057L041.theorem_3_2c",
+      "support.ch02.helper_bounded_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_1b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareSequenceIsUnboundedDivergentAndInfinite",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SequenceExamples.lean",
+    "formal_statement": "theorem example_3_1b : ¬ sequence_bounded (fun n : ℕ => ((n+1:ℕ):ℂ)^2) ∧ diverges (fun n : ℕ => ((n+1:ℕ):ℂ)^2) ∧ (Set.range (fun n : ℕ => ((n+1:ℕ):ℂ)^2)).Infinite"
+  },
+  {
+    "id": "P057L013.example_3_1c",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 13,
+      "line_end": 36
+    },
+    "original_identifier": "examples 3 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive reciprocals: limit zero, bounded, infinite range. Squares: unbounded, divergent, infinite range. One plus alternating reciprocals: limit one, bounded, infinite range. Powers of i: divergent, bounded, finite range. Constant one: limit one, bounded, finite range.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P057L009.sequence_bounded",
+      "P057L041.theorem_3_2c",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_alternating_reciprocal_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_1c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingReciprocalsConvergeWithInfiniteBoundedRange",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SequenceExamples.lean",
+    "formal_statement": "theorem example_3_1c : definition_3_1 (fun n : ℕ => (1:ℂ)+(-1:ℂ)^(n+1)/(n+1)) 1 ∧ sequence_bounded (fun n : ℕ => (1:ℂ)+(-1:ℂ)^(n+1)/(n+1)) ∧ (Set.range (fun n : ℕ => (1:ℂ)+(-1:ℂ)^(n+1)/(n+1))).Infinite"
+  },
+  {
+    "id": "P057L013.example_3_1d",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 13,
+      "line_end": 36
+    },
+    "original_identifier": "examples 3 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive reciprocals: limit zero, bounded, infinite range. Squares: unbounded, divergent, infinite range. One plus alternating reciprocals: limit one, bounded, infinite range. Powers of i: divergent, bounded, finite range. Constant one: limit one, bounded, finite range.",
+    "status": "verified",
+    "dependencies": [
+      "P057L009.sequence_bounded",
+      "P060L038.all_subsequences_converge",
+      "P056L012.diverges",
+      "P057L041.theorem_3_2b",
+      "support.ch02.helper_bounded_iff",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_1d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ImaginaryUnitPowersAreBoundedDivergentWithFiniteRange",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SequenceExamples.lean",
+    "formal_statement": "theorem example_3_1d : diverges (fun n : ℕ => Complex.I^n) ∧ sequence_bounded (fun n : ℕ => Complex.I^n) ∧ (Set.range (fun n : ℕ => Complex.I^n)).Finite"
+  },
+  {
+    "id": "P057L013.example_3_1e",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 57,
+      "printed_page": "48",
+      "line_start": 13,
+      "line_end": 36
+    },
+    "original_identifier": "examples 3 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive reciprocals: limit zero, bounded, infinite range. Squares: unbounded, divergent, infinite range. One plus alternating reciprocals: limit one, bounded, infinite range. Powers of i: divergent, bounded, finite range. Constant one: limit one, bounded, finite range.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P057L009.sequence_bounded",
+      "P057L041.theorem_3_2c",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_1e",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConstantSequenceConvergesWithFiniteBoundedRange",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SequenceExamples.lean",
+    "formal_statement": "theorem example_3_1e : definition_3_1 (fun _ : ℕ => (1:ℂ)) 1 ∧ sequence_bounded (fun _ : ℕ => (1:ℂ)) ∧ (Set.range (fun _ : ℕ => (1:ℂ))).Finite"
+  },
+  {
+    "id": "P062L003.sequence_tail",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 62,
+      "printed_page": "53",
+      "line_start": 3,
+      "line_end": 13
+    },
+    "original_identifier": "cauchy tail diameter",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A sequence is Cauchy exactly when diameters of its tail ranges tend to zero.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.sequence_tail",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SequenceTailRange",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "def sequence_tail {X : Type*} (u : ℕ → X) (N : ℕ) : Set X := u '' Ici N"
+  },
+  {
+    "id": "P062L015.theorem_3_10a",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 62,
+      "printed_page": "53",
+      "line_start": 15,
+      "line_end": 26
+    },
+    "original_identifier": "theorem 3 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Closure preserves diameter; nested nonempty compact sets with diameters tending to zero have singleton intersection. Nonemptiness follows the domain convention of Definition 3.9.",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26",
+      "P061L045.definition_3_9",
+      "support.ch02.helper_closure_iff",
+      "support.ch03.helper_diameter_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_10a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ClosurePreservesDiameter",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem theorem_3_10a {X : Type*} [MetricSpace X] (E : Set X) : definition_3_9 (definition_2_26 E) = definition_3_9 E"
+  },
+  {
+    "id": "P062L047.theorem_3_11a",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 62,
+      "printed_page": "53",
+      "line_start": 47,
+      "line_end": 54
+    },
+    "original_identifier": "theorem 3 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergent sequences are Cauchy; Cauchy sequences in compact metric spaces converge; Euclidean Cauchy sequences converge.",
+    "status": "verified",
+    "dependencies": [
+      "P061L037.definition_3_8",
+      "P056L012.converges",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_cauchy_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_11a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentMetricSequencesAreCauchy",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem theorem_3_11a {X : Type*} [MetricSpace X] (u : ℕ → X) (h : converges u) : definition_3_8 u"
+  },
+  {
+    "id": "P062L047.theorem_3_11b",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 62,
+      "printed_page": "53",
+      "line_start": 47,
+      "line_end": 54
+    },
+    "original_identifier": "theorem 3 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergent sequences are Cauchy; Cauchy sequences in compact metric spaces converge; Euclidean Cauchy sequences converge.",
+    "status": "verified",
+    "dependencies": [
+      "P061L037.definition_3_8",
+      "P056L012.converges",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_cauchy_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_11b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompactMetricCauchySequencesConverge",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem theorem_3_11b {X : Type*} [MetricSpace X] [CompactSpace X] (u : ℕ → X) (h : definition_3_8 u) : converges u"
+  },
+  {
+    "id": "P063L046.complete_compact",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 63,
+      "printed_page": "54",
+      "line_start": 46,
+      "line_end": 55
+    },
+    "original_identifier": "definition 3 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Completeness means every Cauchy sequence converges. Compact and Euclidean spaces are complete; closed subspaces of complete spaces are complete; rationals are not complete.",
+    "status": "verified",
+    "dependencies": [
+      "P063L046.definition_3_12",
+      "support.ch03.helper_complete_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.complete_compact",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompactMetricSpacesAreComplete",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem complete_compact (X : Type*) [MetricSpace X] [CompactSpace X] : definition_3_12 X"
+  },
+  {
+    "id": "P063L046.complete_euclidean",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 63,
+      "printed_page": "54",
+      "line_start": 46,
+      "line_end": 55
+    },
+    "original_identifier": "definition 3 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Completeness means every Cauchy sequence converges. Compact and Euclidean spaces are complete; closed subspaces of complete spaces are complete; rationals are not complete.",
+    "status": "verified",
+    "dependencies": [
+      "P063L046.definition_3_12",
+      "support.ch03.helper_complete_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.complete_euclidean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanSpacesAreComplete",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem complete_euclidean (k : ℕ) : definition_3_12 (EuclideanSpace ℝ (Fin k))"
+  },
+  {
+    "id": "P063L046.complete_closed",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 63,
+      "printed_page": "54",
+      "line_start": 46,
+      "line_end": 55
+    },
+    "original_identifier": "definition 3 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Completeness means every Cauchy sequence converges. Compact and Euclidean spaces are complete; closed subspaces of complete spaces are complete; rationals are not complete.",
+    "status": "verified",
+    "dependencies": [
+      "P063L046.definition_3_12",
+      "support.ch03.helper_complete_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.complete_closed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ClosedSubspacesOfCompleteSpacesAreComplete",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem complete_closed {X : Type*} [MetricSpace X] (hX : definition_3_12 X) (E : Set X) (hE : IsClosed E) : definition_3_12 E"
+  },
+  {
+    "id": "P063L046.rationals_incomplete",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 63,
+      "printed_page": "54",
+      "line_start": 46,
+      "line_end": 55
+    },
+    "original_identifier": "definition 3 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Completeness means every Cauchy sequence converges. Compact and Euclidean spaces are complete; closed subspaces of complete spaces are complete; rationals are not complete.",
+    "status": "verified",
+    "dependencies": [
+      "P063L046.definition_3_12",
+      "support.ch03.helper_complete_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.rationals_incomplete",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalMetricSpaceIsNotComplete",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "formal_statement": "theorem rationals_incomplete : ¬ definition_3_12 ℚ"
+  },
+  {
+    "id": "P059L006.product_errors_tend_to_zero",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 59,
+      "printed_page": "50",
+      "line_start": 6,
+      "line_end": 20
+    },
+    "original_identifier": "product error identity",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "sn tn-st=(sn-s)(tn-t)+s(tn-t)+t(sn-s); the product of the two errors tends to zero.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.product_errors_tend_to_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ProductOfVanishingErrorsTendsToZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/LimitEstimates.lean",
+    "formal_statement": "theorem product_errors_tend_to_zero (s t : ℕ → ℂ) (a b : ℂ) (hs : definition_3_1 s a) (ht : definition_3_1 t b) : definition_3_1 (fun n => (s n-a)*(t n-b)) 0"
+  },
+  {
+    "id": "P064L037.definition_3_15_negative",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 64,
+      "printed_page": "55",
+      "line_start": 37,
+      "line_end": 45
+    },
+    "original_identifier": "definition 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive infinity means eventually at least every real bound; negative infinity means eventually at most every real bound. These do not change finite convergence.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_15_negative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DivergenceToNegativeInfinity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "def definition_3_15_negative (u : ℕ → ℝ) : Prop := ∀ M : ℝ, ∃ N : ℕ, ∀ n ≥ N, u n ≤ M"
+  },
+  {
+    "id": "P065L008.definition_3_16_upper",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 65,
+      "printed_page": "56",
+      "line_start": 8,
+      "line_end": 21
+    },
+    "original_identifier": "definition 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Form the set of all extended-real subsequential limits; upper/lower limits are its supremum/infimum.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_16_upper",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UpperLimitAsSupremumOfSubsequentialLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "def definition_3_16_upper (u : ℕ → ℝ) : EReal := sSup (definition_3_16 u)"
+  },
+  {
+    "id": "P065L008.definition_3_16_lower",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 65,
+      "printed_page": "56",
+      "line_start": 8,
+      "line_end": 21
+    },
+    "original_identifier": "definition 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Form the set of all extended-real subsequential limits; upper/lower limits are its supremum/infimum.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_16_lower",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LowerLimitAsInfimumOfSubsequentialLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "def definition_3_16_lower (u : ℕ → ℝ) : EReal := sInf (definition_3_16 u)"
+  },
+  {
+    "id": "P065L023.theorem_3_17_upper_unique",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 65,
+      "printed_page": "56",
+      "line_start": 23,
+      "line_end": 31
+    },
+    "original_identifier": "theorem 3 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The upper limit is a subsequential limit and every larger extended-real value eventually strictly bounds the sequence; these properties uniquely characterize it. State and prove the dual lower-limit assertions.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16",
+      "P065L008.definition_3_16_upper",
+      "support.ch03.helper_extended_subsequential_iff",
+      "support.ch03.helper_upper_eq_limsup"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_17_upper_unique",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UpperLimitCharacterizationIsUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "theorem theorem_3_17_upper_unique (u : ℕ → ℝ) (p : EReal) (hp : p ∈ definition_3_16 u) (hb : ∀ x > p, ∃ N : ℕ, ∀ n ≥ N, (u n : EReal) < x) : p = definition_3_16_upper u"
+  },
+  {
+    "id": "P065L023.theorem_3_17_lower_unique",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 65,
+      "printed_page": "56",
+      "line_start": 23,
+      "line_end": 31
+    },
+    "original_identifier": "theorem 3 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The upper limit is a subsequential limit and every larger extended-real value eventually strictly bounds the sequence; these properties uniquely characterize it. State and prove the dual lower-limit assertions.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16",
+      "P065L008.definition_3_16_lower",
+      "support.ch03.helper_extended_subsequential_iff",
+      "support.ch03.helper_lower_eq_liminf"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_17_lower_unique",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LowerLimitCharacterizationIsUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "theorem theorem_3_17_lower_unique (u : ℕ → ℝ) (p : EReal) (hp : p ∈ definition_3_16 u) (hb : ∀ x < p, ∃ N : ℕ, ∀ n ≥ N, x < (u n : EReal)) : p = definition_3_16_lower u"
+  },
+  {
+    "id": "P066L003.examples_3_18c",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 66,
+      "printed_page": "57",
+      "line_start": 3,
+      "line_end": 23
+    },
+    "original_identifier": "examples 3 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A sequence containing all rationals has every real as subsequential limit and upper/lower limits plus/minus infinity. For (-1)^n/(1+1/n), they are 1 and -1. A real sequence converges to s iff both upper/lower limits equal finite s.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_upper_eq_limsup",
+      "support.ch03.helper_lower_eq_liminf"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_18c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FiniteConvergenceEquivalentToEqualUpperAndLowerLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "theorem examples_3_18c (u : ℕ → ℝ) (s : ℝ) : definition_3_1 u s ↔ definition_3_16_upper u = (s:EReal) ∧ definition_3_16_lower u = (s:EReal)"
+  },
+  {
+    "id": "P066L003.examples_3_18a",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 66,
+      "printed_page": "57",
+      "line_start": 3,
+      "line_end": 23
+    },
+    "original_identifier": "examples 3 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A sequence containing all rationals has every real as subsequential limit and upper/lower limits plus/minus infinity. For (-1)^n/(1+1/n), they are 1 and -1. A real sequence converges to s iff both upper/lower limits equal finite s.",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P061L005.subsequence_selection",
+      "P065L008.definition_3_16",
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_18a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalEnumerationsHaveAllRealSubsequentialLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "theorem examples_3_18a (u : ℕ → ℝ) (h : ∀ q : ℚ, ∃ n, u n = q) : (∀ p : ℝ, (p:EReal) ∈ definition_3_16 u) ∧ definition_3_16_upper u = ⊤ ∧ definition_3_16_lower u = ⊥"
+  },
+  {
+    "id": "P066L003.examples_3_18_sequence",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 66,
+      "printed_page": "57",
+      "line_start": 3,
+      "line_end": 23
+    },
+    "original_identifier": "examples 3 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A sequence containing all rationals has every real as subsequential limit and upper/lower limits plus/minus infinity. For (-1)^n/(1+1/n), they are 1 and -1. A real sequence converges to s iff both upper/lower limits equal finite s.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_18_sequence",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingSequenceForUpperLowerLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "def examples_3_18_sequence (n : ℕ) : ℝ := (-1:ℝ)^(n+1)/(1+1/((n:ℝ)+1))"
+  },
+  {
+    "id": "P066L003.examples_3_18b",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 66,
+      "printed_page": "57",
+      "line_start": 3,
+      "line_end": 23
+    },
+    "original_identifier": "examples 3 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A sequence containing all rationals has every real as subsequential limit and upper/lower limits plus/minus infinity. For (-1)^n/(1+1/n), they are 1 and -1. A real sequence converges to s iff both upper/lower limits equal finite s.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16",
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower",
+      "P066L003.examples_3_18_sequence",
+      "support.ch03.helper_upper_eq_limsup",
+      "support.ch03.helper_lower_eq_liminf"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_18b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingExampleHasUpperOneAndLowerNegativeOne",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "formal_statement": "theorem examples_3_18b : definition_3_16_upper examples_3_18_sequence = 1 ∧ definition_3_16_lower examples_3_18_sequence = -1"
+  },
+  {
+    "id": "P073L003.factorial_majorant_strict_original",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 73,
+      "printed_page": "64",
+      "line_start": 3,
+      "line_end": 8
+    },
+    "original_identifier": "factorial series bound",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The strict comparison between the factorial and geometric partial sums is equality for n=1 and n=2. The convergence conclusion and bound below three remain valid.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.factorial_majorant_strict_original",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrintedStrictFactorialGeometricMajorant",
+    "lean_file": null,
+    "statement_validity": "false-as-stated",
+    "issue_id": "FACTORIAL-MAJORANT-SMALL-INDICES"
+  },
+  {
+    "id": "P076L003.ratio_majorant_strict_original",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 76,
+      "printed_page": "67",
+      "line_start": 3,
+      "line_end": 4
+    },
+    "original_identifier": "theorem 3 34",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The proof asserts norm(an)<norm(aN)*beta^(-N)*beta^n for n>=N. At n=N and positive beta it is equality, not strict inequality. A non-strict version or n>N restriction preserves the proof.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ratio_majorant_strict_original",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrintedStrictRatioMajorantAtInitialIndex",
+    "lean_file": null,
+    "statement_validity": "false-as-stated",
+    "issue_id": "RATIO-MAJORANT-INITIAL-EQUALITY"
   }
 ]

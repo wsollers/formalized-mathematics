@@ -58,3 +58,8 @@ The Chapter 2 checkpoint covers the source through PDF 55 / printed page 46.
 Four disputed Chapter 2 originals remain inventoried with separate proofs of
 counterexamples and valid/corrected conclusions. This is not strict acceptance
 of every printed assertion, nor full-book acceptance.
+
+Chapter 3 uses the same cascading scripts at `Chapter03/build.ps1` and
+`Chapter03/build.sh`. Its aggregate is imported by the book entry point.
+The current checkpoint compiles Convergence, SequenceExamples, CauchySequences,
+LimitEstimates, and UpperLowerLimits. Later source entries remain pending.

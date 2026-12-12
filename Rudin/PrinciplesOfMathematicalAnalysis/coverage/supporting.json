@@ -1506,5 +1506,166 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesBaire.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.WholeRealLineCannotBeDisjointUnionOfBoundedOpenSegments",
     "purpose": "Whole Real Line Cannot Be Disjoint Union Of Bounded Open Segments. Reviewed formal statement: theorem helper_bounded_segments_counterexample : ¬ ∃ B : Set (Set ℝ), B.PairwiseDisjoint id ∧ (∀ I ∈ B, ∃ a b : ℝ, I = Ioo a b) ∧ (Set.univ : Set ℝ) = ⋃₀ B"
+  },
+  {
+    "id": "support.ch03.helper_limit_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P056L012.definition_3_1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_limit_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SourceSequenceLimitAgreesWithTendsto",
+    "purpose": "Source Sequence Limit Agrees With Tendsto. Formal statement: theorem helper_limit_iff {X : Type*} [MetricSpace X] (u : ℕ → X) (p : X) : definition_3_1 u p ↔ Tendsto u atTop (𝓝 p) := Metric.tendsto_atTop.symm"
+  },
+  {
+    "id": "support.ch03.helper_subsequential_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P060L032.definition_3_5",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_subsequential_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Convergence.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SubsequentialLimitsAreClusterPoints",
+    "purpose": "Subsequential Limits Are Cluster Points. Formal statement: theorem helper_subsequential_iff {X : Type*} [MetricSpace X] (u : ℕ → X) (p : X) : definition_3_5 u p ↔ MapClusterPt p atTop u"
+  },
+  {
+    "id": "support.ch03.helper_alternating_reciprocal_norm",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_alternating_reciprocal_norm",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SequenceExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingReciprocalNormFormula",
+    "purpose": "Alternating Reciprocal Norm Formula. Formal statement: theorem helper_alternating_reciprocal_norm (n : ℕ) : ‖(-1:ℂ)^(n+1)/((n:ℂ)+1)‖ = 1/((n:ℝ)+1)"
+  },
+  {
+    "id": "support.ch03.helper_strict_maximum_counterexample",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P056L012.definition_3_1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_strict_maximum_counterexample",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SequenceExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InitialMaximumCanAttainThePrintedBound",
+    "purpose": "Initial Maximum Can Attain The Printed Bound. Formal statement: theorem helper_strict_maximum_counterexample : definition_3_1 (fun n : ℕ => if n=0 then (1:ℝ) else 0) 0 ∧ ¬ dist (if (0:ℕ)=0 then (1:ℝ) else 0) 0 < max 1 (dist (1:ℝ) 0)"
+  },
+  {
+    "id": "support.ch03.helper_cauchy_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P061L037.definition_3_8"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_cauchy_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SourceCauchyAgreesWithMathlib",
+    "purpose": "Source Cauchy Agrees With Mathlib. Formal statement: theorem helper_cauchy_iff {X : Type*} [MetricSpace X] (u : ℕ → X) : definition_3_8 u ↔ CauchySeq u := Metric.cauchySeq_iff.symm"
+  },
+  {
+    "id": "support.ch03.helper_diameter_eq",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P061L045.definition_3_9"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_diameter_eq",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SourceDiameterAgreesWithExtendedDiameter",
+    "purpose": "Source Diameter Agrees With Extended Diameter. Formal statement: theorem helper_diameter_eq {X : Type*} [MetricSpace X] (E : Set X) : definition_3_9 E = Metric.ediam E"
+  },
+  {
+    "id": "support.ch03.helper_complete_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P063L046.definition_3_12",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_cauchy_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_complete_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/CauchySequences.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SourceCompletenessAgreesWithMathlib",
+    "purpose": "Source Completeness Agrees With Mathlib. Formal statement: theorem helper_complete_iff (X : Type*) [MetricSpace X] : definition_3_12 X ↔ CompleteSpace X"
+  },
+  {
+    "id": "support.ch03.helper_finite_range_constant_subsequence",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P035L039.theorem_2_8_index_construction"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_finite_range_constant_subsequence",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/LimitEstimates.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FiniteRangeSequenceHasConstantSubsequence",
+    "purpose": "Finite Range Sequence Has Constant Subsequence. Formal statement: theorem helper_finite_range_constant_subsequence {X : Type*} (u : ℕ → X) (hf : (Set.range u).Finite) : ∃ p, ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, u (φ n) = p"
+  },
+  {
+    "id": "support.ch03.helper_positive_infinity_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P064L037.definition_3_15"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_positive_infinity_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveInfiniteLimitAgreesWithExtendedTopology",
+    "purpose": "Positive Infinite Limit Agrees With Extended Topology. Formal statement: theorem helper_positive_infinity_iff (u : ℕ → ℝ) : definition_3_15 u ↔ Tendsto (fun n => (u n : EReal)) atTop (𝓝 ⊤)"
+  },
+  {
+    "id": "support.ch03.helper_negative_infinity_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P064L037.definition_3_15_negative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_negative_infinity_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NegativeInfiniteLimitAgreesWithExtendedTopology",
+    "purpose": "Negative Infinite Limit Agrees With Extended Topology. Formal statement: theorem helper_negative_infinity_iff (u : ℕ → ℝ) : definition_3_15_negative u ↔ Tendsto (fun n => (u n : EReal)) atTop (𝓝 ⊥)"
+  },
+  {
+    "id": "support.ch03.helper_extended_subsequential_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P065L008.definition_3_16"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_extended_subsequential_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ExtendedSubsequentialLimitsAreClusterPoints",
+    "purpose": "Extended Subsequential Limits Are Cluster Points. Formal statement: theorem helper_extended_subsequential_iff (u : ℕ → ℝ) (p : EReal) : p ∈ definition_3_16 u ↔ MapClusterPt p atTop (fun n => (u n : EReal))"
+  },
+  {
+    "id": "support.ch03.helper_upper_eq_limsup",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P065L008.definition_3_16",
+      "P065L008.definition_3_16_upper",
+      "support.ch03.helper_extended_subsequential_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_upper_eq_limsup",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SourceUpperLimitAgreesWithFilterLimsup",
+    "purpose": "Source Upper Limit Agrees With Filter Limsup. Formal statement: theorem helper_upper_eq_limsup (u : ℕ → ℝ) : definition_3_16_upper u = limsup (fun n => (u n : EReal)) atTop"
+  },
+  {
+    "id": "support.ch03.helper_lower_eq_liminf",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P065L008.definition_3_16",
+      "P065L008.definition_3_16_lower",
+      "support.ch03.helper_extended_subsequential_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_lower_eq_liminf",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SourceLowerLimitAgreesWithFilterLiminf",
+    "purpose": "Source Lower Limit Agrees With Filter Liminf. Formal statement: theorem helper_lower_eq_liminf (u : ℕ → ℝ) : definition_3_16_lower u = liminf (fun n => (u n : EReal)) atTop"
   }
 ]
