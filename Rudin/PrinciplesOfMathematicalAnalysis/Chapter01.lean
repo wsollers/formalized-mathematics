@@ -12,3 +12,5 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCuts
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.CutAddition
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.CutOrder
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.CutMultiplication
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.Exercises01
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.Exercises02

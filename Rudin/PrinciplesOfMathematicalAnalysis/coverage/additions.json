@@ -5717,5 +5717,1382 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_distrib",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindDistributiveLaw",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P029L013.appendix_signed_mul",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 13,
+      "line_end": 17
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Signed multiplication is zero if either factor is zero; otherwise use the positive product of absolute values with the source sign rule.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_positive_mul"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_mul",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplication",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L020.appendix_signed_mul_assoc",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 20,
+      "line_end": 23
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Signed cut multiplication is associative.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P029L003.appendix_positive_mul_assoc",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_mul_zero",
+      "support.helper_signed_zero_mul",
+      "support.helper_signed_neg_mul",
+      "support.helper_signed_mul_neg",
+      "support.helper_signed_mul_positive",
+      "support.helper_cut_sign_cases"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_mul_assoc",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplicationAssociative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L020.appendix_signed_one_mul",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 20,
+      "line_end": 23
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The unit cut is a left multiplicative identity for every cut.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P028L056.appendix_cut_one",
+      "P028L056.appendix_positive_one",
+      "P029L003.appendix_positive_unit_axiom",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_mul_zero",
+      "support.helper_signed_mul_neg",
+      "support.helper_signed_mul_positive",
+      "support.helper_cut_sign_cases"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_one_mul",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplicationUnit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L020.appendix_signed_inverse_exists",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 20,
+      "line_end": 23
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every nonzero cut has a multiplicative inverse.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P028L056.appendix_cut_one",
+      "P029L003.appendix_positive_inverse_exists",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_neg_mul",
+      "support.helper_signed_mul_neg",
+      "support.helper_signed_mul_positive",
+      "support.helper_cut_sign_cases"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_inverse_exists",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplicativeInverseExists",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L024.appendix_signed_distrib",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 24,
+      "line_end": 32
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cut multiplication distributes over addition for all signs.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P028L049.appendix_positive_cut",
+      "P029L003.appendix_positive_distrib",
+      "support.helper_positive_add",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_mul_zero",
+      "support.helper_signed_zero_mul",
+      "support.helper_signed_neg_mul",
+      "support.helper_signed_mul_neg",
+      "support.helper_signed_mul_positive",
+      "support.helper_cut_sign_cases",
+      "support.helper_additive_of_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_distrib",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindDistributiveLaw",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L020.appendix_cut_field",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 20,
+      "line_end": 35
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The source cut operations satisfy all field axioms, bundled as a Field structure.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P027L052.appendix_cut_add_assoc",
+      "P028L056.appendix_cut_one",
+      "P029L003.appendix_cut_one_positive",
+      "support.helper_cut_zero_add",
+      "support.helper_cut_neg_add",
+      "P029L013.appendix_signed_mul",
+      "P029L020.appendix_signed_mul_assoc",
+      "P029L020.appendix_signed_one_mul",
+      "P029L020.appendix_signed_inverse_exists",
+      "P029L024.appendix_signed_distrib",
+      "support.helper_signed_mul_comm",
+      "support.helper_signed_inverse"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_field",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutsFormAField",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L034.appendix_cut_ordered_field",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 34,
+      "line_end": 35
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The constructed cut field is ordered by inclusion.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_positive_mul",
+      "P029L003.appendix_cut_one_positive",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_mul_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_ordered_field",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutsFormAnOrderedField",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L034.appendix_step_7",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 34,
+      "line_end": 35
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The cut field is ordered and has the least-upper-bound property.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P027L010.appendix_step_3",
+      "P029L034.appendix_cut_ordered_field"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_step_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindOrderedFieldWithLeastUpperBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L015.appendix_signed_negative_negative",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 15,
+      "line_end": 15
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The product of two negative cuts is the positive product of their negatives.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P028L053.appendix_positive_mul",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_neg_mul",
+      "support.helper_signed_mul_neg",
+      "support.helper_signed_mul_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_negative_negative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegativeTimesNegative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L016.appendix_signed_negative_positive",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 16,
+      "line_end": 16
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A negative cut times a positive cut is the negative of the corresponding positive product.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P028L053.appendix_positive_mul",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_neg_mul",
+      "support.helper_signed_mul_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_negative_positive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegativeTimesPositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L017.appendix_signed_positive_negative",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 17,
+      "line_end": 17
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A positive cut times a negative cut is the negative of the corresponding positive product.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P028L053.appendix_positive_mul",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_mul_neg",
+      "support.helper_signed_mul_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_positive_negative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindPositiveTimesNegative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L027.appendix_distrib_sign_example",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 27,
+      "line_end": 31
+    },
+    "original_identifier": "Appendix Step 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Verify all four displayed identities in the source mixed-sign distributivity example.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_distrib_sign_example",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindDistributivityMixedSignExample",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "P029L037.appendix_rational_cut",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 37,
+      "line_end": 40
+    },
+    "original_identifier": "Appendix Steps 8–9 and uniqueness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The rational r is represented by the cut of all rationals strictly below r.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "support.helper_rational_lower_ray_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_cut",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalDedekindEmbedding",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "P029L042.appendix_rational_cut_add",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 42,
+      "line_end": 42
+    },
+    "original_identifier": "Appendix Steps 8–9 and uniqueness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Rational cuts preserve addition; the proof uses the source positive slack construction.",
+    "status": "verified",
+    "dependencies": [
+      "P029L037.appendix_rational_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_cut_add",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutsPreserveAddition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "P029L043.appendix_rational_cut_mul",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 43,
+      "line_end": 43
+    },
+    "original_identifier": "Appendix Steps 8–9 and uniqueness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Rational cuts preserve multiplication.",
+    "status": "verified",
+    "dependencies": [
+      "P029L037.appendix_rational_cut",
+      "support.helper_rational_cut_cast"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_cut_mul",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutsPreserveMultiplication",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "P029L044.appendix_rational_cut_lt",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 44,
+      "line_end": 44
+    },
+    "original_identifier": "Appendix Steps 8–9 and uniqueness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Rational cuts preserve and reflect strict order.",
+    "status": "verified",
+    "dependencies": [
+      "P029L037.appendix_rational_cut",
+      "support.helper_rational_cut_cast"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_cut_lt",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutsPreserveStrictOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "P030L016.appendix_rational_embedding",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 30,
+      "printed_page": "21",
+      "line_start": 16,
+      "line_end": 21
+    },
+    "original_identifier": "Appendix Steps 8–9 and uniqueness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Package the rational-cut map as an ordered field embedding.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_embedding",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutOrderedFieldEmbedding",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "P030L016.appendix_rational_embedding_apply",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 30,
+      "printed_page": "21",
+      "line_start": 16,
+      "line_end": 21
+    },
+    "original_identifier": "Appendix Steps 8–9 and uniqueness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The bundled embedding sends r to the lower rational ray r-star.",
+    "status": "verified",
+    "dependencies": [
+      "P029L037.appendix_rational_cut",
+      "P030L016.appendix_rational_embedding",
+      "support.helper_rational_cut_cast"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_embedding_apply",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutEmbeddingFormula",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "P030L016.appendix_rational_subfield",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 30,
+      "printed_page": "21",
+      "line_start": 16,
+      "line_end": 21
+    },
+    "original_identifier": "Appendix Steps 8–9 and uniqueness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The range of the rational embedding is a subfield of the cut field.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P030L016.appendix_rational_embedding"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_subfield",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutsSubfield",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "P030L016.appendix_step_9",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 30,
+      "printed_page": "21",
+      "line_start": 16,
+      "line_end": 21
+    },
+    "original_identifier": "Appendix Steps 8–9 and uniqueness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The rational field is isomorphic to the subfield of rational cuts.",
+    "status": "verified",
+    "dependencies": [
+      "P030L016.appendix_rational_embedding",
+      "P030L016.appendix_rational_subfield"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_step_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsIsomorphicToRationalCuts",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "P030L023.appendix_complete_ordered_field_exists",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 30,
+      "printed_page": "21",
+      "line_start": 23,
+      "line_end": 30
+    },
+    "original_identifier": "Appendix Steps 8–9 and uniqueness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The cut construction supplies an ordered field with least upper bounds and an ordered embedding of the rationals.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P027L010.appendix_step_3",
+      "P029L020.appendix_cut_field",
+      "P029L034.appendix_cut_ordered_field",
+      "support.helper_cut_linear_order"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_complete_ordered_field_exists",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.CompleteOrderedFieldConstructedFromCuts",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "P030L032.appendix_complete_field_uniqueness",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 30,
+      "printed_page": "21",
+      "line_start": 32,
+      "line_end": 34
+    },
+    "original_identifier": "Appendix Steps 8–9 and uniqueness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Any two complete ordered fields are isomorphic as ordered fields; completeness is expressed with chosen conditional suprema and infima.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_complete_field_uniqueness",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.CompleteOrderedFieldsAreIsomorphic",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "P030L053.exercise_1_1",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 30,
+      "printed_page": "21",
+      "line_start": 53,
+      "line_end": 53
+    },
+    "original_identifier": "Exercise 1.1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nonzero rational translation and scaling preserve irrationality.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalTranslationsAndScalingsOfIrrationals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L003.exercise_1_2",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 3,
+      "line_end": 3
+    },
+    "original_identifier": "Exercise 1.2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "There is no rational whose square is twelve.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NoRationalSquareIsTwelve",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L005.exercise_1_3",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 5,
+      "line_end": 5
+    },
+    "original_identifier": "Exercise 1.3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "All four multiplicative cancellation and reciprocal identities of Proposition 1.15.",
+    "status": "verified",
+    "dependencies": [
+      "P016L014.proposition_1_15a",
+      "P016L015.proposition_1_15b",
+      "P016L017.proposition_1_15c",
+      "P016L018.proposition_1_15d"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.MultiplicativeCancellationExercises",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L007.exercise_1_4",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 7,
+      "line_end": 8
+    },
+    "original_identifier": "Exercise 1.4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A lower bound of a nonempty ordered set is at most every upper bound.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.LowerBoundBelowUpperBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L010.exercise_1_5",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 10,
+      "line_end": 13
+    },
+    "original_identifier": "Exercise 1.5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The infimum of a nonempty bounded-below real set is the negative supremum of its negation.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.InfimumAsNegativeSupremum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L016.exercise_1_6a",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 16,
+      "line_end": 20
+    },
+    "original_identifier": "Exercise 1.6a",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive rational powers are independent of the integer fraction representing the exponent.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalPowerIndependentOfFraction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L016.exercise_1_6_rational_power",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 16,
+      "line_end": 20
+    },
+    "original_identifier": "Exercise 1.6.rational.power",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define rational powers using the real-power operation, with fraction independence proved separately.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6_rational_power",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalExponentPower",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L022.exercise_1_6b",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 22,
+      "line_end": 22
+    },
+    "original_identifier": "Exercise 1.6b",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Rational powers convert addition of exponents into multiplication.",
+    "status": "verified",
+    "dependencies": [
+      "P031L016.exercise_1_6_rational_power"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalExponentsAddMultiplicatively",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L024.exercise_1_6_lower_powers",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 24,
+      "line_end": 31
+    },
+    "original_identifier": "Exercise 1.6.lower.powers",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "B(x) consists of b to rational powers t with t at most x; the image confirms the non-strict inequality.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6_lower_powers",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalPowersBelowExponent",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L024.exercise_1_6c",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 24,
+      "line_end": 31
+    },
+    "original_identifier": "Exercise 1.6c",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For rational r the supremum of B(r) equals the rational power.",
+    "status": "verified",
+    "dependencies": [
+      "P031L016.exercise_1_6_rational_power",
+      "P031L024.exercise_1_6_lower_powers",
+      "support.helper_lower_powers_lub"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalPowerAsSupremum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L024.exercise_1_6_real_power",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 24,
+      "line_end": 31
+    },
+    "original_identifier": "Exercise 1.6.real.power",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define the real power by the supremum of B(x).",
+    "status": "verified",
+    "dependencies": [
+      "P031L024.exercise_1_6_lower_powers"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6_real_power",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealPowerByRationalSupremum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L032.exercise_1_6d",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 32,
+      "line_end": 32
+    },
+    "original_identifier": "Exercise 1.6d",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The supremum-defined powers convert real exponent addition into multiplication.",
+    "status": "verified",
+    "dependencies": [
+      "P031L024.exercise_1_6_real_power",
+      "support.helper_real_power_eq_rpow"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealExponentsAddMultiplicatively",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L036.exercise_1_7a",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 36,
+      "line_end": 36
+    },
+    "original_identifier": "Exercise 1.7a",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bernoulli bound b^n-1 at least n(b-1), including the harmless n=0 extension.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.BernoulliBoundForLogarithmConstruction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L038.exercise_1_7b",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 38,
+      "line_end": 38
+    },
+    "original_identifier": "Exercise 1.7b",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The nth-root deviation is at most (b-1)/n for positive n.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RootDeviationBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L040.exercise_1_7c",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 40,
+      "line_end": 40
+    },
+    "original_identifier": "Exercise 1.7c",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The nth root is less than t>1 when n exceeds (b-1)/(t-1).",
+    "status": "verified",
+    "dependencies": [
+      "P031L038.exercise_1_7b"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RootsApproachOneBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L042.exercise_1_7d",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 42,
+      "line_end": 43
+    },
+    "original_identifier": "Exercise 1.7d",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A power strictly below y remains below y after adding 1/n to its exponent for all sufficiently large positive n.",
+    "status": "verified",
+    "dependencies": [
+      "support.helper_eventually_small_reciprocal"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExponentsCanIncreaseBelowTarget",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L045.exercise_1_7e",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 45,
+      "line_end": 45
+    },
+    "original_identifier": "Exercise 1.7e",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A power strictly above y remains above y after subtracting 1/n for all sufficiently large positive n.",
+    "status": "verified",
+    "dependencies": [
+      "support.helper_eventually_small_reciprocal"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7e",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExponentsCanDecreaseAboveTarget",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L047.exercise_1_7_lower_exponents",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 47,
+      "line_end": 48
+    },
+    "original_identifier": "Exercise 1.7.lower.exponents",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The exponent set A consists of w with b^w<y.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7_lower_exponents",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExponentsWithPowerBelowTarget",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L047.exercise_1_7f",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 47,
+      "line_end": 48
+    },
+    "original_identifier": "Exercise 1.7f",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The supremum of A exists and its b-power is y.",
+    "status": "verified",
+    "dependencies": [
+      "P031L047.exercise_1_7_lower_exponents"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7f",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SupremumConstructsLogarithm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L050.exercise_1_7g",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 50,
+      "line_end": 50
+    },
+    "original_identifier": "Exercise 1.7g",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For b>1 and y>0 there is exactly one real x with b^x=y.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7g",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.LogarithmExistsUniquely",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "P031L052.exercise_1_8",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 52,
+      "line_end": 53
+    },
+    "original_identifier": "Exercise 1.8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "No linear order on the complex field satisfies the ordered-field laws, since i squared is minus one.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexFieldCannotBeOrdered",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P031L055.exercise_1_9_lex",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 55,
+      "line_end": 58
+    },
+    "original_identifier": "Exercise 1.9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Define the lexicographic strict relation on the real and imaginary coordinates.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_9_lex",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexLexicographicLess",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P031L055.exercise_1_9_order",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 55,
+      "line_end": 58
+    },
+    "original_identifier": "Exercise 1.9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The lexicographic relation is irreflexive, transitive, and trichotomous.",
+    "dependencies": [
+      "P031L055.exercise_1_9_lex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_9_order",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexLexicographicStrictTotalOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P031L055.exercise_1_9_le",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 55,
+      "line_end": 58
+    },
+    "original_identifier": "Exercise 1.9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The non-strict lexicographic relation is strict comparison or equality.",
+    "dependencies": [
+      "P031L055.exercise_1_9_lex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_9_le",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexLexicographicAtMost",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P031L055.exercise_1_9_no_supremum",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 55,
+      "line_end": 58
+    },
+    "original_identifier": "Exercise 1.9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The nonempty imaginary axis is bounded above in lexicographic order but has no least upper bound.",
+    "dependencies": [
+      "P031L055.exercise_1_9_le",
+      "support.helper_lex_vertical_upper_bound"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_9_no_supremum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexLexicographicOrderLacksSuprema",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P031L060.exercise_1_10_root",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 31,
+      "printed_page": "22",
+      "line_start": 60,
+      "line_end": 63
+    },
+    "original_identifier": "Exercise 1.10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The proposed root has real and imaginary coordinates sqrt((norm(w)+re(w))/2) and sqrt((norm(w)-re(w))/2).",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_10_root",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExplicitComplexSquareRootCandidate",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P032L020.exercise_1_10_signs",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 32,
+      "printed_page": "23",
+      "line_start": 20,
+      "line_end": 21
+    },
+    "original_identifier": "Exercise 1.10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The proposed root squares to w if im(w) is nonnegative; its conjugate squares to w if im(w) is nonpositive.",
+    "dependencies": [
+      "P031L060.exercise_1_10_root",
+      "support.helper_square_root_coordinates"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_10_signs",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexSquareRootSignFormulas",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P032L020.exercise_1_10_two_roots",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 32,
+      "printed_page": "23",
+      "line_start": 20,
+      "line_end": 21
+    },
+    "original_identifier": "Exercise 1.10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Each nonzero complex number has exactly two distinct square roots, z and minus z.",
+    "dependencies": [
+      "P032L020.exercise_1_10_signs"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_10_two_roots",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonzeroComplexNumbersHaveExactlyTwoSquareRoots",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P032L023.exercise_1_11",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 32,
+      "printed_page": "23",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "original_identifier": "Exercise 1.11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Every complex number is a nonnegative real magnitude times a unit-modulus complex number.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexMagnitudeTimesUnit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P032L023.exercise_1_11_unique_radius",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 32,
+      "printed_page": "23",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "original_identifier": "Exercise 1.11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The nonnegative real factor is uniquely determined as the modulus.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_11_unique_radius",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.UnitFactorizationRadiusUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P032L023.exercise_1_11_unique_unit",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 32,
+      "printed_page": "23",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "original_identifier": "Exercise 1.11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The unit-modulus factor is unique for a nonzero complex number.",
+    "dependencies": [
+      "P032L023.exercise_1_11_unique_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_11_unique_unit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonzeroComplexUnitFactorUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P032L023.exercise_1_11_zero_nonunique",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 32,
+      "printed_page": "23",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "original_identifier": "Exercise 1.11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "At zero the unit factor is not unique: one and minus one both work.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_11_zero_nonunique",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ZeroComplexUnitFactorNotUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P032L025.exercise_1_12",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 32,
+      "printed_page": "23",
+      "line_start": 25,
+      "line_end": 27
+    },
+    "original_identifier": "Exercise 1.12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The modulus of a finite complex sum is at most the sum of the moduli.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FiniteComplexTriangleInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P032L028.exercise_1_13",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 32,
+      "printed_page": "23",
+      "line_start": 28,
+      "line_end": 29
+    },
+    "original_identifier": "Exercise 1.13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The absolute difference of two complex moduli is at most the modulus of their difference.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexReverseTriangleInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P032L030.exercise_1_14",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 32,
+      "printed_page": "23",
+      "line_start": 30,
+      "line_end": 31
+    },
+    "original_identifier": "Exercise 1.14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "For a unit-modulus z, the sum of squared moduli of 1+z and 1-z is four.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_14",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.UnitComplexParallelogramSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "P032L033.exercise_1_15",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 32,
+      "printed_page": "23",
+      "line_start": 33,
+      "line_end": 33
+    },
+    "original_identifier": "Exercise 1.15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Equality in Schwarz holds exactly when the second vector is zero or the first is a complex scalar multiple of the second; zero cases are included.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexSchwarzEqualityCriterion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
   }
 ]

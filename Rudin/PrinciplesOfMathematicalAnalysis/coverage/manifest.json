@@ -288,28 +288,28 @@
       "printed_page": "20",
       "source_text_sha256": "0d898c7877df5a7525eccad98966258368623e5a4bee9c78c8578080c1ba47aa",
       "line_count": 47,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 30,
       "printed_page": "21",
       "source_text_sha256": "cb7c6a28e69a958fcf48452082b947bf21d92815c178852767a3d93b5404f448",
       "line_count": 53,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 31,
       "printed_page": "22",
       "source_text_sha256": "ee8e54f405506021bea2a932912c50bf825cc2b18671c1c3ad4838aed9ce370a",
       "line_count": 63,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 32,
       "printed_page": "23",
       "source_text_sha256": "256b7ecf0db083b6d5628f1d0437fcc74393203cf2b4255248df18f7a39e1485",
       "line_count": 63,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 33,
@@ -115656,8 +115656,8 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
     },
     {
-      "id": "P029L013",
-      "kind": "source-candidate",
+      "id": "P029L013.appendix_signed_mul",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -115666,74 +115666,289 @@
         "line_start": 13,
         "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Signed multiplication is zero if either factor is zero; otherwise use the positive product of absolute values with the source sign rule.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P028L049.appendix_positive_cut",
+        "P028L053.appendix_positive_mul"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_mul",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplication",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
     },
     {
-      "id": "P029L019",
-      "kind": "source-candidate",
+      "id": "P029L015.appendix_signed_negative_negative",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 29,
         "printed_page": "20",
-        "line_start": 19,
-        "line_end": 20
+        "line_start": 15,
+        "line_end": 15
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The product of two negative cuts is the positive product of their negatives.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P028L053.appendix_positive_mul",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_neg_mul",
+        "support.helper_signed_mul_neg",
+        "support.helper_signed_mul_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_negative_negative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegativeTimesNegative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
     },
     {
-      "id": "P029L022",
-      "kind": "source-candidate",
+      "id": "P029L016.appendix_signed_negative_positive",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 29,
         "printed_page": "20",
-        "line_start": 22,
-        "line_end": 24
+        "line_start": 16,
+        "line_end": 16
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A negative cut times a positive cut is the negative of the corresponding positive product.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P028L053.appendix_positive_mul",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_neg_mul",
+        "support.helper_signed_mul_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_negative_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegativeTimesPositive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
     },
     {
-      "id": "P029L026",
-      "kind": "source-candidate",
+      "id": "P029L017.appendix_signed_positive_negative",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 29,
         "printed_page": "20",
-        "line_start": 26,
+        "line_start": 17,
+        "line_end": 17
+      },
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A positive cut times a negative cut is the negative of the corresponding positive product.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P028L053.appendix_positive_mul",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_mul_neg",
+        "support.helper_signed_mul_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_positive_negative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindPositiveTimesNegative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "P029L020.appendix_cut_field",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 29,
+        "printed_page": "20",
+        "line_start": 20,
+        "line_end": 35
+      },
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The source cut operations satisfy all field axioms, bundled as a Field structure.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L052.appendix_cut_add_assoc",
+        "P028L056.appendix_cut_one",
+        "P029L003.appendix_cut_one_positive",
+        "support.helper_cut_zero_add",
+        "support.helper_cut_neg_add",
+        "P029L013.appendix_signed_mul",
+        "P029L020.appendix_signed_mul_assoc",
+        "P029L020.appendix_signed_one_mul",
+        "P029L020.appendix_signed_inverse_exists",
+        "P029L024.appendix_signed_distrib",
+        "support.helper_signed_mul_comm",
+        "support.helper_signed_inverse"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_field",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutsFormAField",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "P029L020.appendix_signed_inverse_exists",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 29,
+        "printed_page": "20",
+        "line_start": 20,
+        "line_end": 23
+      },
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Every nonzero cut has a multiplicative inverse.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P028L056.appendix_cut_one",
+        "P029L003.appendix_positive_inverse_exists",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_neg_mul",
+        "support.helper_signed_mul_neg",
+        "support.helper_signed_mul_positive",
+        "support.helper_cut_sign_cases"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_inverse_exists",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplicativeInverseExists",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "P029L020.appendix_signed_mul_assoc",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 29,
+        "printed_page": "20",
+        "line_start": 20,
+        "line_end": 23
+      },
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Signed cut multiplication is associative.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P029L003.appendix_positive_mul_assoc",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_mul_zero",
+        "support.helper_signed_zero_mul",
+        "support.helper_signed_neg_mul",
+        "support.helper_signed_mul_neg",
+        "support.helper_signed_mul_positive",
+        "support.helper_cut_sign_cases"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_mul_assoc",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplicationAssociative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "P029L020.appendix_signed_one_mul",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 29,
+        "printed_page": "20",
+        "line_start": 20,
+        "line_end": 23
+      },
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The unit cut is a left multiplicative identity for every cut.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P028L056.appendix_cut_one",
+        "P028L056.appendix_positive_one",
+        "P029L003.appendix_positive_unit_axiom",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_mul_zero",
+        "support.helper_signed_mul_neg",
+        "support.helper_signed_mul_positive",
+        "support.helper_cut_sign_cases"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_one_mul",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplicationUnit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "P029L024.appendix_signed_distrib",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 29,
+        "printed_page": "20",
+        "line_start": 24,
         "line_end": 32
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Cut multiplication distributes over addition for all signs.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P028L049.appendix_positive_cut",
+        "P029L003.appendix_positive_distrib",
+        "support.helper_positive_add",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_mul_zero",
+        "support.helper_signed_zero_mul",
+        "support.helper_signed_neg_mul",
+        "support.helper_signed_mul_neg",
+        "support.helper_signed_mul_positive",
+        "support.helper_cut_sign_cases",
+        "support.helper_additive_of_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_signed_distrib",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindDistributiveLaw",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
     },
     {
-      "id": "P029L034",
-      "kind": "source-candidate",
+      "id": "P029L027.appendix_distrib_sign_example",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 29,
+        "printed_page": "20",
+        "line_start": 27,
+        "line_end": 31
+      },
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Verify all four displayed identities in the source mixed-sign distributivity example.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_distrib_sign_example",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindDistributivityMixedSignExample",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "P029L034.appendix_cut_ordered_field",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -115742,188 +115957,146 @@
         "line_start": 34,
         "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The constructed cut field is ordered by inclusion.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P028L049.appendix_positive_cut",
+        "P028L053.appendix_positive_mul",
+        "P029L003.appendix_cut_one_positive",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_mul_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_ordered_field",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutsFormAnOrderedField",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
     },
     {
-      "id": "P029L037",
-      "kind": "source-candidate",
+      "id": "P029L034.appendix_step_7",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 29,
+        "printed_page": "20",
+        "line_start": 34,
+        "line_end": 35
+      },
+      "original_identifier": "Appendix Step 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cut field is ordered and has the least-upper-bound property.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L010.appendix_step_3",
+        "P029L034.appendix_cut_ordered_field"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_step_7",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindOrderedFieldWithLeastUpperBounds",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "P029L037.appendix_rational_cut",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 29,
         "printed_page": "20",
         "line_start": 37,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P029L040",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 29,
-        "printed_page": "20",
-        "line_start": 40,
         "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Steps 8\u20139 and uniqueness",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The rational r is represented by the cut of all rationals strictly below r.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "support.helper_rational_lower_ray_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_cut",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalDedekindEmbedding",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
     },
     {
-      "id": "P029L042",
-      "kind": "source-candidate",
+      "id": "P029L042.appendix_rational_cut_add",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 29,
         "printed_page": "20",
         "line_start": 42,
-        "line_end": 44
+        "line_end": 42
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Steps 8\u20139 and uniqueness",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Rational cuts preserve addition; the proof uses the source positive slack construction.",
+      "status": "verified",
+      "dependencies": [
+        "P029L037.appendix_rational_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_cut_add",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutsPreserveAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
     },
     {
-      "id": "P029L046",
-      "kind": "source-candidate",
+      "id": "P029L043.appendix_rational_cut_mul",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 29,
         "printed_page": "20",
-        "line_start": 46,
-        "line_end": 47
+        "line_start": 43,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Steps 8\u20139 and uniqueness",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Rational cuts preserve multiplication.",
+      "status": "verified",
+      "dependencies": [
+        "P029L037.appendix_rational_cut",
+        "support.helper_rational_cut_cast"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_cut_mul",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutsPreserveMultiplication",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
     },
     {
-      "id": "P030L001",
-      "kind": "source-candidate",
+      "id": "P029L044.appendix_rational_cut_lt",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 1,
-        "line_end": 1
+        "pdf_page": 29,
+        "printed_page": "20",
+        "line_start": 44,
+        "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Steps 8\u20139 and uniqueness",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Rational cuts preserve and reflect strict order.",
+      "status": "verified",
+      "dependencies": [
+        "P029L037.appendix_rational_cut",
+        "support.helper_rational_cut_cast"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_cut_lt",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutsPreserveStrictOrder",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
     },
     {
-      "id": "P030L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 5,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L008",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 8,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L013",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 13,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L016",
-      "kind": "source-candidate",
+      "id": "P030L016.appendix_rational_embedding",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -115932,74 +116105,121 @@
         "line_start": 16,
         "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Steps 8\u20139 and uniqueness",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Package the rational-cut map as an ordered field embedding.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_embedding",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutOrderedFieldEmbedding",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
     },
     {
-      "id": "P030L023",
-      "kind": "source-candidate",
+      "id": "P030L016.appendix_rational_embedding_apply",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 30,
+        "printed_page": "21",
+        "line_start": 16,
+        "line_end": 21
+      },
+      "original_identifier": "Appendix Steps 8\u20139 and uniqueness",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The bundled embedding sends r to the lower rational ray r-star.",
+      "status": "verified",
+      "dependencies": [
+        "P029L037.appendix_rational_cut",
+        "P030L016.appendix_rational_embedding",
+        "support.helper_rational_cut_cast"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_embedding_apply",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutEmbeddingFormula",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+    },
+    {
+      "id": "P030L016.appendix_rational_subfield",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 30,
+        "printed_page": "21",
+        "line_start": 16,
+        "line_end": 21
+      },
+      "original_identifier": "Appendix Steps 8\u20139 and uniqueness",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The range of the rational embedding is a subfield of the cut field.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P030L016.appendix_rational_embedding"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_rational_subfield",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutsSubfield",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+    },
+    {
+      "id": "P030L016.appendix_step_9",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 30,
+        "printed_page": "21",
+        "line_start": 16,
+        "line_end": 21
+      },
+      "original_identifier": "Appendix Steps 8\u20139 and uniqueness",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The rational field is isomorphic to the subfield of rational cuts.",
+      "status": "verified",
+      "dependencies": [
+        "P030L016.appendix_rational_embedding",
+        "P030L016.appendix_rational_subfield"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_step_9",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsIsomorphicToRationalCuts",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+    },
+    {
+      "id": "P030L023.appendix_complete_ordered_field_exists",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 30,
         "printed_page": "21",
         "line_start": 23,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L025",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 25,
-        "line_end": 26
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L028",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 28,
         "line_end": 30
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Steps 8\u20139 and uniqueness",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cut construction supplies an ordered field with least upper bounds and an ordered embedding of the rationals.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L010.appendix_step_3",
+        "P029L020.appendix_cut_field",
+        "P029L034.appendix_cut_ordered_field",
+        "support.helper_cut_linear_order"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_complete_ordered_field_exists",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.CompleteOrderedFieldConstructedFromCuts",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
     },
     {
-      "id": "P030L032",
-      "kind": "source-candidate",
+      "id": "P030L032.appendix_complete_field_uniqueness",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116008,112 +116228,19 @@
         "line_start": 32,
         "line_end": 34
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Steps 8\u20139 and uniqueness",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Any two complete ordered fields are isomorphic as ordered fields; completeness is expressed with chosen conditional suprema and infima.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_complete_field_uniqueness",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.CompleteOrderedFieldsAreIsomorphic",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
     },
     {
-      "id": "P030L036",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 36,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L042",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 42,
-        "line_end": 43
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L045",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 45,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L048",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 48,
-        "line_end": 48
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L050",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 30,
-        "printed_page": "21",
-        "line_start": 50,
-        "line_end": 51
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L053",
-      "kind": "source-candidate",
+      "id": "P030L053.exercise_1_1",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116122,36 +116249,19 @@
         "line_start": 53,
         "line_end": 53
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.1",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nonzero rational translation and scaling preserve irrationality.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_1",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalTranslationsAndScalingsOfIrrationals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 31,
-        "printed_page": "22",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P031L003",
-      "kind": "source-candidate",
+      "id": "P031L003.exercise_1_2",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116160,17 +116270,19 @@
         "line_start": 3,
         "line_end": 3
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "There is no rational whose square is twelve.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_2",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NoRationalSquareIsTwelve",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L005",
-      "kind": "source-candidate",
+      "id": "P031L005.exercise_1_3",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116179,17 +116291,24 @@
         "line_start": 5,
         "line_end": 5
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.3",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "All four multiplicative cancellation and reciprocal identities of Proposition 1.15.",
+      "status": "verified",
+      "dependencies": [
+        "P016L014.proposition_1_15a",
+        "P016L015.proposition_1_15b",
+        "P016L017.proposition_1_15c",
+        "P016L018.proposition_1_15d"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_3",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.MultiplicativeCancellationExercises",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L007",
-      "kind": "source-candidate",
+      "id": "P031L007.exercise_1_4",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116198,112 +116317,82 @@
         "line_start": 7,
         "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A lower bound of a nonempty ordered set is at most every upper bound.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_4",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.LowerBoundBelowUpperBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L010",
-      "kind": "source-candidate",
+      "id": "P031L010.exercise_1_5",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 31,
         "printed_page": "22",
         "line_start": 10,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P031L013",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 31,
-        "printed_page": "22",
-        "line_start": 13,
         "line_end": 13
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.5",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The infimum of a nonempty bounded-below real set is the negative supremum of its negation.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_5",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.InfimumAsNegativeSupremum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L015",
-      "kind": "source-candidate",
+      "id": "P031L016.exercise_1_6_rational_power",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 31,
         "printed_page": "22",
-        "line_start": 15,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P031L018",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 31,
-        "printed_page": "22",
-        "line_start": 18,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P031L020",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 31,
-        "printed_page": "22",
-        "line_start": 20,
+        "line_start": 16,
         "line_end": 20
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.6.rational.power",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define rational powers using the real-power operation, with fraction independence proved separately.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6_rational_power",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalExponentPower",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L022",
-      "kind": "source-candidate",
+      "id": "P031L016.exercise_1_6a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 31,
+        "printed_page": "22",
+        "line_start": 16,
+        "line_end": 20
+      },
+      "original_identifier": "Exercise 1.6a",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive rational powers are independent of the integer fraction representing the exponent.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalPowerIndependentOfFraction",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+    },
+    {
+      "id": "P031L022.exercise_1_6b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116312,93 +116401,135 @@
         "line_start": 22,
         "line_end": 22
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.6b",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Rational powers convert addition of exponents into multiplication.",
+      "status": "verified",
+      "dependencies": [
+        "P031L016.exercise_1_6_rational_power"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalExponentsAddMultiplicatively",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L024",
-      "kind": "source-candidate",
+      "id": "P031L024.exercise_1_6_lower_powers",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 31,
         "printed_page": "22",
         "line_start": 24,
-        "line_end": 25
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.6.lower.powers",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "B(x) consists of b to rational powers t with t at most x; the image confirms the non-strict inequality.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6_lower_powers",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalPowersBelowExponent",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L027",
-      "kind": "source-candidate",
+      "id": "P031L024.exercise_1_6_real_power",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 31,
         "printed_page": "22",
-        "line_start": 27,
-        "line_end": 29
+        "line_start": 24,
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.6.real.power",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the real power by the supremum of B(x).",
+      "status": "verified",
+      "dependencies": [
+        "P031L024.exercise_1_6_lower_powers"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6_real_power",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealPowerByRationalSupremum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L031",
-      "kind": "source-candidate",
+      "id": "P031L024.exercise_1_6c",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 31,
         "printed_page": "22",
-        "line_start": 31,
+        "line_start": 24,
+        "line_end": 31
+      },
+      "original_identifier": "Exercise 1.6c",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For rational r the supremum of B(r) equals the rational power.",
+      "status": "verified",
+      "dependencies": [
+        "P031L016.exercise_1_6_rational_power",
+        "P031L024.exercise_1_6_lower_powers",
+        "support.helper_lower_powers_lub"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalPowerAsSupremum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+    },
+    {
+      "id": "P031L032.exercise_1_6d",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 31,
+        "printed_page": "22",
+        "line_start": 32,
         "line_end": 32
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.6d",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The supremum-defined powers convert real exponent addition into multiplication.",
+      "status": "verified",
+      "dependencies": [
+        "P031L024.exercise_1_6_real_power",
+        "support.helper_real_power_eq_rpow"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_6d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealExponentsAddMultiplicatively",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L034",
-      "kind": "source-candidate",
+      "id": "P031L036.exercise_1_7a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 31,
         "printed_page": "22",
-        "line_start": 34,
+        "line_start": 36,
         "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.7a",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Bernoulli bound b^n-1 at least n(b-1), including the harmless n=0 extension.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.BernoulliBoundForLogarithmConstruction",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L038",
-      "kind": "source-candidate",
+      "id": "P031L038.exercise_1_7b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116407,17 +116538,19 @@
         "line_start": 38,
         "line_end": 38
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.7b",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The nth-root deviation is at most (b-1)/n for positive n.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RootDeviationBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L040",
-      "kind": "source-candidate",
+      "id": "P031L040.exercise_1_7c",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116426,17 +116559,21 @@
         "line_start": 40,
         "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.7c",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The nth root is less than t>1 when n exceeds (b-1)/(t-1).",
+      "status": "verified",
+      "dependencies": [
+        "P031L038.exercise_1_7b"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RootsApproachOneBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L042",
-      "kind": "source-candidate",
+      "id": "P031L042.exercise_1_7d",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116445,17 +116582,21 @@
         "line_start": 42,
         "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.7d",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A power strictly below y remains below y after adding 1/n to its exponent for all sufficiently large positive n.",
+      "status": "verified",
+      "dependencies": [
+        "support.helper_eventually_small_reciprocal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExponentsCanIncreaseBelowTarget",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L045",
-      "kind": "source-candidate",
+      "id": "P031L045.exercise_1_7e",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116464,17 +116605,21 @@
         "line_start": 45,
         "line_end": 45
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.7e",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A power strictly above y remains above y after subtracting 1/n for all sufficiently large positive n.",
+      "status": "verified",
+      "dependencies": [
+        "support.helper_eventually_small_reciprocal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7e",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExponentsCanDecreaseAboveTarget",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L047",
-      "kind": "source-candidate",
+      "id": "P031L047.exercise_1_7_lower_exponents",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116483,17 +116628,42 @@
         "line_start": 47,
         "line_end": 48
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.7.lower.exponents",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The exponent set A consists of w with b^w<y.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7_lower_exponents",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExponentsWithPowerBelowTarget",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L050",
-      "kind": "source-candidate",
+      "id": "P031L047.exercise_1_7f",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 31,
+        "printed_page": "22",
+        "line_start": 47,
+        "line_end": 48
+      },
+      "original_identifier": "Exercise 1.7f",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The supremum of A exists and its b-power is y.",
+      "status": "verified",
+      "dependencies": [
+        "P031L047.exercise_1_7_lower_exponents"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7f",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SupremumConstructsLogarithm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+    },
+    {
+      "id": "P031L050.exercise_1_7g",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116502,17 +116672,19 @@
         "line_start": 50,
         "line_end": 50
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.7g",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For b>1 and y>0 there is exactly one real x with b^x=y.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_7g",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.LogarithmExistsUniquely",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
     },
     {
-      "id": "P031L052",
-      "kind": "source-candidate",
+      "id": "P031L052.exercise_1_8",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116521,17 +116693,19 @@
         "line_start": 52,
         "line_end": 53
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.8",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "No linear order on the complex field satisfies the ordered-field laws, since i squared is minus one.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_8",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexFieldCannotBeOrdered",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
     },
     {
-      "id": "P031L055",
-      "kind": "source-candidate",
+      "id": "P031L055.exercise_1_9_le",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116540,226 +116714,110 @@
         "line_start": 55,
         "line_end": 58
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The non-strict lexicographic relation is strict comparison or equality.",
+      "dependencies": [
+        "P031L055.exercise_1_9_lex"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_9_le",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexLexicographicAtMost",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
     },
     {
-      "id": "P031L060",
-      "kind": "source-candidate",
+      "id": "P031L055.exercise_1_9_lex",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 31,
+        "printed_page": "22",
+        "line_start": 55,
+        "line_end": 58
+      },
+      "original_identifier": "Exercise 1.9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Define the lexicographic strict relation on the real and imaginary coordinates.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_9_lex",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexLexicographicLess",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "P031L055.exercise_1_9_no_supremum",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 31,
+        "printed_page": "22",
+        "line_start": 55,
+        "line_end": 58
+      },
+      "original_identifier": "Exercise 1.9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The nonempty imaginary axis is bounded above in lexicographic order but has no least upper bound.",
+      "dependencies": [
+        "P031L055.exercise_1_9_le",
+        "support.helper_lex_vertical_upper_bound"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_9_no_supremum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexLexicographicOrderLacksSuprema",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "P031L055.exercise_1_9_order",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 31,
+        "printed_page": "22",
+        "line_start": 55,
+        "line_end": 58
+      },
+      "original_identifier": "Exercise 1.9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The lexicographic relation is irreflexive, transitive, and trichotomous.",
+      "dependencies": [
+        "P031L055.exercise_1_9_lex"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_9_order",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexLexicographicStrictTotalOrder",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "P031L060.exercise_1_10_root",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 31,
         "printed_page": "22",
         "line_start": 60,
-        "line_end": 60
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P031L062",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 31,
-        "printed_page": "22",
-        "line_start": 62,
         "line_end": 63
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The proposed root has real and imaginary coordinates sqrt((norm(w)+re(w))/2) and sqrt((norm(w)-re(w))/2).",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_10_root",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExplicitComplexSquareRootCandidate",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
     },
     {
-      "id": "P032L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 32,
-        "printed_page": "23",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 32,
-        "printed_page": "23",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 32,
-        "printed_page": "23",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L007",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 32,
-        "printed_page": "23",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L009",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 32,
-        "printed_page": "23",
-        "line_start": 9,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L012",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 32,
-        "printed_page": "23",
-        "line_start": 12,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L014",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 32,
-        "printed_page": "23",
-        "line_start": 14,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L016",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 32,
-        "printed_page": "23",
-        "line_start": 16,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L018",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 32,
-        "printed_page": "23",
-        "line_start": 18,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L020",
-      "kind": "source-candidate",
+      "id": "P032L020.exercise_1_10_signs",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -116768,51 +116826,190 @@
         "line_start": 20,
         "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The proposed root squares to w if im(w) is nonnegative; its conjugate squares to w if im(w) is nonpositive.",
+      "dependencies": [
+        "P031L060.exercise_1_10_root",
+        "support.helper_square_root_coordinates"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_10_signs",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexSquareRootSignFormulas",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
     },
     {
-      "id": "P032L023",
-      "kind": "source-candidate",
+      "id": "P032L020.exercise_1_10_two_roots",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 20,
+        "line_end": 21
+      },
+      "original_identifier": "Exercise 1.10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Each nonzero complex number has exactly two distinct square roots, z and minus z.",
+      "dependencies": [
+        "P032L020.exercise_1_10_signs"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_10_two_roots",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonzeroComplexNumbersHaveExactlyTwoSquareRoots",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "P032L023.exercise_1_11",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
         "line_start": 23,
-        "line_end": 25
+        "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Every complex number is a nonnegative real magnitude times a unit-modulus complex number.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_11",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexMagnitudeTimesUnit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
     },
     {
-      "id": "P032L027",
-      "kind": "source-candidate",
+      "id": "P032L023.exercise_1_11_unique_radius",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 27,
+        "line_start": 23,
+        "line_end": 24
+      },
+      "original_identifier": "Exercise 1.11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The nonnegative real factor is uniquely determined as the modulus.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_11_unique_radius",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.UnitFactorizationRadiusUnique",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "P032L023.exercise_1_11_unique_unit",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 23,
+        "line_end": 24
+      },
+      "original_identifier": "Exercise 1.11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The unit-modulus factor is unique for a nonzero complex number.",
+      "dependencies": [
+        "P032L023.exercise_1_11_unique_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_11_unique_unit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonzeroComplexUnitFactorUnique",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "P032L023.exercise_1_11_zero_nonunique",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 23,
+        "line_end": 24
+      },
+      "original_identifier": "Exercise 1.11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "At zero the unit factor is not unique: one and minus one both work.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_11_zero_nonunique",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ZeroComplexUnitFactorNotUnique",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "P032L025.exercise_1_12",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 25,
+        "line_end": 27
+      },
+      "original_identifier": "Exercise 1.12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The modulus of a finite complex sum is at most the sum of the moduli.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_12",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FiniteComplexTriangleInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "P032L028.exercise_1_13",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 28,
+        "line_end": 29
+      },
+      "original_identifier": "Exercise 1.13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The absolute difference of two complex moduli is at most the modulus of their difference.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_13",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexReverseTriangleInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "P032L030.exercise_1_14",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 30,
         "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "For a unit-modulus z, the sum of squared moduli of 1+z and 1-z is four.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_14",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.UnitComplexParallelogramSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
     },
     {
       "id": "P032L033",
@@ -116832,6 +117029,27 @@
       "readable_alias": null,
       "dependencies": null,
       "lean_file": null
+    },
+    {
+      "id": "P032L033.exercise_1_15",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 33,
+        "line_end": 33
+      },
+      "original_identifier": "Exercise 1.15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Equality in Schwarz holds exactly when the second vector is zero or the first is a complex scalar multiple of the second; zero cases are included.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_15",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexSchwarzEqualityCriterion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
     },
     {
       "id": "P032L037",
@@ -219303,6 +219521,449 @@
       "covered_by": [
         "P029L009.appendix_positive_product_positive"
       ]
+    },
+    "P029L013": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P029L013.appendix_signed_mul",
+        "P029L015.appendix_signed_negative_negative",
+        "P029L016.appendix_signed_negative_positive",
+        "P029L017.appendix_signed_positive_negative"
+      ]
+    },
+    "P029L019": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P029L020.appendix_signed_mul_assoc",
+        "P029L020.appendix_signed_one_mul",
+        "P029L020.appendix_signed_inverse_exists",
+        "P029L020.appendix_cut_field"
+      ]
+    },
+    "P029L022": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P029L020.appendix_signed_mul_assoc",
+        "P029L020.appendix_signed_one_mul",
+        "P029L020.appendix_signed_inverse_exists",
+        "P029L024.appendix_signed_distrib",
+        "P029L020.appendix_cut_field"
+      ]
+    },
+    "P029L026": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P029L024.appendix_signed_distrib",
+        "P029L020.appendix_cut_field",
+        "P029L027.appendix_distrib_sign_example"
+      ]
+    },
+    "P029L034": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P029L020.appendix_cut_field",
+        "P029L034.appendix_cut_ordered_field",
+        "P029L034.appendix_step_7"
+      ]
+    },
+    "P029L037": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P029L037.appendix_rational_cut"
+      ]
+    },
+    "P029L040": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P029L037.appendix_rational_cut"
+      ]
+    },
+    "P029L042": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P029L042.appendix_rational_cut_add",
+        "P029L043.appendix_rational_cut_mul",
+        "P029L044.appendix_rational_cut_lt"
+      ]
+    },
+    "P029L046": {
+      "source_review": "image-reviewed",
+      "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+      "covered_by": [
+        "P029L042.appendix_rational_cut_add",
+        "P029L044.appendix_rational_cut_lt"
+      ]
+    },
+    "P030L001": {
+      "source_review": "image-reviewed",
+      "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+      "covered_by": [
+        "P029L042.appendix_rational_cut_add",
+        "P029L044.appendix_rational_cut_lt"
+      ]
+    },
+    "P030L003": {
+      "source_review": "image-reviewed",
+      "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+      "covered_by": [
+        "P029L042.appendix_rational_cut_add",
+        "P029L044.appendix_rational_cut_lt"
+      ]
+    },
+    "P030L005": {
+      "source_review": "image-reviewed",
+      "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+      "covered_by": [
+        "P029L042.appendix_rational_cut_add",
+        "P029L044.appendix_rational_cut_lt"
+      ]
+    },
+    "P030L008": {
+      "source_review": "image-reviewed",
+      "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+      "covered_by": [
+        "P029L042.appendix_rational_cut_add",
+        "P029L044.appendix_rational_cut_lt"
+      ]
+    },
+    "P030L013": {
+      "source_review": "image-reviewed",
+      "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+      "covered_by": [
+        "P029L042.appendix_rational_cut_add",
+        "P029L044.appendix_rational_cut_lt"
+      ]
+    },
+    "P030L016": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P030L016.appendix_rational_embedding",
+        "P030L016.appendix_rational_embedding_apply",
+        "P030L016.appendix_rational_subfield",
+        "P030L016.appendix_step_9"
+      ]
+    },
+    "P030L023": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P030L023.appendix_complete_ordered_field_exists"
+      ]
+    },
+    "P030L025": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P030L023.appendix_complete_ordered_field_exists"
+      ]
+    },
+    "P030L028": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P030L023.appendix_complete_ordered_field_exists"
+      ]
+    },
+    "P030L032": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P030L032.appendix_complete_field_uniqueness"
+      ]
+    },
+    "P030L036": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P030L042": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P030L045": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P030L048": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P030L050": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P030L053": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P030L053.exercise_1_1"
+      ]
+    },
+    "P031L001": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P031L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L003.exercise_1_2"
+      ]
+    },
+    "P031L005": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L005.exercise_1_3"
+      ]
+    },
+    "P031L007": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L007.exercise_1_4"
+      ]
+    },
+    "P031L010": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L010.exercise_1_5"
+      ]
+    },
+    "P031L013": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L010.exercise_1_5"
+      ]
+    },
+    "P031L015": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L016.exercise_1_6a",
+        "P031L016.exercise_1_6_rational_power"
+      ]
+    },
+    "P031L018": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L016.exercise_1_6a",
+        "P031L016.exercise_1_6_rational_power"
+      ]
+    },
+    "P031L020": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L016.exercise_1_6a",
+        "P031L016.exercise_1_6_rational_power"
+      ]
+    },
+    "P031L022": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L022.exercise_1_6b"
+      ]
+    },
+    "P031L024": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L024.exercise_1_6_lower_powers",
+        "P031L024.exercise_1_6c",
+        "P031L024.exercise_1_6_real_power"
+      ]
+    },
+    "P031L027": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L024.exercise_1_6_lower_powers",
+        "P031L024.exercise_1_6c",
+        "P031L024.exercise_1_6_real_power"
+      ]
+    },
+    "P031L031": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L024.exercise_1_6_lower_powers",
+        "P031L024.exercise_1_6c",
+        "P031L024.exercise_1_6_real_power",
+        "P031L032.exercise_1_6d"
+      ]
+    },
+    "P031L034": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L036.exercise_1_7a"
+      ]
+    },
+    "P031L038": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L038.exercise_1_7b"
+      ]
+    },
+    "P031L040": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L040.exercise_1_7c"
+      ]
+    },
+    "P031L042": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L042.exercise_1_7d"
+      ]
+    },
+    "P031L045": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L045.exercise_1_7e"
+      ]
+    },
+    "P031L047": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L047.exercise_1_7_lower_exponents",
+        "P031L047.exercise_1_7f"
+      ]
+    },
+    "P031L050": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+      "covered_by": [
+        "P031L050.exercise_1_7g"
+      ]
+    },
+    "P031L052": {
+      "source_review": "image-reviewed",
+      "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+      "covered_by": [
+        "P031L052.exercise_1_8"
+      ]
+    },
+    "P031L055": {
+      "source_review": "image-reviewed",
+      "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+      "covered_by": [
+        "P031L055.exercise_1_9_lex",
+        "P031L055.exercise_1_9_order",
+        "P031L055.exercise_1_9_le",
+        "P031L055.exercise_1_9_no_supremum"
+      ]
+    },
+    "P031L060": {
+      "source_review": "image-reviewed",
+      "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+      "covered_by": [
+        "P031L060.exercise_1_10_root"
+      ]
+    },
+    "P031L062": {
+      "source_review": "image-reviewed",
+      "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+      "covered_by": [
+        "P031L060.exercise_1_10_root"
+      ]
+    },
+    "P032L001": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+      "covered_by": []
+    },
+    "P032L003": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+      "covered_by": []
+    },
+    "P032L005": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+      "covered_by": []
+    },
+    "P032L007": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+      "covered_by": []
+    },
+    "P032L009": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+      "covered_by": []
+    },
+    "P032L012": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+      "covered_by": []
+    },
+    "P032L014": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+      "covered_by": []
+    },
+    "P032L016": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+      "covered_by": []
+    },
+    "P032L018": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+      "covered_by": []
+    },
+    "P032L020": {
+      "source_review": "image-reviewed",
+      "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+      "covered_by": [
+        "P032L020.exercise_1_10_signs",
+        "P032L020.exercise_1_10_two_roots"
+      ]
+    },
+    "P032L023": {
+      "source_review": "image-reviewed",
+      "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+      "covered_by": [
+        "P032L023.exercise_1_11",
+        "P032L023.exercise_1_11_unique_radius",
+        "P032L023.exercise_1_11_unique_unit",
+        "P032L023.exercise_1_11_zero_nonunique",
+        "P032L025.exercise_1_12"
+      ]
+    },
+    "P032L027": {
+      "source_review": "image-reviewed",
+      "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+      "covered_by": [
+        "P032L025.exercise_1_12",
+        "P032L028.exercise_1_13",
+        "P032L030.exercise_1_14"
+      ]
     }
   },
   "page_audits": {
@@ -220126,10 +220787,150 @@
       ]
     },
     "29": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "0d898c7877df5a7525eccad98966258368623e5a4bee9c78c8578080c1ba47aa",
-      "scope_note": "Step 6 reviewed through OCR line 11. Each axiom M1-M5 and D is separately formalized despite omitted source proofs; product positivity is separately registered. Step 7 begins at line 13 and remains pending."
+      "scope_note": "Full page reviewed: completion of the cut ordered field, rational embedding and uniqueness; page 30 also starts Exercise 1.",
+      "item_ids": [
+        "P029L003.appendix_positive_product_is_cut",
+        "P029L009.appendix_positive_product_positive",
+        "P029L003.appendix_cut_one_positive",
+        "P029L003.appendix_positive_mul_comm",
+        "P029L003.appendix_positive_mul_assoc",
+        "P029L003.appendix_positive_unit_axiom",
+        "P029L003.appendix_positive_inverse_exists",
+        "P029L003.appendix_positive_distrib",
+        "P029L013.appendix_signed_mul",
+        "P029L020.appendix_signed_mul_assoc",
+        "P029L020.appendix_signed_one_mul",
+        "P029L020.appendix_signed_inverse_exists",
+        "P029L024.appendix_signed_distrib",
+        "P029L020.appendix_cut_field",
+        "P029L034.appendix_cut_ordered_field",
+        "P029L034.appendix_step_7",
+        "P029L015.appendix_signed_negative_negative",
+        "P029L016.appendix_signed_negative_positive",
+        "P029L017.appendix_signed_positive_negative",
+        "P029L027.appendix_distrib_sign_example",
+        "P029L037.appendix_rational_cut",
+        "P029L042.appendix_rational_cut_add",
+        "P029L043.appendix_rational_cut_mul",
+        "P029L044.appendix_rational_cut_lt"
+      ],
+      "excluded_ids": [
+        "P029L001",
+        "P029L003",
+        "P029L005",
+        "P029L008",
+        "P029L011",
+        "P029L013",
+        "P029L019",
+        "P029L022",
+        "P029L026",
+        "P029L034",
+        "P029L037",
+        "P029L040",
+        "P029L042",
+        "P029L046"
+      ]
+    },
+    "30": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "cb7c6a28e69a958fcf48452082b947bf21d92815c178852767a3d93b5404f448",
+      "scope_note": "Full page reviewed: completion of the cut ordered field, rational embedding and uniqueness; page 30 also starts Exercise 1.",
+      "item_ids": [
+        "P030L016.appendix_rational_embedding",
+        "P030L016.appendix_rational_embedding_apply",
+        "P030L016.appendix_rational_subfield",
+        "P030L016.appendix_step_9",
+        "P030L023.appendix_complete_ordered_field_exists",
+        "P030L032.appendix_complete_field_uniqueness",
+        "P030L053.exercise_1_1"
+      ],
+      "excluded_ids": [
+        "P030L001",
+        "P030L003",
+        "P030L005",
+        "P030L008",
+        "P030L013",
+        "P030L016",
+        "P030L023",
+        "P030L025",
+        "P030L028",
+        "P030L032",
+        "P030L036",
+        "P030L042",
+        "P030L045",
+        "P030L048",
+        "P030L050",
+        "P030L053"
+      ]
+    },
+    "31": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "ee8e54f405506021bea2a932912c50bf825cc2b18671c1c3ad4838aed9ce370a",
+      "scope_note": "Full page reviewed: Exercises 2\u201310, with Exercise 10 continued on the next page.",
+      "item_ids": [
+        "P031L003.exercise_1_2",
+        "P031L005.exercise_1_3",
+        "P031L007.exercise_1_4",
+        "P031L010.exercise_1_5",
+        "P031L016.exercise_1_6a",
+        "P031L016.exercise_1_6_rational_power",
+        "P031L022.exercise_1_6b",
+        "P031L024.exercise_1_6_lower_powers",
+        "P031L024.exercise_1_6c",
+        "P031L024.exercise_1_6_real_power",
+        "P031L032.exercise_1_6d",
+        "P031L036.exercise_1_7a",
+        "P031L038.exercise_1_7b",
+        "P031L040.exercise_1_7c",
+        "P031L042.exercise_1_7d",
+        "P031L045.exercise_1_7e",
+        "P031L047.exercise_1_7_lower_exponents",
+        "P031L047.exercise_1_7f",
+        "P031L050.exercise_1_7g",
+        "P031L052.exercise_1_8",
+        "P031L055.exercise_1_9_lex",
+        "P031L055.exercise_1_9_order",
+        "P031L055.exercise_1_9_le",
+        "P031L055.exercise_1_9_no_supremum",
+        "P031L060.exercise_1_10_root"
+      ],
+      "excluded_ids": [
+        "P031L001",
+        "P031L003",
+        "P031L005",
+        "P031L007",
+        "P031L010",
+        "P031L013",
+        "P031L015",
+        "P031L018",
+        "P031L020",
+        "P031L022",
+        "P031L024",
+        "P031L027",
+        "P031L031",
+        "P031L034",
+        "P031L038",
+        "P031L040",
+        "P031L042",
+        "P031L045",
+        "P031L047",
+        "P031L050",
+        "P031L052",
+        "P031L055",
+        "P031L060",
+        "P031L062"
+      ]
+    },
+    "32": {
+      "status": "in-progress",
+      "method": "image-reviewed",
+      "source_text_sha256": "256b7ecf0db083b6d5628f1d0437fcc74393203cf2b4255248df18f7a39e1485",
+      "scope_note": "Exercise 10 continuation through Exercise 15 (OCR line 33) formalized. Exercises 16\u201320 pending; OCR numbering displaced and checked visually."
     }
   },
   "supporting_declarations": [
@@ -220508,6 +221309,262 @@
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_add",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindAddition",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+    },
+    {
+      "id": "support.helper_cut_add_group",
+      "kind": "supporting-lemma",
+      "purpose": "DedekindAdditiveGroup supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L033.appendix_cut_add",
+        "P027L035.appendix_cut_zero",
+        "P027L048.appendix_cut_add_comm",
+        "P027L052.appendix_cut_add_assoc",
+        "P028L035.appendix_cut_neg",
+        "support.helper_cut_zero_add",
+        "support.helper_cut_neg_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_add_group",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditiveGroup",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_cut_linear_order",
+      "kind": "supporting-lemma",
+      "purpose": "DedekindLinearOrder supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L003.appendix_cut_reverse_subset"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_linear_order",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindLinearOrder",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_cut_ordered_add",
+      "kind": "supporting-lemma",
+      "purpose": "DedekindOrderedAddition supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L033.appendix_cut_add",
+        "P027L048.appendix_cut_add_comm",
+        "P028L043.appendix_cut_add_mono"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_ordered_add",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindOrderedAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_signed_mul_zero",
+      "kind": "supporting-lemma",
+      "purpose": "SignedDedekindMultiplyZero supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P029L013.appendix_signed_mul"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_mul_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplyZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_signed_zero_mul",
+      "kind": "supporting-lemma",
+      "purpose": "SignedDedekindZeroMultiply supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P029L013.appendix_signed_mul"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_zero_mul",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindZeroMultiply",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_signed_mul_comm",
+      "kind": "supporting-lemma",
+      "purpose": "SignedDedekindMultiplicationCommutative supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P029L003.appendix_positive_mul_comm",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_mul_zero",
+        "support.helper_signed_zero_mul"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_mul_comm",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplicationCommutative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_signed_neg_mul",
+      "kind": "supporting-lemma",
+      "purpose": "SignedDedekindNegationLeft supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_mul_zero",
+        "support.helper_signed_zero_mul"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_neg_mul",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindNegationLeft",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_signed_mul_neg",
+      "kind": "supporting-lemma",
+      "purpose": "SignedDedekindNegationRight supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P029L013.appendix_signed_mul",
+        "support.helper_signed_mul_comm",
+        "support.helper_signed_neg_mul"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_mul_neg",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindNegationRight",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_signed_mul_positive",
+      "kind": "supporting-lemma",
+      "purpose": "SignedDedekindPositiveProduct supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P028L049.appendix_positive_cut",
+        "P028L053.appendix_positive_mul",
+        "P029L013.appendix_signed_mul"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_mul_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindPositiveProduct",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_cut_sign_cases",
+      "kind": "supporting-lemma",
+      "purpose": "DedekindCutSignDecomposition supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P028L049.appendix_positive_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_sign_cases",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutSignDecomposition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_additive_of_positive",
+      "kind": "supporting-lemma",
+      "purpose": "AdditivityFromPositiveInputsAndOddness supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_additive_of_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.AdditivityFromPositiveInputsAndOddness",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_signed_inverse",
+      "kind": "supporting-lemma",
+      "purpose": "DedekindFieldInverse supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P029L020.appendix_signed_inverse_exists"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_inverse",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindFieldInverse",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+    },
+    {
+      "id": "support.helper_rational_cut_add_hom",
+      "kind": "supporting-lemma",
+      "purpose": "RationalCutAdditiveHomomorphism supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P029L037.appendix_rational_cut",
+        "P029L042.appendix_rational_cut_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_rational_cut_add_hom",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutAdditiveHomomorphism",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+    },
+    {
+      "id": "support.helper_rational_cut_cast",
+      "kind": "supporting-lemma",
+      "purpose": "RationalCutAgreesWithFieldCast supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P029L037.appendix_rational_cut",
+        "support.helper_rational_cut_add_hom"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_rational_cut_cast",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutAgreesWithFieldCast",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+    },
+    {
+      "id": "support.helper_lower_powers_lub",
+      "kind": "supporting-lemma",
+      "purpose": "RationalLowerPowersHavePowerAsSupremum supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P031L024.exercise_1_6_lower_powers"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_lower_powers_lub",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalLowerPowersHavePowerAsSupremum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+    },
+    {
+      "id": "support.helper_real_power_eq_rpow",
+      "kind": "supporting-lemma",
+      "purpose": "SupremumPowerAgreesWithRealPower supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [
+        "P031L024.exercise_1_6_real_power",
+        "support.helper_lower_powers_lub"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_real_power_eq_rpow",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SupremumPowerAgreesWithRealPower",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+    },
+    {
+      "id": "support.helper_eventually_small_reciprocal",
+      "kind": "supporting-lemma",
+      "purpose": "EventuallySmallPositiveReciprocals supplies infrastructure for the explicitly registered cut-field or exponent results.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_eventually_small_reciprocal",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EventuallySmallPositiveReciprocals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+    },
+    {
+      "id": "support.helper_lex_vertical_upper_bound",
+      "kind": "supporting-lemma",
+      "status": "verified",
+      "purpose": "Characterize upper bounds of the imaginary axis: exactly the points with positive real coordinate.",
+      "dependencies": [
+        "P031L055.exercise_1_9_le"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_lex_vertical_upper_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.LexicographicVerticalLineUpperBounds",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "support.helper_square_root_coordinates",
+      "kind": "supporting-lemma",
+      "status": "verified",
+      "purpose": "Verify the real-coordinate difference of squares and twice-product identities for the explicit complex root formula.",
+      "dependencies": [
+        "P031L060.exercise_1_10_root"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_square_root_coordinates",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexRootCoordinateIdentities",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
     }
   ],
   "source_issues": [
@@ -220516,7 +221573,7 @@
       "status": "open",
       "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
       "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-      "reviewed_scope": "PDF 1-28 fully audited; PDF 29 partially audited through appendix Step 6, OCR line 11. No library repair or alternate edition substitution performed."
+      "reviewed_scope": "PDF 1\u201331 fully audited; PDF 32 partially audited through Exercise 15."
     },
     {
       "id": "FULL-BOOK-INVENTORY",

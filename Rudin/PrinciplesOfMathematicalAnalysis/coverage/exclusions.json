@@ -2394,5 +2394,448 @@
     "covered_by": [
       "P029L009.appendix_positive_product_positive"
     ]
+  },
+  "P029L013": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P029L013.appendix_signed_mul",
+      "P029L015.appendix_signed_negative_negative",
+      "P029L016.appendix_signed_negative_positive",
+      "P029L017.appendix_signed_positive_negative"
+    ]
+  },
+  "P029L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P029L020.appendix_signed_mul_assoc",
+      "P029L020.appendix_signed_one_mul",
+      "P029L020.appendix_signed_inverse_exists",
+      "P029L020.appendix_cut_field"
+    ]
+  },
+  "P029L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P029L020.appendix_signed_mul_assoc",
+      "P029L020.appendix_signed_one_mul",
+      "P029L020.appendix_signed_inverse_exists",
+      "P029L024.appendix_signed_distrib",
+      "P029L020.appendix_cut_field"
+    ]
+  },
+  "P029L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P029L024.appendix_signed_distrib",
+      "P029L020.appendix_cut_field",
+      "P029L027.appendix_distrib_sign_example"
+    ]
+  },
+  "P029L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P029L020.appendix_cut_field",
+      "P029L034.appendix_cut_ordered_field",
+      "P029L034.appendix_step_7"
+    ]
+  },
+  "P029L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P029L037.appendix_rational_cut"
+    ]
+  },
+  "P029L040": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P029L037.appendix_rational_cut"
+    ]
+  },
+  "P029L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P029L042.appendix_rational_cut_add",
+      "P029L043.appendix_rational_cut_mul",
+      "P029L044.appendix_rational_cut_lt"
+    ]
+  },
+  "P029L046": {
+    "source_review": "image-reviewed",
+    "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+    "covered_by": [
+      "P029L042.appendix_rational_cut_add",
+      "P029L044.appendix_rational_cut_lt"
+    ]
+  },
+  "P030L001": {
+    "source_review": "image-reviewed",
+    "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+    "covered_by": [
+      "P029L042.appendix_rational_cut_add",
+      "P029L044.appendix_rational_cut_lt"
+    ]
+  },
+  "P030L003": {
+    "source_review": "image-reviewed",
+    "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+    "covered_by": [
+      "P029L042.appendix_rational_cut_add",
+      "P029L044.appendix_rational_cut_lt"
+    ]
+  },
+  "P030L005": {
+    "source_review": "image-reviewed",
+    "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+    "covered_by": [
+      "P029L042.appendix_rational_cut_add",
+      "P029L044.appendix_rational_cut_lt"
+    ]
+  },
+  "P030L008": {
+    "source_review": "image-reviewed",
+    "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+    "covered_by": [
+      "P029L042.appendix_rational_cut_add",
+      "P029L044.appendix_rational_cut_lt"
+    ]
+  },
+  "P030L013": {
+    "source_review": "image-reviewed",
+    "reason": "Proof details of rational-cut addition and order; covered by their complete proofs.",
+    "covered_by": [
+      "P029L042.appendix_rational_cut_add",
+      "P029L044.appendix_rational_cut_lt"
+    ]
+  },
+  "P030L016": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P030L016.appendix_rational_embedding",
+      "P030L016.appendix_rational_embedding_apply",
+      "P030L016.appendix_rational_subfield",
+      "P030L016.appendix_step_9"
+    ]
+  },
+  "P030L023": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P030L023.appendix_complete_ordered_field_exists"
+    ]
+  },
+  "P030L025": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P030L023.appendix_complete_ordered_field_exists"
+    ]
+  },
+  "P030L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P030L023.appendix_complete_ordered_field_exists"
+    ]
+  },
+  "P030L032": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P030L032.appendix_complete_field_uniqueness"
+    ]
+  },
+  "P030L036": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P030L042": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P030L045": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P030L048": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P030L050": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P030L053": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P030L053.exercise_1_1"
+    ]
+  },
+  "P031L001": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed page header, exercise convention, historical/bibliographic discussion, or explanatory identification of isomorphic structures; no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P031L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L003.exercise_1_2"
+    ]
+  },
+  "P031L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L005.exercise_1_3"
+    ]
+  },
+  "P031L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L007.exercise_1_4"
+    ]
+  },
+  "P031L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L010.exercise_1_5"
+    ]
+  },
+  "P031L013": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L010.exercise_1_5"
+    ]
+  },
+  "P031L015": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L016.exercise_1_6a",
+      "P031L016.exercise_1_6_rational_power"
+    ]
+  },
+  "P031L018": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L016.exercise_1_6a",
+      "P031L016.exercise_1_6_rational_power"
+    ]
+  },
+  "P031L020": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L016.exercise_1_6a",
+      "P031L016.exercise_1_6_rational_power"
+    ]
+  },
+  "P031L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L022.exercise_1_6b"
+    ]
+  },
+  "P031L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L024.exercise_1_6_lower_powers",
+      "P031L024.exercise_1_6c",
+      "P031L024.exercise_1_6_real_power"
+    ]
+  },
+  "P031L027": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L024.exercise_1_6_lower_powers",
+      "P031L024.exercise_1_6c",
+      "P031L024.exercise_1_6_real_power"
+    ]
+  },
+  "P031L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L024.exercise_1_6_lower_powers",
+      "P031L024.exercise_1_6c",
+      "P031L024.exercise_1_6_real_power",
+      "P031L032.exercise_1_6d"
+    ]
+  },
+  "P031L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L036.exercise_1_7a"
+    ]
+  },
+  "P031L038": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L038.exercise_1_7b"
+    ]
+  },
+  "P031L040": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L040.exercise_1_7c"
+    ]
+  },
+  "P031L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L042.exercise_1_7d"
+    ]
+  },
+  "P031L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L045.exercise_1_7e"
+    ]
+  },
+  "P031L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L047.exercise_1_7_lower_exponents",
+      "P031L047.exercise_1_7f"
+    ]
+  },
+  "P031L050": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source content represented by the curated source statements and exercise subparts.",
+    "covered_by": [
+      "P031L050.exercise_1_7g"
+    ]
+  },
+  "P031L052": {
+    "source_review": "image-reviewed",
+    "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+    "covered_by": [
+      "P031L052.exercise_1_8"
+    ]
+  },
+  "P031L055": {
+    "source_review": "image-reviewed",
+    "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+    "covered_by": [
+      "P031L055.exercise_1_9_lex",
+      "P031L055.exercise_1_9_order",
+      "P031L055.exercise_1_9_le",
+      "P031L055.exercise_1_9_no_supremum"
+    ]
+  },
+  "P031L060": {
+    "source_review": "image-reviewed",
+    "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+    "covered_by": [
+      "P031L060.exercise_1_10_root"
+    ]
+  },
+  "P031L062": {
+    "source_review": "image-reviewed",
+    "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+    "covered_by": [
+      "P031L060.exercise_1_10_root"
+    ]
+  },
+  "P032L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+    "covered_by": []
+  },
+  "P032L003": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+    "covered_by": []
+  },
+  "P032L005": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+    "covered_by": []
+  },
+  "P032L007": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+    "covered_by": []
+  },
+  "P032L009": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+    "covered_by": []
+  },
+  "P032L012": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+    "covered_by": []
+  },
+  "P032L014": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+    "covered_by": []
+  },
+  "P032L016": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+    "covered_by": []
+  },
+  "P032L018": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or displaced OCR exercise label; numbering checked on the image.",
+    "covered_by": []
+  },
+  "P032L020": {
+    "source_review": "image-reviewed",
+    "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+    "covered_by": [
+      "P032L020.exercise_1_10_signs",
+      "P032L020.exercise_1_10_two_roots"
+    ]
+  },
+  "P032L023": {
+    "source_review": "image-reviewed",
+    "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+    "covered_by": [
+      "P032L023.exercise_1_11",
+      "P032L023.exercise_1_11_unique_radius",
+      "P032L023.exercise_1_11_unique_unit",
+      "P032L023.exercise_1_11_zero_nonunique",
+      "P032L025.exercise_1_12"
+    ]
+  },
+  "P032L027": {
+    "source_review": "image-reviewed",
+    "reason": "Exercise content split into individually checked statements, definitions and conclusions.",
+    "covered_by": [
+      "P032L025.exercise_1_12",
+      "P032L028.exercise_1_13",
+      "P032L030.exercise_1_14"
+    ]
   }
 }

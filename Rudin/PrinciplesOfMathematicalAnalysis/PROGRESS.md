@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-11. Source-ordered work reaches the end of **Chapter 1 appendix, Step 6**,
-with **243 verified source declarations**, **28 verified supporting lemmas**,
-and their **271 verified direct aliases**. Two disputed source passages remain
+Updated 2026-12-11. Source-ordered work reaches the end of **Chapter 1 Exercise 15**,
+with **301 verified source declarations**, **47 verified supporting lemmas**,
+and their **348 verified direct aliases**. Two disputed source passages remain
 inventoried and unverified. No full-book inventory or proof-completion claim
 is made.
 
@@ -17,20 +17,20 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 28 (PDF 1–28) |
-| Partially audited page | PDF 29 |
-| Verified source declarations | 243 |
+| Fully image-audited pages | 31 (PDF 1–31) |
+| Partially audited page | PDF 32 |
+| Verified source declarations | 301 |
 | Inventoried disputed source statements | 2 |
-| Direct aliases checked | 271 |
-| Verified supporting declarations counted separately | 28 |
-| Remaining unreviewed OCR paragraph candidates | 5,329 |
-| Reviewed candidate dispositions | 323 |
+| Direct aliases checked | 348 |
+| Verified supporting declarations counted separately | 47 |
+| Remaining unreviewed OCR paragraph candidates | 5,268 |
+| Reviewed candidate dispositions | 384 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-243 verified entries include definitions, examples, identities, claims,
+301 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -110,8 +110,18 @@ Completed mathematics, in book order:
   non-strict bound p≤rs, unit cut, product positivity, and every multiplicative
   axiom M1–M5 and distributivity. Complete proofs fill in the source's omitted
   arguments. The explicit inverse construction and restricted positive addition
-  are counted as supporting infrastructure. No multiplication on zero or
-  negative cuts or full cut-field structure is claimed yet.
+  are counted as supporting infrastructure. The continuation now completes multiplication on all cuts and the full ordered-field structure.
+
+- Appendix Steps 7–9: signed multiplication, all field laws, order compatibility,
+  rational lower-ray embedding preserving both operations and order, its subfield
+  isomorphism, and uniqueness of complete ordered fields.
+- Exercises 1–7: irrational translations/scalings, square root of twelve,
+  cancellation, bounds, infimum duality, rational and real powers defined by
+  suprema, all logarithm-construction estimates, and existence and uniqueness.
+- Exercises 8–15: complex fields cannot be ordered, lexicographic order and its
+  failure of completeness, explicit complex square roots and exact root count,
+  unit-factor decomposition and uniqueness cases, norm inequalities, the unit
+  parallelogram calculation, and the full equality criterion in Schwarz.
 
 ## Disputed source statements
 
@@ -134,7 +144,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-271 declarations, 542 constants including aliases. All 17 acceptance regression
+348 declarations, 696 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -146,13 +156,16 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at the **Chapter 1 appendix, Step 7**, printed page 20 / PDF 29,
-OCR line 13: extend multiplication to zero and negative cuts, prove the
-multiplicative axioms and distributivity in all sign cases, and establish the
-ordered field. The existing real-field witness for 1.19 does not replace this
-unfinished construction. Step 8 then identifies the embedded rationals.
-Exercise subparts and substantive unnumbered claims throughout the remainder
-of all eleven chapters still need image review and formalization.
+Continue at **Chapter 1 Exercise 16**, printed page 23 / PDF 32,
+OCR lines 34–43: equal-distance loci in Euclidean spaces, including the
+one- and two-dimensional cases. The current user scope extends through the
+end of Chapter 2, including its exercises; that scope is not yet complete.
+Exercises 16–20 and all of Chapter 2 remain to be formalized and audited.
+
+Preliminary image review also found that Exercise 19 requests a positive
+radius without excluding equal centers. For equal centers the locus is a
+singleton and the displayed radius is zero. This must be registered as a
+source issue with explicit corrected and counterexample results when reached.
 
 There is no source-access blocker for Rudin. The two disputed statements,
 OCR provenance/quality issue, and full-book audit remain open in

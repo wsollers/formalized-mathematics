@@ -374,5 +374,261 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_add",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindAddition",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "support.helper_cut_add_group",
+    "kind": "supporting-lemma",
+    "purpose": "DedekindAdditiveGroup supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P027L033.appendix_cut_add",
+      "P027L035.appendix_cut_zero",
+      "P027L048.appendix_cut_add_comm",
+      "P027L052.appendix_cut_add_assoc",
+      "P028L035.appendix_cut_neg",
+      "support.helper_cut_zero_add",
+      "support.helper_cut_neg_add"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_add_group",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditiveGroup",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_cut_linear_order",
+    "kind": "supporting-lemma",
+    "purpose": "DedekindLinearOrder supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P027L003.appendix_cut_reverse_subset"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_linear_order",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindLinearOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_cut_ordered_add",
+    "kind": "supporting-lemma",
+    "purpose": "DedekindOrderedAddition supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P027L033.appendix_cut_add",
+      "P027L048.appendix_cut_add_comm",
+      "P028L043.appendix_cut_add_mono"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_ordered_add",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindOrderedAddition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_signed_mul_zero",
+    "kind": "supporting-lemma",
+    "purpose": "SignedDedekindMultiplyZero supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P029L013.appendix_signed_mul"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_mul_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplyZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_signed_zero_mul",
+    "kind": "supporting-lemma",
+    "purpose": "SignedDedekindZeroMultiply supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P029L013.appendix_signed_mul"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_zero_mul",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindZeroMultiply",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_signed_mul_comm",
+    "kind": "supporting-lemma",
+    "purpose": "SignedDedekindMultiplicationCommutative supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P029L003.appendix_positive_mul_comm",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_mul_zero",
+      "support.helper_signed_zero_mul"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_mul_comm",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindMultiplicationCommutative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_signed_neg_mul",
+    "kind": "supporting-lemma",
+    "purpose": "SignedDedekindNegationLeft supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_mul_zero",
+      "support.helper_signed_zero_mul"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_neg_mul",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindNegationLeft",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_signed_mul_neg",
+    "kind": "supporting-lemma",
+    "purpose": "SignedDedekindNegationRight supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P029L013.appendix_signed_mul",
+      "support.helper_signed_mul_comm",
+      "support.helper_signed_neg_mul"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_mul_neg",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindNegationRight",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_signed_mul_positive",
+    "kind": "supporting-lemma",
+    "purpose": "SignedDedekindPositiveProduct supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_positive_mul",
+      "P029L013.appendix_signed_mul"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_mul_positive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SignedDedekindPositiveProduct",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_cut_sign_cases",
+    "kind": "supporting-lemma",
+    "purpose": "DedekindCutSignDecomposition supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P028L049.appendix_positive_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_sign_cases",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutSignDecomposition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_additive_of_positive",
+    "kind": "supporting-lemma",
+    "purpose": "AdditivityFromPositiveInputsAndOddness supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_additive_of_positive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.AdditivityFromPositiveInputsAndOddness",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_signed_inverse",
+    "kind": "supporting-lemma",
+    "purpose": "DedekindFieldInverse supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P029L020.appendix_signed_inverse_exists"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_signed_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindFieldInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutField.lean"
+  },
+  {
+    "id": "support.helper_rational_cut_add_hom",
+    "kind": "supporting-lemma",
+    "purpose": "RationalCutAdditiveHomomorphism supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P029L037.appendix_rational_cut",
+      "P029L042.appendix_rational_cut_add"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_rational_cut_add_hom",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutAdditiveHomomorphism",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "support.helper_rational_cut_cast",
+    "kind": "supporting-lemma",
+    "purpose": "RationalCutAgreesWithFieldCast supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P029L037.appendix_rational_cut",
+      "support.helper_rational_cut_add_hom"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_rational_cut_cast",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalCutAgreesWithFieldCast",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutRationals.lean"
+  },
+  {
+    "id": "support.helper_lower_powers_lub",
+    "kind": "supporting-lemma",
+    "purpose": "RationalLowerPowersHavePowerAsSupremum supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P031L024.exercise_1_6_lower_powers"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_lower_powers_lub",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalLowerPowersHavePowerAsSupremum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "support.helper_real_power_eq_rpow",
+    "kind": "supporting-lemma",
+    "purpose": "SupremumPowerAgreesWithRealPower supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [
+      "P031L024.exercise_1_6_real_power",
+      "support.helper_lower_powers_lub"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_real_power_eq_rpow",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SupremumPowerAgreesWithRealPower",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "support.helper_eventually_small_reciprocal",
+    "kind": "supporting-lemma",
+    "purpose": "EventuallySmallPositiveReciprocals supplies infrastructure for the explicitly registered cut-field or exponent results.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_eventually_small_reciprocal",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EventuallySmallPositiveReciprocals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises01.lean"
+  },
+  {
+    "id": "support.helper_lex_vertical_upper_bound",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Characterize upper bounds of the imaginary axis: exactly the points with positive real coordinate.",
+    "dependencies": [
+      "P031L055.exercise_1_9_le"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_lex_vertical_upper_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.LexicographicVerticalLineUpperBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "support.helper_square_root_coordinates",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Verify the real-coordinate difference of squares and twice-product identities for the explicit complex root formula.",
+    "dependencies": [
+      "P031L060.exercise_1_10_root"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_square_root_coordinates",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexRootCoordinateIdentities",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
   }
 ]

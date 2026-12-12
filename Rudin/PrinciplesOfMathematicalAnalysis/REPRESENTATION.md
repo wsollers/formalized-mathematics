@@ -222,3 +222,29 @@ an axiom-free dependency report. No additional foundational axioms are added.
 Source-image review checks fidelity; Lean compilation checks the stated formal
 claims. Neither check substitutes for the other, and no complete-book claim
 is made while source review or mathematical proofs remain unfinished.
+
+## Cut-field completion and first exercises
+
+The cut field is constructed from the source's rational sets and operations.
+Signed multiplication uses zero cases and the sign of the product of positive
+absolute-value cuts; three theorems check the printed sign formulas. Additive
+and field structures are bundled only after their laws have been proved. No
+transport of real-number multiplication or real completeness is used for this
+construction. Inverses choose witnesses from the proved inverse-existence
+result. Classical choices and quotients are audited by the compiler.
+
+Rational lower rays preserve addition directly. An additive-homomorphism
+argument identifies them with rational casts in the newly constructed field;
+this proves multiplication preservation without circularly assuming it.
+Complete-field uniqueness uses Mathlib's ordered-field isomorphism theorem.
+Its conditional-complete-linear-order parameter bundles chosen suprema and
+infima, the standard complete-ordered-field representation.
+
+Exercises 6–7 use Mathlib real powers and logarithms to verify the source's
+supremum-defined powers and every stated construction estimate. These are
+complete proofs of the source statements, not an independent construction
+of Mathlib's exponential or logarithm from those exercises. The B(x) exponent
+bound is non-strict, as confirmed visually. Lexicographic complex order is a
+separate relation and never becomes an ordered-field instance. Exercise 15
+uses the complex Euclidean inner product, with an explicit bridge to the
+source finite sums and a criterion covering zero vectors.
