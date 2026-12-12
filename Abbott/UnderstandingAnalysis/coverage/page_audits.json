@@ -2011,9 +2011,9 @@
     ]
   },
   "78": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.5 and all exercises. Subsequence indices are strictly increasing positive naturals. The main BW theorem uses Mathlib compactness; the peak-term proof is explicit. Exercise 2.5.4 constructs midpoint intervals and uses both named assumptions. Page 78 begins section 2.6, which remains pending.",
+    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
     "source_text_sha256": "53dd70eedb3468c9b3fb9e9edaac9f999c722ea44c01559c109a6918448ef582",
     "item_ids": [
       "C02.exercise.2.5.5",
@@ -2024,12 +2024,117 @@
       "C02.exercise.2.5.8.a.ii",
       "C02.exercise.2.5.8.b.i",
       "C02.exercise.2.5.8.b.ii",
-      "C02.exercise.2.5.9"
+      "C02.exercise.2.5.9",
+      "C02.definition.2.6.1"
     ],
     "excluded_ids": [
       "P078L001",
       "P078L003",
-      "P078L005"
+      "P078L005",
+      "P078L029",
+      "P078L031",
+      "P078L033"
+    ]
+  },
+  "79": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "source_text_sha256": "28af50f21504d505d154e3d1ba8e4e3acd9bf8370e2b4dac92b752902cc76234",
+    "item_ids": [
+      "C02.theorem.2.6.2",
+      "C02.lemma.2.6.3",
+      "C02.theorem.2.6.4"
+    ],
+    "excluded_ids": [
+      "P079L001",
+      "P079L003",
+      "P079L005"
+    ]
+  },
+  "80": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "source_text_sha256": "7ebd8b8ba30183bf4e1b1d8c3cba10f7c0b45dbd63c414c1588a5168aaf5bb2e",
+    "item_ids": [],
+    "excluded_ids": [
+      "P080L001",
+      "P080L003",
+      "P080L007",
+      "P080L010",
+      "P080L014",
+      "P080L018",
+      "P080L023",
+      "P080L025",
+      "P080L027",
+      "P080L033",
+      "P080L053"
+    ]
+  },
+  "81": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "source_text_sha256": "6f02ca2b05a0751b02148a98830eab05c7f5644e9dfbecb454facc013945bb18",
+    "item_ids": [
+      "C02.theorem.P081L023",
+      "C02.theorem.P081L036",
+      "C02.theorem.P081L048",
+      "C02.theorem.P081L030",
+      "C02.theorem.P081L050"
+    ],
+    "excluded_ids": [
+      "P081L001",
+      "P081L003",
+      "P081L005",
+      "P081L008"
+    ]
+  },
+  "82": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "source_text_sha256": "455da9278a6fc34d3f9bff4f0e4f64f1a5d52980cccbd1482d844493c2dcc6cf",
+    "item_ids": [
+      "C02.exercise.2.6.1",
+      "C02.exercise.2.6.2.a",
+      "C02.exercise.2.6.2.b",
+      "C02.exercise.2.6.2.c",
+      "C02.exercise.2.6.2.d",
+      "C02.exercise.2.6.3.a",
+      "C02.exercise.2.6.3.b",
+      "C02.exercise.2.6.4.a",
+      "C02.exercise.2.6.4.b",
+      "C02.exercise.2.6.4.c",
+      "C02.definition.P082L027",
+      "C02.exercise.2.6.5.i",
+      "C02.exercise.2.6.5.ii",
+      "C02.definition.P082L034",
+      "C02.exercise.2.6.6.a"
+    ],
+    "excluded_ids": [
+      "P082L001",
+      "P082L003",
+      "P082L005"
+    ]
+  },
+  "83": {
+    "status": "in-progress",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "source_text_sha256": "5be7a6ba5fa6c37f22f5c744f86006ab6330b4d42885986a59149f5197fa579b",
+    "item_ids": [
+      "C02.exercise.2.6.6.b",
+      "C02.exercise.2.6.6.c",
+      "C02.exercise.2.6.7.a",
+      "C02.exercise.2.6.7.b",
+      "C02.exercise.2.6.7.c"
+    ],
+    "excluded_ids": [
+      "P083L001",
+      "P083L003",
+      "P083L005"
     ]
   }
 }

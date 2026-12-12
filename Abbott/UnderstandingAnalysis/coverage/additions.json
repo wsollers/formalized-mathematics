@@ -13280,5 +13280,769 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean",
     "mathlib_reference": null,
     "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.2.6.1",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 78,
+      "printed_page": "66",
+      "line_start": 34,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 2.6.1",
+    "summary": "Cauchy Sequence Epsilon Definition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_6_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CauchySequenceEpsilonDefinition",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean",
+    "mathlib_reference": "Real.dist_eq",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.2.6.2",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 79,
+      "printed_page": "67",
+      "line_start": 14,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.6.2",
+    "summary": "Every Convergent Sequence Is Cauchy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_6_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EveryConvergentSequenceIsCauchy",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "C02.definition.2.6.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.lemma.2.6.3",
+    "kind": "lemma",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 79,
+      "printed_page": "67",
+      "line_start": 25,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Lemma 2.6.3",
+    "summary": "Every Cauchy Sequence Is Bounded.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.lemma_2_6_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EveryCauchySequenceIsBounded",
+    "dependencies": [
+      "bridge.BoundedSequence"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean",
+    "mathlib_reference": "Set.range",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.2.6.4",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 79,
+      "printed_page": "67",
+      "line_start": 30,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.6.4",
+    "summary": "Cauchy Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_6_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CauchyCriterion",
+    "dependencies": [
+      "C02.lemma.2.6.3",
+      "C02.theorem.2.5.5",
+      "C02.theorem.2.6.2",
+      "bridge.CauchySequenceInheritsSubsequenceLimit"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P081L023",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 81,
+      "printed_page": "69",
+      "line_start": 21,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Monotone Convergence Implies Least Upper Bounds.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P081L023",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.MonotoneConvergenceImpliesLeastUpperBounds",
+    "dependencies": [
+      "C02.example.2.5.3",
+      "C02.exercise.2.4.4.b",
+      "C02.exercise.2.5.4",
+      "bridge.LeastUpperBoundPrinciple",
+      "bridge.MonotoneConvergencePrinciple",
+      "bridge.NestedIntervalPrinciple"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessRelationships.lean",
+    "mathlib_reference": "Set.mem_iInter",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P081L036",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 81,
+      "printed_page": "69",
+      "line_start": 34,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Real Completeness Principles Are Equivalent.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P081L036",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RealCompletenessPrinciplesAreEquivalent",
+    "dependencies": [
+      "C01.theorem.P028L023",
+      "C02.theorem.2.4.2",
+      "C02.theorem.2.5.5",
+      "C02.theorem.2.6.4",
+      "bridge.BolzanoWeierstrassPrinciple",
+      "bridge.CauchyConvergencePrinciple",
+      "bridge.LeastUpperBoundPrinciple",
+      "bridge.MonotoneConvergencePrinciple",
+      "bridge.NestedIntervalPrinciple",
+      "bridge.RealNestedIntervalPrinciple"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessRelationships.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P081L048",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 81,
+      "printed_page": "69",
+      "line_start": 46,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Bolzano Weierstrass Implies Archimedean Property.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P081L048",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.BolzanoWeierstrassImpliesArchimedeanProperty",
+    "dependencies": [
+      "C02.exercise.2.4.4.a",
+      "C02.exercise.2.6.7.a",
+      "bridge.BolzanoWeierstrassPrinciple"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessRelationships.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.1",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 6,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.1",
+    "summary": "Epsilon Proof Of Convergent Sequences Being Cauchy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EpsilonProofOfConvergentSequencesBeingCauchy",
+    "dependencies": [
+      "C02.theorem.2.6.2"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.2.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.2",
+    "summary": "Cauchy Sequence Need Not Be Monotone.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CauchySequenceNeedNotBeMonotone",
+    "dependencies": [
+      "C02.definition.2.4.1.iii",
+      "C02.theorem.2.6.2",
+      "bridge.AlternatingReciprocal",
+      "bridge.AlternatingReciprocalLimit",
+      "bridge.AlternatingReciprocalNotEventuallyMonotone"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.2.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 10,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.2",
+    "summary": "Cauchy Sequences Cannot Have Unbounded Subsequences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CauchySequencesCannotHaveUnboundedSubsequences",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "C02.lemma.2.6.3",
+      "bridge.BoundedSequence"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.2.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 11,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.2",
+    "summary": "Monotone Sequence With Cauchy Subsequence Converges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.MonotoneSequenceWithCauchySubsequenceConverges",
+    "dependencies": [
+      "C02.definition.2.4.1.iii",
+      "C02.exercise.2.5.2.d",
+      "C02.theorem.2.6.4"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.2.d",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 12,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.2",
+    "summary": "Unbounded Sequence Can Have ACauchy Subsequence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_2_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.UnboundedSequenceCanHaveACauchySubsequence",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "C02.theorem.2.6.2",
+      "bridge.BoundedSequence",
+      "bridge.PositiveNaturalsUnbounded",
+      "bridge.PositiveOddIndex",
+      "bridge.ShuffledEven",
+      "bridge.ShuffledOdd",
+      "bridge.ShuffledSequence"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.3.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 13,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.3",
+    "summary": "Direct Cauchy Proof For Sums.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DirectCauchyProofForSums",
+    "dependencies": [
+      "C02.definition.2.6.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.3.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 18,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.3",
+    "summary": "Direct Cauchy Proof For Products.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DirectCauchyProofForProducts",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "C02.definition.2.6.1",
+      "C02.lemma.2.6.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.4.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 19,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.4",
+    "summary": "Absolute Differences Of Cauchy Sequences Are Cauchy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteDifferencesOfCauchySequencesAreCauchy",
+    "dependencies": [
+      "C02.theorem.2.6.2",
+      "C02.theorem.2.6.4"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.4.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 22,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.4",
+    "summary": "Alternating Signs Can Destroy The Cauchy Property.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSignsCanDestroyTheCauchyProperty",
+    "dependencies": [
+      "C02.theorem.2.6.2",
+      "C02.theorem.2.6.4",
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingSignsDivergent"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.4.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.4",
+    "summary": "Floors Can Destroy The Cauchy Property.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_4_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.FloorsCanDestroyTheCauchyProperty",
+    "dependencies": [
+      "C02.theorem.2.6.2",
+      "C02.theorem.2.6.4",
+      "bridge.AlternatingReciprocal",
+      "bridge.AlternatingReciprocalFloorEven",
+      "bridge.AlternatingReciprocalFloorOdd",
+      "bridge.AlternatingReciprocalLimit",
+      "bridge.LimitOfFrequentConstant"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.P082L027",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 25,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Pseudo Cauchy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P082L027",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.PseudoCauchy",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/PseudoCauchy.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.5.i",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 28,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.5",
+    "summary": "Pseudo Cauchy Sequence Can Be Unbounded.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_5_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.PseudoCauchySequenceCanBeUnbounded",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "C02.definition.2.3.1",
+      "C02.definition.P082L027",
+      "C02.theorem.P070L182",
+      "bridge.BoundedSequence",
+      "bridge.HarmonicPartialSumIncrement",
+      "bridge.PositivePartialSum",
+      "bridge.PositiveReciprocalTendstoZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/PseudoCauchy.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.5.ii",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.5",
+    "summary": "Sum Of Pseudo Cauchy Sequences Is Pseudo Cauchy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_5_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SumOfPseudoCauchySequencesIsPseudoCauchy",
+    "dependencies": [
+      "C02.definition.P082L027"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/PseudoCauchy.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.P082L034",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Quasi Increasing.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P082L034",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.QuasiIncreasing",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/QuasiIncreasing.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.6.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "line_start": 35,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.6",
+    "summary": "Quasi Increasing Need Not Be Eventually Monotone.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.QuasiIncreasingNeedNotBeEventuallyMonotone",
+    "dependencies": [
+      "C02.definition.P082L034",
+      "C02.theorem.2.6.2",
+      "bridge.AlternatingReciprocal",
+      "bridge.AlternatingReciprocalLimit",
+      "bridge.AlternatingReciprocalNotEventuallyMonotone",
+      "bridge.CauchyImpliesQuasiIncreasing"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/QuasiIncreasing.lean",
+    "mathlib_reference": "Set.Ici",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.6.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.6",
+    "summary": "Divergent Quasi Increasing Sequence Need Not Be Eventually Monotone.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DivergentQuasiIncreasingSequenceNeedNotBeEventuallyMonotone",
+    "dependencies": [
+      "C01.theorem.1.4.2.i",
+      "C02.definition.2.2.9",
+      "C02.definition.2.3.1",
+      "C02.definition.P082L034",
+      "C02.exercise.2.6.6.a",
+      "C02.theorem.2.3.2",
+      "bridge.MonotonePlusQuasiIncreasing",
+      "bridge.SteppedOscillation",
+      "bridge.SteppedOscillationEven",
+      "bridge.SteppedOscillationNotEventuallyMonotone"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/QuasiIncreasing.lean",
+    "mathlib_reference": "Nat.cast_le; Nat.div_le_div_right; Set.Ici",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.6.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "line_start": 7,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.6",
+    "summary": "Bounded Quasi Increasing Sequence Converges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.BoundedQuasiIncreasingSequenceConverges",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "C02.definition.P082L034",
+      "bridge.BoundedSequence",
+      "bridge.BoundedSequenceOrderBounds"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/QuasiIncreasing.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.7.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "line_start": 9,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.7",
+    "summary": "Bolzano Weierstrass Implies Monotone Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.BolzanoWeierstrassImpliesMonotoneConvergence",
+    "dependencies": [
+      "C02.exercise.2.5.2.d",
+      "bridge.BolzanoWeierstrassPrinciple",
+      "bridge.MonotoneConvergencePrinciple"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.7.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "line_start": 17,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.7",
+    "summary": "Cauchy Criterion And Geometric Decay Imply Bolzano Weierstrass.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CauchyCriterionAndGeometricDecayImplyBolzanoWeierstrass",
+    "dependencies": [
+      "bridge.BolzanoWeierstrassPrinciple",
+      "bridge.BoundedSequenceHasCauchySubsequence",
+      "bridge.CauchyConvergencePrinciple",
+      "bridge.PositiveCountTendstoIffNat"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.6.7.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "line_start": 20,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.6.7",
+    "summary": "Archimedean Rationals Are Not Complete.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_6_7_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ArchimedeanRationalsAreNotComplete",
+    "dependencies": [
+      "C01.theorem.P029L058"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P081L030",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 81,
+      "printed_page": "69",
+      "line_start": 24,
+      "line_end": 33
+    },
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Nested interval property does not force the Archimedean property.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P081L030",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NonArchimedeanNestedIntervalCountermodel",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessCountermodels.lean",
+    "mathlib_reference": null,
+    "representation_note": "A non-Archimedean ordered-field countermodel with the stated completeness property remains to be formalized. Not asserted for Mathlib reals, which are Archimedean, and not counted verified.",
+    "issue_id": "completeness-nonarchimedean-countermodels"
+  },
+  {
+    "id": "C02.theorem.P081L050",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 81,
+      "printed_page": "69",
+      "line_start": 44,
+      "line_end": 50
+    },
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cauchy completeness does not force the Archimedean property.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P081L050",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NonArchimedeanCauchyCompleteCountermodel",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessCountermodels.lean",
+    "mathlib_reference": null,
+    "representation_note": "A non-Archimedean ordered-field countermodel with the stated completeness property remains to be formalized. Not asserted for Mathlib reals, which are Archimedean, and not counted verified.",
+    "issue_id": "completeness-nonarchimedean-countermodels"
   }
 ]

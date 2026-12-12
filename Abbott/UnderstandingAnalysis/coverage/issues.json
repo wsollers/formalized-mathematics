@@ -124,5 +124,11 @@
     "status": "resolved",
     "issue": "The displayed strict estimate s_(2^k)>1+k/2 fails at k=0 and k=1, where equality holds.",
     "resolution": "Prove the weak estimate for every natural k and the strict estimate for k>=2; this restriction matches the nontrivial grouped blocks in the displayed argument. Harmonic divergence and unboundedness are separately proved."
+  },
+  {
+    "id": "completeness-nonarchimedean-countermodels",
+    "status": "open",
+    "issue": "The source asserts that NIP and Cauchy completeness individually do not force the Archimedean property.",
+    "resolution": "The real-valued analytic results and explicit implication exercises are proved; separate non-Archimedean ordered-field countermodels remain to be constructed. These two reports are inventoried but unproved."
   }
 ]

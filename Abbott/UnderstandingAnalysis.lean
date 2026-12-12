@@ -64,3 +64,9 @@ import Abbott.UnderstandingAnalysis.Chapter02.SubsequenceExamples
 import Abbott.UnderstandingAnalysis.Chapter02.RegroupedSeries
 import Abbott.UnderstandingAnalysis.Chapter02.PeakTerms
 import Abbott.UnderstandingAnalysis.Chapter02.NestedIntervalCompleteness
+import Abbott.UnderstandingAnalysis.Chapter02.CauchySequences
+import Abbott.UnderstandingAnalysis.Chapter02.CauchyExamples
+import Abbott.UnderstandingAnalysis.Chapter02.PseudoCauchy
+import Abbott.UnderstandingAnalysis.Chapter02.QuasiIncreasing
+import Abbott.UnderstandingAnalysis.Chapter02.CauchySubsequences
+import Abbott.UnderstandingAnalysis.Chapter02.CompletenessRelationships

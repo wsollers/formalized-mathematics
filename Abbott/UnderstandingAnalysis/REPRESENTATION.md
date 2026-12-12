@@ -151,3 +151,14 @@ Regrouping uses actual finite consecutive blocks with telescoping partial sums.
 Exercise 2.5.4 constructs midpoint intervals with non-upper-bound left endpoints
 and upper-bound right endpoints; its named NIP and geometric-decay assumptions
 produce the least upper bound, without using a supremum existence theorem.
+
+Section 2.6: use Mathlib CauchySeq and its epsilon equivalence. Sum and
+product proofs use direct estimates, not the Cauchy convergence criterion.
+Pseudo-Cauchy and quasi-increasing predicates retain the source quantifiers.
+The Cauchy-subsequence construction bisects intervals containing infinitely
+many terms and selects increasing indices; geometric decay is an explicit
+assumption, and the Cauchy criterion is applied only after that construction.
+Completeness equivalences in CompletenessRelationships concern Mathlib reals,
+not relative derivability over an unspecified field theory. The source claims
+about non-Archimedean NIP and Cauchy-complete countermodels remain inventoried
+and unproved, separately from the verified real analysis and exercises.

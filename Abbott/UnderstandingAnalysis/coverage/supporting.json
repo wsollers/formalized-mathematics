@@ -2318,5 +2318,330 @@
       "bridge.UpperBoundBisection",
       "bridge.UpperBoundBisectionStep"
     ]
+  },
+  {
+    "id": "bridge.CauchySequenceInheritsSubsequenceLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.CauchySequenceInheritsSubsequenceLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Cauchy Sequence Inherits Subsequence Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "C02.definition.2.6.1",
+      "C02.theorem.P075L010",
+      "bridge.SubsequentialLimit"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingReciprocal",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingReciprocal",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Alternating Reciprocal.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSigns"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingReciprocalLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingReciprocalLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Alternating Reciprocal Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.exercise.2.3.9.a",
+      "bridge.AlternatingReciprocal",
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingSignsBounded",
+      "bridge.PositiveReciprocalTendstoZero"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingReciprocalEven",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingReciprocalEven",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Alternating Reciprocal Even.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingReciprocal",
+      "bridge.AlternatingSignsEven"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingReciprocalOdd",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingReciprocalOdd",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Alternating Reciprocal Odd.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingReciprocal",
+      "bridge.AlternatingSignsOdd"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingReciprocalNotEventuallyMonotone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingReciprocalNotEventuallyMonotone",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Alternating Reciprocal Not Eventually Monotone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingReciprocal",
+      "bridge.AlternatingReciprocalEven",
+      "bridge.AlternatingReciprocalOdd"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingReciprocalFloorEven",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingReciprocalFloorEven",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Alternating Reciprocal Floor Even.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingReciprocal",
+      "bridge.AlternatingReciprocalEven"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingReciprocalFloorOdd",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingReciprocalFloorOdd",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Alternating Reciprocal Floor Odd.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingReciprocal",
+      "bridge.AlternatingReciprocalOdd"
+    ]
+  },
+  {
+    "id": "bridge.PseudoCauchyIffIncrementsNull",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PseudoCauchyIffIncrementsNull",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Pseudo Cauchy Iff Increments Null.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/PseudoCauchy.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "C02.definition.P082L027"
+    ]
+  },
+  {
+    "id": "bridge.HarmonicPartialSumIncrement",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPartialSumIncrement",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Harmonic Partial Sum Increment.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/PseudoCauchy.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositivePartialSum"
+    ]
+  },
+  {
+    "id": "bridge.CauchyImpliesQuasiIncreasing",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.CauchyImpliesQuasiIncreasing",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Cauchy Implies Quasi Increasing.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/QuasiIncreasing.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.6.1",
+      "C02.definition.P082L034"
+    ]
+  },
+  {
+    "id": "bridge.MonotonePlusQuasiIncreasing",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.MonotonePlusQuasiIncreasing",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Monotone Plus Quasi Increasing.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/QuasiIncreasing.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P082L034"
+    ]
+  },
+  {
+    "id": "bridge.SteppedOscillation",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SteppedOscillation",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Stepped Oscillation.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/QuasiIncreasing.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingReciprocal"
+    ]
+  },
+  {
+    "id": "bridge.SteppedOscillationEven",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SteppedOscillationEven",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Stepped Oscillation Even.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/QuasiIncreasing.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingReciprocalEven",
+      "bridge.SteppedOscillation"
+    ]
+  },
+  {
+    "id": "bridge.SteppedOscillationOdd",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SteppedOscillationOdd",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Stepped Oscillation Odd.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/QuasiIncreasing.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingReciprocalOdd",
+      "bridge.SteppedOscillation"
+    ]
+  },
+  {
+    "id": "bridge.SteppedOscillationNotEventuallyMonotone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SteppedOscillationNotEventuallyMonotone",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Stepped Oscillation Not Eventually Monotone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/QuasiIncreasing.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SteppedOscillation",
+      "bridge.SteppedOscillationEven",
+      "bridge.SteppedOscillationOdd"
+    ]
+  },
+  {
+    "id": "bridge.BolzanoWeierstrassPrinciple",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.BolzanoWeierstrassPrinciple",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Bolzano Weierstrass Principle.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.BoundedSequence",
+      "bridge.SubsequentialLimit"
+    ]
+  },
+  {
+    "id": "bridge.CauchyConvergencePrinciple",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.CauchyConvergencePrinciple",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Cauchy Convergence Principle.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FrequentInterval",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FrequentInterval",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Frequent Interval.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FrequentHalf",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FrequentHalf",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Frequent Half.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.FrequentInterval"
+    ]
+  },
+  {
+    "id": "bridge.FrequentHalfProperties",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FrequentHalfProperties",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Frequent Half Properties.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.FrequentHalf",
+      "bridge.FrequentInterval"
+    ]
+  },
+  {
+    "id": "bridge.FrequentIntervals",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FrequentIntervals",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Frequent Intervals.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.FrequentHalf"
+    ]
+  },
+  {
+    "id": "bridge.FrequentIntervalsProperties",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FrequentIntervalsProperties",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Frequent Intervals Properties.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.FrequentHalf",
+      "bridge.FrequentHalfProperties",
+      "bridge.FrequentInterval",
+      "bridge.FrequentIntervals"
+    ]
+  },
+  {
+    "id": "bridge.FrequentIntervalsNested",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FrequentIntervalsNested",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Frequent Intervals Nested.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.FrequentHalfProperties",
+      "bridge.FrequentIntervals",
+      "bridge.FrequentIntervalsProperties"
+    ]
+  },
+  {
+    "id": "bridge.BoundedSequenceHasCauchySubsequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.BoundedSequenceHasCauchySubsequence",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Bounded Sequence Has Cauchy Subsequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "bridge.BoundedSequence",
+      "bridge.FrequentIntervals",
+      "bridge.FrequentIntervalsNested",
+      "bridge.FrequentIntervalsProperties",
+      "bridge.LiftSubsequenceIndex",
+      "bridge.LiftSubsequenceStrictMono"
+    ]
+  },
+  {
+    "id": "bridge.LeastUpperBoundPrinciple",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.LeastUpperBoundPrinciple",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Least Upper Bound Principle.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessRelationships.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RealNestedIntervalPrinciple",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RealNestedIntervalPrinciple",
+    "readable_alias": null,
+    "purpose": "Section 2.6 supporting construction or proof: Real Nested Interval Principle.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessRelationships.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.exercise.2.4.4.b",
+      "C02.theorem.2.4.2",
+      "bridge.NestedIntervalPrinciple"
+    ]
   }
 ]
