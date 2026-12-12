@@ -16628,12 +16628,24 @@
     "original_identifier": "exercise 3 14",
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
-    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice.",
-    "status": "inventoried",
-    "dependencies": [],
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P056L012.diverges",
+      "P065L008.definition_3_16_upper",
+      "P089L012.exercise_3_14_mean",
+      "P089L012.exercise_3_14a",
+      "P089L012.exercise_3_14b",
+      "P089L012.exercise_3_14_weighted_difference",
+      "P089L012.exercise_3_14d",
+      "P089L012.exercise_3_14c",
+      "P089L012.exercise_3_14e"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CesaroMeansAndTauberianConverses",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ArithmeticMeansAndTauberianConverseResults",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14 : (∀ s : ℕ → ℂ,∀ l,definition_3_1 s l → definition_3_1 (exercise_3_14_mean s) l) ∧ (diverges (fun n : ℕ => Complex.I^n) ∧ definition_3_1 (exercise_3_14_mean (fun n : ℕ => Complex.I^n)) 0) ∧ (∃ s : ℕ → ℝ,(∀ n,0<s n) ∧ definition_3_16_upper s=⊤ ∧ definition_3_1 (fun n : ℕ => (∑ i ∈ Finset.range (n+1),s i)/((n:ℝ)+1)) 0) ∧ (∀ s : ℕ → ℂ,∀ l,definition_3_1 (exercise_3_14_mean s) l → definition_3_1 (exercise_3_14_weighted_difference s) 0 → definition_3_1 s l) ∧ (∀ s : ℕ → ℂ,∀ l M,(∀ n,‖exercise_3_14_weighted_difference s n‖≤M) → definition_3_1 (exercise_3_14_mean s) l → definition_3_1 s l)"
   },
   {
     "id": "P090L013.exercise_3_15",
@@ -16650,11 +16662,31 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P057L009.sequence_bounded",
+      "P068L003.definition_3_21",
+      "P080L048.absolute_convergence",
+      "P084L040.definition_3_52",
+      "P065L008.definition_3_16_upper",
+      "P068L003.definition_3_21_converges",
+      "P068L003.definition_3_21_diverges",
+      "P074L045.theorem_3_33_roots",
+      "P090L013.exercise_3_15_cauchy",
+      "P090L013.exercise_3_15_terms",
+      "P090L013.exercise_3_15_comparison",
+      "P090L013.exercise_3_15_root",
+      "P090L013.exercise_3_15_ratio",
+      "P090L013.exercise_3_15_dirichlet",
+      "P090L013.exercise_3_15_absolute_implies",
+      "P090L013.exercise_3_15_algebra",
+      "P090L013.exercise_3_15_rearrangements"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanSeriesExtensions",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SeriesTestsExtendToEuclideanSpaces",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15 (k : ℕ) (a b : ℕ → EuclideanSpace ℝ (Fin k)) (c : ℕ → ℝ) (A B : EuclideanSpace ℝ (Fin k)) (r : ℝ) (e : Equiv.Perm ℕ) : (definition_3_21_converges a ↔ ∀ ε > (0:ℝ), ∃ N, ∀ n m : ℕ, N ≤ n → n ≤ m → ‖∑ i ∈ Finset.Ico n m,a i‖ ≤ ε) ∧ (definition_3_21_converges a → definition_3_1 a 0) ∧ (definition_3_21_converges c → (∀ᶠ n in atTop, ‖a n‖ ≤ c n) → definition_3_21_converges a) ∧ (definition_3_16_upper (theorem_3_33_roots a) < 1 → definition_3_21_converges a ∧ Summable (fun n => ‖a n‖)) ∧ (1 < definition_3_16_upper (theorem_3_33_roots a) → definition_3_21_diverges a) ∧ ((∀ᶠ n in atTop,a n ≠ 0) → definition_3_16_upper (fun n => ‖a (n+1)‖/‖a n‖) < 1 → definition_3_21_converges a ∧ Summable (fun n => ‖a n‖)) ∧ ((∀ᶠ n in atTop,a n ≠ 0) → (∀ᶠ n in atTop,1 ≤ ‖a (n+1)‖/‖a n‖) → definition_3_21_diverges a) ∧ (sequence_bounded (fun n => ∑ i ∈ Finset.range n,a i) → Antitone c → definition_3_1 c 0 → definition_3_21_converges (fun n => c n • a n)) ∧ (absolute_convergence a → definition_3_21_converges a) ∧ (definition_3_21 a A → definition_3_21 b B → definition_3_21 (fun n => a n+b n) (A+B) ∧ definition_3_21 (fun n => r • a n) (r • A)) ∧ (absolute_convergence a → definition_3_21 a A → absolute_convergence (definition_3_52 a e) ∧ definition_3_21 (definition_3_52 a e) A)"
   },
   {
     "id": "P090L018.exercise_3_16",
@@ -16671,11 +16703,19 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "For alpha>0 and x1>sqrt(alpha), Newton averaging decreases to sqrt(alpha); exact quadratic error identity and double-exponential estimate with beta=2sqrt(alpha); alpha=3,x1=2 gives epsilon1/beta<1/10, epsilon5<4*10^(-16), epsilon6<4*10^(-32).",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P090L018.exercise_3_16_iterate",
+      "P090L018.exercise_3_16_decreasing",
+      "P090L018.exercise_3_16_limit",
+      "P090L018.exercise_3_16_error",
+      "P090L018.exercise_3_16_double_exponential"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_16",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonSquareRootIteration",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonSquareRootIterationAndQuadraticConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
+    "formal_statement": "theorem exercise_3_16 (a x : ℝ) (ha : 0 < a) (hx : Real.sqrt a < x) : StrictAnti (exercise_3_16_iterate a x) ∧ definition_3_1 (exercise_3_16_iterate a x) (Real.sqrt a) ∧ (∀ n, exercise_3_16_iterate a x (n+1)-Real.sqrt a = (exercise_3_16_iterate a x n-Real.sqrt a)^2/(2*exercise_3_16_iterate a x n) ∧ (exercise_3_16_iterate a x n-Real.sqrt a)^2/(2*exercise_3_16_iterate a x n) < (exercise_3_16_iterate a x n-Real.sqrt a)^2/(2*Real.sqrt a)) ∧ (∀ n, exercise_3_16_iterate a x (n+1)-Real.sqrt a < (2*Real.sqrt a)*((x-Real.sqrt a)/(2*Real.sqrt a))^(2^(n+1)))"
   },
   {
     "id": "P090L034.exercise_3_17",
@@ -21476,5 +21516,1016 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootTailNormalizationConverges",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTails.lean",
     "formal_statement": "theorem exercise_3_12b (a : ℕ → ℝ) (ha : ∀ n,0<a n) (hs : definition_3_21_converges a) : definition_3_21_converges (fun n => a n/Real.sqrt (exercise_3_12_tail a n))"
+  },
+  {
+    "id": "P089L049.tauber_strict_zero_bound_original",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 49,
+      "line_end": 49
+    },
+    "original_identifier": "Exercise 14(e), strict block estimate",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The printed strict estimate norm(sn-si)<M*epsilon without requiring M>0; M=0 is permitted by the preceding boundedness hypothesis.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.tauber_strict_zero_bound_original",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrintedStrictTauberianEstimateAtZeroBound",
+    "lean_file": null,
+    "statement_validity": "false-as-stated",
+    "issue_id": "TAUBER-STRICT-ZERO-BOUND"
+  },
+  {
+    "id": "P089L012.exercise_3_14_mean",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14_mean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ArithmeticMeansOfComplexSequences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "def exercise_3_14_mean (s : ℕ → ℂ) (n : ℕ) : ℂ"
+  },
+  {
+    "id": "P089L012.exercise_3_14a",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P089L012.exercise_3_14_mean",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergenceImpliesConvergenceOfArithmeticMeans",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14a (s : ℕ → ℂ) (l : ℂ) (hs : definition_3_1 s l) : definition_3_1 (exercise_3_14_mean s) l"
+  },
+  {
+    "id": "P089L012.exercise_3_14b",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P056L012.diverges",
+      "P057L013.example_3_1d",
+      "P089L012.exercise_3_14_mean",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_unit_circle_geometric_bound"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DivergentSequenceWithMeansConvergingToZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14b : diverges (fun n : ℕ => Complex.I^n) ∧ definition_3_1 (exercise_3_14_mean (fun n : ℕ => Complex.I^n)) 0"
+  },
+  {
+    "id": "P089L012.exercise_3_14_weighted_difference",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14_weighted_difference",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IndexWeightedSuccessiveDifferences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "def exercise_3_14_weighted_difference (s : ℕ → ℂ) (n : ℕ) : ℂ"
+  },
+  {
+    "id": "P089L012.exercise_3_14d_identity",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P089L012.exercise_3_14_mean",
+      "P089L012.exercise_3_14_weighted_difference",
+      "support.ch03.helper_weighted_difference_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14d_identity",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DifferenceBetweenSequenceAndMeanIsWeightedDifferenceMean",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14d_identity (s : ℕ → ℂ) (n : ℕ) : s n-exercise_3_14_mean s n = exercise_3_14_mean (exercise_3_14_weighted_difference s) n"
+  },
+  {
+    "id": "P089L012.exercise_3_14d",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P089L012.exercise_3_14_mean",
+      "P089L012.exercise_3_14a",
+      "P089L012.exercise_3_14_weighted_difference",
+      "P089L012.exercise_3_14d_identity",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CesaroTauberianConverseForVanishingWeightedDifferences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14d (s : ℕ → ℂ) (l : ℂ) (hs : definition_3_1 (exercise_3_14_mean s) l) (hd : definition_3_1 (exercise_3_14_weighted_difference s) 0) : definition_3_1 s l"
+  },
+  {
+    "id": "P089L012.exercise_3_14c_sequence",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch03.helper_cesaro_sparse_weight"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14c_sequence",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveUnboundedSequenceWithVanishingMeans",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "def exercise_3_14c_sequence (n : ℕ) : ℝ"
+  },
+  {
+    "id": "P089L012.exercise_3_14c_positive",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P089L012.exercise_3_14c_sequence",
+      "support.ch03.helper_cesaro_sparse_weight"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14c_positive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UnboundedMeanCounterexampleIsStrictlyPositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14c_positive (n : ℕ) : 0<exercise_3_14c_sequence n"
+  },
+  {
+    "id": "P089L012.exercise_3_14c_means",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P089L012.exercise_3_14c_sequence",
+      "support.ch03.helper_summable_weighted_means",
+      "support.ch03.helper_cesaro_sparse_weight",
+      "support.ch03.helper_cesaro_sparse_weight_summable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14c_means",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UnboundedPositiveSequenceMeansTendToZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14c_means : Tendsto (fun n : ℕ => (∑ i ∈ Finset.range (n+1),exercise_3_14c_sequence i)/((n:ℝ)+1)) atTop (𝓝 0)"
+  },
+  {
+    "id": "P089L012.exercise_3_14c_upper",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16_upper",
+      "P089L012.exercise_3_14c_sequence",
+      "support.ch03.helper_cesaro_sparse_weight"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14c_upper",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveMeanCounterexampleHasInfiniteUpperLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14c_upper : definition_3_16_upper exercise_3_14c_sequence=⊤"
+  },
+  {
+    "id": "P089L012.exercise_3_14c",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P065L008.definition_3_16_upper",
+      "P089L012.exercise_3_14c_sequence",
+      "P089L012.exercise_3_14c_positive",
+      "P089L012.exercise_3_14c_means",
+      "P089L012.exercise_3_14c_upper",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.StrictlyPositiveInfiniteLimsupWithZeroArithmeticMeanLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14c : ∃ s : ℕ → ℝ, (∀ n,0<s n) ∧ definition_3_16_upper s=⊤ ∧ definition_3_1 (fun n : ℕ => (∑ i ∈ Finset.range (n+1),s i)/((n:ℝ)+1)) 0"
+  },
+  {
+    "id": "P089L012.exercise_3_14e_difference_bound",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P089L012.exercise_3_14_weighted_difference"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14e_difference_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BoundedWeightedDifferencesControlFiniteBlocks",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14e_difference_bound (s : ℕ → ℂ) (M : ℝ) (hM : ∀ n,‖exercise_3_14_weighted_difference s n‖≤M) (i j : ℕ) (hij : i≤j) : ‖s j-s i‖ ≤ ((j-i:ℕ):ℝ)*M/((i:ℝ)+1)"
+  },
+  {
+    "id": "P089L012.exercise_3_14e_identity",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P089L012.exercise_3_14_mean"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14e_identity",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CesaroBlockComparisonIdentity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14e_identity (s : ℕ → ℂ) (m n : ℕ) (hmn : m<n) : s n-exercise_3_14_mean s n = (((m:ℂ)+1)/((n:ℂ)-(m:ℂ)))*(exercise_3_14_mean s n-exercise_3_14_mean s m) + (1/((n:ℂ)-(m:ℂ)))*(∑ i ∈ Finset.Ico (m+1) (n+1),(s n-s i))"
+  },
+  {
+    "id": "P089L012.exercise_3_14e",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P089L012.exercise_3_14_mean",
+      "P089L012.exercise_3_14_weighted_difference",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_cesaro_block_bound"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14e",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CesaroTauberianConverseForBoundedWeightedDifferences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14e (s : ℕ → ℂ) (l : ℂ) (M : ℝ) (hM : ∀ n,‖exercise_3_14_weighted_difference s n‖≤M) (hs : definition_3_1 (exercise_3_14_mean s) l) : definition_3_1 s l"
+  },
+  {
+    "id": "P089L012.exercise_3_14e_floor_selection",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14e_floor_selection",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventualIntegerSelectionForTauberianOutline",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14e_floor_selection (ε : ℝ) (hε : 0<ε) (n : ℕ) (hn : ε≤(n:ℝ)) : ∃ m : ℕ, (m:ℝ)≤((n:ℝ)-ε)/(1+ε) ∧ ((n:ℝ)-ε)/(1+ε)<(m:ℝ)+1 ∧ m<n ∧ ((m:ℝ)+1)/((n:ℝ)-(m:ℝ))≤1/ε ∧ (((n:ℝ)-(m:ℝ)-1)/((m:ℝ)+2))<ε"
+  },
+  {
+    "id": "P089L012.exercise_3_14e_uniform_bound",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P089L012.exercise_3_14_weighted_difference",
+      "P089L012.exercise_3_14e_difference_bound"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14e_uniform_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UniformDifferenceBoundOverSourceBlock",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14e_uniform_bound (s : ℕ → ℂ) (M : ℝ) (hM : ∀ n,‖exercise_3_14_weighted_difference s n‖≤M) (m n i : ℕ) (hmi : m < i) (hin : i ≤ n) : ‖s n-s i‖ ≤ ((n-m-1:ℕ):ℝ)*M/((m:ℝ)+2)"
+  },
+  {
+    "id": "P089L012.exercise_3_14e_strict_corrected",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 89,
+      "printed_page": "80",
+      "line_start": 12,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 3 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define sigma_n=(s0+...+sn)/(n+1). (a) preserve limits; (b) divergent sequence with means tending to zero; (c) positive sequence with infinite limsup and means tending to zero; (d) weighted-difference identity and converse when n*(sn-s(n-1)) tends to zero; (e) bounded n*(sn-s(n-1)) suffices, including all displayed block estimates and index choice. The M=0 strict block-estimate original is separately disputed; the main conclusion holds for nonnegative M, with the strict intermediate estimate proved for positive M and the index choice used eventually.",
+    "status": "verified",
+    "dependencies": [
+      "P089L012.exercise_3_14_weighted_difference",
+      "P089L012.exercise_3_14e_floor_selection",
+      "P089L012.exercise_3_14e_uniform_bound"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_14e_strict_corrected",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrintedStrictTauberianBlockEstimateWithPositiveBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "formal_statement": "theorem exercise_3_14e_strict_corrected (s : ℕ → ℂ) (M : ℝ) (hMpos : 0<M) (hM : ∀ n,‖exercise_3_14_weighted_difference s n‖≤M) (ε : ℝ) (hε : 0<ε) (n : ℕ) (hn : ε≤(n:ℝ)) : ∃ m : ℕ,m<n ∧ ((m:ℝ)+1)/((n:ℝ)-(m:ℝ))≤1/ε ∧ ∀ i : ℕ,m < i → i ≤ n → ‖s n-s i‖<M*ε"
+  },
+  {
+    "id": "P090L013.exercise_3_15_series",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P068L003.definition_3_21"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_series",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanSeriesAsLimitsOfPartialSums",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "def exercise_3_15_series (k : ℕ) (a : ℕ → EuclideanSpace ℝ (Fin k)) (s : EuclideanSpace ℝ (Fin k)) : Prop"
+  },
+  {
+    "id": "P090L013.exercise_3_15_absolute",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P080L048.absolute_convergence"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_absolute",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsoluteConvergenceOfEuclideanSeries",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "def exercise_3_15_absolute (k : ℕ) (a : ℕ → EuclideanSpace ℝ (Fin k)) : Prop := absolute_convergence a"
+  },
+  {
+    "id": "P090L013.exercise_3_15_cauchy",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P068L046.theorem_3_22",
+      "P068L003.definition_3_21_converges"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_cauchy",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanSeriesCauchyCriterion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_cauchy (k : ℕ) (a : ℕ → EuclideanSpace ℝ (Fin k)) : definition_3_21_converges a ↔ ∀ ε>(0:ℝ),∃ N,∀ n m : ℕ,N≤n → n≤m → ‖∑ i ∈ Finset.Ico n m,a i‖≤ε"
+  },
+  {
+    "id": "P090L013.exercise_3_15_terms",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P068L003.definition_3_21_converges",
+      "P069L007.theorem_3_23_terms"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_terms",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentEuclideanSeriesTermsVanish",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_terms (k : ℕ) (a : ℕ → EuclideanSpace ℝ (Fin k)) (ha : definition_3_21_converges a) : definition_3_1 a 0 := theorem_3_23_terms a ha"
+  },
+  {
+    "id": "P090L013.exercise_3_15_comparison",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P068L003.definition_3_21_converges",
+      "P069L023.theorem_3_25a"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_comparison",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanSeriesComparisonTest",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_comparison (k : ℕ) (a : ℕ → EuclideanSpace ℝ (Fin k)) (c : ℕ → ℝ) (hc : definition_3_21_converges c) (h : ∀ᶠ n in atTop,‖a n‖≤c n) : definition_3_21_converges a"
+  },
+  {
+    "id": "P090L013.exercise_3_15_root",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16_upper",
+      "P068L003.definition_3_21_converges",
+      "P068L003.definition_3_21_diverges",
+      "P074L045.theorem_3_33_roots",
+      "P074L045.theorem_3_33_converges",
+      "P074L045.theorem_3_33_diverges"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_root",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanSeriesRootTest",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_root (k : ℕ) (a : ℕ → EuclideanSpace ℝ (Fin k)) : (definition_3_16_upper (theorem_3_33_roots a)<1 → definition_3_21_converges a ∧ Summable (fun n => ‖a n‖)) ∧ (1<definition_3_16_upper (theorem_3_33_roots a) → definition_3_21_diverges a)"
+  },
+  {
+    "id": "P090L013.exercise_3_15_ratio",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16_upper",
+      "P068L003.definition_3_21_converges",
+      "P068L003.definition_3_21_diverges",
+      "P075L030.theorem_3_34_converges",
+      "P075L030.theorem_3_34_diverges"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_ratio",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanSeriesRatioTest",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_ratio (k : ℕ) (a : ℕ → EuclideanSpace ℝ (Fin k)) (hne : ∀ᶠ n in atTop,a n ≠ 0) : (definition_3_16_upper (fun n => ‖a (n+1)‖/‖a n‖)<1 → definition_3_21_converges a ∧ Summable (fun n => ‖a n‖)) ∧ ((∀ᶠ n in atTop,1≤‖a (n+1)‖/‖a n‖) → definition_3_21_diverges a)"
+  },
+  {
+    "id": "P090L013.exercise_3_15_dirichlet",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P057L009.sequence_bounded",
+      "P068L003.definition_3_21_converges",
+      "support.ch02.helper_bounded_iff",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_series_cauchy_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_dirichlet",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanSeriesDirichletTest",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_dirichlet (k : ℕ) (a : ℕ → EuclideanSpace ℝ (Fin k)) (b : ℕ → ℝ) (hA : sequence_bounded (fun n => ∑ i ∈ Finset.range n,a i)) (hb : Antitone b) (hb0 : definition_3_1 b 0) : definition_3_21_converges (fun n => b n • a n)"
+  },
+  {
+    "id": "P090L013.exercise_3_15_absolute_implies",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P080L048.absolute_convergence",
+      "P080L052.theorem_3_45",
+      "P068L003.definition_3_21_converges"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_absolute_implies",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsoluteEuclideanConvergenceImpliesConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_absolute_implies (k : ℕ) (a : ℕ → EuclideanSpace ℝ (Fin k)) (ha : absolute_convergence a) : definition_3_21_converges a := theorem_3_45 a ha"
+  },
+  {
+    "id": "P090L013.exercise_3_15_algebra",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P068L003.definition_3_21",
+      "support.ch03.helper_series_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_algebra",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AdditionAndScalingOfEuclideanSeries",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_algebra (k : ℕ) (a b : ℕ → EuclideanSpace ℝ (Fin k)) (A B : EuclideanSpace ℝ (Fin k)) (c : ℝ) (ha : definition_3_21 a A) (hb : definition_3_21 b B) : definition_3_21 (fun n => a n+b n) (A+B) ∧ definition_3_21 (fun n => c • a n) (c • A)"
+  },
+  {
+    "id": "P090L013.exercise_3_15_rearrangements",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P068L003.definition_3_21",
+      "P080L048.absolute_convergence",
+      "P084L040.definition_3_52",
+      "P087L003.theorem_3_55"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_rearrangements",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsoluteEuclideanRearrangementsPreserveTheSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_rearrangements (k : ℕ) (a : ℕ → EuclideanSpace ℝ (Fin k)) (s : EuclideanSpace ℝ (Fin k)) (ha : absolute_convergence a) (hs : definition_3_21 a s) (e : Equiv.Perm ℕ) : absolute_convergence (definition_3_52 a e) ∧ definition_3_21 (definition_3_52 a e) s := theorem_3_55 a s ha hs e"
+  },
+  {
+    "id": "P090L013.exercise_3_15_root_boundary",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16_upper",
+      "P068L003.definition_3_21_converges",
+      "P068L003.definition_3_21_diverges",
+      "P074L045.theorem_3_33_roots",
+      "P074L045.theorem_3_33_boundary",
+      "support.ch03.helper_euclidean_axis",
+      "support.ch03.helper_axis_series_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_root_boundary",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanRootTestBoundaryIsInconclusive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_root_boundary (k : ℕ) (hk : 0 < k) : ∃ u v : ℕ → EuclideanSpace ℝ (Fin k), definition_3_16_upper (theorem_3_33_roots u) = 1 ∧ definition_3_16_upper (theorem_3_33_roots v) = 1 ∧ definition_3_21_converges u ∧ definition_3_21_diverges v"
+  },
+  {
+    "id": "P090L013.exercise_3_15_ratio_boundary",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P068L003.definition_3_21_converges",
+      "P068L003.definition_3_21_diverges",
+      "P075L030.theorem_3_34_boundary",
+      "support.ch03.helper_euclidean_axis",
+      "support.ch03.helper_axis_series_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_ratio_boundary",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EuclideanRatioTestBoundaryIsInconclusive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_ratio_boundary (k : ℕ) (hk : 0 < k) : ∃ u v : ℕ → EuclideanSpace ℝ (Fin k), (∀ n, u n ≠ 0 ∧ v n ≠ 0) ∧ definition_3_1 (fun n => ‖u (n+1)‖/‖u n‖) 1 ∧ definition_3_1 (fun n => ‖v (n+1)‖/‖v n‖) 1 ∧ definition_3_21_converges u ∧ definition_3_21_diverges v"
+  },
+  {
+    "id": "P090L013.exercise_3_15_terms_converse",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 3 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend definitions and Theorems 3.22,3.23,3.25a,3.33,3.34,3.42,3.45,3.47,3.55 to Euclidean vector series, with norms and scalar factors appropriate to each statement.",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P068L003.definition_3_21_diverges",
+      "P069L007.theorem_3_23_harmonic",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_euclidean_axis",
+      "support.ch03.helper_axis_series_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_15_terms_converse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.VanishingEuclideanTermsDoNotEnsureConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "formal_statement": "theorem exercise_3_15_terms_converse (k : ℕ) (hk : 0 < k) : ∃ a : ℕ → EuclideanSpace ℝ (Fin k), definition_3_1 a 0 ∧ definition_3_21_diverges a"
+  },
+  {
+    "id": "P090L018.exercise_3_16_iterate",
+    "kind": "definition",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 18,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For alpha>0 and x1>sqrt(alpha), Newton averaging decreases to sqrt(alpha); exact quadratic error identity and double-exponential estimate with beta=2sqrt(alpha); alpha=3,x1=2 gives epsilon1/beta<1/10, epsilon5<4*10^(-16), epsilon6<4*10^(-32).",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_16_iterate",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonSquareRootSequence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
+    "formal_statement": "def exercise_3_16_iterate (a x : ℝ) : ℕ → ℝ | 0 => x | n+1 => (exercise_3_16_iterate a x n + a / exercise_3_16_iterate a x n)/2"
+  },
+  {
+    "id": "P090L018.exercise_3_16_above",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 18,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For alpha>0 and x1>sqrt(alpha), Newton averaging decreases to sqrt(alpha); exact quadratic error identity and double-exponential estimate with beta=2sqrt(alpha); alpha=3,x1=2 gives epsilon1/beta<1/10, epsilon5<4*10^(-16), epsilon6<4*10^(-32).",
+    "status": "verified",
+    "dependencies": [
+      "P090L018.exercise_3_16_iterate",
+      "support.ch03.helper_newton_error"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_16_above",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonSquareRootIteratesStayAboveTheRoot",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
+    "formal_statement": "theorem exercise_3_16_above (a x : ℝ) (ha : 0 < a) (hx : Real.sqrt a < x) : ∀ n, Real.sqrt a < exercise_3_16_iterate a x n"
+  },
+  {
+    "id": "P090L018.exercise_3_16_decreasing",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 18,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For alpha>0 and x1>sqrt(alpha), Newton averaging decreases to sqrt(alpha); exact quadratic error identity and double-exponential estimate with beta=2sqrt(alpha); alpha=3,x1=2 gives epsilon1/beta<1/10, epsilon5<4*10^(-16), epsilon6<4*10^(-32).",
+    "status": "verified",
+    "dependencies": [
+      "P090L018.exercise_3_16_iterate",
+      "P090L018.exercise_3_16_above"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_16_decreasing",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonSquareRootIteratesStrictlyDecrease",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
+    "formal_statement": "theorem exercise_3_16_decreasing (a x : ℝ) (ha : 0 < a) (hx : Real.sqrt a < x) : StrictAnti (exercise_3_16_iterate a x)"
+  },
+  {
+    "id": "P090L018.exercise_3_16_limit",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 18,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For alpha>0 and x1>sqrt(alpha), Newton averaging decreases to sqrt(alpha); exact quadratic error identity and double-exponential estimate with beta=2sqrt(alpha); alpha=3,x1=2 gives epsilon1/beta<1/10, epsilon5<4*10^(-16), epsilon6<4*10^(-32).",
+    "status": "verified",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P090L018.exercise_3_16_iterate",
+      "P090L018.exercise_3_16_above",
+      "P090L018.exercise_3_16_decreasing",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_16_limit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonSquareRootIteratesConvergeToTheRoot",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
+    "formal_statement": "theorem exercise_3_16_limit (a x : ℝ) (ha : 0 < a) (hx : Real.sqrt a < x) : definition_3_1 (exercise_3_16_iterate a x) (Real.sqrt a)"
+  },
+  {
+    "id": "P090L018.exercise_3_16_error",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 18,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For alpha>0 and x1>sqrt(alpha), Newton averaging decreases to sqrt(alpha); exact quadratic error identity and double-exponential estimate with beta=2sqrt(alpha); alpha=3,x1=2 gives epsilon1/beta<1/10, epsilon5<4*10^(-16), epsilon6<4*10^(-32).",
+    "status": "verified",
+    "dependencies": [
+      "P090L018.exercise_3_16_iterate",
+      "P090L018.exercise_3_16_above",
+      "support.ch03.helper_newton_error"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_16_error",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonSquareRootErrorRecurrenceAndQuadraticBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
+    "formal_statement": "theorem exercise_3_16_error (a x : ℝ) (ha : 0 < a) (hx : Real.sqrt a < x) (n : ℕ) : exercise_3_16_iterate a x (n+1)-Real.sqrt a = (exercise_3_16_iterate a x n-Real.sqrt a)^2/(2*exercise_3_16_iterate a x n) ∧ (exercise_3_16_iterate a x n-Real.sqrt a)^2/(2*exercise_3_16_iterate a x n) < (exercise_3_16_iterate a x n-Real.sqrt a)^2/(2*Real.sqrt a)"
+  },
+  {
+    "id": "P090L018.exercise_3_16_double_exponential",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 18,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For alpha>0 and x1>sqrt(alpha), Newton averaging decreases to sqrt(alpha); exact quadratic error identity and double-exponential estimate with beta=2sqrt(alpha); alpha=3,x1=2 gives epsilon1/beta<1/10, epsilon5<4*10^(-16), epsilon6<4*10^(-32).",
+    "status": "verified",
+    "dependencies": [
+      "P090L018.exercise_3_16_iterate",
+      "P090L018.exercise_3_16_above",
+      "P090L018.exercise_3_16_error"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_16_double_exponential",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DoublyExponentialNewtonSquareRootErrorBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
+    "formal_statement": "theorem exercise_3_16_double_exponential (a x : ℝ) (ha : 0 < a) (hx : Real.sqrt a < x) : ∀ n, exercise_3_16_iterate a x (n+1)-Real.sqrt a < (2*Real.sqrt a)*((x-Real.sqrt a)/(2*Real.sqrt a))^(2^(n+1))"
+  },
+  {
+    "id": "P090L018.exercise_3_16_numeric",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 90,
+      "printed_page": "81",
+      "line_start": 18,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 3 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For alpha>0 and x1>sqrt(alpha), Newton averaging decreases to sqrt(alpha); exact quadratic error identity and double-exponential estimate with beta=2sqrt(alpha); alpha=3,x1=2 gives epsilon1/beta<1/10, epsilon5<4*10^(-16), epsilon6<4*10^(-32).",
+    "status": "verified",
+    "dependencies": [
+      "P090L018.exercise_3_16_iterate",
+      "P090L018.exercise_3_16_double_exponential"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_16_numeric",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonSquareRootThreeNumericalErrorBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
+    "formal_statement": "theorem exercise_3_16_numeric : (2-Real.sqrt 3)/(2*Real.sqrt 3) < (1:ℝ)/10 ∧ exercise_3_16_iterate 3 2 4-Real.sqrt 3 < 4*(10:ℝ)^(-16:ℤ) ∧ exercise_3_16_iterate 3 2 5-Real.sqrt 3 < 4*(10:ℝ)^(-32:ℤ)"
   }
 ]

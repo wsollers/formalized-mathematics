@@ -2523,5 +2523,121 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalPowersOfTwoSupportIsSummable",
     "purpose": "Reciprocal Powers Of Two Support Is Summable. Formal statement: theorem helper_sparse_reciprocal_summable : Summable (fun n : ℕ => if n ∈ Set.range (fun k : ℕ => 2^k) then (1:ℝ)/(n+1) else 0)"
+  },
+  {
+    "id": "support.ch03.helper_weighted_difference_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P089L012.exercise_3_14_weighted_difference"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_weighted_difference_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.WeightedDifferenceFiniteSumIdentity",
+    "purpose": "Weighted Difference Finite Sum Identity. Formal statement: theorem helper_weighted_difference_sum (s : ℕ → ℂ) (n : ℕ) : (∑ i ∈ Finset.range (n+1),exercise_3_14_weighted_difference s i) = ((n:ℂ)+1)*s n-(∑ i ∈ Finset.range (n+1),s i)"
+  },
+  {
+    "id": "support.ch03.helper_summable_weighted_means",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_summable_weighted_means",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SummableWeightsHaveVanishingIndexWeightedMeans",
+    "purpose": "Summable Weights Have Vanishing Index Weighted Means. Formal statement: theorem helper_summable_weighted_means (b : ℕ → ℝ) (hb : ∀ i,0≤b i) (hs : Summable b) : Tendsto (fun n : ℕ => (∑ i ∈ Finset.range (n+1),(i:ℝ)*b i)/((n:ℝ)+1)) atTop (𝓝 0)"
+  },
+  {
+    "id": "support.ch03.helper_cesaro_sparse_weight",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_cesaro_sparse_weight",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SummableWeightsOnPowersOfFour",
+    "purpose": "Summable Weights On Powers Of Four. Formal statement: def helper_cesaro_sparse_weight (n : ℕ) : ℝ"
+  },
+  {
+    "id": "support.ch03.helper_sqrt_four_power",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sqrt_four_power",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootOfFourthPowerGeometricTerm",
+    "purpose": "Square Root Of Fourth Power Geometric Term. Formal statement: theorem helper_sqrt_four_power (k : ℕ) : Real.sqrt ((4:ℝ)^k)=(2:ℝ)^k"
+  },
+  {
+    "id": "support.ch03.helper_cesaro_sparse_weight_summable",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_cesaro_sparse_weight",
+      "support.ch03.helper_sqrt_four_power"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_cesaro_sparse_weight_summable",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SparseInverseSquareRootWeightsAreSummable",
+    "purpose": "Sparse Inverse Square Root Weights Are Summable. Formal statement: theorem helper_cesaro_sparse_weight_summable : Summable helper_cesaro_sparse_weight"
+  },
+  {
+    "id": "support.ch03.helper_cesaro_block_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P089L012.exercise_3_14_mean",
+      "P089L012.exercise_3_14_weighted_difference",
+      "P089L012.exercise_3_14e_difference_bound",
+      "P089L012.exercise_3_14e_identity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_cesaro_block_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.QuantitativeCesaroTauberianBlockBound",
+    "purpose": "Quantitative Cesaro Tauberian Block Bound. Formal statement: theorem helper_cesaro_block_bound (s : ℕ → ℂ) (M : ℝ) (hM : ∀ n,‖exercise_3_14_weighted_difference s n‖≤M) (m n : ℕ) (hmn : m<n) : ‖s n-exercise_3_14_mean s n‖ ≤ (((m:ℝ)+1)/((n:ℝ)-(m:ℝ)))*‖exercise_3_14_mean s n-exercise_3_14_mean s m‖ + (((n:ℝ)-(m:ℝ))*M)/((m:ℝ)+1)"
+  },
+  {
+    "id": "support.ch03.helper_tauber_zero_bound_counterexample",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P089L012.exercise_3_14_weighted_difference"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_tauber_zero_bound_counterexample",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCesaro.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ZeroBoundRefutesPrintedStrictTauberianEstimate",
+    "purpose": "Zero Bound Refutes Printed Strict Tauberian Estimate. Formal statement: theorem helper_tauber_zero_bound_counterexample : (∀ n : ℕ,‖exercise_3_14_weighted_difference (fun _ => (0:ℂ)) n‖≤0) ∧ ¬(‖(0:ℂ)-0‖<(0:ℝ)*1)"
+  },
+  {
+    "id": "support.ch03.helper_euclidean_axis",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_euclidean_axis",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IsometricEmbeddingIntoFirstEuclideanCoordinate",
+    "purpose": "Isometric Embedding Into First Euclidean Coordinate. Formal statement: def helper_euclidean_axis (k : ℕ) (hk : 0<k) : ℝ →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k) where toFun := PiLp.single (β := fun _ : Fin k => ℝ) 2 (⟨0,hk⟩ : Fin k) map_add' := fun _ _ => PiLp.single_add (β := fun _ : Fin k => ℝ) 2 (⟨0,hk⟩ : Fin k) map_smul'"
+  },
+  {
+    "id": "support.ch03.helper_axis_series_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P068L003.definition_3_21_converges",
+      "support.ch03.helper_series_cauchy_iff",
+      "support.ch03.helper_euclidean_axis"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_axis_series_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesEuclideanSeries.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CoordinateEmbeddingPreservesOrderedSeriesConvergence",
+    "purpose": "Coordinate Embedding Preserves Ordered Series Convergence. Formal statement: theorem helper_axis_series_iff (k : ℕ) (hk : 0<k) (a : ℕ → ℝ) : definition_3_21_converges (fun n => helper_euclidean_axis k hk (a n)) ↔ definition_3_21_converges a"
+  },
+  {
+    "id": "support.ch03.helper_newton_error",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_newton_error",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ExactNewtonSquareRootError",
+    "purpose": "Exact Newton Square Root Error. Formal statement: theorem helper_newton_error (a x : ℝ) (ha : 0 ≤ a) (hx : x ≠ 0) : (x+a/x)/2-Real.sqrt a = (x-Real.sqrt a)^2/(2*x)"
   }
 ]

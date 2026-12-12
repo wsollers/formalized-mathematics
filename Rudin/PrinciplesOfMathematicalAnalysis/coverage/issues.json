@@ -81,5 +81,12 @@
     "reason": "PDF77 printed68 lines6-8 assert that an inconclusive root test implies an inconclusive ratio test. The constant sequence a_n=1 has root limit one, but satisfies the divergence clause of Theorem3.34 with every ratio equal to one.",
     "resolution_required": "Preserve the unqualified original as disputed. Prove convergence dominance, the corrected exclusion of ratio-test convergence when the root upper limit is one, and an explicit constant-sequence counterexample separately.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_root_inconclusive_ratio_diverges"
+  },
+  {
+    "id": "TAUBER-STRICT-ZERO-BOUND",
+    "status": "open",
+    "reason": "PDF89 printed80 line49 asserts a strict M*epsilon block bound, but the allowed M=0 and constant zero sequence give 0<0. The main Tauberian theorem remains valid.",
+    "resolution_required": "Keep the literal strict original unverified; prove the general nonnegative-bound theorem, the corrected strict estimate with M>0, and the zero-bound counterexample separately.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_tauber_zero_bound_counterexample"
   }
 ]

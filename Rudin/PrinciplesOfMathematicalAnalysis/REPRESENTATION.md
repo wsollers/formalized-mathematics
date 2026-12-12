@@ -463,3 +463,14 @@ divergent example and a strictly positive sparse example supported principally
 on powers of two; the latter normalization converges. Exercise 12 uses actual
 tsums of inclusive tails. Positivity, recurrence, monotonicity and convergence
 to zero precede every division and the strict telescoping inequalities.
+
+
+Cesàro means average the first n+1 source terms. The weighted difference is
+zero at index zero and n(s_n-s_(n-1)) thereafter. The Tauberian theorem needs
+only a finite nonnegative bound; its auxiliary strict estimate requires a
+positive bound, explicitly separated from the false printed zero-bound case.
+Euclidean extensions use the existing EuclideanSpace type and a proved linear
+isometry into the first coordinate for all boundary counterexamples (k>0).
+Newton iteration is recursive, with index zero representing source x_1.
+Every division is justified by positivity; the limit, exact error recurrence,
+and numerical estimates are proved independently of floating-point evaluation.

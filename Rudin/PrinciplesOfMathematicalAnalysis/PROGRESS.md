@@ -1,13 +1,13 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Verified source work includes **Theorem 3.55 and Exercises 1–13**.
+Updated 2026-12-12. Verified source work includes **Theorem 3.55 and Exercises 1–16**.
 The full Theorem 3.54 and its forward reference in Remark 3.46 remain open.
-There are **855 verified source declarations**, **201 verified supporting
-declarations**, and **1,056 verified direct aliases**. Chapter 3 contributes
-256 source and 82 supporting declarations so far. All Chapter 3 pages have been
+There are **896 verified source declarations**, **211 verified supporting
+declarations**, and **1,107 verified direct aliases**. Chapter 3 contributes
+297 source and 92 supporting declarations so far. All Chapter 3 pages have been
 image reviewed and its numbered items, exercise subparts and substantive claims
 inventoried at parent/claim level; finer formal splits retain those source IDs.
-The request through Chapter 3's end is still in progress. Eleven printed originals
+The request through Chapter 3's end is still in progress. Twelve printed originals
 across Chapters 1-3 remain disputed. No full-book completion claim is made.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -23,11 +23,11 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 91 (PDF 1–91) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 855 |
-| Inventoried disputed source statements | 11 |
-| Total inventoried unverified source entries | 25 |
-| Direct aliases checked | 1,056 |
-| Verified supporting declarations counted separately | 201 |
+| Verified source declarations | 896 |
+| Inventoried disputed source statements | 12 |
+| Total inventoried unverified source entries | 23 |
+| Direct aliases checked | 1,107 |
+| Verified supporting declarations counted separately | 211 |
 | Remaining unreviewed OCR paragraph candidates | 4,214 |
 | Reviewed candidate dispositions | 1,438 |
 | Full source inventory complete | No |
@@ -35,7 +35,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-855 verified entries include definitions, examples, identities, claims,
+896 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -176,7 +176,7 @@ Chapter 2, through Exercise 30:
   compactness, condensation kernels, perfect/countable decompositions, corrected
   real open-component decomposition, and both forms of Baire's theorem.
 
-Chapter 3, including Theorem 3.55 and Exercises 1–13:
+Chapter 3, including Theorem 3.55 and Exercises 1–16:
 
 - Metric convergence and divergence, boundedness, all five source examples,
   neighborhood criteria, uniqueness, limit-point approximation, complex limit
@@ -268,18 +268,28 @@ divergence after deleting zero terms are verified. The full rearrangement
 construction and its extended-real lower/upper limits are not yet proved.
 
 Theorem 3.55 proves preservation of absolute convergence and the sum under
-actual permutations, for complete normed groups. Exercises 1–13 include the
+actual permutations, for complete normed groups. Exercises 1–16 include the
 converse counterexample for norms; radical limits; affine lower/upper limits;
 limsup sums; all four series classifications with denominator validity explicit;
 weighted square roots and Abel weights; all four radii and the integer bound;
 positive partial-sum transformations with both sparse/constant examples;
 positive tail transformations with strict bounds; and absolute Cauchy products.
 
+Exercise 14 includes Cesàro convergence, positive sparse and oscillatory converse
+counterexamples, both Tauberian converses, finite identities, integer selection,
+and quantitative estimates. The printed strict estimate permits a zero bound
+but then fails for the zero sequence; a separate counterexample and the valid
+positive-bound estimate are verified. Exercise 15 extends all listed tests to
+Euclidean spaces, retaining genuine vector counterexamples via an isometric
+coordinate embedding. Exercise 16 proves Newton iteration, strict decrease,
+convergence, the exact quadratic error identity, double-exponential bound,
+and both numerical estimates for the square root of three.
+
 ## Validation
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-1,056 declarations, 2,112 constants including aliases. All 17 acceptance regression
+1,107 declarations, 2,214 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -291,11 +301,11 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Exercise 14**, printed page 80 / PDF 89, and finish the pending
+Continue at **Exercise 17**, printed page 81 / PDF 90, and finish the pending
 Riemann construction in Theorem 3.54, printed pages 76–77 / PDF 85–86. The later entries retain image-reviewed source
 locators and explicit pending statuses. They are not verified by inventory alone.
 The full Theorem 3.54, Remark 3.46's remaining forward reference, and
-Exercises 14–25 remain unfinished. There is no source-access
+Exercises 17–25 remain unfinished. There is no source-access
 blocker: these are outstanding proof tasks. The user request through the
 chapter's end is not yet complete.
 
