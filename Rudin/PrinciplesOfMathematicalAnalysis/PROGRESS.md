@@ -1,11 +1,9 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Verified through Chapter 4, Exercise 26,
-with two disputed implications of the literal extended-limit definition.
-All 20 Chapter 4 pages and all 26 exercise statements have been image reviewed.
-All 26 exercises are verified. Chapter 4 contributes 158 verified
-source declarations and 20 supporting declarations. Twelve earlier disputed
-originals remain open. Full-book completion is pending.
+Updated 2026-12-12. The Chapter 5 body and Exercises 1–12 are verified.
+All 17 pages of Chapter 5 have been reviewed against the PDF, including
+the 29 exercises. Exercises 13–29 and 14 earlier disputed originals
+remain unverified. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -18,25 +16,26 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 111 (PDF 1–111) |
+| Fully image-audited pages | 128 (PDF 1–128) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,109 |
+| Verified source declarations | 1,175 |
 | Inventoried disputed source statements | 14 |
-| Total inventoried unverified source entries | 14 (all disputed) |
-| Direct aliases checked | 1,390 |
-| Verified supporting declarations counted separately | 281 |
+| Total inventoried unverified source entries | 31 (14 disputed, 17 pending) |
+| Direct aliases checked | 1,465 |
+| Verified supporting declarations counted separately | 290 |
+| Chapter 5 verified source / supporting declarations | 66 / 9 |
 | Chapter 4 verified source / supporting declarations | 158 / 20 |
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 3,881 |
-| Reviewed candidate dispositions | 1,771 |
+| Remaining unreviewed OCR paragraph candidates | 3,587 |
+| Reviewed candidate dispositions | 2,065 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,109 verified entries include definitions, examples, identities, claims,
+1,175 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -331,11 +330,19 @@ isometrically with the real line, preserving rational values.
 - Exercises 20–26 include distance functions, normality, convexity, pointwise
   sums of closed sets and recovery of continuity through compact embeddings.
 
+## Chapter 5
+
+PDF 112–128 covers printed pages 103–119. The first checkpoint includes
+5.1–5.19, the associated unnumbered claims and Exercises 1–12. It includes
+extended limits in the quotient rule of 5.13, Taylor's remainder on both
+orientations of an interval, vector estimates, and the counterexample
+to the converse of Exercise 11.
+
 ## Validation
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-1,390 declarations, 2,780 constants including aliases. All 17 acceptance regression
+1,465 declarations, 2,930 constants including aliases. All 17 acceptance regression
 tests passed. Strict full-book acceptance returned exit code 1 because the
 later chapters remain unaudited and disputed originals remain open.
 
@@ -347,6 +354,6 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 5, Differentiation, printed page 103 /
-PDF 112. No undisputed inventoried Chapter 4 entry remains pending.
+The next source position is Exercise 5.13, printed page 115 / PDF 124.
+The factor x^a on negative inputs needs a convention for nonintegral a.
 The PDF and OCR are outside Git.

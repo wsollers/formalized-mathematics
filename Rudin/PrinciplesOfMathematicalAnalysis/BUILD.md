@@ -75,3 +75,8 @@ ExercisesLines, ExercisesUniform, ExercisesReal, ExercisesRational,
 ExercisesDistance, ExercisesConvex, ExercisesSums, and SourceDetails. The last
 module checks additional source claims and the alternative proof for Exercise 11. The two disputed
 implications of the printed 4.33 are tracked under EXTENDED-LIMIT-ISOLATED-POINT.
+
+Chapter 5 uses `Chapter05/build.ps1` and `Chapter05/build.sh`. The book
+imports the chapter aggregate. Derivative through VectorMeanValue cover
+the chapter body. ExercisesMean, ExercisesLimit and ExercisesSecond
+cover Exercises 1–12.

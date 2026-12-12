@@ -560,3 +560,20 @@ and the arithmetic lemmas exclude the indeterminate forms explicitly.
   by an irrational and one. Exercise 26 factors through the range subtype,
   and uses the half-open angle interval between two compact circles for
   failure without compactness.
+
+## Chapter 5 — Differentiation
+
+The limit of slopes uses the punctured relative neighborhood on the source
+interval. Nondegeneracy supplies uniqueness, including at endpoints. Use
+HasDerivWithinAt there and HasDerivAt at interior points. Derivatives are
+with respect to a real parameter even for complex or vector targets.
+Separate differentiability hypotheses prevent Lean's default derivative
+at a singularity from serving as evidence of existence.
+
+The quotient theorem uses EReal for the target limit and real functions
+for numerator and denominator. The infinite-denominator case uses secant
+estimates. Taylor's theorem uses interval derivatives and a continuous
+lower derivative tower, with the extra derivative only in the interior.
+The vector estimate uses real inner products. For Exercise 11, the odd
+function x |x| has identically zero symmetric difference at zero, while
+its first derivative has a corner there.

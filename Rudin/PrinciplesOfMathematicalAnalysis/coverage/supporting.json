@@ -3525,5 +3525,105 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesRational.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.FixedDenominatorLatticeLocallyAvoided",
     "purpose": "Fixed Denominator Lattice Locally Avoided. Formal statement: theorem helper_avoid_denominator (x : ℝ) (n : ℕ) : ∀ᶠ y in 𝓝[≠] x, ∀ q : ℚ, (q : ℝ) = y → q.den ≠ n"
+  },
+  {
+    "id": "support.ch05.helper_interval_filter",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_interval_filter",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.PuncturedIntervalFilterAtMember",
+    "purpose": "Punctured Interval Filter At Member. Formal statement: theorem helper_interval_filter (hab : a < b) (hx : x ∈ Icc a b) : 𝓝[Ioo a b \\ {x}] x = 𝓝[Icc a b \\ {x}] x ∧ (𝓝[Ioo a b \\ {x}] x).NeBot"
+  },
+  {
+    "id": "support.ch05.helper_sine_deriv",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_sine_deriv",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Oscillating.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SineReciprocalDerivative",
+    "purpose": "Sine Reciprocal Derivative. Formal statement: theorem helper_sine_deriv (hx : x ≠ 0) : HasDerivAt (fun t : ℝ => sin (1/t)) (cos (1/x)*(-(1/x^2))) x"
+  },
+  {
+    "id": "support.ch05.helper_side_derivative",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P112L013.definition_5_1_slope"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_side_derivative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/SideDerivatives.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeFromOneSidedDerivativeLimit",
+    "purpose": "Derivative From One Sided Derivative Limit. Formal statement: theorem helper_side_derivative {l : Filter ℝ} (hl : l = 𝓝[<] x ∨ l = 𝓝[>] x) (hc : Tendsto f l (𝓝 (f x))) (hd : ∀ᶠ t in l, HasDerivAt f (F t) t) (ht : Tendsto F l (𝓝 m)) : Tendsto (slope f x) l (𝓝 m)"
+  },
+  {
+    "id": "support.ch05.helper_endpoint",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_endpoint",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LHopital.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.FiniteOrInfiniteEndpointFilter",
+    "purpose": "Finite Or Infinite Endpoint Filter. Formal statement: def helper_endpoint (l : Filter ℝ) : Prop"
+  },
+  {
+    "id": "support.ch05.helper_tail",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch05.helper_endpoint"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_tail",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LHopital.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.OrderConnectedTailAtEndpoint",
+    "purpose": "Order Connected Tail At Endpoint. Formal statement: theorem helper_tail (hl : helper_endpoint l) {P : ℝ → Prop} (h : ∀ᶠ x in l, P x) : ∃ s ∈ l, OrdConnected s ∧ ∀ x ∈ s, P x"
+  },
+  {
+    "id": "support.ch05.helper_infinite_upper",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P118L011.theorem_5_13_secants",
+      "support.ch05.helper_endpoint",
+      "support.ch05.helper_tail"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_infinite_upper",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LHopital.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.InfiniteDenominatorUpperEstimate",
+    "purpose": "Infinite Denominator Upper Estimate. Formal statement: theorem helper_infinite_upper [l.NeBot] (hl : helper_endpoint l) (hf : ∀ᶠ t in l, HasDerivAt f (F t) t) (hg : ∀ᶠ t in l, HasDerivAt g (G t) t) (hn : ∀ᶠ t in l, G t ≠ 0) (hd : Tendsto g l atTop ∨ Tendsto g l atBot) {r q : ℝ} (hr : ∀ᶠ t in l, F t/G t < r) (hq : r < q) : ∀ᶠ t in l, f t/g t < q"
+  },
+  {
+    "id": "support.ch05.helper_complex_endpoint",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P120L040.remark_5_16"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_complex_endpoint",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesLimit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ComplexEndpointSlopeByRealComponents",
+    "purpose": "Complex Endpoint Slope By Real Components. Formal statement: theorem helper_complex_endpoint {u v : ℝ → ℂ} {p : ℂ} (hu : Tendsto u (𝓝[>] 0) (𝓝 0)) (hd : ∀ᶠ t in 𝓝[>] (0:ℝ), HasDerivAt u (v t) t) (hv : Tendsto v (𝓝[>] 0) (𝓝 p)) : Tendsto (fun t => u t/(t:ℂ)) (𝓝[>] (0:ℝ)) (𝓝 p)"
+  },
+  {
+    "id": "support.ch05.helper_x_abs",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_x_abs",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesSecond.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeOfSignedSquare",
+    "purpose": "Derivative Of Signed Square. Formal statement: theorem helper_x_abs (t : ℝ) : HasDerivAt (fun x : ℝ => x*|x|) (2*|t|) t"
+  },
+  {
+    "id": "support.ch05.helper_multiple_abs",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_multiple_abs",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesSecond.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NonzeroMultipleOfAbsoluteValueHasCorner",
+    "purpose": "Nonzero Multiple Of Absolute Value Has Corner. Formal statement: theorem helper_multiple_abs (c : ℝ) (hc : c ≠ 0) : ¬DifferentiableAt ℝ (fun t : ℝ => c*|t|) 0"
   }
 ]

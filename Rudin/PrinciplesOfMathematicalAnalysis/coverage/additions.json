@@ -27607,5 +27607,1945 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ConstructExtensionByLimitsOfCauchyImages",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/SourceDetails.lean",
     "formal_statement": "theorem exercise_4_11_cauchy_proof [CompleteSpace Y] {E : Set X} (hd : Dense E) {f : E → Y} (hf : UniformContinuous f) : ∃ g : X → Y, UniformContinuous g ∧ ∀ x : E, g x = f x"
+  },
+  {
+    "id": "P112L013.definition_5_1",
+    "kind": "definition",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 112,
+      "printed_page": "103",
+      "line_start": 13,
+      "line_end": 19,
+      "pdf_page_end": 113
+    },
+    "original_identifier": "definition 5 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Difference quotient limit on the punctured interior, derivative domain, differentiability on a set, one-sided endpoint derivatives, open intervals.",
+    "status": "verified",
+    "dependencies": [
+      "P092L020.definition_4_1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.definition_5_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.IntervalDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "def definition_5_1 (a b : ℝ) (f : ℝ → V) (x : ℝ) (D : V) : Prop"
+  },
+  {
+    "id": "P113L020.theorem_5_2",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 113,
+      "printed_page": "104",
+      "line_start": 20,
+      "line_end": 27
+    },
+    "original_identifier": "theorem 5 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Relative continuity at every differentiability point, including endpoints.",
+    "status": "verified",
+    "dependencies": [
+      "P094L045.definition_4_5",
+      "P112L013.definition_5_1",
+      "P112L013.definition_5_1_iff",
+      "support.ch04.helper_continuity_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DifferentiabilityImpliesContinuity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "theorem theorem_5_2 {u : ℝ → V} {D : V} (h : definition_5_1 a b u x D) : definition_4_5 (Icc a b) u x"
+  },
+  {
+    "id": "P113L028.converse_failure",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 113,
+      "printed_page": "104",
+      "line_start": 28,
+      "line_end": 32
+    },
+    "original_identifier": "converse failure",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous function with isolated failure of differentiability. Nowhere differentiable example deferred to Chapter 7.",
+    "status": "verified",
+    "dependencies": [
+      "P115L003.example_5_6_away",
+      "P115L003.example_5_6_cont",
+      "P115L003.example_5_6_failure"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.converse_failure",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ContinuityDoesNotImplyDifferentiability",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Oscillating.lean",
+    "formal_statement": "theorem converse_failure : ∃ f : ℝ → ℝ, Continuous f ∧ ¬DifferentiableAt ℝ f 0 ∧ ∀ x ≠ 0, DifferentiableAt ℝ f x"
+  },
+  {
+    "id": "P113L033.theorem_5_3",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 113,
+      "printed_page": "104",
+      "line_start": 33,
+      "line_end": 9,
+      "pdf_page_end": 114
+    },
+    "original_identifier": "theorem 5 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sum, product and quotient rules, nonzero divisor, increment identities.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeAlgebra",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "theorem theorem_5_3 {p q : ℝ} {s : Set ℝ} (h : HasDerivWithinAt f p s x) (k : HasDerivWithinAt g q s x) : HasDerivWithinAt (f+g) (p+q) s x ∧ HasDerivWithinAt (f*g) (p*g x+f x*q) s x ∧ (g x ≠ 0 → HasDerivWithinAt (f/g) ((g x*p-q*f x)/g x^2) s x)"
+  },
+  {
+    "id": "P114L010.example_5_4",
+    "kind": "example",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 114,
+      "printed_page": "105",
+      "line_start": 10,
+      "line_end": 23
+    },
+    "original_identifier": "example 5 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Constants, identity, integer powers away from zero for negative exponent, polynomials and rational functions.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ElementaryDerivatives",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "theorem example_5_4 (c : ℝ) (n : ℤ) (h : x ≠ 0 ∨ 0 ≤ n) : HasDerivAt (fun _ : ℝ => c) 0 x ∧ HasDerivAt id 1 x ∧ HasDerivAt (fun t : ℝ => t^n) (n*x^(n-1)) x"
+  },
+  {
+    "id": "P114L024.theorem_5_5",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 114,
+      "printed_page": "105",
+      "line_start": 24,
+      "line_end": 49
+    },
+    "original_identifier": "theorem 5 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Relative chain rule and vanishing error factorization valid also for repeated function values.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.RelativeChainRule",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "theorem theorem_5_5 {p q : ℝ} {s t : Set ℝ} (h : HasDerivWithinAt f p s x) (k : HasDerivWithinAt g q t (f x)) (hm : MapsTo f s t) : HasDerivWithinAt (g ∘ f) (q*p) s x := k.comp x h hm"
+  },
+  {
+    "id": "P115L003.example_5_6",
+    "kind": "example",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 115,
+      "printed_page": "106",
+      "line_start": 3,
+      "line_end": 68
+    },
+    "original_identifier": "example 5 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine reciprocal times x and x squared. Derivative formulas away from zero, first derivative fails at zero for the first, second function has derivative zero there but derivative discontinuous.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.OscillatingPower",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Oscillating.lean",
+    "formal_statement": "def example_5_6 (n : ℕ) (t : ℝ) := t^n * sin (1/t)"
+  },
+  {
+    "id": "P116L005.definition_5_7",
+    "kind": "definition",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 116,
+      "printed_page": "107",
+      "line_start": 5,
+      "line_end": 11
+    },
+    "original_identifier": "definition 5 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Local maximum and minimum by a positive radius.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.definition_5_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.MetricLocalExtrema",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MeanValue.lean",
+    "formal_statement": "theorem definition_5_7 {X : Type*} [MetricSpace X] (u : X → ℝ) (p : X) : (IsLocalMax u p ↔ ∃ δ > 0, ∀ q, dist p q < δ → u q ≤ u p) ∧ (IsLocalMin u p ↔ ∃ δ > 0, ∀ q, dist p q < δ → u p ≤ u q)"
+  },
+  {
+    "id": "P116L012.theorem_5_8",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 116,
+      "printed_page": "107",
+      "line_start": 12,
+      "line_end": 29
+    },
+    "original_identifier": "theorem 5 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Derivative vanishes at interior local maxima and minima, opposite slope signs.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.StationaryInteriorExtrema",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MeanValue.lean",
+    "formal_statement": "theorem theorem_5_8 (h : HasDerivAt f m x) (e : IsLocalMax f x ∨ IsLocalMin f x) : m = 0"
+  },
+  {
+    "id": "P116L030.theorem_5_9",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 116,
+      "printed_page": "107",
+      "line_start": 30,
+      "line_end": 9,
+      "pdf_page_end": 117
+    },
+    "original_identifier": "theorem 5 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Two continuous functions differentiable on interior, determinant identity at intermediate point, equal endpoint auxiliary function.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.GeneralizedMeanValue",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MeanValue.lean",
+    "formal_statement": "theorem theorem_5_9 (hab : a < b) (hf : ContinuousOn f (Icc a b)) (df : ∀ t ∈ Ioo a b, HasDerivAt f (F t) t) (hg : ContinuousOn g (Icc a b)) (dg : ∀ t ∈ Ioo a b, HasDerivAt g (G t) t) : ∃ t ∈ Ioo a b, (f b-f a)*G t = (g b-g a)*F t"
+  },
+  {
+    "id": "P117L010.theorem_5_10",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 117,
+      "printed_page": "108",
+      "line_start": 10,
+      "line_end": 15
+    },
+    "original_identifier": "theorem 5 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Increment equals interval length times an interior derivative.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.MeanValue",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MeanValue.lean",
+    "formal_statement": "theorem theorem_5_10 (hab : a < b) (hf : ContinuousOn f (Icc a b)) (df : ∀ t ∈ Ioo a b, HasDerivAt f (F t) t) : ∃ t ∈ Ioo a b, f b-f a = (b-a)*F t"
+  },
+  {
+    "id": "P117L016.theorem_5_11",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 117,
+      "printed_page": "108",
+      "line_start": 16,
+      "line_end": 28
+    },
+    "original_identifier": "theorem 5 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nonnegative, zero or nonpositive derivative gives increasing, constant or decreasing function on open interval.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeSigns",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MeanValue.lean",
+    "formal_statement": "theorem theorem_5_11 (h : ∀ t ∈ Ioo a b, HasDerivAt f (F t) t) : ((∀ t ∈ Ioo a b, 0 ≤ F t) → MonotoneOn f (Ioo a b)) ∧ ((∀ t ∈ Ioo a b, F t = 0) → ∀ x ∈ Ioo a b, ∀ y ∈ Ioo a b, f x = f y) ∧ ((∀ t ∈ Ioo a b, F t ≤ 0) → AntitoneOn f (Ioo a b))"
+  },
+  {
+    "id": "P117L029.theorem_5_12",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 117,
+      "printed_page": "108",
+      "line_start": 29,
+      "line_end": 1,
+      "pdf_page_end": 118
+    },
+    "original_identifier": "theorem 5 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Derivative assumes strict intermediate values in both orders, including one-sided endpoint data.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DarbouxProperty",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MeanValue.lean",
+    "formal_statement": "theorem theorem_5_12 (hab : a ≤ b) (h : ∀ t ∈ Icc a b, HasDerivWithinAt f (F t) (Icc a b) t) (hm : m ∈ Ioo (F a) (F b) ∪ Ioo (F b) (F a)) : m ∈ F '' Ioo a b"
+  },
+  {
+    "id": "P118L002.derivative_jumps",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 118,
+      "printed_page": "109",
+      "line_start": 2,
+      "line_end": 6
+    },
+    "original_identifier": "derivative jumps",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "No first-kind discontinuities, second kind possible.",
+    "status": "verified",
+    "dependencies": [
+      "P103L029.definition_4_26",
+      "support.ch05.helper_side_derivative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.derivative_jumps",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativesHaveNoSimpleJumps",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/SideDerivatives.lean",
+    "formal_statement": "theorem derivative_jumps (h : ∀ t ∈ Ioo a b, HasDerivAt f (F t) t) (hx : x ∈ Ioo a b) : ¬definition_4_26 F x"
+  },
+  {
+    "id": "P118L011.theorem_5_13",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 118,
+      "printed_page": "109",
+      "line_start": 11,
+      "line_end": 29,
+      "pdf_page_end": 119
+    },
+    "original_identifier": "theorem 5 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Real quotient rule at either finite or infinite endpoint with extended derivative ratio limit, denominator derivative nowhere zero, zero over zero or denominator tending to either infinity.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch05.helper_endpoint",
+      "support.ch05.helper_infinite_upper"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ExtendedRealLHopitalAtEitherEndpoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LHopital.lean",
+    "formal_statement": "theorem theorem_5_13 (hl : helper_endpoint l) (hf : ∀ᶠ t in l, HasDerivAt f (F t) t) (hg : ∀ᶠ t in l, HasDerivAt g (G t) t) (hn : ∀ᶠ t in l, G t ≠ 0) (hd : (Tendsto f l (𝓝 0) ∧ Tendsto g l (𝓝 0)) ∨ Tendsto g l atTop ∨ Tendsto g l atBot) (H : Tendsto (fun t => ((F t/G t : ℝ) : EReal)) l (𝓝 A)) : Tendsto (fun t => ((f t/g t : ℝ) : EReal)) l (𝓝 A)"
+  },
+  {
+    "id": "P119L030.definition_5_14",
+    "kind": "definition",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 119,
+      "printed_page": "110",
+      "line_start": 30,
+      "line_end": 44
+    },
+    "original_identifier": "definition 5 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Recursive derivative tower with preceding derivatives defined in a relative neighborhood, including endpoints.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.definition_5_14",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.HigherDerivativeExistsOnRelativeNeighborhood",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Taylor.lean",
+    "formal_statement": "def definition_5_14 (u : ℝ → V) (s : Set ℝ) : ℕ → ℝ → Prop | 0, t => t ∈ s | n+1, t => t ∈ s ∧ (∀ᶠ y in 𝓝[s] t, definition_5_14 u s n y) ∧ DifferentiableWithinAt ℝ (iteratedDerivWithin n u s) s t"
+  },
+  {
+    "id": "P119L045.theorem_5_15",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 119,
+      "printed_page": "110",
+      "line_start": 45,
+      "line_end": 39,
+      "pdf_page_end": 120
+    },
+    "original_identifier": "theorem 5 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Taylor polynomial through order n minus one, interior Lagrange remainder for either orientation, coefficient matching, n equals one and error estimate.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.TaylorWithLagrangeRemainder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Taylor.lean",
+    "formal_statement": "theorem theorem_5_15 {n : ℕ} (h : a ≠ b) (hc : ContDiffOn ℝ n f (uIcc a b)) (hd : DifferentiableOn ℝ (iteratedDerivWithin n f (uIcc a b)) (uIoo a b)) : ∃ t ∈ uIoo a b, f b = taylorWithinEval f n (uIcc a b) a b + iteratedDerivWithin (n+1) f (uIcc a b) t / (n+1).factorial * (b-a)^(n+1)"
+  },
+  {
+    "id": "P120L040.remark_5_16",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 120,
+      "printed_page": "111",
+      "line_start": 40,
+      "line_end": 33,
+      "pdf_page_end": 121
+    },
+    "original_identifier": "remark 5 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex and Euclidean derivative limits, real and imaginary parts, components, continuity, sum, product, quotient and inner product rules.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.remark_5_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ComplexDerivativeByRealAndImaginaryParts",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Vector.lean",
+    "formal_statement": "theorem remark_5_16 {u : ℝ → ℂ} {p : ℂ} : HasDerivWithinAt u p s x ↔ HasDerivWithinAt (fun t => (u t).re) p.re s x ∧ HasDerivWithinAt (fun t => (u t).im) p.im s x"
+  },
+  {
+    "id": "P121L034.example_5_17",
+    "kind": "example",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 121,
+      "printed_page": "112",
+      "line_start": 34,
+      "line_end": 46
+    },
+    "original_identifier": "example 5 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex exponential on a full turn, equal endpoint values and unit derivative norm.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.UnitCircleExponential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Vector.lean",
+    "formal_statement": "def example_5_17 (t : ℝ) := Complex.exp (t * I)"
+  },
+  {
+    "id": "P121L047.example_5_18",
+    "kind": "example",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 121,
+      "printed_page": "112",
+      "line_start": 47,
+      "line_end": 20,
+      "pdf_page_end": 122
+    },
+    "original_identifier": "example 5 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ratio tends to one, derivative ratio tends to zero, explicit derivative and denominator bounds.",
+    "status": "verified",
+    "dependencies": [
+      "P121L034.example_5_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ComplexOscillatingDenominator",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ComplexRatio.lean",
+    "formal_statement": "def example_5_18 (t : ℝ) : ℂ := t + (t:ℂ)^2 * example_5_17 (1/t^2)"
+  },
+  {
+    "id": "P122L021.derivative_sup",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 122,
+      "printed_page": "113",
+      "line_start": 21,
+      "line_end": 27
+    },
+    "original_identifier": "derivative sup",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Increment norm bounded by interval length times supremum of derivative norms when bounded.",
+    "status": "verified",
+    "dependencies": [
+      "P122L028.theorem_5_19"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.derivative_sup",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeSupremumBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/VectorMeanValue.lean",
+    "formal_statement": "theorem derivative_sup (hab : a < b) (hc : ContinuousOn u (Icc a b)) (h : ∀ t ∈ Ioo a b, HasDerivAt u (v t) t) (hb : BddAbove ((fun t => ‖v t‖) '' Ioo a b)) : ‖u b-u a‖ ≤ (b-a)*sSup ((fun t => ‖v t‖) '' Ioo a b)"
+  },
+  {
+    "id": "P122L028.theorem_5_19",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 122,
+      "printed_page": "113",
+      "line_start": 28,
+      "line_end": 46
+    },
+    "original_identifier": "theorem 5 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Inner product projection yields a single intermediate derivative norm bound.",
+    "status": "verified",
+    "dependencies": [
+      "P117L010.theorem_5_10"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VectorMeanValueBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/VectorMeanValue.lean",
+    "formal_statement": "theorem theorem_5_19 (hab : a < b) (hc : ContinuousOn u (Icc a b)) (h : ∀ t ∈ Ioo a b, HasDerivAt u (v t) t) : ∃ t ∈ Ioo a b, ‖u b-u a‖ ≤ (b-a)*‖v t‖"
+  },
+  {
+    "id": "P123L005.exercise_5_1",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 123,
+      "printed_page": "114",
+      "line_start": 5,
+      "line_end": 10
+    },
+    "original_identifier": "exercise 5 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A global quadratic bound on differences forces constancy.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.QuadraticModulusForcesConstancy",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesMean.lean",
+    "formal_statement": "theorem exercise_5_1 (h : ∀ x y, |f x-f y| ≤ (x-y)^2) : ∀ x y, f x = f y"
+  },
+  {
+    "id": "P123L011.exercise_5_2",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 123,
+      "printed_page": "114",
+      "line_start": 11,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 5 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive derivative on open interval gives strict increase and differentiable inverse with reciprocal derivative.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.PositiveDerivativeAndDifferentiableInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesMean.lean",
+    "formal_statement": "theorem exercise_5_2 (h : ∀ t ∈ Ioo a b, 0 < deriv f t) : StrictMonoOn f (Ioo a b) ∧ ∀ g : ℝ → ℝ, (∀ t ∈ Ioo a b, g (f t) = t) → ∀ x ∈ Ioo a b, HasDerivAt g (1/deriv f x) (f x)"
+  },
+  {
+    "id": "P123L017.exercise_5_3",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 123,
+      "printed_page": "114",
+      "line_start": 17,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 5 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded derivative implies identity plus sufficiently small positive multiple is injective with uniform threshold.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.InjectiveSmallPerturbation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesMean.lean",
+    "formal_statement": "theorem exercise_5_3 (hg : Differentiable ℝ g) (hb : ∀ x, |deriv g x| ≤ m) {ε : ℝ} (he : 0 < ε) (hm : ε*m < 1) : Function.Injective (fun x => x+ε*g x)"
+  },
+  {
+    "id": "P123L021.exercise_5_4",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 123,
+      "printed_page": "114",
+      "line_start": 21,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 5 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Vanishing sum of coefficients divided by successive positive integers implies an interior root.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.PolynomialRootFromIntegratedCoefficients",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesMean.lean",
+    "formal_statement": "theorem exercise_5_4 (n : ℕ) (c : ℕ → ℝ) (h : ∑ i ∈ Finset.range (n+1), c i / (i+1 : ℝ) = 0) : ∃ x ∈ Ioo (0:ℝ) 1, ∑ i ∈ Finset.range (n+1), c i*x^i = 0"
+  },
+  {
+    "id": "P123L028.exercise_5_5",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 123,
+      "printed_page": "114",
+      "line_start": 28,
+      "line_end": 29
+    },
+    "original_identifier": "exercise 5 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Derivative tending to zero at infinity forces unit increments to vanish.",
+    "status": "verified",
+    "dependencies": [
+      "P117L010.theorem_5_10"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VanishingUnitIncrement",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesMean.lean",
+    "formal_statement": "theorem exercise_5_5 (hf : ∀ x > 0, HasDerivAt f (F x) x) (h : Tendsto F atTop (𝓝 0)) : Tendsto (fun x => f (x+1)-f x) atTop (𝓝 0)"
+  },
+  {
+    "id": "P123L030.exercise_5_6",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 123,
+      "printed_page": "114",
+      "line_start": 30,
+      "line_end": 43
+    },
+    "original_identifier": "exercise 5 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Increasing derivative on positive ray and zero origin value imply increasing ratio to argument.",
+    "status": "verified",
+    "dependencies": [
+      "P117L010.theorem_5_10"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.IncreasingSecantRatioFromOrigin",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesMean.lean",
+    "formal_statement": "theorem exercise_5_6 (hc : ContinuousOn f (Ici 0)) (hd : ∀ t > 0, HasDerivAt f (F t) t) (h : f 0 = 0) (hm : MonotoneOn F (Ioi 0)) : MonotoneOn (fun x => f x/x) (Ioi 0)"
+  },
+  {
+    "id": "P123L044.exercise_5_7",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 123,
+      "printed_page": "114",
+      "line_start": 44,
+      "line_end": 51
+    },
+    "original_identifier": "exercise 5 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ratio limit at a common zero with nonzero denominator derivative, also complex.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SimpleZeroRatioRealAndComplex",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesLimit.lean",
+    "formal_statement": "theorem exercise_5_7 {K : Type*} [NontriviallyNormedField K] [NormedAlgebra ℝ K] {u v : ℝ → K} {p q : K} (h : HasDerivAt u p x) (k : HasDerivAt v q x) (hu : u x = 0) (hv : v x = 0) (hq : q ≠ 0) : Tendsto (fun t => u t/v t) (𝓝[≠] x) (𝓝 (p/q))"
+  },
+  {
+    "id": "P123L052.exercise_5_8",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 123,
+      "printed_page": "114",
+      "line_start": 52,
+      "line_end": 5,
+      "pdf_page_end": 124
+    },
+    "original_identifier": "exercise 5 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous derivative on closed interval gives uniform difference quotient approximation including vectors.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.UniformDifferenceQuotientApproximation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesLimit.lean",
+    "formal_statement": "theorem exercise_5_8 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {u v : ℝ → V} (hd : ∀ t ∈ Icc a b, HasDerivWithinAt u (v t) (Icc a b) t) (hc : ContinuousOn v (Icc a b)) {ε : ℝ} (he : 0 < ε) : ∃ δ > 0, ∀ x ∈ Icc a b, ∀ t ∈ Icc a b, 0 < |t-x| → |t-x| < δ → ‖slope u x t-v x‖ < ε"
+  },
+  {
+    "id": "P124L006.exercise_5_9",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 124,
+      "printed_page": "115",
+      "line_start": 6,
+      "line_end": 9
+    },
+    "original_identifier": "exercise 5 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous function with derivative tending to three at zero has derivative three there.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch05.helper_side_derivative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeAtTheExceptionalPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesLimit.lean",
+    "formal_statement": "theorem exercise_5_9 (hc : Continuous f) (hd : ∀ t ≠ 0, HasDerivAt f (F t) t) (h : Tendsto F (𝓝[≠] 0) (𝓝 3)) : HasDerivAt f 3 0"
+  },
+  {
+    "id": "P124L010.exercise_5_10",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 124,
+      "printed_page": "115",
+      "line_start": 10,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 5 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex functions tending to zero and derivatives tending to finite limits with nonzero second limit give the corresponding quotient limit.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch05.helper_complex_endpoint"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ComplexEndpointRatioWithSeparateDerivativeLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesLimit.lean",
+    "formal_statement": "theorem exercise_5_10 {u v U V : ℝ → ℂ} {p q : ℂ} (hq : q ≠ 0) (hu : Tendsto u (𝓝[>] 0) (𝓝 0)) (hv : Tendsto v (𝓝[>] 0) (𝓝 0)) (du : ∀ t ∈ Ioo (0:ℝ) 1, HasDerivAt u (U t) t) (dv : ∀ t ∈ Ioo (0:ℝ) 1, HasDerivAt v (V t) t) (hU : Tendsto U (𝓝[>] 0) (𝓝 p)) (hV : Tendsto V (𝓝[>] 0) (𝓝 q)) : Tendsto (fun t => u t/v t) (𝓝[>] 0) (𝓝 (p/q))"
+  },
+  {
+    "id": "P124L021.exercise_5_11",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 124,
+      "printed_page": "115",
+      "line_start": 21,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 5 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Second derivative gives symmetric quotient limit. Converse counterexample.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SymmetricSecondDifference",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesSecond.lean",
+    "formal_statement": "theorem exercise_5_11 (h : ∀ᶠ t in 𝓝 x, HasDerivAt f (F t) t) (k : HasDerivAt F m x) : Tendsto (fun t => (f (x+t)+f (x-t)-2*f x)/t^2) (𝓝[≠] 0) (𝓝 m)"
+  },
+  {
+    "id": "P124L031.exercise_5_12",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 124,
+      "printed_page": "115",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 5 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "First and second derivatives of absolute cube and failure of third derivative at zero.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch05.helper_x_abs",
+      "support.ch05.helper_multiple_abs"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.AbsoluteCubeTwiceButNotThreeTimesDifferentiable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesSecond.lean",
+    "formal_statement": "theorem exercise_5_12 : let u := fun t : ℝ => |t|^3 (∀ t, HasDerivAt u (3*t*|t|) t) ∧ (∀ t, HasDerivAt (deriv u) (6*|t|) t) ∧ ¬DifferentiableAt ℝ (deriv (deriv u)) 0"
+  },
+  {
+    "id": "P124L033.exercise_5_13",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 124,
+      "printed_page": "115",
+      "line_start": 33,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 5 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Seven thresholds for continuity, first and second differentiability, boundedness and continuity of derivatives. Printed real power on negative inputs needs a convention.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.OscillatoryPowers",
+    "lean_file": null
+  },
+  {
+    "id": "P124L051.exercise_5_14",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 124,
+      "printed_page": "115",
+      "line_start": 51,
+      "line_end": 54
+    },
+    "original_identifier": "exercise 5 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convexity iff derivative increasing and twice differentiable criterion by nonnegative second derivative.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_14",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ConvexDerivativeCriteria",
+    "lean_file": null
+  },
+  {
+    "id": "P124L055.exercise_5_15",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 124,
+      "printed_page": "115",
+      "line_start": 55,
+      "line_end": 21,
+      "pdf_page_end": 125
+    },
+    "original_identifier": "exercise 5 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Half-line derivative supremum squared bounded by four times function and second derivative suprema, sharp example and vector question.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.LandauInequality",
+    "lean_file": null
+  },
+  {
+    "id": "P125L022.exercise_5_16",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 125,
+      "printed_page": "116",
+      "line_start": 22,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 5 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded second derivative and decay at infinity imply derivative decay.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DecayOfDerivative",
+    "lean_file": null
+  },
+  {
+    "id": "P125L025.exercise_5_17",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 125,
+      "printed_page": "116",
+      "line_start": 25,
+      "line_end": 36
+    },
+    "original_identifier": "exercise 5 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Interpolation at minus one, zero and one forces third derivative at least three somewhere, sharp cubic and paired values.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ThirdDerivativeBound",
+    "lean_file": null
+  },
+  {
+    "id": "P125L037.exercise_5_18",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 125,
+      "printed_page": "116",
+      "line_start": 37,
+      "line_end": 51
+    },
+    "original_identifier": "exercise 5 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Taylor remainder expressed via derivative of divided difference with second point fixed.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DividedDifferenceTaylor",
+    "lean_file": null
+  },
+  {
+    "id": "P125L052.exercise_5_19",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 125,
+      "printed_page": "116",
+      "line_start": 52,
+      "line_end": 21,
+      "pdf_page_end": 126
+    },
+    "original_identifier": "exercise 5 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Limits for straddling sequences, controlled positive sequences and continuous derivative, plus counterexample with discontinuous derivative.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.MovingSecants",
+    "lean_file": null
+  },
+  {
+    "id": "P126L022.exercise_5_20",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 126,
+      "printed_page": "117",
+      "line_start": 22,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 5 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Formulate and prove a Taylor estimate for vector functions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_20",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VectorTaylorBound",
+    "lean_file": null
+  },
+  {
+    "id": "P126L025.exercise_5_21",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 126,
+      "printed_page": "117",
+      "line_start": 25,
+      "line_end": 28
+    },
+    "original_identifier": "exercise 5 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every real closed set as zero set of differentiable, finitely differentiable and smooth functions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_21",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SmoothZeroSets",
+    "lean_file": null
+  },
+  {
+    "id": "P126L029.exercise_5_22",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 126,
+      "printed_page": "117",
+      "line_start": 29,
+      "line_end": 48
+    },
+    "original_identifier": "exercise 5 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Uniqueness if derivative avoids one, no fixed point example, contraction convergence and zigzag construction.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_22",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.FixedPointIteration",
+    "lean_file": null
+  },
+  {
+    "id": "P126L049.exercise_5_23",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 126,
+      "printed_page": "117",
+      "line_start": 49,
+      "line_end": 66
+    },
+    "original_identifier": "exercise 5 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Locate all three fixed points of the cubic iteration and prove convergence or escape on all complementary intervals.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_23",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.CubicIteration",
+    "lean_file": null
+  },
+  {
+    "id": "P127L003.exercise_5_24",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 127,
+      "printed_page": "118",
+      "line_start": 3,
+      "line_end": 15
+    },
+    "original_identifier": "exercise 5 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Unique positive fixed point and rate comparison of arithmetic and fractional linear updates for both parameter regimes.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_24",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SquareRootIterations",
+    "lean_file": null
+  },
+  {
+    "id": "P127L016.exercise_5_25",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 127,
+      "printed_page": "118",
+      "line_start": 16,
+      "line_end": 52
+    },
+    "original_identifier": "exercise 5 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Root existence and uniqueness, tangent intercept, descent, convergence, Taylor error and iterated estimate, fixed point derivative and cube root failure. Strict descent requires nontermination.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_25",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NewtonIteration",
+    "lean_file": null
+  },
+  {
+    "id": "P128L011.exercise_5_26",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 128,
+      "printed_page": "119",
+      "line_start": 11,
+      "line_end": 19
+    },
+    "original_identifier": "exercise 5 26",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Zero initial value and derivative norm bounded by constant times function norm force vanishing on interval.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_26",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DifferentialInequality",
+    "lean_file": null
+  },
+  {
+    "id": "P128L020.exercise_5_27",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 128,
+      "printed_page": "119",
+      "line_start": 20,
+      "line_end": 37
+    },
+    "original_identifier": "exercise 5 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Scalar Lipschitz uniqueness, square root nonuniqueness and classification of all solutions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_27",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.InitialValueUniqueness",
+    "lean_file": null
+  },
+  {
+    "id": "P128L038.exercise_5_28",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 128,
+      "printed_page": "119",
+      "line_start": 38,
+      "line_end": 48
+    },
+    "original_identifier": "exercise 5 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Vector Lipschitz uniqueness for systems with prescribed initial data.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_28",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SystemUniqueness",
+    "lean_file": null
+  },
+  {
+    "id": "P128L049.exercise_5_29",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 128,
+      "printed_page": "119",
+      "line_start": 49,
+      "line_end": 61
+    },
+    "original_identifier": "exercise 5 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Reduce scalar linear equation of order k with continuous coefficients to first-order companion system and prove uniqueness.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_29",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.HigherOrderUniqueness",
+    "lean_file": null
+  },
+  {
+    "id": "P112L013.definition_5_1_slope",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 112,
+      "printed_page": "103",
+      "line_start": 13,
+      "line_end": 19,
+      "pdf_page_end": 113
+    },
+    "original_identifier": "definition 5 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Difference quotient limit on the punctured interior, derivative domain, differentiability on a set, one-sided endpoint derivatives, open intervals.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.definition_5_1_slope",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DifferenceQuotient",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "theorem definition_5_1_slope (t : ℝ) : slope f x t = (f t - f x)/(t-x)"
+  },
+  {
+    "id": "P112L013.definition_5_1_iff",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 112,
+      "printed_page": "103",
+      "line_start": 13,
+      "line_end": 19,
+      "pdf_page_end": 113
+    },
+    "original_identifier": "definition 5 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Difference quotient limit on the punctured interior, derivative domain, differentiability on a set, one-sided endpoint derivatives, open intervals.",
+    "status": "verified",
+    "dependencies": [
+      "P112L013.definition_5_1",
+      "support.ch02.helper_limit_point_iff",
+      "support.ch04.helper_punctured_iff",
+      "support.ch05.helper_interval_filter"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.definition_5_1_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeIncludingOneSidedEndpoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "theorem definition_5_1_iff {u : ℝ → V} {D : V} (hab : a < b) (hx : x ∈ Icc a b) : definition_5_1 a b u x D ↔ HasDerivWithinAt u D (Icc a b) x"
+  },
+  {
+    "id": "P112L013.definition_5_1_domain",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 112,
+      "printed_page": "103",
+      "line_start": 13,
+      "line_end": 19,
+      "pdf_page_end": 113
+    },
+    "original_identifier": "definition 5 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Difference quotient limit on the punctured interior, derivative domain, differentiability on a set, one-sided endpoint derivatives, open intervals.",
+    "status": "verified",
+    "dependencies": [
+      "P112L013.definition_5_1",
+      "P112L013.definition_5_1_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.definition_5_1_domain",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeDomain",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "theorem definition_5_1_domain {u : ℝ → V} (hab : a < b) (hx : x ∈ Icc a b) : (∃ D, definition_5_1 a b u x D) ↔ DifferentiableWithinAt ℝ u (Icc a b) x"
+  },
+  {
+    "id": "P113L033.theorem_5_3_increments",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 113,
+      "printed_page": "104",
+      "line_start": 33,
+      "line_end": 9,
+      "pdf_page_end": 114
+    },
+    "original_identifier": "theorem 5 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sum, product and quotient rules, nonzero divisor, increment identities.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_3_increments",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ProductAndQuotientIncrements",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "theorem theorem_5_3_increments (t : ℝ) (ht : g t ≠ 0) (hx : g x ≠ 0) : f t*g t - f x*g x = f t*(g t-g x)+g x*(f t-f x) ∧ f t/g t - f x/g x = (g x*(f t-f x)-f x*(g t-g x))/(g t*g x)"
+  },
+  {
+    "id": "P114L010.example_5_4_rational",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 114,
+      "printed_page": "105",
+      "line_start": 10,
+      "line_end": 23
+    },
+    "original_identifier": "example 5 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Constants, identity, integer powers away from zero for negative exponent, polynomials and rational functions.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_4_rational",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.PolynomialAndRationalDifferentiability",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "theorem example_5_4_rational (p q : Polynomial ℝ) (hq : q.eval x ≠ 0) : DifferentiableAt ℝ (fun t => p.eval t) x ∧ DifferentiableAt ℝ (fun t => p.eval t / q.eval t) x"
+  },
+  {
+    "id": "P114L024.theorem_5_5_error",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 114,
+      "printed_page": "105",
+      "line_start": 24,
+      "line_end": 49
+    },
+    "original_identifier": "theorem 5 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Relative chain rule and vanishing error factorization valid also for repeated function values.",
+    "status": "verified",
+    "dependencies": [
+      "P112L013.definition_5_1_slope"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_5_error",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VanishingDerivativeErrorFactorization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Derivative.lean",
+    "formal_statement": "theorem theorem_5_5_error {p : ℝ} {s : Set ℝ} (h : HasDerivWithinAt f p s x) : ∃ u : ℝ → ℝ, Tendsto u (𝓝[s] x) (𝓝 0) ∧ ∀ t, f t-f x = (t-x)*(p+u t)"
+  },
+  {
+    "id": "P115L003.example_5_6_away",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 115,
+      "printed_page": "106",
+      "line_start": 3,
+      "line_end": 68
+    },
+    "original_identifier": "example 5 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine reciprocal times x and x squared. Derivative formulas away from zero, first derivative fails at zero for the first, second function has derivative zero there but derivative discontinuous.",
+    "status": "verified",
+    "dependencies": [
+      "P115L003.example_5_6",
+      "support.ch05.helper_sine_deriv"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_6_away",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.BothOscillatingDerivativesAwayFromZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Oscillating.lean",
+    "formal_statement": "theorem example_5_6_away (hx : x ≠ 0) : HasDerivAt (example_5_6 1) (sin (1/x) - 1/x*cos (1/x)) x ∧ HasDerivAt (example_5_6 2) (2*x*sin (1/x) - cos (1/x)) x"
+  },
+  {
+    "id": "P115L003.example_5_6_bound",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 115,
+      "printed_page": "106",
+      "line_start": 3,
+      "line_end": 68
+    },
+    "original_identifier": "example 5 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine reciprocal times x and x squared. Derivative formulas away from zero, first derivative fails at zero for the first, second function has derivative zero there but derivative discontinuous.",
+    "status": "verified",
+    "dependencies": [
+      "P115L003.example_5_6"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_6_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.LinearSineEnvelope",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Oscillating.lean",
+    "formal_statement": "theorem example_5_6_bound (t : ℝ) : |example_5_6 1 t| ≤ |t|"
+  },
+  {
+    "id": "P115L003.example_5_6_cont",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 115,
+      "printed_page": "106",
+      "line_start": 3,
+      "line_end": 68
+    },
+    "original_identifier": "example 5 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine reciprocal times x and x squared. Derivative formulas away from zero, first derivative fails at zero for the first, second function has derivative zero there but derivative discontinuous.",
+    "status": "verified",
+    "dependencies": [
+      "P115L003.example_5_6",
+      "P115L003.example_5_6_away",
+      "P115L003.example_5_6_bound"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_6_cont",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.LinearSineContinuous",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Oscillating.lean",
+    "formal_statement": "theorem example_5_6_cont : Continuous (example_5_6 1)"
+  },
+  {
+    "id": "P115L003.example_5_6_failure",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 115,
+      "printed_page": "106",
+      "line_start": 3,
+      "line_end": 68
+    },
+    "original_identifier": "example 5 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine reciprocal times x and x squared. Derivative formulas away from zero, first derivative fails at zero for the first, second function has derivative zero there but derivative discontinuous.",
+    "status": "verified",
+    "dependencies": [
+      "P103L039.example_4_27d",
+      "P103L039.example_4_27d_sides",
+      "P115L003.example_5_6"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_6_failure",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.LinearSineNotDifferentiableAtZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Oscillating.lean",
+    "formal_statement": "theorem example_5_6_failure : ¬DifferentiableAt ℝ (example_5_6 1) 0"
+  },
+  {
+    "id": "P115L003.example_5_6_zero",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 115,
+      "printed_page": "106",
+      "line_start": 3,
+      "line_end": 68
+    },
+    "original_identifier": "example 5 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine reciprocal times x and x squared. Derivative formulas away from zero, first derivative fails at zero for the first, second function has derivative zero there but derivative discontinuous.",
+    "status": "verified",
+    "dependencies": [
+      "P115L003.example_5_6",
+      "P115L003.example_5_6_cont"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_6_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.QuadraticSineDerivativeAtZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Oscillating.lean",
+    "formal_statement": "theorem example_5_6_zero : HasDerivAt (example_5_6 2) 0 0"
+  },
+  {
+    "id": "P115L003.example_5_6_discontinuous",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 115,
+      "printed_page": "106",
+      "line_start": 3,
+      "line_end": 68
+    },
+    "original_identifier": "example 5 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine reciprocal times x and x squared. Derivative formulas away from zero, first derivative fails at zero for the first, second function has derivative zero there but derivative discontinuous.",
+    "status": "verified",
+    "dependencies": [
+      "P115L003.example_5_6",
+      "P115L003.example_5_6_away",
+      "P115L003.example_5_6_zero",
+      "support.ch04.helper_sine_right"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_6_discontinuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.EverywhereDifferentiableWithDiscontinuousDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Oscillating.lean",
+    "formal_statement": "theorem example_5_6_discontinuous : Differentiable ℝ (example_5_6 2) ∧ ¬ContinuousAt (deriv (example_5_6 2)) 0"
+  },
+  {
+    "id": "P116L012.theorem_5_8_signs",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 116,
+      "printed_page": "107",
+      "line_start": 12,
+      "line_end": 29
+    },
+    "original_identifier": "theorem 5 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Derivative vanishes at interior local maxima and minima, opposite slope signs.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_8_signs",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SlopeSignsAtLocalMaximum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MeanValue.lean",
+    "formal_statement": "theorem theorem_5_8_signs (h : IsLocalMax f x) : (∀ᶠ t in 𝓝[<] x, 0 ≤ slope f x t) ∧ (∀ᶠ t in 𝓝[>] x, slope f x t ≤ 0)"
+  },
+  {
+    "id": "P116L030.theorem_5_9_aux",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 116,
+      "printed_page": "107",
+      "line_start": 30,
+      "line_end": 9,
+      "pdf_page_end": 117
+    },
+    "original_identifier": "theorem 5 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Two continuous functions differentiable on interior, determinant identity at intermediate point, equal endpoint auxiliary function.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_9_aux",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.AuxiliaryFunctionEqualEndpointValues",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/MeanValue.lean",
+    "formal_statement": "theorem theorem_5_9_aux (f g : ℝ → ℝ) (a b : ℝ) : let h := fun t => (f b-f a)*g t - (g b-g a)*f t h a = h b"
+  },
+  {
+    "id": "P117L029.theorem_5_12_second",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 117,
+      "printed_page": "108",
+      "line_start": 29,
+      "line_end": 1,
+      "pdf_page_end": 118
+    },
+    "original_identifier": "theorem 5 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Derivative assumes strict intermediate values in both orders, including one-sided endpoint data.",
+    "status": "verified",
+    "dependencies": [
+      "P103L029.definition_4_26_second",
+      "P115L003.example_5_6",
+      "P118L002.derivative_jumps",
+      "P115L003.example_5_6_discontinuous"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_12_second",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeWithSecondKindDiscontinuity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/SideDerivatives.lean",
+    "formal_statement": "theorem theorem_5_12_second : definition_4_26_second (deriv (example_5_6 2)) 0"
+  },
+  {
+    "id": "P118L011.theorem_5_13_secants",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 118,
+      "printed_page": "109",
+      "line_start": 11,
+      "line_end": 29,
+      "pdf_page_end": 119
+    },
+    "original_identifier": "theorem 5 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Real quotient rule at either finite or infinite endpoint with extended derivative ratio limit, denominator derivative nowhere zero, zero over zero or denominator tending to either infinity.",
+    "status": "verified",
+    "dependencies": [
+      "P116L030.theorem_5_9"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_13_secants",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeRatioControlsSecantRatio",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/LHopital.lean",
+    "formal_statement": "theorem theorem_5_13_secants {s : Set ℝ} (hs : OrdConnected s) {r : ℝ} (h : ∀ t ∈ s, HasDerivAt f (F t) t ∧ HasDerivAt g (G t) t ∧ G t ≠ 0 ∧ F t/G t < r) (hx : x ∈ s) (hy : y ∈ s) (hne : g x ≠ g y) : (f x-f y)/(g x-g y) < r"
+  },
+  {
+    "id": "P119L030.definition_5_14_succ",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 119,
+      "printed_page": "110",
+      "line_start": 30,
+      "line_end": 44
+    },
+    "original_identifier": "definition 5 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Recursive derivative tower with preceding derivatives defined in a relative neighborhood, including endpoints.",
+    "status": "verified",
+    "dependencies": [
+      "P119L030.definition_5_14"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.definition_5_14_succ",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeOfPrecedingOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Taylor.lean",
+    "formal_statement": "theorem definition_5_14_succ (u : ℝ → V) (s : Set ℝ) (n : ℕ) (h : definition_5_14 u s (n+1) x) : HasDerivWithinAt (iteratedDerivWithin n u s) (iteratedDerivWithin (n+1) u s x) s x"
+  },
+  {
+    "id": "P119L030.definition_5_14_interval",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 119,
+      "printed_page": "110",
+      "line_start": 30,
+      "line_end": 44
+    },
+    "original_identifier": "definition 5 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Recursive derivative tower with preceding derivatives defined in a relative neighborhood, including endpoints.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.definition_5_14_interval",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.HighestContinuousDerivativeGivesSmoothnessThroughOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Taylor.lean",
+    "formal_statement": "theorem definition_5_14_interval (u : ℝ → V) (s : Set ℝ) (n : ℕ) (hs : UniqueDiffOn ℝ s) (hd : ∀ k < n, DifferentiableOn ℝ (iteratedDerivWithin k u s) s) (hc : ContinuousOn (iteratedDerivWithin n u s) s) : ContDiffOn ℝ n u s"
+  },
+  {
+    "id": "P119L045.theorem_5_15_polynomial",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 119,
+      "printed_page": "110",
+      "line_start": 45,
+      "line_end": 39,
+      "pdf_page_end": 120
+    },
+    "original_identifier": "theorem 5 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Taylor polynomial through order n minus one, interior Lagrange remainder for either orientation, coefficient matching, n equals one and error estimate.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_15_polynomial",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.TaylorPolynomialCoefficients",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Taylor.lean",
+    "formal_statement": "theorem theorem_5_15_polynomial (u : ℝ → V) (s : Set ℝ) (n : ℕ) (α β : ℝ) : taylorWithinEval u n s α β = ∑ k ∈ Finset.range (n+1), ((k.factorial : ℝ)⁻¹*(β-α)^k) • iteratedDerivWithin k u s α"
+  },
+  {
+    "id": "P119L045.theorem_5_15_bound",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 119,
+      "printed_page": "110",
+      "line_start": 45,
+      "line_end": 39,
+      "pdf_page_end": 120
+    },
+    "original_identifier": "theorem 5 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Taylor polynomial through order n minus one, interior Lagrange remainder for either orientation, coefficient matching, n equals one and error estimate.",
+    "status": "verified",
+    "dependencies": [
+      "P119L045.theorem_5_15"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.theorem_5_15_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.TaylorAbsoluteErrorEstimate",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Taylor.lean",
+    "formal_statement": "theorem theorem_5_15_bound {n : ℕ} (h : a ≠ b) (hc : ContDiffOn ℝ n f (uIcc a b)) (hd : DifferentiableOn ℝ (iteratedDerivWithin n f (uIcc a b)) (uIoo a b)) (hb : ∀ t ∈ uIoo a b, |iteratedDerivWithin (n+1) f (uIcc a b) t| ≤ m) : |f b - taylorWithinEval f n (uIcc a b) a b| ≤ m / (n+1).factorial * |b-a|^(n+1)"
+  },
+  {
+    "id": "P120L040.remark_5_16_complex",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 120,
+      "printed_page": "111",
+      "line_start": 40,
+      "line_end": 33,
+      "pdf_page_end": 121
+    },
+    "original_identifier": "remark 5 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex and Euclidean derivative limits, real and imaginary parts, components, continuity, sum, product, quotient and inner product rules.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.remark_5_16_complex",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ComplexDerivativeAlgebra",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Vector.lean",
+    "formal_statement": "theorem remark_5_16_complex {u v : ℝ → ℂ} {p q : ℂ} (h : HasDerivWithinAt u p s x) (k : HasDerivWithinAt v q s x) : ContinuousWithinAt u s x ∧ HasDerivWithinAt (u+v) (p+q) s x ∧ HasDerivWithinAt (u*v) (p*v x+u x*q) s x ∧ (v x ≠ 0 → HasDerivWithinAt (u/v) ((p*v x-u x*q)/v x^2) s x)"
+  },
+  {
+    "id": "P120L040.remark_5_16_vector",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 120,
+      "printed_page": "111",
+      "line_start": 40,
+      "line_end": 33,
+      "pdf_page_end": 121
+    },
+    "original_identifier": "remark 5 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex and Euclidean derivative limits, real and imaginary parts, components, continuity, sum, product, quotient and inner product rules.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.remark_5_16_vector",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VectorDerivativeNormLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Vector.lean",
+    "formal_statement": "theorem remark_5_16_vector {u : ℝ → V} {p : V} : HasDerivWithinAt u p s x ↔ Tendsto (fun t => ‖slope u x t - p‖) (𝓝[s \\ {x}] x) (𝓝 0)"
+  },
+  {
+    "id": "P120L040.remark_5_16_components",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 120,
+      "printed_page": "111",
+      "line_start": 40,
+      "line_end": 33,
+      "pdf_page_end": 121
+    },
+    "original_identifier": "remark 5 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex and Euclidean derivative limits, real and imaginary parts, components, continuity, sum, product, quotient and inner product rules.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.remark_5_16_components",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.VectorDerivativeByComponents",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Vector.lean",
+    "formal_statement": "theorem remark_5_16_components {n : ℕ} {u : ℝ → EuclideanSpace ℝ (Fin n)} {p : EuclideanSpace ℝ (Fin n)} : HasDerivWithinAt u p s x ↔ ∀ i, HasDerivWithinAt (fun t => u t i) (p i) s x"
+  },
+  {
+    "id": "P120L040.remark_5_16_inner",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 120,
+      "printed_page": "111",
+      "line_start": 40,
+      "line_end": 33,
+      "pdf_page_end": 121
+    },
+    "original_identifier": "remark 5 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex and Euclidean derivative limits, real and imaginary parts, components, continuity, sum, product, quotient and inner product rules.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.remark_5_16_inner",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.InnerProductDerivativeRule",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Vector.lean",
+    "formal_statement": "theorem remark_5_16_inner {u v : ℝ → V} {p q : V} (h : HasDerivWithinAt u p s x) (k : HasDerivWithinAt v q s x) : ContinuousWithinAt u s x ∧ HasDerivWithinAt (u+v) (p+q) s x ∧ HasDerivWithinAt (fun t => inner ℝ (u t) (v t)) (inner ℝ (u x) q + inner ℝ p (v x)) s x"
+  },
+  {
+    "id": "P121L034.example_5_17_deriv",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 121,
+      "printed_page": "112",
+      "line_start": 34,
+      "line_end": 46
+    },
+    "original_identifier": "example 5 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex exponential on a full turn, equal endpoint values and unit derivative norm.",
+    "status": "verified",
+    "dependencies": [
+      "P121L034.example_5_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_17_deriv",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.UnitSpeedComplexExponential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Vector.lean",
+    "formal_statement": "theorem example_5_17_deriv (t : ℝ) : HasDerivAt example_5_17 (I * example_5_17 t) t ∧ ‖I * example_5_17 t‖ = 1"
+  },
+  {
+    "id": "P121L034.example_5_17_failure",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 121,
+      "printed_page": "112",
+      "line_start": 34,
+      "line_end": 46
+    },
+    "original_identifier": "example 5 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex exponential on a full turn, equal endpoint values and unit derivative norm.",
+    "status": "verified",
+    "dependencies": [
+      "P121L034.example_5_17",
+      "P121L034.example_5_17_deriv"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_17_failure",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ComplexMeanValueCounterexample",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/Vector.lean",
+    "formal_statement": "theorem example_5_17_failure : example_5_17 (2*Real.pi) - example_5_17 0 = 0 ∧ ¬∃ t ∈ Ioo 0 (2*Real.pi), example_5_17 (2*Real.pi) - example_5_17 0 = (2*Real.pi : ℝ) • deriv example_5_17 t"
+  },
+  {
+    "id": "P121L047.example_5_18_D",
+    "kind": "definition",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 121,
+      "printed_page": "112",
+      "line_start": 47,
+      "line_end": 20,
+      "pdf_page_end": 122
+    },
+    "original_identifier": "example 5 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ratio tends to one, derivative ratio tends to zero, explicit derivative and denominator bounds.",
+    "status": "verified",
+    "dependencies": [
+      "P121L034.example_5_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_18_D",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ComplexOscillatingDenominatorDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ComplexRatio.lean",
+    "formal_statement": "def example_5_18_D (t : ℝ) : ℂ"
+  },
+  {
+    "id": "P121L047.example_5_18_deriv",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 121,
+      "printed_page": "112",
+      "line_start": 47,
+      "line_end": 20,
+      "pdf_page_end": 122
+    },
+    "original_identifier": "example 5 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ratio tends to one, derivative ratio tends to zero, explicit derivative and denominator bounds.",
+    "status": "verified",
+    "dependencies": [
+      "P121L047.example_5_18",
+      "P121L034.example_5_17_deriv",
+      "P121L047.example_5_18_D"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_18_deriv",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeOfComplexDenominator",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ComplexRatio.lean",
+    "formal_statement": "theorem example_5_18_deriv (hx : x ≠ 0) : HasDerivAt example_5_18 (example_5_18_D x) x"
+  },
+  {
+    "id": "P121L047.example_5_18_bound",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 121,
+      "printed_page": "112",
+      "line_start": 47,
+      "line_end": 20,
+      "pdf_page_end": 122
+    },
+    "original_identifier": "example 5 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ratio tends to one, derivative ratio tends to zero, explicit derivative and denominator bounds.",
+    "status": "verified",
+    "dependencies": [
+      "P121L034.example_5_17",
+      "P121L047.example_5_18_D"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_18_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DenominatorDerivativeLowerBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ComplexRatio.lean",
+    "formal_statement": "theorem example_5_18_bound (hx : 0 < x) : 2/x-1 ≤ ‖example_5_18_D x‖"
+  },
+  {
+    "id": "P121L047.example_5_18_ratio",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 121,
+      "printed_page": "112",
+      "line_start": 47,
+      "line_end": 20,
+      "pdf_page_end": 122
+    },
+    "original_identifier": "example 5 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ratio tends to one, derivative ratio tends to zero, explicit derivative and denominator bounds.",
+    "status": "verified",
+    "dependencies": [
+      "P121L047.example_5_18_D",
+      "P121L047.example_5_18_bound"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_18_ratio",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DerivativeRatioUpperBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ComplexRatio.lean",
+    "formal_statement": "theorem example_5_18_ratio (hx : x ∈ Ioo (0 : ℝ) 1) : example_5_18_D x ≠ 0 ∧ ‖1/example_5_18_D x‖ ≤ x/(2-x)"
+  },
+  {
+    "id": "P121L047.example_5_18_limits",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 121,
+      "printed_page": "112",
+      "line_start": 47,
+      "line_end": 20,
+      "pdf_page_end": 122
+    },
+    "original_identifier": "example 5 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ratio tends to one, derivative ratio tends to zero, explicit derivative and denominator bounds.",
+    "status": "verified",
+    "dependencies": [
+      "P066L038.squeeze_zero",
+      "P121L034.example_5_17",
+      "P121L047.example_5_18",
+      "P121L047.example_5_18_D",
+      "P121L047.example_5_18_ratio"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.example_5_18_limits",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DistinctComplexFunctionAndDerivativeRatioLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ComplexRatio.lean",
+    "formal_statement": "theorem example_5_18_limits : Tendsto (fun t : ℝ => (t : ℂ)/example_5_18 t) (𝓝[>] 0) (𝓝 1) ∧ Tendsto (fun t => 1/example_5_18_D t) (𝓝[>] 0) (𝓝 0)"
+  },
+  {
+    "id": "P124L021.exercise_5_11_converse",
+    "kind": "claim",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 124,
+      "printed_page": "115",
+      "line_start": 21,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 5 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Second derivative gives symmetric quotient limit. Converse counterexample.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch05.helper_x_abs",
+      "support.ch05.helper_multiple_abs"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.exercise_5_11_converse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.SymmetricLimitWithoutSecondDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/ExercisesSecond.lean",
+    "formal_statement": "theorem exercise_5_11_converse : let u := fun x : ℝ => x*|x| Tendsto (fun t => (u (0+t)+u (0-t)-2*u 0)/t^2) (𝓝[≠] 0) (𝓝 0) ∧ ¬DifferentiableAt ℝ (deriv u) 0"
   }
 ]
