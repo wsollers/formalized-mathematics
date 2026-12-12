@@ -9,7 +9,7 @@ Definitions are counted separately from propositions; the verified item count
 is not a theorem count. Source axioms describing a field are properties of
 Mathlib structures, not new Lean axioms. No proof placeholders are admitted.
 
-The implementation follows source order through the Chapter 1 appendix, Step 4,
+The implementation follows source order through the Chapter 1 appendix, Step 5,
 retaining two disputed passages as inventoried rather than verified.
 The entire body has a paragraph-candidate register, but its full mathematical
 inventory is unfinished. Only image-reviewed items are eligible for proofs or
@@ -176,8 +176,17 @@ verification. Unreviewed paragraphs are never promoted by successful compilation
   The source's five additive axioms are proved for the explicitly named cut
   operations. No global additive-group instance is introduced at this stage.
 
-The remainder of the cut appendix, beginning with order compatibility in
-Step 5, still requires source review and formalization. Cut multiplication,
+- **Appendix Step 5:** Retain the explicitly named cut operations. Derive
+  cancellation by adding the negative cut to both sides, then prove each
+  remaining consequence of Proposition 1.14: uniqueness of zero and inverse,
+  and involutive negation. Two helpers supply the left-zero and left-inverse
+  identities from commutativity. Prove inclusion preservation directly from
+  membership in the sum set, obtain strict order preservation by cancellation,
+  and deduce the source sign equivalence by translating inequalities. No
+  pre-existing ordered-group instance or real-number interpretation is used.
+
+The remainder of the cut appendix, beginning with multiplication in Step 6,
+still requires source review and formalization. Cut multiplication,
 field structure, and identification with Mathlib's reals are not yet claimed.
 The existing real-field witness for 1.19 does not replace those steps.
 Topology and integration likewise remain pending.

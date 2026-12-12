@@ -196,5 +196,31 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_order_agrees",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutOrderAgreesWithSubtype",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
+  },
+  {
+    "id": "support.helper_cut_zero_add",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Derive the left-zero identity from commutativity and the source right-zero identity.",
+    "dependencies": [
+      "P027L048.appendix_cut_add_comm",
+      "P027L054.appendix_cut_add_zero"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_zero_add",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindZeroAddition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+  },
+  {
+    "id": "support.helper_cut_neg_add",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Derive the left-inverse identity from commutativity and the source right-inverse identity.",
+    "dependencies": [
+      "P027L048.appendix_cut_add_comm",
+      "P028L034.appendix_cut_add_neg"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_neg_add",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegativeAddition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
   }
 ]

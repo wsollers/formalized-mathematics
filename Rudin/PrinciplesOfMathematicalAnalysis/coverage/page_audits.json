@@ -773,6 +773,6 @@
     "status": "in-progress",
     "method": "image-reviewed",
     "source_text_sha256": "2b6a7cb9d424c7dd568780e73cfc71c494f8d78d99c9b434d2e0e22ec0cfec05",
-    "scope_note": "Step 4 reviewed through line 35: completion of A4, negative-cut definition, all cut conditions, both inverse inclusions, and the Archimedean consecutive-multiples claim. Step 5 begins at line 37 and remains pending."
+    "scope_note": "Step 4 and Step 5 reviewed through OCR line 47, including all four consequences of Proposition 1.14, inclusion preservation, strict order compatibility, and the sign relation. Step 6 multiplication begins at line 49 and remains pending."
   }
 }

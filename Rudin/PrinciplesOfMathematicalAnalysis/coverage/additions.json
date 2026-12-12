@@ -5213,5 +5213,175 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_neg",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditionInverse",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
+  },
+  {
+    "id": "P028L037.appendix_cut_add_cancel",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 37,
+      "line_end": 39
+    },
+    "original_identifier": "Appendix Step 5 / 1.14(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Adding the same cut to two cuts gives equal results only if the two cuts are equal.",
+    "dependencies": [
+      "P027L052.appendix_cut_add_assoc",
+      "support.helper_cut_neg_add",
+      "support.helper_cut_zero_add"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_cancel",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditiveCancellation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+  },
+  {
+    "id": "P028L037.appendix_cut_zero_unique",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 37,
+      "line_end": 39
+    },
+    "original_identifier": "Appendix Step 5 / 1.14(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "If adding a cut b to a leaves a unchanged, b is the zero cut.",
+    "dependencies": [
+      "P028L037.appendix_cut_add_cancel",
+      "P027L054.appendix_cut_add_zero"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_zero_unique",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditiveIdentityUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+  },
+  {
+    "id": "P028L037.appendix_cut_neg_unique",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 37,
+      "line_end": 39
+    },
+    "original_identifier": "Appendix Step 5 / 1.14(c)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "If a+b is the zero cut, b is the constructed negative cut of a.",
+    "dependencies": [
+      "P028L037.appendix_cut_add_cancel",
+      "P028L034.appendix_cut_add_neg"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_neg_unique",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditiveInverseUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+  },
+  {
+    "id": "P028L037.appendix_cut_neg_neg",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 37,
+      "line_end": 39
+    },
+    "original_identifier": "Appendix Step 5 / 1.14(d)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Taking the constructed negative cut twice returns the original cut.",
+    "dependencies": [
+      "P028L037.appendix_cut_neg_unique",
+      "support.helper_cut_neg_add"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_neg_neg",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegationInvolutive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+  },
+  {
+    "id": "P028L043.appendix_cut_add_mono",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 43,
+      "line_end": 45
+    },
+    "original_identifier": "Appendix Step 5 proof",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Inclusion of cuts is preserved by adding the same cut.",
+    "dependencies": [
+      "P027L033.appendix_cut_add"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_mono",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditionPreservesInclusion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+  },
+  {
+    "id": "P028L041.appendix_cut_add_strict_mono",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 41,
+      "line_end": 41
+    },
+    "original_identifier": "Appendix Step 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Strict inclusion is preserved by adding the same cut.",
+    "dependencies": [
+      "P028L043.appendix_cut_add_mono",
+      "P028L037.appendix_cut_add_cancel"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_strict_mono",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditionPreservesStrictOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+  },
+  {
+    "id": "P028L047.appendix_cut_positive_iff_neg_negative",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 47,
+      "line_end": 47
+    },
+    "original_identifier": "Appendix Step 5 consequence",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A cut is strictly above zero exactly when its negative cut is strictly below zero.",
+    "dependencies": [
+      "P028L041.appendix_cut_add_strict_mono",
+      "P027L054.appendix_cut_add_zero",
+      "P028L034.appendix_cut_add_neg",
+      "support.helper_cut_neg_add"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_positive_iff_neg_negative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindPositiveIffNegativeOpposite",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
   }
 ]

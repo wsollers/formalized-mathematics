@@ -115152,8 +115152,8 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P028L037",
-      "kind": "source-candidate",
+      "id": "P028L037.appendix_cut_add_cancel",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -115162,17 +115162,95 @@
         "line_start": 37,
         "line_end": 39
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 5 / 1.14(a)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Adding the same cut to two cuts gives equal results only if the two cuts are equal.",
+      "dependencies": [
+        "P027L052.appendix_cut_add_assoc",
+        "support.helper_cut_neg_add",
+        "support.helper_cut_zero_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_cancel",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditiveCancellation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
     },
     {
-      "id": "P028L041",
-      "kind": "source-candidate",
+      "id": "P028L037.appendix_cut_neg_neg",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 28,
+        "printed_page": "19",
+        "line_start": 37,
+        "line_end": 39
+      },
+      "original_identifier": "Appendix Step 5 / 1.14(d)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Taking the constructed negative cut twice returns the original cut.",
+      "dependencies": [
+        "P028L037.appendix_cut_neg_unique",
+        "support.helper_cut_neg_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_neg_neg",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegationInvolutive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+    },
+    {
+      "id": "P028L037.appendix_cut_neg_unique",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 28,
+        "printed_page": "19",
+        "line_start": 37,
+        "line_end": 39
+      },
+      "original_identifier": "Appendix Step 5 / 1.14(c)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "If a+b is the zero cut, b is the constructed negative cut of a.",
+      "dependencies": [
+        "P028L037.appendix_cut_add_cancel",
+        "P028L034.appendix_cut_add_neg"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_neg_unique",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditiveInverseUnique",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+    },
+    {
+      "id": "P028L037.appendix_cut_zero_unique",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 28,
+        "printed_page": "19",
+        "line_start": 37,
+        "line_end": 39
+      },
+      "original_identifier": "Appendix Step 5 / 1.14(b)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "If adding a cut b to a leaves a unchanged, b is the zero cut.",
+      "dependencies": [
+        "P028L037.appendix_cut_add_cancel",
+        "P027L054.appendix_cut_add_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_zero_unique",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditiveIdentityUnique",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+    },
+    {
+      "id": "P028L041.appendix_cut_add_strict_mono",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -115181,17 +115259,22 @@
         "line_start": 41,
         "line_end": 41
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 5",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Strict inclusion is preserved by adding the same cut.",
+      "dependencies": [
+        "P028L043.appendix_cut_add_mono",
+        "P028L037.appendix_cut_add_cancel"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_strict_mono",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditionPreservesStrictOrder",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
     },
     {
-      "id": "P028L043",
-      "kind": "source-candidate",
+      "id": "P028L043.appendix_cut_add_mono",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -115200,17 +115283,21 @@
         "line_start": 43,
         "line_end": 45
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 5 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Inclusion of cuts is preserved by adding the same cut.",
+      "dependencies": [
+        "P027L033.appendix_cut_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_mono",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditionPreservesInclusion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
     },
     {
-      "id": "P028L047",
-      "kind": "source-candidate",
+      "id": "P028L047.appendix_cut_positive_iff_neg_negative",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -115219,13 +115306,20 @@
         "line_start": 47,
         "line_end": 47
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 5 consequence",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "A cut is strictly above zero exactly when its negative cut is strictly below zero.",
+      "dependencies": [
+        "P028L041.appendix_cut_add_strict_mono",
+        "P027L054.appendix_cut_add_zero",
+        "P028L034.appendix_cut_add_neg",
+        "support.helper_cut_neg_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_positive_iff_neg_negative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindPositiveIffNegativeOpposite",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
     },
     {
       "id": "P028L049",
@@ -218928,6 +219022,37 @@
         "P028L027.appendix_cut_zero_subset_add_neg",
         "P028L034.appendix_cut_add_neg"
       ]
+    },
+    "P028L037": {
+      "source_review": "image-reviewed",
+      "reason": "Step 5 image-reviewed; the reference to Proposition 1.14 is expanded into its four cut-specific consequences, and the order claims have separate entries.",
+      "covered_by": [
+        "P028L037.appendix_cut_add_cancel",
+        "P028L037.appendix_cut_zero_unique",
+        "P028L037.appendix_cut_neg_unique",
+        "P028L037.appendix_cut_neg_neg"
+      ]
+    },
+    "P028L041": {
+      "source_review": "image-reviewed",
+      "reason": "Step 5 image-reviewed; the reference to Proposition 1.14 is expanded into its four cut-specific consequences, and the order claims have separate entries.",
+      "covered_by": [
+        "P028L041.appendix_cut_add_strict_mono"
+      ]
+    },
+    "P028L043": {
+      "source_review": "image-reviewed",
+      "reason": "Step 5 image-reviewed; the reference to Proposition 1.14 is expanded into its four cut-specific consequences, and the order claims have separate entries.",
+      "covered_by": [
+        "P028L043.appendix_cut_add_mono"
+      ]
+    },
+    "P028L047": {
+      "source_review": "image-reviewed",
+      "reason": "Step 5 image-reviewed; the reference to Proposition 1.14 is expanded into its four cut-specific consequences, and the order claims have separate entries.",
+      "covered_by": [
+        "P028L047.appendix_cut_positive_iff_neg_negative"
+      ]
     }
   },
   "page_audits": {
@@ -219705,7 +219830,7 @@
       "status": "in-progress",
       "method": "image-reviewed",
       "source_text_sha256": "2b6a7cb9d424c7dd568780e73cfc71c494f8d78d99c9b434d2e0e22ec0cfec05",
-      "scope_note": "Step 4 reviewed through line 35: completion of A4, negative-cut definition, all cut conditions, both inverse inclusions, and the Archimedean consecutive-multiples claim. Step 5 begins at line 37 and remains pending."
+      "scope_note": "Step 4 and Step 5 reviewed through OCR line 47, including all four consequences of Proposition 1.14, inclusion preservation, strict order compatibility, and the sign relation. Step 6 multiplication begins at line 49 and remains pending."
     }
   },
   "supporting_declarations": [
@@ -219906,6 +220031,32 @@
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_order_agrees",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutOrderAgreesWithSubtype",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
+    },
+    {
+      "id": "support.helper_cut_zero_add",
+      "kind": "supporting-lemma",
+      "status": "verified",
+      "purpose": "Derive the left-zero identity from commutativity and the source right-zero identity.",
+      "dependencies": [
+        "P027L048.appendix_cut_add_comm",
+        "P027L054.appendix_cut_add_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_zero_add",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindZeroAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+    },
+    {
+      "id": "support.helper_cut_neg_add",
+      "kind": "supporting-lemma",
+      "status": "verified",
+      "purpose": "Derive the left-inverse identity from commutativity and the source right-inverse identity.",
+      "dependencies": [
+        "P027L048.appendix_cut_add_comm",
+        "P028L034.appendix_cut_add_neg"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_neg_add",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegativeAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
     }
   ],
   "source_issues": [
@@ -219914,7 +220065,7 @@
       "status": "open",
       "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
       "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-      "reviewed_scope": "PDF 1-27 fully audited; PDF 28 partially audited through appendix Step 4, OCR line 35. No library repair or alternate edition substitution performed."
+      "reviewed_scope": "PDF 1-27 fully audited; PDF 28 partially audited through appendix Step 5, OCR line 47. No library repair or alternate edition substitution performed."
     },
     {
       "id": "FULL-BOOK-INVENTORY",

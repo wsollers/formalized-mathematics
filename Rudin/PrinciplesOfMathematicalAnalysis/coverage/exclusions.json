@@ -2295,5 +2295,36 @@
       "P028L027.appendix_cut_zero_subset_add_neg",
       "P028L034.appendix_cut_add_neg"
     ]
+  },
+  "P028L037": {
+    "source_review": "image-reviewed",
+    "reason": "Step 5 image-reviewed; the reference to Proposition 1.14 is expanded into its four cut-specific consequences, and the order claims have separate entries.",
+    "covered_by": [
+      "P028L037.appendix_cut_add_cancel",
+      "P028L037.appendix_cut_zero_unique",
+      "P028L037.appendix_cut_neg_unique",
+      "P028L037.appendix_cut_neg_neg"
+    ]
+  },
+  "P028L041": {
+    "source_review": "image-reviewed",
+    "reason": "Step 5 image-reviewed; the reference to Proposition 1.14 is expanded into its four cut-specific consequences, and the order claims have separate entries.",
+    "covered_by": [
+      "P028L041.appendix_cut_add_strict_mono"
+    ]
+  },
+  "P028L043": {
+    "source_review": "image-reviewed",
+    "reason": "Step 5 image-reviewed; the reference to Proposition 1.14 is expanded into its four cut-specific consequences, and the order claims have separate entries.",
+    "covered_by": [
+      "P028L043.appendix_cut_add_mono"
+    ]
+  },
+  "P028L047": {
+    "source_review": "image-reviewed",
+    "reason": "Step 5 image-reviewed; the reference to Proposition 1.14 is expanded into its four cut-specific consequences, and the order claims have separate entries.",
+    "covered_by": [
+      "P028L047.appendix_cut_positive_iff_neg_negative"
+    ]
   }
 }

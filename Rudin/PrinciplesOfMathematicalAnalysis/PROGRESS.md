@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-11. Source-ordered work reaches the end of **Chapter 1 appendix, Step 4**,
-with **223 verified source declarations**, **16 verified supporting lemmas**,
-and their **239 verified direct aliases**. Two disputed source passages remain
+Updated 2026-12-11. Source-ordered work reaches the end of **Chapter 1 appendix, Step 5**,
+with **230 verified source declarations**, **18 verified supporting lemmas**,
+and their **248 verified direct aliases**. Two disputed source passages remain
 inventoried and unverified. No full-book inventory or proof-completion claim
 is made.
 
@@ -19,18 +19,18 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 27 (PDF 1–27) |
 | Partially audited page | PDF 28 |
-| Verified source declarations | 223 |
+| Verified source declarations | 230 |
 | Inventoried disputed source statements | 2 |
-| Direct aliases checked | 239 |
-| Verified supporting declarations counted separately | 16 |
-| Remaining unreviewed OCR paragraph candidates | 5,341 |
-| Reviewed candidate dispositions | 311 |
+| Direct aliases checked | 248 |
+| Verified supporting declarations counted separately | 18 |
+| Remaining unreviewed OCR paragraph candidates | 5,337 |
+| Reviewed candidate dispositions | 315 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-223 verified entries include definitions, examples, identities, claims,
+230 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -100,6 +100,12 @@ Completed mathematics, in book order:
   integer multiples straddling a cut. Thus all five additive axioms hold for
   the explicitly defined operations; no real-completeness shortcut is used.
 
+- Chapter 1 appendix, Step 5: all four consequences of Proposition 1.14
+  for cuts (cancellation, uniqueness of zero and inverse, double negation),
+  inclusion preservation, strict-order compatibility, and the equivalence
+  between positivity of a cut and negativity of its opposite. Two helpers
+  derive the left-zero and left-inverse identities from the established laws.
+
 ## Disputed source statements
 
 - **Power estimate in 1.21**, PDF 19 / printed page 10, OCR lines 30–33:
@@ -121,7 +127,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-239 declarations, 478 constants including aliases. All 17 acceptance regression
+248 declarations, 496 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -133,12 +139,12 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at the **Chapter 1 appendix, Step 5**, printed page 19 / PDF 28,
-OCR line 37: cancellation and compatibility of strict order with addition,
-followed by the sign relation between a cut and its negative. Step 6 begins
-multiplication at line 49. The existing real-field witness for 1.19 does not
-stand in for the unfinished cut-field construction; multiplication and field
-structure still require explicit source-based proofs.
+Continue at the **Chapter 1 appendix, Step 6**, printed page 19 / PDF 28,
+OCR line 49: positive cuts, multiplication, and the unit cut. The product
+formula must be checked from the image because OCR corrupts its inequality.
+The existing real-field witness for 1.19 does not stand in for the unfinished
+cut-field construction; multiplication and field structure still require
+explicit source-based proofs.
 Exercise subparts and substantive unnumbered claims throughout the remainder
 of all eleven chapters still need image review and formalization.
 
