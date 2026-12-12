@@ -4699,5 +4699,1130 @@
     "covered_by": [
       "P046L061.theorem_2_35"
     ]
+  },
+  "P047L001": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the finite-subcover proof of Theorem 2.35.",
+    "covered_by": [
+      "P046L061.theorem_2_35"
+    ]
+  },
+  "P047L003": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the finite-subcover proof of Theorem 2.35.",
+    "covered_by": [
+      "P046L061.theorem_2_35"
+    ]
+  },
+  "P047L008": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L008.corollary_2_35"
+    ]
+  },
+  "P047L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L008.corollary_2_35"
+    ]
+  },
+  "P047L013": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L013.theorem_2_36"
+    ]
+  },
+  "P047L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L013.theorem_2_36"
+    ]
+  },
+  "P047L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L013.theorem_2_36"
+    ]
+  },
+  "P047L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L013.theorem_2_36"
+    ]
+  },
+  "P047L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L026.corollary_2_36"
+    ]
+  },
+  "P047L029": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L029.theorem_2_37"
+    ]
+  },
+  "P047L032": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L029.theorem_2_37"
+    ]
+  },
+  "P047L038": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L038.theorem_2_38_supremum",
+      "P047L038.theorem_2_38"
+    ]
+  },
+  "P047L041": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L038.theorem_2_38_supremum",
+      "P047L038.theorem_2_38"
+    ]
+  },
+  "P047L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L038.theorem_2_38_supremum",
+      "P047L038.theorem_2_38"
+    ]
+  },
+  "P047L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P047L038.theorem_2_38_supremum",
+      "P047L038.theorem_2_38"
+    ]
+  },
+  "P048L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or introduction.",
+    "covered_by": []
+  },
+  "P048L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": []
+  },
+  "P048L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L005.theorem_2_39"
+    ]
+  },
+  "P048L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L005.theorem_2_39"
+    ]
+  },
+  "P048L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L005.theorem_2_39"
+    ]
+  },
+  "P048L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L005.theorem_2_39"
+    ]
+  },
+  "P048L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L005.theorem_2_39"
+    ]
+  },
+  "P048L018": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L005.theorem_2_39"
+    ]
+  },
+  "P048L020": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L005.theorem_2_39"
+    ]
+  },
+  "P048L023": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L023.theorem_2_40"
+    ]
+  },
+  "P048L025": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L025.theorem_2_40_diameter"
+    ]
+  },
+  "P048L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L025.theorem_2_40_diameter"
+    ]
+  },
+  "P048L030": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L025.theorem_2_40_diameter"
+    ]
+  },
+  "P048L032": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L032.theorem_2_40_subcell",
+      "P048L032.theorem_2_40_subdivision",
+      "P048L032.theorem_2_40_subdivision_count"
+    ]
+  },
+  "P048L040": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L032.theorem_2_40_subcell",
+      "P048L032.theorem_2_40_subdivision",
+      "P048L032.theorem_2_40_subdivision_count"
+    ]
+  },
+  "P048L044": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L032.theorem_2_40_subcell",
+      "P048L032.theorem_2_40_subdivision",
+      "P048L032.theorem_2_40_subdivision_count"
+    ]
+  },
+  "P048L051": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L032.theorem_2_40_subcell",
+      "P048L032.theorem_2_40_subdivision",
+      "P048L032.theorem_2_40_subdivision_count"
+    ]
+  },
+  "P048L053": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L032.theorem_2_40_subcell",
+      "P048L032.theorem_2_40_subdivision",
+      "P048L032.theorem_2_40_subdivision_count"
+    ]
+  },
+  "P048L055": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P048L032.theorem_2_40_subcell",
+      "P048L032.theorem_2_40_subdivision",
+      "P048L032.theorem_2_40_subdivision_count"
+    ]
+  },
+  "P049L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or introduction.",
+    "covered_by": []
+  },
+  "P049L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L003.theorem_2_41ab",
+      "P049L003.theorem_2_41bc"
+    ]
+  },
+  "P049L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L003.theorem_2_41ab",
+      "P049L003.theorem_2_41bc"
+    ]
+  },
+  "P049L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L003.theorem_2_41ab",
+      "P049L003.theorem_2_41bc"
+    ]
+  },
+  "P049L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L003.theorem_2_41ab",
+      "P049L003.theorem_2_41bc",
+      "P049L014.unbounded_sequence_no_limit_point"
+    ]
+  },
+  "P049L016": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L003.theorem_2_41ab",
+      "P049L003.theorem_2_41bc",
+      "P049L014.unbounded_sequence_no_limit_point"
+    ]
+  },
+  "P049L018": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L003.theorem_2_41ab",
+      "P049L003.theorem_2_41bc",
+      "P049L014.unbounded_sequence_no_limit_point"
+    ]
+  },
+  "P049L021": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L003.theorem_2_41ab",
+      "P049L003.theorem_2_41bc",
+      "P049L021.approximating_sequence_unique_limit"
+    ]
+  },
+  "P049L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L003.theorem_2_41ab",
+      "P049L003.theorem_2_41bc",
+      "P049L021.approximating_sequence_unique_limit"
+    ]
+  },
+  "P049L030": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L003.theorem_2_41ab",
+      "P049L003.theorem_2_41bc",
+      "P049L021.approximating_sequence_unique_limit"
+    ]
+  },
+  "P049L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L003.theorem_2_41ab",
+      "P049L003.theorem_2_41bc",
+      "P049L021.approximating_sequence_unique_limit"
+    ]
+  },
+  "P049L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L037.remark_2_41_metric"
+    ]
+  },
+  "P049L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L042.theorem_2_42"
+    ]
+  },
+  "P049L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P049L042.theorem_2_42"
+    ]
+  },
+  "P050L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or introduction.",
+    "covered_by": []
+  },
+  "P050L003": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or introduction.",
+    "covered_by": []
+  },
+  "P050L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L005.theorem_2_43"
+    ]
+  },
+  "P050L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L007.theorem_2_43_infinite"
+    ]
+  },
+  "P050L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L007.theorem_2_43_infinite"
+    ]
+  },
+  "P050L015": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L007.theorem_2_43_infinite",
+      "P050L015.perfect_set_ball_refinement"
+    ]
+  },
+  "P050L020": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L007.theorem_2_43_infinite",
+      "P050L015.perfect_set_ball_refinement"
+    ]
+  },
+  "P050L025": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L025.corollary_2_43"
+    ]
+  },
+  "P050L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L025.corollary_2_43"
+    ]
+  },
+  "P050L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L031.definition_2_44_stage",
+      "P050L031.cantor_stage_zero",
+      "P050L031.cantor_stage_one"
+    ]
+  },
+  "P050L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L031.definition_2_44_stage",
+      "P050L031.cantor_stage_zero",
+      "P050L031.cantor_stage_one"
+    ]
+  },
+  "P050L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L036.cantor_stage_two"
+    ]
+  },
+  "P050L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L040.cantor_stages_nested",
+      "P050L040.cantor_stages_compact",
+      "P050L036.cantor_stage_two",
+      "P050L040.cantor_stage_interval_count"
+    ]
+  },
+  "P050L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L040.cantor_stages_nested",
+      "P050L040.cantor_stages_compact",
+      "P050L040.cantor_stage_interval_count"
+    ]
+  },
+  "P050L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L045.definition_2_44",
+      "P050L045.cantor_compact",
+      "P050L045.cantor_nonempty"
+    ]
+  },
+  "P050L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P050L045.definition_2_44",
+      "P050L045.cantor_compact",
+      "P050L045.cantor_nonempty"
+    ]
+  },
+  "P051L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or introduction.",
+    "covered_by": []
+  },
+  "P051L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L003.cantor_gaps_avoid_set"
+    ]
+  },
+  "P051L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L003.cantor_gaps_avoid_set"
+    ]
+  },
+  "P051L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L003.cantor_gaps_avoid_set"
+    ]
+  },
+  "P051L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L010.cantor_gap_containment_original",
+      "P051L003.cantor_gaps_avoid_set"
+    ]
+  },
+  "P051L013": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L010.cantor_gap_containment_original"
+    ]
+  },
+  "P051L015": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L010.cantor_gap_containment_original"
+    ]
+  },
+  "P051L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L017.cantor_contains_no_segment"
+    ]
+  },
+  "P051L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L019.cantor_perfect",
+      "P051L020.cantor_stage_endpoints"
+    ]
+  },
+  "P051L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L019.cantor_perfect",
+      "P051L020.cantor_stage_endpoints"
+    ]
+  },
+  "P051L027": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L027.cantor_uncountable",
+      "P051L027.cantor_measure_zero"
+    ]
+  },
+  "P051L031": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or introduction.",
+    "covered_by": []
+  },
+  "P051L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L033.definition_2_45_separated"
+    ]
+  },
+  "P051L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L037.definition_2_45"
+    ]
+  },
+  "P051L040": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L040.remark_2_46_disjoint",
+      "P051L040.remark_2_46_counterexample",
+      "P051L040.remark_2_46_segments"
+    ]
+  },
+  "P051L045": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or introduction.",
+    "covered_by": []
+  },
+  "P051L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L047.theorem_2_47"
+    ]
+  },
+  "P051L050": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L047.theorem_2_47",
+      "P051L050.real_missing_point_separation"
+    ]
+  },
+  "P051L053": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed source statements and proof discussion; listed entries state the full conclusions. Library proofs may differ from the printed proof and do not assert a reproduction of its algorithm.",
+    "covered_by": [
+      "P051L047.theorem_2_47",
+      "P051L050.real_missing_point_separation"
+    ]
+  },
+  "P052L001": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the proof of the real-line connectedness characterization.",
+    "covered_by": [
+      "P051L047.theorem_2_47"
+    ]
+  },
+  "P052L003": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the proof of the real-line connectedness characterization.",
+    "covered_by": [
+      "P051L047.theorem_2_47"
+    ]
+  },
+  "P052L006": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the proof of the real-line connectedness characterization.",
+    "covered_by": [
+      "P051L047.theorem_2_47"
+    ]
+  },
+  "P052L010": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the proof of the real-line connectedness characterization.",
+    "covered_by": [
+      "P051L047.theorem_2_47"
+    ]
+  },
+  "P052L012": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the proof of the real-line connectedness characterization.",
+    "covered_by": [
+      "P051L047.theorem_2_47"
+    ]
+  },
+  "P052L014": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the proof of the real-line connectedness characterization.",
+    "covered_by": [
+      "P051L047.theorem_2_47"
+    ]
+  },
+  "P052L016": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the proof of the real-line connectedness characterization.",
+    "covered_by": [
+      "P051L047.theorem_2_47"
+    ]
+  },
+  "P052L019": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P052L021": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P052L024": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L024.exercise_2_1",
+      "P052L025.exercise_2_2"
+    ]
+  },
+  "P052L028": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L025.exercise_2_2"
+    ]
+  },
+  "P052L030": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L025.exercise_2_2",
+      "P052L033.exercise_2_3",
+      "P052L034.exercise_2_4",
+      "P052L035.exercise_2_5",
+      "P052L036.exercise_2_6",
+      "P052L039.exercise_2_7"
+    ]
+  },
+  "P052L044": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L044.exercise_2_8"
+    ]
+  },
+  "P052L046": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L044.exercise_2_8"
+    ]
+  },
+  "P052L048": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L048.exercise_2_9"
+    ]
+  },
+  "P052L051": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L048.exercise_2_9"
+    ]
+  },
+  "P052L053": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L048.exercise_2_9"
+    ]
+  },
+  "P052L055": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L048.exercise_2_9"
+    ]
+  },
+  "P052L057": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L048.exercise_2_9"
+    ]
+  },
+  "P052L059": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L048.exercise_2_9"
+    ]
+  },
+  "P052L061": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P052L048.exercise_2_9"
+    ]
+  },
+  "P053L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L003": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L005": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L007": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L009": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L012": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L014": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L016": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L018": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L021": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L023": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L025": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P053L027": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L027.exercise_2_10"
+    ]
+  },
+  "P053L030": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L027.exercise_2_10"
+    ]
+  },
+  "P053L033": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L027.exercise_2_10",
+      "P053L035.exercise_2_11"
+    ]
+  },
+  "P053L037": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L035.exercise_2_11"
+    ]
+  },
+  "P053L042": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L035.exercise_2_11"
+    ]
+  },
+  "P053L044": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L044.exercise_2_12",
+      "P053L046.exercise_2_13",
+      "P053L047.exercise_2_14"
+    ]
+  },
+  "P053L050": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L050.exercise_2_15"
+    ]
+  },
+  "P053L053": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L053.exercise_2_16"
+    ]
+  },
+  "P053L057": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L057.exercise_2_17"
+    ]
+  },
+  "P053L060": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L060.exercise_2_18"
+    ]
+  },
+  "P053L062": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L062.exercise_2_19"
+    ]
+  },
+  "P053L065": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L062.exercise_2_19"
+    ]
+  },
+  "P053L067": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L062.exercise_2_19"
+    ]
+  },
+  "P053L070": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L062.exercise_2_19"
+    ]
+  },
+  "P053L073": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L073.exercise_2_20"
+    ]
+  },
+  "P053L076": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P053L078": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L001": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L003": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L005": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L007": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L009": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L011": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L013": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L015": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L017": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L019": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P053L076.exercise_2_21"
+    ]
+  },
+  "P054L023": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P054L023.exercise_2_22"
+    ]
+  },
+  "P054L027": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P054L027.exercise_2_23"
+    ]
+  },
+  "P054L032": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P054L027.exercise_2_23"
+    ]
+  },
+  "P054L036": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P054L036.exercise_2_24"
+    ]
+  },
+  "P054L043": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P054L043.exercise_2_25"
+    ]
+  },
+  "P054L047": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P054L047.exercise_2_26"
+    ]
+  },
+  "P054L054": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P054L054.exercise_2_27"
+    ]
+  },
+  "P054L057": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P054L054.exercise_2_27"
+    ]
+  },
+  "P054L063": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P054L063.exercise_2_28"
+    ]
+  },
+  "P054L067": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P054L067.exercise_2_29"
+    ]
+  },
+  "P055L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or displaced exercise number; accounted for by source-numbered exercise entries.",
+    "covered_by": []
+  },
+  "P055L003": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P055L003.exercise_2_30"
+    ]
+  },
+  "P055L005": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P055L003.exercise_2_30"
+    ]
+  },
+  "P055L008": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P055L003.exercise_2_30"
+    ]
+  },
+  "P055L011": {
+    "source_review": "image-reviewed",
+    "reason": "Visually reviewed exercise statement, all subparts and hints recorded in curated pending entries.",
+    "covered_by": [
+      "P055L003.exercise_2_30"
+    ]
   }
 }

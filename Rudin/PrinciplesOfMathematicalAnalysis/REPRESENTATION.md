@@ -294,3 +294,35 @@ Every Example 2.21 table row records all four properties. Reciprocal points are
 isolated, but zero is an external limit point. A real segment is open in the
 line but not the plane. Compactness is a finite-open-subcover predicate with
 a proved IsCompact equivalence; relative compactness uses the subtype metric.
+
+## Compact intersections, perfect sets and connectedness
+
+Nested closed intervals have explicit nonempty endpoint hypotheses; the proof
+constructs their common point as the supremum of left endpoints. Cells include
+degenerate and zero-dimensional cases as valid extensions. Compactness of cells
+uses finite products and the Euclidean product homeomorphism; separate source
+entries verify the diagonal bound and midpoint subdivision. The metric-space
+limit-point equivalence uses Mathlib countable and sequential compactness, not
+a claim to reproduce Rudin's particular proof in every step.
+
+The perfect-set theorem uses Mathlib's continuous binary-sequence injection.
+The Cantor set uses Mathlib preCantorSet, with the source's positive-stage
+intersection proved equal to the library's zero-stage-inclusive intersection.
+Stage zero, one and two, nesting, compactness, 2^n interval labels of length
+3^(-n), endpoints retained in the set, and all integer-indexed middle-third gap
+avoidance are explicit. Perfectness uses the binary-sequence homeomorphism and
+an explicit no-isolated-points argument. Measure zero uses the self-similar
+copies' volume scaling; it does not assume a later source theorem. These are
+complete alternative proofs of the source conclusions.
+
+Rudin's connectedness includes the empty set. The separated-partition definition
+is proved equivalent to IsPreconnected, not IsConnected (which requires a
+nonempty set in Mathlib). This convention is retained in every exercise.
+
+Exercises 1-9 use integer polynomials for algebraicity. Polynomial coefficients
+encode the source finite integer list, with nonzero polynomial equivalent to
+not-all-zero coefficients. Complex numbers represent the Euclidean plane via
+the norm-preserving equivalence already established in Chapter 1. Finite unions
+and sequences use zero-based indices with the previously established positive-
+index reindexing convention. Counterexamples are explicit sets, not merely
+failures to prove the requested statement.

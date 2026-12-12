@@ -1,9 +1,9 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Source-ordered work reaches **Chapter 2 Theorem 2.35**,
-with **469 verified source declarations**, **75 verified supporting lemmas**,
-and their **544 verified direct aliases**. Three disputed source passages remain
-inventoried and unverified. No full-book inventory or proof-completion claim
+Updated 2026-12-12. Source-ordered work reaches **Chapter 2 Exercise 9**,
+with **540 verified source declarations**, **93 verified supporting lemmas**,
+and their **633 verified direct aliases**. Seven source statements have unresolved validity/convention issues.
+Exercises 10-30 remain inventoried, including three of those disputed entries. No full-book inventory or proof-completion claim
 is made.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,20 +17,21 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 46 (PDF 1–46) |
+| Fully image-audited pages | 55 (PDF 1–55) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 469 |
-| Inventoried disputed source statements | 3 |
-| Direct aliases checked | 544 |
-| Verified supporting declarations counted separately | 75 |
-| Remaining unreviewed OCR paragraph candidates | 5,013 |
-| Reviewed candidate dispositions | 639 |
+| Verified source declarations | 540 |
+| Inventoried disputed source statements | 7 |
+| Total inventoried unverified source entries | 25 |
+| Direct aliases checked | 633 |
+| Verified supporting declarations counted separately | 93 |
+| Remaining unreviewed OCR paragraph candidates | 4,855 |
+| Reviewed candidate dispositions | 797 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-469 verified entries include definitions, examples, identities, claims,
+540 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -132,7 +133,7 @@ Completed mathematics, in book order:
 - Exercise 20: weakened cuts retain total order, least upper bounds and
   additive axioms A1–A4 with the closed zero ray, but fail A5.
 
-Chapter 2, through Theorem 2.35:
+Chapter 2, through Exercise 9:
 
 - Functions, equivalence and cardinality, explicit integer enumeration,
   infinite subsets, sequences, countable unions/products, algebraic numbers,
@@ -145,6 +146,19 @@ Chapter 2, through Theorem 2.35:
   infinite-union/intersection counterexamples and the supremum limit claim.
 - Relative topology, open covers, finite-subcover compactness, its independence
   of ambient subspace, compact sets being closed, and closed subsets being compact.
+
+- Compact finite intersections and nested sequences, the explicit nested-interval
+  supremum construction, nested cells, compact cells, their diagonal bound and
+  midpoint subdivision, Heine-Borel and the limit-point compactness equivalence.
+- Weierstrass, perfect-set uncountability, the perfect-set ball refinement,
+  Cantor construction stages and their interval counts/endpoints, displayed gap
+  avoidance, compactness, perfectness, uncountability, absence of segments, and
+  the measure-zero assertion.
+- Separated sets and examples, the exact source connectedness definition,
+  real-line interval characterization, and the missing-point separation proof.
+- Exercises 1-9: algebraic and irrational cardinality, three-limit-point example,
+  derived sets, closure of unions and strict-inclusion example, open/closed plane
+  cases, all interior identities and both counterexamples.
 
 ## Disputed source statements
 
@@ -164,6 +178,18 @@ Chapter 2, through Theorem 2.35:
   demands strict positivity without excluding that case. The original remains
   inventoried, with explicit corrected statements and a counterexample.
 
+- **Cantor gap containment**, PDF 51 / printed 42, lines 10-15: a negative
+  segment cannot contain a gap with the printed positive integer index.
+  The original stays inventoried; an explicit counterexample and the valid
+  Cantor conclusions are proved separately.
+- **Separable/countable convention**, Exercises 24-25: finite metric spaces
+  satisfy their hypotheses but have no countably infinite dense subset under
+  Definition 2.4. Their literal originals remain inventoried pending explicit
+  at-most-countable corrections and finite-space counterexamples.
+- **Unbounded components**, Exercise 29: the earlier definition of segment
+  has finite endpoints. The standard decomposition requires unbounded open
+  intervals too. The original and correction must remain distinct.
+
 See `coverage/issues.json` and `REPRESENTATION.md` for exact scope and the
 separation between original statements, corrected helpers, and counterexamples.
 The checker now rejects promotion of these disputed entries to verified status.
@@ -172,7 +198,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-544 declarations, 1,088 constants including aliases. All 17 acceptance regression
+633 declarations, 1,266 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -184,11 +210,13 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue with **the corollary to Theorem 2.35**, printed page 38 / PDF 47.
-The user scope extends through the end of Chapter 2, including exercises;
-that scope is not yet complete.
+Continue at **Chapter 2 Exercise 10**, printed page 44 / PDF 53.
+All Chapter 2 source pages and Exercises 1-30 have been image reviewed and
+inventoried. Exercises 10-30 are not yet formalized; the user scope through
+the chapter's end is not yet complete. Pending exercises retain exact source
+locators, reviewed statements and planned declarations/aliases.
 
-There is no source-access blocker for Rudin. The three disputed statements,
+There is no source-access blocker for Rudin. The disputed statements and conventions,
 OCR provenance/quality issue, and full-book audit remain open in
 `coverage/issues.json`. Other authors' content and checks, the pinned
 dependencies, and the empty root README are preserved.

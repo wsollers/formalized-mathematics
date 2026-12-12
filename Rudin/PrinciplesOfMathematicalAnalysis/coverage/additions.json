@@ -10949,5 +10949,2231 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_35",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosedSubsetOfCompactSetIsCompact",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Compactness.lean"
+  },
+  {
+    "id": "P047L008.corollary_2_35",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 47,
+      "printed_page": "38",
+      "line_start": 8,
+      "line_end": 11
+    },
+    "original_identifier": "2.35 Corollary",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Closed Intersect Compact Is Compact. Reviewed formal statement: theorem corollary_2_35 {X : Type*} [MetricSpace X] (F K : Set X) (hF : definition_2_18d F) (hK : definition_2_32 K) : definition_2_32 (F ∩ K)",
+    "status": "verified",
+    "dependencies": [
+      "P041L019.definition_2_18d",
+      "P045L030.definition_2_32",
+      "support.ch02.helper_closed_iff",
+      "support.ch02.helper_compact_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.corollary_2_35",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosedIntersectCompactIsCompact",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P047L013.theorem_2_36",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 47,
+      "printed_page": "38",
+      "line_start": 13,
+      "line_end": 24
+    },
+    "original_identifier": "2.36",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Compact Finite Intersection Property. Reviewed formal statement: theorem theorem_2_36 {X I : Type*} [MetricSpace X] (K : I → Set X) (hK : ∀ i, definition_2_32 (K i)) (hfin : ∀ t : Finset I, (⋂ i ∈ t, K i).Nonempty) : (⋂ i, K i).Nonempty",
+    "status": "verified",
+    "dependencies": [
+      "P045L030.definition_2_32",
+      "support.ch02.helper_compact_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_36",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CompactFiniteIntersectionProperty",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P047L026.corollary_2_36",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 47,
+      "printed_page": "38",
+      "line_start": 26,
+      "line_end": 27
+    },
+    "original_identifier": "2.36 Corollary",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nested Nonempty Compact Sets Have Common Point. Reviewed formal statement: theorem corollary_2_36 {X : Type*} [MetricSpace X] (K : ℕ → Set X) (hK : ∀ n, definition_2_32 (K n)) (hne : ∀ n, (K n).Nonempty) (hnest : ∀ n, K (n+1) ⊆ K n) : (⋂ n, K n).Nonempty",
+    "status": "verified",
+    "dependencies": [
+      "P045L030.definition_2_32",
+      "support.ch02.helper_compact_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.corollary_2_36",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NestedNonemptyCompactSetsHaveCommonPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P047L029.theorem_2_37",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 47,
+      "printed_page": "38",
+      "line_start": 29,
+      "line_end": 36
+    },
+    "original_identifier": "2.37",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Infinite Subset Of Compact Set Has Limit Point In It. Reviewed formal statement: theorem theorem_2_37 {X : Type*} [MetricSpace X] (E K : Set X) (hE : E.Infinite) (hEK : E ⊆ K) (hK : definition_2_32 K) : ∃ p ∈ K, definition_2_18b E p",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P045L030.definition_2_32",
+      "support.ch02.helper_limit_point_iff",
+      "support.ch02.helper_compact_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_37",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.InfiniteSubsetOfCompactSetHasLimitPointInIt",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P047L038.theorem_2_38_supremum",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 47,
+      "printed_page": "38",
+      "line_start": 38,
+      "line_end": 48
+    },
+    "original_identifier": "2.38",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Supremum Of Nested Interval Left Endpoints Is Common Point. Reviewed formal statement: theorem theorem_2_38_supremum (a b : ℕ → ℝ) (hab : ∀ n, a n ≤ b n) (hnest : ∀ n, Set.Icc (a (n+1)) (b (n+1)) ⊆ Set.Icc (a n) (b n)) : ∀ n, sSup (Set.range a) ∈ Set.Icc (a n) (b n)",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_38_supremum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SupremumOfNestedIntervalLeftEndpointsIsCommonPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P047L038.theorem_2_38",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 47,
+      "printed_page": "38",
+      "line_start": 38,
+      "line_end": 48
+    },
+    "original_identifier": "2.38",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nested Closed Intervals Have Common Point. Reviewed formal statement: theorem theorem_2_38 (a b : ℕ → ℝ) (hab : ∀ n, a n ≤ b n) (hnest : ∀ n, Set.Icc (a (n+1)) (b (n+1)) ⊆ Set.Icc (a n) (b n)) : (⋂ n, Set.Icc (a n) (b n)).Nonempty",
+    "status": "verified",
+    "dependencies": [
+      "P047L038.theorem_2_38_supremum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_38",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NestedClosedIntervalsHaveCommonPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P048L005.theorem_2_39",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 48,
+      "printed_page": "39",
+      "line_start": 5,
+      "line_end": 21
+    },
+    "original_identifier": "2.39",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nested Euclidean Cells Have Common Point. Reviewed formal statement: theorem theorem_2_39 {k : ℕ} (a b : ℕ → Fin k → ℝ) (hab : ∀ n i, a n i ≤ b n i) (hnest : ∀ n, definition_2_17_cell (a (n+1)) (b (n+1)) ⊆ definition_2_17_cell (a n) (b n)) : (⋂ n, definition_2_17_cell (a n) (b n)).Nonempty",
+    "status": "verified",
+    "dependencies": [
+      "P040L032.definition_2_17_cell",
+      "P047L038.theorem_2_38_supremum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_39",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NestedEuclideanCellsHaveCommonPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P048L023.theorem_2_40",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 48,
+      "printed_page": "39",
+      "line_start": 23,
+      "line_end": 23
+    },
+    "original_identifier": "2.40",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every Euclidean Cell Is Compact. Reviewed formal statement: theorem theorem_2_40 {k : ℕ} (a b : Fin k → ℝ) : definition_2_32 (definition_2_17_cell a b)",
+    "status": "verified",
+    "dependencies": [
+      "P040L032.definition_2_17_cell",
+      "P045L030.definition_2_32",
+      "support.ch02.helper_compact_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_40",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EveryEuclideanCellIsCompact",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P048L025.theorem_2_40_diameter",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 48,
+      "printed_page": "39",
+      "line_start": 25,
+      "line_end": 30
+    },
+    "original_identifier": "2.40 diameter bound",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Euclidean Cell Diagonal Bounds Every Distance. Reviewed formal statement: theorem theorem_2_40_diameter {k : ℕ} (a b : Fin k → ℝ) (x y : EuclideanSpace ℝ (Fin k)) (hx : x ∈ definition_2_17_cell a b) (hy : y ∈ definition_2_17_cell a b) : ‖x-y‖ ≤ Real.sqrt (∑ i, (b i-a i)^2)",
+    "status": "verified",
+    "dependencies": [
+      "P040L032.definition_2_17_cell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_40_diameter",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanCellDiagonalBoundsEveryDistance",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P048L032.theorem_2_40_subcell",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 48,
+      "printed_page": "39",
+      "line_start": 32,
+      "line_end": 34
+    },
+    "original_identifier": "2.40 midpoint subdivision",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Midpoint Subdivision Cell. Reviewed formal statement: def theorem_2_40_subcell {k : ℕ} (a b : Fin k → ℝ) (s : Fin k → Bool) : Set (EuclideanSpace ℝ (Fin k))",
+    "status": "verified",
+    "dependencies": [
+      "P040L032.definition_2_17_cell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_40_subcell",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.MidpointSubdivisionCell",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P048L032.theorem_2_40_subdivision",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 48,
+      "printed_page": "39",
+      "line_start": 32,
+      "line_end": 34
+    },
+    "original_identifier": "2.40 midpoint subdivision",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cell Is Union Of Midpoint Subdivisions. Reviewed formal statement: theorem theorem_2_40_subdivision {k : ℕ} (a b : Fin k → ℝ) : definition_2_17_cell a b = ⋃ s : Fin k → Bool, theorem_2_40_subcell a b s",
+    "status": "verified",
+    "dependencies": [
+      "P040L032.definition_2_17_cell",
+      "P048L032.theorem_2_40_subcell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_40_subdivision",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CellIsUnionOfMidpointSubdivisions",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P048L032.theorem_2_40_subdivision_count",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 48,
+      "printed_page": "39",
+      "line_start": 32,
+      "line_end": 34
+    },
+    "original_identifier": "2.40 midpoint subdivision",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Midpoint Subdivision Has Two To Dimension Labels. Reviewed formal statement: theorem theorem_2_40_subdivision_count (k : ℕ) : Fintype.card (Fin k → Bool) = 2^k",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_40_subdivision_count",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.MidpointSubdivisionHasTwoToDimensionLabels",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P049L003.theorem_2_41ab",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 49,
+      "printed_page": "40",
+      "line_start": 3,
+      "line_end": 12
+    },
+    "original_identifier": "2.41",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Euclidean Closed Bounded Equivalent To Compact. Reviewed formal statement: theorem theorem_2_41ab {k : ℕ} (E : Set (EuclideanSpace ℝ (Fin k))) : (definition_2_18d E ∧ definition_2_18i E) ↔ definition_2_32 E",
+    "status": "verified",
+    "dependencies": [
+      "P041L019.definition_2_18d",
+      "P041L032.definition_2_18i",
+      "P045L030.definition_2_32",
+      "support.ch02.helper_closed_iff",
+      "support.ch02.helper_bounded_iff",
+      "support.ch02.helper_compact_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_41ab",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanClosedBoundedEquivalentToCompact",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P049L003.theorem_2_41bc",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 49,
+      "printed_page": "40",
+      "line_start": 3,
+      "line_end": 12
+    },
+    "original_identifier": "2.41",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Euclidean Compact Equivalent To Limit Point Property. Reviewed formal statement: theorem theorem_2_41bc {k : ℕ} (E : Set (EuclideanSpace ℝ (Fin k))) : definition_2_32 E ↔ ∀ S ⊆ E, S.Infinite → ∃ p ∈ E, definition_2_18b S p",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P045L030.definition_2_32",
+      "support.ch02.helper_compact_iff_limit_point_property"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_41bc",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanCompactEquivalentToLimitPointProperty",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P049L037.remark_2_41_metric",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 49,
+      "printed_page": "40",
+      "line_start": 37,
+      "line_end": 40
+    },
+    "original_identifier": "2.41 metric-space remark",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Limit Point Compactness Equivalence In Every Metric Space. Reviewed formal statement: theorem remark_2_41_metric {X : Type*} [MetricSpace X] (E : Set X) : definition_2_32 E ↔ ∀ S ⊆ E, S.Infinite → ∃ p ∈ E, definition_2_18b S p",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P045L030.definition_2_32",
+      "support.ch02.helper_compact_iff_limit_point_property"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.remark_2_41_metric",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.LimitPointCompactnessEquivalenceInEveryMetricSpace",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P049L042.theorem_2_42",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 49,
+      "printed_page": "40",
+      "line_start": 42,
+      "line_end": 47
+    },
+    "original_identifier": "2.42",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Weierstrass Bounded Infinite Euclidean Set Has Limit Point. Reviewed formal statement: theorem theorem_2_42 {k : ℕ} (E : Set (EuclideanSpace ℝ (Fin k))) (hb : definition_2_18i E) (hi : E.Infinite) : ∃ p, definition_2_18b E p",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P041L032.definition_2_18i",
+      "P047L029.theorem_2_37",
+      "support.ch02.helper_bounded_iff",
+      "support.ch02.helper_compact_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_42",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.WeierstrassBoundedInfiniteEuclideanSetHasLimitPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "P050L005.theorem_2_43",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 5,
+      "line_end": 5
+    },
+    "original_identifier": "2.43",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nonempty Perfect Euclidean Sets Are Uncountable. Reviewed formal statement: theorem theorem_2_43 {k : ℕ} (P : Set (EuclideanSpace ℝ (Fin k))) (hP : definition_2_18h P) (hne : P.Nonempty) : definition_2_4_uncountable P",
+    "status": "verified",
+    "dependencies": [
+      "P034L033.definition_2_4_uncountable",
+      "P039L015.theorem_2_14",
+      "P041L029.definition_2_18h",
+      "support.ch02.helper_perfect_iff",
+      "support.ch02.helper_uncountable_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_43",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NonemptyPerfectEuclideanSetsAreUncountable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L007.theorem_2_43_infinite",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "original_identifier": "2.43 infinity claim",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nonempty Perfect Sets Are Infinite. Reviewed formal statement: theorem theorem_2_43_infinite {X : Type*} [MetricSpace X] (P : Set X) (hP : definition_2_18h P) (hne : P.Nonempty) : P.Infinite",
+    "status": "verified",
+    "dependencies": [
+      "P041L029.definition_2_18h",
+      "support.ch02.helper_perfect_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_43_infinite",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NonemptyPerfectSetsAreInfinite",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L025.corollary_2_43",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 25,
+      "line_end": 26
+    },
+    "original_identifier": "2.43 Corollary",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every Nondegenerate Real Interval Is Uncountable. Reviewed formal statement: theorem corollary_2_43 (a b : ℝ) (hab : a < b) : definition_2_4_uncountable (Set.Icc a b)",
+    "status": "verified",
+    "dependencies": [
+      "P034L033.definition_2_4_uncountable",
+      "support.ch02.helper_uncountable_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.corollary_2_43",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EveryNondegenerateRealIntervalIsUncountable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L031.definition_2_44_stage",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 31,
+      "line_end": 34
+    },
+    "original_identifier": "2.44 initial stages",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Construction Stage. Reviewed formal statement: def definition_2_44_stage (n : ℕ) : Set ℝ",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.definition_2_44_stage",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorConstructionStage",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L045.definition_2_44",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 45,
+      "line_end": 48
+    },
+    "original_identifier": "2.44 Cantor set",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ternary Cantor Set. Reviewed formal statement: def definition_2_44 : Set ℝ",
+    "status": "verified",
+    "dependencies": [
+      "P050L031.definition_2_44_stage"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.definition_2_44",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.TernaryCantorSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L031.cantor_stage_zero",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 31,
+      "line_end": 34
+    },
+    "original_identifier": "2.44 initial stages",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Initial Cantor Stage Is Unit Interval. Reviewed formal statement: theorem cantor_stage_zero : definition_2_44_stage 0 = Set.Icc 0 1",
+    "status": "verified",
+    "dependencies": [
+      "P050L031.definition_2_44_stage"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_stage_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.InitialCantorStageIsUnitInterval",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L040.cantor_stages_nested",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 40,
+      "line_end": 43
+    },
+    "original_identifier": "2.44 stage properties",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Construction Stages Are Nested. Reviewed formal statement: theorem cantor_stages_nested : Antitone definition_2_44_stage",
+    "status": "verified",
+    "dependencies": [
+      "P050L031.definition_2_44_stage"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_stages_nested",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorConstructionStagesAreNested",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L040.cantor_stages_compact",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 40,
+      "line_end": 43
+    },
+    "original_identifier": "2.44 stage properties",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Construction Stages Are Compact. Reviewed formal statement: theorem cantor_stages_compact (n : ℕ) : definition_2_32 (definition_2_44_stage n)",
+    "status": "verified",
+    "dependencies": [
+      "P045L030.definition_2_32",
+      "P050L031.definition_2_44_stage",
+      "support.ch02.helper_compact_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_stages_compact",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorConstructionStagesAreCompact",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L045.cantor_compact",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 45,
+      "line_end": 48
+    },
+    "original_identifier": "2.44 Cantor set",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Set Is Compact. Reviewed formal statement: theorem cantor_compact : definition_2_32 definition_2_44",
+    "status": "verified",
+    "dependencies": [
+      "P045L030.definition_2_32",
+      "P050L045.definition_2_44",
+      "support.ch02.helper_compact_iff",
+      "support.ch02.helper_cantor_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_compact",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorSetIsCompact",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L045.cantor_nonempty",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 45,
+      "line_end": 48
+    },
+    "original_identifier": "2.44 Cantor set",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Set Is Nonempty. Reviewed formal statement: theorem cantor_nonempty : definition_2_44.Nonempty",
+    "status": "verified",
+    "dependencies": [
+      "P050L045.definition_2_44",
+      "support.ch02.helper_cantor_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_nonempty",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorSetIsNonempty",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P051L019.cantor_perfect",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 19,
+      "line_end": 25
+    },
+    "original_identifier": "2.44 perfectness",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Set Is Perfect. Reviewed formal statement: theorem cantor_perfect : definition_2_18h definition_2_44",
+    "status": "verified",
+    "dependencies": [
+      "P041L029.definition_2_18h",
+      "P050L045.definition_2_44",
+      "support.ch02.helper_perfect_iff",
+      "support.ch02.helper_cantor_eq",
+      "support.ch02.helper_binary_sequences_preperfect"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_perfect",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorSetIsPerfect",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P051L027.cantor_uncountable",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 27,
+      "line_end": 29
+    },
+    "original_identifier": "2.44 final assertions",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Set Is Uncountable. Reviewed formal statement: theorem cantor_uncountable : definition_2_4_uncountable definition_2_44",
+    "status": "verified",
+    "dependencies": [
+      "P034L033.definition_2_4_uncountable",
+      "P039L015.theorem_2_14",
+      "P050L045.definition_2_44",
+      "support.ch02.helper_uncountable_iff",
+      "support.ch02.helper_cantor_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_uncountable",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorSetIsUncountable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P051L027.cantor_measure_zero",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 27,
+      "line_end": 29
+    },
+    "original_identifier": "2.44 final assertions",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Set Has Lebesgue Measure Zero. Reviewed formal statement: theorem cantor_measure_zero : MeasureTheory.volume definition_2_44 = 0",
+    "status": "verified",
+    "dependencies": [
+      "P050L045.definition_2_44",
+      "support.ch02.helper_cantor_eq",
+      "support.ch02.helper_volume_cantor_affine"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_measure_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorSetHasLebesgueMeasureZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P051L017.cantor_contains_no_segment",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 17,
+      "line_end": 17
+    },
+    "original_identifier": "2.44 absence of segments",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Set Contains No Nonempty Real Segment. Reviewed formal statement: theorem cantor_contains_no_segment (a b : ℝ) (hab : a < b) : ¬ Set.Ioo a b ⊆ definition_2_44",
+    "status": "verified",
+    "dependencies": [
+      "P050L045.definition_2_44",
+      "P051L027.cantor_measure_zero"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_contains_no_segment",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorSetContainsNoNonemptyRealSegment",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L031.cantor_stage_one",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 31,
+      "line_end": 34
+    },
+    "original_identifier": "2.44 initial stages",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "First Cantor Stage Has Two Third Intervals. Reviewed formal statement: theorem cantor_stage_one : definition_2_44_stage 1 = Set.Icc (0:ℝ) (1/3) ∪ Set.Icc (2/3) 1",
+    "status": "verified",
+    "dependencies": [
+      "P050L031.definition_2_44_stage",
+      "support.ch02.helper_affine_third_interval"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_stage_one",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FirstCantorStageHasTwoThirdIntervals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L036.cantor_stage_two",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 36,
+      "line_end": 39
+    },
+    "original_identifier": "2.44 second stage",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Second Cantor Stage Has Four Ninth Intervals. Reviewed formal statement: theorem cantor_stage_two : definition_2_44_stage 2 = (Set.Icc (0:ℝ) (1/9) ∪ Set.Icc (2/9) (1/3)) ∪ (Set.Icc (2/3) (7/9) ∪ Set.Icc (8/9) 1)",
+    "status": "verified",
+    "dependencies": [
+      "P050L031.definition_2_44_stage",
+      "P050L031.cantor_stage_one",
+      "support.ch02.helper_affine_third_interval"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_stage_two",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SecondCantorStageHasFourNinthIntervals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L040.cantor_stage_interval_count",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 40,
+      "line_end": 43
+    },
+    "original_identifier": "2.44 stage properties",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Stage Is Union Of Two To NIntervals Of Length Three To Minus N. Reviewed formal statement: theorem cantor_stage_interval_count (n : ℕ) : ∃ (I : Type) (_ : Fintype I), Fintype.card I = 2^n ∧ ∃ a : I → ℝ, (definition_2_44_stage n = ⋃ i, Set.Icc (a i) (a i+1/3^n)) ∧ ∀ i, a i ∈ cantorSet ∧ a i+1/3^n ∈ cantorSet",
+    "status": "verified",
+    "dependencies": [
+      "P050L031.definition_2_44_stage",
+      "support.ch02.helper_affine_third_interval",
+      "support.ch02.helper_cantor_one",
+      "support.ch02.helper_cantor_affine_mem"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_stage_interval_count",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorStageIsUnionOfTwoToNIntervalsOfLengthThreeToMinusN",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P051L033.definition_2_45_separated",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 33,
+      "line_end": 35
+    },
+    "original_identifier": "2.45 separated sets",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Separated Subsets. Reviewed formal statement: def definition_2_45_separated {X : Type*} [MetricSpace X] (A B : Set X) : Prop",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.definition_2_45_separated",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SeparatedSubsets",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ConnectedSets.lean"
+  },
+  {
+    "id": "P051L037.definition_2_45",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "2.45 connected sets",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Connected By Absence Of Separated Partition. Reviewed formal statement: def definition_2_45 {X : Type*} [MetricSpace X] (E : Set X) : Prop",
+    "status": "verified",
+    "dependencies": [
+      "P051L033.definition_2_45_separated"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.definition_2_45",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ConnectedByAbsenceOfSeparatedPartition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ConnectedSets.lean"
+  },
+  {
+    "id": "P051L040.remark_2_46_disjoint",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 40,
+      "line_end": 43
+    },
+    "original_identifier": "2.46",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Separated Sets Are Disjoint. Reviewed formal statement: theorem remark_2_46_disjoint {X : Type*} [MetricSpace X] (A B : Set X) (h : definition_2_45_separated A B) : Disjoint A B",
+    "status": "verified",
+    "dependencies": [
+      "P051L033.definition_2_45_separated",
+      "support.ch02.helper_separated_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.remark_2_46_disjoint",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SeparatedSetsAreDisjoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ConnectedSets.lean"
+  },
+  {
+    "id": "P051L040.remark_2_46_counterexample",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 40,
+      "line_end": 43
+    },
+    "original_identifier": "2.46",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Disjoint Intervals Need Not Be Separated. Reviewed formal statement: theorem remark_2_46_counterexample : Disjoint (Set.Icc (0:ℝ) 1) (Set.Ioo 1 2) ∧ ¬ definition_2_45_separated (Set.Icc (0:ℝ) 1) (Set.Ioo 1 2)",
+    "status": "verified",
+    "dependencies": [
+      "P051L033.definition_2_45_separated",
+      "support.ch02.helper_separated_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.remark_2_46_counterexample",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DisjointIntervalsNeedNotBeSeparated",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ConnectedSets.lean"
+  },
+  {
+    "id": "P051L040.remark_2_46_segments",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 40,
+      "line_end": 43
+    },
+    "original_identifier": "2.46",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Adjacent Open Segments Are Separated. Reviewed formal statement: theorem remark_2_46_segments : definition_2_45_separated (Set.Ioo (0:ℝ) 1) (Set.Ioo 1 2)",
+    "status": "verified",
+    "dependencies": [
+      "P051L033.definition_2_45_separated",
+      "support.ch02.helper_separated_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.remark_2_46_segments",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.AdjacentOpenSegmentsAreSeparated",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ConnectedSets.lean"
+  },
+  {
+    "id": "P051L047.theorem_2_47",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 47,
+      "line_end": 53
+    },
+    "original_identifier": "2.47",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Connected Real Sets Are Precisely Intervals. Reviewed formal statement: theorem theorem_2_47 (E : Set ℝ) : definition_2_45 E ↔ ∀ x ∈ E, ∀ y ∈ E, ∀ z, x < z → z < y → z ∈ E",
+    "status": "verified",
+    "dependencies": [
+      "P051L037.definition_2_45",
+      "support.ch02.helper_connected_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.theorem_2_47",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ConnectedRealSetsArePreciselyIntervals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ConnectedSets.lean"
+  },
+  {
+    "id": "P051L010.cantor_gap_containment_original",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 10,
+      "line_end": 15
+    },
+    "original_identifier": "2.44 gap assertion",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every real segment (alpha,beta) contains ((3k+1)/3^m,(3k+2)/3^m) for positive integers k,m once 3^(-m)<(beta-alpha)/6. False for a negative segment; the positive-index counterexample is proved separately.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_gap_containment_original",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EveryRealSegmentContainsPositiveIndexedTernaryGap",
+    "lean_file": null,
+    "statement_validity": "false-as-stated",
+    "issue_id": "CANTOR-GAP-POSITIVE-INDEX"
+  },
+  {
+    "id": "P052L024.exercise_2_1",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 24,
+      "line_end": 24
+    },
+    "original_identifier": "Exercise 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Empty Set Is Subset Of Every Set. Reviewed formal statement: theorem exercise_2_1 {X : Type*} (E : Set X) : ∅ ⊆ E",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EmptySetIsSubsetOfEverySet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L025.exercise_2_2",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 25,
+      "line_end": 32
+    },
+    "original_identifier": "Exercise 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integer Polynomial Algebraic Numbers Are Countable. Reviewed formal statement: theorem exercise_2_2 : definition_2_4_countable {z : ℂ // exercise_2_2_algebraic z}",
+    "status": "verified",
+    "dependencies": [
+      "P034L031.definition_2_4_countable",
+      "P052L025.exercise_2_2_algebraic",
+      "support.ch02.helper_countable_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.IntegerPolynomialAlgebraicNumbersAreCountable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L033.exercise_2_3",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 33,
+      "line_end": 33
+    },
+    "original_identifier": "Exercise 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nonalgebraic Real Numbers Exist. Reviewed formal statement: theorem exercise_2_3 : ∃ x : ℝ, ¬ IsAlgebraic ℤ x",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NonalgebraicRealNumbersExist",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L034.exercise_2_4",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 34,
+      "line_end": 34
+    },
+    "original_identifier": "Exercise 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Irrational Real Numbers Are Uncountable. Reviewed formal statement: theorem exercise_2_4 : definition_2_4_uncountable {x : ℝ // Irrational x}",
+    "status": "verified",
+    "dependencies": [
+      "P034L033.definition_2_4_uncountable",
+      "support.ch02.helper_uncountable_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.IrrationalRealNumbersAreUncountable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L035.exercise_2_5",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 35,
+      "line_end": 35
+    },
+    "original_identifier": "Exercise 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded Real Set With Exactly Three Limit Points. Reviewed formal statement: theorem exercise_2_5 : definition_2_18i exercise_2_5_set ∧ definition_2_26_derived exercise_2_5_set = ({0,1,2} : Set ℝ)",
+    "status": "verified",
+    "dependencies": [
+      "P041L032.definition_2_18i",
+      "P044L014.definition_2_26_derived",
+      "P052L035.exercise_2_5_set",
+      "support.ch02.helper_bounded_iff",
+      "support.ch02.helper_derived_set_eq",
+      "support.ch02.helper_translated_reciprocal_tendsto",
+      "support.ch02.helper_translated_reciprocal_derived"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.BoundedRealSetWithExactlyThreeLimitPoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L036.exercise_2_6",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 36,
+      "line_end": 38
+    },
+    "original_identifier": "Exercise 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Derived Sets And Closure Have The Same Limit Points. Reviewed formal statement: theorem exercise_2_6 {X : Type*} [MetricSpace X] (E : Set X) : definition_2_18d (definition_2_26_derived E) ∧ definition_2_26_derived (definition_2_26 E) = definition_2_26_derived E ∧ ∃ F : Set ℝ, definition_2_26_derived (definition_2_26_derived F) ≠ definition_2_26_derived F",
+    "status": "verified",
+    "dependencies": [
+      "P041L019.definition_2_18d",
+      "P044L014.definition_2_26_derived",
+      "P044L014.definition_2_26",
+      "P052L036.exercise_2_6a",
+      "P052L036.exercise_2_6b",
+      "P052L036.exercise_2_6c"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DerivedSetsAndClosureHaveTheSameLimitPoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L039.exercise_2_7",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 39,
+      "line_end": 42
+    },
+    "original_identifier": "Exercise 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Closures Of Finite And Infinite Unions. Reviewed formal statement: theorem exercise_2_7 {X : Type*} [MetricSpace X] (A : ℕ → Set X) : (∀ n, definition_2_26 (⋃ i < n, A i) = ⋃ i < n, definition_2_26 (A i)) ∧ (⋃ i, definition_2_26 (A i)) ⊆ definition_2_26 (⋃ i, A i) ∧ ∃ B : ℕ → Set ℝ, (⋃ i, definition_2_26 (B i)) ⊂ definition_2_26 (⋃ i, B i)",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26",
+      "P052L039.exercise_2_7a",
+      "P052L039.exercise_2_7b",
+      "P052L039.exercise_2_7c"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosuresOfFiniteAndInfiniteUnions",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L044.exercise_2_8",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 44,
+      "line_end": 46
+    },
+    "original_identifier": "Exercise 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Open And Closed Plane Sets And Limit Points. Reviewed formal statement: theorem exercise_2_8 : (∀ E : Set ℂ, definition_2_18f E → ∀ p ∈ E, definition_2_18b E p) ∧ definition_2_18d ({0}:Set ℂ) ∧ (0:ℂ) ∈ ({0}:Set ℂ) ∧ ¬ definition_2_18b ({0}:Set ℂ) 0",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P041L019.definition_2_18d",
+      "P041L024.definition_2_18f",
+      "P052L044.exercise_2_8_open",
+      "P052L044.exercise_2_8_closed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.OpenAndClosedPlaneSetsAndLimitPoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L048.exercise_2_9",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 48,
+      "line_end": 61
+    },
+    "original_identifier": "Exercise 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Interior Properties And Counterexamples. Reviewed formal statement: theorem exercise_2_9 {X : Type*} [MetricSpace X] (E : Set X) : definition_2_18f (exercise_2_9_interior E) ∧ (definition_2_18f E ↔ exercise_2_9_interior E = E) ∧ (∀ G ⊆ E, definition_2_18f G → G ⊆ exercise_2_9_interior E) ∧ (exercise_2_9_interior E)ᶜ = definition_2_26 Eᶜ ∧ (∃ F : Set ℝ, exercise_2_9_interior F ≠ exercise_2_9_interior (definition_2_26 F)) ∧ (∃ F : Set ℝ, definition_2_26 F ≠ definition_2_26 (exercise_2_9_interior F))",
+    "status": "verified",
+    "dependencies": [
+      "P041L024.definition_2_18f",
+      "P044L014.definition_2_26",
+      "P052L048.exercise_2_9_interior",
+      "P052L048.exercise_2_9a",
+      "P052L048.exercise_2_9b",
+      "P052L048.exercise_2_9c",
+      "P052L048.exercise_2_9d",
+      "P052L048.exercise_2_9e",
+      "P052L048.exercise_2_9f"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.InteriorPropertiesAndCounterexamples",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P053L027.exercise_2_10",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 27,
+      "line_end": 34
+    },
+    "original_identifier": "Exercise 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For an infinite set, distance zero on equal points and one otherwise is a metric. Classify all open, closed and compact subsets: all, all, and finite respectively.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DiscreteMetricTopologyAndCompactSets",
+    "lean_file": null
+  },
+  {
+    "id": "P053L035.exercise_2_11",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 35,
+      "line_end": 42
+    },
+    "original_identifier": "Exercise 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify squared difference, square root of absolute difference, absolute difference of squares, absolute x-minus-two-y, and absolute difference divided by one plus absolute difference. The second and fifth are metrics; the others fail specified axioms.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FiveProposedRealDistances",
+    "lean_file": null
+  },
+  {
+    "id": "P053L044.exercise_2_12",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 44,
+      "line_end": 45
+    },
+    "original_identifier": "Exercise 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Prove compactness of zero together with positive integer reciprocals directly by finite subcovers, without Heine-Borel.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ReciprocalsWithZeroAreCompactByOpenCovers",
+    "lean_file": null
+  },
+  {
+    "id": "P053L046.exercise_2_13",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 46,
+      "line_end": 46
+    },
+    "original_identifier": "Exercise 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Construct a compact real set whose derived set is countably infinite, preserving the source countability convention.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CompactRealSetWithCountablyInfiniteDerivedSet",
+    "lean_file": null
+  },
+  {
+    "id": "P053L047.exercise_2_14",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 47,
+      "line_end": 48
+    },
+    "original_identifier": "Exercise 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Exhibit an open cover of (0,1) with no finite subcover.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_14",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.OpenUnitSegmentHasCoverWithoutFiniteSubcover",
+    "lean_file": null
+  },
+  {
+    "id": "P053L050.exercise_2_15",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 50,
+      "line_end": 51
+    },
+    "original_identifier": "Exercise 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Give real counterexamples to the finite-intersection theorem and nested corollary when compact is replaced by closed or by bounded.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosedOrBoundedCannotReplaceCompactInIntersectionTheorem",
+    "lean_file": null
+  },
+  {
+    "id": "P053L053.exercise_2_16",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 53,
+      "line_end": 55
+    },
+    "original_identifier": "Exercise 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "In the rational metric space, E={p:2<p^2<3} is closed and bounded but not compact; determine and prove that E is open.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.RationalSquareBandIsClopenBoundedAndNotCompact",
+    "lean_file": null
+  },
+  {
+    "id": "P053L057.exercise_2_17",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 57,
+      "line_end": 58
+    },
+    "original_identifier": "Exercise 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For real numbers in [0,1] with decimal digits only 4 and 7, determine countability, relative density, compactness and perfectness.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DecimalFourSevenSetProperties",
+    "lean_file": null
+  },
+  {
+    "id": "P053L060.exercise_2_18",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 60,
+      "line_end": 60
+    },
+    "original_identifier": "Exercise 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Construct a nonempty perfect real set containing no rational number.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.PerfectRealSetAvoidingEveryRational",
+    "lean_file": null
+  },
+  {
+    "id": "P053L062.exercise_2_19",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 62,
+      "line_end": 71
+    },
+    "original_identifier": "Exercise 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Disjoint closed sets are separated; disjoint open sets are separated; the distance sublevel and strict superlevel about a fixed center are separated; every connected metric space with at least two points is uncountable.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SeparationCriteriaAndUncountabilityOfConnectedSpaces",
+    "lean_file": null
+  },
+  {
+    "id": "P053L073.exercise_2_20",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 73,
+      "line_end": 74
+    },
+    "original_identifier": "Exercise 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine connectedness of closure and interior of connected sets, including a plane counterexample for interior.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_20",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosurePreservesConnectednessButInteriorNeedNot",
+    "lean_file": null
+  },
+  {
+    "id": "P053L076.exercise_2_21",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 53,
+      "printed_page": "44",
+      "line_start": 76,
+      "line_end": 21,
+      "pdf_page_end": 54
+    },
+    "original_identifier": "Exercise 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For separated Euclidean A,B and a in A,b in B, define p(t)=(1-t)a+tb. Its preimages of A,B are separated; some t in (0,1) escapes their union; every convex Euclidean set is connected. Subparts continue on PDF54 lines19-21.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_21",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.LineSegmentPreimagesOfSeparatedSets",
+    "lean_file": null
+  },
+  {
+    "id": "P054L023.exercise_2_22",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 23,
+      "line_end": 25
+    },
+    "original_identifier": "Exercise 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define separability by a countable dense subset; prove Euclidean separability using rational-coordinate tuples. Preserve positive dimension and distinguish strictly countably infinite from at-most-countable conventions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_22",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanSpacesHaveCountableDenseRationalTuples",
+    "lean_file": null
+  },
+  {
+    "id": "P054L027.exercise_2_23",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 27,
+      "line_end": 34
+    },
+    "original_identifier": "Exercise 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define a topological base by neighborhood refinement, equivalently unions of basic opens; prove a separable metric space has a countable base using rational-radius balls about a countable dense set.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_23",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SeparableMetricSpacesHaveCountableBases",
+    "lean_file": null
+  },
+  {
+    "id": "P054L036.exercise_2_24",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 36,
+      "line_end": 41
+    },
+    "original_identifier": "Exercise 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every metric space in which every infinite subset has a limit point is separable. Hint: finite separated nets at each positive radius and a union of their centers. Strict-countable separability conflicts with finite spaces; the terminology requires an explicit resolution.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_24",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.LimitPointCompactMetricSpacesAreSeparable",
+    "lean_file": null,
+    "statement_validity": "ambiguous",
+    "issue_id": "SEPARABLE-COUNTABLE-CONVENTION"
+  },
+  {
+    "id": "P054L043.exercise_2_25",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 43,
+      "line_end": 45
+    },
+    "original_identifier": "Exercise 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every compact metric space has a countable base and is separable, using finite radius-1/n covers. Strict-countable terminology conflicts with finite spaces; corrected at-most-countable statements must be separate.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_25",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CompactMetricSpacesHaveCountableBasesAndAreSeparable",
+    "lean_file": null,
+    "statement_validity": "ambiguous",
+    "issue_id": "SEPARABLE-COUNTABLE-CONVENTION"
+  },
+  {
+    "id": "P054L047.exercise_2_26",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 47,
+      "line_end": 52
+    },
+    "original_identifier": "Exercise 26",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "If every infinite subset of a metric space has a limit point, prove compactness. The hint reduces to a countable open cover and a point selected outside each initial finite union.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_26",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.LimitPointCompactMetricSpacesAreCompact",
+    "lean_file": null
+  },
+  {
+    "id": "P054L054.exercise_2_27",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 54,
+      "line_end": 61
+    },
+    "original_identifier": "Exercise 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define condensation point by every neighborhood meeting E uncountably. For uncountable Euclidean E, condensation points form a perfect set and E outside it is at most countable. The hint expresses their complement as a union of countable-intersection basic opens.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_27",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CondensationPointsFormPerfectSetWithCountableRemainder",
+    "lean_file": null
+  },
+  {
+    "id": "P054L063.exercise_2_28",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 63,
+      "line_end": 65
+    },
+    "original_identifier": "Exercise 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every closed subset of a separable metric space is a union of a possibly empty perfect set and an at-most-countable set. Every countably infinite closed Euclidean set has isolated points.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_28",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosedSeparableMetricSetsSplitIntoPerfectAndCountableParts",
+    "lean_file": null
+  },
+  {
+    "id": "P054L067.exercise_2_29",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 67,
+      "line_end": 68
+    },
+    "original_identifier": "Exercise 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every open real set is a union of an at-most-countable family of disjoint segments. The source defined segments with finite real endpoints, which does not cover unbounded components; retain the convention issue explicitly.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_29",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.OpenRealSetsAreCountableDisjointUnionsOfSegments",
+    "lean_file": null,
+    "statement_validity": "ambiguous",
+    "issue_id": "OPEN-SEGMENT-UNBOUNDED-COMPONENTS"
+  },
+  {
+    "id": "P055L003.exercise_2_30",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 55,
+      "printed_page": "46",
+      "line_start": 3,
+      "line_end": 12
+    },
+    "original_identifier": "Exercise 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For a sequence of closed sets covering Euclidean space, one has nonempty interior. Equivalently the intersection of a sequence of dense open sets is nonempty and dense.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_30",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanBaireCategoryTheorem",
+    "lean_file": null
+  },
+  {
+    "id": "P051L003.cantor_gaps_avoid_set",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 3,
+      "line_end": 10
+    },
+    "original_identifier": "Proof claim",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Displayed Ternary Gaps Avoid Cantor Set. Reviewed formal statement: theorem cantor_gaps_avoid_set (k m : ℕ) (hm : 0 < m) : Disjoint definition_2_44 (Set.Ioo ((3*(k:ℝ)+1)/3^m) ((3*(k:ℝ)+2)/3^m))",
+    "status": "verified",
+    "dependencies": [
+      "P050L045.definition_2_44",
+      "support.ch02.helper_cantor_eq",
+      "support.ch02.helper_cantor_integer_gaps"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_gaps_avoid_set",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DisplayedTernaryGapsAvoidCantorSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P051L020.cantor_stage_endpoints",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 20,
+      "line_end": 25
+    },
+    "original_identifier": "Proof claim",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Stage Endpoints Remain In Cantor Set. Reviewed formal statement: theorem cantor_stage_endpoints (x : ℝ) (hx : x ∈ definition_2_44) (n : ℕ) : ∃ a ∈ definition_2_44, ∃ b ∈ definition_2_44, x ∈ Set.Icc a b ∧ b-a = 1/3^n",
+    "status": "verified",
+    "dependencies": [
+      "P050L031.definition_2_44_stage",
+      "P050L045.definition_2_44",
+      "P050L040.cantor_stage_interval_count",
+      "support.ch02.helper_cantor_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.cantor_stage_endpoints",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorStageEndpointsRemainInCantorSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P050L015.perfect_set_ball_refinement",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 50,
+      "printed_page": "41",
+      "line_start": 15,
+      "line_end": 23
+    },
+    "original_identifier": "Proof claim",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Perfect Sets Admit Nested Balls Avoiding Prescribed Points. Reviewed formal statement: theorem perfect_set_ball_refinement {X : Type*} [MetricSpace X] (P U : Set X) (hP : definition_2_18h P) (hU : IsOpen U) (hne : (U ∩ P).Nonempty) (a : X) : ∃ y ∈ P, ∃ r > 0, Metric.closedBall y r ⊆ U ∧ a ∉ Metric.closedBall y r",
+    "status": "verified",
+    "dependencies": [
+      "P041L029.definition_2_18h",
+      "support.ch02.helper_perfect_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.perfect_set_ball_refinement",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.PerfectSetsAdmitNestedBallsAvoidingPrescribedPoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "P049L014.unbounded_sequence_no_limit_point",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 49,
+      "printed_page": "40",
+      "line_start": 14,
+      "line_end": 19
+    },
+    "original_identifier": "Proof claim",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Unbounded Norm Sequence Has No Limit Point. Reviewed formal statement: theorem unbounded_sequence_no_limit_point {k : ℕ} (f : ℕ → EuclideanSpace ℝ (Fin k)) (hf : ∀ n : ℕ, (n:ℝ) < ‖f n‖) : (Set.range f).Infinite ∧ definition_2_26_derived (Set.range f) = ∅",
+    "status": "verified",
+    "dependencies": [
+      "P041L056.theorem_2_20",
+      "P044L014.definition_2_26_derived"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.unbounded_sequence_no_limit_point",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.UnboundedNormSequenceHasNoLimitPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/SequenceLimits.lean"
+  },
+  {
+    "id": "P049L021.approximating_sequence_unique_limit",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 49,
+      "printed_page": "40",
+      "line_start": 21,
+      "line_end": 35
+    },
+    "original_identifier": "Proof claim",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Approximating Sequence Has Exactly The Excluded Limit Point. Reviewed formal statement: theorem approximating_sequence_unique_limit {X : Type*} [MetricSpace X] (E : Set X) (p : X) (hp : definition_2_18b E p) (hpE : p ∉ E) : ∃ f : ℕ → X, (∀ n, f n ∈ E ∧ dist (f n) p < 1/((n:ℝ)+1)) ∧ (Set.range f).Infinite ∧ definition_2_26_derived (Set.range f) = {p}",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P044L014.definition_2_26_derived",
+      "support.ch02.helper_convergent_range_derived",
+      "support.ch02.helper_convergent_range_infinite"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.approximating_sequence_unique_limit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ApproximatingSequenceHasExactlyTheExcludedLimitPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/SequenceLimits.lean"
+  },
+  {
+    "id": "P051L050.real_missing_point_separation",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 51,
+      "printed_page": "42",
+      "line_start": 50,
+      "line_end": 53
+    },
+    "original_identifier": "Proof claim",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Missing Interior Point Separates Real Set. Reviewed formal statement: theorem real_missing_point_separation (E : Set ℝ) (x y z : ℝ) (hx : x ∈ E) (hy : y ∈ E) (hxz : x < z) (hzy : z < y) (hz : z ∉ E) : (E ∩ Set.Iio z).Nonempty ∧ (E ∩ Set.Ioi z).Nonempty ∧ definition_2_45_separated (E ∩ Set.Iio z) (E ∩ Set.Ioi z) ∧ E = (E ∩ Set.Iio z) ∪ (E ∩ Set.Ioi z)",
+    "status": "verified",
+    "dependencies": [
+      "P051L033.definition_2_45_separated",
+      "support.ch02.helper_separated_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.real_missing_point_separation",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.MissingInteriorPointSeparatesRealSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ConnectedSets.lean"
+  },
+  {
+    "id": "P052L025.exercise_2_2_algebraic",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 25,
+      "line_end": 32
+    },
+    "original_identifier": "Exercise 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integer Polynomial Algebraic Complex Number. Reviewed formal statement: def exercise_2_2_algebraic (z : ℂ) : Prop",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_2_algebraic",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.IntegerPolynomialAlgebraicComplexNumber",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L035.exercise_2_5_set",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 35,
+      "line_end": 35
+    },
+    "original_identifier": "Exercise 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Three Translated Reciprocal Sequences. Reviewed formal statement: def exercise_2_5_set : Set ℝ",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_5_set",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ThreeTranslatedReciprocalSequences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L036.exercise_2_6a",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 36,
+      "line_end": 38
+    },
+    "original_identifier": "Exercise 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Derived Set Is Closed. Reviewed formal statement: theorem exercise_2_6a {X : Type*} [MetricSpace X] (E : Set X) : definition_2_18d (definition_2_26_derived E)",
+    "status": "verified",
+    "dependencies": [
+      "P041L019.definition_2_18d",
+      "P044L014.definition_2_26_derived",
+      "support.ch02.helper_closed_iff",
+      "support.ch02.helper_derived_set_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_6a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DerivedSetIsClosed",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L036.exercise_2_6b",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 36,
+      "line_end": 38
+    },
+    "original_identifier": "Exercise 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Set And Closure Have Same Limit Points. Reviewed formal statement: theorem exercise_2_6b {X : Type*} [MetricSpace X] (E : Set X) : definition_2_26_derived (definition_2_26 E) = definition_2_26_derived E",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26_derived",
+      "P044L014.definition_2_26",
+      "support.ch02.helper_closure_iff",
+      "support.ch02.helper_derived_set_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_6b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SetAndClosureHaveSameLimitPoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L036.exercise_2_6c",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 36,
+      "line_end": 38
+    },
+    "original_identifier": "Exercise 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Set And Derived Set Can Have Different Limit Points. Reviewed formal statement: theorem exercise_2_6c : ∃ E : Set ℝ, definition_2_26_derived (definition_2_26_derived E) ≠ definition_2_26_derived E",
+    "status": "verified",
+    "dependencies": [
+      "P042L011.corollary_2_20",
+      "P044L014.definition_2_26_derived",
+      "support.ch02.helper_translated_reciprocal_derived"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_6c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SetAndDerivedSetCanHaveDifferentLimitPoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L039.exercise_2_7a",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 39,
+      "line_end": 42
+    },
+    "original_identifier": "Exercise 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Closure Commutes With Finite Initial Unions. Reviewed formal statement: theorem exercise_2_7a {X : Type*} [MetricSpace X] (A : ℕ → Set X) (n : ℕ) : definition_2_26 (⋃ i < n, A i) = ⋃ i < n, definition_2_26 (A i)",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26",
+      "support.ch02.helper_closure_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_7a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosureCommutesWithFiniteInitialUnions",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L039.exercise_2_7b",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 39,
+      "line_end": 42
+    },
+    "original_identifier": "Exercise 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Union Of Closures Lies In Closure Of Union. Reviewed formal statement: theorem exercise_2_7b {X : Type*} [MetricSpace X] (A : ℕ → Set X) : (⋃ i, definition_2_26 (A i)) ⊆ definition_2_26 (⋃ i, A i)",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26",
+      "support.ch02.helper_closure_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_7b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.UnionOfClosuresLiesInClosureOfUnion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L039.exercise_2_7c",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 39,
+      "line_end": 42
+    },
+    "original_identifier": "Exercise 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Closure Of Countable Union Can Strictly Contain Union Of Closures. Reviewed formal statement: theorem exercise_2_7c : ∃ A : ℕ → Set ℝ, (⋃ i, definition_2_26 (A i)) ⊂ definition_2_26 (⋃ i, A i)",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26_derived",
+      "P044L014.definition_2_26",
+      "P052L039.exercise_2_7b",
+      "support.ch02.helper_closure_iff",
+      "support.ch02.helper_translated_reciprocal_derived"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_7c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosureOfCountableUnionCanStrictlyContainUnionOfClosures",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L044.exercise_2_8_open",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 44,
+      "line_end": 46
+    },
+    "original_identifier": "Exercise 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every Point Of Open Plane Set Is Limit Point. Reviewed formal statement: theorem exercise_2_8_open (E : Set ℂ) (hE : definition_2_18f E) : ∀ p ∈ E, definition_2_18b E p",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P041L024.definition_2_18f",
+      "support.ch02.helper_limit_point_iff",
+      "support.ch02.helper_open_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_8_open",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EveryPointOfOpenPlaneSetIsLimitPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L044.exercise_2_8_closed",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 44,
+      "line_end": 46
+    },
+    "original_identifier": "Exercise 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Closed Plane Sets May Have Isolated Points. Reviewed formal statement: theorem exercise_2_8_closed : definition_2_18d ({0}:Set ℂ) ∧ (0:ℂ) ∈ ({0}:Set ℂ) ∧ ¬ definition_2_18b ({0}:Set ℂ) 0",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P041L019.definition_2_18d",
+      "P042L011.corollary_2_20",
+      "support.ch02.helper_closed_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_8_closed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosedPlaneSetsMayHaveIsolatedPoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L048.exercise_2_9_interior",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 48,
+      "line_end": 61
+    },
+    "original_identifier": "Exercise 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Interior As Set Of Interior Points. Reviewed formal statement: def exercise_2_9_interior {X : Type*} [MetricSpace X] (E : Set X) : Set X",
+    "status": "verified",
+    "dependencies": [
+      "P041L021.definition_2_18e"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_9_interior",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.InteriorAsSetOfInteriorPoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L048.exercise_2_9a",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 48,
+      "line_end": 61
+    },
+    "original_identifier": "Exercise 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Interior Is Always Open. Reviewed formal statement: theorem exercise_2_9a {X : Type*} [MetricSpace X] (E : Set X) : definition_2_18f (exercise_2_9_interior E)",
+    "status": "verified",
+    "dependencies": [
+      "P041L024.definition_2_18f",
+      "P052L048.exercise_2_9_interior",
+      "support.ch02.helper_open_iff",
+      "support.ch02.helper_source_interior_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_9a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.InteriorIsAlwaysOpen",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L048.exercise_2_9b",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 48,
+      "line_end": 61
+    },
+    "original_identifier": "Exercise 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Open Exactly When Equal To Interior. Reviewed formal statement: theorem exercise_2_9b {X : Type*} [MetricSpace X] (E : Set X) : definition_2_18f E ↔ exercise_2_9_interior E = E",
+    "status": "verified",
+    "dependencies": [
+      "P041L024.definition_2_18f",
+      "P052L048.exercise_2_9_interior",
+      "support.ch02.helper_open_iff",
+      "support.ch02.helper_source_interior_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_9b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.OpenExactlyWhenEqualToInterior",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L048.exercise_2_9c",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 48,
+      "line_end": 61
+    },
+    "original_identifier": "Exercise 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every Open Subset Lies In Interior. Reviewed formal statement: theorem exercise_2_9c {X : Type*} [MetricSpace X] (G E : Set X) (hGE : G ⊆ E) (hG : definition_2_18f G) : G ⊆ exercise_2_9_interior E",
+    "status": "verified",
+    "dependencies": [
+      "P041L024.definition_2_18f",
+      "P052L048.exercise_2_9_interior",
+      "support.ch02.helper_open_iff",
+      "support.ch02.helper_source_interior_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_9c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EveryOpenSubsetLiesInInterior",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L048.exercise_2_9d",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 48,
+      "line_end": 61
+    },
+    "original_identifier": "Exercise 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complement Of Interior Is Closure Of Complement. Reviewed formal statement: theorem exercise_2_9d {X : Type*} [MetricSpace X] (E : Set X) : (exercise_2_9_interior E)ᶜ = definition_2_26 Eᶜ",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26",
+      "P052L048.exercise_2_9_interior",
+      "support.ch02.helper_closure_iff",
+      "support.ch02.helper_source_interior_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_9d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ComplementOfInteriorIsClosureOfComplement",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L048.exercise_2_9e",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 48,
+      "line_end": 61
+    },
+    "original_identifier": "Exercise 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Set And Closure Can Have Different Interiors. Reviewed formal statement: theorem exercise_2_9e : ∃ E : Set ℝ, exercise_2_9_interior E ≠ exercise_2_9_interior (definition_2_26 E)",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26",
+      "P052L048.exercise_2_9_interior",
+      "support.ch02.helper_closure_iff",
+      "support.ch02.helper_source_interior_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_9e",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SetAndClosureCanHaveDifferentInteriors",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
+  },
+  {
+    "id": "P052L048.exercise_2_9f",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 52,
+      "printed_page": "43",
+      "line_start": 48,
+      "line_end": 61
+    },
+    "original_identifier": "Exercise 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Set And Interior Can Have Different Closures. Reviewed formal statement: theorem exercise_2_9f : ∃ E : Set ℝ, definition_2_26 E ≠ definition_2_26 (exercise_2_9_interior E)",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26",
+      "P052L048.exercise_2_9_interior",
+      "support.ch02.helper_closure_iff",
+      "support.ch02.helper_source_interior_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_9f",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SetAndInteriorCanHaveDifferentClosures",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean"
   }
 ]

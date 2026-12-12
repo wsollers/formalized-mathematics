@@ -962,5 +962,223 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_compact_iff",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceCompactnessAgreesWithMathlib",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Compactness.lean"
+  },
+  {
+    "id": "support.ch02.helper_compact_iff_limit_point_property",
+    "kind": "supporting-lemma",
+    "purpose": "Metric Compactness Equivalent To Limit Point Property. Reviewed formal statement: theorem helper_compact_iff_limit_point_property {X : Type*} [MetricSpace X] (E : Set X) : definition_2_32 E ↔ ∀ S ⊆ E, S.Infinite → ∃ p ∈ E, definition_2_18b S p",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P045L030.definition_2_32",
+      "P047L029.theorem_2_37",
+      "support.ch02.helper_limit_point_iff",
+      "support.ch02.helper_compact_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_compact_iff_limit_point_property",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.MetricCompactnessEquivalentToLimitPointProperty",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/CompactIntersections.lean"
+  },
+  {
+    "id": "support.ch02.helper_uncountable_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Uncountability Excludes Mathlib Countability. Reviewed formal statement: theorem helper_uncountable_iff (A : Type*) : definition_2_4_uncountable A ↔ ¬ Countable A",
+    "status": "verified",
+    "dependencies": [
+      "P034L033.definition_2_4_uncountable",
+      "support.ch02.helper_at_most_countable_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_uncountable_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceUncountabilityExcludesMathlibCountability",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "support.ch02.helper_cantor_eq",
+    "kind": "supporting-lemma",
+    "purpose": "Source Cantor Set Agrees With Mathlib. Reviewed formal statement: theorem helper_cantor_eq : definition_2_44 = cantorSet",
+    "status": "verified",
+    "dependencies": [
+      "P050L045.definition_2_44"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_cantor_eq",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceCantorSetAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "support.ch02.helper_binary_sequences_preperfect",
+    "kind": "supporting-lemma",
+    "purpose": "Binary Sequence Space Has No Isolated Points. Reviewed formal statement: theorem helper_binary_sequences_preperfect : Preperfect (Set.univ : Set (ℕ → Bool))",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_binary_sequences_preperfect",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.BinarySequenceSpaceHasNoIsolatedPoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "support.ch02.helper_volume_cantor_affine",
+    "kind": "supporting-lemma",
+    "purpose": "Volume Of Cantor Affine Copy. Reviewed formal statement: theorem helper_volume_cantor_affine (S : Set ℝ) (a : ℝ) : MeasureTheory.volume ((fun x : ℝ => (a+x)/3) '' S) = ENNReal.ofReal (1/3) * MeasureTheory.volume S",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_volume_cantor_affine",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.VolumeOfCantorAffineCopy",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "support.ch02.helper_positive_gap_counterexample",
+    "kind": "supporting-lemma",
+    "purpose": "Positive Indexed Cantor Gaps Cannot Lie In Negative Segment. Reviewed formal statement: theorem helper_positive_gap_counterexample (k m : ℕ) : ¬ Set.Ioo (((3*k:ℕ)+1:ℝ)/3^m) (((3*k:ℕ)+2:ℝ)/3^m) ⊆ Set.Ioo (-2:ℝ) (-1)",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_positive_gap_counterexample",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.PositiveIndexedCantorGapsCannotLieInNegativeSegment",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "support.ch02.helper_affine_third_interval",
+    "kind": "supporting-lemma",
+    "purpose": "Affine Third Maps Closed Intervals To Closed Intervals. Reviewed formal statement: theorem helper_affine_third_interval (a b c : ℝ) : (fun x : ℝ => (c+x)/3) '' Set.Icc a b = Set.Icc ((c+a)/3) ((c+b)/3)",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_affine_third_interval",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.AffineThirdMapsClosedIntervalsToClosedIntervals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean"
+  },
+  {
+    "id": "support.ch02.helper_separated_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Separation Agrees With Ambient Closures. Reviewed formal statement: theorem helper_separated_iff {X : Type*} [MetricSpace X] (A B : Set X) : definition_2_45_separated A B ↔ Disjoint A (closure B) ∧ Disjoint (closure A) B",
+    "status": "verified",
+    "dependencies": [
+      "P051L033.definition_2_45_separated",
+      "support.ch02.helper_closure_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_separated_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SeparationAgreesWithAmbientClosures",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ConnectedSets.lean"
+  },
+  {
+    "id": "support.ch02.helper_connected_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Connectedness Agrees With Preconnectedness. Reviewed formal statement: theorem helper_connected_iff {X : Type*} [MetricSpace X] (E : Set X) : definition_2_45 E ↔ IsPreconnected E",
+    "status": "verified",
+    "dependencies": [
+      "P051L037.definition_2_45",
+      "support.ch02.helper_separated_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_connected_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceConnectednessAgreesWithPreconnectedness",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ConnectedSets.lean"
+  },
+  {
+    "id": "support.ch02.helper_derived_set_eq",
+    "kind": "supporting-lemma",
+    "purpose": "Source Derived Set Agrees With Mathlib. Reviewed formal statement: theorem helper_derived_set_eq {X : Type*} [MetricSpace X] (E : Set X) : definition_2_26_derived E = derivedSet E",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26_derived",
+      "support.ch02.helper_limit_point_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_derived_set_eq",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceDerivedSetAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/SequenceLimits.lean"
+  },
+  {
+    "id": "support.ch02.helper_convergent_range_derived",
+    "kind": "supporting-lemma",
+    "purpose": "Convergent Sequence Avoiding Its Limit Has Exactly That Limit Point. Reviewed formal statement: theorem helper_convergent_range_derived {X : Type*} [MetricSpace X] (f : ℕ → X) (p : X) (hf : Tendsto f atTop (𝓝 p)) (hne : ∀ n, f n ≠ p) : definition_2_26_derived (Set.range f) = {p}",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P041L056.theorem_2_20",
+      "P044L014.definition_2_26_derived"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_convergent_range_derived",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ConvergentSequenceAvoidingItsLimitHasExactlyThatLimitPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/SequenceLimits.lean"
+  },
+  {
+    "id": "support.ch02.helper_convergent_range_infinite",
+    "kind": "supporting-lemma",
+    "purpose": "Sequence Avoiding Its Limit Has Infinite Range. Reviewed formal statement: theorem helper_convergent_range_infinite {X : Type*} [MetricSpace X] (f : ℕ → X) (p : X) (hf : Tendsto f atTop (𝓝 p)) (hne : ∀ n, f n ≠ p) : (Set.range f).Infinite",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26_derived",
+      "support.ch02.helper_limit_point_iff",
+      "support.ch02.helper_convergent_range_derived"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_convergent_range_infinite",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SequenceAvoidingItsLimitHasInfiniteRange",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/SequenceLimits.lean"
+  },
+  {
+    "id": "support.ch02.helper_translated_reciprocal_tendsto",
+    "kind": "supporting-lemma",
+    "purpose": "Translated Reciprocals Converge To Translation. Reviewed formal statement: theorem helper_translated_reciprocal_tendsto (a : ℝ) : Tendsto (fun n : ℕ => a+1/((n:ℝ)+1)) atTop (𝓝 a)",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_translated_reciprocal_tendsto",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.TranslatedReciprocalsConvergeToTranslation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/SequenceLimits.lean"
+  },
+  {
+    "id": "support.ch02.helper_translated_reciprocal_derived",
+    "kind": "supporting-lemma",
+    "purpose": "Translated Reciprocals Have Exactly One Limit Point. Reviewed formal statement: theorem helper_translated_reciprocal_derived (a : ℝ) : definition_2_26_derived (Set.range (fun n : ℕ => a+1/((n:ℝ)+1))) = {a}",
+    "status": "verified",
+    "dependencies": [
+      "P044L014.definition_2_26_derived",
+      "support.ch02.helper_convergent_range_derived",
+      "support.ch02.helper_translated_reciprocal_tendsto"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_translated_reciprocal_derived",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.TranslatedReciprocalsHaveExactlyOneLimitPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/SequenceLimits.lean"
+  },
+  {
+    "id": "support.ch02.helper_cantor_one",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_cantor_one",
+    "status": "verified",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.OneRemainsInEveryCantorStage",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean",
+    "purpose": "One Remains In Every Cantor Stage. Reviewed formal statement: theorem helper_cantor_one : (1:ℝ) ∈ cantorSet"
+  },
+  {
+    "id": "support.ch02.helper_cantor_affine_mem",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_cantor_affine_mem",
+    "status": "verified",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CantorAffineCopiesStayInCantorSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean",
+    "purpose": "Cantor Affine Copies Stay In Cantor Set. Reviewed formal statement: theorem helper_cantor_affine_mem (x : ℝ) (hx : x ∈ cantorSet) : x/3 ∈ cantorSet ∧ (2+x)/3 ∈ cantorSet"
+  },
+  {
+    "id": "support.ch02.helper_cantor_integer_gaps",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P050L031.definition_2_44_stage",
+      "P050L031.cantor_stage_one"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_cantor_integer_gaps",
+    "status": "verified",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.IntegerIndexedMiddleThirdGapsAvoidCantorSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/PerfectSets.lean",
+    "purpose": "Integer Indexed Middle Third Gaps Avoid Cantor Set. Reviewed formal statement: theorem helper_cantor_integer_gaps (m : ℕ) (x : ℝ) (hx : x ∈ cantorSet) (k : ℤ) : x ∉ Set.Ioo ((3*(k:ℝ)+1)/3^(m+1)) ((3*(k:ℝ)+2)/3^(m+1))"
+  },
+  {
+    "id": "support.ch02.helper_source_interior_eq",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P052L048.exercise_2_9_interior",
+      "support.ch02.helper_interior_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_source_interior_eq",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceInteriorSetAgreesWithMathlib",
+    "purpose": "Source Interior Set Agrees With Mathlib. Reviewed formal statement: theorem helper_source_interior_eq {X : Type*} [MetricSpace X] (E : Set X) : exercise_2_9_interior E = interior E"
   }
 ]

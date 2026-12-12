@@ -4,7 +4,7 @@
     "status": "open",
     "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
     "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-    "reviewed_scope": "PDF1–46 fully image-audited through Theorem2.35; its proof continues on PDF47. Supplemental reference review of PDF159 and335 does not constitute full-page audits."
+    "reviewed_scope": "PDF1-55 fully image audited; Chapters1-2 source statements and exercise subparts inventoried. Proof completion remains incremental."
   },
   {
     "id": "FULL-BOOK-INVENTORY",
@@ -32,5 +32,24 @@
     "reason": "PDF 32 / printed 23, OCR lines 54–58: Exercise 19 demands r>0 for arbitrary centers a,b. The displayed radius 2 norm(b-a)/3 is zero for equal centers, whose locus is a singleton. The source image confirms the strict positivity.",
     "resolution_required": "Keep the original unverified. Supporting proofs give the full nonnegative-radius statement, the positive-radius statement for distinct centers, and a counterexample on the real line. No distinct-center assumption is silently added.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_equal_centers_counterexample"
+  },
+  {
+    "id": "CANTOR-GAP-POSITIVE-INDEX",
+    "status": "open",
+    "reason": "PDF51 printed42 lines10-15 require positive integer gap indices but assert containment in every real segment. A negative segment cannot contain any such positive gap. The image confirms the restriction.",
+    "resolution_required": "Keep the original assertion unverified. The Cantor set contains no segment, is perfect, uncountable and has measure zero, all proved independently. A corrected integer-index version would need separate registration.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_positive_gap_counterexample"
+  },
+  {
+    "id": "SEPARABLE-COUNTABLE-CONVENTION",
+    "status": "open",
+    "reason": "Definition in Exercise22 says countable dense subset; Definition2.4 reserves countable for countably infinite. Finite metric spaces satisfy the hypotheses of Exercises24/25 but have no countably infinite subset. Standard at-most-countable separability resolves this, but must be explicit.",
+    "resolution_required": "Preserve the literal original as inventoried; prove explicitly stated corrected conventions and counterexamples separately."
+  },
+  {
+    "id": "OPEN-SEGMENT-UNBOUNDED-COMPONENTS",
+    "status": "open",
+    "reason": "Exercise29 uses segments, defined in2.17 with real endpoints. An unbounded open connected set cannot be a disjoint union of bounded open segments. The usual theorem allows unbounded open intervals.",
+    "resolution_required": "Preserve the literal original as inventoried; prove explicitly stated corrected conventions and counterexamples separately."
   }
 ]
