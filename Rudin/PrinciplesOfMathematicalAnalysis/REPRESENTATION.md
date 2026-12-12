@@ -330,3 +330,37 @@ failures to prove the requested statement.
 ## Chapter 2 Exercises 10-21
 
 The discrete and transformed metrics are checked against all source metric axioms. Exercise 12 uses the open-cover definition directly. The decimal set is the image of binary sequences under `Real.ofDigits` with digits 4 and 7; first-differing-digit estimates prove injectivity. Exercise 18 translates the Cantor set: the countable union of forbidden rational translates has measure zero. Exercise 20 uses the plane set containing both open half-planes and the origin, whose interior omits the imaginary axis. Source connectedness is preconnectedness, so the empty set remains allowed.
+
+## Chapter 2 Exercises 22-30
+
+Exercise 22 retains the literal countably infinite dense-subset definition.
+For positive Euclidean dimension, the explicit rational-coordinate image is
+countably infinite and dense. Exercise 23 defines a base by open-neighborhood
+refinement, proves the union characterization, and provides a genuinely
+countably infinite base: a finite metric base would force the ambient space
+finite. Mathlib separability is used only through a proved implication from
+the source definition.
+
+The original Exercises 24 and 25 remain inventoried because finite spaces
+contradict their strict countability convention. Separate supporting lemmas
+prove the standard at-most-countable statements and the finite Unit
+counterexample. The limit-point compactness equivalence already established
+for 2.41 supplies Exercise 26; this is an alternative complete proof, not a
+claim to follow the suggested proof point by point.
+
+Condensation is defined by uncountability of every ball intersection and
+proved equivalent to the neighborhood formulation. A countable base gives an
+open union of basic sets with countable intersection with E. Its complement
+is exactly the condensation kernel. Removing that countable remainder leaves
+every neighborhood intersection uncountable, proving perfectness. Exercise 28
+uses Mathlib's proved Cantor-Bendixson decomposition and separately establishes
+the isolated-point corollary for countably infinite closed Euclidean sets.
+
+For the corrected Exercise 29, intervals are nonempty open order-connected
+subsets of the real line, allowing unbounded components. Connected components
+supply the family, pairwise disjointness, coverage and countability. A separate
+proof shows that the whole real line cannot be a disjoint union of bounded
+open segments. The source's finite-endpoint statement is not silently changed.
+Exercise 30 uses the complete-metrizable Baire theorem, proving both the
+closed-cover conclusion and density/nonemptiness of dense-open intersections.
+All these proofs retain the same compiler-audited foundational assumptions.

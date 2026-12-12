@@ -1,10 +1,14 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Source-ordered work reaches **Chapter 2 Exercise 21**,
-with **586 verified source declarations**, **106 verified supporting lemmas**,
-and their **692 verified direct aliases**. Seven source statements have unresolved validity/convention issues.
-Exercises 22-30 remain inventoried, including three of those disputed entries. No full-book inventory or proof-completion claim
-is made.
+Updated 2026-12-11. Source-ordered work reaches the **end of Chapter 2**, including
+Exercise 30 and its dense-open formulation. There are **599 verified source
+declarations**, **119 verified supporting declarations**, and **718 verified
+direct aliases**. Chapter 2 contributes 276 verified source declarations and
+63 supporting declarations. Four Chapter 2 originals remain inventoried due to
+false statements or convention ambiguities; their counterexamples and
+valid/corrected conclusions are proved separately. Together with three earlier
+Chapter 1 disputes, seven original entries remain unverified. No full-book
+inventory or unconditional printed-chapter completion claim is made.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -19,11 +23,11 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 55 (PDF 1–55) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 586 |
+| Verified source declarations | 599 |
 | Inventoried disputed source statements | 7 |
-| Total inventoried unverified source entries | 13 |
-| Direct aliases checked | 692 |
-| Verified supporting declarations counted separately | 106 |
+| Total inventoried unverified source entries | 7 |
+| Direct aliases checked | 718 |
+| Verified supporting declarations counted separately | 119 |
 | Remaining unreviewed OCR paragraph candidates | 4,855 |
 | Reviewed candidate dispositions | 797 |
 | Full source inventory complete | No |
@@ -31,7 +35,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-586 verified entries include definitions, examples, identities, claims,
+599 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -133,7 +137,7 @@ Completed mathematics, in book order:
 - Exercise 20: weakened cuts retain total order, least upper bounds and
   additive axioms A1–A4 with the closed zero ray, but fail A5.
 
-Chapter 2, through Exercise 9:
+Chapter 2, through Exercise 30:
 
 - Functions, equivalence and cardinality, explicit integer enumeration,
   infinite subsets, sequences, countable unions/products, algebraic numbers,
@@ -160,6 +164,18 @@ Chapter 2, through Exercise 9:
   derived sets, closure of unions and strict-inclusion example, open/closed plane
   cases, all interior identities and both counterexamples.
 
+- Exercises 10-16: all five proposed distance formulas, discrete-space topology,
+  direct finite-subcover proofs, countably infinite derived sets, open-cover
+  counterexamples, failure of nested-intersection conclusions without the
+  required hypotheses, and the rational square-between-two-and-three example.
+- Exercises 17-21: decimal 4/7 sets, a perfect set avoiding every rational,
+  separation criteria, uncountability of nontrivial connected metric spaces,
+  connected closure versus disconnected interior, and line-segment arguments.
+- Exercises 22-30: rational-coordinate density, countable bases and their union
+  characterization, corrected separability assertions and finite counterexamples,
+  compactness, condensation kernels, perfect/countable decompositions, corrected
+  real open-component decomposition, and both forms of Baire's theorem.
+
 ## Disputed source statements
 
 - **Power estimate in 1.21**, PDF 19 / printed page 10, OCR lines 30–33:
@@ -184,11 +200,12 @@ Chapter 2, through Exercise 9:
   Cantor conclusions are proved separately.
 - **Separable/countable convention**, Exercises 24-25: finite metric spaces
   satisfy their hypotheses but have no countably infinite dense subset under
-  Definition 2.4. Their literal originals remain inventoried pending explicit
-  at-most-countable corrections and finite-space counterexamples.
+  Definition 2.4. Their literal originals remain inventoried with explicit
+  at-most-countable corrections and finite-space counterexamples now verified.
 - **Unbounded components**, Exercise 29: the earlier definition of segment
   has finite endpoints. The standard decomposition requires unbounded open
-  intervals too. The original and correction must remain distinct.
+  intervals too. The original remains inventoried; the corrected open order-connected
+  component decomposition and a counterexample for the whole line are verified.
 
 See `coverage/issues.json` and `REPRESENTATION.md` for exact scope and the
 separation between original statements, corrected helpers, and counterexamples.
@@ -198,7 +215,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-692 declarations, 1,384 constants including aliases. All 17 acceptance regression
+718 declarations, 1,436 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -210,17 +227,14 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Chapter 2 Exercise 22**, printed page 45 / PDF 54.
-All Chapter 2 source pages and Exercises 1-30 have been image reviewed and
-inventoried. Exercises 22-30 are not yet formalized; the user scope through
-the chapter's end is not yet complete. Pending exercises retain exact source
-locators, reviewed statements and planned declarations/aliases.
+The requested source traversal through **Chapter 2 Exercise 30**, printed
+page 46 / PDF 55, is finished. Every reviewed valid source entry through
+Chapter 2 is verified. The four disputed Chapter 2 originals remain explicitly
+inventoried, with proved counterexamples and valid/corrected conclusions; they
+cannot honestly be promoted to verified as printed.
 
-There is no source-access blocker for Rudin. The disputed statements and conventions,
-OCR provenance/quality issue, and full-book audit remain open in
-`coverage/issues.json`. Other authors' content and checks, the pinned
-dependencies, and the empty root README are preserved.
-
-Keep source books and extracted text outside Git.
-
-Exercises 10-21 are verified: discrete and transformed metrics, compact countable sets, rational counterexamples, decimal 4/7 sets, a perfect set avoiding every rational, and separation and connectedness exercises.
+The next source position is **Chapter 3, PDF 56**. Its source-page review and
+mathematical inventory have not begun. No source-access blocker exists.
+Full-book inventory, later chapters, and the seven original source disputes
+remain open. Source PDFs and extracted text remain outside Git. Unrelated
+authors, pinned dependencies, and the empty root README are preserved.

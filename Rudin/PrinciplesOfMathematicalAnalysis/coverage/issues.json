@@ -44,12 +44,14 @@
     "id": "SEPARABLE-COUNTABLE-CONVENTION",
     "status": "open",
     "reason": "Definition in Exercise22 says countable dense subset; Definition2.4 reserves countable for countably infinite. Finite metric spaces satisfy the hypotheses of Exercises24/25 but have no countably infinite subset. Standard at-most-countable separability resolves this, but must be explicit.",
-    "resolution_required": "Preserve the literal original as inventoried; prove explicitly stated corrected conventions and counterexamples separately."
+    "resolution_required": "Keep the literal originals inventoried. Separate supporting declarations prove at-most-countable dense subsets and bases for compact metric spaces and limit-point-compact metric spaces, and the finite Unit counterexample to strictly countably infinite separability.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_finite_separability_counterexample"
   },
   {
     "id": "OPEN-SEGMENT-UNBOUNDED-COMPONENTS",
     "status": "open",
     "reason": "Exercise29 uses segments, defined in2.17 with real endpoints. An unbounded open connected set cannot be a disjoint union of bounded open segments. The usual theorem allows unbounded open intervals.",
-    "resolution_required": "Preserve the literal original as inventoried; prove explicitly stated corrected conventions and counterexamples separately."
+    "resolution_required": "Keep the literal original inventoried. Separate supporting declarations prove decomposition into an at-most-countable pairwise-disjoint family of nonempty open order-connected sets (allowing unbounded intervals), and prove that the real line cannot be a disjoint union of bounded open segments.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_bounded_segments_counterexample"
   }
 ]

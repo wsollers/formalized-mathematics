@@ -48,3 +48,13 @@ are in `.lake/rudin-coverage/`. Entries become `verified` only after this check
 passes for the current Lean files. An incremental pass is not a complete-book
 acceptance result. Use `--require-complete` with `--source` and `--build` for
 strict acceptance; this currently must fail because review and proofs remain.
+
+The Chapter 2 cascade discovers all its Lean modules, including the exercise
+files through `ExercisesBaire`, and builds the chapter aggregate before the
+book and author. Run cascades and the compiler coverage audit sequentially:
+concurrent Lake builds can contend for the same Windows output files.
+
+The Chapter 2 checkpoint covers the source through PDF 55 / printed page 46.
+Four disputed Chapter 2 originals remain inventoried with separate proofs of
+counterexamples and valid/corrected conclusions. This is not strict acceptance
+of every printed assertion, nor full-book acceptance.

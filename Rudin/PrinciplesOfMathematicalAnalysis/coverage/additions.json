@@ -12527,12 +12527,18 @@
     "original_identifier": "Exercise 22",
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
-    "summary": "Define separability by a countable dense subset; prove Euclidean separability using rational-coordinate tuples. Preserve positive dimension and distinguish strictly countably infinite from at-most-countable conventions.",
-    "status": "inventoried",
-    "dependencies": [],
+    "summary": "Euclidean Spaces Have Countable Dense Rational Tuples. Reviewed formal statement: theorem exercise_2_22 (k : ℕ) (hk : 0 < k) : definition_2_4_countable (exercise_2_22_rational_tuples k) ∧ definition_2_18j (exercise_2_22_rational_tuples k)",
+    "status": "verified",
+    "dependencies": [
+      "P034L031.definition_2_4_countable",
+      "P041L037.definition_2_18j",
+      "P054L023.exercise_2_22_rational_tuples",
+      "support.ch02.helper_countable_iff",
+      "support.ch02.helper_dense_iff"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_22",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanSpacesHaveCountableDenseRationalTuples",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
   },
   {
     "id": "P054L027.exercise_2_23",
@@ -12548,12 +12554,20 @@
     "original_identifier": "Exercise 23",
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
-    "summary": "Define a topological base by neighborhood refinement, equivalently unions of basic opens; prove a separable metric space has a countable base using rational-radius balls about a countable dense set.",
-    "status": "inventoried",
-    "dependencies": [],
+    "summary": "Separable Metric Spaces Have Countable Bases. Reviewed formal statement: theorem exercise_2_23 {X : Type*} [MetricSpace X] (h : exercise_2_22_separable X) : ∃ B : Set (Set X), definition_2_4_countable B ∧ exercise_2_23_base B",
+    "status": "verified",
+    "dependencies": [
+      "P034L031.definition_2_4_countable",
+      "P054L023.exercise_2_22_separable",
+      "P054L027.exercise_2_23_base",
+      "support.ch02.helper_countable_iff",
+      "support.ch02.helper_base_iff",
+      "support.ch02.helper_source_separable",
+      "support.ch02.helper_finite_base_finite_space"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_23",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SeparableMetricSpacesHaveCountableBases",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
   },
   {
     "id": "P054L036.exercise_2_24",
@@ -12615,12 +12629,16 @@
     "original_identifier": "Exercise 26",
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
-    "summary": "If every infinite subset of a metric space has a limit point, prove compactness. The hint reduces to a countable open cover and a point selected outside each initial finite union.",
-    "status": "inventoried",
-    "dependencies": [],
+    "summary": "Limit Point Compact Metric Spaces Are Compact. Reviewed formal statement: theorem exercise_2_26 {X : Type*} [MetricSpace X] (h : ∀ E : Set X, E.Infinite → ∃ p, definition_2_18b E p) : definition_2_32 (Set.univ : Set X)",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P045L030.definition_2_32",
+      "support.ch02.helper_compact_iff_limit_point_property"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_26",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.LimitPointCompactMetricSpacesAreCompact",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
   },
   {
     "id": "P054L054.exercise_2_27",
@@ -12636,12 +12654,21 @@
     "original_identifier": "Exercise 27",
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
-    "summary": "Define condensation point by every neighborhood meeting E uncountably. For uncountable Euclidean E, condensation points form a perfect set and E outside it is at most countable. The hint expresses their complement as a union of countable-intersection basic opens.",
-    "status": "inventoried",
-    "dependencies": [],
+    "summary": "Condensation Points Form Perfect Set With Countable Remainder. Reviewed formal statement: theorem exercise_2_27 {k : ℕ} (E : Set (EuclideanSpace ℝ (Fin k))) (hE : definition_2_4_uncountable E) : definition_2_18h {p | exercise_2_27_condensation E p} ∧ definition_2_4_at_most_countable (E \\ {p | exercise_2_27_condensation E p} : Set _) ∧ {p | exercise_2_27_condensation E p}.Nonempty",
+    "status": "verified",
+    "dependencies": [
+      "P034L033.definition_2_4_uncountable",
+      "P034L035.definition_2_4_at_most_countable",
+      "P041L029.definition_2_18h",
+      "P054L054.exercise_2_27_condensation",
+      "support.ch02.helper_at_most_countable_iff",
+      "support.ch02.helper_perfect_iff",
+      "support.ch02.helper_uncountable_iff",
+      "support.ch02.helper_condensation_kernel"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_27",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CondensationPointsFormPerfectSetWithCountableRemainder",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCondensation.lean"
   },
   {
     "id": "P054L063.exercise_2_28",
@@ -12657,12 +12684,21 @@
     "original_identifier": "Exercise 28",
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
-    "summary": "Every closed subset of a separable metric space is a union of a possibly empty perfect set and an at-most-countable set. Every countably infinite closed Euclidean set has isolated points.",
-    "status": "inventoried",
-    "dependencies": [],
+    "summary": "Closed Separable Metric Sets Split Into Perfect And Countable Parts. Reviewed formal statement: theorem exercise_2_28 {X : Type*} [MetricSpace X] (hX : exercise_2_22_separable X) (E : Set X) (hE : definition_2_18d E) : ∃ P C : Set X, definition_2_18h P ∧ definition_2_4_at_most_countable C ∧ E = P ∪ C",
+    "status": "verified",
+    "dependencies": [
+      "P034L035.definition_2_4_at_most_countable",
+      "P041L019.definition_2_18d",
+      "P041L029.definition_2_18h",
+      "P054L023.exercise_2_22_separable",
+      "support.ch02.helper_at_most_countable_iff",
+      "support.ch02.helper_closed_iff",
+      "support.ch02.helper_perfect_iff",
+      "support.ch02.helper_source_separable"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_28",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosedSeparableMetricSetsSplitIntoPerfectAndCountableParts",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCondensation.lean"
   },
   {
     "id": "P054L067.exercise_2_29",
@@ -12701,12 +12737,17 @@
     "original_identifier": "Exercise 30",
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
-    "summary": "For a sequence of closed sets covering Euclidean space, one has nonempty interior. Equivalently the intersection of a sequence of dense open sets is nonempty and dense.",
-    "status": "inventoried",
-    "dependencies": [],
+    "summary": "Euclidean Baire Category Theorem. Reviewed formal statement: theorem exercise_2_30 {k : ℕ} (F : ℕ → Set (EuclideanSpace ℝ (Fin k))) (hF : ∀ n, definition_2_18d (F n)) (hcover : ⋃ n, F n = Set.univ) : ∃ n, (exercise_2_9_interior (F n)).Nonempty",
+    "status": "verified",
+    "dependencies": [
+      "P041L019.definition_2_18d",
+      "P052L048.exercise_2_9_interior",
+      "support.ch02.helper_closed_iff",
+      "support.ch02.helper_source_interior_eq"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_30",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanBaireCategoryTheorem",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesBaire.lean"
   },
   {
     "id": "P051L003.cantor_gaps_avoid_set",
@@ -14087,5 +14128,170 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_21c",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EveryConvexEuclideanSetIsConnected",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+  },
+  {
+    "id": "P054L023.exercise_2_22_separable",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 23,
+      "line_end": 25
+    },
+    "original_identifier": "Exercise 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Separable Means Countably Infinite Dense Subset. Reviewed formal statement: def exercise_2_22_separable (X : Type*) [MetricSpace X] : Prop",
+    "status": "verified",
+    "dependencies": [
+      "P034L031.definition_2_4_countable",
+      "P041L037.definition_2_18j"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_22_separable",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SeparableMeansCountablyInfiniteDenseSubset",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
+  },
+  {
+    "id": "P054L023.exercise_2_22_rational_tuples",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 23,
+      "line_end": 25
+    },
+    "original_identifier": "Exercise 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Euclidean Rational Tuples. Reviewed formal statement: def exercise_2_22_rational_tuples (k : ℕ) : Set (EuclideanSpace ℝ (Fin k))",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_22_rational_tuples",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanRationalTuples",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
+  },
+  {
+    "id": "P054L027.exercise_2_23_base",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 27,
+      "line_end": 34
+    },
+    "original_identifier": "Exercise 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Base Of Open Sets. Reviewed formal statement: def exercise_2_23_base {X : Type*} [MetricSpace X] (B : Set (Set X)) : Prop",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_23_base",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.BaseOfOpenSets",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
+  },
+  {
+    "id": "P054L027.exercise_2_23_union_characterization",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 27,
+      "line_end": 34
+    },
+    "original_identifier": "Exercise 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Open Sets Are Unions Of Basic Open Sets. Reviewed formal statement: theorem exercise_2_23_union_characterization {X : Type*} [MetricSpace X] (B : Set (Set X)) (hB : exercise_2_23_base B) (G : Set X) : IsOpen G ↔ ∃ A ⊆ B, G = ⋃₀ A",
+    "status": "verified",
+    "dependencies": [
+      "P054L027.exercise_2_23_base"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_23_union_characterization",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.OpenSetsAreUnionsOfBasicOpenSets",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
+  },
+  {
+    "id": "P054L054.exercise_2_27_condensation",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 54,
+      "line_end": 61
+    },
+    "original_identifier": "Exercise 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Condensation Point. Reviewed formal statement: def exercise_2_27_condensation {X : Type*} [MetricSpace X] (E : Set X) (p : X) : Prop",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_27_condensation",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CondensationPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCondensation.lean"
+  },
+  {
+    "id": "P054L063.exercise_2_28_isolated",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 54,
+      "printed_page": "45",
+      "line_start": 63,
+      "line_end": 65
+    },
+    "original_identifier": "Exercise 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Countably Infinite Closed Euclidean Set Has Isolated Point. Reviewed formal statement: theorem exercise_2_28_isolated {k : ℕ} (E : Set (EuclideanSpace ℝ (Fin k))) (hc : definition_2_4_countable E) (hE : definition_2_18d E) : ∃ p ∈ E, ¬ definition_2_18b E p",
+    "status": "verified",
+    "dependencies": [
+      "P034L031.definition_2_4_countable",
+      "P041L013.definition_2_18b",
+      "P041L019.definition_2_18d",
+      "P041L029.definition_2_18h",
+      "P050L005.theorem_2_43",
+      "support.ch02.helper_countable_iff",
+      "support.ch02.helper_uncountable_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_28_isolated",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CountablyInfiniteClosedEuclideanSetHasIsolatedPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCondensation.lean"
+  },
+  {
+    "id": "P055L003.exercise_2_30_dense_open",
+    "kind": "claim",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 55,
+      "printed_page": "46",
+      "line_start": 3,
+      "line_end": 12
+    },
+    "original_identifier": "Exercise 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Countable Intersection Of Dense Open Euclidean Sets Is Dense And Nonempty. Reviewed formal statement: theorem exercise_2_30_dense_open {k : ℕ} (G : ℕ → Set (EuclideanSpace ℝ (Fin k))) (ho : ∀ n, definition_2_18f (G n)) (hd : ∀ n, definition_2_18j (G n)) : definition_2_18j (⋂ n, G n) ∧ (⋂ n, G n).Nonempty",
+    "status": "verified",
+    "dependencies": [
+      "P041L024.definition_2_18f",
+      "P041L037.definition_2_18j",
+      "support.ch02.helper_open_iff",
+      "support.ch02.helper_dense_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_30_dense_open",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CountableIntersectionOfDenseOpenEuclideanSetsIsDenseAndNonempty",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesBaire.lean"
   }
 ]

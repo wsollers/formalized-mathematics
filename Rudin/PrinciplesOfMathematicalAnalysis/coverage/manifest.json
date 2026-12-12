@@ -123844,12 +123844,63 @@
       "original_identifier": "Exercise 22",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Define separability by a countable dense subset; prove Euclidean separability using rational-coordinate tuples. Preserve positive dimension and distinguish strictly countably infinite from at-most-countable conventions.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Euclidean Spaces Have Countable Dense Rational Tuples. Reviewed formal statement: theorem exercise_2_22 (k : \u2115) (hk : 0 < k) : definition_2_4_countable (exercise_2_22_rational_tuples k) \u2227 definition_2_18j (exercise_2_22_rational_tuples k)",
+      "status": "verified",
+      "dependencies": [
+        "P034L031.definition_2_4_countable",
+        "P041L037.definition_2_18j",
+        "P054L023.exercise_2_22_rational_tuples",
+        "support.ch02.helper_countable_iff",
+        "support.ch02.helper_dense_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_22",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanSpacesHaveCountableDenseRationalTuples",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
+    },
+    {
+      "id": "P054L023.exercise_2_22_rational_tuples",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 54,
+        "printed_page": "45",
+        "line_start": 23,
+        "line_end": 25
+      },
+      "original_identifier": "Exercise 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Euclidean Rational Tuples. Reviewed formal statement: def exercise_2_22_rational_tuples (k : \u2115) : Set (EuclideanSpace \u211d (Fin k))",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_22_rational_tuples",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanRationalTuples",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
+    },
+    {
+      "id": "P054L023.exercise_2_22_separable",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 54,
+        "printed_page": "45",
+        "line_start": 23,
+        "line_end": 25
+      },
+      "original_identifier": "Exercise 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Separable Means Countably Infinite Dense Subset. Reviewed formal statement: def exercise_2_22_separable (X : Type*) [MetricSpace X] : Prop",
+      "status": "verified",
+      "dependencies": [
+        "P034L031.definition_2_4_countable",
+        "P041L037.definition_2_18j"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_22_separable",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SeparableMeansCountablyInfiniteDenseSubset",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
     },
     {
       "id": "P054L027.exercise_2_23",
@@ -123865,12 +123916,64 @@
       "original_identifier": "Exercise 23",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Define a topological base by neighborhood refinement, equivalently unions of basic opens; prove a separable metric space has a countable base using rational-radius balls about a countable dense set.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Separable Metric Spaces Have Countable Bases. Reviewed formal statement: theorem exercise_2_23 {X : Type*} [MetricSpace X] (h : exercise_2_22_separable X) : \u2203 B : Set (Set X), definition_2_4_countable B \u2227 exercise_2_23_base B",
+      "status": "verified",
+      "dependencies": [
+        "P034L031.definition_2_4_countable",
+        "P054L023.exercise_2_22_separable",
+        "P054L027.exercise_2_23_base",
+        "support.ch02.helper_countable_iff",
+        "support.ch02.helper_base_iff",
+        "support.ch02.helper_source_separable",
+        "support.ch02.helper_finite_base_finite_space"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_23",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SeparableMetricSpacesHaveCountableBases",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
+    },
+    {
+      "id": "P054L027.exercise_2_23_base",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 54,
+        "printed_page": "45",
+        "line_start": 27,
+        "line_end": 34
+      },
+      "original_identifier": "Exercise 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Base Of Open Sets. Reviewed formal statement: def exercise_2_23_base {X : Type*} [MetricSpace X] (B : Set (Set X)) : Prop",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_23_base",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.BaseOfOpenSets",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
+    },
+    {
+      "id": "P054L027.exercise_2_23_union_characterization",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 54,
+        "printed_page": "45",
+        "line_start": 27,
+        "line_end": 34
+      },
+      "original_identifier": "Exercise 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Open Sets Are Unions Of Basic Open Sets. Reviewed formal statement: theorem exercise_2_23_union_characterization {X : Type*} [MetricSpace X] (B : Set (Set X)) (hB : exercise_2_23_base B) (G : Set X) : IsOpen G \u2194 \u2203 A \u2286 B, G = \u22c3\u2080 A",
+      "status": "verified",
+      "dependencies": [
+        "P054L027.exercise_2_23_base"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_23_union_characterization",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.OpenSetsAreUnionsOfBasicOpenSets",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
     },
     {
       "id": "P054L036.exercise_2_24",
@@ -123932,12 +124035,16 @@
       "original_identifier": "Exercise 26",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "If every infinite subset of a metric space has a limit point, prove compactness. The hint reduces to a countable open cover and a point selected outside each initial finite union.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Limit Point Compact Metric Spaces Are Compact. Reviewed formal statement: theorem exercise_2_26 {X : Type*} [MetricSpace X] (h : \u2200 E : Set X, E.Infinite \u2192 \u2203 p, definition_2_18b E p) : definition_2_32 (Set.univ : Set X)",
+      "status": "verified",
+      "dependencies": [
+        "P041L013.definition_2_18b",
+        "P045L030.definition_2_32",
+        "support.ch02.helper_compact_iff_limit_point_property"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_26",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.LimitPointCompactMetricSpacesAreCompact",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean"
     },
     {
       "id": "P054L054.exercise_2_27",
@@ -123953,12 +124060,42 @@
       "original_identifier": "Exercise 27",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Define condensation point by every neighborhood meeting E uncountably. For uncountable Euclidean E, condensation points form a perfect set and E outside it is at most countable. The hint expresses their complement as a union of countable-intersection basic opens.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Condensation Points Form Perfect Set With Countable Remainder. Reviewed formal statement: theorem exercise_2_27 {k : \u2115} (E : Set (EuclideanSpace \u211d (Fin k))) (hE : definition_2_4_uncountable E) : definition_2_18h {p | exercise_2_27_condensation E p} \u2227 definition_2_4_at_most_countable (E \\ {p | exercise_2_27_condensation E p} : Set _) \u2227 {p | exercise_2_27_condensation E p}.Nonempty",
+      "status": "verified",
+      "dependencies": [
+        "P034L033.definition_2_4_uncountable",
+        "P034L035.definition_2_4_at_most_countable",
+        "P041L029.definition_2_18h",
+        "P054L054.exercise_2_27_condensation",
+        "support.ch02.helper_at_most_countable_iff",
+        "support.ch02.helper_perfect_iff",
+        "support.ch02.helper_uncountable_iff",
+        "support.ch02.helper_condensation_kernel"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_27",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CondensationPointsFormPerfectSetWithCountableRemainder",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCondensation.lean"
+    },
+    {
+      "id": "P054L054.exercise_2_27_condensation",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 54,
+        "printed_page": "45",
+        "line_start": 54,
+        "line_end": 61
+      },
+      "original_identifier": "Exercise 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Condensation Point. Reviewed formal statement: def exercise_2_27_condensation {X : Type*} [MetricSpace X] (E : Set X) (p : X) : Prop",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_27_condensation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CondensationPoint",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCondensation.lean"
     },
     {
       "id": "P054L063.exercise_2_28",
@@ -123974,12 +124111,50 @@
       "original_identifier": "Exercise 28",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Every closed subset of a separable metric space is a union of a possibly empty perfect set and an at-most-countable set. Every countably infinite closed Euclidean set has isolated points.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Closed Separable Metric Sets Split Into Perfect And Countable Parts. Reviewed formal statement: theorem exercise_2_28 {X : Type*} [MetricSpace X] (hX : exercise_2_22_separable X) (E : Set X) (hE : definition_2_18d E) : \u2203 P C : Set X, definition_2_18h P \u2227 definition_2_4_at_most_countable C \u2227 E = P \u222a C",
+      "status": "verified",
+      "dependencies": [
+        "P034L035.definition_2_4_at_most_countable",
+        "P041L019.definition_2_18d",
+        "P041L029.definition_2_18h",
+        "P054L023.exercise_2_22_separable",
+        "support.ch02.helper_at_most_countable_iff",
+        "support.ch02.helper_closed_iff",
+        "support.ch02.helper_perfect_iff",
+        "support.ch02.helper_source_separable"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_28",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosedSeparableMetricSetsSplitIntoPerfectAndCountableParts",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCondensation.lean"
+    },
+    {
+      "id": "P054L063.exercise_2_28_isolated",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 54,
+        "printed_page": "45",
+        "line_start": 63,
+        "line_end": 65
+      },
+      "original_identifier": "Exercise 28",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Countably Infinite Closed Euclidean Set Has Isolated Point. Reviewed formal statement: theorem exercise_2_28_isolated {k : \u2115} (E : Set (EuclideanSpace \u211d (Fin k))) (hc : definition_2_4_countable E) (hE : definition_2_18d E) : \u2203 p \u2208 E, \u00ac definition_2_18b E p",
+      "status": "verified",
+      "dependencies": [
+        "P034L031.definition_2_4_countable",
+        "P041L013.definition_2_18b",
+        "P041L019.definition_2_18d",
+        "P041L029.definition_2_18h",
+        "P050L005.theorem_2_43",
+        "support.ch02.helper_countable_iff",
+        "support.ch02.helper_uncountable_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_28_isolated",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CountablyInfiniteClosedEuclideanSetHasIsolatedPoint",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCondensation.lean"
     },
     {
       "id": "P054L067.exercise_2_29",
@@ -124018,12 +124193,43 @@
       "original_identifier": "Exercise 30",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "For a sequence of closed sets covering Euclidean space, one has nonempty interior. Equivalently the intersection of a sequence of dense open sets is nonempty and dense.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Euclidean Baire Category Theorem. Reviewed formal statement: theorem exercise_2_30 {k : \u2115} (F : \u2115 \u2192 Set (EuclideanSpace \u211d (Fin k))) (hF : \u2200 n, definition_2_18d (F n)) (hcover : \u22c3 n, F n = Set.univ) : \u2203 n, (exercise_2_9_interior (F n)).Nonempty",
+      "status": "verified",
+      "dependencies": [
+        "P041L019.definition_2_18d",
+        "P052L048.exercise_2_9_interior",
+        "support.ch02.helper_closed_iff",
+        "support.ch02.helper_source_interior_eq"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_30",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EuclideanBaireCategoryTheorem",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesBaire.lean"
+    },
+    {
+      "id": "P055L003.exercise_2_30_dense_open",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 55,
+        "printed_page": "46",
+        "line_start": 3,
+        "line_end": 12
+      },
+      "original_identifier": "Exercise 30",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Countable Intersection Of Dense Open Euclidean Sets Is Dense And Nonempty. Reviewed formal statement: theorem exercise_2_30_dense_open {k : \u2115} (G : \u2115 \u2192 Set (EuclideanSpace \u211d (Fin k))) (ho : \u2200 n, definition_2_18f (G n)) (hd : \u2200 n, definition_2_18j (G n)) : definition_2_18j (\u22c2 n, G n) \u2227 (\u22c2 n, G n).Nonempty",
+      "status": "verified",
+      "dependencies": [
+        "P041L024.definition_2_18f",
+        "P041L037.definition_2_18j",
+        "support.ch02.helper_open_iff",
+        "support.ch02.helper_dense_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_30_dense_open",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CountableIntersectionOfDenseOpenEuclideanSetsIsDenseAndNonempty",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesBaire.lean"
     },
     {
       "id": "P056L001",
@@ -223994,7 +224200,13 @@
         "P053L076.exercise_2_21_path",
         "P053L076.exercise_2_21a",
         "P053L076.exercise_2_21b",
-        "P053L076.exercise_2_21c"
+        "P053L076.exercise_2_21c",
+        "P054L023.exercise_2_22_separable",
+        "P054L023.exercise_2_22_rational_tuples",
+        "P054L027.exercise_2_23_base",
+        "P054L027.exercise_2_23_union_characterization",
+        "P054L054.exercise_2_27_condensation",
+        "P054L063.exercise_2_28_isolated"
       ],
       "excluded_ids": [
         "P054L001",
@@ -224025,7 +224237,8 @@
       "source_text_sha256": "e200a0946255ba4c9dde2fbbe22a8a106eb5806b806d0fbd0855a615850310c9",
       "scope_note": "Source page visually reviewed; mathematical source claims and exercise subparts inventoried, with pending proofs and convention disputes explicit. Page-review completion is not proof completion.",
       "item_ids": [
-        "P055L003.exercise_2_30"
+        "P055L003.exercise_2_30",
+        "P055L003.exercise_2_30_dense_open"
       ],
       "excluded_ids": [
         "P055L001",
@@ -225372,6 +225585,178 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ConnectedSetCannotCrossSeparatedCover",
       "purpose": "Connected Set Cannot Cross Separated Cover. Reviewed formal statement: theorem helper_connected_crossing {X : Type*} [MetricSpace X] (K A B : Set X) (hK : IsPreconnected K) (hs : definition_2_45_separated A B) (hA : (K \u2229 A).Nonempty) (hB : (K \u2229 B).Nonempty) : \u00ac K \u2286 A \u222a B"
+    },
+    {
+      "id": "support.ch02.helper_base_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P054L027.exercise_2_23_base"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_base_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceBaseAgreesWithTopologicalBasis",
+      "purpose": "Source Base Agrees With Topological Basis. Reviewed formal statement: theorem helper_base_iff {X : Type*} [MetricSpace X] (B : Set (Set X)) : exercise_2_23_base B \u2194 TopologicalSpace.IsTopologicalBasis B"
+    },
+    {
+      "id": "support.ch02.helper_source_separable",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P054L023.exercise_2_22_separable",
+        "support.ch02.helper_countable_iff",
+        "support.ch02.helper_dense_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_source_separable",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceSeparabilityImpliesMathlibSeparability",
+      "purpose": "Source Separability Implies Mathlib Separability. Reviewed formal statement: theorem helper_source_separable {X : Type*} [MetricSpace X] (h : exercise_2_22_separable X) : TopologicalSpace.SeparableSpace X"
+    },
+    {
+      "id": "support.ch02.helper_finite_base_finite_space",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P054L027.exercise_2_23_base"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_finite_base_finite_space",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FiniteMetricBasisForcesFiniteSpace",
+      "purpose": "Finite Metric Basis Forces Finite Space. Reviewed formal statement: theorem helper_finite_base_finite_space {X : Type*} [MetricSpace X] (B : Set (Set X)) (hb : exercise_2_23_base B) (hf : B.Finite) : Finite X"
+    },
+    {
+      "id": "support.ch02.helper_compact_separable_corrected",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P034L035.definition_2_4_at_most_countable",
+        "P041L037.definition_2_18j",
+        "P045L030.definition_2_32",
+        "P054L027.exercise_2_23_base",
+        "support.ch02.helper_at_most_countable_iff",
+        "support.ch02.helper_dense_iff",
+        "support.ch02.helper_compact_iff",
+        "support.ch02.helper_base_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_compact_separable_corrected",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CompactMetricSpacesHaveAtMostCountableDenseSubsetsAndBases",
+      "purpose": "Compact Metric Spaces Have At Most Countable Dense Subsets And Bases. Reviewed formal statement: theorem helper_compact_separable_corrected {X : Type*} [MetricSpace X] (h : definition_2_32 (Set.univ : Set X)) : (\u2203 D : Set X, definition_2_4_at_most_countable D \u2227 definition_2_18j D) \u2227 \u2203 B : Set (Set X), B.Countable \u2227 exercise_2_23_base B"
+    },
+    {
+      "id": "support.ch02.helper_limit_point_separable_corrected",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P034L035.definition_2_4_at_most_countable",
+        "P041L013.definition_2_18b",
+        "P041L037.definition_2_18j",
+        "P054L047.exercise_2_26",
+        "support.ch02.helper_compact_separable_corrected"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_limit_point_separable_corrected",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.LimitPointCompactMetricSpacesHaveAtMostCountableDenseSubsets",
+      "purpose": "Limit Point Compact Metric Spaces Have At Most Countable Dense Subsets. Reviewed formal statement: theorem helper_limit_point_separable_corrected {X : Type*} [MetricSpace X] (h : \u2200 E : Set X, E.Infinite \u2192 \u2203 p, definition_2_18b E p) : \u2203 D : Set X, definition_2_4_at_most_countable D \u2227 definition_2_18j D"
+    },
+    {
+      "id": "support.ch02.helper_finite_not_source_separable",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P054L023.exercise_2_22_separable",
+        "support.ch02.helper_countable_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_finite_not_source_separable",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FiniteSpacesHaveNoCountablyInfiniteDenseSubset",
+      "purpose": "Finite Spaces Have No Countably Infinite Dense Subset. Reviewed formal statement: theorem helper_finite_not_source_separable (X : Type*) [MetricSpace X] [Finite X] : \u00ac exercise_2_22_separable X"
+    },
+    {
+      "id": "support.ch02.helper_finite_separability_counterexample",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P041L013.definition_2_18b",
+        "P045L030.definition_2_32",
+        "P054L023.exercise_2_22_separable",
+        "support.ch02.helper_compact_iff",
+        "support.ch02.helper_finite_not_source_separable"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_finite_separability_counterexample",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesSeparability.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FiniteMetricSpaceRefutesStrictSeparabilityConclusions",
+      "purpose": "Finite Metric Space Refutes Strict Separability Conclusions. Reviewed formal statement: theorem helper_finite_separability_counterexample : definition_2_32 (Set.univ : Set Unit) \u2227 (\u2200 E : Set Unit, E.Infinite \u2192 \u2203 p, definition_2_18b E p) \u2227 \u00ac exercise_2_22_separable Unit"
+    },
+    {
+      "id": "support.ch02.helper_condensation_nhds",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P054L054.exercise_2_27_condensation"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_condensation_nhds",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCondensation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CondensationViaAllNeighborhoods",
+      "purpose": "Condensation Via All Neighborhoods. Reviewed formal statement: theorem helper_condensation_nhds {X : Type*} [MetricSpace X] (E : Set X) (p : X) : exercise_2_27_condensation E p \u2194 \u2200 U \u2208 \ud835\udcdd p, \u00ac (U \u2229 E).Countable"
+    },
+    {
+      "id": "support.ch02.helper_condensation_kernel",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P054L054.exercise_2_27_condensation",
+        "support.ch02.helper_condensation_nhds"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_condensation_kernel",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCondensation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CondensationKernelIsPerfectWithCountableRemainder",
+      "purpose": "Condensation Kernel Is Perfect With Countable Remainder. Reviewed formal statement: theorem helper_condensation_kernel {X : Type*} [MetricSpace X] [SecondCountableTopology X] (E : Set X) : Perfect {p | exercise_2_27_condensation E p} \u2227 (E \\ {p | exercise_2_27_condensation E p}).Countable"
+    },
+    {
+      "id": "support.ch02.helper_open_real_components",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_open_real_components",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesBaire.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.OpenRealComponents",
+      "purpose": "Open Real Components. Reviewed formal statement: def helper_open_real_components (G : Set \u211d) : Set (Set \u211d)"
+    },
+    {
+      "id": "support.ch02.helper_open_real_components_disjoint",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch02.helper_open_real_components"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_open_real_components_disjoint",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesBaire.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DistinctRealComponentsAreDisjoint",
+      "purpose": "Distinct Real Components Are Disjoint. Reviewed formal statement: theorem helper_open_real_components_disjoint (G : Set \u211d) : (helper_open_real_components G).PairwiseDisjoint id"
+    },
+    {
+      "id": "support.ch02.helper_open_real_decomposition_corrected",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch02.helper_open_real_components",
+        "support.ch02.helper_open_real_components_disjoint"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_open_real_decomposition_corrected",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesBaire.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.OpenRealSetsDecomposeIntoCountablyManyDisjointOpenIntervals",
+      "purpose": "Open Real Sets Decompose Into Countably Many Disjoint Open Intervals. Reviewed formal statement: theorem helper_open_real_decomposition_corrected (G : Set \u211d) (hG : IsOpen G) : \u2203 B : Set (Set \u211d), B.Countable \u2227 B.PairwiseDisjoint id \u2227 (\u2200 I \u2208 B, I.Nonempty \u2227 IsOpen I \u2227 I.OrdConnected) \u2227 G = \u22c3\u2080 B"
+    },
+    {
+      "id": "support.ch02.helper_bounded_segments_counterexample",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_bounded_segments_counterexample",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesBaire.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.WholeRealLineCannotBeDisjointUnionOfBoundedOpenSegments",
+      "purpose": "Whole Real Line Cannot Be Disjoint Union Of Bounded Open Segments. Reviewed formal statement: theorem helper_bounded_segments_counterexample : \u00ac \u2203 B : Set (Set \u211d), B.PairwiseDisjoint id \u2227 (\u2200 I \u2208 B, \u2203 a b : \u211d, I = Ioo a b) \u2227 (Set.univ : Set \u211d) = \u22c3\u2080 B"
     }
   ],
   "source_issues": [
@@ -225420,13 +225805,15 @@
       "id": "SEPARABLE-COUNTABLE-CONVENTION",
       "status": "open",
       "reason": "Definition in Exercise22 says countable dense subset; Definition2.4 reserves countable for countably infinite. Finite metric spaces satisfy the hypotheses of Exercises24/25 but have no countably infinite subset. Standard at-most-countable separability resolves this, but must be explicit.",
-      "resolution_required": "Preserve the literal original as inventoried; prove explicitly stated corrected conventions and counterexamples separately."
+      "resolution_required": "Keep the literal originals inventoried. Separate supporting declarations prove at-most-countable dense subsets and bases for compact metric spaces and limit-point-compact metric spaces, and the finite Unit counterexample to strictly countably infinite separability.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_finite_separability_counterexample"
     },
     {
       "id": "OPEN-SEGMENT-UNBOUNDED-COMPONENTS",
       "status": "open",
       "reason": "Exercise29 uses segments, defined in2.17 with real endpoints. An unbounded open connected set cannot be a disjoint union of bounded open segments. The usual theorem allows unbounded open intervals.",
-      "resolution_required": "Preserve the literal original as inventoried; prove explicitly stated corrected conventions and counterexamples separately."
+      "resolution_required": "Keep the literal original inventoried. Separate supporting declarations prove decomposition into an at-most-countable pairwise-disjoint family of nonempty open order-connected sets (allowing unbounded intervals), and prove that the real line cannot be a disjoint union of bounded open segments.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_bounded_segments_counterexample"
     }
   ]
 }

@@ -1893,7 +1893,13 @@
       "P053L076.exercise_2_21_path",
       "P053L076.exercise_2_21a",
       "P053L076.exercise_2_21b",
-      "P053L076.exercise_2_21c"
+      "P053L076.exercise_2_21c",
+      "P054L023.exercise_2_22_separable",
+      "P054L023.exercise_2_22_rational_tuples",
+      "P054L027.exercise_2_23_base",
+      "P054L027.exercise_2_23_union_characterization",
+      "P054L054.exercise_2_27_condensation",
+      "P054L063.exercise_2_28_isolated"
     ],
     "excluded_ids": [
       "P054L001",
@@ -1924,7 +1930,8 @@
     "source_text_sha256": "e200a0946255ba4c9dde2fbbe22a8a106eb5806b806d0fbd0855a615850310c9",
     "scope_note": "Source page visually reviewed; mathematical source claims and exercise subparts inventoried, with pending proofs and convention disputes explicit. Page-review completion is not proof completion.",
     "item_ids": [
-      "P055L003.exercise_2_30"
+      "P055L003.exercise_2_30",
+      "P055L003.exercise_2_30_dense_open"
     ],
     "excluded_ids": [
       "P055L001",
