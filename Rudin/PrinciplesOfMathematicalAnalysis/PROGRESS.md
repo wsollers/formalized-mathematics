@@ -1,12 +1,13 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Source-ordered verified work reaches **Theorem 3.34**.
-There are **720 verified source declarations**, **160 verified supporting
-declarations**, and **880 verified direct aliases**. Chapter 3 contributes
-121 source and 41 supporting declarations so far. All Chapter 3 pages have been
+Updated 2026-12-12. Verified source work includes **Theorem 3.51**; Remark 3.46 remains
+open for its forward references to rearrangement theorems.
+There are **782 verified source declarations**, **186 verified supporting
+declarations**, and **968 verified direct aliases**. Chapter 3 contributes
+183 source and 67 supporting declarations so far. All Chapter 3 pages have been
 image reviewed and its numbered items, exercise subparts and substantive claims
 inventoried at parent/claim level; finer formal splits retain those source IDs.
-The request through Chapter 3's end is still in progress. Ten printed originals
+The request through Chapter 3's end is still in progress. Eleven printed originals
 across Chapters 1-3 remain disputed. No full-book completion claim is made.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -22,11 +23,11 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 91 (PDF 1–91) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 720 |
-| Inventoried disputed source statements | 10 |
-| Total inventoried unverified source entries | 57 |
-| Direct aliases checked | 880 |
-| Verified supporting declarations counted separately | 160 |
+| Verified source declarations | 782 |
+| Inventoried disputed source statements | 11 |
+| Total inventoried unverified source entries | 41 |
+| Direct aliases checked | 968 |
+| Verified supporting declarations counted separately | 186 |
 | Remaining unreviewed OCR paragraph candidates | 4,214 |
 | Reviewed candidate dispositions | 1,438 |
 | Full source inventory complete | No |
@@ -34,7 +35,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-720 verified entries include definitions, examples, identities, claims,
+782 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -175,7 +176,7 @@ Chapter 2, through Exercise 30:
   compactness, condensation kernels, perfect/countable decompositions, corrected
   real open-component decomposition, and both forms of Baire's theorem.
 
-Chapter 3, through Theorem 3.34:
+Chapter 3, including Theorem 3.51:
 
 - Metric convergence and divergence, boundedness, all five source examples,
   neighborhood criteria, uniqueness, limit-point approximation, complex limit
@@ -231,6 +232,11 @@ Chapter 3, through Theorem 3.34:
   bound for n>=N becomes equality at n=N. Equality at the initial index and
   corrected non-strict/strict bounds are verified; the original remains inventoried.
 
+- **Root-test inconclusiveness**, Remark 3.36, PDF 77 / printed 68:
+  the constant-one series has root limit one while the ratio divergence clause
+  applies. The valid convergence-test dominance and a counterexample are verified;
+  the stronger printed inconclusiveness assertion remains inventoried.
+
 See `coverage/issues.json` and `REPRESENTATION.md` for exact scope and the
 separation between original statements, corrected helpers, and counterexamples.
 The checker now rejects promotion of these disputed entries to verified status.
@@ -245,11 +251,19 @@ including absolute convergence and explicit inconclusive boundary examples.
 The transcendence proof uses Mathlib's analytic approximation theorem plus a
 new integer-polynomial/prime-divisibility argument, fully compiler checked.
 
+Verified work also includes both interleaved root/ratio examples, all inequalities
+in 3.37, the extended-real radius and its endpoint conventions, all five power
+series examples with boundary behavior, summation by parts, Dirichlet and
+alternating tests, absolute convergence, series algebra, the divergent conditional
+Cauchy square, Mertens with one absolute factor, and Abel for convergent products.
+Remark 3.46 has verified definition/example splits but its parent remains pending
+until its forward rearrangement assertions are accounted for.
+
 ## Validation
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-880 declarations, 1,760 constants including aliases. All 17 acceptance regression
+968 declarations, 1,936 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -261,7 +275,7 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Examples 3.35**, printed page 67 / PDF 76, then the remaining
+Continue at **Definition 3.52**, printed page 75 / PDF 84, then the remaining
 series sections and all 25 Chapter 3 exercises. The later entries retain image-reviewed source
 locators and explicit pending statuses. They are not verified by inventory alone.
 The user request through the chapter's end is not yet complete.

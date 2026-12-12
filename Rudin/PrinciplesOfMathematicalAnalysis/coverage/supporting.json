@@ -1990,5 +1990,352 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioGeometricMajorantIsEqualityAtInitialIndex",
     "purpose": "Ratio Geometric Majorant Is Equality At Initial Index. Formal statement: theorem helper_ratio_majorant_initial_equality (a : ℕ → E) (β : ℝ) (hβ : 0 < β) (N : ℕ) : ‖a N‖/β^N*β^N = ‖a N‖ ∧ ¬ ‖a N‖ < ‖a N‖/β^N*β^N"
+  },
+  {
+    "id": "support.ch03.helper_eventually_even_odd",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_eventually_even_odd",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventualBoundsMergeAcrossParity",
+    "purpose": "Eventual Bounds Merge Across Parity. Formal statement: theorem helper_eventually_even_odd (P : ℕ → Prop) (he : ∀ᶠ n in atTop, P (2*n)) (ho : ∀ᶠ n in atTop, P (2*n+1)) : ∀ᶠ n in atTop, P n"
+  },
+  {
+    "id": "support.ch03.helper_tendsto_even_odd",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_eventually_even_odd"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_tendsto_even_odd",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MatchingParityLimitsGiveSequenceLimit",
+    "purpose": "Matching Parity Limits Give Sequence Limit. Formal statement: theorem helper_tendsto_even_odd {X : Type*} [TopologicalSpace X] (u : ℕ → X) (x : X) (he : Tendsto (fun n => u (2*n)) atTop (𝓝 x)) (ho : Tendsto (fun n => u (2*n+1)) atTop (𝓝 x)) : Tendsto u atTop (𝓝 x)"
+  },
+  {
+    "id": "support.ch03.helper_parity_upper_lower",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P065L008.definition_3_16",
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower",
+      "P065L023.theorem_3_17_upper_unique",
+      "P065L023.theorem_3_17_lower_unique",
+      "support.ch03.helper_eventually_even_odd"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_parity_upper_lower",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ParityLimitsDetermineUpperAndLowerLimits",
+    "purpose": "Parity Limits Determine Upper And Lower Limits. Formal statement: theorem helper_parity_upper_lower (u : ℕ → ℝ) (a b : EReal) (he : Tendsto (fun n => (u (2*n):EReal)) atTop (𝓝 a)) (ho : Tendsto (fun n => (u (2*n+1):EReal)) atTop (𝓝 b)) : definition_3_16_lower u = min a b ∧ definition_3_16_upper u = max a b"
+  },
+  {
+    "id": "support.ch03.helper_geometric_interleave",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedWeightedGeometricTerms",
+    "purpose": "Interleaved Weighted Geometric Terms. Formal statement: def helper_geometric_interleave (A B r s : ℝ) (n : ℕ) : ℝ"
+  },
+  {
+    "id": "support.ch03.helper_geometric_interleave_even",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_geometric_interleave"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_even",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedGeometricEvenTerms",
+    "purpose": "Interleaved Geometric Even Terms. Formal statement: theorem helper_geometric_interleave_even (A B r s : ℝ) (n : ℕ) : helper_geometric_interleave A B r s (2*n) = A*r^n"
+  },
+  {
+    "id": "support.ch03.helper_geometric_interleave_odd",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_geometric_interleave"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_odd",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedGeometricOddTerms",
+    "purpose": "Interleaved Geometric Odd Terms. Formal statement: theorem helper_geometric_interleave_odd (A B r s : ℝ) (n : ℕ) : helper_geometric_interleave A B r s (2*n+1) = B*s^n"
+  },
+  {
+    "id": "support.ch03.helper_geometric_root_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_root_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootsOfWeightedGeometricParityTerms",
+    "purpose": "Roots Of Weighted Geometric Parity Terms. Formal statement: theorem helper_geometric_root_limit (A r : ℝ) (hA : 0<A) (hr : 0<r) (j : ℕ) : Tendsto (fun n : ℕ => (A*r^n)^(1/(((2*n+j:ℕ):ℝ)+1))) atTop (𝓝 (r^(1/(2:ℝ))))"
+  },
+  {
+    "id": "support.ch03.helper_geometric_interleave_positive",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_geometric_interleave"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_positive",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedGeometricTermsArePositive",
+    "purpose": "Interleaved Geometric Terms Are Positive. Formal statement: theorem helper_geometric_interleave_positive (A B r s : ℝ) (hA : 0<A) (hB : 0<B) (hr : 0<r) (hs : 0<s) (n : ℕ) : 0 < helper_geometric_interleave A B r s n"
+  },
+  {
+    "id": "support.ch03.helper_geometric_interleave_roots",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower",
+      "P074L045.theorem_3_33_roots",
+      "support.ch03.helper_parity_upper_lower",
+      "support.ch03.helper_geometric_interleave",
+      "support.ch03.helper_geometric_interleave_even",
+      "support.ch03.helper_geometric_interleave_odd",
+      "support.ch03.helper_geometric_root_limit"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_roots",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UpperLowerRootLimitsOfInterleavedGeometricTerms",
+    "purpose": "Upper Lower Root Limits Of Interleaved Geometric Terms. Formal statement: theorem helper_geometric_interleave_roots (A B r s : ℝ) (hA : 0<A) (hB : 0<B) (hr : 0<r) (hs : 0<s) : definition_3_16_lower (theorem_3_33_roots (helper_geometric_interleave A B r s)) = min ((r^(1/(2:ℝ)):ℝ):EReal) ((s^(1/(2:ℝ)):ℝ):EReal) ∧ definition_3_16_upper (theorem_3_33_roots (helper_geometric_interleave A B r s)) = max ((r^(1/(2:ℝ)):ℝ):EReal) ((s^(1/(2:ℝ)):ℝ):EReal)"
+  },
+  {
+    "id": "support.ch03.helper_geometric_interleave_ratios",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_geometric_interleave",
+      "support.ch03.helper_geometric_interleave_even",
+      "support.ch03.helper_geometric_interleave_odd"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_ratios",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatiosOfInterleavedGeometricTerms",
+    "purpose": "Ratios Of Interleaved Geometric Terms. Formal statement: theorem helper_geometric_interleave_ratios (A B r s : ℝ) (hA : 0<A) (hB : 0<B) (hr : 0<r) (hs : 0<s) (n : ℕ) : (helper_geometric_interleave A B r s (2*n+1)/helper_geometric_interleave A B r s (2*n)) = (B/A)*(s/r)^n ∧ (helper_geometric_interleave A B r s (2*n+1+1)/helper_geometric_interleave A B r s (2*n+1)) = (A*r/B)*(r/s)^n"
+  },
+  {
+    "id": "support.ch03.helper_geometric_interleave_norm_ratio",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_geometric_interleave",
+      "support.ch03.helper_geometric_interleave_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_norm_ratio",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveInterleavedSeriesNormRatios",
+    "purpose": "Positive Interleaved Series Norm Ratios. Formal statement: theorem helper_geometric_interleave_norm_ratio (A B r s : ℝ) (hA : 0<A) (hB : 0<B) (hr : 0<r) (hs : 0<s) (n : ℕ) : ‖helper_geometric_interleave A B r s (n+1)‖/‖helper_geometric_interleave A B r s n‖ = helper_geometric_interleave A B r s (n+1)/helper_geometric_interleave A B r s n"
+  },
+  {
+    "id": "support.ch03.helper_weighted_geometric_root_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_weighted_geometric_root_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NthRootsOfWeightedGeometricSequences",
+    "purpose": "Nth Roots Of Weighted Geometric Sequences. Formal statement: theorem helper_weighted_geometric_root_limit (C β : ℝ) (hC : 0<C) (hβ : 0<β) : definition_3_1 (fun n : ℕ => (C*β^n)^(1/((n:ℝ)+1))) β"
+  },
+  {
+    "id": "support.ch03.helper_nonnegative_upper_lower_limits",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P066L025.theorem_3_19",
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower",
+      "P066L003.examples_3_18c",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_nonnegative_upper_lower_limits",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeSequencesHaveNonnegativeExtendedLimits",
+    "purpose": "Nonnegative Sequences Have Nonnegative Extended Limits. Formal statement: theorem helper_nonnegative_upper_lower_limits (u : ℕ → ℝ) (hu : ∀ n, 0 ≤ u n) : (0:EReal) ≤ definition_3_16_lower u ∧ (0:EReal) ≤ definition_3_16_upper u"
+  },
+  {
+    "id": "support.ch03.helper_eventual_nonzero_root_ratio",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P065L008.definition_3_16_upper",
+      "P074L045.theorem_3_33_roots",
+      "P077L013.theorem_3_37_upper",
+      "support.ch03.helper_upper_eq_limsup"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_eventual_nonzero_root_ratio",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventualNonzeroComplexRatioRootComparison",
+    "purpose": "Eventual Nonzero Complex Ratio Root Comparison. Formal statement: theorem helper_eventual_nonzero_root_ratio (a : ℕ → ℂ) (ha : ∀ᶠ n in atTop, a n ≠ 0) : definition_3_16_upper (theorem_3_33_roots a) ≤ definition_3_16_upper (fun n => ‖a (n+1)‖/‖a n‖)"
+  },
+  {
+    "id": "support.ch03.helper_root_inconclusive_ratio_diverges",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P065L008.definition_3_16_upper",
+      "P066L003.examples_3_18c",
+      "P068L003.definition_3_21_diverges",
+      "P074L045.theorem_3_33_roots",
+      "P075L030.theorem_3_34_diverges",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_root_inconclusive_ratio_diverges",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootInconclusiveButRatioDivergentCounterexample",
+    "purpose": "Root Inconclusive But Ratio Divergent Counterexample. Formal statement: theorem helper_root_inconclusive_ratio_diverges : definition_3_16_upper (theorem_3_33_roots (fun _ : ℕ => (1:ℂ))) = 1 ∧ (∀ _n : ℕ, 1 ≤ ‖(1:ℂ)‖/‖(1:ℂ)‖) ∧ definition_3_21_diverges (fun _ : ℕ => (1:ℂ))"
+  },
+  {
+    "id": "support.ch03.helper_source_reciprocal",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_source_reciprocal",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeExtendedReciprocalWithInfiniteZeroInverse",
+    "purpose": "Nonnegative Extended Reciprocal With Infinite Zero Inverse. Formal statement: def helper_source_reciprocal (α : EReal) : EReal := if α=0 then ⊤ else α⁻¹"
+  },
+  {
+    "id": "support.ch03.helper_radius_product_criterion",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_source_reciprocal"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_radius_product_criterion",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RadiusInequalitiesImplyRootProductTests",
+    "purpose": "Radius Inequalities Imply Root Product Tests. Formal statement: theorem helper_radius_product_criterion (α : EReal) (hα : 0 ≤ α) (r : ℝ) (hr : 0 ≤ r) : ((r:EReal) < helper_source_reciprocal α → (r:EReal)*α < 1) ∧ (helper_source_reciprocal α < (r:EReal) → 1 < (r:EReal)*α)"
+  },
+  {
+    "id": "support.ch03.helper_power_series_root_identity",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P078L011.definition_3_38",
+      "P074L045.theorem_3_33_roots"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_power_series_root_identity",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesTermRootFactorization",
+    "purpose": "Power Series Term Root Factorization. Formal statement: theorem helper_power_series_root_identity (c : ℕ → ℂ) (z : ℂ) (n : ℕ) : theorem_3_33_roots (fun n => definition_3_38 c z (n+1)) n = ‖z‖*theorem_3_33_roots (fun n => c (n+1)) n"
+  },
+  {
+    "id": "support.ch03.helper_power_series_upper_root",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P078L011.definition_3_38",
+      "P065L008.definition_3_16_upper",
+      "P074L045.theorem_3_33_roots",
+      "P078L028.theorem_3_39_alpha",
+      "support.ch03.helper_upper_eq_limsup",
+      "support.ch03.helper_power_series_root_identity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_power_series_upper_root",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UpperRootLimitOfPowerSeriesTerms",
+    "purpose": "Upper Root Limit Of Power Series Terms. Formal statement: theorem helper_power_series_upper_root (c : ℕ → ℂ) (z : ℂ) : definition_3_16_upper (theorem_3_33_roots (fun n => definition_3_38 c z (n+1))) = (‖z‖:EReal)*theorem_3_39_alpha c"
+  },
+  {
+    "id": "support.ch03.helper_ordered_series_shift_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P068L003.definition_3_21_converges",
+      "support.ch03.helper_series_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ordered_series_shift_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSeriesConvergenceIgnoresFinitePrefixes",
+    "purpose": "Ordered Series Convergence Ignores Finite Prefixes. Formal statement: theorem helper_ordered_series_shift_iff {E : Type*} [NormedAddCommGroup E] (a : ℕ → E) (k : ℕ) : definition_3_21_converges (fun n => a (n+k)) ↔ definition_3_21_converges a"
+  },
+  {
+    "id": "support.ch03.helper_complex_real_series_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P068L003.definition_3_21_converges",
+      "support.ch03.helper_series_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_complex_real_series_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RealSeriesConvergenceAgreesWithComplexEmbedding",
+    "purpose": "Real Series Convergence Agrees With Complex Embedding. Formal statement: theorem helper_complex_real_series_iff (a : ℕ → ℝ) : definition_3_21_converges (fun n => (a n:ℂ)) ↔ definition_3_21_converges a"
+  },
+  {
+    "id": "support.ch03.helper_power_series_at_zero",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P078L011.definition_3_38",
+      "P068L003.definition_3_21_converges",
+      "support.ch03.helper_series_limit_iff",
+      "support.ch03.helper_ordered_series_shift_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_power_series_at_zero",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryPowerSeriesConvergesAtZero",
+    "purpose": "Every Power Series Converges At Zero. Formal statement: theorem helper_power_series_at_zero (c : ℕ → ℂ) : definition_3_21_converges (definition_3_38 c 0)"
+  },
+  {
+    "id": "support.ch03.helper_reciprocal_power_coefficient_radius",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P066L003.examples_3_18c",
+      "P074L045.theorem_3_33_roots",
+      "P078L028.theorem_3_39_alpha",
+      "P078L028.theorem_3_39_radius",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_p_series_roots",
+      "support.ch03.helper_source_reciprocal"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_reciprocal_power_coefficient_radius",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalPowerCoefficientSeriesHaveUnitRadius",
+    "purpose": "Reciprocal Power Coefficient Series Have Unit Radius. Formal statement: theorem helper_reciprocal_power_coefficient_radius (k : ℕ) : theorem_3_39_radius (fun n : ℕ => 1/(n:ℂ)^k) = 1"
+  },
+  {
+    "id": "support.ch03.helper_unit_circle_geometric_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_unit_circle_geometric_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UnitCircleGeometricPartialSumsBounded",
+    "purpose": "Unit Circle Geometric Partial Sums Bounded. Formal statement: theorem helper_unit_circle_geometric_bound (z : ℂ) (hz : ‖z‖=1) (hz1 : z ≠ 1) (n : ℕ) : ‖∑ i ∈ Finset.range n, z^i‖ ≤ 2/‖z-1‖"
+  },
+  {
+    "id": "support.ch03.helper_cauchy_sqrt_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_cauchy_sqrt_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesOperations.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalSquareRootProductLowerBound",
+    "purpose": "Reciprocal Square Root Product Lower Bound. Formal statement: theorem helper_cauchy_sqrt_bound (n k : ℕ) (hk : k ≤ n) : (2:ℝ)/(n+2) ≤ 1/Real.sqrt (((n-k:ℕ):ℝ)+1) / Real.sqrt ((k:ℝ)+1)"
+  },
+  {
+    "id": "support.ch03.helper_power_cauchy_identity",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P082L009.definition_3_48"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_power_cauchy_identity",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbelProduct.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerWeightedCauchyProductIdentity",
+    "purpose": "Power Weighted Cauchy Product Identity. Formal statement: theorem helper_power_cauchy_identity (a b : ℕ → ℂ) (z : ℂ) (n : ℕ) : definition_3_48 (fun k => a k*z^k) (fun k => b k*z^k) n = definition_3_48 a b n*z^n"
   }
 ]

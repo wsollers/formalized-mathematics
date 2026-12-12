@@ -74,5 +74,12 @@
     "reason": "The proof asserts norm(an)<norm(aN)*beta^(-N)*beta^n for n>=N. At n=N and positive beta it is equality, not strict inequality. A non-strict version or n>N restriction preserves the proof.",
     "resolution_required": "Keep the printed original unverified. Separate declarations establish equality at the initial index, the non-strict bound for n>=N, and the strict bound for n>N.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ratio_majorant_initial_equality"
+  },
+  {
+    "id": "ROOT-RATIO-INCONCLUSIVENESS",
+    "status": "open",
+    "reason": "PDF77 printed68 lines6-8 assert that an inconclusive root test implies an inconclusive ratio test. The constant sequence a_n=1 has root limit one, but satisfies the divergence clause of Theorem3.34 with every ratio equal to one.",
+    "resolution_required": "Preserve the unqualified original as disputed. Prove convergence dominance, the corrected exclusion of ratio-test convergence when the root upper limit is one, and an explicit constant-sequence counterexample separately.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_root_inconclusive_ratio_diverges"
   }
 ]

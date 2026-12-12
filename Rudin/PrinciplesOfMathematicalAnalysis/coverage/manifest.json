@@ -127431,11 +127431,242 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "First interleaved geometric series has ratio lower/upper limits 0/infinity and root lower/upper limits 1/sqrt(3),1/sqrt(2). Second displayed series has ratio lower/upper limits 1/8 and 2 and root limit 1/2; both converge.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P068L003.definition_3_21_converges",
+        "P074L045.theorem_3_33_roots",
+        "P076L014.examples_3_35a_sequence",
+        "P076L014.examples_3_35b_sequence",
+        "P076L014.examples_3_35a_roots",
+        "P076L014.examples_3_35b_roots",
+        "P076L014.examples_3_35a_ratios",
+        "P076L014.examples_3_35b_ratios",
+        "P076L014.examples_3_35_converge"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_35",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootTestSucceedsWhereRatioTestDoesNot",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "formal_statement": "theorem examples_3_35 : (definition_3_21_converges examples_3_35a_sequence \u2227 definition_3_21_converges examples_3_35b_sequence) \u2227 (definition_3_16_lower (theorem_3_33_roots examples_3_35a_sequence) = ((1/Real.sqrt 3:\u211d):EReal) \u2227 definition_3_16_upper (theorem_3_33_roots examples_3_35a_sequence) = ((1/Real.sqrt 2:\u211d):EReal)) \u2227 (definition_3_16_lower (fun n => \u2016examples_3_35a_sequence (n+1)\u2016/\u2016examples_3_35a_sequence n\u2016) = 0 \u2227 definition_3_16_upper (fun n => \u2016examples_3_35a_sequence (n+1)\u2016/\u2016examples_3_35a_sequence n\u2016) = \u22a4) \u2227 definition_3_1 (theorem_3_33_roots examples_3_35b_sequence) (1/2) \u2227 (definition_3_16_lower (fun n => \u2016examples_3_35b_sequence (n+1)\u2016/\u2016examples_3_35b_sequence n\u2016) = ((1/8:\u211d):EReal) \u2227 definition_3_16_upper (fun n => \u2016examples_3_35b_sequence (n+1)\u2016/\u2016examples_3_35b_sequence n\u2016) = 2)"
+    },
+    {
+      "id": "P076L014.examples_3_35_converge",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 76,
+        "printed_page": "67",
+        "line_start": 14,
+        "line_end": 49
+      },
+      "original_identifier": "examples 3 35",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "First interleaved geometric series has ratio lower/upper limits 0/infinity and root lower/upper limits 1/sqrt(3),1/sqrt(2). Second displayed series has ratio lower/upper limits 1/8 and 2 and root limit 1/2; both converge.",
+      "status": "verified",
+      "dependencies": [
+        "P066L003.examples_3_18c",
+        "P068L003.definition_3_21_converges",
+        "P074L045.theorem_3_33_converges",
+        "P076L014.examples_3_35a_sequence",
+        "P076L014.examples_3_35b_sequence",
+        "P076L014.examples_3_35a_roots",
+        "P076L014.examples_3_35b_roots"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_35_converge",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BothInterleavedSeriesConvergeByRootTest",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "formal_statement": "theorem examples_3_35_converge : definition_3_21_converges examples_3_35a_sequence \u2227 definition_3_21_converges examples_3_35b_sequence"
+    },
+    {
+      "id": "P076L014.examples_3_35a_ratios",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 76,
+        "printed_page": "67",
+        "line_start": 14,
+        "line_end": 49
+      },
+      "original_identifier": "examples 3 35",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "First interleaved geometric series has ratio lower/upper limits 0/infinity and root lower/upper limits 1/sqrt(3),1/sqrt(2). Second displayed series has ratio lower/upper limits 1/8 and 2 and root limit 1/2; both converge.",
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P076L014.examples_3_35a_sequence",
+        "support.ch03.helper_parity_upper_lower",
+        "support.ch03.helper_geometric_interleave_ratios",
+        "support.ch03.helper_geometric_interleave_norm_ratio"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_35a_ratios",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FirstInterleavedSeriesRatioLimits",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "formal_statement": "theorem examples_3_35a_ratios : definition_3_16_lower (fun n => \u2016examples_3_35a_sequence (n+1)\u2016/\u2016examples_3_35a_sequence n\u2016) = 0 \u2227 definition_3_16_upper (fun n => \u2016examples_3_35a_sequence (n+1)\u2016/\u2016examples_3_35a_sequence n\u2016) = \u22a4"
+    },
+    {
+      "id": "P076L014.examples_3_35a_roots",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 76,
+        "printed_page": "67",
+        "line_start": 14,
+        "line_end": 49
+      },
+      "original_identifier": "examples 3 35",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "First interleaved geometric series has ratio lower/upper limits 0/infinity and root lower/upper limits 1/sqrt(3),1/sqrt(2). Second displayed series has ratio lower/upper limits 1/8 and 2 and root limit 1/2; both converge.",
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P074L045.theorem_3_33_roots",
+        "P076L014.examples_3_35a_sequence",
+        "support.ch03.helper_geometric_interleave_roots"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_35a_roots",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FirstInterleavedSeriesRootLimits",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "formal_statement": "theorem examples_3_35a_roots : definition_3_16_lower (theorem_3_33_roots examples_3_35a_sequence) = ((1/Real.sqrt 3:\u211d):EReal) \u2227 definition_3_16_upper (theorem_3_33_roots examples_3_35a_sequence) = ((1/Real.sqrt 2:\u211d):EReal)"
+    },
+    {
+      "id": "P076L014.examples_3_35a_sequence",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 76,
+        "printed_page": "67",
+        "line_start": 14,
+        "line_end": 49
+      },
+      "original_identifier": "examples 3 35",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "First interleaved geometric series has ratio lower/upper limits 0/infinity and root lower/upper limits 1/sqrt(3),1/sqrt(2). Second displayed series has ratio lower/upper limits 1/8 and 2 and root limit 1/2; both converge.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch03.helper_geometric_interleave"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_35a_sequence",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FirstInterleavedGeometricSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "formal_statement": "def examples_3_35a_sequence : \u2115 \u2192 \u211d := helper_geometric_interleave (1/2) (1/3) (1/2) (1/3)"
+    },
+    {
+      "id": "P076L014.examples_3_35b_initial_terms",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 76,
+        "printed_page": "67",
+        "line_start": 14,
+        "line_end": 49
+      },
+      "original_identifier": "examples 3 35",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "First interleaved geometric series has ratio lower/upper limits 0/infinity and root lower/upper limits 1/sqrt(3),1/sqrt(2). Second displayed series has ratio lower/upper limits 1/8 and 2 and root limit 1/2; both converge.",
+      "status": "verified",
+      "dependencies": [
+        "P076L014.examples_3_35b_sequence",
+        "support.ch03.helper_geometric_interleave"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_35b_initial_terms",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SecondDisplayedSeriesInitialTerms",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "formal_statement": "theorem examples_3_35b_initial_terms : (List.range 8).map examples_3_35b_sequence = [(1/2:\u211d),1,1/8,1/4,1/32,1/16,1/128,1/64]"
+    },
+    {
+      "id": "P076L014.examples_3_35b_ratios",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 76,
+        "printed_page": "67",
+        "line_start": 14,
+        "line_end": 49
+      },
+      "original_identifier": "examples 3 35",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "First interleaved geometric series has ratio lower/upper limits 0/infinity and root lower/upper limits 1/sqrt(3),1/sqrt(2). Second displayed series has ratio lower/upper limits 1/8 and 2 and root limit 1/2; both converge.",
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P076L014.examples_3_35b_sequence",
+        "support.ch03.helper_parity_upper_lower",
+        "support.ch03.helper_geometric_interleave_ratios",
+        "support.ch03.helper_geometric_interleave_norm_ratio"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_35b_ratios",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SecondInterleavedSeriesRatioLimits",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "formal_statement": "theorem examples_3_35b_ratios : definition_3_16_lower (fun n => \u2016examples_3_35b_sequence (n+1)\u2016/\u2016examples_3_35b_sequence n\u2016) = ((1/8:\u211d):EReal) \u2227 definition_3_16_upper (fun n => \u2016examples_3_35b_sequence (n+1)\u2016/\u2016examples_3_35b_sequence n\u2016) = 2"
+    },
+    {
+      "id": "P076L014.examples_3_35b_roots",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 76,
+        "printed_page": "67",
+        "line_start": 14,
+        "line_end": 49
+      },
+      "original_identifier": "examples 3 35",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "First interleaved geometric series has ratio lower/upper limits 0/infinity and root lower/upper limits 1/sqrt(3),1/sqrt(2). Second displayed series has ratio lower/upper limits 1/8 and 2 and root limit 1/2; both converge.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P066L003.examples_3_18c",
+        "P074L045.theorem_3_33_roots",
+        "P076L014.examples_3_35b_sequence",
+        "support.ch03.helper_geometric_interleave_roots"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_35b_roots",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SecondInterleavedSeriesRootLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "formal_statement": "theorem examples_3_35b_roots : definition_3_1 (theorem_3_33_roots examples_3_35b_sequence) (1/2)"
+    },
+    {
+      "id": "P076L014.examples_3_35b_sequence",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 76,
+        "printed_page": "67",
+        "line_start": 14,
+        "line_end": 49
+      },
+      "original_identifier": "examples 3 35",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "First interleaved geometric series has ratio lower/upper limits 0/infinity and root lower/upper limits 1/sqrt(3),1/sqrt(2). Second displayed series has ratio lower/upper limits 1/8 and 2 and root limit 1/2; both converge.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch03.helper_geometric_interleave"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_35b_sequence",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SecondInterleavedGeometricSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "formal_statement": "def examples_3_35b_sequence : \u2115 \u2192 \u211d := helper_geometric_interleave (1/2) 1 (1/4) (1/4)"
     },
     {
       "id": "P077L003.remarks_3_36",
@@ -127451,12 +127682,122 @@
       "original_identifier": "remarks 3 36",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Ratio-test convergence implies root-test convergence; root-test inconclusiveness implies ratio-test inconclusiveness. Both divergence tests force failure of terms tending to zero.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Ratio-test convergence implies root-test convergence. Both divergence tests force failure of terms tending to zero. The unqualified inconclusiveness assertion is accounted for separately as a disputed printed claim.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P065L008.definition_3_16_upper",
+        "P074L045.theorem_3_33_roots",
+        "P077L003.remarks_3_36_convergence",
+        "P077L003.remarks_3_36_root_nonvanishing",
+        "P077L003.remarks_3_36_ratio_nonvanishing"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_36",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootTestDominatesRatioTestAndDivergenceObstructsVanishing",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "formal_statement": "theorem remarks_3_36 (a : \u2115 \u2192 \u2102) (ha : \u2200\u1da0 n in atTop, a n \u2260 0) : (definition_3_16_upper (fun n => \u2016a (n+1)\u2016/\u2016a n\u2016) < 1 \u2192 definition_3_16_upper (theorem_3_33_roots a) < 1) \u2227 (1 < definition_3_16_upper (theorem_3_33_roots a) \u2192 \u00ac definition_3_1 a 0) \u2227 ((\u2200\u1da0 n in atTop, 1 \u2264 \u2016a (n+1)\u2016/\u2016a n\u2016) \u2192 \u00ac definition_3_1 a 0)"
+    },
+    {
+      "id": "P077L003.remarks_3_36_convergence",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 77,
+        "printed_page": "68",
+        "line_start": 3,
+        "line_end": 11
+      },
+      "original_identifier": "remarks 3 36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Ratio-test convergence implies root-test convergence. Both divergence tests force failure of terms tending to zero. The unqualified inconclusiveness assertion is accounted for separately as a disputed printed claim.",
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P074L045.theorem_3_33_roots",
+        "support.ch03.helper_eventual_nonzero_root_ratio"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_36_convergence",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootTestDominatesRatioConvergenceCriterion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "formal_statement": "theorem remarks_3_36_convergence (a : \u2115 \u2192 \u2102) (ha : \u2200\u1da0 n in atTop, a n \u2260 0) : (definition_3_16_upper (fun n => \u2016a (n+1)\u2016/\u2016a n\u2016) < 1 \u2192 definition_3_16_upper (theorem_3_33_roots a) < 1) \u2227 (definition_3_16_upper (theorem_3_33_roots a) = 1 \u2192 \u00ac definition_3_16_upper (fun n => \u2016a (n+1)\u2016/\u2016a n\u2016) < 1)"
+    },
+    {
+      "id": "P077L003.remarks_3_36_ratio_nonvanishing",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 77,
+        "printed_page": "68",
+        "line_start": 3,
+        "line_end": 11
+      },
+      "original_identifier": "remarks 3 36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Ratio-test convergence implies root-test convergence. Both divergence tests force failure of terms tending to zero. The unqualified inconclusiveness assertion is accounted for separately as a disputed printed claim.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_36_ratio_nonvanishing",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioDivergenceCriterionPreventsTermsVanishing",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "formal_statement": "theorem remarks_3_36_ratio_nonvanishing (a : \u2115 \u2192 \u2102) (hne : \u2200\u1da0 n in atTop, a n \u2260 0) (ha : \u2200\u1da0 n in atTop, 1 \u2264 \u2016a (n+1)\u2016/\u2016a n\u2016) : \u00ac definition_3_1 a 0"
+    },
+    {
+      "id": "P077L003.remarks_3_36_root_nonvanishing",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 77,
+        "printed_page": "68",
+        "line_start": 3,
+        "line_end": 11
+      },
+      "original_identifier": "remarks 3 36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Ratio-test convergence implies root-test convergence. Both divergence tests force failure of terms tending to zero. The unqualified inconclusiveness assertion is accounted for separately as a disputed printed claim.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P065L008.definition_3_16_upper",
+        "P074L045.theorem_3_33_roots",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_upper_eq_limsup"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_36_root_nonvanishing",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootDivergenceCriterionPreventsTermsVanishing",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "formal_statement": "theorem remarks_3_36_root_nonvanishing (a : \u2115 \u2192 \u2102) (ha : 1 < definition_3_16_upper (theorem_3_33_roots a)) : \u00ac definition_3_1 a 0"
+    },
+    {
+      "id": "P077L006.root_ratio_inconclusive_original",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 77,
+        "printed_page": "68",
+        "line_start": 6,
+        "line_end": 8
+      },
+      "original_identifier": "Remark 3.36, inconclusiveness assertion",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The printed assertion that whenever the root test is inconclusive, the ratio test is also inconclusive.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.root_ratio_inconclusive_original",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrintedRootRatioInconclusivenessAssertion",
+      "lean_file": null,
+      "statement_validity": "false-as-stated",
+      "issue_id": "ROOT-RATIO-INCONCLUSIVENESS"
     },
     {
       "id": "P077L013.theorem_3_37",
@@ -127474,11 +127815,105 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For positive cn, liminf c(n+1)/cn <= liminf cn^(1/n), and limsup cn^(1/n) <= limsup c(n+1)/cn; include eventual geometric majorants used in proof.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P074L045.theorem_3_33_roots",
+        "P077L013.theorem_3_37_upper",
+        "P077L013.theorem_3_37_lower"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_37",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioAndRootUpperLowerLimitInequalities",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "formal_statement": "theorem theorem_3_37 (c : \u2115 \u2192 \u211d) (hc : \u2200 n, 0<c n) : definition_3_16_lower (fun n => c (n+1)/c n) \u2264 definition_3_16_lower (theorem_3_33_roots c) \u2227 definition_3_16_upper (theorem_3_33_roots c) \u2264 definition_3_16_upper (fun n => c (n+1)/c n)"
+    },
+    {
+      "id": "P077L013.theorem_3_37_lower",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 77,
+        "printed_page": "68",
+        "line_start": 13,
+        "line_end": 5,
+        "pdf_page_end": 78
+      },
+      "original_identifier": "theorem 3 37",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive cn, liminf c(n+1)/cn <= liminf cn^(1/n), and limsup cn^(1/n) <= limsup c(n+1)/cn; include eventual geometric majorants used in proof.",
+      "status": "verified",
+      "dependencies": [
+        "P065L023.theorem_3_17",
+        "P066L025.theorem_3_19",
+        "P065L008.definition_3_16_lower",
+        "P066L003.examples_3_18c",
+        "P074L045.theorem_3_33_roots",
+        "P077L013.theorem_3_37_minorant",
+        "support.ch03.helper_weighted_geometric_root_limit",
+        "support.ch03.helper_nonnegative_upper_lower_limits"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_37_lower",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioLowerLimitBoundedByRootLowerLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "formal_statement": "theorem theorem_3_37_lower (c : \u2115 \u2192 \u211d) (hc : \u2200 n, 0<c n) : definition_3_16_lower (fun n => c (n+1)/c n) \u2264 definition_3_16_lower (theorem_3_33_roots c)"
+    },
+    {
+      "id": "P077L013.theorem_3_37_minorant",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 77,
+        "printed_page": "68",
+        "line_start": 13,
+        "line_end": 5,
+        "pdf_page_end": 78
+      },
+      "original_identifier": "theorem 3 37",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive cn, liminf c(n+1)/cn <= liminf cn^(1/n), and limsup cn^(1/n) <= limsup c(n+1)/cn; include eventual geometric majorants used in proof.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_37_minorant",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventualRatioLowerBoundGivesGeometricMinorant",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "formal_statement": "theorem theorem_3_37_minorant (c : \u2115 \u2192 \u211d) (_hc : \u2200 n, 0<c n) (\u03b2 : \u211d) (h\u03b2 : 0<\u03b2) (N : \u2115) (hstep : \u2200 n \u2265 N, \u03b2*c n \u2264 c (n+1)) : \u2200 n \u2265 N, c N/\u03b2^N*\u03b2^n \u2264 c n"
+    },
+    {
+      "id": "P077L013.theorem_3_37_upper",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 77,
+        "printed_page": "68",
+        "line_start": 13,
+        "line_end": 5,
+        "pdf_page_end": 78
+      },
+      "original_identifier": "theorem 3 37",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive cn, liminf c(n+1)/cn <= liminf cn^(1/n), and limsup cn^(1/n) <= limsup c(n+1)/cn; include eventual geometric majorants used in proof.",
+      "status": "verified",
+      "dependencies": [
+        "P065L023.theorem_3_17",
+        "P066L025.theorem_3_19",
+        "P065L008.definition_3_16_upper",
+        "P066L003.examples_3_18c",
+        "P074L045.theorem_3_33_roots",
+        "P075L030.theorem_3_34_majorant",
+        "support.ch03.helper_weighted_geometric_root_limit",
+        "support.ch03.helper_nonnegative_upper_lower_limits"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_37_upper",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootUpperLimitBoundedByRatioUpperLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "formal_statement": "theorem theorem_3_37_upper (c : \u2115 \u2192 \u211d) (hc : \u2200 n, 0<c n) : definition_3_16_upper (theorem_3_33_roots c) \u2264 definition_3_16_upper (fun n => c (n+1)/c n)"
     },
     {
       "id": "P078L011.definition_3_38",
@@ -127495,11 +127930,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A power series has terms cn*z^n; coefficient sequence and variable are explicit. Its convergence region has an open disk interior, exterior divergence, and separate boundary behavior.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_38",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ComplexPowerSeries",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "formal_statement": "def definition_3_38 (c : \u2115 \u2192 \u2102) (z : \u2102) : \u2115 \u2192 \u2102 := fun n => c n*z^n"
     },
     {
       "id": "P078L028.theorem_3_39",
@@ -127516,11 +127952,164 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Define R as reciprocal of the extended upper root limit, with reciprocal zero/infinity conventions. Convergence for norm z<R and divergence for norm z>R; absolute convergence inside.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P078L028.theorem_3_39_radius",
+        "P078L028.theorem_3_39_inside",
+        "P078L028.theorem_3_39_outside"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_39",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyHadamardRadiusOfConvergence",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "formal_statement": "theorem theorem_3_39 (c : \u2115 \u2192 \u2102) : (\u2200 z, (\u2016z\u2016:EReal) < theorem_3_39_radius c \u2192 definition_3_21_converges (definition_3_38 c z) \u2227 Summable (fun n => \u2016definition_3_38 c z n\u2016)) \u2227 (\u2200 z, theorem_3_39_radius c < (\u2016z\u2016:EReal) \u2192 definition_3_21_diverges (definition_3_38 c z))"
+    },
+    {
+      "id": "P078L028.theorem_3_39_alpha",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 28,
+        "line_end": 44
+      },
+      "original_identifier": "theorem 3 39",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define R as reciprocal of the extended upper root limit, with reciprocal zero/infinity conventions. Convergence for norm z<R and divergence for norm z>R; absolute convergence inside.",
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P074L045.theorem_3_33_roots"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_39_alpha",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesUpperCoefficientRootLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "formal_statement": "def theorem_3_39_alpha (c : \u2115 \u2192 \u2102) : EReal"
+    },
+    {
+      "id": "P078L028.theorem_3_39_inside",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 28,
+        "line_end": 44
+      },
+      "original_identifier": "theorem 3 39",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define R as reciprocal of the extended upper root limit, with reciprocal zero/infinity conventions. Convergence for norm z<R and divergence for norm z>R; absolute convergence inside.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P065L008.definition_3_16_upper",
+        "P068L003.definition_3_21_converges",
+        "P074L045.theorem_3_33_roots",
+        "P074L045.theorem_3_33_converges",
+        "P078L028.theorem_3_39_alpha",
+        "P078L028.theorem_3_39_radius",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_nonnegative_upper_lower_limits",
+        "support.ch03.helper_radius_product_criterion",
+        "support.ch03.helper_power_series_upper_root"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_39_inside",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesConvergeAbsolutelyInsideRadius",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "formal_statement": "theorem theorem_3_39_inside (c : \u2115 \u2192 \u2102) (z : \u2102) (hz : (\u2016z\u2016:EReal) < theorem_3_39_radius c) : definition_3_21_converges (definition_3_38 c z) \u2227 Summable (fun n => \u2016definition_3_38 c z n\u2016)"
+    },
+    {
+      "id": "P078L028.theorem_3_39_outside",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 28,
+        "line_end": 44
+      },
+      "original_identifier": "theorem 3 39",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define R as reciprocal of the extended upper root limit, with reciprocal zero/infinity conventions. Convergence for norm z<R and divergence for norm z>R; absolute convergence inside.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P065L008.definition_3_16_upper",
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "P074L045.theorem_3_33_roots",
+        "P077L003.remarks_3_36_root_nonvanishing",
+        "P078L028.theorem_3_39_alpha",
+        "P078L028.theorem_3_39_radius",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_nonnegative_upper_lower_limits",
+        "support.ch03.helper_radius_product_criterion",
+        "support.ch03.helper_power_series_upper_root"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_39_outside",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesDivergeOutsideRadius",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "formal_statement": "theorem theorem_3_39_outside (c : \u2115 \u2192 \u2102) (z : \u2102) (hz : theorem_3_39_radius c < (\u2016z\u2016:EReal)) : definition_3_21_diverges (definition_3_38 c z)"
+    },
+    {
+      "id": "P078L028.theorem_3_39_radius",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 28,
+        "line_end": 44
+      },
+      "original_identifier": "theorem 3 39",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define R as reciprocal of the extended upper root limit, with reciprocal zero/infinity conventions. Convergence for norm z<R and divergence for norm z>R; absolute convergence inside.",
+      "status": "verified",
+      "dependencies": [
+        "P078L028.theorem_3_39_alpha",
+        "support.ch03.helper_source_reciprocal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_39_radius",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesRadiusOfConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "formal_statement": "def theorem_3_39_radius (c : \u2115 \u2192 \u2102) : EReal := helper_source_reciprocal (theorem_3_39_alpha c)"
+    },
+    {
+      "id": "P078L028.theorem_3_39_radius_conventions",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 28,
+        "line_end": 44
+      },
+      "original_identifier": "theorem 3 39",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define R as reciprocal of the extended upper root limit, with reciprocal zero/infinity conventions. Convergence for norm z<R and divergence for norm z>R; absolute convergence inside.",
+      "status": "verified",
+      "dependencies": [
+        "P078L028.theorem_3_39_alpha",
+        "P078L028.theorem_3_39_radius",
+        "support.ch03.helper_source_reciprocal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_39_radius_conventions",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesRadiusZeroAndInfinityConventions",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "formal_statement": "theorem theorem_3_39_radius_conventions (c : \u2115 \u2192 \u2102) : (theorem_3_39_alpha c = 0 \u2192 theorem_3_39_radius c = \u22a4) \u2227 (theorem_3_39_alpha c = \u22a4 \u2192 theorem_3_39_radius c = 0) \u2227 (\u2200 x : \u211d, 0<x \u2192 theorem_3_39_alpha c = (x:EReal) \u2192 theorem_3_39_radius c = ((1/x:\u211d):EReal))"
     },
     {
       "id": "P078L048.examples_3_40",
@@ -127537,12 +128126,448 @@
       "original_identifier": "examples 3 40",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Five power series: coefficients n^n give radius zero; 1/n! gives infinite radius; 1 gives radius one with entire boundary divergent; 1/n gives radius one, divergent at one and convergent elsewhere on the unit circle; 1/n^2 gives radius one and convergence everywhere on the unit circle.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P078L028.theorem_3_39_radius",
+        "P078L048.examples_3_40a_coefficients",
+        "P078L048.examples_3_40b_coefficients",
+        "P078L048.examples_3_40d_coefficients",
+        "P078L048.examples_3_40e_coefficients",
+        "P078L048.examples_3_40a_radius",
+        "P078L048.examples_3_40a",
+        "P078L048.examples_3_40b_radius",
+        "P078L048.examples_3_40b",
+        "P078L048.examples_3_40c_radius",
+        "P078L048.examples_3_40c_boundary",
+        "P078L048.examples_3_40d_radius",
+        "P078L048.examples_3_40e_radius",
+        "P078L048.examples_3_40d_at_one",
+        "P078L048.examples_3_40d_boundary",
+        "P078L048.examples_3_40e_boundary"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FivePowerSeriesRadiiAndBoundaryBehaviors",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40 : (theorem_3_39_radius examples_3_40a_coefficients = 0 \u2227 \u2200 z, definition_3_21_converges (definition_3_38 examples_3_40a_coefficients z) \u2194 z=0) \u2227 (theorem_3_39_radius examples_3_40b_coefficients = \u22a4 \u2227 \u2200 z, definition_3_21_converges (definition_3_38 examples_3_40b_coefficients z)) \u2227 (theorem_3_39_radius (fun _ => (1:\u2102)) = 1 \u2227 \u2200 z, \u2016z\u2016=1 \u2192 definition_3_21_diverges (definition_3_38 (fun _ => 1) z)) \u2227 (theorem_3_39_radius examples_3_40d_coefficients = 1 \u2227 definition_3_21_diverges (definition_3_38 examples_3_40d_coefficients 1) \u2227 \u2200 z, \u2016z\u2016=1 \u2192 z \u2260 1 \u2192 definition_3_21_converges (definition_3_38 examples_3_40d_coefficients z)) \u2227 (theorem_3_39_radius examples_3_40e_coefficients = 1 \u2227 \u2200 z, \u2016z\u2016=1 \u2192 definition_3_21_converges (definition_3_38 examples_3_40e_coefficients z) \u2227 Summable (fun n => \u2016definition_3_38 examples_3_40e_coefficients z n\u2016))"
+    },
+    {
+      "id": "P078L048.examples_3_40a",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P068L003.definition_3_21_converges",
+        "P078L028.theorem_3_39_outside",
+        "P078L048.examples_3_40a_coefficients",
+        "P078L048.examples_3_40a_radius",
+        "support.ch03.helper_power_series_at_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SuperexponentialPowerSeriesConvergesOnlyAtZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40a (z : \u2102) : definition_3_21_converges (definition_3_38 examples_3_40a_coefficients z) \u2194 z=0"
+    },
+    {
+      "id": "P078L048.examples_3_40a_coefficients",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40a_coefficients",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SuperexponentialPowerSeriesCoefficients",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "def examples_3_40a_coefficients (n : \u2115) : \u2102 := if n=0 then 0 else (n:\u2102)^n"
+    },
+    {
+      "id": "P078L048.examples_3_40a_radius",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P074L045.theorem_3_33_roots",
+        "P078L028.theorem_3_39_alpha",
+        "P078L028.theorem_3_39_radius",
+        "P078L028.theorem_3_39_radius_conventions",
+        "P078L048.examples_3_40a_coefficients",
+        "support.ch03.helper_upper_eq_limsup"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40a_radius",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SuperexponentialPowerSeriesRadiusIsZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40a_radius : theorem_3_39_radius examples_3_40a_coefficients = 0"
+    },
+    {
+      "id": "P078L048.examples_3_40b",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P068L003.definition_3_21_converges",
+        "P078L028.theorem_3_39_inside",
+        "P078L048.examples_3_40b_coefficients",
+        "P078L048.examples_3_40b_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialPowerSeriesConvergesEverywhere",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40b (z : \u2102) : definition_3_21_converges (definition_3_38 examples_3_40b_coefficients z)"
+    },
+    {
+      "id": "P078L048.examples_3_40b_coefficients",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40b_coefficients",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialPowerSeriesCoefficients",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "def examples_3_40b_coefficients (n : \u2115) : \u2102 := 1/(n.factorial:\u2102)"
+    },
+    {
+      "id": "P078L048.examples_3_40b_radius",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P066L003.examples_3_18c",
+        "P078L028.theorem_3_39_radius",
+        "P078L028.theorem_3_39_radius_conventions",
+        "P078L048.examples_3_40b_coefficients",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_nonnegative_upper_lower_limits",
+        "support.ch03.helper_eventual_nonzero_root_ratio"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40b_radius",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialPowerSeriesRadiusIsInfinite",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40b_radius : theorem_3_39_radius examples_3_40b_coefficients = \u22a4"
+    },
+    {
+      "id": "P078L048.examples_3_40c_boundary",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40c_boundary",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.GeometricPowerSeriesDivergesEverywhereOnBoundary",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40c_boundary (z : \u2102) (hz : \u2016z\u2016=1) : definition_3_21_diverges (definition_3_38 (fun _ => 1) z)"
+    },
+    {
+      "id": "P078L048.examples_3_40c_radius",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P066L003.examples_3_18c",
+        "P074L045.theorem_3_33_roots",
+        "P078L028.theorem_3_39_alpha",
+        "P078L028.theorem_3_39_radius",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_source_reciprocal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40c_radius",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.GeometricPowerSeriesRadiusIsOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40c_radius : theorem_3_39_radius (fun _ => (1:\u2102)) = 1"
+    },
+    {
+      "id": "P078L048.examples_3_40d_at_one",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_harmonic",
+        "P078L048.examples_3_40d_coefficients",
+        "support.ch03.helper_ordered_series_shift_iff",
+        "support.ch03.helper_complex_real_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40d_at_one",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.HarmonicPowerSeriesDivergesAtOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40d_at_one : definition_3_21_diverges (definition_3_38 examples_3_40d_coefficients 1)"
+    },
+    {
+      "id": "P078L048.examples_3_40d_boundary",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P068L003.definition_3_21_converges",
+        "P078L048.examples_3_40d_coefficients",
+        "support.ch03.helper_series_cauchy_iff",
+        "support.ch03.helper_ordered_series_shift_iff",
+        "support.ch03.helper_unit_circle_geometric_bound"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40d_boundary",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.HarmonicPowerSeriesConvergesAtOtherUnitPoints",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40d_boundary (z : \u2102) (hz : \u2016z\u2016=1) (hz1 : z \u2260 1) : definition_3_21_converges (definition_3_38 examples_3_40d_coefficients z)"
+    },
+    {
+      "id": "P078L048.examples_3_40d_coefficients",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40d_coefficients",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.HarmonicPowerSeriesCoefficients",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "def examples_3_40d_coefficients (n : \u2115) : \u2102 := 1/(n:\u2102)"
+    },
+    {
+      "id": "P078L048.examples_3_40d_radius",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P078L028.theorem_3_39_radius",
+        "P078L048.examples_3_40d_coefficients",
+        "support.ch03.helper_reciprocal_power_coefficient_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40d_radius",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.HarmonicPowerSeriesRadiusIsOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40d_radius : theorem_3_39_radius examples_3_40d_coefficients = 1"
+    },
+    {
+      "id": "P078L048.examples_3_40e_boundary",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P068L003.definition_3_21_converges",
+        "P078L048.examples_3_40e_coefficients",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40e_boundary",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalSquarePowerSeriesConvergesOnEntireBoundary",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40e_boundary (z : \u2102) (hz : \u2016z\u2016=1) : definition_3_21_converges (definition_3_38 examples_3_40e_coefficients z) \u2227 Summable (fun n => \u2016definition_3_38 examples_3_40e_coefficients z n\u2016)"
+    },
+    {
+      "id": "P078L048.examples_3_40e_coefficients",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40e_coefficients",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalSquarePowerSeriesCoefficients",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "def examples_3_40e_coefficients (n : \u2115) : \u2102 := 1/(n:\u2102)^2"
+    },
+    {
+      "id": "P078L048.examples_3_40e_radius",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 78,
+        "printed_page": "69",
+        "line_start": 48,
+        "line_end": 10,
+        "pdf_page_end": 79
+      },
+      "original_identifier": "examples 3 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Image-reviewed coefficients n^n (positive indices) give radius zero; reciprocal factorials give infinite radius; constant one coefficients give radius one with every boundary point divergent; reciprocal positive indices give radius one, divergent at one and convergent at all other unit points; reciprocal squares give radius one and absolute convergence at every unit point. Positive-index examples are extended by an explicit zero term at index zero.",
+      "status": "verified",
+      "dependencies": [
+        "P078L028.theorem_3_39_radius",
+        "P078L048.examples_3_40e_coefficients",
+        "support.ch03.helper_reciprocal_power_coefficient_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.examples_3_40e_radius",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalSquarePowerSeriesRadiusIsOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "formal_statement": "theorem examples_3_40e_radius : theorem_3_39_radius examples_3_40e_coefficients = 1"
     },
     {
       "id": "P079L014.theorem_3_41",
@@ -127559,11 +128584,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "With A_n=sum from 0 to n an and A_-1=0, sum p..q an*bn equals sum p..q-1 A_n*(bn-b(n+1))+A_q*bq-A_(p-1)*bp, for 0<=p<=q.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_41",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SummationByPartsIdentity",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SummationByParts.lean",
+      "formal_statement": "theorem theorem_3_41 (a b : \u2115 \u2192 \u2102) (p q : \u2115) (hpq : p \u2264 q) : \u2211 i \u2208 Finset.Ico p (q+1), a i*b i = (\u2211 i \u2208 Finset.Ico p q, (\u2211 k \u2208 Finset.range (i+1), a k)*(b i-b (i+1))) + (\u2211 k \u2208 Finset.range (q+1), a k)*b q - (\u2211 k \u2208 Finset.range p, a k)*b p"
     },
     {
       "id": "P079L040.theorem_3_42",
@@ -127581,11 +128607,42 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Bounded partial sums of an, decreasing real bn tending to zero imply convergence of sum an*bn. Late finite blocks have norm at most 2*M*bp.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P057L009.sequence_bounded",
+        "P068L003.definition_3_21_converges",
+        "support.ch02.helper_bounded_iff",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_series_cauchy_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_42",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DirichletTestForSeries",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SummationByParts.lean",
+      "formal_statement": "theorem theorem_3_42 (a : \u2115 \u2192 \u2102) (b : \u2115 \u2192 \u211d) (hA : sequence_bounded (fun n => \u2211 i \u2208 Finset.range n, a i)) (hb : Antitone b) (hb0 : definition_3_1 b 0) : definition_3_21_converges (fun n => a n*(b n:\u2102))"
+    },
+    {
+      "id": "P079L040.theorem_3_42_tail_bound",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 79,
+        "printed_page": "70",
+        "line_start": 40,
+        "line_end": 18,
+        "pdf_page_end": 80
+      },
+      "original_identifier": "theorem 3 42",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Bounded partial sums of an, decreasing real bn tending to zero imply convergence of sum an*bn. Late finite blocks have norm at most 2*M*bp.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_42_tail_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DirichletFiniteBlockEstimate",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SummationByParts.lean",
+      "formal_statement": "theorem theorem_3_42_tail_bound (a : \u2115 \u2192 \u2102) (b : \u2115 \u2192 \u211d) (M : \u211d) (_hM : 0 \u2264 M) (hA : \u2200 n, \u2016\u2211 i \u2208 Finset.range n, a i\u2016 \u2264 M) (hb : \u2200 n, 0 \u2264 b n) (hmono : Antitone b) (p q : \u2115) (hpq : p \u2264 q) : \u2016\u2211 i \u2208 Finset.Ico p (q+1), (b i:\u2102)*a i\u2016 \u2264 2*M*b p"
     },
     {
       "id": "P080L020.theorem_3_43",
@@ -127602,11 +128659,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Nonincreasing absolute values, alternating nonnegative odd/nonpositive even terms, and terms tending to zero imply convergence.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_series_cauchy_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_43",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingSeriesTest",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SummationByParts.lean",
+      "formal_statement": "theorem theorem_3_43 (a : \u2115 \u2192 \u211d) (hmono : Antitone (fun n => |a n|)) (heven : \u2200 n, 0 \u2264 a (2*n)) (hodd : \u2200 n, a (2*n+1) \u2264 0) (ha : definition_3_1 a 0) : definition_3_21_converges a"
     },
     {
       "id": "P080L032.theorem_3_44",
@@ -127623,11 +128686,45 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Decreasing real coefficients tending to zero give convergence on norm z=1, z!=1; source assumes radius one. Geometric partial sums are bounded by 2/norm(1-z).",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P057L009.sequence_bounded",
+        "P078L011.definition_3_38",
+        "P079L040.theorem_3_42",
+        "P068L003.definition_3_21_converges",
+        "P078L028.theorem_3_39_radius",
+        "support.ch02.helper_bounded_iff",
+        "support.ch03.helper_unit_circle_geometric_bound"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_44",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MonotonePowerCoefficientsConvergeOnPuncturedUnitCircle",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SummationByParts.lean",
+      "formal_statement": "theorem theorem_3_44 (c : \u2115 \u2192 \u211d) (hc : Antitone c) (hc0 : definition_3_1 c 0) (_hR : theorem_3_39_radius (fun n => (c n:\u2102)) = 1) (z : \u2102) (hz : \u2016z\u2016=1) (hz1 : z \u2260 1) : definition_3_21_converges (definition_3_38 (fun n => (c n:\u2102)) z)"
+    },
+    {
+      "id": "P080L032.theorem_3_44_geometric_bound",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 80,
+        "printed_page": "71",
+        "line_start": 32,
+        "line_end": 46
+      },
+      "original_identifier": "theorem 3 44",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Decreasing real coefficients tending to zero give convergence on norm z=1, z!=1; source assumes radius one. Geometric partial sums are bounded by 2/norm(1-z).",
+      "status": "verified",
+      "dependencies": [
+        "support.ch03.helper_unit_circle_geometric_bound"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_44_geometric_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UnitCircleGeometricBoundInSourceForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SummationByParts.lean",
+      "formal_statement": "theorem theorem_3_44_geometric_bound (z : \u2102) (hz : \u2016z\u2016=1) (hz1 : z \u2260 1) (n : \u2115) : \u2016\u2211 i \u2208 Finset.range (n+1), z^i\u2016 \u2264 2/\u20161-z\u2016"
     },
     {
       "id": "P080L048.absolute_convergence",
@@ -127644,11 +128741,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Absolute convergence means convergence of the real series of term norms.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.absolute_convergence",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsoluteConvergenceOfSeries",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SummationByParts.lean",
+      "formal_statement": "def absolute_convergence {E : Type*} [NormedAddCommGroup E] (a : \u2115 \u2192 E) : Prop"
     },
     {
       "id": "P080L052.theorem_3_45",
@@ -127665,11 +128765,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Every absolutely convergent complex series converges.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P080L048.absolute_convergence",
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_45",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsoluteConvergenceImpliesConvergence",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SummationByParts.lean",
+      "formal_statement": "theorem theorem_3_45 {E : Type*} [NormedAddCommGroup E] [CompleteSpace E] (a : \u2115 \u2192 E) (ha : absolute_convergence a) : definition_3_21_converges a"
     },
     {
       "id": "P081L012.remarks_3_46",
@@ -127693,6 +128799,84 @@
       "lean_file": null
     },
     {
+      "id": "P081L012.remarks_3_46_alternating_harmonic",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 81,
+        "printed_page": "72",
+        "line_start": 12,
+        "line_end": 34
+      },
+      "original_identifier": "remarks 3 46",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+      "status": "verified",
+      "dependencies": [
+        "P080L048.absolute_convergence",
+        "P068L003.definition_3_21_converges",
+        "P069L007.theorem_3_23_harmonic",
+        "P081L012.remarks_3_46_conditional",
+        "support.ch03.helper_series_cauchy_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_alternating_harmonic",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingHarmonicIsConditionallyConvergent",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesOperations.lean",
+      "formal_statement": "theorem remarks_3_46_alternating_harmonic : remarks_3_46_conditional (fun n : \u2115 => (-1:\u211d)^n/(n+1))"
+    },
+    {
+      "id": "P081L012.remarks_3_46_conditional",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 81,
+        "printed_page": "72",
+        "line_start": 12,
+        "line_end": 34
+      },
+      "original_identifier": "remarks 3 46",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+      "status": "verified",
+      "dependencies": [
+        "P080L048.absolute_convergence",
+        "P068L003.definition_3_21_converges"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_conditional",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonabsoluteConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesOperations.lean",
+      "formal_statement": "def remarks_3_46_conditional {E : Type*} [NormedAddCommGroup E] (a : \u2115 \u2192 E) : Prop"
+    },
+    {
+      "id": "P081L012.remarks_3_46_positive",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 81,
+        "printed_page": "72",
+        "line_start": 12,
+        "line_end": 34
+      },
+      "original_identifier": "remarks 3 46",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+      "status": "verified",
+      "dependencies": [
+        "P080L048.absolute_convergence",
+        "P068L003.definition_3_21_converges"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeSeriesConvergenceIsAbsolute",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesOperations.lean",
+      "formal_statement": "theorem remarks_3_46_positive (a : \u2115 \u2192 \u211d) (ha : \u2200 n, 0 \u2264 a n) : absolute_convergence a \u2194 definition_3_21_converges a"
+    },
+    {
       "id": "P081L038.theorem_3_47",
       "kind": "theorem",
       "chapter": 3,
@@ -127707,11 +128891,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Ordered sums preserve addition and multiplication by any complex constant.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "support.ch03.helper_series_limit_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_47",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AdditionAndScalingOfConvergentSeries",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesOperations.lean",
+      "formal_statement": "theorem theorem_3_47 (a b : \u2115 \u2192 \u2102) (A B c : \u2102) (ha : definition_3_21 a A) (hb : definition_3_21 b B) : definition_3_21 (fun n => a n+b n) (A+B) \u2227 definition_3_21 (fun n => c*a n) (c*A)"
     },
     {
       "id": "P082L009.definition_3_48",
@@ -127728,11 +128916,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Define cn=sum k=0..n ak*b(n-k), the coefficient formula from multiplying power series of like degree.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_48",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyProductCoefficients",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesOperations.lean",
+      "formal_statement": "def definition_3_48 (a b : \u2115 \u2192 \u2102) (n : \u2115) : \u2102"
     },
     {
       "id": "P082L027.example_3_49",
@@ -127750,11 +128939,152 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The alternating reciprocal square-root series converges nonabsolutely, but its square Cauchy product diverges. cn=(-1)^n sum 1/sqrt((n-k+1)(k+1)); quadratic bound yields norm cn>=2(n+1)/(n+2).",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "P081L012.remarks_3_46_conditional",
+        "P082L027.example_3_49_terms",
+        "P082L027.example_3_49_conditional",
+        "P082L027.example_3_49_divergent"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_49",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyProductOfConditionalSeriesCanDiverge",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ConditionalProduct.lean",
+      "formal_statement": "theorem example_3_49 : remarks_3_46_conditional example_3_49_terms \u2227 definition_3_21_diverges (fun n => \u2211 k \u2208 Finset.range (n+1), example_3_49_terms k*example_3_49_terms (n-k))"
+    },
+    {
+      "id": "P082L027.example_3_49_conditional",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 82,
+        "printed_page": "73",
+        "line_start": 27,
+        "line_end": 21,
+        "pdf_page_end": 83
+      },
+      "original_identifier": "example 3 49",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The alternating reciprocal square-root series converges nonabsolutely, but its square Cauchy product diverges. cn=(-1)^n sum 1/sqrt((n-k+1)(k+1)); quadratic bound yields norm cn>=2(n+1)/(n+2).",
+      "status": "verified",
+      "dependencies": [
+        "P071L020.theorem_3_28",
+        "P080L048.absolute_convergence",
+        "P068L003.definition_3_21_converges",
+        "P081L012.remarks_3_46_conditional",
+        "P082L027.example_3_49_terms",
+        "support.ch03.helper_series_cauchy_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_49_conditional",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingSquareRootSeriesIsConditional",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ConditionalProduct.lean",
+      "formal_statement": "theorem example_3_49_conditional : remarks_3_46_conditional example_3_49_terms"
+    },
+    {
+      "id": "P082L027.example_3_49_divergent",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 82,
+        "printed_page": "73",
+        "line_start": 27,
+        "line_end": 21,
+        "pdf_page_end": 83
+      },
+      "original_identifier": "example 3 49",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The alternating reciprocal square-root series converges nonabsolutely, but its square Cauchy product diverges. cn=(-1)^n sum 1/sqrt((n-k+1)(k+1)); quadratic bound yields norm cn>=2(n+1)/(n+2).",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "P082L027.example_3_49_terms",
+        "P082L027.example_3_49_product_bound",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_49_divergent",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConditionalCauchySquareDiverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ConditionalProduct.lean",
+      "formal_statement": "theorem example_3_49_divergent : definition_3_21_diverges (fun n => \u2211 k \u2208 Finset.range (n+1), example_3_49_terms k*example_3_49_terms (n-k))"
+    },
+    {
+      "id": "P082L027.example_3_49_product_bound",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 82,
+        "printed_page": "73",
+        "line_start": 27,
+        "line_end": 21,
+        "pdf_page_end": 83
+      },
+      "original_identifier": "example 3 49",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The alternating reciprocal square-root series converges nonabsolutely, but its square Cauchy product diverges. cn=(-1)^n sum 1/sqrt((n-k+1)(k+1)); quadratic bound yields norm cn>=2(n+1)/(n+2).",
+      "status": "verified",
+      "dependencies": [
+        "P082L027.example_3_49_terms",
+        "P082L027.example_3_49_product_formula",
+        "support.ch03.helper_cauchy_sqrt_bound"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_49_product_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootCauchyProductTermsBoundedAwayFromZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ConditionalProduct.lean",
+      "formal_statement": "theorem example_3_49_product_bound (n : \u2115) : 2*((n:\u211d)+1)/((n:\u211d)+2) \u2264 \u2016\u2211 k \u2208 Finset.range (n+1), example_3_49_terms k * example_3_49_terms (n-k)\u2016"
+    },
+    {
+      "id": "P082L027.example_3_49_product_formula",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 82,
+        "printed_page": "73",
+        "line_start": 27,
+        "line_end": 21,
+        "pdf_page_end": 83
+      },
+      "original_identifier": "example 3 49",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The alternating reciprocal square-root series converges nonabsolutely, but its square Cauchy product diverges. cn=(-1)^n sum 1/sqrt((n-k+1)(k+1)); quadratic bound yields norm cn>=2(n+1)/(n+2).",
+      "status": "verified",
+      "dependencies": [
+        "P082L027.example_3_49_terms"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_49_product_formula",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootCauchyProductSignFormula",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ConditionalProduct.lean",
+      "formal_statement": "theorem example_3_49_product_formula (n : \u2115) : (\u2211 k \u2208 Finset.range (n+1), example_3_49_terms k * example_3_49_terms (n-k)) = (-1:\u211d)^n * \u2211 k \u2208 Finset.range (n+1), 1/Real.sqrt (((n-k:\u2115):\u211d)+1)/Real.sqrt ((k:\u211d)+1)"
+    },
+    {
+      "id": "P082L027.example_3_49_terms",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 82,
+        "printed_page": "73",
+        "line_start": 27,
+        "line_end": 21,
+        "pdf_page_end": 83
+      },
+      "original_identifier": "example 3 49",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The alternating reciprocal square-root series converges nonabsolutely, but its square Cauchy product diverges. cn=(-1)^n sum 1/sqrt((n-k+1)(k+1)); quadratic bound yields norm cn>=2(n+1)/(n+2).",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_49_terms",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingReciprocalSquareRootTerms",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ConditionalProduct.lean",
+      "formal_statement": "def example_3_49_terms (n : \u2115) : \u211d := (-1)^n/Real.sqrt ((n:\u211d)+1)"
     },
     {
       "id": "P083L025.theorem_3_50",
@@ -127772,11 +129102,46 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "If one complex series converges absolutely and the other converges, the Cauchy product converges to the product of sums. Include triangular partial-sum identity and vanishing convolution error.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P080L048.absolute_convergence",
+        "P082L009.definition_3_48",
+        "P057L041.theorem_3_2c",
+        "P083L025.theorem_3_50_partial_sum",
+        "support.ch02.helper_bounded_iff",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_50",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MertensCauchyProductTheorem",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MertensTheoremOneAbsolutelyConvergentFactor",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Mertens.lean",
+      "formal_statement": "theorem theorem_3_50 (a b : \u2115 \u2192 \u2102) (A B : \u2102) (ha : definition_3_21 a A) (hb : definition_3_21 b B) (hab : absolute_convergence a) : definition_3_21 (definition_3_48 a b) (A*B)"
+    },
+    {
+      "id": "P083L025.theorem_3_50_partial_sum",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 83,
+        "printed_page": "74",
+        "line_start": 25,
+        "line_end": 25,
+        "pdf_page_end": 84
+      },
+      "original_identifier": "theorem 3 50",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "If one complex series converges absolutely and the other converges, the Cauchy product converges to the product of sums. Include triangular partial-sum identity and vanishing convolution error.",
+      "status": "verified",
+      "dependencies": [
+        "P082L009.definition_3_48"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_50_partial_sum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyProductTriangularPartialSumIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Mertens.lean",
+      "formal_statement": "theorem theorem_3_50_partial_sum (a b : \u2115 \u2192 \u2102) (n : \u2115) : \u2211 i \u2208 Finset.range n, definition_3_48 a b i = \u2211 k \u2208 Finset.range n, a k*(\u2211 j \u2208 Finset.range (n-k), b j)"
     },
     {
       "id": "P084L027.theorem_3_51",
@@ -127793,11 +129158,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "If both original complex series and their Cauchy product converge, the product sum equals the product of sums; no absolute convergence hypothesis.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P082L009.definition_3_48",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_power_cauchy_identity"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_51",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbelCauchyProductTheorem",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbelTheoremForConvergentCauchyProducts",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbelProduct.lean",
+      "formal_statement": "theorem theorem_3_51 (a b : \u2115 \u2192 \u2102) (A B C : \u2102) (ha : definition_3_21 a A) (hb : definition_3_21 b B) (hc : definition_3_21 (definition_3_48 a b) C) : C=A*B"
     },
     {
       "id": "P084L040.definition_3_52",
@@ -221208,7 +222579,15 @@
         "P075L030.theorem_3_34_converges",
         "P075L030.theorem_3_34_diverges",
         "P075L030.theorem_3_34_boundary",
-        "P075L030.theorem_3_34_majorant"
+        "P075L030.theorem_3_34_majorant",
+        "P076L014.examples_3_35a_sequence",
+        "P076L014.examples_3_35b_sequence",
+        "P076L014.examples_3_35a_roots",
+        "P076L014.examples_3_35b_roots",
+        "P076L014.examples_3_35a_ratios",
+        "P076L014.examples_3_35b_ratios",
+        "P076L014.examples_3_35b_initial_terms",
+        "P076L014.examples_3_35_converge"
       ],
       "excluded_ids": [
         "P076L001",
@@ -221234,7 +222613,14 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P077L003.remarks_3_36",
-        "P077L013.theorem_3_37"
+        "P077L013.theorem_3_37",
+        "P077L006.root_ratio_inconclusive_original",
+        "P077L013.theorem_3_37_minorant",
+        "P077L013.theorem_3_37_upper",
+        "P077L013.theorem_3_37_lower",
+        "P077L003.remarks_3_36_convergence",
+        "P077L003.remarks_3_36_root_nonvanishing",
+        "P077L003.remarks_3_36_ratio_nonvanishing"
       ],
       "excluded_ids": [
         "P077L001",
@@ -221266,7 +222652,30 @@
         "P077L013.theorem_3_37",
         "P078L011.definition_3_38",
         "P078L028.theorem_3_39",
-        "P078L048.examples_3_40"
+        "P078L048.examples_3_40",
+        "P077L013.theorem_3_37_minorant",
+        "P077L013.theorem_3_37_upper",
+        "P077L013.theorem_3_37_lower",
+        "P078L028.theorem_3_39_alpha",
+        "P078L028.theorem_3_39_radius",
+        "P078L028.theorem_3_39_radius_conventions",
+        "P078L028.theorem_3_39_inside",
+        "P078L028.theorem_3_39_outside",
+        "P078L048.examples_3_40a_coefficients",
+        "P078L048.examples_3_40b_coefficients",
+        "P078L048.examples_3_40d_coefficients",
+        "P078L048.examples_3_40e_coefficients",
+        "P078L048.examples_3_40a_radius",
+        "P078L048.examples_3_40a",
+        "P078L048.examples_3_40b_radius",
+        "P078L048.examples_3_40b",
+        "P078L048.examples_3_40c_radius",
+        "P078L048.examples_3_40c_boundary",
+        "P078L048.examples_3_40d_radius",
+        "P078L048.examples_3_40e_radius",
+        "P078L048.examples_3_40d_at_one",
+        "P078L048.examples_3_40d_boundary",
+        "P078L048.examples_3_40e_boundary"
       ],
       "excluded_ids": [
         "P078L001",
@@ -221299,7 +222708,23 @@
       "item_ids": [
         "P078L048.examples_3_40",
         "P079L014.theorem_3_41",
-        "P079L040.theorem_3_42"
+        "P079L040.theorem_3_42",
+        "P078L048.examples_3_40a_coefficients",
+        "P078L048.examples_3_40b_coefficients",
+        "P078L048.examples_3_40d_coefficients",
+        "P078L048.examples_3_40e_coefficients",
+        "P078L048.examples_3_40a_radius",
+        "P078L048.examples_3_40a",
+        "P078L048.examples_3_40b_radius",
+        "P078L048.examples_3_40b",
+        "P078L048.examples_3_40c_radius",
+        "P078L048.examples_3_40c_boundary",
+        "P078L048.examples_3_40d_radius",
+        "P078L048.examples_3_40e_radius",
+        "P078L048.examples_3_40d_at_one",
+        "P078L048.examples_3_40d_boundary",
+        "P078L048.examples_3_40e_boundary",
+        "P079L040.theorem_3_42_tail_bound"
       ],
       "excluded_ids": [
         "P079L001",
@@ -221331,7 +222756,9 @@
         "P080L020.theorem_3_43",
         "P080L032.theorem_3_44",
         "P080L048.absolute_convergence",
-        "P080L052.theorem_3_45"
+        "P080L052.theorem_3_45",
+        "P079L040.theorem_3_42_tail_bound",
+        "P080L032.theorem_3_44_geometric_bound"
       ],
       "excluded_ids": [
         "P080L001",
@@ -221363,7 +222790,10 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P081L012.remarks_3_46",
-        "P081L038.theorem_3_47"
+        "P081L038.theorem_3_47",
+        "P081L012.remarks_3_46_conditional",
+        "P081L012.remarks_3_46_positive",
+        "P081L012.remarks_3_46_alternating_harmonic"
       ],
       "excluded_ids": [
         "P081L001",
@@ -221393,7 +222823,12 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P082L009.definition_3_48",
-        "P082L027.example_3_49"
+        "P082L027.example_3_49",
+        "P082L027.example_3_49_terms",
+        "P082L027.example_3_49_conditional",
+        "P082L027.example_3_49_product_formula",
+        "P082L027.example_3_49_product_bound",
+        "P082L027.example_3_49_divergent"
       ],
       "excluded_ids": [
         "P082L001",
@@ -221420,7 +222855,13 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P082L027.example_3_49",
-        "P083L025.theorem_3_50"
+        "P083L025.theorem_3_50",
+        "P082L027.example_3_49_terms",
+        "P082L027.example_3_49_conditional",
+        "P082L027.example_3_49_product_formula",
+        "P082L027.example_3_49_product_bound",
+        "P082L027.example_3_49_divergent",
+        "P083L025.theorem_3_50_partial_sum"
       ],
       "excluded_ids": [
         "P083L001",
@@ -221447,7 +222888,8 @@
       "item_ids": [
         "P083L025.theorem_3_50",
         "P084L027.theorem_3_51",
-        "P084L040.definition_3_52"
+        "P084L040.definition_3_52",
+        "P083L025.theorem_3_50_partial_sum"
       ],
       "excluded_ids": [
         "P084L001",
@@ -223698,6 +225140,353 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioGeometricMajorantIsEqualityAtInitialIndex",
       "purpose": "Ratio Geometric Majorant Is Equality At Initial Index. Formal statement: theorem helper_ratio_majorant_initial_equality (a : \u2115 \u2192 E) (\u03b2 : \u211d) (h\u03b2 : 0 < \u03b2) (N : \u2115) : \u2016a N\u2016/\u03b2^N*\u03b2^N = \u2016a N\u2016 \u2227 \u00ac \u2016a N\u2016 < \u2016a N\u2016/\u03b2^N*\u03b2^N"
+    },
+    {
+      "id": "support.ch03.helper_eventually_even_odd",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_eventually_even_odd",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventualBoundsMergeAcrossParity",
+      "purpose": "Eventual Bounds Merge Across Parity. Formal statement: theorem helper_eventually_even_odd (P : \u2115 \u2192 Prop) (he : \u2200\u1da0 n in atTop, P (2*n)) (ho : \u2200\u1da0 n in atTop, P (2*n+1)) : \u2200\u1da0 n in atTop, P n"
+    },
+    {
+      "id": "support.ch03.helper_tendsto_even_odd",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_eventually_even_odd"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_tendsto_even_odd",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MatchingParityLimitsGiveSequenceLimit",
+      "purpose": "Matching Parity Limits Give Sequence Limit. Formal statement: theorem helper_tendsto_even_odd {X : Type*} [TopologicalSpace X] (u : \u2115 \u2192 X) (x : X) (he : Tendsto (fun n => u (2*n)) atTop (\ud835\udcdd x)) (ho : Tendsto (fun n => u (2*n+1)) atTop (\ud835\udcdd x)) : Tendsto u atTop (\ud835\udcdd x)"
+    },
+    {
+      "id": "support.ch03.helper_parity_upper_lower",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P065L008.definition_3_16",
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P065L023.theorem_3_17_upper_unique",
+        "P065L023.theorem_3_17_lower_unique",
+        "support.ch03.helper_eventually_even_odd"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_parity_upper_lower",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ParityLimitsDetermineUpperAndLowerLimits",
+      "purpose": "Parity Limits Determine Upper And Lower Limits. Formal statement: theorem helper_parity_upper_lower (u : \u2115 \u2192 \u211d) (a b : EReal) (he : Tendsto (fun n => (u (2*n):EReal)) atTop (\ud835\udcdd a)) (ho : Tendsto (fun n => (u (2*n+1):EReal)) atTop (\ud835\udcdd b)) : definition_3_16_lower u = min a b \u2227 definition_3_16_upper u = max a b"
+    },
+    {
+      "id": "support.ch03.helper_geometric_interleave",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedWeightedGeometricTerms",
+      "purpose": "Interleaved Weighted Geometric Terms. Formal statement: def helper_geometric_interleave (A B r s : \u211d) (n : \u2115) : \u211d"
+    },
+    {
+      "id": "support.ch03.helper_geometric_interleave_even",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_geometric_interleave"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_even",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedGeometricEvenTerms",
+      "purpose": "Interleaved Geometric Even Terms. Formal statement: theorem helper_geometric_interleave_even (A B r s : \u211d) (n : \u2115) : helper_geometric_interleave A B r s (2*n) = A*r^n"
+    },
+    {
+      "id": "support.ch03.helper_geometric_interleave_odd",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_geometric_interleave"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_odd",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedGeometricOddTerms",
+      "purpose": "Interleaved Geometric Odd Terms. Formal statement: theorem helper_geometric_interleave_odd (A B r s : \u211d) (n : \u2115) : helper_geometric_interleave A B r s (2*n+1) = B*s^n"
+    },
+    {
+      "id": "support.ch03.helper_geometric_root_limit",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_root_limit",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootsOfWeightedGeometricParityTerms",
+      "purpose": "Roots Of Weighted Geometric Parity Terms. Formal statement: theorem helper_geometric_root_limit (A r : \u211d) (hA : 0<A) (hr : 0<r) (j : \u2115) : Tendsto (fun n : \u2115 => (A*r^n)^(1/(((2*n+j:\u2115):\u211d)+1))) atTop (\ud835\udcdd (r^(1/(2:\u211d))))"
+    },
+    {
+      "id": "support.ch03.helper_geometric_interleave_positive",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_geometric_interleave"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_positive",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedGeometricTermsArePositive",
+      "purpose": "Interleaved Geometric Terms Are Positive. Formal statement: theorem helper_geometric_interleave_positive (A B r s : \u211d) (hA : 0<A) (hB : 0<B) (hr : 0<r) (hs : 0<s) (n : \u2115) : 0 < helper_geometric_interleave A B r s n"
+    },
+    {
+      "id": "support.ch03.helper_geometric_interleave_roots",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P074L045.theorem_3_33_roots",
+        "support.ch03.helper_parity_upper_lower",
+        "support.ch03.helper_geometric_interleave",
+        "support.ch03.helper_geometric_interleave_even",
+        "support.ch03.helper_geometric_interleave_odd",
+        "support.ch03.helper_geometric_root_limit"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_roots",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UpperLowerRootLimitsOfInterleavedGeometricTerms",
+      "purpose": "Upper Lower Root Limits Of Interleaved Geometric Terms. Formal statement: theorem helper_geometric_interleave_roots (A B r s : \u211d) (hA : 0<A) (hB : 0<B) (hr : 0<r) (hs : 0<s) : definition_3_16_lower (theorem_3_33_roots (helper_geometric_interleave A B r s)) = min ((r^(1/(2:\u211d)):\u211d):EReal) ((s^(1/(2:\u211d)):\u211d):EReal) \u2227 definition_3_16_upper (theorem_3_33_roots (helper_geometric_interleave A B r s)) = max ((r^(1/(2:\u211d)):\u211d):EReal) ((s^(1/(2:\u211d)):\u211d):EReal)"
+    },
+    {
+      "id": "support.ch03.helper_geometric_interleave_ratios",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_geometric_interleave",
+        "support.ch03.helper_geometric_interleave_even",
+        "support.ch03.helper_geometric_interleave_odd"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_ratios",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatiosOfInterleavedGeometricTerms",
+      "purpose": "Ratios Of Interleaved Geometric Terms. Formal statement: theorem helper_geometric_interleave_ratios (A B r s : \u211d) (hA : 0<A) (hB : 0<B) (hr : 0<r) (hs : 0<s) (n : \u2115) : (helper_geometric_interleave A B r s (2*n+1)/helper_geometric_interleave A B r s (2*n)) = (B/A)*(s/r)^n \u2227 (helper_geometric_interleave A B r s (2*n+1+1)/helper_geometric_interleave A B r s (2*n+1)) = (A*r/B)*(r/s)^n"
+    },
+    {
+      "id": "support.ch03.helper_geometric_interleave_norm_ratio",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_geometric_interleave",
+        "support.ch03.helper_geometric_interleave_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_geometric_interleave_norm_ratio",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveInterleavedSeriesNormRatios",
+      "purpose": "Positive Interleaved Series Norm Ratios. Formal statement: theorem helper_geometric_interleave_norm_ratio (A B r s : \u211d) (hA : 0<A) (hB : 0<B) (hr : 0<r) (hs : 0<s) (n : \u2115) : \u2016helper_geometric_interleave A B r s (n+1)\u2016/\u2016helper_geometric_interleave A B r s n\u2016 = helper_geometric_interleave A B r s (n+1)/helper_geometric_interleave A B r s n"
+    },
+    {
+      "id": "support.ch03.helper_weighted_geometric_root_limit",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_weighted_geometric_root_limit",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NthRootsOfWeightedGeometricSequences",
+      "purpose": "Nth Roots Of Weighted Geometric Sequences. Formal statement: theorem helper_weighted_geometric_root_limit (C \u03b2 : \u211d) (hC : 0<C) (h\u03b2 : 0<\u03b2) : definition_3_1 (fun n : \u2115 => (C*\u03b2^n)^(1/((n:\u211d)+1))) \u03b2"
+    },
+    {
+      "id": "support.ch03.helper_nonnegative_upper_lower_limits",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P066L025.theorem_3_19",
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P066L003.examples_3_18c",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_nonnegative_upper_lower_limits",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeSequencesHaveNonnegativeExtendedLimits",
+      "purpose": "Nonnegative Sequences Have Nonnegative Extended Limits. Formal statement: theorem helper_nonnegative_upper_lower_limits (u : \u2115 \u2192 \u211d) (hu : \u2200 n, 0 \u2264 u n) : (0:EReal) \u2264 definition_3_16_lower u \u2227 (0:EReal) \u2264 definition_3_16_upper u"
+    },
+    {
+      "id": "support.ch03.helper_eventual_nonzero_root_ratio",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P074L045.theorem_3_33_roots",
+        "P077L013.theorem_3_37_upper",
+        "support.ch03.helper_upper_eq_limsup"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_eventual_nonzero_root_ratio",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventualNonzeroComplexRatioRootComparison",
+      "purpose": "Eventual Nonzero Complex Ratio Root Comparison. Formal statement: theorem helper_eventual_nonzero_root_ratio (a : \u2115 \u2192 \u2102) (ha : \u2200\u1da0 n in atTop, a n \u2260 0) : definition_3_16_upper (theorem_3_33_roots a) \u2264 definition_3_16_upper (fun n => \u2016a (n+1)\u2016/\u2016a n\u2016)"
+    },
+    {
+      "id": "support.ch03.helper_root_inconclusive_ratio_diverges",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P065L008.definition_3_16_upper",
+        "P066L003.examples_3_18c",
+        "P068L003.definition_3_21_diverges",
+        "P074L045.theorem_3_33_roots",
+        "P075L030.theorem_3_34_diverges",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_root_inconclusive_ratio_diverges",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RatioRootInequalities.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootInconclusiveButRatioDivergentCounterexample",
+      "purpose": "Root Inconclusive But Ratio Divergent Counterexample. Formal statement: theorem helper_root_inconclusive_ratio_diverges : definition_3_16_upper (theorem_3_33_roots (fun _ : \u2115 => (1:\u2102))) = 1 \u2227 (\u2200 _n : \u2115, 1 \u2264 \u2016(1:\u2102)\u2016/\u2016(1:\u2102)\u2016) \u2227 definition_3_21_diverges (fun _ : \u2115 => (1:\u2102))"
+    },
+    {
+      "id": "support.ch03.helper_source_reciprocal",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_source_reciprocal",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeExtendedReciprocalWithInfiniteZeroInverse",
+      "purpose": "Nonnegative Extended Reciprocal With Infinite Zero Inverse. Formal statement: def helper_source_reciprocal (\u03b1 : EReal) : EReal := if \u03b1=0 then \u22a4 else \u03b1\u207b\u00b9"
+    },
+    {
+      "id": "support.ch03.helper_radius_product_criterion",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_source_reciprocal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_radius_product_criterion",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RadiusInequalitiesImplyRootProductTests",
+      "purpose": "Radius Inequalities Imply Root Product Tests. Formal statement: theorem helper_radius_product_criterion (\u03b1 : EReal) (h\u03b1 : 0 \u2264 \u03b1) (r : \u211d) (hr : 0 \u2264 r) : ((r:EReal) < helper_source_reciprocal \u03b1 \u2192 (r:EReal)*\u03b1 < 1) \u2227 (helper_source_reciprocal \u03b1 < (r:EReal) \u2192 1 < (r:EReal)*\u03b1)"
+    },
+    {
+      "id": "support.ch03.helper_power_series_root_identity",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P074L045.theorem_3_33_roots"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_power_series_root_identity",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesTermRootFactorization",
+      "purpose": "Power Series Term Root Factorization. Formal statement: theorem helper_power_series_root_identity (c : \u2115 \u2192 \u2102) (z : \u2102) (n : \u2115) : theorem_3_33_roots (fun n => definition_3_38 c z (n+1)) n = \u2016z\u2016*theorem_3_33_roots (fun n => c (n+1)) n"
+    },
+    {
+      "id": "support.ch03.helper_power_series_upper_root",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P065L008.definition_3_16_upper",
+        "P074L045.theorem_3_33_roots",
+        "P078L028.theorem_3_39_alpha",
+        "support.ch03.helper_upper_eq_limsup",
+        "support.ch03.helper_power_series_root_identity"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_power_series_upper_root",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UpperRootLimitOfPowerSeriesTerms",
+      "purpose": "Upper Root Limit Of Power Series Terms. Formal statement: theorem helper_power_series_upper_root (c : \u2115 \u2192 \u2102) (z : \u2102) : definition_3_16_upper (theorem_3_33_roots (fun n => definition_3_38 c z (n+1))) = (\u2016z\u2016:EReal)*theorem_3_39_alpha c"
+    },
+    {
+      "id": "support.ch03.helper_ordered_series_shift_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ordered_series_shift_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSeriesConvergenceIgnoresFinitePrefixes",
+      "purpose": "Ordered Series Convergence Ignores Finite Prefixes. Formal statement: theorem helper_ordered_series_shift_iff {E : Type*} [NormedAddCommGroup E] (a : \u2115 \u2192 E) (k : \u2115) : definition_3_21_converges (fun n => a (n+k)) \u2194 definition_3_21_converges a"
+    },
+    {
+      "id": "support.ch03.helper_complex_real_series_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_complex_real_series_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RealSeriesConvergenceAgreesWithComplexEmbedding",
+      "purpose": "Real Series Convergence Agrees With Complex Embedding. Formal statement: theorem helper_complex_real_series_iff (a : \u2115 \u2192 \u211d) : definition_3_21_converges (fun n => (a n:\u2102)) \u2194 definition_3_21_converges a"
+    },
+    {
+      "id": "support.ch03.helper_power_series_at_zero",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_ordered_series_shift_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_power_series_at_zero",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryPowerSeriesConvergesAtZero",
+      "purpose": "Every Power Series Converges At Zero. Formal statement: theorem helper_power_series_at_zero (c : \u2115 \u2192 \u2102) : definition_3_21_converges (definition_3_38 c 0)"
+    },
+    {
+      "id": "support.ch03.helper_reciprocal_power_coefficient_radius",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P066L003.examples_3_18c",
+        "P074L045.theorem_3_33_roots",
+        "P078L028.theorem_3_39_alpha",
+        "P078L028.theorem_3_39_radius",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_p_series_roots",
+        "support.ch03.helper_source_reciprocal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_reciprocal_power_coefficient_radius",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalPowerCoefficientSeriesHaveUnitRadius",
+      "purpose": "Reciprocal Power Coefficient Series Have Unit Radius. Formal statement: theorem helper_reciprocal_power_coefficient_radius (k : \u2115) : theorem_3_39_radius (fun n : \u2115 => 1/(n:\u2102)^k) = 1"
+    },
+    {
+      "id": "support.ch03.helper_unit_circle_geometric_bound",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_unit_circle_geometric_bound",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/PowerSeriesExamples.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UnitCircleGeometricPartialSumsBounded",
+      "purpose": "Unit Circle Geometric Partial Sums Bounded. Formal statement: theorem helper_unit_circle_geometric_bound (z : \u2102) (hz : \u2016z\u2016=1) (hz1 : z \u2260 1) (n : \u2115) : \u2016\u2211 i \u2208 Finset.range n, z^i\u2016 \u2264 2/\u2016z-1\u2016"
+    },
+    {
+      "id": "support.ch03.helper_cauchy_sqrt_bound",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_cauchy_sqrt_bound",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesOperations.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalSquareRootProductLowerBound",
+      "purpose": "Reciprocal Square Root Product Lower Bound. Formal statement: theorem helper_cauchy_sqrt_bound (n k : \u2115) (hk : k \u2264 n) : (2:\u211d)/(n+2) \u2264 1/Real.sqrt (((n-k:\u2115):\u211d)+1) / Real.sqrt ((k:\u211d)+1)"
+    },
+    {
+      "id": "support.ch03.helper_power_cauchy_identity",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P082L009.definition_3_48"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_power_cauchy_identity",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbelProduct.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerWeightedCauchyProductIdentity",
+      "purpose": "Power Weighted Cauchy Product Identity. Formal statement: theorem helper_power_cauchy_identity (a b : \u2115 \u2192 \u2102) (z : \u2102) (n : \u2115) : definition_3_48 (fun k => a k*z^k) (fun k => b k*z^k) n = definition_3_48 a b n*z^n"
     }
   ],
   "source_issues": [
@@ -223776,6 +225565,13 @@
       "reason": "The proof asserts norm(an)<norm(aN)*beta^(-N)*beta^n for n>=N. At n=N and positive beta it is equality, not strict inequality. A non-strict version or n>N restriction preserves the proof.",
       "resolution_required": "Keep the printed original unverified. Separate declarations establish equality at the initial index, the non-strict bound for n>=N, and the strict bound for n>N.",
       "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ratio_majorant_initial_equality"
+    },
+    {
+      "id": "ROOT-RATIO-INCONCLUSIVENESS",
+      "status": "open",
+      "reason": "PDF77 printed68 lines6-8 assert that an inconclusive root test implies an inconclusive ratio test. The constant sequence a_n=1 has root limit one, but satisfies the divergence clause of Theorem3.34 with every ratio equal to one.",
+      "resolution_required": "Preserve the unqualified original as disputed. Prove convergence dominance, the corrected exclusion of ratio-test convergence when the root upper limit is one, and an explicit constant-sequence counterexample separately.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_root_inconclusive_ratio_diverges"
     }
   ]
 }

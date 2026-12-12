@@ -413,3 +413,24 @@ parts prove absolute summability as well as ordered convergence; the divergence
 parts contradict the necessary vanishing of terms. Boundary examples retain
 both convergence possibilities. Corrected geometric bounds distinguish n=N
 from n>N and preserve the unverified printed original separately.
+
+
+Power-series radius uses the source reciprocal convention explicitly: alpha=0
+has radius positive infinity. Mathlib EReal inverse at zero is zero, so it is
+not used unconditionally. Positive-index root coefficients are shifted with
+proved convergence bridges. All five examples include boundary behavior.
+
+Dirichlet uses ordered partial sums and the printed finite-block estimate.
+Absolute convergence is ordered convergence of norms, proved equivalent to
+Mathlib summability of those nonnegative real terms. Conditional convergence
+retains ordered convergence and failure of absolute convergence. The Cauchy
+square counterexample is real-valued, hence also a complex-series example via
+the existing real/complex embedding bridge. Its quantitative term lower bound
+is proved, not merely non-summability.
+
+Mertens preserves exactly one absolutely convergent factor. Its proof establishes
+the triangular partial-sum identity and applies Mathlib Tannery to the finite
+convolutions, with a summable majorant from bounded partial sums of the other
+factor. Abel's product theorem uses the pinned complex Abel limit theorem and
+absolute products inside the unit disk, then uniqueness of the boundary limit.
+Remark 3.46 remains pending for its forward references to rearrangements.

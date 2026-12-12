@@ -2640,7 +2640,15 @@
       "P075L030.theorem_3_34_converges",
       "P075L030.theorem_3_34_diverges",
       "P075L030.theorem_3_34_boundary",
-      "P075L030.theorem_3_34_majorant"
+      "P075L030.theorem_3_34_majorant",
+      "P076L014.examples_3_35a_sequence",
+      "P076L014.examples_3_35b_sequence",
+      "P076L014.examples_3_35a_roots",
+      "P076L014.examples_3_35b_roots",
+      "P076L014.examples_3_35a_ratios",
+      "P076L014.examples_3_35b_ratios",
+      "P076L014.examples_3_35b_initial_terms",
+      "P076L014.examples_3_35_converge"
     ],
     "excluded_ids": [
       "P076L001",
@@ -2666,7 +2674,14 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P077L003.remarks_3_36",
-      "P077L013.theorem_3_37"
+      "P077L013.theorem_3_37",
+      "P077L006.root_ratio_inconclusive_original",
+      "P077L013.theorem_3_37_minorant",
+      "P077L013.theorem_3_37_upper",
+      "P077L013.theorem_3_37_lower",
+      "P077L003.remarks_3_36_convergence",
+      "P077L003.remarks_3_36_root_nonvanishing",
+      "P077L003.remarks_3_36_ratio_nonvanishing"
     ],
     "excluded_ids": [
       "P077L001",
@@ -2698,7 +2713,30 @@
       "P077L013.theorem_3_37",
       "P078L011.definition_3_38",
       "P078L028.theorem_3_39",
-      "P078L048.examples_3_40"
+      "P078L048.examples_3_40",
+      "P077L013.theorem_3_37_minorant",
+      "P077L013.theorem_3_37_upper",
+      "P077L013.theorem_3_37_lower",
+      "P078L028.theorem_3_39_alpha",
+      "P078L028.theorem_3_39_radius",
+      "P078L028.theorem_3_39_radius_conventions",
+      "P078L028.theorem_3_39_inside",
+      "P078L028.theorem_3_39_outside",
+      "P078L048.examples_3_40a_coefficients",
+      "P078L048.examples_3_40b_coefficients",
+      "P078L048.examples_3_40d_coefficients",
+      "P078L048.examples_3_40e_coefficients",
+      "P078L048.examples_3_40a_radius",
+      "P078L048.examples_3_40a",
+      "P078L048.examples_3_40b_radius",
+      "P078L048.examples_3_40b",
+      "P078L048.examples_3_40c_radius",
+      "P078L048.examples_3_40c_boundary",
+      "P078L048.examples_3_40d_radius",
+      "P078L048.examples_3_40e_radius",
+      "P078L048.examples_3_40d_at_one",
+      "P078L048.examples_3_40d_boundary",
+      "P078L048.examples_3_40e_boundary"
     ],
     "excluded_ids": [
       "P078L001",
@@ -2731,7 +2769,23 @@
     "item_ids": [
       "P078L048.examples_3_40",
       "P079L014.theorem_3_41",
-      "P079L040.theorem_3_42"
+      "P079L040.theorem_3_42",
+      "P078L048.examples_3_40a_coefficients",
+      "P078L048.examples_3_40b_coefficients",
+      "P078L048.examples_3_40d_coefficients",
+      "P078L048.examples_3_40e_coefficients",
+      "P078L048.examples_3_40a_radius",
+      "P078L048.examples_3_40a",
+      "P078L048.examples_3_40b_radius",
+      "P078L048.examples_3_40b",
+      "P078L048.examples_3_40c_radius",
+      "P078L048.examples_3_40c_boundary",
+      "P078L048.examples_3_40d_radius",
+      "P078L048.examples_3_40e_radius",
+      "P078L048.examples_3_40d_at_one",
+      "P078L048.examples_3_40d_boundary",
+      "P078L048.examples_3_40e_boundary",
+      "P079L040.theorem_3_42_tail_bound"
     ],
     "excluded_ids": [
       "P079L001",
@@ -2763,7 +2817,9 @@
       "P080L020.theorem_3_43",
       "P080L032.theorem_3_44",
       "P080L048.absolute_convergence",
-      "P080L052.theorem_3_45"
+      "P080L052.theorem_3_45",
+      "P079L040.theorem_3_42_tail_bound",
+      "P080L032.theorem_3_44_geometric_bound"
     ],
     "excluded_ids": [
       "P080L001",
@@ -2795,7 +2851,10 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P081L012.remarks_3_46",
-      "P081L038.theorem_3_47"
+      "P081L038.theorem_3_47",
+      "P081L012.remarks_3_46_conditional",
+      "P081L012.remarks_3_46_positive",
+      "P081L012.remarks_3_46_alternating_harmonic"
     ],
     "excluded_ids": [
       "P081L001",
@@ -2825,7 +2884,12 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P082L009.definition_3_48",
-      "P082L027.example_3_49"
+      "P082L027.example_3_49",
+      "P082L027.example_3_49_terms",
+      "P082L027.example_3_49_conditional",
+      "P082L027.example_3_49_product_formula",
+      "P082L027.example_3_49_product_bound",
+      "P082L027.example_3_49_divergent"
     ],
     "excluded_ids": [
       "P082L001",
@@ -2852,7 +2916,13 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P082L027.example_3_49",
-      "P083L025.theorem_3_50"
+      "P083L025.theorem_3_50",
+      "P082L027.example_3_49_terms",
+      "P082L027.example_3_49_conditional",
+      "P082L027.example_3_49_product_formula",
+      "P082L027.example_3_49_product_bound",
+      "P082L027.example_3_49_divergent",
+      "P083L025.theorem_3_50_partial_sum"
     ],
     "excluded_ids": [
       "P083L001",
@@ -2879,7 +2949,8 @@
     "item_ids": [
       "P083L025.theorem_3_50",
       "P084L027.theorem_3_51",
-      "P084L040.definition_3_52"
+      "P084L040.definition_3_52",
+      "P083L025.theorem_3_50_partial_sum"
     ],
     "excluded_ids": [
       "P084L001",
