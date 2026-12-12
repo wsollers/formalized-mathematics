@@ -54,3 +54,17 @@ source PDF, or index was changed. No source text was retrieved.
 `coverage/manifest.json` deliberately has null source identity and page count,
 and empty page/item arrays. Zero recorded items is not a book inventory count.
 The bootstrap checker cannot accept a completed book or source-backed claims.
+
+## User-supplied supplementary reference
+
+The user subsequently supplied
+[Lecture Notes on Natural Deduction](https://www.cs.cmu.edu/~fp/courses/15317-s23/lectures/02-natded.pdf).
+Its first page identifies **Frank Pfenning**, CMU **15-317: Constructive Logic**,
+**Lecture 2, January 19, 2023**. The PDF has 16 pages. Its introduction cites
+Prawitz (1965), but this document is Pfenning's lecture, not the requested
+Prawitz book. It introduces intuitionistic propositional natural deduction.
+
+The link is recorded as a supplementary reference only. It does not establish
+Prawitz's source identity, book inventory, or coverage, and does not resolve
+the source-access blocker. No lecture content has been counted as Prawitz
+mathematics or added to its Lean library.
