@@ -9,7 +9,7 @@ Definitions are counted separately from propositions; the verified item count
 is not a theorem count. Source axioms describing a field are properties of
 Mathlib structures, not new Lean axioms. No proof placeholders are admitted.
 
-The implementation follows source order through Theorem 1.33,
+The implementation follows source order through Theorem 1.35,
 retaining two disputed passages as inventoried rather than verified.
 The entire body has a paragraph-candidate register, but its full mathematical
 inventory is unfinished. Only image-reviewed items are eligible for proofs or
@@ -115,8 +115,18 @@ verification. Unreviewed paragraphs are never promoted by successful compilation
   Internal proof computations for 1.33 are linked to the enclosing results;
   the source's square-root proof is not claimed as a separate formal derivation.
 
-Finite complex sums, Schwarz's inequality, Euclidean spaces, topology and
-integration still require subsequent source review and representation decisions.
+- **1.34–1.35:** Finite complex sequences use `Fin n → ℂ`; index `j`
+  corresponds to printed index `j+1`. The sum uses `Finset.univ`. The result
+  also holds for the empty sequence, without weakening any source hypothesis.
+  The Schwarz inequality retains conjugation on the second sequence. Its
+  proof follows Rudin: a zero sum of squared norms forces every term to zero;
+  otherwise the sum is positive. A pointwise coordinate-expansion helper
+  derives the printed residual identity, whose nonnegativity gives the result.
+  Local A, B, C abbreviations are explicit `let` bindings in that identity.
+  The existing norm/absolute-value bridge applies to all these formulas.
+
+Euclidean spaces, topology and integration still require subsequent source
+review and representation decisions.
 
 ## Compiler checks and foundational assumptions
 

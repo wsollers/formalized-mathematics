@@ -3693,5 +3693,125 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33e",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexTriangleInequality",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P024L022.notation_1_34",
+    "kind": "notation",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 24,
+      "printed_page": "15",
+      "line_start": 22,
+      "line_end": 24
+    },
+    "original_identifier": "1.34",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Finite complex sums, represented by Fin n with source index j+1 corresponding to index j.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.notation_1_34",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FiniteComplexSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
+  },
+  {
+    "id": "P024L037.schwarz_zero_sum",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 24,
+      "printed_page": "15",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "1.35 proof",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "If the sum of squared absolute values is zero, every term is zero.",
+    "dependencies": [
+      "P023L044.theorem_1_33a"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.schwarz_zero_sum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SchwarzZeroSumForcesZeroTerms",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
+  },
+  {
+    "id": "P024L036.schwarz_residual_identity",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 24,
+      "printed_page": "15",
+      "line_start": 36,
+      "line_end": 45
+    },
+    "original_identifier": "1.35 proof",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "For A=sum |a|², B=sum |b|², C=sum a conjugate(b), the sum of |Ba-Cb|² equals B(AB-|C|²).",
+    "dependencies": [
+      "P024L022.notation_1_34",
+      "support.helper_schwarz_summand",
+      "P023L030.complex_conjugate_product"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.schwarz_residual_identity",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SchwarzResidualSumIdentity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
+  },
+  {
+    "id": "P025L003.schwarz_residual_nonnegative",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 25,
+      "printed_page": "16",
+      "line_start": 3,
+      "line_end": 4
+    },
+    "original_identifier": "1.35 proof",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The residual product B(AB-|C|²) is nonnegative because it is a sum of squares.",
+    "dependencies": [
+      "P024L036.schwarz_residual_identity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.schwarz_residual_nonnegative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SchwarzResidualNonnegative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
+  },
+  {
+    "id": "P024L029.theorem_1_35",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 24,
+      "printed_page": "15",
+      "line_start": 29,
+      "line_end": 34
+    },
+    "original_identifier": "1.35",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The squared absolute value of the sum a_j conjugate(b_j) is at most the product of the sums of their squared absolute values.",
+    "dependencies": [
+      "P024L022.notation_1_34",
+      "P024L037.schwarz_zero_sum",
+      "P025L003.schwarz_residual_nonnegative",
+      "support.complex_absolute_value_eq_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_35",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexSchwarzInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
   }
 ]

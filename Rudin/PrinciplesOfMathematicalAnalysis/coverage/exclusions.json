@@ -1802,5 +1802,74 @@
       "P023L049.theorem_1_33d",
       "P023L051.theorem_1_33e"
     ]
+  },
+  "P024L022": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+    "covered_by": [
+      "P024L022.notation_1_34"
+    ]
+  },
+  "P024L026": {
+    "source_review": "image-reviewed",
+    "reason": "Expository introduction names Schwarz inequality; statement registered at 1.35.",
+    "covered_by": [
+      "P024L029.theorem_1_35"
+    ]
+  },
+  "P024L029": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+    "covered_by": [
+      "P024L029.theorem_1_35"
+    ]
+  },
+  "P024L032": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+    "covered_by": [
+      "P024L029.theorem_1_35"
+    ]
+  },
+  "P024L034": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+    "covered_by": [
+      "P024L029.theorem_1_35"
+    ]
+  },
+  "P024L036": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+    "covered_by": [
+      "P024L037.schwarz_zero_sum",
+      "P024L036.schwarz_residual_identity"
+    ]
+  },
+  "P024L040": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+    "covered_by": [
+      "P024L036.schwarz_residual_identity"
+    ]
+  },
+  "P024L042": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+    "covered_by": [
+      "P024L036.schwarz_residual_identity"
+    ]
+  },
+  "P025L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page header with no mathematical assertion.",
+    "covered_by": []
+  },
+  "P025L003": {
+    "source_review": "image-reviewed",
+    "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+    "covered_by": [
+      "P025L003.schwarz_residual_nonnegative"
+    ]
   }
 }

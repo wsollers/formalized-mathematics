@@ -253,14 +253,14 @@
       "printed_page": "15",
       "source_text_sha256": "7b7ccb243a295c9868cda5cb2d0fdbd33cf0edb5b6963347bbb78e289cc70bd4",
       "line_count": 45,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 25,
       "printed_page": "16",
       "source_text_sha256": "4f2a8c3d8a9b7042fb0533e88881231f760d080b7902f31ad9642e258b051aa1",
       "line_count": 48,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 26,
@@ -113632,8 +113632,8 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P024L022",
-      "kind": "source-candidate",
+      "id": "P024L022.notation_1_34",
+      "kind": "notation",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113642,184 +113642,114 @@
         "line_start": 22,
         "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.34",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Finite complex sums, represented by Fin n with source index j+1 corresponding to index j.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.notation_1_34",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FiniteComplexSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
     },
     {
-      "id": "P024L026",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 26,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L029",
-      "kind": "source-candidate",
+      "id": "P024L029.theorem_1_35",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 24,
         "printed_page": "15",
         "line_start": 29,
-        "line_end": 30
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L032",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 32,
-        "line_end": 32
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L034",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 34,
         "line_end": 34
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.35",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The squared absolute value of the sum a_j conjugate(b_j) is at most the product of the sums of their squared absolute values.",
+      "dependencies": [
+        "P024L022.notation_1_34",
+        "P024L037.schwarz_zero_sum",
+        "P025L003.schwarz_residual_nonnegative",
+        "support.complex_absolute_value_eq_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_35",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexSchwarzInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
     },
     {
-      "id": "P024L036",
-      "kind": "source-candidate",
+      "id": "P024L036.schwarz_residual_identity",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 24,
         "printed_page": "15",
         "line_start": 36,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L040",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 40,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L042",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 42,
         "line_end": 45
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.35 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "For A=sum |a|\u00b2, B=sum |b|\u00b2, C=sum a conjugate(b), the sum of |Ba-Cb|\u00b2 equals B(AB-|C|\u00b2).",
+      "dependencies": [
+        "P024L022.notation_1_34",
+        "support.helper_schwarz_summand",
+        "P023L030.complex_conjugate_product"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.schwarz_residual_identity",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SchwarzResidualSumIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
     },
     {
-      "id": "P025L001",
-      "kind": "source-candidate",
+      "id": "P024L037.schwarz_zero_sum",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
-        "pdf_page": 25,
-        "printed_page": "16",
-        "line_start": 1,
-        "line_end": 1
+        "pdf_page": 24,
+        "printed_page": "15",
+        "line_start": 37,
+        "line_end": 38
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.35 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "If the sum of squared absolute values is zero, every term is zero.",
+      "dependencies": [
+        "P023L044.theorem_1_33a"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.schwarz_zero_sum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SchwarzZeroSumForcesZeroTerms",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
     },
     {
-      "id": "P025L003",
-      "kind": "source-candidate",
+      "id": "P025L003.schwarz_residual_nonnegative",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 25,
         "printed_page": "16",
         "line_start": 3,
-        "line_end": 5
+        "line_end": 4
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.35 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The residual product B(AB-|C|\u00b2) is nonnegative because it is a sum of squares.",
+      "dependencies": [
+        "P024L036.schwarz_residual_identity"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.schwarz_residual_nonnegative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SchwarzResidualNonnegative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
     },
     {
       "id": "P025L007",
@@ -218188,6 +218118,75 @@
         "P023L049.theorem_1_33d",
         "P023L051.theorem_1_33e"
       ]
+    },
+    "P024L022": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+      "covered_by": [
+        "P024L022.notation_1_34"
+      ]
+    },
+    "P024L026": {
+      "source_review": "image-reviewed",
+      "reason": "Expository introduction names Schwarz inequality; statement registered at 1.35.",
+      "covered_by": [
+        "P024L029.theorem_1_35"
+      ]
+    },
+    "P024L029": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+      "covered_by": [
+        "P024L029.theorem_1_35"
+      ]
+    },
+    "P024L032": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+      "covered_by": [
+        "P024L029.theorem_1_35"
+      ]
+    },
+    "P024L034": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+      "covered_by": [
+        "P024L029.theorem_1_35"
+      ]
+    },
+    "P024L036": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+      "covered_by": [
+        "P024L037.schwarz_zero_sum",
+        "P024L036.schwarz_residual_identity"
+      ]
+    },
+    "P024L040": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+      "covered_by": [
+        "P024L036.schwarz_residual_identity"
+      ]
+    },
+    "P024L042": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+      "covered_by": [
+        "P024L036.schwarz_residual_identity"
+      ]
+    },
+    "P025L001": {
+      "source_review": "image-reviewed",
+      "reason": "Page header with no mathematical assertion.",
+      "covered_by": []
+    },
+    "P025L003": {
+      "source_review": "image-reviewed",
+      "reason": "Reviewed mathematical content registered separately with image-corrected formulas.",
+      "covered_by": [
+        "P025L003.schwarz_residual_nonnegative"
+      ]
     }
   },
   "page_audits": {
@@ -218804,10 +218803,38 @@
       ]
     },
     "24": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "7b7ccb243a295c9868cda5cb2d0fdbd33cf0edb5b6963347bbb78e289cc70bd4",
-      "scope_note": "Proof of 1.33 image-reviewed through line 20. Continue at Notation 1.34, line 22; 1.35 is not yet inventoried or formalized."
+      "scope_note": "Full page reviewed: proof of 1.33, finite-sum notation 1.34, and statement and residual-sum proof of 1.35.",
+      "item_ids": [
+        "P024L022.notation_1_34",
+        "P024L037.schwarz_zero_sum",
+        "P024L036.schwarz_residual_identity",
+        "P024L029.theorem_1_35"
+      ],
+      "excluded_ids": [
+        "P024L001",
+        "P024L003",
+        "P024L007",
+        "P024L009",
+        "P024L012",
+        "P024L020",
+        "P024L022",
+        "P024L026",
+        "P024L029",
+        "P024L032",
+        "P024L034",
+        "P024L036",
+        "P024L040",
+        "P024L042"
+      ]
+    },
+    "25": {
+      "status": "in-progress",
+      "method": "image-reviewed",
+      "source_text_sha256": "4f2a8c3d8a9b7042fb0533e88881231f760d080b7902f31ad9642e258b051aa1",
+      "scope_note": "Conclusion of the proof of 1.35 reviewed through OCR line 5. Euclidean spaces beginning at Definition 1.36 remain pending."
     }
   },
   "supporting_declarations": [
@@ -218944,6 +218971,19 @@
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_absolute_value_eq_norm",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValueIsNorm",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+    },
+    {
+      "id": "support.helper_schwarz_summand",
+      "kind": "supporting-lemma",
+      "status": "verified",
+      "purpose": "Pointwise coordinate expansion of |Ba-Cb|\u00b2, used to derive the source residual sum identity.",
+      "dependencies": [
+        "support.complex_absolute_value_eq_norm",
+        "P023L030.complex_conjugate_product"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_schwarz_summand",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SchwarzSummandExpansion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
     }
   ],
   "source_issues": [
@@ -218952,7 +218992,7 @@
       "status": "open",
       "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
       "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-      "reviewed_scope": "PDF 1-23 fully audited; PDF 24 partially audited through the proof of 1.33, OCR line 20. No library repair or alternate edition substitution performed."
+      "reviewed_scope": "PDF 1-24 fully audited; PDF 25 partially audited through the proof of 1.35, OCR line 5. No library repair or alternate edition substitution performed."
     },
     {
       "id": "FULL-BOOK-INVENTORY",

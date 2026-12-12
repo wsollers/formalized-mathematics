@@ -132,5 +132,18 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_absolute_value_eq_norm",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValueIsNorm",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "support.helper_schwarz_summand",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Pointwise coordinate expansion of |Ba-Cb|², used to derive the source residual sum identity.",
+    "dependencies": [
+      "support.complex_absolute_value_eq_norm",
+      "P023L030.complex_conjugate_product"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_schwarz_summand",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SchwarzSummandExpansion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
   }
 ]

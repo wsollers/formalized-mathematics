@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-11. Source-ordered work reaches the end of **Theorem 1.33**,
-with **160 verified source declarations**, **11 verified supporting lemmas**,
-and their **171 verified direct aliases**. Two disputed source passages remain
+Updated 2026-12-11. Source-ordered work reaches the end of **Theorem 1.35**,
+with **165 verified source declarations**, **12 verified supporting lemmas**,
+and their **177 verified direct aliases**. Two disputed source passages remain
 inventoried and unverified. No full-book inventory or proof-completion claim
 is made.
 
@@ -17,20 +17,20 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 23 (PDF 1–23) |
-| Partially audited page | PDF 24 |
-| Verified source declarations | 160 |
+| Fully image-audited pages | 24 (PDF 1–24) |
+| Partially audited page | PDF 25 |
+| Verified source declarations | 165 |
 | Inventoried disputed source statements | 2 |
-| Direct aliases checked | 171 |
-| Verified supporting declarations counted separately | 11 |
-| Remaining unreviewed OCR paragraph candidates | 5,408 |
-| Reviewed candidate dispositions | 244 |
+| Direct aliases checked | 177 |
+| Verified supporting declarations counted separately | 12 |
+| Remaining unreviewed OCR paragraph candidates | 5,398 |
+| Reviewed candidate dispositions | 254 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-160 verified entries include definitions, examples, identities, claims,
+165 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -70,6 +70,12 @@ Completed mathematics, in book order:
   triangle inequality. A separate helper identifies this absolute value with
   Mathlib's complex norm.
 
+- Notation 1.34 and Theorem 1.35: finite complex sums and Schwarz's
+  inequality. The proof follows the source's zero-sum case and residual-sum
+  expansion. The zero-case claim, residual identity, and nonnegativity claim
+  have separate reviewed source entries; the pointwise expansion is counted
+  separately as a supporting lemma.
+
 ## Disputed source statements
 
 - **Power estimate in 1.21**, PDF 19 / printed page 10, OCR lines 30–33:
@@ -91,7 +97,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-171 declarations, 342 constants including aliases. All 17 acceptance regression
+177 declarations, 354 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -103,11 +109,11 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Notation 1.34**, printed page 15 / PDF 24, OCR line 22:
-finite complex sums. Theorem 1.35 (Schwarz's inequality) follows, with its
-proof continuing on PDF 25. Keep the separate Dedekind-cut construction in
-the Chapter 1 appendix in the inventory; the Mathlib witness used for 1.19
-does not stand in for that construction.
+Continue at **Definition 1.36**, printed page 16 / PDF 25, OCR line 9:
+Euclidean spaces, coordinate operations, inner products, and norms. Theorem
+1.37 follows. Keep the separate Dedekind-cut construction in the Chapter 1
+appendix in the inventory; the Mathlib witness used for 1.19 does not stand
+in for that construction.
 Exercise subparts and substantive unnumbered claims throughout the remainder
 of all eleven chapters still need image review and formalization.
 
