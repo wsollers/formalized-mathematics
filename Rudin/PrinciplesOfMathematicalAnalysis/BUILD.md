@@ -70,5 +70,8 @@ entries. Its five disputed printed originals remain excluded from verified count
 
 Chapter 4 uses `Chapter04/build.ps1` and `Chapter04/build.sh`. The book imports
 the chapter aggregate. The modules through InfiniteLimits cover the body
-of the chapter. Exercise modules follow in the same cascade. The two disputed
+of the chapter. The same cascade builds ExercisesClosure,
+ExercisesLines, ExercisesUniform, ExercisesReal, ExercisesRational,
+ExercisesDistance, ExercisesConvex, ExercisesSums, and SourceDetails. The last
+module checks additional source claims and the alternative proof for Exercise 11. The two disputed
 implications of the printed 4.33 are tracked under EXTENDED-LIMIT-ISOLATED-POINT.

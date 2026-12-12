@@ -1,10 +1,10 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Verified through the body of Chapter 4, Theorem 4.34,
+Updated 2026-12-12. Verified through Chapter 4, Exercise 26,
 with two disputed implications of the literal extended-limit definition.
 All 20 Chapter 4 pages and all 26 exercise statements have been image reviewed.
-The exercises are inventoried and pending. Chapter 4 contributes 92 verified
-source declarations and 15 supporting declarations. Twelve earlier disputed
+All 26 exercises are verified. Chapter 4 contributes 158 verified
+source declarations and 20 supporting declarations. Twelve earlier disputed
 originals remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -20,11 +20,13 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 111 (PDF 1–111) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,043 |
+| Verified source declarations | 1,109 |
 | Inventoried disputed source statements | 14 |
-| Total inventoried unverified source entries | 40 (14 disputed, 26 exercises) |
-| Direct aliases checked | 1,319 |
-| Verified supporting declarations counted separately | 276 |
+| Total inventoried unverified source entries | 14 (all disputed) |
+| Direct aliases checked | 1,390 |
+| Verified supporting declarations counted separately | 281 |
+| Chapter 4 verified source / supporting declarations | 158 / 20 |
+| Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
 | Remaining unreviewed OCR paragraph candidates | 3,881 |
@@ -34,7 +36,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,043 verified entries include definitions, examples, identities, claims,
+1,109 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -319,13 +321,23 @@ isometrically with the real line, preserving rational values.
   refutes literal finite agreement and uniqueness. The corrected results use
   nontrivial punctured approach. See REPRESENTATION.md for the precise convention.
 
+- Exercises 1–8 include continuous extension, compact graphs, two rational
+  plane functions with continuous line restrictions, and boundedness.
+- Exercises 9–13 include the diameter criterion, a subsequence proof of the
+  compact uniform continuity theorem, and dense extensions by two methods.
+- Exercises 14–19 include fixed points, open maps, jumps of floor and fractional
+  part, countability of simple discontinuities, the reciprocal-denominator
+  example and continuity from intermediate values and closed rational fibers.
+- Exercises 20–26 include distance functions, normality, convexity, pointwise
+  sums of closed sets and recovery of continuity through compact embeddings.
+
 ## Validation
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-1,319 declarations, 2,638 constants including aliases. All 17 acceptance regression
-tests passed. Full-book acceptance remains blocked by unreviewed later chapters,
-pending exercises, and disputed originals.
+1,390 declarations, 2,780 constants including aliases. All 17 acceptance regression
+tests passed. Strict full-book acceptance returned exit code 1 because the
+later chapters remain unaudited and disputed originals remain open.
 
 Compiler dependencies are confined to `propext`, `Classical.choice`, and
 `Quot.sound`; per-constant results and Lean source hashes are in
@@ -335,5 +347,6 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Exercise 4.1 on printed page 98 / PDF 107 begins the 26 pending exercises.
-Chapter 5 onward remains unreviewed. The PDF and OCR are outside Git.
+The next source position is Chapter 5, Differentiation, printed page 103 /
+PDF 112. No undisputed inventoried Chapter 4 entry remains pending.
+The PDF and OCR are outside Git.

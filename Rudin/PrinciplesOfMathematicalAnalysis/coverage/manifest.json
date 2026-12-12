@@ -133741,6 +133741,56 @@
       "formal_statement": "def definition_4_1 (E : Set X) (f : X \u2192 Y) (p : X) (q : Y) : Prop"
     },
     {
+      "id": "P092L020.definition_4_1_distance",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 92,
+        "printed_page": "83",
+        "line_start": 20,
+        "line_end": 19,
+        "pdf_page_end": 93
+      },
+      "original_identifier": "definition 4 1",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Accumulation point of E, epsilon-delta limit on E excluding p. Value at p irrelevant even when defined.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.definition_4_1_distance",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.NormedDistanceIsNormOfDifference",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/SourceDetails.lean",
+      "formal_statement": "theorem definition_4_1_distance {V : Type*} [NormedAddCommGroup V] (x y : V) : dist x y = \u2016x-y\u2016 := dist_eq_norm x y"
+    },
+    {
+      "id": "P092L020.definition_4_1_examples",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 92,
+        "printed_page": "83",
+        "line_start": 20,
+        "line_end": 19,
+        "pdf_page_end": 93
+      },
+      "original_identifier": "definition 4 1",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Accumulation point of E, epsilon-delta limit on E excluding p. Value at p irrelevant even when defined.",
+      "status": "verified",
+      "dependencies": [
+        "P041L013.definition_2_18b",
+        "P092L020.definition_4_1",
+        "support.ch04.helper_punctured_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.definition_4_1_examples",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.LimitOutsideDomainAndUnequalAtPoint",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/SourceDetails.lean",
+      "formal_statement": "theorem definition_4_1_examples : (0 : \u211d) \u2209 Ioi 0 \u2227 definition_4_1 (Ioi (0 : \u211d)) (fun _ => (0 : \u211d)) 0 0 \u2227 \u2203 f : \u211d \u2192 \u211d, definition_4_1 univ f 0 0 \u2227 f 0 \u2260 0"
+    },
+    {
       "id": "P093L022.theorem_4_2",
       "kind": "theorem",
       "chapter": 4,
@@ -133767,6 +133817,33 @@
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.SequentialCriterionForLimits",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Limits.lean",
       "formal_statement": "theorem theorem_4_2 (hp : definition_2_18b E p) : definition_4_1 E f p q \u2194 \u2200 u : \u2115 \u2192 X, (\u2200 n, u n \u2208 E \u2227 u n \u2260 p) \u2192 definition_3_1 u p \u2192 definition_3_1 (f \u2218 u) q"
+    },
+    {
+      "id": "P093L022.theorem_4_2_failure",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 93,
+        "printed_page": "84",
+        "line_start": 22,
+        "line_end": 46
+      },
+      "original_identifier": "theorem 4 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Every sequence in E avoiding p and tending to p gives image limit q iff the punctured limit is q. Failure yields a bad sequence.",
+      "status": "verified",
+      "dependencies": [
+        "P041L013.definition_2_18b",
+        "P056L012.definition_3_1",
+        "P092L020.definition_4_1",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.theorem_4_2_failure",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ShrinkingRadiusWitnessToLimitFailure",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/SourceDetails.lean",
+      "formal_statement": "theorem theorem_4_2_failure {E : Set X} {p : X} {q : Y} {f : X \u2192 Y} (hp : definition_2_18b E p) (hn : \u00acdefinition_4_1 E f p q) : \u2203 u : \u2115 \u2192 X, (\u2200 n, u n \u2208 E \u2227 u n \u2260 p \u2227 dist (u n) p < 1 / (n+1 : \u211d)) \u2227 definition_3_1 u p \u2227 \u00acdefinition_3_1 (f \u2218 u) q"
     },
     {
       "id": "P093L047.limit_unique",
@@ -133859,6 +133936,28 @@
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.PointwiseRealOrder",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Limits.lean",
       "formal_statement": "theorem definition_4_3_order (f g : X \u2192 \u211d) : f \u2264 g \u2194 \u2200 x, f x \u2264 g x := Iff.rfl"
+    },
+    {
+      "id": "P094L003.definition_4_3_scalar",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 94,
+        "printed_page": "85",
+        "line_start": 3,
+        "line_end": 15
+      },
+      "original_identifier": "definition 4 3",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Complex sums, differences, products, quotients where denominator nonzero, constants, real pointwise order, vector addition, scaling and dot product.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.definition_4_3_scalar",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ConstantScalarMultiplicationOfVectorFunction",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/SourceDetails.lean",
+      "formal_statement": "theorem definition_4_3_scalar (a : \u211d) {V : Type*} [NormedAddCommGroup V] [NormedSpace \u211d V] (f : X \u2192 V) (x : X) : (a \u2022 f) x = a \u2022 f x := rfl"
     },
     {
       "id": "P094L003.definition_4_3_vector",
@@ -134475,6 +134574,31 @@
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.CompactExtrema",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Continuity.lean",
       "formal_statement": "theorem theorem_4_16 [CompactSpace X] [Nonempty X] {f : X \u2192 \u211d} (hf : Continuous f) : \u2203 p q, f p = sSup (range f) \u2227 f q = sInf (range f) \u2227 \u2200 x, f q \u2264 f x \u2227 f x \u2264 f p"
+    },
+    {
+      "id": "P098L036.theorem_4_16_given_bounds",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 98,
+        "printed_page": "89",
+        "line_start": 36,
+        "line_end": 12,
+        "pdf_page_end": 99
+      },
+      "original_identifier": "theorem 4 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Continuous real map on nonempty compact space attains supremum and infimum and corresponding bounds.",
+      "status": "verified",
+      "dependencies": [
+        "P098L036.theorem_4_16"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.theorem_4_16_given_bounds",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.AttainmentFromGivenRealExtrema",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/SourceDetails.lean",
+      "formal_statement": "theorem theorem_4_16_given_bounds [CompactSpace X] {f : X \u2192 \u211d} (hf : Continuous f) {M m : \u211d} (hM : IsLUB (range f) M) (hm : IsGLB (range f) m) : \u2203 p q, f p = M \u2227 f q = m"
     },
     {
       "id": "P099L013.theorem_4_17",
@@ -135576,6 +135700,31 @@
       "formal_statement": "def remark_4_31 (c : E \u2192 \u211d) (R : \u211d \u2192 \u211d \u2192 Prop) (x : \u211d) : \u211d"
     },
     {
+      "id": "P106L010.remark_4_31_absolute",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 106,
+        "printed_page": "97",
+        "line_start": 10,
+        "line_end": 42
+      },
+      "original_identifier": "remark 4 31",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive summable weights on countable set, increasing strict partial sum left continuous with prescribed jumps and continuous elsewhere. Inclusive sum right continuous.",
+      "status": "verified",
+      "dependencies": [
+        "P106L010.remark_4_31",
+        "support.ch04.helper_selected_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.remark_4_31_absolute",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.AbsoluteJumpSumIndependentOfEnumeration",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/SourceDetails.lean",
+      "formal_statement": "theorem remark_4_31_absolute {E : Set \u211d} {c : E \u2192 \u211d} (hp : \u2200 i, 0 < c i) (hs : Summable c) (x : \u211d) {\u03b9 : Type*} (e : \u03b9 \u2243 E) : Summable (fun i : E => |if (i : \u211d) < x then c i else 0|) \u2227 (\u2211' i : \u03b9, if (e i : \u211d) < x then c (e i) else 0) = remark_4_31 c (\u00b7 < \u00b7) x"
+    },
+    {
       "id": "P106L010.remark_4_31_classify",
       "kind": "claim",
       "chapter": 4,
@@ -135600,6 +135749,30 @@
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ExactlyPrescribedDiscontinuitiesAndSideContinuity",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Jumps.lean",
       "formal_statement": "theorem remark_4_31_classify (hp : \u2200 i, 0 < c i) (hs : Summable c) (x : \u211d) : ContinuousWithinAt (remark_4_31 c (\u00b7 < \u00b7)) (Iio x) x \u2227 ContinuousWithinAt (remark_4_31 c (\u00b7 \u2264 \u00b7)) (Ioi x) x \u2227 (ContinuousAt (remark_4_31 c (\u00b7 < \u00b7)) x \u2194 x \u2209 E) \u2227 (ContinuousAt (remark_4_31 c (\u00b7 \u2264 \u00b7)) x \u2194 x \u2209 E)"
+    },
+    {
+      "id": "P106L010.remark_4_31_empty",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 106,
+        "printed_page": "97",
+        "line_start": 10,
+        "line_end": 42
+      },
+      "original_identifier": "remark 4 31",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive summable weights on countable set, increasing strict partial sum left continuous with prescribed jumps and continuous elsewhere. Inclusive sum right continuous.",
+      "status": "verified",
+      "dependencies": [
+        "P106L010.remark_4_31"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.remark_4_31_empty",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.EmptyStrictJumpSumIsZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/SourceDetails.lean",
+      "formal_statement": "theorem remark_4_31_empty {E : Set \u211d} (c : E \u2192 \u211d) (x : \u211d) (h : \u2200 i : E, x \u2264 i) : remark_4_31 c (\u00b7 < \u00b7) x = 0"
     },
     {
       "id": "P106L010.remark_4_31_exists",
@@ -135738,7 +135911,7 @@
       "original_identifier": "definition 4 33",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Extended domain and target limits by neighborhoods and comparison with finite case. Check nonvacuity at isolated points.",
+      "summary": "Printed neighborhood criterion with nonempty intersection before the approach point is removed.",
       "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.definition_4_33",
@@ -135862,7 +136035,10 @@
       "source_review": "image-reviewed",
       "summary": "Without a punctured accumulation condition the printed criterion coincides with 4.1 for finite arguments and limits.",
       "status": "inventoried",
-      "dependencies": [],
+      "dependencies": [
+        "P107L007.definition_4_33",
+        "P092L020.definition_4_1"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.printed_finite_agreement_original",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.PrintedFiniteAgreementOriginal",
       "lean_file": null,
@@ -135885,7 +136061,9 @@
       "source_review": "image-reviewed",
       "summary": "Limits under the literal 4.33 condition are unique even without a separate accumulation condition.",
       "status": "inventoried",
-      "dependencies": [],
+      "dependencies": [
+        "P107L007.definition_4_33"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.printed_unique_original",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.PrintedUniqueOriginal",
       "lean_file": null,
@@ -135906,7 +136084,7 @@
       "original_identifier": "theorem 4 34",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Uniqueness, sum, product, quotient when defined, excluding opposite infinities, zero times infinity, infinity over infinity and zero divisors.",
+      "summary": "Uniqueness on a nontrivial punctured approach, correcting the isolated-point ambiguity in part (a).",
       "status": "verified",
       "dependencies": [
         "P107L007.definition_4_33_proper"
@@ -136005,11 +136183,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Vanishing symmetric difference need not imply continuity.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_1",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.SymmetricDifferenceCounterexample",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesClosure.lean",
+      "formal_statement": "theorem exercise_4_1 : \u2203 f : \u211d \u2192 \u211d, (\u2200 x, Tendsto (fun h => f (x+h) - f (x-h)) (\ud835\udcdd[\u2260] 0) (\ud835\udcdd 0)) \u2227 \u00acContinuous f"
     },
     {
       "id": "P107L041.exercise_4_2",
@@ -136026,11 +136205,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Inclusion in closure of image and strict example.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_2",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ImageOfClosure",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesClosure.lean",
+      "formal_statement": "theorem exercise_4_2 {f : X \u2192 Y} (hf : Continuous f) (E : Set X) : f '' closure E \u2286 closure (f '' E) := image_closure_subset_closure_image hf"
+    },
+    {
+      "id": "P107L041.exercise_4_2_strict",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 107,
+        "printed_page": "98",
+        "line_start": 41,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 4 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Inclusion in closure of image and strict example.",
+      "status": "verified",
+      "dependencies": [
+        "P107L041.exercise_4_2"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_2_strict",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ExponentialImageIsNotClosed",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesClosure.lean",
+      "formal_statement": "theorem exercise_4_2_strict : Continuous Real.exp \u2227 Real.exp '' closure univ \u2282 closure (Real.exp '' univ)"
     },
     {
       "id": "P107L049.exercise_4_3",
@@ -136047,11 +136251,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Zero set of continuous real function closed.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_3",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ClosedZeroSet",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesClosure.lean",
+      "formal_statement": "theorem exercise_4_3 {f : X \u2192 \u211d} (hf : Continuous f) : IsClosed {x | f x = 0} := isClosed_eq hf continuous_const"
     },
     {
       "id": "P107L052.exercise_4_4",
@@ -136069,11 +136274,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Image of dense set dense in image and continuous maps agreeing there equal.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P107L041.exercise_4_2"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_4",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.DenseImageAndUniqueness",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesClosure.lean",
+      "formal_statement": "theorem exercise_4_4 {f g : X \u2192 Y} (hf : Continuous f) (hg : Continuous g) {E : Set X} (hd : Dense E) : range f \u2286 closure (f '' E) \u2227 (EqOn f g E \u2192 f = g)"
     },
     {
       "id": "P108L020.exercise_4_5",
@@ -136090,11 +136298,63 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Extend continuous real and vector functions from closed sets, failure without closedness and metric space generalization.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_5",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ContinuousExtensionFromClosedSets",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesClosure.lean",
+      "formal_statement": "theorem exercise_4_5 {E : Set X} (he : IsClosed E) {f : E \u2192 \u211d} (hf : Continuous f) : \u2203 g : X \u2192 \u211d, Continuous g \u2227 \u2200 x : E, g x = f x"
+    },
+    {
+      "id": "P108L020.exercise_4_5_failure",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 20,
+        "line_end": 27
+      },
+      "original_identifier": "exercise 4 5",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Extend continuous real and vector functions from closed sets, failure without closedness and metric space generalization.",
+      "status": "verified",
+      "dependencies": [
+        "P103L039.example_4_27d",
+        "P103L039.example_4_27d_away",
+        "P103L039.example_4_27d_sides"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_5_failure",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.OpenRayWithoutContinuousExtension",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesClosure.lean",
+      "formal_statement": "theorem exercise_4_5_failure : \u00acIsClosed (Ioi (0 : \u211d)) \u2227 ContinuousOn example_4_27d (Ioi 0) \u2227 \u00ac\u2203 g, Continuous g \u2227 EqOn g example_4_27d (Ioi 0)"
+    },
+    {
+      "id": "P108L020.exercise_4_5_vector",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 20,
+        "line_end": 27
+      },
+      "original_identifier": "exercise 4 5",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Extend continuous real and vector functions from closed sets, failure without closedness and metric space generalization.",
+      "status": "verified",
+      "dependencies": [
+        "P096L034.theorem_4_10",
+        "P108L020.exercise_4_5"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_5_vector",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ContinuousVectorExtensionFromClosedSets",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesClosure.lean",
+      "formal_statement": "theorem exercise_4_5_vector {E : Set X} (he : IsClosed E) {k : \u2115} {f : E \u2192 EuclideanSpace \u211d (Fin k)} (hf : Continuous f) : \u2203 g : X \u2192 EuclideanSpace \u211d (Fin k), Continuous g \u2227 \u2200 x : E, g x = f x"
     },
     {
       "id": "P108L028.exercise_4_6",
@@ -136111,11 +136371,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Graph definition and compactness iff continuity on compact real domain.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P108L028.exercise_4_6_graph"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_6",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.CompactGraphCriterion",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesClosure.lean",
+      "formal_statement": "theorem exercise_4_6 [CompactSpace X] (f : X \u2192 Y) : Continuous f \u2194 IsCompact (exercise_4_6_graph f)"
+    },
+    {
+      "id": "P108L028.exercise_4_6_graph",
+      "kind": "definition",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 28,
+        "line_end": 33
+      },
+      "original_identifier": "exercise 4 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Graph definition and compactness iff continuity on compact real domain.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_6_graph",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.GraphOfMapping",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesClosure.lean",
+      "formal_statement": "def exercise_4_6_graph (f : X \u2192 Y) : Set (X \u00d7 Y) := range (fun x => (x, f x))"
     },
     {
       "id": "P108L034.exercise_4_7",
@@ -136132,11 +136417,158 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Two rational examples continuous on every line, first bounded but discontinuous at origin, second locally unbounded.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_7",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.LineRestrictions",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.RationalPlaneExample",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+      "formal_statement": "def exercise_4_7 (n : \u2115) (p : \u211d \u00d7 \u211d) : \u211d"
+    },
+    {
+      "id": "P108L034.exercise_4_7_bounded",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 34,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 4 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Two rational examples continuous on every line, first bounded but discontinuous at origin, second locally unbounded.",
+      "status": "verified",
+      "dependencies": [
+        "P108L034.exercise_4_7",
+        "P108L034.exercise_4_7_values"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_7_bounded",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.FirstPlaneExampleBounded",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+      "formal_statement": "theorem exercise_4_7_bounded (x y : \u211d) : |exercise_4_7 0 (x,y)| \u2264 1/2"
+    },
+    {
+      "id": "P108L034.exercise_4_7_discontinuous",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 34,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 4 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Two rational examples continuous on every line, first bounded but discontinuous at origin, second locally unbounded.",
+      "status": "verified",
+      "dependencies": [
+        "P108L034.exercise_4_7",
+        "P108L034.exercise_4_7_values"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_7_discontinuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ParabolicApproachDisprovesContinuity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+      "formal_statement": "theorem exercise_4_7_discontinuous : \u00acContinuousAt (exercise_4_7 0) (0,0)"
+    },
+    {
+      "id": "P108L034.exercise_4_7_lines",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 34,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 4 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Two rational examples continuous on every line, first bounded but discontinuous at origin, second locally unbounded.",
+      "status": "verified",
+      "dependencies": [
+        "P108L034.exercise_4_7",
+        "support.ch04.helper_origin_line"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_7_lines",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.BothRestrictionsContinuousOnEveryAffineLine",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+      "formal_statement": "theorem exercise_4_7_lines (n : \u2115) (u v a b : \u211d) : Continuous (fun t : \u211d => exercise_4_7 n (u+a*t,v+b*t))"
+    },
+    {
+      "id": "P108L034.exercise_4_7_restriction",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 34,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 4 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Two rational examples continuous on every line, first bounded but discontinuous at origin, second locally unbounded.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_7_restriction",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.RestrictionToSubset",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+      "formal_statement": "theorem exercise_4_7_restriction (E : Set X) (f : X \u2192 Y) (x : E) : E.restrict f x = f x := rfl"
+    },
+    {
+      "id": "P108L034.exercise_4_7_unbounded",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 34,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 4 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Two rational examples continuous on every line, first bounded but discontinuous at origin, second locally unbounded.",
+      "status": "verified",
+      "dependencies": [
+        "P108L034.exercise_4_7",
+        "P108L034.exercise_4_7_values"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_7_unbounded",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.CubicApproachUnboundedInEveryNeighborhood",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+      "formal_statement": "theorem exercise_4_7_unbounded (U : Set (\u211d \u00d7 \u211d)) (hu : U \u2208 \ud835\udcdd (0,0)) (M : \u211d) : \u2203 p \u2208 U, M < exercise_4_7 1 p"
+    },
+    {
+      "id": "P108L034.exercise_4_7_values",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 34,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 4 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Two rational examples continuous on every line, first bounded but discontinuous at origin, second locally unbounded.",
+      "status": "verified",
+      "dependencies": [
+        "P108L034.exercise_4_7"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_7_values",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.TwoPlaneFormulasIncludingOrigin",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+      "formal_statement": "theorem exercise_4_7_values (x y : \u211d) : exercise_4_7 0 (x,y) = x*y^2 / (x^2 + y^4) \u2227 exercise_4_7 1 (x,y) = x*y^2 / (x^2 + y^6) \u2227 exercise_4_7 0 (0,0) = 0 \u2227 exercise_4_7 1 (0,0) = 0"
     },
     {
       "id": "P108L040.exercise_4_8",
@@ -136153,11 +136585,39 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Uniform continuity on bounded real subset implies boundedness. Counterexample on unbounded domain.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P098L009.definition_4_13",
+        "support.ch04.helper_uniform_bounded"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_8",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.UniformBoundOnBoundedDomain",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+      "formal_statement": "theorem exercise_4_8 {E : Set \u211d} (hb : Bornology.IsBounded E) {f : E \u2192 \u211d} (hf : UniformContinuous f) : definition_4_13 f := helper_uniform_bounded hb hf"
+    },
+    {
+      "id": "P108L040.exercise_4_8_failure",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 40,
+        "line_end": 44
+      },
+      "original_identifier": "exercise 4 8",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Uniform continuity on bounded real subset implies boundedness. Counterexample on unbounded domain.",
+      "status": "verified",
+      "dependencies": [
+        "P098L009.definition_4_13"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_8_failure",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.UnboundedUniformIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+      "formal_statement": "theorem exercise_4_8_failure : UniformContinuous (id : \u211d \u2192 \u211d) \u2227 \u00acdefinition_4_13 (id : \u211d \u2192 \u211d)"
     },
     {
       "id": "P108L045.exercise_4_9",
@@ -136174,11 +136634,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Equivalent small diameter criterion.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_9",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.UniformContinuityByDiameter",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesUniform.lean",
+      "formal_statement": "theorem exercise_4_9 (f : X \u2192 Y) : UniformContinuous f \u2194 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 \u03b4 : \u211d, 0 < \u03b4 \u2227 \u2200 E : Set X, Metric.ediam E < ENNReal.ofReal \u03b4 \u2192 Metric.ediam (f '' E) < ENNReal.ofReal \u03b5"
     },
     {
       "id": "P108L050.exercise_4_10",
@@ -136195,11 +136656,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Alternative proof via close pairs, separated images and convergent subsequence.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P108L050.exercise_4_10_pairs"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_10",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.SequentialCompactUniformProof",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesUniform.lean",
+      "formal_statement": "theorem exercise_4_10 [CompactSpace X] {f : X \u2192 Y} (h : Continuous f) : UniformContinuous f"
+    },
+    {
+      "id": "P108L050.exercise_4_10_pairs",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 50,
+        "line_end": 53
+      },
+      "original_identifier": "exercise 4 10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Alternative proof via close pairs, separated images and convergent subsequence.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_10_pairs",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.FailureOfUniformContinuityGivesClosePairs",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesUniform.lean",
+      "formal_statement": "theorem exercise_4_10_pairs {f : X \u2192 Y} (h : \u00acUniformContinuous f) : \u2203 \u03b5 > 0, \u2203 u v : \u2115 \u2192 X, Tendsto (fun n => dist (u n) (v n)) atTop (\ud835\udcdd 0) \u2227 \u2200 n, \u03b5 < dist (f (u n)) (f (v n))"
     },
     {
       "id": "P108L054.exercise_4_11",
@@ -136216,11 +136702,60 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Cauchy image sequences and alternative extension proof.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_11",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.UniformMapsPreserveCauchy",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesUniform.lean",
+      "formal_statement": "theorem exercise_4_11 {f : X \u2192 Y} (h : UniformContinuous f) {u : \u2115 \u2192 X} (hu : CauchySeq u) : CauchySeq (f \u2218 u) := hu.map h"
+    },
+    {
+      "id": "P108L054.exercise_4_11_cauchy_proof",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 54,
+        "line_end": 57
+      },
+      "original_identifier": "exercise 4 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Cauchy image sequences and alternative extension proof.",
+      "status": "verified",
+      "dependencies": [
+        "P108L054.exercise_4_11_extension"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_11_cauchy_proof",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ConstructExtensionByLimitsOfCauchyImages",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/SourceDetails.lean",
+      "formal_statement": "theorem exercise_4_11_cauchy_proof [CompleteSpace Y] {E : Set X} (hd : Dense E) {f : E \u2192 Y} (hf : UniformContinuous f) : \u2203 g : X \u2192 Y, UniformContinuous g \u2227 \u2200 x : E, g x = f x"
+    },
+    {
+      "id": "P108L054.exercise_4_11_extension",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 54,
+        "line_end": 57
+      },
+      "original_identifier": "exercise 4 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Cauchy image sequences and alternative extension proof.",
+      "status": "verified",
+      "dependencies": [
+        "P108L054.exercise_4_11"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_11_extension",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.CauchyImageLimitIndependentOfApproximatingSequence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesUniform.lean",
+      "formal_statement": "theorem exercise_4_11_extension [CompleteSpace Y] {E : Set X} {f : E \u2192 Y} (hf : UniformContinuous f) (x : X) (u : \u2115 \u2192 E) (hu : Tendsto (fun n => (u n : X)) atTop (\ud835\udcdd x)) : \u2203 y, Tendsto (f \u2218 u) atTop (\ud835\udcdd y) \u2227 \u2200 v : \u2115 \u2192 E, Tendsto (fun n => (v n : X)) atTop (\ud835\udcdd x) \u2192 Tendsto (f \u2218 v) atTop (\ud835\udcdd y)"
     },
     {
       "id": "P108L058.exercise_4_12",
@@ -136237,11 +136772,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Composition preserves uniform continuity.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_12",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.UniformComposition",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesUniform.lean",
+      "formal_statement": "theorem exercise_4_12 {f : X \u2192 Y} {g : Y \u2192 Z} (h : UniformContinuous f) (k : UniformContinuous g) : UniformContinuous (g \u2218 f) := k.comp h"
     },
     {
       "id": "P108L062.exercise_4_13",
@@ -136259,11 +136795,60 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Unique extension, shrinking image closures, Euclidean, compact and complete targets, failure for arbitrary metric target.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_13",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.DenseUniformExtension",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesUniform.lean",
+      "formal_statement": "theorem exercise_4_13 [CompleteSpace Y] {E : Set X} (hd : Dense E) {f : E \u2192 Y} (hf : UniformContinuous f) : \u2203 g : X \u2192 Y, UniformContinuous g \u2227 (\u2200 x : E, g x = f x) \u2227 \u2200 h : X \u2192 Y, Continuous h \u2192 (\u2200 x : E, h x = f x) \u2192 h = g"
+    },
+    {
+      "id": "P108L062.exercise_4_13_failure",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 62,
+        "line_end": 22,
+        "pdf_page_end": 109
+      },
+      "original_identifier": "exercise 4 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Unique extension, shrinking image closures, Euclidean, compact and complete targets, failure for arbitrary metric target.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_13_failure",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.IncompleteTargetObstructsDenseExtension",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesUniform.lean",
+      "formal_statement": "theorem exercise_4_13_failure : \u2203 E : Set \u211d, Dense E \u2227 UniformContinuous (id : E \u2192 E) \u2227 \u00ac\u2203 g : \u211d \u2192 E, Continuous g \u2227 \u2200 x : E, g x = x"
+    },
+    {
+      "id": "P108L062.exercise_4_13_intersection",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 108,
+        "printed_page": "99",
+        "line_start": 62,
+        "line_end": 22,
+        "pdf_page_end": 109
+      },
+      "original_identifier": "exercise 4 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Unique extension, shrinking image closures, Euclidean, compact and complete targets, failure for arbitrary metric target.",
+      "status": "verified",
+      "dependencies": [
+        "P107L041.exercise_4_2"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_13_intersection",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ShrinkingImageClosuresDetermineExtension",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesUniform.lean",
+      "formal_statement": "theorem exercise_4_13_intersection {E : Set X} (hd : Dense E) {g : X \u2192 Y} (hg : Continuous g) (x : X) : (\u22c2 n : \u2115, closure (g '' (E \u2229 Metric.ball x (1 / (n+1 : \u211d))))) = {g x}"
     },
     {
       "id": "P109L023.exercise_4_14",
@@ -136280,11 +136865,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Continuous unit interval self-map has fixed point.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_14",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.IntervalFixedPoint",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+      "formal_statement": "theorem exercise_4_14 {f : \u211d \u2192 \u211d} (hf : ContinuousOn f (Icc 0 1)) (hm : MapsTo f (Icc 0 1) (Icc 0 1)) : \u2203 x \u2208 Icc 0 1, f x = x"
     },
     {
       "id": "P109L025.exercise_4_15",
@@ -136301,11 +136887,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Open mapping definition and monotonicity of continuous open real maps.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch04.helper_open_peak"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_15",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.OpenRealMapsMonotone",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.OpenRealMapsStrictlyMonotone",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+      "formal_statement": "theorem exercise_4_15 {f : \u211d \u2192 \u211d} (hf : Continuous f) (ho : IsOpenMap f) : StrictMono f \u2228 StrictAnti f"
+    },
+    {
+      "id": "P109L025.exercise_4_15_open",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 109,
+        "printed_page": "100",
+        "line_start": 25,
+        "line_end": 28
+      },
+      "original_identifier": "exercise 4 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Open mapping definition and monotonicity of continuous open real maps.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_15_open",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.OpenMappingCriterion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+      "formal_statement": "theorem exercise_4_15_open (f : X \u2192 Y) : IsOpenMap f \u2194 \u2200 s, IsOpen s \u2192 IsOpen (f '' s) := Iff.rfl"
     },
     {
       "id": "P109L029.exercise_4_16",
@@ -136322,11 +136933,59 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Define and classify discontinuities.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_16",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.FloorAndFractionalPart",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+      "formal_statement": "theorem exercise_4_16 (x : \u211d) : x - 1 < \u230ax\u230b \u2227 (\u230ax\u230b : \u211d) \u2264 x \u2227 Int.fract x = x - \u230ax\u230b"
+    },
+    {
+      "id": "P109L029.exercise_4_16_away",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 109,
+        "printed_page": "100",
+        "line_start": 29,
+        "line_end": 31
+      },
+      "original_identifier": "exercise 4 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define and classify discontinuities.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_16_away",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.FloorAndFractionalPartContinuousOffIntegers",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+      "formal_statement": "theorem exercise_4_16_away {x : \u211d} (h : x \u2260 \u230ax\u230b) : ContinuousAt (fun t : \u211d => (\u230at\u230b : \u211d)) x \u2227 ContinuousAt Int.fract x"
+    },
+    {
+      "id": "P109L029.exercise_4_16_jumps",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 109,
+        "printed_page": "100",
+        "line_start": 29,
+        "line_end": 31
+      },
+      "original_identifier": "exercise 4 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define and classify discontinuities.",
+      "status": "verified",
+      "dependencies": [
+        "P103L029.definition_4_26",
+        "support.ch04.helper_distinct_sides"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_16_jumps",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.OppositeUnitJumpsAtEveryInteger",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+      "formal_statement": "theorem exercise_4_16_jumps (n : \u2124) : definition_4_26 (fun t : \u211d => (\u230at\u230b : \u211d)) n \u2227 definition_4_26 Int.fract n \u2227 Tendsto (fun t : \u211d => (\u230at\u230b : \u211d)) (\ud835\udcdd[<] (n : \u211d)) (\ud835\udcdd (n - 1 : \u211d)) \u2227 Tendsto (fun t : \u211d => (\u230at\u230b : \u211d)) (\ud835\udcdd[>] (n : \u211d)) (\ud835\udcdd (n : \u211d)) \u2227 Tendsto Int.fract (\ud835\udcdd[<] (n : \u211d)) (\ud835\udcdd 1) \u2227 Tendsto Int.fract (\ud835\udcdd[>] (n : \u211d)) (\ud835\udcdd 0)"
     },
     {
       "id": "P109L032.exercise_4_17",
@@ -136342,12 +137001,16 @@
       "original_identifier": "exercise 4 17",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Rational triples separate simple discontinuities, including removable case.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Simple discontinuities form a countable set. Rational levels and one-sided isolation account for both jumps and removable exceptions.",
+      "status": "verified",
+      "dependencies": [
+        "P103L029.definition_4_26",
+        "support.ch04.helper_one_sided_exception"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_17",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.CountablyManySimpleDiscontinuities",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+      "formal_statement": "theorem exercise_4_17 (f : \u211d \u2192 \u211d) : {x | definition_4_26 f x}.Countable"
     },
     {
       "id": "P109L042.exercise_4_18",
@@ -136364,11 +137027,89 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Reduced rational reciprocal denominator and zero at irrationals, simple discontinuities exactly at rationals.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_18",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ReciprocalDenominatorFunction",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesRational.lean",
+      "formal_statement": "def exercise_4_18 (x : \u211d) : \u211d"
+    },
+    {
+      "id": "P109L042.exercise_4_18_classification",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 109,
+        "printed_page": "100",
+        "line_start": 42,
+        "line_end": 57
+      },
+      "original_identifier": "exercise 4 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reduced rational reciprocal denominator and zero at irrationals, simple discontinuities exactly at rationals.",
+      "status": "verified",
+      "dependencies": [
+        "P103L029.definition_4_26",
+        "P109L042.exercise_4_18",
+        "P109L042.exercise_4_18_rat",
+        "P109L042.exercise_4_18_limit"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_18_classification",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.IrrationalContinuityAndRationalRemovableJumps",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesRational.lean",
+      "formal_statement": "theorem exercise_4_18_classification (x : \u211d) : (Irrational x \u2192 exercise_4_18 x = 0 \u2227 ContinuousAt exercise_4_18 x) \u2227 (\u00acIrrational x \u2192 definition_4_26 exercise_4_18 x)"
+    },
+    {
+      "id": "P109L042.exercise_4_18_limit",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 109,
+        "printed_page": "100",
+        "line_start": 42,
+        "line_end": 57
+      },
+      "original_identifier": "exercise 4 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reduced rational reciprocal denominator and zero at irrationals, simple discontinuities exactly at rationals.",
+      "status": "verified",
+      "dependencies": [
+        "P109L042.exercise_4_18",
+        "P109L042.exercise_4_18_rat",
+        "support.ch04.helper_avoid_denominator"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_18_limit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.DenominatorFunctionHasZeroPuncturedLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesRational.lean",
+      "formal_statement": "theorem exercise_4_18_limit (x : \u211d) : Tendsto exercise_4_18 (\ud835\udcdd[\u2260] x) (\ud835\udcdd 0)"
+    },
+    {
+      "id": "P109L042.exercise_4_18_rat",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 109,
+        "printed_page": "100",
+        "line_start": 42,
+        "line_end": 57
+      },
+      "original_identifier": "exercise 4 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reduced rational reciprocal denominator and zero at irrationals, simple discontinuities exactly at rationals.",
+      "status": "verified",
+      "dependencies": [
+        "P109L042.exercise_4_18"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_18_rat",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ValueAtReducedRational",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesRational.lean",
+      "formal_statement": "theorem exercise_4_18_rat (q : \u211a) : exercise_4_18 q = 1 / (q.den : \u211d)"
     },
     {
       "id": "P109L058.exercise_4_19",
@@ -136385,11 +137126,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Intermediate value property and closed rational fibers imply continuity.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_19",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.IntermediateValuesAndClosedFibers",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.IntermediateValuesAndClosedRationalFibers",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesRational.lean",
+      "formal_statement": "theorem exercise_4_19 {f : \u211d \u2192 \u211d} (hi : \u2200 a b c, f a < c \u2192 c < f b \u2192 \u2203 t \u2208 uIcc a b, f t = c) (hc : \u2200 r : \u211a, IsClosed {t | f t = r}) : Continuous f"
     },
     {
       "id": "P110L011.exercise_4_20",
@@ -136406,11 +137148,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Infimum of distances to nonempty set, zero iff in closure, Lipschitz and uniformly continuous.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_20",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.DistanceToSet",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesDistance.lean",
+      "formal_statement": "theorem exercise_4_20 {E : Set X} (he : E.Nonempty) : (\u2200 x, IsGLB ((dist x \u00b7) '' E) (infDist x E)) \u2227 (\u2200 x, infDist x E = 0 \u2194 x \u2208 closure E) \u2227 (\u2200 x y, |infDist x E - infDist y E| \u2264 dist x y) \u2227 UniformContinuous (infDist \u00b7 E)"
     },
     {
       "id": "P110L023.exercise_4_21",
@@ -136427,11 +137170,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Compact and disjoint closed sets positively separated. Failure for two closed sets.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_21",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.PositiveSeparation",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesDistance.lean",
+      "formal_statement": "theorem exercise_4_21 {K F : Set X} (hk : IsCompact K) (hf : IsClosed F) (hd : Disjoint K F) : \u2203 \u03b4 > 0, \u2200 x \u2208 K, \u2200 y \u2208 F, \u03b4 < dist x y"
+    },
+    {
+      "id": "P110L023.exercise_4_21_failure",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 110,
+        "printed_page": "101",
+        "line_start": 23,
+        "line_end": 29
+      },
+      "original_identifier": "exercise 4 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Compact and disjoint closed sets positively separated. Failure for two closed sets.",
+      "status": "verified",
+      "dependencies": [
+        "P110L023.exercise_4_21"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_21_failure",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.AxisAndHyperbolaHaveZeroSeparation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesDistance.lean",
+      "formal_statement": "theorem exercise_4_21_failure : \u2203 A B : Set (\u211d \u00d7 \u211d), IsClosed A \u2227 IsClosed B \u2227 Disjoint A B \u2227 \u00acIsCompact A \u2227 \u00acIsCompact B \u2227 \u2200 \u03b4 > 0, \u2203 x \u2208 A, \u2203 y \u2208 B, dist x y < \u03b4"
     },
     {
       "id": "P110L030.exercise_4_22",
@@ -136448,11 +137216,83 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Ratio of distances separates closed sets in unit interval, closed sets as zero sets, disjoint open neighborhoods.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P110L030.exercise_4_22_ratio"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_22",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.MetricNormality",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.MetricSeparationByUnitIntervalFunction",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesDistance.lean",
+      "formal_statement": "theorem exercise_4_22 {A B : Set X} (ha : IsClosed A) (hb : IsClosed B) (na : A.Nonempty) (nb : B.Nonempty) (hd : Disjoint A B) : let f := exercise_4_22_ratio A B Continuous f \u2227 \u2200 x, f x \u2208 Icc (0 : \u211d) 1 \u2227 (f x = 0 \u2194 x \u2208 A) \u2227 (f x = 1 \u2194 x \u2208 B)"
+    },
+    {
+      "id": "P110L030.exercise_4_22_normal",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 110,
+        "printed_page": "101",
+        "line_start": 30,
+        "line_end": 44
+      },
+      "original_identifier": "exercise 4 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Ratio of distances separates closed sets in unit interval, closed sets as zero sets, disjoint open neighborhoods.",
+      "status": "verified",
+      "dependencies": [
+        "P110L030.exercise_4_22",
+        "P110L030.exercise_4_22_ratio"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_22_normal",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.DisjointOpenNeighborhoodsOfClosedSets",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesDistance.lean",
+      "formal_statement": "theorem exercise_4_22_normal {A B : Set X} (ha : IsClosed A) (hb : IsClosed B) (hd : Disjoint A B) : \u2203 V W : Set X, IsOpen V \u2227 IsOpen W \u2227 A \u2286 V \u2227 B \u2286 W \u2227 Disjoint V W"
+    },
+    {
+      "id": "P110L030.exercise_4_22_ratio",
+      "kind": "definition",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 110,
+        "printed_page": "101",
+        "line_start": 30,
+        "line_end": 44
+      },
+      "original_identifier": "exercise 4 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Ratio of distances separates closed sets in unit interval, closed sets as zero sets, disjoint open neighborhoods.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_22_ratio",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.NormalizedSeparatingDistance",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesDistance.lean",
+      "formal_statement": "def exercise_4_22_ratio (A B : Set X) (x : X) : \u211d"
+    },
+    {
+      "id": "P110L030.exercise_4_22_zero",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 110,
+        "printed_page": "101",
+        "line_start": 30,
+        "line_end": 44
+      },
+      "original_identifier": "exercise 4 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Ratio of distances separates closed sets in unit interval, closed sets as zero sets, disjoint open neighborhoods.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_22_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.EveryClosedSetIsAZeroSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesDistance.lean",
+      "formal_statement": "theorem exercise_4_22_zero {A : Set X} (ha : IsClosed A) : \u2203 f : X \u2192 \u211d, Continuous f \u2227 A = {x | f x = 0}"
     },
     {
       "id": "P110L045.exercise_4_23",
@@ -136469,11 +137309,102 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Strict weight definition, continuity, increasing convex composition, exponential and secant slope inequalities.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_23",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ConvexFunctionProperties",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.StrictWeightConvexityCriterion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesConvex.lean",
+      "formal_statement": "theorem exercise_4_23 : ConvexOn \u211d (Ioo a b) f \u2194 \u2200 x \u2208 Ioo a b, \u2200 y \u2208 Ioo a b, \u2200 t \u2208 Ioo (0 : \u211d) 1, f (t*x + (1-t)*y) \u2264 t*f x + (1-t)*f y"
+    },
+    {
+      "id": "P110L045.exercise_4_23_comp",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 110,
+        "printed_page": "101",
+        "line_start": 45,
+        "line_end": 58
+      },
+      "original_identifier": "exercise 4 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Strict weight definition, continuity, increasing convex composition, exponential and secant slope inequalities.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_23_comp",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.IncreasingConvexComposition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesConvex.lean",
+      "formal_statement": "theorem exercise_4_23_comp {g : \u211d \u2192 \u211d} {s : Set \u211d} (h : ConvexOn \u211d (Ioo a b) f) (k : ConvexOn \u211d s g) (hm : MonotoneOn g s) (hs : MapsTo f (Ioo a b) s) : ConvexOn \u211d (Ioo a b) (g \u2218 f)"
+    },
+    {
+      "id": "P110L045.exercise_4_23_continuous",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 110,
+        "printed_page": "101",
+        "line_start": 45,
+        "line_end": 58
+      },
+      "original_identifier": "exercise 4 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Strict weight definition, continuity, increasing convex composition, exponential and secant slope inequalities.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_23_continuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ConvexFunctionsContinuousOnOpenIntervals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesConvex.lean",
+      "formal_statement": "theorem exercise_4_23_continuous (h : ConvexOn \u211d (Ioo a b) f) : ContinuousOn f (Ioo a b) := h.continuousOn isOpen_Ioo"
+    },
+    {
+      "id": "P110L045.exercise_4_23_exp",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 110,
+        "printed_page": "101",
+        "line_start": 45,
+        "line_end": 58
+      },
+      "original_identifier": "exercise 4 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Strict weight definition, continuity, increasing convex composition, exponential and secant slope inequalities.",
+      "status": "verified",
+      "dependencies": [
+        "P110L045.exercise_4_23_comp"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_23_exp",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ExponentialOfConvexFunction",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesConvex.lean",
+      "formal_statement": "theorem exercise_4_23_exp (h : ConvexOn \u211d (Ioo a b) f) : ConvexOn \u211d (Ioo a b) (Real.exp \u2218 f)"
+    },
+    {
+      "id": "P110L045.exercise_4_23_slopes",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 110,
+        "printed_page": "101",
+        "line_start": 45,
+        "line_end": 58
+      },
+      "original_identifier": "exercise 4 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Strict weight definition, continuity, increasing convex composition, exponential and secant slope inequalities.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_23_slopes",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.OrderedSecantSlopes",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesConvex.lean",
+      "formal_statement": "theorem exercise_4_23_slopes (h : ConvexOn \u211d (Ioo a b) f) {s t u : \u211d} (ha : a < s) (hst : s < t) (htu : t < u) (hb : u < b) : (f t - f s)/(t-s) \u2264 (f u - f s)/(u-s) \u2227 (f u - f s)/(u-s) \u2264 (f u - f t)/(u-t)"
     },
     {
       "id": "P110L059.exercise_4_24",
@@ -136490,11 +137421,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Continuous midpoint convex function convex on interval.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P110L045.exercise_4_23"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_24",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ContinuousMidpointConvex",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesConvex.lean",
+      "formal_statement": "theorem exercise_4_24 (h : ContinuousOn f (Ioo a b)) (hm : \u2200 x \u2208 Ioo a b, \u2200 y \u2208 Ioo a b, f ((x+y)/2) \u2264 (f x+f y)/2) : ConvexOn \u211d (Ioo a b) f"
     },
     {
       "id": "P111L003.exercise_4_25",
@@ -136511,11 +137445,56 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Compact plus closed closed. Integer and irrational multiple lattices closed with countable dense nonclosed sum.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_25",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.SumsOfClosedSets",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.CompactPlusClosedIsClosed",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesSums.lean",
+      "formal_statement": "theorem exercise_4_25 {V : Type*} [NormedAddCommGroup V] {K C : Set V} (hk : IsCompact K) (hc : IsClosed C) : IsClosed (K + C)"
+    },
+    {
+      "id": "P111L003.exercise_4_25_irrational",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 111,
+        "printed_page": "102",
+        "line_start": 3,
+        "line_end": 14
+      },
+      "original_identifier": "exercise 4 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Compact plus closed closed. Integer and irrational multiple lattices closed with countable dense nonclosed sum.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_25_irrational",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.IrrationalLatticeSumCountableDenseAndNotClosed",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesSums.lean",
+      "formal_statement": "theorem exercise_4_25_irrational {\u03b1 : \u211d} (h : Irrational \u03b1) : let A := range ((\u2191) : \u2124 \u2192 \u211d) let B := range (fun n : \u2124 => \u03b1*n) IsClosed A \u2227 IsClosed B \u2227 (A+B).Countable \u2227 Dense (A+B) \u2227 \u00acIsClosed (A+B)"
+    },
+    {
+      "id": "P111L003.exercise_4_25_sum",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 111,
+        "printed_page": "102",
+        "line_start": 3,
+        "line_end": 14
+      },
+      "original_identifier": "exercise 4 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Compact plus closed closed. Integer and irrational multiple lattices closed with countable dense nonclosed sum.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_25_sum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.MembershipInPointwiseSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesSums.lean",
+      "formal_statement": "theorem exercise_4_25_sum {V : Type*} [AddCommGroup V] (A B : Set V) (z : V) : z \u2208 A + B \u2194 \u2203 x \u2208 A, \u2203 y \u2208 B, x + y = z := Iff.rfl"
     },
     {
       "id": "P111L015.exercise_4_26",
@@ -136532,11 +137511,39 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Continuous injection of compact middle space reflects uniform continuity and continuity. Counterexample with compact endpoints.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P099L013.theorem_4_17"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_26",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.RecoverContinuityFromComposition",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesSums.lean",
+      "formal_statement": "theorem exercise_4_26 [CompactSpace Y] {g : Y \u2192 Z} (hc : Continuous g) (hi : Function.Injective g) (f : X \u2192 Y) : (UniformContinuous (g \u2218 f) \u2192 UniformContinuous f) \u2227 (Continuous (g \u2218 f) \u2192 Continuous f)"
+    },
+    {
+      "id": "P111L015.exercise_4_26_failure",
+      "kind": "claim",
+      "chapter": 4,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 111,
+        "printed_page": "102",
+        "line_start": 15,
+        "line_end": 27
+      },
+      "original_identifier": "exercise 4 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Continuous injection of compact middle space reflects uniform continuity and continuity. Counterexample with compact endpoints.",
+      "status": "verified",
+      "dependencies": [
+        "P102L003.example_4_21",
+        "P102L003.example_4_21_inverse"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.exercise_4_26_failure",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.NoncompactMiddleSpaceWithCompactEndpoints",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesSums.lean",
+      "formal_statement": "theorem exercise_4_26_failure : let Y := Ico 0 (2*\u03c0) \u00acIsCompact Y \u2227 CompactSpace Circle \u2227 \u2203 (f : Circle \u2192 Y) (g : Y \u2192 Circle), Continuous g \u2227 Function.Injective g \u2227 Continuous (g \u2218 f) \u2227 UniformContinuous (g \u2218 f) \u2227 \u00acContinuous f \u2227 \u00acUniformContinuous f"
     },
     {
       "id": "P112L001",
@@ -226037,7 +227044,9 @@
       "source_text_sha256": "1a5241c36ef01f30a87a05bd84358a31ab4f1b05759c20bc44f6e4130fe636be",
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
-        "P092L020.definition_4_1"
+        "P092L020.definition_4_1",
+        "P092L020.definition_4_1_distance",
+        "P092L020.definition_4_1_examples"
       ],
       "excluded_ids": [
         "P092L001",
@@ -226058,7 +227067,10 @@
       "item_ids": [
         "P092L020.definition_4_1",
         "P093L022.theorem_4_2",
-        "P093L047.limit_unique"
+        "P093L047.limit_unique",
+        "P092L020.definition_4_1_distance",
+        "P092L020.definition_4_1_examples",
+        "P093L022.theorem_4_2_failure"
       ],
       "excluded_ids": [
         "P093L001",
@@ -226095,7 +227107,8 @@
         "P094L003.definition_4_3_dot",
         "P094L003.definition_4_3_vector",
         "P094L045.definition_4_5_on",
-        "P094L045.definition_4_5_isolated"
+        "P094L045.definition_4_5_isolated",
+        "P094L003.definition_4_3_scalar"
       ],
       "excluded_ids": [
         "P094L001",
@@ -226228,7 +227241,8 @@
         "P098L026.image_preimage",
         "P098L030.theorem_4_15",
         "P098L036.theorem_4_16",
-        "P098L012.theorem_4_14_strict"
+        "P098L012.theorem_4_14_strict",
+        "P098L036.theorem_4_16_given_bounds"
       ],
       "excluded_ids": [
         "P098L001",
@@ -226259,7 +227273,8 @@
         "P098L036.theorem_4_16",
         "P099L013.theorem_4_17",
         "P099L029.definition_4_18",
-        "P099L029.definition_4_18_continuous"
+        "P099L029.definition_4_18_continuous",
+        "P098L036.theorem_4_16_given_bounds"
       ],
       "excluded_ids": [
         "P099L001",
@@ -226525,7 +227540,9 @@
         "P106L010.remark_4_31_limits",
         "P106L010.remark_4_31_jump",
         "P106L010.remark_4_31_classify",
-        "P106L010.remark_4_31_exists"
+        "P106L010.remark_4_31_exists",
+        "P106L010.remark_4_31_empty",
+        "P106L010.remark_4_31_absolute"
       ],
       "excluded_ids": [
         "P106L001",
@@ -226566,7 +227583,8 @@
         "P107L007.definition_4_33_finite",
         "P107L020.theorem_4_34_add",
         "P107L020.theorem_4_34_mul",
-        "P107L020.theorem_4_34_div"
+        "P107L020.theorem_4_34_div",
+        "P107L041.exercise_4_2_strict"
       ],
       "excluded_ids": [
         "P107L001",
@@ -226605,7 +227623,22 @@
         "P108L050.exercise_4_10",
         "P108L054.exercise_4_11",
         "P108L058.exercise_4_12",
-        "P108L062.exercise_4_13"
+        "P108L062.exercise_4_13",
+        "P108L020.exercise_4_5_vector",
+        "P108L020.exercise_4_5_failure",
+        "P108L028.exercise_4_6_graph",
+        "P108L034.exercise_4_7_restriction",
+        "P108L034.exercise_4_7_values",
+        "P108L034.exercise_4_7_bounded",
+        "P108L034.exercise_4_7_discontinuous",
+        "P108L034.exercise_4_7_unbounded",
+        "P108L034.exercise_4_7_lines",
+        "P108L040.exercise_4_8_failure",
+        "P108L050.exercise_4_10_pairs",
+        "P108L054.exercise_4_11_extension",
+        "P108L062.exercise_4_13_intersection",
+        "P108L062.exercise_4_13_failure",
+        "P108L054.exercise_4_11_cauchy_proof"
       ],
       "excluded_ids": [
         "P108L001",
@@ -226636,7 +227669,15 @@
         "P109L029.exercise_4_16",
         "P109L032.exercise_4_17",
         "P109L042.exercise_4_18",
-        "P109L058.exercise_4_19"
+        "P109L058.exercise_4_19",
+        "P108L062.exercise_4_13_intersection",
+        "P108L062.exercise_4_13_failure",
+        "P109L025.exercise_4_15_open",
+        "P109L029.exercise_4_16_away",
+        "P109L029.exercise_4_16_jumps",
+        "P109L042.exercise_4_18_rat",
+        "P109L042.exercise_4_18_limit",
+        "P109L042.exercise_4_18_classification"
       ],
       "excluded_ids": [
         "P109L001",
@@ -226669,7 +227710,15 @@
         "P110L023.exercise_4_21",
         "P110L030.exercise_4_22",
         "P110L045.exercise_4_23",
-        "P110L059.exercise_4_24"
+        "P110L059.exercise_4_24",
+        "P110L023.exercise_4_21_failure",
+        "P110L030.exercise_4_22_ratio",
+        "P110L030.exercise_4_22_zero",
+        "P110L030.exercise_4_22_normal",
+        "P110L045.exercise_4_23_continuous",
+        "P110L045.exercise_4_23_comp",
+        "P110L045.exercise_4_23_exp",
+        "P110L045.exercise_4_23_slopes"
       ],
       "excluded_ids": [
         "P110L001",
@@ -226704,7 +227753,10 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P111L003.exercise_4_25",
-        "P111L015.exercise_4_26"
+        "P111L015.exercise_4_26",
+        "P111L003.exercise_4_25_sum",
+        "P111L003.exercise_4_25_irrational",
+        "P111L015.exercise_4_26_failure"
       ],
       "excluded_ids": [
         "P111L001",
@@ -230191,6 +231243,60 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/InfiniteLimits.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ReciprocalLimitAtNonzeroExtendedValue",
       "purpose": "Reciprocal Limit At Nonzero Extended Value. Formal statement: theorem helper_extended_inverse {l : Filter \u211d} (h : Tendsto (fun t => (g t : EReal)) l (\ud835\udcdd B)) (hb : B \u2260 0) : Tendsto (fun t => ((g t)\u207b\u00b9 : \u211d)) l (\ud835\udcdd (B\u207b\u00b9).toReal)"
+    },
+    {
+      "id": "support.ch04.helper_origin_line",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P108L034.exercise_4_7"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_origin_line",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.CancellationOnLinesThroughOrigin",
+      "purpose": "Cancellation On Lines Through Origin. Formal statement: theorem helper_origin_line (n : \u2115) (a b : \u211d) : Continuous (fun t : \u211d => exercise_4_7 n (a*t,b*t))"
+    },
+    {
+      "id": "support.ch04.helper_open_peak",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_open_peak",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.EqualEndpointOpenMapForcesStrictInteriorBound",
+      "purpose": "Equal Endpoint Open Map Forces Strict Interior Bound. Formal statement: theorem helper_open_peak {f : \u211d \u2192 \u211d} (hf : Continuous f) (ho : IsOpenMap f) {a b : \u211d} (hab : a < b) (he : f a = f b) : \u2200 x \u2208 Ioo a b, f x < f a"
+    },
+    {
+      "id": "support.ch04.helper_distinct_sides",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P103L029.definition_4_26"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_distinct_sides",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.DistinctSideLimitsGiveJump",
+      "purpose": "Distinct Side Limits Give Jump. Formal statement: theorem helper_distinct_sides {f : \u211d \u2192 \u211d} {x a b : \u211d} (hl : Tendsto f (\ud835\udcdd[<] x) (\ud835\udcdd a)) (hr : Tendsto f (\ud835\udcdd[>] x) (\ud835\udcdd b)) (hn : a \u2260 b) : definition_4_26 f x"
+    },
+    {
+      "id": "support.ch04.helper_one_sided_exception",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_one_sided_exception",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.RationalLevelsSeparateOneSidedExceptionalValues",
+      "purpose": "Rational Levels Separate One Sided Exceptional Values. Formal statement: theorem helper_one_sided_exception (f : \u211d \u2192 \u211d) : {x | \u2203 l < f x, Tendsto f (\ud835\udcdd[<] x) (\ud835\udcdd l) \u2228 Tendsto f (\ud835\udcdd[>] x) (\ud835\udcdd l)}.Countable"
+    },
+    {
+      "id": "support.ch04.helper_avoid_denominator",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_avoid_denominator",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesRational.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.FixedDenominatorLatticeLocallyAvoided",
+      "purpose": "Fixed Denominator Lattice Locally Avoided. Formal statement: theorem helper_avoid_denominator (x : \u211d) (n : \u2115) : \u2200\u1da0 y in \ud835\udcdd[\u2260] x, \u2200 q : \u211a, (q : \u211d) = y \u2192 q.den \u2260 n"
     }
   ],
   "source_issues": [

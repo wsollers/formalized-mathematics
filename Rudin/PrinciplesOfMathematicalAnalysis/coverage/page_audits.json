@@ -3372,7 +3372,9 @@
     "source_text_sha256": "1a5241c36ef01f30a87a05bd84358a31ab4f1b05759c20bc44f6e4130fe636be",
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
-      "P092L020.definition_4_1"
+      "P092L020.definition_4_1",
+      "P092L020.definition_4_1_distance",
+      "P092L020.definition_4_1_examples"
     ],
     "excluded_ids": [
       "P092L001",
@@ -3393,7 +3395,10 @@
     "item_ids": [
       "P092L020.definition_4_1",
       "P093L022.theorem_4_2",
-      "P093L047.limit_unique"
+      "P093L047.limit_unique",
+      "P092L020.definition_4_1_distance",
+      "P092L020.definition_4_1_examples",
+      "P093L022.theorem_4_2_failure"
     ],
     "excluded_ids": [
       "P093L001",
@@ -3430,7 +3435,8 @@
       "P094L003.definition_4_3_dot",
       "P094L003.definition_4_3_vector",
       "P094L045.definition_4_5_on",
-      "P094L045.definition_4_5_isolated"
+      "P094L045.definition_4_5_isolated",
+      "P094L003.definition_4_3_scalar"
     ],
     "excluded_ids": [
       "P094L001",
@@ -3563,7 +3569,8 @@
       "P098L026.image_preimage",
       "P098L030.theorem_4_15",
       "P098L036.theorem_4_16",
-      "P098L012.theorem_4_14_strict"
+      "P098L012.theorem_4_14_strict",
+      "P098L036.theorem_4_16_given_bounds"
     ],
     "excluded_ids": [
       "P098L001",
@@ -3594,7 +3601,8 @@
       "P098L036.theorem_4_16",
       "P099L013.theorem_4_17",
       "P099L029.definition_4_18",
-      "P099L029.definition_4_18_continuous"
+      "P099L029.definition_4_18_continuous",
+      "P098L036.theorem_4_16_given_bounds"
     ],
     "excluded_ids": [
       "P099L001",
@@ -3860,7 +3868,9 @@
       "P106L010.remark_4_31_limits",
       "P106L010.remark_4_31_jump",
       "P106L010.remark_4_31_classify",
-      "P106L010.remark_4_31_exists"
+      "P106L010.remark_4_31_exists",
+      "P106L010.remark_4_31_empty",
+      "P106L010.remark_4_31_absolute"
     ],
     "excluded_ids": [
       "P106L001",
@@ -3901,7 +3911,8 @@
       "P107L007.definition_4_33_finite",
       "P107L020.theorem_4_34_add",
       "P107L020.theorem_4_34_mul",
-      "P107L020.theorem_4_34_div"
+      "P107L020.theorem_4_34_div",
+      "P107L041.exercise_4_2_strict"
     ],
     "excluded_ids": [
       "P107L001",
@@ -3940,7 +3951,22 @@
       "P108L050.exercise_4_10",
       "P108L054.exercise_4_11",
       "P108L058.exercise_4_12",
-      "P108L062.exercise_4_13"
+      "P108L062.exercise_4_13",
+      "P108L020.exercise_4_5_vector",
+      "P108L020.exercise_4_5_failure",
+      "P108L028.exercise_4_6_graph",
+      "P108L034.exercise_4_7_restriction",
+      "P108L034.exercise_4_7_values",
+      "P108L034.exercise_4_7_bounded",
+      "P108L034.exercise_4_7_discontinuous",
+      "P108L034.exercise_4_7_unbounded",
+      "P108L034.exercise_4_7_lines",
+      "P108L040.exercise_4_8_failure",
+      "P108L050.exercise_4_10_pairs",
+      "P108L054.exercise_4_11_extension",
+      "P108L062.exercise_4_13_intersection",
+      "P108L062.exercise_4_13_failure",
+      "P108L054.exercise_4_11_cauchy_proof"
     ],
     "excluded_ids": [
       "P108L001",
@@ -3971,7 +3997,15 @@
       "P109L029.exercise_4_16",
       "P109L032.exercise_4_17",
       "P109L042.exercise_4_18",
-      "P109L058.exercise_4_19"
+      "P109L058.exercise_4_19",
+      "P108L062.exercise_4_13_intersection",
+      "P108L062.exercise_4_13_failure",
+      "P109L025.exercise_4_15_open",
+      "P109L029.exercise_4_16_away",
+      "P109L029.exercise_4_16_jumps",
+      "P109L042.exercise_4_18_rat",
+      "P109L042.exercise_4_18_limit",
+      "P109L042.exercise_4_18_classification"
     ],
     "excluded_ids": [
       "P109L001",
@@ -4004,7 +4038,15 @@
       "P110L023.exercise_4_21",
       "P110L030.exercise_4_22",
       "P110L045.exercise_4_23",
-      "P110L059.exercise_4_24"
+      "P110L059.exercise_4_24",
+      "P110L023.exercise_4_21_failure",
+      "P110L030.exercise_4_22_ratio",
+      "P110L030.exercise_4_22_zero",
+      "P110L030.exercise_4_22_normal",
+      "P110L045.exercise_4_23_continuous",
+      "P110L045.exercise_4_23_comp",
+      "P110L045.exercise_4_23_exp",
+      "P110L045.exercise_4_23_slopes"
     ],
     "excluded_ids": [
       "P110L001",
@@ -4039,7 +4081,10 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P111L003.exercise_4_25",
-      "P111L015.exercise_4_26"
+      "P111L015.exercise_4_26",
+      "P111L003.exercise_4_25_sum",
+      "P111L003.exercise_4_25_irrational",
+      "P111L015.exercise_4_26_failure"
     ],
     "excluded_ids": [
       "P111L001",

@@ -3471,5 +3471,59 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/InfiniteLimits.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ReciprocalLimitAtNonzeroExtendedValue",
     "purpose": "Reciprocal Limit At Nonzero Extended Value. Formal statement: theorem helper_extended_inverse {l : Filter ℝ} (h : Tendsto (fun t => (g t : EReal)) l (𝓝 B)) (hb : B ≠ 0) : Tendsto (fun t => ((g t)⁻¹ : ℝ)) l (𝓝 (B⁻¹).toReal)"
+  },
+  {
+    "id": "support.ch04.helper_origin_line",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P108L034.exercise_4_7"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_origin_line",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesLines.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.CancellationOnLinesThroughOrigin",
+    "purpose": "Cancellation On Lines Through Origin. Formal statement: theorem helper_origin_line (n : ℕ) (a b : ℝ) : Continuous (fun t : ℝ => exercise_4_7 n (a*t,b*t))"
+  },
+  {
+    "id": "support.ch04.helper_open_peak",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_open_peak",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.EqualEndpointOpenMapForcesStrictInteriorBound",
+    "purpose": "Equal Endpoint Open Map Forces Strict Interior Bound. Formal statement: theorem helper_open_peak {f : ℝ → ℝ} (hf : Continuous f) (ho : IsOpenMap f) {a b : ℝ} (hab : a < b) (he : f a = f b) : ∀ x ∈ Ioo a b, f x < f a"
+  },
+  {
+    "id": "support.ch04.helper_distinct_sides",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P103L029.definition_4_26"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_distinct_sides",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.DistinctSideLimitsGiveJump",
+    "purpose": "Distinct Side Limits Give Jump. Formal statement: theorem helper_distinct_sides {f : ℝ → ℝ} {x a b : ℝ} (hl : Tendsto f (𝓝[<] x) (𝓝 a)) (hr : Tendsto f (𝓝[>] x) (𝓝 b)) (hn : a ≠ b) : definition_4_26 f x"
+  },
+  {
+    "id": "support.ch04.helper_one_sided_exception",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_one_sided_exception",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesReal.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.RationalLevelsSeparateOneSidedExceptionalValues",
+    "purpose": "Rational Levels Separate One Sided Exceptional Values. Formal statement: theorem helper_one_sided_exception (f : ℝ → ℝ) : {x | ∃ l < f x, Tendsto f (𝓝[<] x) (𝓝 l) ∨ Tendsto f (𝓝[>] x) (𝓝 l)}.Countable"
+  },
+  {
+    "id": "support.ch04.helper_avoid_denominator",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_avoid_denominator",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/ExercisesRational.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.FixedDenominatorLatticeLocallyAvoided",
+    "purpose": "Fixed Denominator Lattice Locally Avoided. Formal statement: theorem helper_avoid_denominator (x : ℝ) (n : ℕ) : ∀ᶠ y in 𝓝[≠] x, ∀ q : ℚ, (q : ℝ) = y → q.den ≠ n"
   }
 ]

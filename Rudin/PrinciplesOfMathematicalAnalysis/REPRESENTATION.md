@@ -527,3 +527,36 @@ from its version requiring nontrivial punctured approach. On a singleton the
 literal predicate holds for every proposed value. This contradicts unrestricted
 finite agreement and uniqueness. On proper approaches the definitions agree,
 and the arithmetic lemmas exclude the indeterminate forms explicitly.
+
+### Chapter 4 exercises
+
+- Exercise 5 uses Tietze extension on a closed subtype. The vector result
+  applies it component by component. The positive ray with the sine-reciprocal
+  function rules out dropping closedness.
+- Exercise 6 uses the graph in the product of the domain and codomain. In
+  Exercise 7 the plane is the product of two real lines with the product
+  metric. It gives the Euclidean topology. The explicit parabolic and cubic
+  paths are continuous, and all affine lines are parametrized over the reals.
+- Exercise 9 uses Metric.ediam, allowing infinite diameter. Exercise 10 uses
+  convergent subsequences of close pairs. In Exercise 11 the alternative
+  proof chooses a sequence from the dense domain at each point and uses
+  completeness to define a limit. The distance estimate passes to limits,
+  giving a uniformly continuous extension. Exercise 13 also uses Mathlib's
+  dense extension theorem. Complete targets include real Euclidean spaces
+  and compact metric spaces. The punctured real line shows the obstruction
+  for general targets.
+- Exercise 17 separates rational levels by one-sided isolation. This treats
+  removable exceptions and both directions of a jump. Exercise 18 uses
+  reduced Lean rationals. For each fixed denominator, the scaled integer
+  lattice with the approach point deleted is closed.
+- Exercises 20–22 use Metric.infDist with nonemptiness where required.
+  The empty set has a separate zero-set witness. In Exercise 22 the separating
+  function has values in the closed unit interval, so open half-lines give
+  the same inverse images as Rudin's relative half-intervals.
+- Exercises 23–24 use ConvexOn with a proved strict-weight criterion.
+  For midpoint convexity, the maximum of the difference from a chord is
+  bounded by half itself using a midpoint with one endpoint.
+- Exercise 25 uses pointwise set addition and the dense subgroup generated
+  by an irrational and one. Exercise 26 factors through the range subtype,
+  and uses the half-open angle interval between two compact circles for
+  failure without compactness.
