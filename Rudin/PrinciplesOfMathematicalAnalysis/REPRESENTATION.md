@@ -9,7 +9,8 @@ Definitions are counted separately from propositions; the verified item count
 is not a theorem count. Source axioms describing a field are properties of
 Mathlib structures, not new Lean axioms. No proof placeholders are admitted.
 
-The initial implementation follows source order through Proposition 1.18.
+The implementation follows source order through the end of Definition 1.23,
+retaining two disputed passages as inventoried rather than verified.
 The entire body has a paragraph-candidate register, but its full mathematical
 inventory is unfinished. Only image-reviewed items are eligible for proofs or
 verification. Unreviewed paragraphs are never promoted by successful compilation.
@@ -53,11 +54,51 @@ verification. Unreviewed paragraphs are never promoted by successful compilation
   clauses are exposed explicitly. The source's distinction between arbitrary
   and ordered fields is retained.
 
-Theorem 1.19 and the chapter appendix require separate review of the existence
-statement and Dedekind-cut construction. Reusing Mathlib's real field must not
-be counted as a proof of every step in the source's particular construction.
-Later complex numbers, Euclidean spaces, topology and integration have not yet
-received a representation decision.
+- **1.19:** The theorem is an explicit existential over a carrier, field
+  structure and linear order, with ordered-field compatibility, the
+  least-upper-bound property and an injective strictly monotone rational ring
+  homomorphism. Mathlib's `ℝ` is the witness. The homomorphism represents
+  containing the rationals as a subfield up to their canonical embedding;
+  preservation of addition, multiplication and positivity is also exposed.
+  This does not count the appendix's Dedekind-cut construction as implemented.
+- **1.20–1.21:** Positive integer exponents and indices use positive naturals.
+  The archimedean result follows the source's supremum contradiction; rational
+  density reuses Mathlib. Positive roots are represented using `Real.rpow` with
+  reciprocal natural exponent, with existence, uniqueness and multiplicativity
+  proved under the source's positivity hypotheses. This reuses previously
+  proved Mathlib analysis, rather than claiming to reproduce the entire
+  elementary root construction. The source sublevel set, its explicit member,
+  upper bound and root-as-supremum property are proved as separate statements.
+  The mixed-power sum uses the opposite enumeration order from the printed
+  list, which is immaterial for a finite commutative sum.
+- **Power-estimate exception:** The strict bound in the proof of 1.21 is false
+  at exponent one. The original item remains `inventoried`; a non-strict bound
+  for every positive exponent, a strict bound for exponents above one, and a
+  concrete counterexample are registered as supporting lemmas. They are not
+  substituted into the original item's verified count. See
+  `coverage/issues.json`, `POWER-DIFFERENCE-EXPONENT-ONE`.
+- **1.22:** Scaled floors represent greedy decimal truncations; a checked
+  finite-sum identity and maximal-digit theorem relate them to the source's
+  recurrence. Integer parts and digits use `ℤ`; fractional digits are proved
+  to lie between zero and nine. Truncation lemmas hold for all real inputs,
+  hence include the source's positive case. Arbitrary nonnegative decimals
+  use a natural integer part and a sequence in `Fin 10`. Boundedness and
+  existence of their supremum are separate from any claim that the digit
+  sequence is greedy. The repeating-nine example proves why that distinction
+  matters. The source converse remains `inventoried` pending an explicit
+  canonical/general representation convention; no eventual-nine restriction
+  is silently imposed.
+- **1.23:** Reuse `EReal`, which is `WithBot (WithTop ℝ)`. Preserve the real
+  embedding and its order, the two infinities, completeness, unbounded-set
+  suprema/infima, and each specified finite-real arithmetic convention.
+  Mathlib totalizes some operations not specified by Rudin; no additional
+  source arithmetic claim is inferred for indeterminate expressions. Failure
+  to form a field is expressed by failure of cancellation for this addition,
+  not by the false assertion that the underlying carrier could support no
+  alternative field structure.
+
+Complex numbers, Euclidean spaces, topology and integration still require
+subsequent source review and representation decisions.
 
 ## Compiler checks and foundational assumptions
 

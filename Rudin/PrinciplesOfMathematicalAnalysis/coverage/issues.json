@@ -4,12 +4,26 @@
     "status": "open",
     "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
     "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-    "reviewed_scope": "PDF 1-16 fully audited; PDF 17 partially audited. No library repair or alternate edition substitution performed."
+    "reviewed_scope": "PDF 1-20 fully audited; PDF 21 partially audited through the end of 1.23. No library repair or alternate edition substitution performed."
   },
   {
     "id": "FULL-BOOK-INVENTORY",
     "status": "open",
     "reason": "All body OCR paragraphs are registered, but this is not an exhaustive reviewed mathematical inventory. Named results, exercise subparts, proof-only claims, and unnumbered statements after the initial increment require page review.",
     "resolution_required": "Proceed in book order, split/merge candidates with explicit image-reviewed dispositions, audit all pages and all numbered headings before full-inventory acceptance."
+  },
+  {
+    "id": "POWER-DIFFERENCE-EXPONENT-ONE",
+    "status": "open",
+    "reason": "PDF 19, printed 10, OCR lines 30-33: the displayed strict bound b^n-a^n < (b-a)n b^(n-1) is asserted in a proof whose n is only positive. At a=1, b=2, n=1 both sides are one. The source image confirms the strict sign; this is not an OCR repair.",
+    "resolution_required": "Retain the original assertion as unverified. Supporting results prove the non-strict bound for all positive n, the strict bound for n>1, and the n=1 counterexample. The main root theorem remains valid and is proved separately. A corrected-source scope must be explicit before any completion claim.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_powerDifferenceCounterexample"
+  },
+  {
+    "id": "DECIMAL-CONVERSE-CONVENTION",
+    "status": "open",
+    "reason": "PDF 20, printed 11, OCR lines 39-40: arbitrary infinite digit strings are called the decimal expansion of their supremum, following a greedy largest-digit construction. Repeating nines have value one but integer part zero, while the greedy integer part of one is one.",
+    "resolution_required": "Distinguish general base-ten representations from greedy/canonical expansions. The general partial sums are bounded and have a supremum; the claim that all strings recover the greedy digits remains unverified. No exclusion of eventually-nine strings is silently inserted into the source statement.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_repeatingNines"
   }
 ]

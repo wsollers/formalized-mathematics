@@ -76,6 +76,16 @@ class RudinCoverageTests(unittest.TestCase):
         next(iter(self.m["excluded_candidates"].values()))["reason"] = ""
         self.reject("exclusion lacks reviewed rationale")
 
+    def test_disputed_source_statement_cannot_be_verified(self):
+        row = next(i for i in self.m["items"] if i.get("statement_validity") == "false-as-stated")
+        row["status"] = "verified"
+        self.reject("disputed source statement")
+
+    def test_ambiguity_requires_issue_record(self):
+        row = next(i for i in self.m["items"] if i.get("statement_validity") == "ambiguous")
+        row["issue_id"] = "missing"
+        self.reject("unknown source issue")
+
     def test_unregistered_helper_and_placeholder(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

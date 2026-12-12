@@ -204,35 +204,35 @@
       "printed_page": "8",
       "source_text_sha256": "692665a51f59d4e73d961350f52b30e13423012bd05b8ac1a3d3c46a4906fb06",
       "line_count": 51,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 18,
       "printed_page": "9",
       "source_text_sha256": "f2450cdb7a00edb23910ec7139423550ee058c84a16cc8c05d011eb52895cc11",
       "line_count": 48,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 19,
       "printed_page": "10",
       "source_text_sha256": "1bba1ed7f6df8b685a222c5ec2893f4c035c827c1133b230a4b08a9179cd7ffd",
       "line_count": 52,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 20,
       "printed_page": "11",
       "source_text_sha256": "c008d2f3686c966a5b87f4bd667f6c1bd492212fe99a0a759a43cb4dfe95907f",
       "line_count": 53,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 21,
       "printed_page": "12",
       "source_text_sha256": "783ff3a31b6cd7c77aa51886f16d68ab51685b9710912596f8f5889412439ea1",
       "line_count": 47,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 22,
@@ -111901,84 +111901,31 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Fields.lean"
     },
     {
-      "id": "P017L034",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 17,
-        "printed_page": "8",
-        "line_start": 34,
-        "line_end": 34
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P017L036",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 17,
-        "printed_page": "8",
-        "line_start": 36,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P017L038",
-      "kind": "source-candidate",
+      "id": "P017L038.theorem_1_19",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 17,
         "printed_page": "8",
         "line_start": 38,
-        "line_end": 38
+        "line_end": 46
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "An ordered field with the least-upper-bound property exists, with an injective strictly order-preserving rational ring homomorphism.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_19",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.CompleteOrderedFieldContainingRationalsExists",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": [
+        "P013L044.definition_1_10"
+      ]
     },
     {
-      "id": "P017L040",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 17,
-        "printed_page": "8",
-        "line_start": 40,
-        "line_end": 41
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P017L043",
-      "kind": "source-candidate",
+      "id": "P017L043.claim_P017L043",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -111987,17 +111934,19 @@
         "line_start": 43,
         "line_end": 46
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The rational inclusion into the real field preserves addition, multiplication, and positivity.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P017L043",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalEmbeddingPreservesOperationsAndPositivity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": []
     },
     {
-      "id": "P017L048",
-      "kind": "source-candidate",
+      "id": "P017L048.definition_P017L048",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112006,378 +111955,61 @@
         "line_start": 48,
         "line_end": 48
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Real numbers are represented by the Mathlib real field chosen as the existence witness.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_P017L048",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealNumbers",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": []
     },
     {
-      "id": "P017L050",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 17,
-        "printed_page": "8",
-        "line_start": 50,
-        "line_end": 51
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 3,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L007",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L009",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L011",
-      "kind": "source-candidate",
+      "id": "P018L011.theorem_1_20a",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 18,
         "printed_page": "9",
         "line_start": 11,
-        "line_end": 13
+        "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.20(a)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Given positive real x and any real y, a positive natural multiple of x exceeds y.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_20a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealArchimedeanProperty",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": []
     },
     {
-      "id": "P018L015",
-      "kind": "source-candidate",
+      "id": "P018L013.theorem_1_20b",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 18,
         "printed_page": "9",
-        "line_start": 15,
+        "line_start": 13,
         "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.20(b)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Between two strictly ordered real numbers there is a rational number.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_20b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalsAreDenseInReals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": []
     },
     {
-      "id": "P018L019",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 19,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L022",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 22,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L027",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 27,
-        "line_end": 28
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L030",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 30,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L033",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 33,
-        "line_end": 34
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L036",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 36,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L042",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 42,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L044",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 44,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P018L048",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 18,
-        "printed_page": "9",
-        "line_start": 48,
-        "line_end": 48
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P019L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 19,
-        "printed_page": "10",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P019L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 19,
-        "printed_page": "10",
-        "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P019L006",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 19,
-        "printed_page": "10",
-        "line_start": 6,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P019L008",
-      "kind": "source-candidate",
+      "id": "P019L008.theorem_1_21",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112386,17 +112018,21 @@
         "line_start": 8,
         "line_end": 9
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "For a positive real x and positive integer exponent n, exactly one positive real y satisfies y to the n equals x.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_21",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.UniquePositiveNthRootExists",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": [
+        "P019L011.definition_P019L011"
+      ]
     },
     {
-      "id": "P019L011",
-      "kind": "source-candidate",
+      "id": "P019L011.definition_P019L011",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112405,17 +112041,19 @@
         "line_start": 11,
         "line_end": 11
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Positive nth-root notation is represented by real power with reciprocal exponent; the defining property is proved for positive input and positive natural exponent.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_P019L011",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveNthRoot",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": []
     },
     {
-      "id": "P019L013",
-      "kind": "source-candidate",
+      "id": "P019L013.claim_P019L013",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112424,17 +112062,19 @@
         "line_start": 13,
         "line_end": 14
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.21 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Raising positive reals to a positive integer power preserves strict order.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P019L013",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositivePowersAreStrictlyIncreasing",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": []
     },
     {
-      "id": "P019L016",
-      "kind": "source-candidate",
+      "id": "P019L016.definition_P019L016",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112443,17 +112083,19 @@
         "line_start": 16,
         "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.21 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The power sublevel set consists of positive reals t whose nth power is less than x.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_P019L016",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositivePowerSublevelSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": []
     },
     {
-      "id": "P019L019",
-      "kind": "source-candidate",
+      "id": "P019L019.claim_P019L019",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112462,17 +112104,21 @@
         "line_start": 19,
         "line_end": 20
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.21 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "For positive x and n, x/(1+x) belongs to the positive power sublevel set; in particular the set is nonempty.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P019L019",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositivePowerSublevelSetExplicitMember",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": [
+        "P019L016.definition_P019L016"
+      ]
     },
     {
-      "id": "P019L022",
-      "kind": "source-candidate",
+      "id": "P019L022.claim_P019L022",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112481,17 +112127,21 @@
         "line_start": 22,
         "line_end": 23
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.21 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "One plus x is an upper bound for the positive power sublevel set.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P019L022",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositivePowerSublevelSetExplicitUpperBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": [
+        "P019L016.definition_P019L016"
+      ]
     },
     {
-      "id": "P019L025",
-      "kind": "source-candidate",
+      "id": "P019L025.claim_P019L025",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112500,283 +112150,90 @@
         "line_start": 25,
         "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.21 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The unique positive nth root is the least upper bound of the positive power sublevel set.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P019L025",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveNthRootIsSupremumOfPowerSublevelSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": [
+        "P019L011.definition_P019L011",
+        "P019L013.claim_P019L013",
+        "P019L016.definition_P019L016"
+      ]
     },
     {
-      "id": "P019L028",
-      "kind": "source-candidate",
+      "id": "P019L030.claim_P019L032_asPrinted",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 19,
         "printed_page": "10",
-        "line_start": 28,
-        "line_end": 34
+        "line_start": 30,
+        "line_end": 33
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.21 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "inventoried",
+      "summary": "For positive a<b and every positive exponent n, the printed proof asserts b^n-a^n < (b-a)n b^(n-1). The strict inequality is false at n=1.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P019L032_asPrinted",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PowerDifferenceStrictEstimateAsPrinted",
+      "lean_file": null,
+      "issue_id": "POWER-DIFFERENCE-EXPONENT-ONE",
+      "statement_validity": "false-as-stated"
     },
     {
-      "id": "P019L036",
-      "kind": "source-candidate",
+      "id": "P019L030.identity_P019L030",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 19,
         "printed_page": "10",
-        "line_start": 36,
-        "line_end": 37
+        "line_start": 30,
+        "line_end": 30
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.21 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The difference of nth powers factors into the difference of the bases times the finite mixed-power geometric sum.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.identity_P019L030",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DifferenceOfPowersFactorization",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": []
     },
     {
-      "id": "P019L039",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 19,
-        "printed_page": "10",
-        "line_start": 39,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P019L042",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 19,
-        "printed_page": "10",
-        "line_start": 42,
-        "line_end": 44
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P019L046",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 19,
-        "printed_page": "10",
-        "line_start": 46,
-        "line_end": 50
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P019L052",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 19,
-        "printed_page": "10",
-        "line_start": 52,
-        "line_end": 52
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P020L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 20,
-        "printed_page": "11",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P020L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 20,
-        "printed_page": "11",
-        "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P020L006",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 20,
-        "printed_page": "11",
-        "line_start": 6,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P020L008",
-      "kind": "source-candidate",
+      "id": "P020L008.corollary_P020L008",
+      "kind": "corollary",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 20,
         "printed_page": "11",
         "line_start": 8,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P020L011",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 20,
-        "printed_page": "11",
-        "line_start": 11,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P020L014",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 20,
-        "printed_page": "11",
-        "line_start": 14,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P020L017",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 20,
-        "printed_page": "11",
-        "line_start": 17,
         "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Corollary after 1.21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Taking positive nth roots preserves multiplication of positive reals.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.corollary_P020L008",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveNthRootPreservesProducts",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": [
+        "P019L011.definition_P019L011"
+      ]
     },
     {
-      "id": "P020L019",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 20,
-        "printed_page": "11",
-        "line_start": 19,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P020L022",
-      "kind": "source-candidate",
+      "id": "P020L022.claim_P020L022",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112785,17 +112242,42 @@
         "line_start": 22,
         "line_end": 23
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The chosen integer part is at most x and is the largest integer satisfying that bound.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P020L022",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalIntegerPartIsGreatestIntegerBelow",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L022.definition_1_22_integer"
+      ]
     },
     {
-      "id": "P020L025",
-      "kind": "source-candidate",
+      "id": "P020L022.definition_1_22_integer",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 20,
+        "printed_page": "11",
+        "line_start": 22,
+        "line_end": 23
+      },
+      "original_identifier": "1.22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The integer part of a decimal expansion is the greatest integer not exceeding x, represented by the floor.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_22_integer",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalIntegerPart",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": []
+    },
+    {
+      "id": "P020L025.claim_P020L025",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112804,169 +112286,228 @@
         "line_start": 25,
         "line_end": 27
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Each next chosen digit is the largest integer that keeps the next decimal partial sum at most x.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P020L025",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalDigitIsGreatestAdmissibleInteger",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L025.definition_1_22_digit",
+        "P020L029.definition_1_22_truncation",
+        "support.helper_decimalBounds",
+        "support.helper_decimalRecursion"
+      ]
     },
     {
-      "id": "P020L029",
-      "kind": "source-candidate",
+      "id": "P020L025.definition_1_22_digit",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 20,
+        "printed_page": "11",
+        "line_start": 25,
+        "line_end": 27
+      },
+      "original_identifier": "1.22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Successive greedy digits are differences of consecutive scaled floors; their maximality in the source recurrence is proved.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_22_digit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.GreedyDecimalDigit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": []
+    },
+    {
+      "id": "P020L029.definition_1_22_truncation",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 20,
         "printed_page": "11",
         "line_start": 29,
-        "line_end": 29
+        "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.22 (5)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The kth greedy decimal truncation is the floor of ten to k times x divided by ten to k; its equality to the source finite digit sum is proved.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_22_truncation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalTruncation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": []
     },
     {
-      "id": "P020L031",
-      "kind": "source-candidate",
+      "id": "P020L029.definition_P020L029",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 20,
+        "printed_page": "11",
+        "line_start": 29,
+        "line_end": 36
+      },
+      "original_identifier": "1.22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "E is the set of finite greedy decimal truncations.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_P020L029",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalTruncationSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L029.definition_1_22_truncation"
+      ]
+    },
+    {
+      "id": "P020L031.identity_P020L031",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 20,
         "printed_page": "11",
         "line_start": 31,
-        "line_end": 32
+        "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.22 (5)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The scaled-floor truncation equals the integer part plus the finite sum of decimal digit fractions.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.identity_P020L031",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalTruncationEqualsFiniteDigitSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L022.definition_1_22_integer",
+        "P020L025.definition_1_22_digit",
+        "P020L029.definition_1_22_truncation",
+        "support.helper_decimalRecursion"
+      ]
     },
     {
-      "id": "P020L034",
-      "kind": "source-candidate",
+      "id": "P020L034.claim_P020L034",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 20,
         "printed_page": "11",
         "line_start": 34,
-        "line_end": 34
+        "line_end": 38
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "A real number is the least upper bound of its finite greedy decimal truncations.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P020L034",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealIsSupremumOfItsDecimalTruncations",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L029.definition_P020L029",
+        "support.helper_decimalBounds"
+      ]
     },
     {
-      "id": "P020L036",
-      "kind": "source-candidate",
+      "id": "P020L039.claim_P020L039",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 20,
         "printed_page": "11",
-        "line_start": 36,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P020L038",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 20,
-        "printed_page": "11",
-        "line_start": 38,
+        "line_start": 39,
         "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.22 converse",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The finite partial sums of any such decimal are bounded above.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P020L039",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EveryDecimalHasBoundedPartialSums",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L039.definition_P020L039",
+        "support.helper_arbitraryDecimalBound"
+      ]
     },
     {
-      "id": "P020L042",
-      "kind": "source-candidate",
+      "id": "P020L039.claim_P020L040_asPrinted",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 20,
         "printed_page": "11",
-        "line_start": 42,
-        "line_end": 43
+        "line_start": 39,
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.22 converse",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "inventoried",
+      "summary": "The text calls any infinite digit string the decimal expansion of the supremum of its partial sums. If this means the earlier greedy expansion, repeating nines are a counterexample; as a general representation of a value, the statement needs a distinct convention.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P020L040_asPrinted",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalConverseAsPrinted",
+      "lean_file": null,
+      "issue_id": "DECIMAL-CONVERSE-CONVENTION",
+      "statement_validity": "ambiguous"
     },
     {
-      "id": "P020L045",
-      "kind": "source-candidate",
+      "id": "P020L039.definition_P020L039",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 20,
         "printed_page": "11",
-        "line_start": 45,
-        "line_end": 45
+        "line_start": 39,
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.22 converse",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "An arbitrary nonnegative decimal consists of a natural integer part and a sequence of digits from zero through nine; its finite partial sums use the displayed base-ten formula.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_P020L039",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ArbitraryDecimalPartialSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": []
     },
     {
-      "id": "P020L047",
-      "kind": "source-candidate",
+      "id": "P020L047.definition_1_23",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 20,
         "printed_page": "11",
         "line_start": 47,
-        "line_end": 47
+        "line_end": 53
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The extended real carrier is the real numbers with distinct top and bottom infinities.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_23",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExtendedRealNumbers",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
     },
     {
-      "id": "P020L049",
-      "kind": "source-candidate",
+      "id": "P020L049.embedding_1_23",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112975,74 +112516,103 @@
         "line_start": 49,
         "line_end": 50
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The inclusion of real numbers into the extended reals preserves and reflects order.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.embedding_1_23",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExtendedRealOrderPreservesRealOrder",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
     },
     {
-      "id": "P020L052",
-      "kind": "source-candidate",
+      "id": "P020L049.order_1_23",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 20,
         "printed_page": "11",
-        "line_start": 52,
+        "line_start": 49,
         "line_end": 53
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Every finite real lies strictly between negative and positive infinity.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.order_1_23",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FiniteRealsLieStrictlyBetweenInfinities",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
     },
     {
-      "id": "P021L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 21,
-        "printed_page": "12",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P021L003",
-      "kind": "source-candidate",
+      "id": "P021L003.claim_P021L003",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 21,
         "printed_page": "12",
         "line_start": 3,
-        "line_end": 6
+        "line_end": 4
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Positive infinity is an upper bound of every subset of extended reals.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P021L003",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveInfinityBoundsEveryExtendedRealSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
     },
     {
-      "id": "P021L008",
-      "kind": "source-candidate",
+      "id": "P021L004.claim_P021L004",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 21,
+        "printed_page": "12",
+        "line_start": 4,
+        "line_end": 4
+      },
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Every nonempty subset of extended reals has a least upper bound.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P021L004",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExtendedRealsHaveLeastUpperBounds",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
+    },
+    {
+      "id": "P021L005.claim_P021L005",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 21,
+        "printed_page": "12",
+        "line_start": 5,
+        "line_end": 6
+      },
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "A nonempty real set unbounded above has positive infinity as its supremum after inclusion into the extended reals.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P021L005",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.UnboundedRealSetHasSupremumPositiveInfinity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
+    },
+    {
+      "id": "P021L008.claim_P021L008_bounds",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113051,17 +112621,61 @@
         "line_start": 8,
         "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Negative infinity is a lower bound of every subset of extended reals.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P021L008_bounds",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NegativeInfinityBoundsEveryExtendedRealSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
     },
     {
-      "id": "P021L010",
-      "kind": "source-candidate",
+      "id": "P021L008.claim_P021L008_infimum",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 21,
+        "printed_page": "12",
+        "line_start": 8,
+        "line_end": 8
+      },
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Every nonempty subset of extended reals has a greatest lower bound.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P021L008_infimum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExtendedRealsHaveGreatestLowerBounds",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
+    },
+    {
+      "id": "P021L008.claim_P021L008_unbounded",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 21,
+        "printed_page": "12",
+        "line_start": 8,
+        "line_end": 8
+      },
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "A nonempty real set unbounded below has negative infinity as its infimum after inclusion into the extended reals.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P021L008_unbounded",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.UnboundedBelowRealSetHasInfimumNegativeInfinity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
+    },
+    {
+      "id": "P021L010.claim_P021L010",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113070,55 +112684,82 @@
         "line_start": 10,
         "line_end": 11
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The specified extended-real addition is not cancellative, and thus cannot be addition in a field.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.claim_P021L010",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExtendedRealAdditionFailsFieldCancellation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
     },
     {
-      "id": "P021L013",
-      "kind": "source-candidate",
+      "id": "P021L013.convention_1_23a",
+      "kind": "convention",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 21,
         "printed_page": "12",
         "line_start": 13,
-        "line_end": 13
+        "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.23(a)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Adding positive infinity to a finite real gives positive infinity; subtracting it gives negative infinity; dividing a finite real by either infinity gives zero.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.convention_1_23a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FiniteRealArithmeticWithInfinities",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
     },
     {
-      "id": "P021L015",
-      "kind": "source-candidate",
+      "id": "P021L018.convention_1_23b",
+      "kind": "convention",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 21,
         "printed_page": "12",
-        "line_start": 15,
-        "line_end": 19
+        "line_start": 18,
+        "line_end": 18
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.23(b)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Multiplication by a positive finite real preserves the sign of infinity.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.convention_1_23b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveRealMultiplicationByInfinities",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
     },
     {
-      "id": "P021L021",
-      "kind": "source-candidate",
+      "id": "P021L019.convention_1_23c",
+      "kind": "convention",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 21,
+        "printed_page": "12",
+        "line_start": 19,
+        "line_end": 19
+      },
+      "original_identifier": "1.23(c)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Multiplication by a negative finite real reverses the sign of infinity.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.convention_1_23c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NegativeRealMultiplicationByInfinities",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
+    },
+    {
+      "id": "P021L021.definition_P021L021",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113127,13 +112768,15 @@
         "line_start": 21,
         "line_end": 23
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Finite extended reals are exactly those in the image of the real inclusion.",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_P021L021",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FiniteExtendedReal",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExtendedReals.lean",
+      "dependencies": []
     },
     {
       "id": "P021L025",
@@ -217813,6 +217456,468 @@
         "P017L011.proposition_1_18d",
         "P017L012.proposition_1_18e"
       ]
+    },
+    "P017L034": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P017L036": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P017L038": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P017L038.theorem_1_19"
+      ]
+    },
+    "P017L040": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P017L038.theorem_1_19"
+      ]
+    },
+    "P017L043": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P017L038.theorem_1_19",
+        "P017L043.claim_P017L043"
+      ]
+    },
+    "P017L048": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P017L048.definition_P017L048"
+      ]
+    },
+    "P017L050": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P018L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P018L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P018L007": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P018L009": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P018L011": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P018L015": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P018L019": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P018L022": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P018L027": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P018L030": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P018L033": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P018L036": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P018L042": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P018L044": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P018L048": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ]
+    },
+    "P019L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P019L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P019L006": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P019L008": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L008.theorem_1_21"
+      ]
+    },
+    "P019L011": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L011.definition_P019L011"
+      ]
+    },
+    "P019L013": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L013.claim_P019L013"
+      ]
+    },
+    "P019L016": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L016.definition_P019L016"
+      ]
+    },
+    "P019L019": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L019.claim_P019L019"
+      ]
+    },
+    "P019L022": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L022.claim_P019L022"
+      ]
+    },
+    "P019L025": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L025.claim_P019L025"
+      ]
+    },
+    "P019L028": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L030.identity_P019L030",
+        "P019L030.claim_P019L032_asPrinted"
+      ]
+    },
+    "P019L036": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L008.theorem_1_21"
+      ]
+    },
+    "P019L039": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L008.theorem_1_21"
+      ]
+    },
+    "P019L042": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L008.theorem_1_21"
+      ]
+    },
+    "P019L046": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L008.theorem_1_21"
+      ]
+    },
+    "P019L052": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L008.theorem_1_21"
+      ]
+    },
+    "P020L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L008.theorem_1_21"
+      ]
+    },
+    "P020L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L008.theorem_1_21"
+      ]
+    },
+    "P020L006": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P019L008.theorem_1_21"
+      ]
+    },
+    "P020L008": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L008.corollary_P020L008"
+      ]
+    },
+    "P020L011": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L008.corollary_P020L008"
+      ]
+    },
+    "P020L014": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L008.corollary_P020L008"
+      ]
+    },
+    "P020L017": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L008.corollary_P020L008"
+      ]
+    },
+    "P020L019": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P020L022": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L022.definition_1_22_integer",
+        "P020L022.claim_P020L022"
+      ]
+    },
+    "P020L025": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L025.definition_1_22_digit",
+        "P020L025.claim_P020L025"
+      ]
+    },
+    "P020L029": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L029.definition_1_22_truncation",
+        "P020L029.definition_P020L029"
+      ]
+    },
+    "P020L031": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L029.definition_1_22_truncation",
+        "P020L031.identity_P020L031",
+        "P020L029.definition_P020L029"
+      ]
+    },
+    "P020L034": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L029.definition_1_22_truncation",
+        "P020L031.identity_P020L031",
+        "P020L029.definition_P020L029",
+        "P020L034.claim_P020L034"
+      ]
+    },
+    "P020L036": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L029.definition_1_22_truncation",
+        "P020L031.identity_P020L031",
+        "P020L029.definition_P020L029",
+        "P020L034.claim_P020L034"
+      ]
+    },
+    "P020L038": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L034.claim_P020L034",
+        "P020L039.definition_P020L039",
+        "P020L039.claim_P020L039",
+        "P020L039.claim_P020L040_asPrinted"
+      ]
+    },
+    "P020L042": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P020L045": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P020L047": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L047.definition_1_23"
+      ]
+    },
+    "P020L049": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L047.definition_1_23",
+        "P020L049.order_1_23",
+        "P020L049.embedding_1_23"
+      ]
+    },
+    "P020L052": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P020L047.definition_1_23",
+        "P020L049.order_1_23"
+      ]
+    },
+    "P021L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": []
+    },
+    "P021L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P021L003.claim_P021L003",
+        "P021L004.claim_P021L004",
+        "P021L005.claim_P021L005"
+      ]
+    },
+    "P021L008": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P021L008.claim_P021L008_bounds",
+        "P021L008.claim_P021L008_infimum",
+        "P021L008.claim_P021L008_unbounded"
+      ]
+    },
+    "P021L010": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P021L010.claim_P021L010"
+      ]
+    },
+    "P021L013": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P021L013.convention_1_23a"
+      ]
+    },
+    "P021L015": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P021L013.convention_1_23a",
+        "P021L018.convention_1_23b",
+        "P021L019.convention_1_23c"
+      ]
+    },
+    "P021L021": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+      "covered_by": [
+        "P021L021.definition_P021L021"
+      ]
     }
   },
   "page_audits": {
@@ -218158,26 +218263,304 @@
       ]
     },
     "17": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "692665a51f59d4e73d961350f52b30e13423012bd05b8ac1a3d3c46a4906fb06",
-      "scope_note": "All five parts and proof of Proposition 1.18 reviewed and implemented. Theorem 1.19 and the real-field discussion below remain pending inventory and formalization."
+      "scope_note": "All of 1.18 retained; Theorem 1.19, rational embedding and real-number terminology reviewed. The source refers its particular Dedekind construction to the appendix, which is not counted as proved here.",
+      "item_ids": [
+        "P017L005.proposition_1_18a",
+        "P017L007.proposition_1_18b",
+        "P017L009.proposition_1_18c",
+        "P017L011.proposition_1_18d",
+        "P017L012.proposition_1_18e",
+        "P017L038.theorem_1_19",
+        "P017L048.definition_P017L048",
+        "P017L043.claim_P017L043"
+      ],
+      "excluded_ids": [
+        "P017L001",
+        "P017L003",
+        "P017L005",
+        "P017L007",
+        "P017L009",
+        "P017L011",
+        "P017L014",
+        "P017L020",
+        "P017L023",
+        "P017L025",
+        "P017L031",
+        "P017L034",
+        "P017L036",
+        "P017L038",
+        "P017L040",
+        "P017L043",
+        "P017L048",
+        "P017L050"
+      ]
+    },
+    "18": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "f2450cdb7a00edb23910ec7139423550ee058c84a16cc8c05d011eb52895cc11",
+      "scope_note": "Both parts of Theorem 1.20, archimedean/density terminology and the source proofs reviewed. Positive integers are represented by positive natural indices.",
+      "item_ids": [
+        "P018L011.theorem_1_20a",
+        "P018L013.theorem_1_20b"
+      ],
+      "excluded_ids": [
+        "P018L001",
+        "P018L003",
+        "P018L007",
+        "P018L009",
+        "P018L011",
+        "P018L015",
+        "P018L019",
+        "P018L022",
+        "P018L027",
+        "P018L030",
+        "P018L033",
+        "P018L036",
+        "P018L042",
+        "P018L044",
+        "P018L048"
+      ]
+    },
+    "19": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "1bba1ed7f6df8b685a222c5ec2893f4c035c827c1133b230a4b08a9179cd7ffd",
+      "scope_note": "Theorem 1.21, root notation, strict monotonicity, sublevel-set construction, explicit member/upper bound, supremum and difference-of-powers identity reviewed. The printed strict power estimate fails at n=1 and remains inventoried with an explicit issue; corrected lemmas are supporting results only.",
+      "item_ids": [
+        "P019L011.definition_P019L011",
+        "P019L008.theorem_1_21",
+        "P019L013.claim_P019L013",
+        "P019L016.definition_P019L016",
+        "P019L019.claim_P019L019",
+        "P019L022.claim_P019L022",
+        "P019L030.identity_P019L030",
+        "P019L025.claim_P019L025",
+        "P019L030.claim_P019L032_asPrinted"
+      ],
+      "excluded_ids": [
+        "P019L001",
+        "P019L003",
+        "P019L006",
+        "P019L008",
+        "P019L011",
+        "P019L013",
+        "P019L016",
+        "P019L019",
+        "P019L022",
+        "P019L025",
+        "P019L028",
+        "P019L036",
+        "P019L039",
+        "P019L042",
+        "P019L046",
+        "P019L052"
+      ]
+    },
+    "20": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "c008d2f3686c966a5b87f4bd667f6c1bd492212fe99a0a759a43cb4dfe95907f",
+      "scope_note": "Root theorem proof continuation and unnumbered multiplicative corollary, all of decimal discussion 1.22 and start of 1.23 reviewed. The ambiguous greedy/general decimal converse remains inventoried; verified representation and counterexample helpers are separate.",
+      "item_ids": [
+        "P020L008.corollary_P020L008",
+        "P020L022.definition_1_22_integer",
+        "P020L029.definition_1_22_truncation",
+        "P020L025.definition_1_22_digit",
+        "P020L022.claim_P020L022",
+        "P020L025.claim_P020L025",
+        "P020L031.identity_P020L031",
+        "P020L029.definition_P020L029",
+        "P020L034.claim_P020L034",
+        "P020L039.definition_P020L039",
+        "P020L039.claim_P020L039",
+        "P020L047.definition_1_23",
+        "P020L049.order_1_23",
+        "P020L049.embedding_1_23",
+        "P020L039.claim_P020L040_asPrinted"
+      ],
+      "excluded_ids": [
+        "P020L001",
+        "P020L003",
+        "P020L006",
+        "P020L008",
+        "P020L011",
+        "P020L014",
+        "P020L017",
+        "P020L019",
+        "P020L022",
+        "P020L025",
+        "P020L029",
+        "P020L031",
+        "P020L034",
+        "P020L036",
+        "P020L038",
+        "P020L042",
+        "P020L045",
+        "P020L047",
+        "P020L049",
+        "P020L052"
+      ]
+    },
+    "21": {
+      "status": "in-progress",
+      "method": "image-reviewed",
+      "source_text_sha256": "783ff3a31b6cd7c77aa51886f16d68ab51685b9710912596f8f5889412439ea1",
+      "scope_note": "All extended-real material continuing 1.23 through the finite-real terminology is reviewed and implemented. The complex field section beginning at 1.24 remains pending."
     }
   },
-  "supporting_declarations": [],
+  "supporting_declarations": [
+    {
+      "id": "support.helper_powerDifferenceBound",
+      "kind": "supporting-lemma",
+      "purpose": "Non-strict power-difference bound, valid also at exponent one; repairs the estimate needed in the positive-root argument without proving the false strict statement.",
+      "status": "verified",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_powerDifferenceBound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PowerDifferenceNonstrictBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": []
+    },
+    {
+      "id": "support.helper_powerDifferenceStrict",
+      "kind": "supporting-lemma",
+      "purpose": "Strict power-difference estimate with the necessary extra hypothesis that the exponent exceeds one.",
+      "status": "verified",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_powerDifferenceStrict",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PowerDifferenceStrictBoundAboveExponentOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": [
+        "support.helper_powerDifferenceBound"
+      ]
+    },
+    {
+      "id": "support.helper_powerDifferenceCounterexample",
+      "kind": "supporting-lemma",
+      "purpose": "Counterexample to the printed strict estimate at a=1, b=2, exponent one.",
+      "status": "verified",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_powerDifferenceCounterexample",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PowerDifferenceStrictBoundFailsAtExponentOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+      "dependencies": []
+    },
+    {
+      "id": "support.helper_decimalBounds",
+      "kind": "supporting-lemma",
+      "purpose": "Scaled-floor truncations lie below x with error strictly less than ten to the negative index.",
+      "status": "verified",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimalBounds",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalTruncationErrorBounds",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L029.definition_1_22_truncation"
+      ]
+    },
+    {
+      "id": "support.helper_decimalRecursion",
+      "kind": "supporting-lemma",
+      "purpose": "Equivalence of the scaled-floor representation and the source recursive digit construction.",
+      "status": "verified",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimalRecursion",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalTruncationRecursion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L025.definition_1_22_digit",
+        "P020L029.definition_1_22_truncation"
+      ]
+    },
+    {
+      "id": "support.helper_decimalDigitBounds",
+      "kind": "supporting-lemma",
+      "purpose": "Fractional greedy digits are integers between zero and nine.",
+      "status": "verified",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimalDigitBounds",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FractionalDecimalDigitsLieBetweenZeroAndNine",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L025.definition_1_22_digit"
+      ]
+    },
+    {
+      "id": "support.helper_arbitraryDecimalBound",
+      "kind": "supporting-lemma",
+      "purpose": "Uniform upper bound for arbitrary digit partial sums, including the residual geometric tail.",
+      "status": "verified",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_arbitraryDecimalBound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ArbitraryDecimalTailUpperBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L039.definition_P020L039"
+      ]
+    },
+    {
+      "id": "support.helper_decimalValueExists",
+      "kind": "supporting-lemma",
+      "purpose": "Existence of a supremum value for arbitrary decimal partial sums, without asserting equality to the greedy digits.",
+      "status": "verified",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimalValueExists",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EveryDecimalHasASupremumValue",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L039.claim_P020L039",
+        "P020L039.definition_P020L039"
+      ]
+    },
+    {
+      "id": "support.helper_allNinesPartialSum",
+      "kind": "supporting-lemma",
+      "purpose": "Closed form for finite repeating-nine partial sums.",
+      "status": "verified",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_allNinesPartialSum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RepeatingNinesPartialSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L039.definition_P020L039"
+      ]
+    },
+    {
+      "id": "support.helper_repeatingNines",
+      "kind": "supporting-lemma",
+      "purpose": "Repeating nines have supremum one but starting integer part zero; the greedy integer part of one is one.",
+      "status": "verified",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_repeatingNines",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RepeatingNinesDoNotRecoverGreedyIntegerPart",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+      "dependencies": [
+        "P020L022.definition_1_22_integer",
+        "P020L039.definition_P020L039",
+        "support.helper_allNinesPartialSum"
+      ]
+    }
+  ],
   "source_issues": [
     {
       "id": "OCR-PROVENANCE",
       "status": "open",
       "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
       "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-      "reviewed_scope": "PDF 1-16 fully audited; PDF 17 partially audited. No library repair or alternate edition substitution performed."
+      "reviewed_scope": "PDF 1-20 fully audited; PDF 21 partially audited through the end of 1.23. No library repair or alternate edition substitution performed."
     },
     {
       "id": "FULL-BOOK-INVENTORY",
       "status": "open",
       "reason": "All body OCR paragraphs are registered, but this is not an exhaustive reviewed mathematical inventory. Named results, exercise subparts, proof-only claims, and unnumbered statements after the initial increment require page review.",
       "resolution_required": "Proceed in book order, split/merge candidates with explicit image-reviewed dispositions, audit all pages and all numbered headings before full-inventory acceptance."
+    },
+    {
+      "id": "POWER-DIFFERENCE-EXPONENT-ONE",
+      "status": "open",
+      "reason": "PDF 19, printed 10, OCR lines 30-33: the displayed strict bound b^n-a^n < (b-a)n b^(n-1) is asserted in a proof whose n is only positive. At a=1, b=2, n=1 both sides are one. The source image confirms the strict sign; this is not an OCR repair.",
+      "resolution_required": "Retain the original assertion as unverified. Supporting results prove the non-strict bound for all positive n, the strict bound for n>1, and the n=1 counterexample. The main root theorem remains valid and is proved separately. A corrected-source scope must be explicit before any completion claim.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_powerDifferenceCounterexample"
+    },
+    {
+      "id": "DECIMAL-CONVERSE-CONVENTION",
+      "status": "open",
+      "reason": "PDF 20, printed 11, OCR lines 39-40: arbitrary infinite digit strings are called the decimal expansion of their supremum, following a greedy largest-digit construction. Repeating nines have value one but integer part zero, while the greedy integer part of one is one.",
+      "resolution_required": "Distinguish general base-ten representations from greedy/canonical expansions. The general partial sums are bounded and have a supremum; the claim that all strings recover the greedy digits remains unverified. No exclusion of eventually-nine strings is silently inserted into the source statement.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_repeatingNines"
     }
   ]
 }

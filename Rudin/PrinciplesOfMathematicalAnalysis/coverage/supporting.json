@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "id": "support.helper_powerDifferenceBound",
+    "kind": "supporting-lemma",
+    "purpose": "Non-strict power-difference bound, valid also at exponent one; repairs the estimate needed in the positive-root argument without proving the false strict statement.",
+    "status": "verified",
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_powerDifferenceBound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PowerDifferenceNonstrictBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+    "dependencies": []
+  },
+  {
+    "id": "support.helper_powerDifferenceStrict",
+    "kind": "supporting-lemma",
+    "purpose": "Strict power-difference estimate with the necessary extra hypothesis that the exponent exceeds one.",
+    "status": "verified",
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_powerDifferenceStrict",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PowerDifferenceStrictBoundAboveExponentOne",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+    "dependencies": [
+      "support.helper_powerDifferenceBound"
+    ]
+  },
+  {
+    "id": "support.helper_powerDifferenceCounterexample",
+    "kind": "supporting-lemma",
+    "purpose": "Counterexample to the printed strict estimate at a=1, b=2, exponent one.",
+    "status": "verified",
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_powerDifferenceCounterexample",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PowerDifferenceStrictBoundFailsAtExponentOne",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/RealField.lean",
+    "dependencies": []
+  },
+  {
+    "id": "support.helper_decimalBounds",
+    "kind": "supporting-lemma",
+    "purpose": "Scaled-floor truncations lie below x with error strictly less than ten to the negative index.",
+    "status": "verified",
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimalBounds",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalTruncationErrorBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+    "dependencies": [
+      "P020L029.definition_1_22_truncation"
+    ]
+  },
+  {
+    "id": "support.helper_decimalRecursion",
+    "kind": "supporting-lemma",
+    "purpose": "Equivalence of the scaled-floor representation and the source recursive digit construction.",
+    "status": "verified",
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimalRecursion",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalTruncationRecursion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+    "dependencies": [
+      "P020L025.definition_1_22_digit",
+      "P020L029.definition_1_22_truncation"
+    ]
+  },
+  {
+    "id": "support.helper_decimalDigitBounds",
+    "kind": "supporting-lemma",
+    "purpose": "Fractional greedy digits are integers between zero and nine.",
+    "status": "verified",
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimalDigitBounds",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.FractionalDecimalDigitsLieBetweenZeroAndNine",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+    "dependencies": [
+      "P020L025.definition_1_22_digit"
+    ]
+  },
+  {
+    "id": "support.helper_arbitraryDecimalBound",
+    "kind": "supporting-lemma",
+    "purpose": "Uniform upper bound for arbitrary digit partial sums, including the residual geometric tail.",
+    "status": "verified",
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_arbitraryDecimalBound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ArbitraryDecimalTailUpperBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+    "dependencies": [
+      "P020L039.definition_P020L039"
+    ]
+  },
+  {
+    "id": "support.helper_decimalValueExists",
+    "kind": "supporting-lemma",
+    "purpose": "Existence of a supremum value for arbitrary decimal partial sums, without asserting equality to the greedy digits.",
+    "status": "verified",
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimalValueExists",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EveryDecimalHasASupremumValue",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+    "dependencies": [
+      "P020L039.claim_P020L039",
+      "P020L039.definition_P020L039"
+    ]
+  },
+  {
+    "id": "support.helper_allNinesPartialSum",
+    "kind": "supporting-lemma",
+    "purpose": "Closed form for finite repeating-nine partial sums.",
+    "status": "verified",
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_allNinesPartialSum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RepeatingNinesPartialSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+    "dependencies": [
+      "P020L039.definition_P020L039"
+    ]
+  },
+  {
+    "id": "support.helper_repeatingNines",
+    "kind": "supporting-lemma",
+    "purpose": "Repeating nines have supremum one but starting integer part zero; the greedy integer part of one is one.",
+    "status": "verified",
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_repeatingNines",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RepeatingNinesDoNotRecoverGreedyIntegerPart",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Decimals.lean",
+    "dependencies": [
+      "P020L022.definition_1_22_integer",
+      "P020L039.definition_P020L039",
+      "support.helper_allNinesPartialSum"
+    ]
+  }
+]

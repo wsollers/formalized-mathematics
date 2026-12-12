@@ -973,5 +973,467 @@
       "P017L011.proposition_1_18d",
       "P017L012.proposition_1_18e"
     ]
+  },
+  "P017L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P017L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P017L038": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P017L038.theorem_1_19"
+    ]
+  },
+  "P017L040": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P017L038.theorem_1_19"
+    ]
+  },
+  "P017L043": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P017L038.theorem_1_19",
+      "P017L043.claim_P017L043"
+    ]
+  },
+  "P017L048": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P017L048.definition_P017L048"
+    ]
+  },
+  "P017L050": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P018L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P018L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P018L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P018L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P018L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P018L015": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P018L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P018L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P018L027": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P018L030": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P018L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P018L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P018L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P018L044": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P018L048": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ]
+  },
+  "P019L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P019L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P019L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P019L008": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L008.theorem_1_21"
+    ]
+  },
+  "P019L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L011.definition_P019L011"
+    ]
+  },
+  "P019L013": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L013.claim_P019L013"
+    ]
+  },
+  "P019L016": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L016.definition_P019L016"
+    ]
+  },
+  "P019L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L019.claim_P019L019"
+    ]
+  },
+  "P019L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L022.claim_P019L022"
+    ]
+  },
+  "P019L025": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L025.claim_P019L025"
+    ]
+  },
+  "P019L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L030.identity_P019L030",
+      "P019L030.claim_P019L032_asPrinted"
+    ]
+  },
+  "P019L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L008.theorem_1_21"
+    ]
+  },
+  "P019L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L008.theorem_1_21"
+    ]
+  },
+  "P019L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L008.theorem_1_21"
+    ]
+  },
+  "P019L046": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L008.theorem_1_21"
+    ]
+  },
+  "P019L052": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L008.theorem_1_21"
+    ]
+  },
+  "P020L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L008.theorem_1_21"
+    ]
+  },
+  "P020L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L008.theorem_1_21"
+    ]
+  },
+  "P020L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P019L008.theorem_1_21"
+    ]
+  },
+  "P020L008": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L008.corollary_P020L008"
+    ]
+  },
+  "P020L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L008.corollary_P020L008"
+    ]
+  },
+  "P020L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L008.corollary_P020L008"
+    ]
+  },
+  "P020L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L008.corollary_P020L008"
+    ]
+  },
+  "P020L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P020L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L022.definition_1_22_integer",
+      "P020L022.claim_P020L022"
+    ]
+  },
+  "P020L025": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L025.definition_1_22_digit",
+      "P020L025.claim_P020L025"
+    ]
+  },
+  "P020L029": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L029.definition_1_22_truncation",
+      "P020L029.definition_P020L029"
+    ]
+  },
+  "P020L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L029.definition_1_22_truncation",
+      "P020L031.identity_P020L031",
+      "P020L029.definition_P020L029"
+    ]
+  },
+  "P020L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L029.definition_1_22_truncation",
+      "P020L031.identity_P020L031",
+      "P020L029.definition_P020L029",
+      "P020L034.claim_P020L034"
+    ]
+  },
+  "P020L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L029.definition_1_22_truncation",
+      "P020L031.identity_P020L031",
+      "P020L029.definition_P020L029",
+      "P020L034.claim_P020L034"
+    ]
+  },
+  "P020L038": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L034.claim_P020L034",
+      "P020L039.definition_P020L039",
+      "P020L039.claim_P020L039",
+      "P020L039.claim_P020L040_asPrinted"
+    ]
+  },
+  "P020L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P020L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P020L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L047.definition_1_23"
+    ]
+  },
+  "P020L049": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L047.definition_1_23",
+      "P020L049.order_1_23",
+      "P020L049.embedding_1_23"
+    ]
+  },
+  "P020L052": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P020L047.definition_1_23",
+      "P020L049.order_1_23"
+    ]
+  },
+  "P021L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": []
+  },
+  "P021L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P021L003.claim_P021L003",
+      "P021L004.claim_P021L004",
+      "P021L005.claim_P021L005"
+    ]
+  },
+  "P021L008": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P021L008.claim_P021L008_bounds",
+      "P021L008.claim_P021L008_infimum",
+      "P021L008.claim_P021L008_unbounded"
+    ]
+  },
+  "P021L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P021L010.claim_P021L010"
+    ]
+  },
+  "P021L013": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P021L013.convention_1_23a"
+    ]
+  },
+  "P021L015": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P021L013.convention_1_23a",
+      "P021L018.convention_1_23b",
+      "P021L019.convention_1_23c"
+    ]
+  },
+  "P021L021": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed paragraph, displayed fragment, running heading, proof step or continuation; all independent statements are registered in linked items. Internal proof steps are not counted again. Disputed universal assertions are retained separately with issue records.",
+    "covered_by": [
+      "P021L021.definition_P021L021"
+    ]
   }
 }

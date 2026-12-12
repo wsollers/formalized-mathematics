@@ -341,9 +341,152 @@
     ]
   },
   "17": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "692665a51f59d4e73d961350f52b30e13423012bd05b8ac1a3d3c46a4906fb06",
-    "scope_note": "All five parts and proof of Proposition 1.18 reviewed and implemented. Theorem 1.19 and the real-field discussion below remain pending inventory and formalization."
+    "scope_note": "All of 1.18 retained; Theorem 1.19, rational embedding and real-number terminology reviewed. The source refers its particular Dedekind construction to the appendix, which is not counted as proved here.",
+    "item_ids": [
+      "P017L005.proposition_1_18a",
+      "P017L007.proposition_1_18b",
+      "P017L009.proposition_1_18c",
+      "P017L011.proposition_1_18d",
+      "P017L012.proposition_1_18e",
+      "P017L038.theorem_1_19",
+      "P017L048.definition_P017L048",
+      "P017L043.claim_P017L043"
+    ],
+    "excluded_ids": [
+      "P017L001",
+      "P017L003",
+      "P017L005",
+      "P017L007",
+      "P017L009",
+      "P017L011",
+      "P017L014",
+      "P017L020",
+      "P017L023",
+      "P017L025",
+      "P017L031",
+      "P017L034",
+      "P017L036",
+      "P017L038",
+      "P017L040",
+      "P017L043",
+      "P017L048",
+      "P017L050"
+    ]
+  },
+  "18": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "f2450cdb7a00edb23910ec7139423550ee058c84a16cc8c05d011eb52895cc11",
+    "scope_note": "Both parts of Theorem 1.20, archimedean/density terminology and the source proofs reviewed. Positive integers are represented by positive natural indices.",
+    "item_ids": [
+      "P018L011.theorem_1_20a",
+      "P018L013.theorem_1_20b"
+    ],
+    "excluded_ids": [
+      "P018L001",
+      "P018L003",
+      "P018L007",
+      "P018L009",
+      "P018L011",
+      "P018L015",
+      "P018L019",
+      "P018L022",
+      "P018L027",
+      "P018L030",
+      "P018L033",
+      "P018L036",
+      "P018L042",
+      "P018L044",
+      "P018L048"
+    ]
+  },
+  "19": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "1bba1ed7f6df8b685a222c5ec2893f4c035c827c1133b230a4b08a9179cd7ffd",
+    "scope_note": "Theorem 1.21, root notation, strict monotonicity, sublevel-set construction, explicit member/upper bound, supremum and difference-of-powers identity reviewed. The printed strict power estimate fails at n=1 and remains inventoried with an explicit issue; corrected lemmas are supporting results only.",
+    "item_ids": [
+      "P019L011.definition_P019L011",
+      "P019L008.theorem_1_21",
+      "P019L013.claim_P019L013",
+      "P019L016.definition_P019L016",
+      "P019L019.claim_P019L019",
+      "P019L022.claim_P019L022",
+      "P019L030.identity_P019L030",
+      "P019L025.claim_P019L025",
+      "P019L030.claim_P019L032_asPrinted"
+    ],
+    "excluded_ids": [
+      "P019L001",
+      "P019L003",
+      "P019L006",
+      "P019L008",
+      "P019L011",
+      "P019L013",
+      "P019L016",
+      "P019L019",
+      "P019L022",
+      "P019L025",
+      "P019L028",
+      "P019L036",
+      "P019L039",
+      "P019L042",
+      "P019L046",
+      "P019L052"
+    ]
+  },
+  "20": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "c008d2f3686c966a5b87f4bd667f6c1bd492212fe99a0a759a43cb4dfe95907f",
+    "scope_note": "Root theorem proof continuation and unnumbered multiplicative corollary, all of decimal discussion 1.22 and start of 1.23 reviewed. The ambiguous greedy/general decimal converse remains inventoried; verified representation and counterexample helpers are separate.",
+    "item_ids": [
+      "P020L008.corollary_P020L008",
+      "P020L022.definition_1_22_integer",
+      "P020L029.definition_1_22_truncation",
+      "P020L025.definition_1_22_digit",
+      "P020L022.claim_P020L022",
+      "P020L025.claim_P020L025",
+      "P020L031.identity_P020L031",
+      "P020L029.definition_P020L029",
+      "P020L034.claim_P020L034",
+      "P020L039.definition_P020L039",
+      "P020L039.claim_P020L039",
+      "P020L047.definition_1_23",
+      "P020L049.order_1_23",
+      "P020L049.embedding_1_23",
+      "P020L039.claim_P020L040_asPrinted"
+    ],
+    "excluded_ids": [
+      "P020L001",
+      "P020L003",
+      "P020L006",
+      "P020L008",
+      "P020L011",
+      "P020L014",
+      "P020L017",
+      "P020L019",
+      "P020L022",
+      "P020L025",
+      "P020L029",
+      "P020L031",
+      "P020L034",
+      "P020L036",
+      "P020L038",
+      "P020L042",
+      "P020L045",
+      "P020L047",
+      "P020L049",
+      "P020L052"
+    ]
+  },
+  "21": {
+    "status": "in-progress",
+    "method": "image-reviewed",
+    "source_text_sha256": "783ff3a31b6cd7c77aa51886f16d68ab51685b9710912596f8f5889412439ea1",
+    "scope_note": "All extended-real material continuing 1.23 through the finite-real terminology is reviewed and implemented. The complex field section beginning at 1.24 remains pending."
   }
 }

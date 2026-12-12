@@ -2,3 +2,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.Introduction
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.OrderedSets
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.Bounds
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.Fields
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealField
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.Decimals
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExtendedReals

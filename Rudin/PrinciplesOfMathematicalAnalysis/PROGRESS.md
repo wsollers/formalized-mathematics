@@ -1,8 +1,10 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-11. The first source-ordered increment reaches **Proposition
-1.18**, with **86 verified source declarations and 86 verified direct aliases**.
-No full-book inventory or proof-completion claim is made.
+Updated 2026-12-11. Source-ordered work reaches the end of **Definition 1.23**,
+with **124 verified source declarations**, **10 verified supporting lemmas**,
+and their **134 verified direct aliases**. Two disputed source passages remain
+inventoried and unverified. No full-book inventory or proof-completion claim
+is made.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -15,20 +17,23 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 16 (PDF 1–16) |
-| Partially audited page | PDF 17 |
-| Verified source declarations | 86 |
-| Direct aliases checked | 86 |
-| Supporting declarations counted separately | 0 |
-| Remaining unreviewed OCR paragraph candidates | 5,523 |
-| Reviewed candidate dispositions | 129 |
+| Fully image-audited pages | 20 (PDF 1–20) |
+| Partially audited page | PDF 21 |
+| Verified source declarations | 124 |
+| Inventoried disputed source statements | 2 |
+| Direct aliases checked | 134 |
+| Verified supporting declarations counted separately | 10 |
+| Remaining unreviewed OCR paragraph candidates | 5,458 |
+| Reviewed candidate dispositions | 194 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-86 verified entries comprise 29 definitions, 15 examples, 2 identities,
-10 claims, 1 theorem, 11 field laws, 1 notation entry and 17 proposition parts.
+124 verified entries comprise 39 definitions, 15 examples, 4 identities,
+28 claims, 5 theorems, 11 field laws, 1 notation entry, 17 proposition parts,
+1 corollary and 3 arithmetic conventions. Supporting lemmas and disputed
+statements are excluded from this source-verification count.
 
 Completed mathematics, in book order:
 
@@ -44,12 +49,40 @@ Completed mathematics, in book order:
 - Definition 1.12 through Proposition 1.18: field structure and laws, arithmetic
   notation, rational field examples, additive/multiplicative cancellation and
   uniqueness, sign identities, ordered-field laws and inequalities.
+- Theorems 1.19–1.21: an explicit complete ordered-field witness containing
+  the rationals, the archimedean property, rational density, unique positive
+  nth roots, the source's power sublevel sets and supremum characterization,
+  the difference-of-powers identity, and the multiplicative root corollary.
+- Section 1.22: greedy decimal construction, maximality of integer part and
+  successive digits, finite digit sums, and the real number as their supremum.
+  Arbitrary decimal partial sums are bounded; supporting lemmas prove their
+  supremum exists and expose the repeating-nine/canonical-digit distinction.
+- Definition 1.23: extended-real order and completeness, suprema/infima of
+  unbounded real subsets, failure of field cancellation for the specified
+  addition, finite-real arithmetic with infinities, and finite terminology.
+
+## Disputed source statements
+
+- **Power estimate in 1.21**, PDF 19 / printed page 10, OCR lines 30–33:
+  the printed strict bound fails at exponent one. The original remains
+  `inventoried`. Supporting lemmas prove the valid non-strict estimate,
+  the strict estimate for exponents above one, and a concrete counterexample.
+  The existence-and-uniqueness theorem itself is verified in its full scope.
+- **Decimal converse in 1.22**, PDF 20 / printed page 11, OCR lines 39–40:
+  arbitrary digit representations need not match the preceding greedy rule.
+  Repeating nines have value one but do not recover its greedy integer part.
+  Boundedness is verified; the convention-dependent converse remains
+  `inventoried`. No extra digit restriction was silently added.
+
+See `coverage/issues.json` and `REPRESENTATION.md` for exact scope and the
+separation between original statements, corrected helpers, and counterexamples.
+The checker now rejects promotion of these disputed entries to verified status.
 
 ## Validation
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-86 declarations, 172 constants including aliases. All 15 acceptance regression
+134 declarations, 268 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -61,15 +94,16 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Theorem 1.19**, printed page 8 / PDF 17, OCR line 38. Inspect the
-real-field existence statement, rational embedding, and subsequent theorems.
-Keep the separate Dedekind-cut construction in the Chapter 1 appendix in the
-inventory; a Mathlib real-field witness must not stand in for that construction.
+Continue at **Definition 1.24**, printed page 12 / PDF 21, OCR line 27: ordered
+pairs of reals and complex-field arithmetic. Theorem 1.25 begins on the same
+page and its proof continues on PDF 22. Keep the separate Dedekind-cut
+construction in the Chapter 1 appendix in the inventory; the Mathlib witness
+used for 1.19 does not stand in for that construction.
 Exercise subparts and substantive unnumbered claims throughout the remainder
 of all eleven chapters still need image review and formalization.
 
-There is no source-access blocker for Rudin. The OCR provenance/quality issue
-and full-book audit remain open, and are explicitly recorded in
+There is no source-access blocker for Rudin. The two disputed statements,
+OCR provenance/quality issue, and full-book audit remain open in
 `coverage/issues.json`. Other authors' content and checks, the pinned
 dependencies, and the empty root README are preserved.
 

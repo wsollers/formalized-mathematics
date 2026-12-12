@@ -62,12 +62,28 @@ and `issues.json` records unfinished review. The generator preserves these
 registers and never converts retrieval into review or compilation into source
 coverage. No extracted source paragraphs are stored in Git.
 
-PDF 1–16 are fully accounted for; PDF 17 is partially reviewed through
-Proposition 1.18. The rest of the book, including exercise subparts and the
+PDF 1–20 are fully accounted for; PDF 21 is partially reviewed through
+the end of Definition 1.23. The rest of the book, including exercise subparts and the
 Chapter 1 appendix, still requires review. Both the numbered-heading and
 full-source-inventory completion flags remain false. Implementation proceeds
 only on reviewed entries in source order; no exhaustive inventory or full-book
 completion is claimed.
+
+## Reviewed source issues
+
+PDF 19 / printed page 10, OCR lines 30–33, prints a strict power-difference
+bound in the proof of 1.21. The strict sign is confirmed in the image and the
+exponent is only assumed positive. At exponent one equality holds, so the
+original universal assertion remains unverified. Corrected bounds and a
+counterexample are supporting declarations, not replacements for that item.
+
+PDF 20 / printed page 11, OCR lines 39–40, states the converse for arbitrary
+infinite decimals after giving a greedy digit construction. General decimal
+representations and greedy expansions differ for repeating nines. The
+boundedness assertion is verified; the interpretation-dependent converse
+remains inventoried with an explicit issue and a checked counterexample to
+the greedy interpretation. Source-image review can be complete on a page
+whose claims are not all verified; the statuses record that distinction.
 
 The PDF remains at its external source location. Do not commit source PDFs,
 extracted text, or page renders to this repository.

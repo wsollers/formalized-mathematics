@@ -26,6 +26,7 @@ def validate_manifest(m):
         errors.append("Chapter contents mismatch")
     page_map = {p["pdf_page"]: p for p in pages}
     items, helpers = m["items"], m.get("supporting_declarations", [])
+    issue_ids = {issue["id"] for issue in m.get("source_issues", [])}
     ids = [r["id"] for r in items + helpers]
     if len(ids) != len(set(ids)):
         errors.append("Duplicate item/helper IDs")
@@ -61,6 +62,11 @@ def validate_manifest(m):
             errors.append(f"{row['id']}: unstable candidate ID")
     for row in items + helpers:
         key = row["id"]
+        if row.get("issue_id") and row["issue_id"] not in issue_ids:
+            errors.append(f"{key}: unknown source issue")
+        if row.get("statement_validity") in {"false-as-stated", "ambiguous"}:
+            if row.get("status") != "inventoried" or not row.get("issue_id"):
+                errors.append(f"{key}: disputed source statement cannot be promoted to verified mathematics")
         if row.get("status") not in STATES:
             errors.append(f"{key}: invalid status")
         for field in ("lean_declaration", "readable_alias"):
@@ -86,8 +92,8 @@ def validate_manifest(m):
                 if not row.get("lean_declaration") or not row.get("readable_alias"):
                     errors.append(f"{key}: missing planned declaration/alias")
         if row.get("status") in {"implemented", "verified"}:
-            path = row.get("lean_file", "")
-            if not path.startswith("Rudin/") or ".." in path.split("/"):
+            path = row.get("lean_file")
+            if not isinstance(path, str) or not path.startswith("Rudin/") or ".." in path.split("/"):
                 errors.append(f"{key}: invalid Lean file")
         for dep in row.get("dependencies") or []:
             if dep not in ids:
