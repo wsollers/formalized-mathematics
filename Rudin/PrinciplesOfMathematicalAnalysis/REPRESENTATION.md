@@ -9,7 +9,7 @@ Definitions are counted separately from propositions; the verified item count
 is not a theorem count. Source axioms describing a field are properties of
 Mathlib structures, not new Lean axioms. No proof placeholders are admitted.
 
-The implementation follows source order through Remarks 1.38,
+The implementation follows source order through the Chapter 1 appendix, Step 3,
 retaining two disputed passages as inventoried rather than verified.
 The entire body has a paragraph-candidate register, but its full mathematical
 inventory is unfinished. Only image-reviewed items are eligible for proofs or
@@ -141,9 +141,29 @@ verification. Unreviewed paragraphs are never promoted by successful compilation
   and complex-plane identifications are actual equivalences with the stated
   coordinate maps, with separate norm-preservation proofs.
 
-The Chapter 1 Dedekind-cut appendix, topology, and integration still require
-subsequent source review and representation decisions. The existing real-field
-witness does not replace the appendix's explicit construction.
+- **Appendix Steps 1–3:** Define `appendix_cut_predicate` on `Set ℚ` using
+  exactly the source's nonemptiness, properness, strict downward closure, and
+  absence of a greatest member. The carrier `appendix_cut` is the subtype of
+  rational sets satisfying this predicate. The pinned Mathlib
+  `Mathlib/Order/Completion.lean` defines `DedekindCut` as the Dedekind–MacNeille
+  completion, a complete-lattice construction whose principal lower sets can
+  contain their greatest member. It is not Rudin's carrier and is not reused
+  as though it were. Existing rational order, sets, and subtype order suffice.
+  Strict order is proper inclusion; a helper checks agreement with inherited
+  subtype order. Prove trichotomy from the lower-set property, and package
+  strict total order in the previously defined source sense. No real-number
+  completeness or identification with `ℝ` is used.
+  For Step 3, define the union explicitly by existential membership. Nonempty
+  and bounded-above hypotheses prove it is a cut; construct the resulting
+  subtype element and prove it is the least upper bound. This establishes
+  completeness of the ordered cut carrier without an assumed cut field.
+  A supporting rational-lower-ray lemma supplies concrete examples of cuts.
+
+The remainder of the cut appendix, beginning with addition in Step 4, still
+requires source review and formalization. No cut addition, multiplication,
+field structure, or identification with Mathlib's reals is yet claimed.
+The existing real-field witness for 1.19 does not replace those steps.
+Topology and integration likewise remain pending.
 
 ## Compiler checks and foundational assumptions
 

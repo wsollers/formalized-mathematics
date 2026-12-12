@@ -171,5 +171,30 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_euclidean_norm",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanLengthIsNorm",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+  },
+  {
+    "id": "support.helper_rational_lower_ray_cut",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Verify that each strict rational lower ray satisfies the cut predicate; this supplies concrete examples without using real-number completeness.",
+    "dependencies": [
+      "P026L027.appendix_cut_predicate"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_rational_lower_ray_cut",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalLowerRaysAreCuts",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
+  },
+  {
+    "id": "support.helper_cut_order_agrees",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Verify that strict inclusion is definitionally the inherited subtype strict order used by the subsequent theorems.",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P026L043.appendix_cut_order"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_order_agrees",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutOrderAgreesWithSubtype",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
   }
 ]

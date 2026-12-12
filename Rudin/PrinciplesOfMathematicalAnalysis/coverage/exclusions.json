@@ -2024,5 +2024,156 @@
       "P026L018.remark_1_38_plane",
       "P026L018.remark_1_38_plane_norm"
     ]
+  },
+  "P026L022": {
+    "source_review": "image-reviewed",
+    "reason": "Page header, appendix heading, or proof transition without a separate mathematical assertion.",
+    "covered_by": []
+  },
+  "P026L024": {
+    "source_review": "image-reviewed",
+    "reason": "Appendix introduction announces construction proving 1.19. This is a forward description, not a claim that the unfinished cut field construction is verified.",
+    "covered_by": []
+  },
+  "P026L027": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P026L027.appendix_cut_predicate",
+      "P026L027.appendix_cut"
+    ]
+  },
+  "P026L030": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P026L027.appendix_cut_predicate",
+      "P026L030.appendix_cut_nonempty_proper",
+      "P026L031.appendix_cut_lower",
+      "P026L032.appendix_cut_no_largest"
+    ]
+  },
+  "P026L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P026L032.appendix_cut_no_largest"
+    ]
+  },
+  "P026L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P026L032.appendix_cut_no_largest"
+    ]
+  },
+  "P026L040": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P026L040.appendix_cut_member_lt_nonmember",
+      "P026L041.appendix_cut_complement_upper"
+    ]
+  },
+  "P026L043": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P026L043.appendix_cut_order"
+    ]
+  },
+  "P026L045": {
+    "source_review": "image-reviewed",
+    "reason": "Proof transition to the separately registered order properties.",
+    "covered_by": [
+      "P027L008.appendix_step_2"
+    ]
+  },
+  "P026L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P026L047.appendix_cut_order_trans",
+      "P026L048.appendix_cut_order_exclusive"
+    ]
+  },
+  "P026L050": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P026L048.appendix_cut_order_exclusive"
+    ]
+  },
+  "P027L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page header, appendix heading, or proof transition without a separate mathematical assertion.",
+    "covered_by": []
+  },
+  "P027L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P027L003.appendix_cut_reverse_subset",
+      "P027L003.appendix_cut_trichotomy"
+    ]
+  },
+  "P027L008": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P027L008.appendix_step_2"
+    ]
+  },
+  "P027L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P027L010.appendix_step_3"
+    ]
+  },
+  "P027L012": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P027L012.appendix_cut_union",
+      "P027L012.appendix_union_cut"
+    ]
+  },
+  "P027L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P027L017.appendix_cut_union_is_cut",
+      "P027L012.appendix_union_cut"
+    ]
+  },
+  "P027L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P027L017.appendix_cut_union_is_cut",
+      "P027L012.appendix_union_cut"
+    ]
+  },
+  "P027L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P027L026.appendix_union_upper_bound"
+    ]
+  },
+  "P027L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P027L028.appendix_below_union_not_upper"
+    ]
+  },
+  "P027L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+    "covered_by": [
+      "P027L031.appendix_union_is_lub"
+    ]
   }
 }

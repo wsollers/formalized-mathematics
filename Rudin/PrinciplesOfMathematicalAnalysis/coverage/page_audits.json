@@ -683,9 +683,53 @@
     ]
   },
   "26": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "1c7af24186155a1bf855745aa8d04ac7c54dd4d55a87c587de1472f4c8ed6f16",
-    "scope_note": "Proof of 1.37 and Remarks 1.38 reviewed through OCR line 20. The Dedekind-cut appendix beginning at line 24 remains pending."
+    "scope_note": "Full page reviewed: 1.37 proof, 1.38, appendix introduction, all Step 1 cut conditions and consequences, and the beginning of Step 2. The appendix field construction is not yet complete.",
+    "item_ids": [
+      "P026L006.euclidean_norm_add_squared",
+      "P026L014.remark_1_38_metric",
+      "P026L014.euclidean_distance",
+      "P026L017.remark_1_38_line",
+      "P026L017.remark_1_38_line_norm",
+      "P026L018.remark_1_38_plane",
+      "P026L018.remark_1_38_plane_norm",
+      "P026L027.appendix_cut_predicate",
+      "P026L027.appendix_cut",
+      "P026L030.appendix_cut_nonempty_proper",
+      "P026L031.appendix_cut_lower",
+      "P026L032.appendix_cut_no_largest",
+      "P026L040.appendix_cut_member_lt_nonmember",
+      "P026L041.appendix_cut_complement_upper",
+      "P026L043.appendix_cut_order",
+      "P026L047.appendix_cut_order_trans",
+      "P026L048.appendix_cut_order_exclusive"
+    ],
+    "excluded_ids": [
+      "P026L001",
+      "P026L003",
+      "P026L006",
+      "P026L011",
+      "P026L014",
+      "P026L017",
+      "P026L022",
+      "P026L024",
+      "P026L027",
+      "P026L030",
+      "P026L034",
+      "P026L037",
+      "P026L040",
+      "P026L043",
+      "P026L045",
+      "P026L047",
+      "P026L050"
+    ]
+  },
+  "27": {
+    "status": "in-progress",
+    "method": "image-reviewed",
+    "source_text_sha256": "2dcd64324cffebf417671ff3ff4d32781ab44ef5494a2092e4b1db23bca49d98",
+    "scope_note": "Steps 2 and 3 reviewed through OCR line 31. Step 4, cut addition and additive field axioms, begins at line 33 and remains pending."
   }
 }

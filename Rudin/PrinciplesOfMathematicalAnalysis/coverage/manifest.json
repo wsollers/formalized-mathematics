@@ -267,14 +267,14 @@
       "printed_page": "17",
       "source_text_sha256": "1c7af24186155a1bf855745aa8d04ac7c54dd4d55a87c587de1472f4c8ed6f16",
       "line_count": 50,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 27,
       "printed_page": "18",
       "source_text_sha256": "2dcd64324cffebf417671ff3ff4d32781ab44ef5494a2092e4b1db23bca49d98",
       "line_count": 55,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 28,
@@ -114306,46 +114306,8 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P026L022",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 26,
-        "printed_page": "17",
-        "line_start": 22,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P026L024",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 26,
-        "printed_page": "17",
-        "line_start": 24,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P026L027",
-      "kind": "source-candidate",
+      "id": "P026L027.appendix_cut",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114354,93 +114316,159 @@
         "line_start": 27,
         "line_end": 28
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 1",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The carrier of the construction consists of the rational subsets satisfying the three cut conditions.",
+      "dependencies": [
+        "P026L027.appendix_cut_predicate"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalDedekindCut",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P026L030",
-      "kind": "source-candidate",
+      "id": "P026L027.appendix_cut_predicate",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 26,
+        "printed_page": "17",
+        "line_start": 27,
+        "line_end": 32
+      },
+      "original_identifier": "Appendix Step 1",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "A cut is a nonempty proper rational subset, closed downward under strict inequality and with no greatest member.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_predicate",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.IsRationalDedekindCut",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
+    },
+    {
+      "id": "P026L030.appendix_cut_nonempty_proper",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 26,
         "printed_page": "17",
         "line_start": 30,
-        "line_end": 32
+        "line_end": 30
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 1 (I)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Every cut is nonempty and is not all rationals.",
+      "dependencies": [
+        "P026L027.appendix_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_nonempty_proper",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutNonemptyAndProper",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P026L034",
-      "kind": "source-candidate",
+      "id": "P026L031.appendix_cut_lower",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 26,
         "printed_page": "17",
-        "line_start": 34,
-        "line_end": 35
+        "line_start": 31,
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 1 (II)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "A rational smaller than a member of a cut is itself a member.",
+      "dependencies": [
+        "P026L027.appendix_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_lower",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutLowerClosure",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P026L037",
-      "kind": "source-candidate",
+      "id": "P026L032.appendix_cut_no_largest",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 26,
         "printed_page": "17",
-        "line_start": 37,
-        "line_end": 38
+        "line_start": 32,
+        "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 1 (III)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Every member of a cut has a strictly larger member in that cut, so there is no largest member.",
+      "dependencies": [
+        "P026L027.appendix_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_no_largest",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutHasNoLargestMember",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P026L040",
-      "kind": "source-candidate",
+      "id": "P026L040.appendix_cut_member_lt_nonmember",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 26,
         "printed_page": "17",
         "line_start": 40,
-        "line_end": 41
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 1 consequence",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "A member of a cut is smaller than every nonmember.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P026L031.appendix_cut_lower"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_member_lt_nonmember",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutMemberBelowNonmember",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P026L043",
-      "kind": "source-candidate",
+      "id": "P026L041.appendix_cut_complement_upper",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 26,
+        "printed_page": "17",
+        "line_start": 41,
+        "line_end": 41
+      },
+      "original_identifier": "Appendix Step 1 consequence",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "A rational larger than a nonmember is also a nonmember.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P026L031.appendix_cut_lower"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_complement_upper",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutComplementUpperClosure",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
+    },
+    {
+      "id": "P026L043.appendix_cut_order",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114449,36 +114477,21 @@
         "line_start": 43,
         "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Strict order on cuts is proper inclusion of their rational subsets.",
+      "dependencies": [
+        "P026L027.appendix_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_order",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutStrictInclusion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P026L045",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 26,
-        "printed_page": "17",
-        "line_start": 45,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P026L047",
-      "kind": "source-candidate",
+      "id": "P026L047.appendix_cut_order_trans",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114487,55 +114500,47 @@
         "line_start": 47,
         "line_end": 48
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Proper inclusion of cuts is transitive.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "support.helper_cut_order_agrees"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_order_trans",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutOrderTransitive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P026L050",
-      "kind": "source-candidate",
+      "id": "P026L048.appendix_cut_order_exclusive",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 26,
         "printed_page": "17",
-        "line_start": 50,
-        "line_end": 50
+        "line_start": 48,
+        "line_end": 3,
+        "pdf_page_end": 27
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Strict inclusion in either direction and equality are mutually exclusive alternatives.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "support.helper_cut_order_agrees"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_order_exclusive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutOrderAlternativesExclusive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P027L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 27,
-        "printed_page": "18",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P027L003",
-      "kind": "source-candidate",
+      "id": "P027L003.appendix_cut_reverse_subset",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114544,17 +114549,47 @@
         "line_start": 3,
         "line_end": 6
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 2 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "If one cut is not a subset of another, the second is a subset of the first, by choosing a member outside the second cut.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P026L040.appendix_cut_member_lt_nonmember",
+        "P026L031.appendix_cut_lower"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_reverse_subset",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutsComparableByInclusion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P027L008",
-      "kind": "source-candidate",
+      "id": "P027L003.appendix_cut_trichotomy",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 27,
+        "printed_page": "18",
+        "line_start": 3,
+        "line_end": 6
+      },
+      "original_identifier": "Appendix Step 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "For two cuts, one is strictly included in the other or they are equal.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L003.appendix_cut_reverse_subset"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_trichotomy",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutTrichotomy",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
+    },
+    {
+      "id": "P027L008.appendix_step_2",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114563,17 +114598,25 @@
         "line_start": 8,
         "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 2 conclusion",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Cuts with strict inclusion form an ordered set in the sense of Definition 1.5.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P012L029.definition_1_5",
+        "P027L003.appendix_cut_trichotomy",
+        "P026L047.appendix_cut_order_trans",
+        "P026L048.appendix_cut_order_exclusive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_step_2",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutsFormAnOrderedSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P027L010",
-      "kind": "source-candidate",
+      "id": "P027L010.appendix_step_3",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114582,17 +114625,24 @@
         "line_start": 10,
         "line_end": 10
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 3",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The ordered set of rational cuts has the least-upper-bound property.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P013L044.definition_1_10",
+        "P027L031.appendix_union_is_lub",
+        "P027L008.appendix_step_2"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_step_3",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutsHaveLeastUpperBoundProperty",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P027L012",
-      "kind": "source-candidate",
+      "id": "P027L012.appendix_cut_union",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114601,55 +114651,72 @@
         "line_start": 12,
         "line_end": 15
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 3 construction",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The proposed supremum consists of rationals belonging to at least one cut in the family.",
+      "dependencies": [
+        "P026L027.appendix_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_union",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.UnionOfDedekindCuts",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P027L017",
-      "kind": "source-candidate",
+      "id": "P027L012.appendix_union_cut",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 27,
+        "printed_page": "18",
+        "line_start": 12,
+        "line_end": 24
+      },
+      "original_identifier": "Appendix Step 3 construction",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Package the union of a nonempty bounded-above family as a cut.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L017.appendix_cut_union_is_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_union_cut",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindSupremumCut",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
+    },
+    {
+      "id": "P027L017.appendix_cut_union_is_cut",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 27,
         "printed_page": "18",
         "line_start": 17,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P027L024",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 27,
-        "printed_page": "18",
-        "line_start": 24,
         "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 3 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The union of a nonempty bounded-above family of cuts satisfies all three cut conditions.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L012.appendix_cut_union",
+        "P026L030.appendix_cut_nonempty_proper",
+        "P026L031.appendix_cut_lower",
+        "P026L032.appendix_cut_no_largest"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_union_is_cut",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.BoundedNonemptyUnionIsDedekindCut",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P027L026",
-      "kind": "source-candidate",
+      "id": "P027L026.appendix_union_upper_bound",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114658,17 +114725,22 @@
         "line_start": 26,
         "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 3 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Every cut in the family is included in the union cut.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L012.appendix_union_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_union_upper_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindUnionIsUpperBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P027L028",
-      "kind": "source-candidate",
+      "id": "P027L028.appendix_below_union_not_upper",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114677,17 +114749,23 @@
         "line_start": 28,
         "line_end": 29
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 3 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "A cut strictly below the union cut cannot be an upper bound of the family.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L012.appendix_union_cut",
+        "support.helper_cut_order_agrees"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_below_union_not_upper",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.CutBelowUnionIsNotUpperBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P027L031",
-      "kind": "source-candidate",
+      "id": "P027L031.appendix_union_is_lub",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114696,13 +114774,19 @@
         "line_start": 31,
         "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 3 conclusion",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The union cut is the least upper bound of the nonempty bounded-above family.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P027L026.appendix_union_upper_bound",
+        "P027L012.appendix_union_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_union_is_lub",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindUnionIsLeastUpperBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
       "id": "P027L033",
@@ -218514,6 +218598,157 @@
         "P026L018.remark_1_38_plane",
         "P026L018.remark_1_38_plane_norm"
       ]
+    },
+    "P026L022": {
+      "source_review": "image-reviewed",
+      "reason": "Page header, appendix heading, or proof transition without a separate mathematical assertion.",
+      "covered_by": []
+    },
+    "P026L024": {
+      "source_review": "image-reviewed",
+      "reason": "Appendix introduction announces construction proving 1.19. This is a forward description, not a claim that the unfinished cut field construction is verified.",
+      "covered_by": []
+    },
+    "P026L027": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P026L027.appendix_cut_predicate",
+        "P026L027.appendix_cut"
+      ]
+    },
+    "P026L030": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P026L027.appendix_cut_predicate",
+        "P026L030.appendix_cut_nonempty_proper",
+        "P026L031.appendix_cut_lower",
+        "P026L032.appendix_cut_no_largest"
+      ]
+    },
+    "P026L034": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P026L032.appendix_cut_no_largest"
+      ]
+    },
+    "P026L037": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P026L032.appendix_cut_no_largest"
+      ]
+    },
+    "P026L040": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P026L040.appendix_cut_member_lt_nonmember",
+        "P026L041.appendix_cut_complement_upper"
+      ]
+    },
+    "P026L043": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P026L043.appendix_cut_order"
+      ]
+    },
+    "P026L045": {
+      "source_review": "image-reviewed",
+      "reason": "Proof transition to the separately registered order properties.",
+      "covered_by": [
+        "P027L008.appendix_step_2"
+      ]
+    },
+    "P026L047": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P026L047.appendix_cut_order_trans",
+        "P026L048.appendix_cut_order_exclusive"
+      ]
+    },
+    "P026L050": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P026L048.appendix_cut_order_exclusive"
+      ]
+    },
+    "P027L001": {
+      "source_review": "image-reviewed",
+      "reason": "Page header, appendix heading, or proof transition without a separate mathematical assertion.",
+      "covered_by": []
+    },
+    "P027L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P027L003.appendix_cut_reverse_subset",
+        "P027L003.appendix_cut_trichotomy"
+      ]
+    },
+    "P027L008": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P027L008.appendix_step_2"
+      ]
+    },
+    "P027L010": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P027L010.appendix_step_3"
+      ]
+    },
+    "P027L012": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P027L012.appendix_cut_union",
+        "P027L012.appendix_union_cut"
+      ]
+    },
+    "P027L017": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P027L017.appendix_cut_union_is_cut",
+        "P027L012.appendix_union_cut"
+      ]
+    },
+    "P027L024": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P027L017.appendix_cut_union_is_cut",
+        "P027L012.appendix_union_cut"
+      ]
+    },
+    "P027L026": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P027L026.appendix_union_upper_bound"
+      ]
+    },
+    "P027L028": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P027L028.appendix_below_union_not_upper"
+      ]
+    },
+    "P027L031": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content split into the linked curated entries. The image resolves strict and non-strict inclusion signs lost in OCR.",
+      "covered_by": [
+        "P027L031.appendix_union_is_lub"
+      ]
     }
   },
   "page_audits": {
@@ -219201,10 +219436,54 @@
       ]
     },
     "26": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "1c7af24186155a1bf855745aa8d04ac7c54dd4d55a87c587de1472f4c8ed6f16",
-      "scope_note": "Proof of 1.37 and Remarks 1.38 reviewed through OCR line 20. The Dedekind-cut appendix beginning at line 24 remains pending."
+      "scope_note": "Full page reviewed: 1.37 proof, 1.38, appendix introduction, all Step 1 cut conditions and consequences, and the beginning of Step 2. The appendix field construction is not yet complete.",
+      "item_ids": [
+        "P026L006.euclidean_norm_add_squared",
+        "P026L014.remark_1_38_metric",
+        "P026L014.euclidean_distance",
+        "P026L017.remark_1_38_line",
+        "P026L017.remark_1_38_line_norm",
+        "P026L018.remark_1_38_plane",
+        "P026L018.remark_1_38_plane_norm",
+        "P026L027.appendix_cut_predicate",
+        "P026L027.appendix_cut",
+        "P026L030.appendix_cut_nonempty_proper",
+        "P026L031.appendix_cut_lower",
+        "P026L032.appendix_cut_no_largest",
+        "P026L040.appendix_cut_member_lt_nonmember",
+        "P026L041.appendix_cut_complement_upper",
+        "P026L043.appendix_cut_order",
+        "P026L047.appendix_cut_order_trans",
+        "P026L048.appendix_cut_order_exclusive"
+      ],
+      "excluded_ids": [
+        "P026L001",
+        "P026L003",
+        "P026L006",
+        "P026L011",
+        "P026L014",
+        "P026L017",
+        "P026L022",
+        "P026L024",
+        "P026L027",
+        "P026L030",
+        "P026L034",
+        "P026L037",
+        "P026L040",
+        "P026L043",
+        "P026L045",
+        "P026L047",
+        "P026L050"
+      ]
+    },
+    "27": {
+      "status": "in-progress",
+      "method": "image-reviewed",
+      "source_text_sha256": "2dcd64324cffebf417671ff3ff4d32781ab44ef5494a2092e4b1db23bca49d98",
+      "scope_note": "Steps 2 and 3 reviewed through OCR line 31. Step 4, cut addition and additive field axioms, begins at line 33 and remains pending."
     }
   },
   "supporting_declarations": [
@@ -219380,6 +219659,31 @@
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_euclidean_norm",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanLengthIsNorm",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "support.helper_rational_lower_ray_cut",
+      "kind": "supporting-lemma",
+      "status": "verified",
+      "purpose": "Verify that each strict rational lower ray satisfies the cut predicate; this supplies concrete examples without using real-number completeness.",
+      "dependencies": [
+        "P026L027.appendix_cut_predicate"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_rational_lower_ray_cut",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RationalLowerRaysAreCuts",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
+    },
+    {
+      "id": "support.helper_cut_order_agrees",
+      "kind": "supporting-lemma",
+      "status": "verified",
+      "purpose": "Verify that strict inclusion is definitionally the inherited subtype strict order used by the subsequent theorems.",
+      "dependencies": [
+        "P026L027.appendix_cut",
+        "P026L043.appendix_cut_order"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_order_agrees",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutOrderAgreesWithSubtype",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     }
   ],
   "source_issues": [
@@ -219388,7 +219692,7 @@
       "status": "open",
       "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
       "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-      "reviewed_scope": "PDF 1-25 fully audited; PDF 26 partially audited through Remarks 1.38, OCR line 20. No library repair or alternate edition substitution performed."
+      "reviewed_scope": "PDF 1-26 fully audited; PDF 27 partially audited through appendix Step 3, OCR line 31. No library repair or alternate edition substitution performed."
     },
     {
       "id": "FULL-BOOK-INVENTORY",

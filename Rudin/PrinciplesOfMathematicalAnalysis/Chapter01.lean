@@ -8,3 +8,4 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ExtendedReals
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexNumbers
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.Schwarz
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanSpaces
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCuts
