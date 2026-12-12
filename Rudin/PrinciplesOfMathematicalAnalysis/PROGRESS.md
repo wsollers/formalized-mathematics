@@ -1,9 +1,9 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Source-ordered work reaches **Chapter 2 Exercise 9**,
-with **540 verified source declarations**, **93 verified supporting lemmas**,
-and their **633 verified direct aliases**. Seven source statements have unresolved validity/convention issues.
-Exercises 10-30 remain inventoried, including three of those disputed entries. No full-book inventory or proof-completion claim
+Updated 2026-12-12. Source-ordered work reaches **Chapter 2 Exercise 21**,
+with **586 verified source declarations**, **106 verified supporting lemmas**,
+and their **692 verified direct aliases**. Seven source statements have unresolved validity/convention issues.
+Exercises 22-30 remain inventoried, including three of those disputed entries. No full-book inventory or proof-completion claim
 is made.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -19,11 +19,11 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 55 (PDF 1–55) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 540 |
+| Verified source declarations | 586 |
 | Inventoried disputed source statements | 7 |
-| Total inventoried unverified source entries | 25 |
-| Direct aliases checked | 633 |
-| Verified supporting declarations counted separately | 93 |
+| Total inventoried unverified source entries | 13 |
+| Direct aliases checked | 692 |
+| Verified supporting declarations counted separately | 106 |
 | Remaining unreviewed OCR paragraph candidates | 4,855 |
 | Reviewed candidate dispositions | 797 |
 | Full source inventory complete | No |
@@ -31,7 +31,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-540 verified entries include definitions, examples, identities, claims,
+586 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -198,7 +198,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-633 declarations, 1,266 constants including aliases. All 17 acceptance regression
+692 declarations, 1,384 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -210,9 +210,9 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Chapter 2 Exercise 10**, printed page 44 / PDF 53.
+Continue at **Chapter 2 Exercise 22**, printed page 45 / PDF 54.
 All Chapter 2 source pages and Exercises 1-30 have been image reviewed and
-inventoried. Exercises 10-30 are not yet formalized; the user scope through
+inventoried. Exercises 22-30 are not yet formalized; the user scope through
 the chapter's end is not yet complete. Pending exercises retain exact source
 locators, reviewed statements and planned declarations/aliases.
 
@@ -222,3 +222,5 @@ OCR provenance/quality issue, and full-book audit remain open in
 dependencies, and the empty root README are preserved.
 
 Keep source books and extracted text outside Git.
+
+Exercises 10-21 are verified: discrete and transformed metrics, compact countable sets, rational counterexamples, decimal 4/7 sets, a perfect set avoiding every rational, and separation and connectedness exercises.

@@ -122679,12 +122679,92 @@
       "original_identifier": "Exercise 10",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "For an infinite set, distance zero on equal points and one otherwise is a metric. Classify all open, closed and compact subsets: all, all, and finite respectively.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Discrete Metric Topology And Compact Sets. Reviewed formal statement: theorem exercise_2_10 (X : Type*) : letI := exercise_2_10_metric X \u2200 E : Set X, definition_2_18f E \u2227 definition_2_18d E \u2227 (definition_2_32 E \u2194 E.Finite)",
+      "status": "verified",
+      "dependencies": [
+        "P041L013.definition_2_18b",
+        "P041L019.definition_2_18d",
+        "P041L024.definition_2_18f",
+        "P045L030.definition_2_32",
+        "P045L041.finite_sets_compact",
+        "P047L029.theorem_2_37",
+        "P053L027.exercise_2_10_metric",
+        "support.ch02.helper_closed_iff",
+        "support.ch02.helper_open_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_10",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DiscreteMetricTopologyAndCompactSets",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L027.exercise_2_10_axioms",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 27,
+        "line_end": 34
+      },
+      "original_identifier": "Exercise 10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Zero One Distance Satisfies Metric Axioms. Reviewed formal statement: theorem exercise_2_10_axioms (X : Type*) : definition_2_15 (@exercise_2_10_distance X)",
+      "status": "verified",
+      "dependencies": [
+        "P039L043.definition_2_15",
+        "P053L027.exercise_2_10_distance"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_10_axioms",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ZeroOneDistanceSatisfiesMetricAxioms",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L027.exercise_2_10_distance",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 27,
+        "line_end": 34
+      },
+      "original_identifier": "Exercise 10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Discrete Zero One Distance. Reviewed formal statement: def exercise_2_10_distance {X : Type*} (x y : X) : \u211d",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_10_distance",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DiscreteZeroOneDistance",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L027.exercise_2_10_metric",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 27,
+        "line_end": 34
+      },
+      "original_identifier": "Exercise 10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Discrete Metric Structure. Reviewed formal statement: def exercise_2_10_metric (X : Type*) : MetricSpace X",
+      "status": "verified",
+      "dependencies": [
+        "P039L043.metric_space_from_source_axioms",
+        "P053L027.exercise_2_10_distance",
+        "P053L027.exercise_2_10_axioms"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_10_metric",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DiscreteMetricStructure",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
     },
     {
       "id": "P053L035.exercise_2_11",
@@ -122700,12 +122780,252 @@
       "original_identifier": "Exercise 11",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Classify squared difference, square root of absolute difference, absolute difference of squares, absolute x-minus-two-y, and absolute difference divided by one plus absolute difference. The second and fifth are metrics; the others fail specified axioms.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Five Proposed Real Distances. Reviewed formal statement: theorem exercise_2_11 : \u00ac definition_2_15 exercise_2_11_d1 \u2227 definition_2_15 exercise_2_11_d2 \u2227 \u00ac definition_2_15 exercise_2_11_d3 \u2227 \u00ac definition_2_15 exercise_2_11_d4 \u2227 definition_2_15 exercise_2_11_d5",
+      "status": "verified",
+      "dependencies": [
+        "P039L043.definition_2_15",
+        "P053L035.exercise_2_11_d1",
+        "P053L035.exercise_2_11_d2",
+        "P053L035.exercise_2_11_d3",
+        "P053L035.exercise_2_11_d4",
+        "P053L035.exercise_2_11_d5",
+        "P053L035.exercise_2_11a",
+        "P053L035.exercise_2_11b",
+        "P053L035.exercise_2_11c",
+        "P053L035.exercise_2_11d",
+        "P053L035.exercise_2_11e"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FiveProposedRealDistances",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L035.exercise_2_11_d1",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 35,
+        "line_end": 42
+      },
+      "original_identifier": "Exercise 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Squared Real Difference. Reviewed formal statement: def exercise_2_11_d1 (x y : \u211d) : \u211d := (x-y)^2",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11_d1",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SquaredRealDifference",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L035.exercise_2_11_d2",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 35,
+        "line_end": 42
+      },
+      "original_identifier": "Exercise 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Square Root Absolute Difference. Reviewed formal statement: def exercise_2_11_d2 (x y : \u211d) : \u211d := Real.sqrt |x-y|",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11_d2",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SquareRootAbsoluteDifference",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L035.exercise_2_11_d3",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 35,
+        "line_end": 42
+      },
+      "original_identifier": "Exercise 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Absolute Difference Of Squares. Reviewed formal statement: def exercise_2_11_d3 (x y : \u211d) : \u211d := |x^2-y^2|",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11_d3",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.AbsoluteDifferenceOfSquares",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L035.exercise_2_11_d4",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 35,
+        "line_end": 42
+      },
+      "original_identifier": "Exercise 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Absolute Difference With Doubled Second Argument. Reviewed formal statement: def exercise_2_11_d4 (x y : \u211d) : \u211d := |x-2*y|",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11_d4",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.AbsoluteDifferenceWithDoubledSecondArgument",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L035.exercise_2_11_d5",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 35,
+        "line_end": 42
+      },
+      "original_identifier": "Exercise 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Normalized Absolute Difference. Reviewed formal statement: def exercise_2_11_d5 (x y : \u211d) : \u211d := |x-y|/(1+|x-y|)",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11_d5",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NormalizedAbsoluteDifference",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L035.exercise_2_11a",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 35,
+        "line_end": 42
+      },
+      "original_identifier": "Exercise 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Squared Difference Fails Triangle Inequality. Reviewed formal statement: theorem exercise_2_11a : \u00ac definition_2_15 exercise_2_11_d1",
+      "status": "verified",
+      "dependencies": [
+        "P039L043.definition_2_15",
+        "P053L035.exercise_2_11_d1"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SquaredDifferenceFailsTriangleInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L035.exercise_2_11b",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 35,
+        "line_end": 42
+      },
+      "original_identifier": "Exercise 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Square Root Difference Is Metric. Reviewed formal statement: theorem exercise_2_11b : definition_2_15 exercise_2_11_d2",
+      "status": "verified",
+      "dependencies": [
+        "P039L043.definition_2_15",
+        "P053L035.exercise_2_11_d2",
+        "support.ch02.helper_sqrt_subadditive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SquareRootDifferenceIsMetric",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L035.exercise_2_11c",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 35,
+        "line_end": 42
+      },
+      "original_identifier": "Exercise 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Difference Of Squares Fails Point Separation. Reviewed formal statement: theorem exercise_2_11c : \u00ac definition_2_15 exercise_2_11_d3",
+      "status": "verified",
+      "dependencies": [
+        "P039L043.definition_2_15",
+        "P053L035.exercise_2_11_d3"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DifferenceOfSquaresFailsPointSeparation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L035.exercise_2_11d",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 35,
+        "line_end": 42
+      },
+      "original_identifier": "Exercise 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Doubled Second Argument Fails Zero Self Distance. Reviewed formal statement: theorem exercise_2_11d : \u00ac definition_2_15 exercise_2_11_d4",
+      "status": "verified",
+      "dependencies": [
+        "P039L043.definition_2_15",
+        "P053L035.exercise_2_11_d4"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DoubledSecondArgumentFailsZeroSelfDistance",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
+    },
+    {
+      "id": "P053L035.exercise_2_11e",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 35,
+        "line_end": 42
+      },
+      "original_identifier": "Exercise 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Normalized Absolute Difference Is Metric. Reviewed formal statement: theorem exercise_2_11e : definition_2_15 exercise_2_11_d5",
+      "status": "verified",
+      "dependencies": [
+        "P039L043.definition_2_15",
+        "P053L035.exercise_2_11_d5",
+        "support.ch02.helper_normalize_monotone",
+        "support.ch02.helper_normalize_subadditive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_11e",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NormalizedAbsoluteDifferenceIsMetric",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean"
     },
     {
       "id": "P053L044.exercise_2_12",
@@ -122721,12 +123041,36 @@
       "original_identifier": "Exercise 12",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Prove compactness of zero together with positive integer reciprocals directly by finite subcovers, without Heine-Borel.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Reciprocals With Zero Are Compact By Open Covers. Reviewed formal statement: theorem exercise_2_12 : definition_2_32 exercise_2_12_set",
+      "status": "verified",
+      "dependencies": [
+        "P045L030.definition_2_32",
+        "P053L044.exercise_2_12_set"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_12",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ReciprocalsWithZeroAreCompactByOpenCovers",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
+    },
+    {
+      "id": "P053L044.exercise_2_12_set",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 44,
+        "line_end": 45
+      },
+      "original_identifier": "Exercise 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive Integer Reciprocals Together With Zero. Reviewed formal statement: def exercise_2_12_set : Set \u211d := insert 0 (Set.range (fun n : \u2115 => 1/((n:\u211d)+1)))",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_12_set",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.PositiveIntegerReciprocalsTogetherWithZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
     },
     {
       "id": "P053L046.exercise_2_13",
@@ -122742,12 +123086,48 @@
       "original_identifier": "Exercise 13",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Construct a compact real set whose derived set is countably infinite, preserving the source countability convention.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Compact Real Set With Countably Infinite Derived Set. Reviewed formal statement: theorem exercise_2_13 : definition_2_32 exercise_2_13_set \u2227 definition_2_4_countable (definition_2_26_derived exercise_2_13_set)",
+      "status": "verified",
+      "dependencies": [
+        "P034L031.definition_2_4_countable",
+        "P044L014.definition_2_26_derived",
+        "P045L030.definition_2_32",
+        "P053L044.exercise_2_12",
+        "P053L044.exercise_2_12_set",
+        "P053L046.exercise_2_13_set",
+        "support.ch02.helper_countable_iff",
+        "support.ch02.helper_compact_iff",
+        "support.ch02.helper_derived_set_eq",
+        "support.ch02.helper_convergent_range_infinite",
+        "support.ch02.helper_translated_reciprocal_tendsto",
+        "support.ch02.helper_translated_reciprocal_derived"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_13",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.CompactRealSetWithCountablyInfiniteDerivedSet",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
+    },
+    {
+      "id": "P053L046.exercise_2_13_set",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 46,
+        "line_end": 46
+      },
+      "original_identifier": "Exercise 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Sum Of Two Reciprocal Compact Sets. Reviewed formal statement: def exercise_2_13_set : Set \u211d := Set.image2 (\u00b7+\u00b7) exercise_2_12_set exercise_2_12_set",
+      "status": "verified",
+      "dependencies": [
+        "P053L044.exercise_2_12_set"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_13_set",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SumOfTwoReciprocalCompactSets",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
     },
     {
       "id": "P053L047.exercise_2_14",
@@ -122763,12 +123143,36 @@
       "original_identifier": "Exercise 14",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Exhibit an open cover of (0,1) with no finite subcover.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Open Unit Segment Has Cover Without Finite Subcover. Reviewed formal statement: theorem exercise_2_14 : definition_2_31 (Set.Ioo (0:\u211d) 1) exercise_2_14_cover \u2227 \u00ac \u2203 t : Finset \u2115, Set.Ioo (0:\u211d) 1 \u2286 \u22c3 n \u2208 t, exercise_2_14_cover n",
+      "status": "verified",
+      "dependencies": [
+        "P045L027.definition_2_31",
+        "P053L047.exercise_2_14_cover"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_14",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.OpenUnitSegmentHasCoverWithoutFiniteSubcover",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
+    },
+    {
+      "id": "P053L047.exercise_2_14_cover",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 47,
+        "line_end": 48
+      },
+      "original_identifier": "Exercise 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Increasing Open Cover Of Unit Segment. Reviewed formal statement: def exercise_2_14_cover (n : \u2115) : Set \u211d := Set.Ioo (1/((n:\u211d)+2)) 1",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_14_cover",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.IncreasingOpenCoverOfUnitSegment",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
     },
     {
       "id": "P053L050.exercise_2_15",
@@ -122784,12 +123188,67 @@
       "original_identifier": "Exercise 15",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Give real counterexamples to the finite-intersection theorem and nested corollary when compact is replaced by closed or by bounded.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Closed Or Bounded Cannot Replace Compact In Intersection Theorem. Reviewed formal statement: theorem exercise_2_15 : \u2203 F G : \u2115 \u2192 Set \u211d, (\u2200 n, definition_2_18d (F n) \u2227 definition_2_18i (G n)) \u2227 Antitone F \u2227 Antitone G \u2227 (\u2200 n, (F n).Nonempty \u2227 (G n).Nonempty) \u2227 (\u2200 t : Finset \u2115, (\u22c2 n \u2208 t, F n).Nonempty \u2227 (\u22c2 n \u2208 t, G n).Nonempty) \u2227 (\u22c2 n, F n) = \u2205 \u2227 (\u22c2 n, G n) = \u2205",
+      "status": "verified",
+      "dependencies": [
+        "P041L019.definition_2_18d",
+        "P041L032.definition_2_18i",
+        "P053L050.exercise_2_15_closed",
+        "P053L050.exercise_2_15_bounded"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_15",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosedOrBoundedCannotReplaceCompactInIntersectionTheorem",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
+    },
+    {
+      "id": "P053L050.exercise_2_15_bounded",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 50,
+        "line_end": 51
+      },
+      "original_identifier": "Exercise 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Bounded Nested Segments Have Empty Intersection. Reviewed formal statement: theorem exercise_2_15_bounded : (\u2200 n : \u2115, definition_2_18i (Set.Ioo (0:\u211d) (1/((n:\u211d)+1)))) \u2227 (\u2200 n : \u2115, (Set.Ioo (0:\u211d) (1/((n:\u211d)+1))).Nonempty) \u2227 Antitone (fun n : \u2115 => Set.Ioo (0:\u211d) (1/((n:\u211d)+1))) \u2227 (\u2200 t : Finset \u2115, (\u22c2 n \u2208 t, Set.Ioo (0:\u211d) (1/((n:\u211d)+1))).Nonempty) \u2227 (\u22c2 n : \u2115, Set.Ioo (0:\u211d) (1/((n:\u211d)+1))) = \u2205",
+      "status": "verified",
+      "dependencies": [
+        "P041L032.definition_2_18i",
+        "support.ch02.helper_bounded_iff",
+        "support.ch02.helper_nested_finite_intersection"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_15_bounded",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.BoundedNestedSegmentsHaveEmptyIntersection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
+    },
+    {
+      "id": "P053L050.exercise_2_15_closed",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 50,
+        "line_end": 51
+      },
+      "original_identifier": "Exercise 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Closed Nested Rays Have Empty Intersection. Reviewed formal statement: theorem exercise_2_15_closed : (\u2200 n : \u2115, definition_2_18d (Set.Ici (n:\u211d))) \u2227 (\u2200 n : \u2115, (Set.Ici (n:\u211d)).Nonempty) \u2227 Antitone (fun n : \u2115 => Set.Ici (n:\u211d)) \u2227 (\u2200 t : Finset \u2115, (\u22c2 n \u2208 t, Set.Ici (n:\u211d)).Nonempty) \u2227 (\u22c2 n : \u2115, Set.Ici (n:\u211d)) = \u2205",
+      "status": "verified",
+      "dependencies": [
+        "P041L019.definition_2_18d",
+        "support.ch02.helper_closed_iff",
+        "support.ch02.helper_nested_finite_intersection"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_15_closed",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosedNestedRaysHaveEmptyIntersection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
     },
     {
       "id": "P053L053.exercise_2_16",
@@ -122805,12 +123264,43 @@
       "original_identifier": "Exercise 16",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "In the rational metric space, E={p:2<p^2<3} is closed and bounded but not compact; determine and prove that E is open.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Rational Square Band Is Clopen Bounded And Not Compact. Reviewed formal statement: theorem exercise_2_16 : definition_2_18d exercise_2_16_set \u2227 definition_2_18i exercise_2_16_set \u2227 \u00ac definition_2_32 exercise_2_16_set \u2227 definition_2_18f exercise_2_16_set",
+      "status": "verified",
+      "dependencies": [
+        "P041L019.definition_2_18d",
+        "P041L024.definition_2_18f",
+        "P041L032.definition_2_18i",
+        "P045L030.definition_2_32",
+        "P053L053.exercise_2_16_set",
+        "support.ch02.helper_closed_iff",
+        "support.ch02.helper_open_iff",
+        "support.ch02.helper_compact_iff",
+        "support.ch02.helper_rational_square_not_prime"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_16",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.RationalSquareBandIsClopenBoundedAndNotCompact",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
+    },
+    {
+      "id": "P053L053.exercise_2_16_set",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 53,
+        "line_end": 55
+      },
+      "original_identifier": "Exercise 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Rational Square Band Between Two And Three. Reviewed formal statement: def exercise_2_16_set : Set \u211a := {q | (2:\u211d) < (q:\u211d)^2 \u2227 (q:\u211d)^2 < 3}",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_16_set",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.RationalSquareBandBetweenTwoAndThree",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean"
     },
     {
       "id": "P053L057.exercise_2_17",
@@ -122826,12 +123316,119 @@
       "original_identifier": "Exercise 17",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "For real numbers in [0,1] with decimal digits only 4 and 7, determine countability, relative density, compactness and perfectness.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Decimal Four Seven Set Properties. Reviewed formal statement: theorem exercise_2_17 : definition_2_4_uncountable exercise_2_17_set \u2227 exercise_2_17_set \u2286 Set.Icc (0:\u211d) 1 \u2227 \u00ac definition_2_18j ((Subtype.val : Set.Icc (0:\u211d) 1 \u2192 \u211d) \u207b\u00b9' exercise_2_17_set) \u2227 definition_2_32 exercise_2_17_set \u2227 definition_2_18h exercise_2_17_set",
+      "status": "verified",
+      "dependencies": [
+        "P034L033.definition_2_4_uncountable",
+        "P039L015.theorem_2_14",
+        "P041L029.definition_2_18h",
+        "P041L037.definition_2_18j",
+        "P045L030.definition_2_32",
+        "P053L057.exercise_2_17_value",
+        "P053L057.exercise_2_17_set",
+        "support.ch02.helper_perfect_iff",
+        "support.ch02.helper_dense_iff",
+        "support.ch02.helper_compact_iff",
+        "support.ch02.helper_uncountable_iff",
+        "support.ch02.helper_binary_sequences_preperfect",
+        "support.ch02.helper_four_seven_continuous",
+        "support.ch02.helper_four_seven_injective",
+        "support.ch02.helper_four_seven_positive"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_17",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DecimalFourSevenSetProperties",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean"
+    },
+    {
+      "id": "P053L057.exercise_2_17_digits",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 57,
+        "line_end": 58
+      },
+      "original_identifier": "Exercise 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Four Seven Digits From Binary Sequence. Reviewed formal statement: def exercise_2_17_digits (s : \u2115 \u2192 Bool) : \u2115 \u2192 Fin 10 := fun n => if s n then 7 else 4",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_17_digits",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FourSevenDigitsFromBinarySequence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean"
+    },
+    {
+      "id": "P053L057.exercise_2_17_representation",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 57,
+        "line_end": 58
+      },
+      "original_identifier": "Exercise 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Binary Image Is Exactly Four Seven Decimal Expansions. Reviewed formal statement: theorem exercise_2_17_representation : exercise_2_17_set = {x : \u211d | \u2203 d : \u2115 \u2192 Fin 10, (\u2200 n, d n = 4 \u2228 d n = 7) \u2227 Real.ofDigits d = x}",
+      "status": "verified",
+      "dependencies": [
+        "P053L057.exercise_2_17_digits",
+        "P053L057.exercise_2_17_set"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_17_representation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.BinaryImageIsExactlyFourSevenDecimalExpansions",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean"
+    },
+    {
+      "id": "P053L057.exercise_2_17_set",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 57,
+        "line_end": 58
+      },
+      "original_identifier": "Exercise 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Decimal Four Seven Set. Reviewed formal statement: def exercise_2_17_set : Set \u211d := Set.range exercise_2_17_value",
+      "status": "verified",
+      "dependencies": [
+        "P053L057.exercise_2_17_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_17_set",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DecimalFourSevenSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean"
+    },
+    {
+      "id": "P053L057.exercise_2_17_value",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 57,
+        "line_end": 58
+      },
+      "original_identifier": "Exercise 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Four Seven Decimal Value. Reviewed formal statement: def exercise_2_17_value (s : \u2115 \u2192 Bool) : \u211d := Real.ofDigits (exercise_2_17_digits s)",
+      "status": "verified",
+      "dependencies": [
+        "P053L057.exercise_2_17_digits"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_17_value",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FourSevenDecimalValue",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean"
     },
     {
       "id": "P053L060.exercise_2_18",
@@ -122847,12 +123444,21 @@
       "original_identifier": "Exercise 18",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Construct a nonempty perfect real set containing no rational number.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Perfect Real Set Avoiding Every Rational. Reviewed formal statement: theorem exercise_2_18 : \u2203 P : Set \u211d, P.Nonempty \u2227 definition_2_18h P \u2227 \u2200 q : \u211a, (q:\u211d) \u2209 P",
+      "status": "verified",
+      "dependencies": [
+        "P041L029.definition_2_18h",
+        "P050L045.definition_2_44",
+        "P050L045.cantor_compact",
+        "P050L045.cantor_nonempty",
+        "P051L019.cantor_perfect",
+        "support.ch02.helper_perfect_iff",
+        "support.ch02.helper_compact_iff",
+        "support.ch02.helper_volume_reflected_cantor"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_18",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.PerfectRealSetAvoidingEveryRational",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean"
     },
     {
       "id": "P053L062.exercise_2_19",
@@ -122868,12 +123474,125 @@
       "original_identifier": "Exercise 19",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Disjoint closed sets are separated; disjoint open sets are separated; the distance sublevel and strict superlevel about a fixed center are separated; every connected metric space with at least two points is uncountable.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Separation Criteria And Uncountability Of Connected Spaces. Reviewed formal statement: theorem exercise_2_19 (X : Type*) [MetricSpace X] [Nontrivial X] : (\u2200 A B : Set X, definition_2_18d A \u2192 definition_2_18d B \u2192 Disjoint A B \u2192 definition_2_45_separated A B) \u2227 (\u2200 A B : Set X, definition_2_18f A \u2192 definition_2_18f B \u2192 Disjoint A B \u2192 definition_2_45_separated A B) \u2227 (\u2200 p : X, \u2200 \u03b4 : \u211d, definition_2_45_separated {q | dist p q < \u03b4} {q | \u03b4 < dist p q}) \u2227 (definition_2_45 (Set.univ : Set X) \u2192 definition_2_4_uncountable X)",
+      "status": "verified",
+      "dependencies": [
+        "P034L033.definition_2_4_uncountable",
+        "P041L019.definition_2_18d",
+        "P041L024.definition_2_18f",
+        "P051L033.definition_2_45_separated",
+        "P051L037.definition_2_45",
+        "P053L062.exercise_2_19a",
+        "P053L062.exercise_2_19b",
+        "P053L062.exercise_2_19c",
+        "P053L062.exercise_2_19d"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_19",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SeparationCriteriaAndUncountabilityOfConnectedSpaces",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L062.exercise_2_19a",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 62,
+        "line_end": 71
+      },
+      "original_identifier": "Exercise 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Disjoint Closed Sets Are Separated. Reviewed formal statement: theorem exercise_2_19a {X : Type*} [MetricSpace X] (A B : Set X) (hA : definition_2_18d A) (hB : definition_2_18d B) (hd : Disjoint A B) : definition_2_45_separated A B",
+      "status": "verified",
+      "dependencies": [
+        "P041L019.definition_2_18d",
+        "P051L033.definition_2_45_separated",
+        "support.ch02.helper_closed_iff",
+        "support.ch02.helper_separated_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_19a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DisjointClosedSetsAreSeparated",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L062.exercise_2_19b",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 62,
+        "line_end": 71
+      },
+      "original_identifier": "Exercise 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Disjoint Open Sets Are Separated. Reviewed formal statement: theorem exercise_2_19b {X : Type*} [MetricSpace X] (A B : Set X) (hA : definition_2_18f A) (hB : definition_2_18f B) (hd : Disjoint A B) : definition_2_45_separated A B",
+      "status": "verified",
+      "dependencies": [
+        "P041L024.definition_2_18f",
+        "P051L033.definition_2_45_separated",
+        "support.ch02.helper_open_iff",
+        "support.ch02.helper_separated_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_19b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DisjointOpenSetsAreSeparated",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L062.exercise_2_19c",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 62,
+        "line_end": 71
+      },
+      "original_identifier": "Exercise 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Distance Sublevel And Strict Superlevel Are Separated. Reviewed formal statement: theorem exercise_2_19c {X : Type*} [MetricSpace X] (p : X) (\u03b4 : \u211d) : definition_2_45_separated {q | dist p q < \u03b4} {q | \u03b4 < dist p q}",
+      "status": "verified",
+      "dependencies": [
+        "P051L033.definition_2_45_separated",
+        "P053L062.exercise_2_19b",
+        "support.ch02.helper_open_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_19c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DistanceSublevelAndStrictSuperlevelAreSeparated",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L062.exercise_2_19d",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 62,
+        "line_end": 71
+      },
+      "original_identifier": "Exercise 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nontrivial Connected Metric Spaces Are Uncountable. Reviewed formal statement: theorem exercise_2_19d (X : Type*) [MetricSpace X] [Nontrivial X] (hX : definition_2_45 (Set.univ : Set X)) : definition_2_4_uncountable X",
+      "status": "verified",
+      "dependencies": [
+        "P034L033.definition_2_4_uncountable",
+        "P051L037.definition_2_45",
+        "support.ch02.helper_uncountable_iff",
+        "support.ch02.helper_connected_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_19d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NontrivialConnectedMetricSpacesAreUncountable",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
     },
     {
       "id": "P053L073.exercise_2_20",
@@ -122889,12 +123608,95 @@
       "original_identifier": "Exercise 20",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Determine connectedness of closure and interior of connected sets, including a plane counterexample for interior.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Closure Preserves Connectedness But Interior Need Not. Reviewed formal statement: theorem exercise_2_20 {X : Type*} [MetricSpace X] (E : Set X) (hE : definition_2_45 E) : definition_2_45 (definition_2_26 E) \u2227 \u2203 F : Set \u2102, definition_2_45 F \u2227 \u00ac definition_2_45 (exercise_2_9_interior F)",
+      "status": "verified",
+      "dependencies": [
+        "P044L014.definition_2_26",
+        "P051L037.definition_2_45",
+        "P052L048.exercise_2_9_interior",
+        "P053L073.exercise_2_20_closure",
+        "P053L073.exercise_2_20_set",
+        "P053L073.exercise_2_20_interior"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_20",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosurePreservesConnectednessButInteriorNeedNot",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L073.exercise_2_20_closure",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 73,
+        "line_end": 74
+      },
+      "original_identifier": "Exercise 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Closure Of Connected Set Is Connected. Reviewed formal statement: theorem exercise_2_20_closure {X : Type*} [MetricSpace X] (E : Set X) (hE : definition_2_45 E) : definition_2_45 (definition_2_26 E)",
+      "status": "verified",
+      "dependencies": [
+        "P044L014.definition_2_26",
+        "P051L037.definition_2_45",
+        "support.ch02.helper_closure_iff",
+        "support.ch02.helper_connected_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_20_closure",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ClosureOfConnectedSetIsConnected",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L073.exercise_2_20_interior",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 73,
+        "line_end": 74
+      },
+      "original_identifier": "Exercise 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Interior Of Connected Plane Set Need Not Be Connected. Reviewed formal statement: theorem exercise_2_20_interior : definition_2_45 exercise_2_20_set \u2227 \u00ac definition_2_45 (exercise_2_9_interior exercise_2_20_set)",
+      "status": "verified",
+      "dependencies": [
+        "P051L037.definition_2_45",
+        "P052L048.exercise_2_9_interior",
+        "P053L073.exercise_2_20_set",
+        "support.ch02.helper_connected_iff",
+        "support.ch02.helper_source_interior_eq",
+        "support.ch02.helper_counterexample_connected",
+        "support.ch02.helper_counterexample_interior"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_20_interior",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.InteriorOfConnectedPlaneSetNeedNotBeConnected",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L073.exercise_2_20_set",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 73,
+        "line_end": 74
+      },
+      "original_identifier": "Exercise 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Plane Without Nonzero Imaginary Axis. Reviewed formal statement: def exercise_2_20_set : Set \u2102 := {z | z.re \u2260 0 \u2228 z = 0}",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_20_set",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.PlaneWithoutNonzeroImaginaryAxis",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
     },
     {
       "id": "P053L076.exercise_2_21",
@@ -122911,12 +123713,122 @@
       "original_identifier": "Exercise 21",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "For separated Euclidean A,B and a in A,b in B, define p(t)=(1-t)a+tb. Its preimages of A,B are separated; some t in (0,1) escapes their union; every convex Euclidean set is connected. Subparts continue on PDF54 lines19-21.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "Line Segment Preimages Of Separated Sets. Reviewed formal statement: theorem exercise_2_21 {k : \u2115} (A B : Set (EuclideanSpace \u211d (Fin k))) (a b : EuclideanSpace \u211d (Fin k)) (ha : a \u2208 A) (hb : b \u2208 B) (hs : definition_2_45_separated A B) : definition_2_45_separated (exercise_2_21_path a b \u207b\u00b9' A) (exercise_2_21_path a b \u207b\u00b9' B) \u2227 (\u2203 t \u2208 Set.Ioo (0:\u211d) 1, exercise_2_21_path a b t \u2209 A \u222a B) \u2227 \u2200 E : Set (EuclideanSpace \u211d (Fin k)), definition_2_17_convex E \u2192 definition_2_45 E",
+      "status": "verified",
+      "dependencies": [
+        "P040L039.definition_2_17_convex",
+        "P051L033.definition_2_45_separated",
+        "P051L037.definition_2_45",
+        "P053L076.exercise_2_21_path",
+        "P053L076.exercise_2_21a",
+        "P053L076.exercise_2_21b",
+        "P053L076.exercise_2_21c"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_21",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.LineSegmentPreimagesOfSeparatedSets",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L076.exercise_2_21_path",
+      "kind": "definition",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 76,
+        "line_end": 21,
+        "pdf_page_end": 54
+      },
+      "original_identifier": "Exercise 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Affine Path Between Euclidean Points. Reviewed formal statement: def exercise_2_21_path {k : \u2115} (a b : EuclideanSpace \u211d (Fin k)) (t : \u211d) := (1-t) \u2022 a+t \u2022 b",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_21_path",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.AffinePathBetweenEuclideanPoints",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L076.exercise_2_21a",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 76,
+        "line_end": 21,
+        "pdf_page_end": 54
+      },
+      "original_identifier": "Exercise 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Affine Path Preimages Of Separated Sets Are Separated. Reviewed formal statement: theorem exercise_2_21a {k : \u2115} (A B : Set (EuclideanSpace \u211d (Fin k))) (a b : EuclideanSpace \u211d (Fin k)) (hs : definition_2_45_separated A B) : definition_2_45_separated (exercise_2_21_path a b \u207b\u00b9' A) (exercise_2_21_path a b \u207b\u00b9' B)",
+      "status": "verified",
+      "dependencies": [
+        "P051L033.definition_2_45_separated",
+        "P053L076.exercise_2_21_path",
+        "support.ch02.helper_separated_preimages"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_21a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.AffinePathPreimagesOfSeparatedSetsAreSeparated",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L076.exercise_2_21b",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 76,
+        "line_end": 21,
+        "pdf_page_end": 54
+      },
+      "original_identifier": "Exercise 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Affine Path Must Escape Separated Endpoint Sets. Reviewed formal statement: theorem exercise_2_21b {k : \u2115} (A B : Set (EuclideanSpace \u211d (Fin k))) (a b : EuclideanSpace \u211d (Fin k)) (ha : a \u2208 A) (hb : b \u2208 B) (hs : definition_2_45_separated A B) : \u2203 t \u2208 Set.Ioo (0:\u211d) 1, exercise_2_21_path a b t \u2209 A \u222a B",
+      "status": "verified",
+      "dependencies": [
+        "P051L033.definition_2_45_separated",
+        "P053L076.exercise_2_21_path",
+        "P053L076.exercise_2_21a",
+        "support.ch02.helper_connected_crossing"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_21b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.AffinePathMustEscapeSeparatedEndpointSets",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
+    },
+    {
+      "id": "P053L076.exercise_2_21c",
+      "kind": "claim",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 53,
+        "printed_page": "44",
+        "line_start": 76,
+        "line_end": 21,
+        "pdf_page_end": 54
+      },
+      "original_identifier": "Exercise 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Every Convex Euclidean Set Is Connected. Reviewed formal statement: theorem exercise_2_21c {k : \u2115} (E : Set (EuclideanSpace \u211d (Fin k))) (hE : definition_2_17_convex E) : definition_2_45 E",
+      "status": "verified",
+      "dependencies": [
+        "P040L039.definition_2_17_convex",
+        "P051L037.definition_2_45",
+        "support.ch02.helper_convex_iff",
+        "support.ch02.helper_connected_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.exercise_2_21c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.EveryConvexEuclideanSetIsConnected",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean"
     },
     {
       "id": "P054L023.exercise_2_22",
@@ -222996,7 +223908,41 @@
         "P053L060.exercise_2_18",
         "P053L062.exercise_2_19",
         "P053L073.exercise_2_20",
-        "P053L076.exercise_2_21"
+        "P053L076.exercise_2_21",
+        "P053L027.exercise_2_10_distance",
+        "P053L027.exercise_2_10_axioms",
+        "P053L027.exercise_2_10_metric",
+        "P053L035.exercise_2_11_d1",
+        "P053L035.exercise_2_11_d2",
+        "P053L035.exercise_2_11_d3",
+        "P053L035.exercise_2_11_d4",
+        "P053L035.exercise_2_11_d5",
+        "P053L035.exercise_2_11a",
+        "P053L035.exercise_2_11b",
+        "P053L035.exercise_2_11c",
+        "P053L035.exercise_2_11d",
+        "P053L035.exercise_2_11e",
+        "P053L044.exercise_2_12_set",
+        "P053L046.exercise_2_13_set",
+        "P053L047.exercise_2_14_cover",
+        "P053L050.exercise_2_15_closed",
+        "P053L050.exercise_2_15_bounded",
+        "P053L053.exercise_2_16_set",
+        "P053L057.exercise_2_17_digits",
+        "P053L057.exercise_2_17_value",
+        "P053L057.exercise_2_17_set",
+        "P053L057.exercise_2_17_representation",
+        "P053L062.exercise_2_19a",
+        "P053L062.exercise_2_19b",
+        "P053L062.exercise_2_19c",
+        "P053L062.exercise_2_19d",
+        "P053L073.exercise_2_20_closure",
+        "P053L073.exercise_2_20_set",
+        "P053L073.exercise_2_20_interior",
+        "P053L076.exercise_2_21_path",
+        "P053L076.exercise_2_21a",
+        "P053L076.exercise_2_21b",
+        "P053L076.exercise_2_21c"
       ],
       "excluded_ids": [
         "P053L001",
@@ -223044,7 +223990,11 @@
         "P054L047.exercise_2_26",
         "P054L054.exercise_2_27",
         "P054L063.exercise_2_28",
-        "P054L067.exercise_2_29"
+        "P054L067.exercise_2_29",
+        "P053L076.exercise_2_21_path",
+        "P053L076.exercise_2_21a",
+        "P053L076.exercise_2_21b",
+        "P053L076.exercise_2_21c"
       ],
       "excluded_ids": [
         "P054L001",
@@ -224268,6 +225218,160 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceInteriorSetAgreesWithMathlib",
       "purpose": "Source Interior Set Agrees With Mathlib. Reviewed formal statement: theorem helper_source_interior_eq {X : Type*} [MetricSpace X] (E : Set X) : exercise_2_9_interior E = interior E"
+    },
+    {
+      "id": "support.ch02.helper_sqrt_subadditive",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_sqrt_subadditive",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SquareRootIsSubadditiveOnNonnegativeReals",
+      "purpose": "Square Root Is Subadditive On Nonnegative Reals. Reviewed formal statement: theorem helper_sqrt_subadditive (a b : \u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) : Real.sqrt (a+b) \u2264 Real.sqrt a+Real.sqrt b"
+    },
+    {
+      "id": "support.ch02.helper_normalize_monotone",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_normalize_monotone",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NormalizeNonnegativeDistanceIsMonotone",
+      "purpose": "Normalize Nonnegative Distance Is Monotone. Reviewed formal statement: theorem helper_normalize_monotone (a b : \u211d) (ha : 0 \u2264 a) (hab : a \u2264 b) : a/(1+a) \u2264 b/(1+b)"
+    },
+    {
+      "id": "support.ch02.helper_normalize_subadditive",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_normalize_subadditive",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NormalizeNonnegativeDistanceIsSubadditive",
+      "purpose": "Normalize Nonnegative Distance Is Subadditive. Reviewed formal statement: theorem helper_normalize_subadditive (a b : \u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) : (a+b)/(1+(a+b)) \u2264 a/(1+a)+b/(1+b)"
+    },
+    {
+      "id": "support.ch02.helper_nested_finite_intersection",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_nested_finite_intersection",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NestedNonemptySequenceHasFiniteIntersectionProperty",
+      "purpose": "Nested Nonempty Sequence Has Finite Intersection Property. Reviewed formal statement: theorem helper_nested_finite_intersection {X : Type*} (K : \u2115 \u2192 Set X) (hK : Antitone K) (hne : \u2200 n, (K n).Nonempty) (t : Finset \u2115) : (\u22c2 n \u2208 t, K n).Nonempty"
+    },
+    {
+      "id": "support.ch02.helper_rational_square_not_prime",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_rational_square_not_prime",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.RationalSquareCannotEqualPrimeInteger",
+      "purpose": "Rational Square Cannot Equal Prime Integer. Reviewed formal statement: theorem helper_rational_square_not_prime (n : \u2115) (hn : n.Prime) (q : \u211a) : (q:\u211d)^2 \u2260 n"
+    },
+    {
+      "id": "support.ch02.helper_four_seven_continuous",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P053L057.exercise_2_17_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_four_seven_continuous",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FourSevenDecimalMapIsContinuous",
+      "purpose": "Four Seven Decimal Map Is Continuous. Reviewed formal statement: theorem helper_four_seven_continuous : Continuous exercise_2_17_value"
+    },
+    {
+      "id": "support.ch02.helper_four_seven_injective",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P053L057.exercise_2_17_digits",
+        "P053L057.exercise_2_17_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_four_seven_injective",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FourSevenDecimalMapIsInjective",
+      "purpose": "Four Seven Decimal Map Is Injective. Reviewed formal statement: theorem helper_four_seven_injective : Function.Injective exercise_2_17_value"
+    },
+    {
+      "id": "support.ch02.helper_four_seven_positive",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P053L057.exercise_2_17_digits",
+        "P053L057.exercise_2_17_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_four_seven_positive",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FourSevenDecimalValuesArePositive",
+      "purpose": "Four Seven Decimal Values Are Positive. Reviewed formal statement: theorem helper_four_seven_positive (s : \u2115 \u2192 Bool) : (0:\u211d) < exercise_2_17_value s"
+    },
+    {
+      "id": "support.ch02.helper_volume_reflected_cantor",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P050L045.definition_2_44",
+        "P051L027.cantor_measure_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_volume_reflected_cantor",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ReflectedTranslatedCantorSetHasMeasureZero",
+      "purpose": "Reflected Translated Cantor Set Has Measure Zero. Reviewed formal statement: theorem helper_volume_reflected_cantor (q : \u211d) : MeasureTheory.volume ((fun x : \u211d => q-x) '' definition_2_44) = 0"
+    },
+    {
+      "id": "support.ch02.helper_counterexample_connected",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P051L037.definition_2_45",
+        "P053L073.exercise_2_20_set",
+        "support.ch02.helper_connected_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_counterexample_connected",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ImaginaryAxisCounterexampleIsConnected",
+      "purpose": "Imaginary Axis Counterexample Is Connected. Reviewed formal statement: theorem helper_counterexample_connected : definition_2_45 exercise_2_20_set"
+    },
+    {
+      "id": "support.ch02.helper_counterexample_interior",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P053L073.exercise_2_20_set",
+        "support.ch02.helper_interior_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_counterexample_interior",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.InteriorOfImaginaryAxisCounterexample",
+      "purpose": "Interior Of Imaginary Axis Counterexample. Reviewed formal statement: theorem helper_counterexample_interior : interior exercise_2_20_set = {z : \u2102 | z.re \u2260 0}"
+    },
+    {
+      "id": "support.ch02.helper_separated_preimages",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P051L033.definition_2_45_separated",
+        "support.ch02.helper_separated_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_separated_preimages",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ContinuousPreimagesPreserveSeparation",
+      "purpose": "Continuous Preimages Preserve Separation. Reviewed formal statement: theorem helper_separated_preimages {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X \u2192 Y) (hf : Continuous f) (A B : Set Y) (hs : definition_2_45_separated A B) : definition_2_45_separated (f \u207b\u00b9' A) (f \u207b\u00b9' B)"
+    },
+    {
+      "id": "support.ch02.helper_connected_crossing",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P051L033.definition_2_45_separated",
+        "support.ch02.helper_separated_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_connected_crossing",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ConnectedSetCannotCrossSeparatedCover",
+      "purpose": "Connected Set Cannot Cross Separated Cover. Reviewed formal statement: theorem helper_connected_crossing {X : Type*} [MetricSpace X] (K A B : Set X) (hK : IsPreconnected K) (hs : definition_2_45_separated A B) (hA : (K \u2229 A).Nonempty) (hB : (K \u2229 B).Nonempty) : \u00ac K \u2286 A \u222a B"
     }
   ],
   "source_issues": [

@@ -1180,5 +1180,159 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Exercises01.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceInteriorSetAgreesWithMathlib",
     "purpose": "Source Interior Set Agrees With Mathlib. Reviewed formal statement: theorem helper_source_interior_eq {X : Type*} [MetricSpace X] (E : Set X) : exercise_2_9_interior E = interior E"
+  },
+  {
+    "id": "support.ch02.helper_sqrt_subadditive",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_sqrt_subadditive",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SquareRootIsSubadditiveOnNonnegativeReals",
+    "purpose": "Square Root Is Subadditive On Nonnegative Reals. Reviewed formal statement: theorem helper_sqrt_subadditive (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : Real.sqrt (a+b) ≤ Real.sqrt a+Real.sqrt b"
+  },
+  {
+    "id": "support.ch02.helper_normalize_monotone",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_normalize_monotone",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NormalizeNonnegativeDistanceIsMonotone",
+    "purpose": "Normalize Nonnegative Distance Is Monotone. Reviewed formal statement: theorem helper_normalize_monotone (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) : a/(1+a) ≤ b/(1+b)"
+  },
+  {
+    "id": "support.ch02.helper_normalize_subadditive",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_normalize_subadditive",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesMetrics.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NormalizeNonnegativeDistanceIsSubadditive",
+    "purpose": "Normalize Nonnegative Distance Is Subadditive. Reviewed formal statement: theorem helper_normalize_subadditive (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : (a+b)/(1+(a+b)) ≤ a/(1+a)+b/(1+b)"
+  },
+  {
+    "id": "support.ch02.helper_nested_finite_intersection",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_nested_finite_intersection",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NestedNonemptySequenceHasFiniteIntersectionProperty",
+    "purpose": "Nested Nonempty Sequence Has Finite Intersection Property. Reviewed formal statement: theorem helper_nested_finite_intersection {X : Type*} (K : ℕ → Set X) (hK : Antitone K) (hne : ∀ n, (K n).Nonempty) (t : Finset ℕ) : (⋂ n ∈ t, K n).Nonempty"
+  },
+  {
+    "id": "support.ch02.helper_rational_square_not_prime",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_rational_square_not_prime",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesCompactness.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.RationalSquareCannotEqualPrimeInteger",
+    "purpose": "Rational Square Cannot Equal Prime Integer. Reviewed formal statement: theorem helper_rational_square_not_prime (n : ℕ) (hn : n.Prime) (q : ℚ) : (q:ℝ)^2 ≠ n"
+  },
+  {
+    "id": "support.ch02.helper_four_seven_continuous",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P053L057.exercise_2_17_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_four_seven_continuous",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FourSevenDecimalMapIsContinuous",
+    "purpose": "Four Seven Decimal Map Is Continuous. Reviewed formal statement: theorem helper_four_seven_continuous : Continuous exercise_2_17_value"
+  },
+  {
+    "id": "support.ch02.helper_four_seven_injective",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P053L057.exercise_2_17_digits",
+      "P053L057.exercise_2_17_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_four_seven_injective",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FourSevenDecimalMapIsInjective",
+    "purpose": "Four Seven Decimal Map Is Injective. Reviewed formal statement: theorem helper_four_seven_injective : Function.Injective exercise_2_17_value"
+  },
+  {
+    "id": "support.ch02.helper_four_seven_positive",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P053L057.exercise_2_17_digits",
+      "P053L057.exercise_2_17_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_four_seven_positive",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.FourSevenDecimalValuesArePositive",
+    "purpose": "Four Seven Decimal Values Are Positive. Reviewed formal statement: theorem helper_four_seven_positive (s : ℕ → Bool) : (0:ℝ) < exercise_2_17_value s"
+  },
+  {
+    "id": "support.ch02.helper_volume_reflected_cantor",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P050L045.definition_2_44",
+      "P051L027.cantor_measure_zero"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_volume_reflected_cantor",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesPerfectSets.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ReflectedTranslatedCantorSetHasMeasureZero",
+    "purpose": "Reflected Translated Cantor Set Has Measure Zero. Reviewed formal statement: theorem helper_volume_reflected_cantor (q : ℝ) : MeasureTheory.volume ((fun x : ℝ => q-x) '' definition_2_44) = 0"
+  },
+  {
+    "id": "support.ch02.helper_counterexample_connected",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P051L037.definition_2_45",
+      "P053L073.exercise_2_20_set",
+      "support.ch02.helper_connected_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_counterexample_connected",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ImaginaryAxisCounterexampleIsConnected",
+    "purpose": "Imaginary Axis Counterexample Is Connected. Reviewed formal statement: theorem helper_counterexample_connected : definition_2_45 exercise_2_20_set"
+  },
+  {
+    "id": "support.ch02.helper_counterexample_interior",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P053L073.exercise_2_20_set",
+      "support.ch02.helper_interior_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_counterexample_interior",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.InteriorOfImaginaryAxisCounterexample",
+    "purpose": "Interior Of Imaginary Axis Counterexample. Reviewed formal statement: theorem helper_counterexample_interior : interior exercise_2_20_set = {z : ℂ | z.re ≠ 0}"
+  },
+  {
+    "id": "support.ch02.helper_separated_preimages",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P051L033.definition_2_45_separated",
+      "support.ch02.helper_separated_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_separated_preimages",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ContinuousPreimagesPreserveSeparation",
+    "purpose": "Continuous Preimages Preserve Separation. Reviewed formal statement: theorem helper_separated_preimages {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) (hf : Continuous f) (A B : Set Y) (hs : definition_2_45_separated A B) : definition_2_45_separated (f ⁻¹' A) (f ⁻¹' B)"
+  },
+  {
+    "id": "support.ch02.helper_connected_crossing",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P051L033.definition_2_45_separated",
+      "support.ch02.helper_separated_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_connected_crossing",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/ExercisesConnectedness.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ConnectedSetCannotCrossSeparatedCover",
+    "purpose": "Connected Set Cannot Cross Separated Cover. Reviewed formal statement: theorem helper_connected_crossing {X : Type*} [MetricSpace X] (K A B : Set X) (hK : IsPreconnected K) (hs : definition_2_45_separated A B) (hA : (K ∩ A).Nonempty) (hB : (K ∩ B).Nonempty) : ¬ K ⊆ A ∪ B"
   }
 ]

@@ -326,3 +326,7 @@ the norm-preserving equivalence already established in Chapter 1. Finite unions
 and sequences use zero-based indices with the previously established positive-
 index reindexing convention. Counterexamples are explicit sets, not merely
 failures to prove the requested statement.
+
+## Chapter 2 Exercises 10-21
+
+The discrete and transformed metrics are checked against all source metric axioms. Exercise 12 uses the open-cover definition directly. The decimal set is the image of binary sequences under `Real.ofDigits` with digits 4 and 7; first-differing-digit estimates prove injectivity. Exercise 18 translates the Cantor set: the countable union of forbidden rational translates has measure zero. Exercise 20 uses the plane set containing both open half-planes and the origin, whose interior omits the imaginary axis. Source connectedness is preconnectedness, so the empty set remains allowed.
