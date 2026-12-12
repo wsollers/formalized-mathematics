@@ -640,9 +640,52 @@
     ]
   },
   "25": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "4f2a8c3d8a9b7042fb0533e88881231f760d080b7902f31ad9642e258b051aa1",
-    "scope_note": "Conclusion of the proof of 1.35 reviewed through OCR line 5. Euclidean spaces beginning at Definition 1.36 remain pending."
+    "scope_note": "Full page reviewed: conclusion of 1.35, all Euclidean-space definitions in 1.36, and all six parts of 1.37. Missing OCR inner-product and norm formulas read from image.",
+    "item_ids": [
+      "P025L003.schwarz_residual_nonnegative",
+      "P025L009.definition_1_36",
+      "P025L013.euclidean_coordinates",
+      "P025L017.euclidean_add_coordinates",
+      "P025L018.euclidean_smul_coordinates",
+      "P025L020.euclidean_vector_space",
+      "P025L020.euclidean_vector_laws",
+      "P025L024.euclidean_origin",
+      "P025L027.euclidean_inner",
+      "P025L031.euclidean_norm",
+      "P025L031.euclidean_norm_inner",
+      "P025L042.theorem_1_37a",
+      "P025L043.theorem_1_37b",
+      "P025L044.theorem_1_37c",
+      "P025L046.theorem_1_37d",
+      "P025L047.theorem_1_37e",
+      "P025L048.theorem_1_37f"
+    ],
+    "excluded_ids": [
+      "P025L001",
+      "P025L003",
+      "P025L007",
+      "P025L009",
+      "P025L013",
+      "P025L017",
+      "P025L020",
+      "P025L027",
+      "P025L029",
+      "P025L031",
+      "P025L033",
+      "P025L035",
+      "P025L037",
+      "P025L040",
+      "P025L042",
+      "P025L046"
+    ]
+  },
+  "26": {
+    "status": "in-progress",
+    "method": "image-reviewed",
+    "source_text_sha256": "1c7af24186155a1bf855745aa8d04ac7c54dd4d55a87c587de1472f4c8ed6f16",
+    "scope_note": "Proof of 1.37 and Remarks 1.38 reviewed through OCR line 20. The Dedekind-cut appendix beginning at line 24 remains pending."
   }
 }

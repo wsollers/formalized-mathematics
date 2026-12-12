@@ -260,14 +260,14 @@
       "printed_page": "16",
       "source_text_sha256": "4f2a8c3d8a9b7042fb0533e88881231f760d080b7902f31ad9642e258b051aa1",
       "line_count": 48,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 26,
       "printed_page": "17",
       "source_text_sha256": "1c7af24186155a1bf855745aa8d04ac7c54dd4d55a87c587de1472f4c8ed6f16",
       "line_count": 50,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 27,
@@ -113752,27 +113752,8 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
     },
     {
-      "id": "P025L007",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 25,
-        "printed_page": "16",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P025L009",
-      "kind": "source-candidate",
+      "id": "P025L009.definition_1_36",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113781,17 +113762,19 @@
         "line_start": 9,
         "line_end": 11
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Real Euclidean k-space is the space of ordered k-tuples of real numbers, with the Euclidean norm. Fin k indexes the coordinates; the implementation also covers k=0.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_36",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealEuclideanSpace",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P025L013",
-      "kind": "source-candidate",
+      "id": "P025L013.euclidean_coordinates",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113800,264 +113783,357 @@
         "line_start": 13,
         "line_end": 15
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Coordinates of a real vector are its k real components.",
+      "dependencies": [
+        "P025L009.definition_1_36"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_coordinates",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P025L017",
-      "kind": "source-candidate",
+      "id": "P025L017.euclidean_add_coordinates",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 25,
         "printed_page": "16",
         "line_start": 17,
-        "line_end": 18
+        "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Vector addition adds corresponding coordinates.",
+      "dependencies": [
+        "P025L009.definition_1_36"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_add_coordinates",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanCoordinateAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P025L020",
-      "kind": "source-candidate",
+      "id": "P025L018.euclidean_smul_coordinates",
+      "kind": "identity",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 25,
+        "printed_page": "16",
+        "line_start": 18,
+        "line_end": 18
+      },
+      "original_identifier": "1.36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Real scalar multiplication multiplies each coordinate.",
+      "dependencies": [
+        "P025L009.definition_1_36"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_smul_coordinates",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanCoordinateScalarMultiplication",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P025L020.euclidean_vector_laws",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 25,
         "printed_page": "16",
         "line_start": 20,
-        "line_end": 25
+        "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Coordinate operations satisfy additive commutativity and associativity, both scalar distributive laws, and scalar associativity.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P025L020.euclidean_vector_space"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_vector_laws",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanVectorLaws",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P025L027",
-      "kind": "source-candidate",
+      "id": "P025L020.euclidean_vector_space",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 25,
+        "printed_page": "16",
+        "line_start": 20,
+        "line_end": 24
+      },
+      "original_identifier": "1.36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "These operations make Euclidean k-space a vector space over the real field.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P025L017.euclidean_add_coordinates",
+        "P025L018.euclidean_smul_coordinates"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_vector_space",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanRealVectorSpace",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P025L024.euclidean_origin",
+      "kind": "identity",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 25,
+        "printed_page": "16",
+        "line_start": 24,
+        "line_end": 25
+      },
+      "original_identifier": "1.36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The origin has every coordinate zero.",
+      "dependencies": [
+        "P025L009.definition_1_36"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_origin",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanOriginCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P025L027.euclidean_inner",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 25,
         "printed_page": "16",
         "line_start": 27,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P025L029",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 25,
-        "printed_page": "16",
-        "line_start": 29,
         "line_end": 29
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The scalar product is the finite sum of products of corresponding real coordinates; the formula is missing from OCR but confirmed on the image.",
+      "dependencies": [
+        "P025L009.definition_1_36"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_inner",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanScalarProduct",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P025L031",
-      "kind": "source-candidate",
+      "id": "P025L031.euclidean_norm",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 25,
         "printed_page": "16",
         "line_start": 31,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P025L033",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 25,
-        "printed_page": "16",
-        "line_start": 33,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P025L035",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 25,
-        "printed_page": "16",
-        "line_start": 35,
         "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The norm is the nonnegative square root of the sum of coordinate squares, confirmed from the image despite corrupted OCR.",
+      "dependencies": [
+        "P025L009.definition_1_36"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_norm",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanLength",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P025L037",
-      "kind": "source-candidate",
+      "id": "P025L031.euclidean_norm_inner",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 25,
         "printed_page": "16",
-        "line_start": 37,
-        "line_end": 38
+        "line_start": 31,
+        "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.36",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The norm is the square root of the scalar product of the vector with itself.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P025L031.euclidean_norm",
+        "P025L027.euclidean_inner"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_norm_inner",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanLengthFromScalarProduct",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P025L040",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 25,
-        "printed_page": "16",
-        "line_start": 40,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P025L042",
-      "kind": "source-candidate",
+      "id": "P025L042.theorem_1_37a",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 25,
         "printed_page": "16",
         "line_start": 42,
-        "line_end": 44
+        "line_end": 42
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.37(a)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Euclidean norm is nonnegative.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "support.helper_euclidean_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_37a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanNormNonnegative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P025L046",
-      "kind": "source-candidate",
+      "id": "P025L043.theorem_1_37b",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 25,
+        "printed_page": "16",
+        "line_start": 43,
+        "line_end": 43
+      },
+      "original_identifier": "1.37(b)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Euclidean norm is zero exactly at the zero vector.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "support.helper_euclidean_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_37b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanNormZeroIffOrigin",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P025L044.theorem_1_37c",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 25,
+        "printed_page": "16",
+        "line_start": 44,
+        "line_end": 44
+      },
+      "original_identifier": "1.37(c)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The norm of a scalar multiple is the absolute value of the scalar times the vector norm.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "support.helper_euclidean_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_37c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanNormScalarMultiplication",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P025L046.theorem_1_37d",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 25,
         "printed_page": "16",
         "line_start": 46,
+        "line_end": 46
+      },
+      "original_identifier": "1.37(d)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The absolute value of the scalar product is at most the product of the Euclidean norms.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P024L029.theorem_1_35",
+        "P025L027.euclidean_inner",
+        "support.helper_euclidean_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_37d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanSchwarzInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P025L047.theorem_1_37e",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 25,
+        "printed_page": "16",
+        "line_start": 47,
+        "line_end": 47
+      },
+      "original_identifier": "1.37(e)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Euclidean norm satisfies the triangle inequality.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P025L046.theorem_1_37d",
+        "P026L006.euclidean_norm_add_squared"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_37e",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanTriangleInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P025L048.theorem_1_37f",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 25,
+        "printed_page": "16",
+        "line_start": 48,
         "line_end": 48
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.37(f)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The norm of x-z is at most the norm of x-y plus the norm of y-z.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P025L047.theorem_1_37e"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_37f",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanDistanceTriangleInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P026L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 26,
-        "printed_page": "17",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P026L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 26,
-        "printed_page": "17",
-        "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P026L006",
-      "kind": "source-candidate",
+      "id": "P026L006.euclidean_norm_add_squared",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114066,36 +114142,23 @@
         "line_start": 6,
         "line_end": 9
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.37 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The squared norm of a sum is the sum of squared norms plus twice the scalar product.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "support.helper_euclidean_inner",
+        "support.helper_euclidean_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_norm_add_squared",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanSquaredNormOfSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P026L011",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 26,
-        "printed_page": "17",
-        "line_start": 11,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P026L014",
-      "kind": "source-candidate",
+      "id": "P026L014.euclidean_distance",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114104,17 +114167,72 @@
         "line_start": 14,
         "line_end": 15
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.38",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The metric is the Euclidean norm of the difference of its arguments.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P026L014.remark_1_38_metric",
+        "support.helper_euclidean_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.euclidean_distance",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanDistanceIsNormOfDifference",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
-      "id": "P026L017",
-      "kind": "source-candidate",
+      "id": "P026L014.remark_1_38_metric",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 26,
+        "printed_page": "17",
+        "line_start": 14,
+        "line_end": 15
+      },
+      "original_identifier": "1.38",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Euclidean k-space is a metric space with the norm distance.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P025L042.theorem_1_37a",
+        "P025L043.theorem_1_37b",
+        "P025L048.theorem_1_37f"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.remark_1_38_metric",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanMetricSpace",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P026L017.remark_1_38_line",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 26,
+        "printed_page": "17",
+        "line_start": 17,
+        "line_end": 17
+      },
+      "original_identifier": "1.38",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Real one-dimensional Euclidean space identifies with the real line by its sole coordinate.",
+      "dependencies": [
+        "P025L009.definition_1_36"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.remark_1_38_line",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanLineIdentification",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P026L017.remark_1_38_line_norm",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114123,13 +114241,69 @@
         "line_start": 17,
         "line_end": 20
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.38",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The Euclidean norm on the line is the absolute value of the corresponding real number.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P026L017.remark_1_38_line",
+        "support.helper_euclidean_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.remark_1_38_line_norm",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanLineNormIsAbsoluteValue",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P026L018.remark_1_38_plane",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 26,
+        "printed_page": "17",
+        "line_start": 18,
+        "line_end": 20
+      },
+      "original_identifier": "1.38",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Real two-dimensional Euclidean space identifies with the complex plane by the pair of real and imaginary coordinates.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.remark_1_38_plane",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanComplexPlaneIdentification",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "P026L018.remark_1_38_plane_norm",
+      "kind": "claim",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 26,
+        "printed_page": "17",
+        "line_start": 18,
+        "line_end": 20
+      },
+      "original_identifier": "1.38",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The Euclidean plane norm is the absolute value of the corresponding complex number.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P026L018.remark_1_38_plane",
+        "support.helper_euclidean_norm",
+        "support.complex_absolute_value_eq_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.remark_1_38_plane_norm",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanPlaneNormIsComplexAbsoluteValue",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     },
     {
       "id": "P026L022",
@@ -218187,6 +218361,159 @@
       "covered_by": [
         "P025L003.schwarz_residual_nonnegative"
       ]
+    },
+    "P025L007": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or section heading without an additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P025L009": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L009.definition_1_36"
+      ]
+    },
+    "P025L013": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L013.euclidean_coordinates"
+      ]
+    },
+    "P025L017": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L017.euclidean_add_coordinates",
+        "P025L018.euclidean_smul_coordinates"
+      ]
+    },
+    "P025L020": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L020.euclidean_vector_space",
+        "P025L020.euclidean_vector_laws",
+        "P025L024.euclidean_origin"
+      ]
+    },
+    "P025L027": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L027.euclidean_inner"
+      ]
+    },
+    "P025L029": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L027.euclidean_inner"
+      ]
+    },
+    "P025L031": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L031.euclidean_norm",
+        "P025L031.euclidean_norm_inner"
+      ]
+    },
+    "P025L033": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L031.euclidean_norm",
+        "P025L031.euclidean_norm_inner"
+      ]
+    },
+    "P025L035": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L031.euclidean_norm",
+        "P025L031.euclidean_norm_inner"
+      ]
+    },
+    "P025L037": {
+      "source_review": "image-reviewed",
+      "reason": "Terminology naming the Euclidean structure already registered under 1.36.",
+      "covered_by": [
+        "P025L009.definition_1_36",
+        "P025L027.euclidean_inner",
+        "P025L031.euclidean_norm"
+      ]
+    },
+    "P025L040": {
+      "source_review": "image-reviewed",
+      "reason": "Theorem 1.37 heading; each of its six parts is separately registered.",
+      "covered_by": [
+        "P025L042.theorem_1_37a"
+      ]
+    },
+    "P025L042": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L042.theorem_1_37a",
+        "P025L043.theorem_1_37b",
+        "P025L044.theorem_1_37c"
+      ]
+    },
+    "P025L046": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P025L046.theorem_1_37d",
+        "P025L047.theorem_1_37e",
+        "P025L048.theorem_1_37f"
+      ]
+    },
+    "P026L001": {
+      "source_review": "image-reviewed",
+      "reason": "Page header or section heading without an additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P026L003": {
+      "source_review": "image-reviewed",
+      "reason": "Proof introduction: source reduction to Schwarz is formalized in 1.37(d); the other referenced parts have their own proofs.",
+      "covered_by": [
+        "P025L046.theorem_1_37d"
+      ]
+    },
+    "P026L006": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P026L006.euclidean_norm_add_squared"
+      ]
+    },
+    "P026L011": {
+      "source_review": "image-reviewed",
+      "reason": "Final proof deductions are implemented in the proofs of 1.37(e) and (f).",
+      "covered_by": [
+        "P025L047.theorem_1_37e",
+        "P025L048.theorem_1_37f"
+      ]
+    },
+    "P026L014": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P026L014.remark_1_38_metric",
+        "P026L014.euclidean_distance"
+      ]
+    },
+    "P026L017": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+      "covered_by": [
+        "P026L017.remark_1_38_line",
+        "P026L017.remark_1_38_line_norm",
+        "P026L018.remark_1_38_plane",
+        "P026L018.remark_1_38_plane_norm"
+      ]
     }
   },
   "page_audits": {
@@ -218831,10 +219158,53 @@
       ]
     },
     "25": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "4f2a8c3d8a9b7042fb0533e88881231f760d080b7902f31ad9642e258b051aa1",
-      "scope_note": "Conclusion of the proof of 1.35 reviewed through OCR line 5. Euclidean spaces beginning at Definition 1.36 remain pending."
+      "scope_note": "Full page reviewed: conclusion of 1.35, all Euclidean-space definitions in 1.36, and all six parts of 1.37. Missing OCR inner-product and norm formulas read from image.",
+      "item_ids": [
+        "P025L003.schwarz_residual_nonnegative",
+        "P025L009.definition_1_36",
+        "P025L013.euclidean_coordinates",
+        "P025L017.euclidean_add_coordinates",
+        "P025L018.euclidean_smul_coordinates",
+        "P025L020.euclidean_vector_space",
+        "P025L020.euclidean_vector_laws",
+        "P025L024.euclidean_origin",
+        "P025L027.euclidean_inner",
+        "P025L031.euclidean_norm",
+        "P025L031.euclidean_norm_inner",
+        "P025L042.theorem_1_37a",
+        "P025L043.theorem_1_37b",
+        "P025L044.theorem_1_37c",
+        "P025L046.theorem_1_37d",
+        "P025L047.theorem_1_37e",
+        "P025L048.theorem_1_37f"
+      ],
+      "excluded_ids": [
+        "P025L001",
+        "P025L003",
+        "P025L007",
+        "P025L009",
+        "P025L013",
+        "P025L017",
+        "P025L020",
+        "P025L027",
+        "P025L029",
+        "P025L031",
+        "P025L033",
+        "P025L035",
+        "P025L037",
+        "P025L040",
+        "P025L042",
+        "P025L046"
+      ]
+    },
+    "26": {
+      "status": "in-progress",
+      "method": "image-reviewed",
+      "source_text_sha256": "1c7af24186155a1bf855745aa8d04ac7c54dd4d55a87c587de1472f4c8ed6f16",
+      "scope_note": "Proof of 1.37 and Remarks 1.38 reviewed through OCR line 20. The Dedekind-cut appendix beginning at line 24 remains pending."
     }
   },
   "supporting_declarations": [
@@ -218984,6 +219354,32 @@
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_schwarz_summand",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SchwarzSummandExpansion",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
+    },
+    {
+      "id": "support.helper_euclidean_inner",
+      "kind": "supporting-lemma",
+      "status": "verified",
+      "purpose": "Identify the source coordinate sum with the standard real inner product.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P025L027.euclidean_inner"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_euclidean_inner",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanScalarProductIsInner",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+    },
+    {
+      "id": "support.helper_euclidean_norm",
+      "kind": "supporting-lemma",
+      "status": "verified",
+      "purpose": "Identify the source square-root definition with the Euclidean norm, avoiding the ordinary function-space sup norm.",
+      "dependencies": [
+        "P025L009.definition_1_36",
+        "P025L031.euclidean_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_euclidean_norm",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanLengthIsNorm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
     }
   ],
   "source_issues": [
@@ -218992,7 +219388,7 @@
       "status": "open",
       "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
       "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-      "reviewed_scope": "PDF 1-24 fully audited; PDF 25 partially audited through the proof of 1.35, OCR line 5. No library repair or alternate edition substitution performed."
+      "reviewed_scope": "PDF 1-25 fully audited; PDF 26 partially audited through Remarks 1.38, OCR line 20. No library repair or alternate edition substitution performed."
     },
     {
       "id": "FULL-BOOK-INVENTORY",

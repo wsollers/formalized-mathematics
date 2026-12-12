@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-11. Source-ordered work reaches the end of **Theorem 1.35**,
-with **165 verified source declarations**, **12 verified supporting lemmas**,
-and their **177 verified direct aliases**. Two disputed source passages remain
+Updated 2026-12-11. Source-ordered work reaches the end of **Remarks 1.38**,
+with **188 verified source declarations**, **14 verified supporting lemmas**,
+and their **202 verified direct aliases**. Two disputed source passages remain
 inventoried and unverified. No full-book inventory or proof-completion claim
 is made.
 
@@ -17,20 +17,20 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 24 (PDF 1–24) |
-| Partially audited page | PDF 25 |
-| Verified source declarations | 165 |
+| Fully image-audited pages | 25 (PDF 1–25) |
+| Partially audited page | PDF 26 |
+| Verified source declarations | 188 |
 | Inventoried disputed source statements | 2 |
-| Direct aliases checked | 177 |
-| Verified supporting declarations counted separately | 12 |
-| Remaining unreviewed OCR paragraph candidates | 5,398 |
-| Reviewed candidate dispositions | 254 |
+| Direct aliases checked | 202 |
+| Verified supporting declarations counted separately | 14 |
+| Remaining unreviewed OCR paragraph candidates | 5,378 |
+| Reviewed candidate dispositions | 274 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-165 verified entries include definitions, examples, identities, claims,
+188 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -76,6 +76,15 @@ Completed mathematics, in book order:
   have separate reviewed source entries; the pointwise expansion is counted
   separately as a supporting lemma.
 
+- Definition 1.36, Theorem 1.37, and Remarks 1.38: real Euclidean tuples,
+  coordinate operations, vector-space structure and laws, the origin, scalar
+  product, and square-root norm. All six norm inequalities/properties are
+  verified, with Schwarz reduced to 1.35 and the triangle proof following
+  the source's squared-norm expansion. The metric uses norm distance; explicit
+  equivalences identify the line with the reals and the plane with the complex
+  numbers, preserving their norms. Two helpers connect the source formulas to
+  Mathlib's inner product and Euclidean norm.
+
 ## Disputed source statements
 
 - **Power estimate in 1.21**, PDF 19 / printed page 10, OCR lines 30–33:
@@ -97,7 +106,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-177 declarations, 354 constants including aliases. All 17 acceptance regression
+202 declarations, 404 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -109,11 +118,11 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Definition 1.36**, printed page 16 / PDF 25, OCR line 9:
-Euclidean spaces, coordinate operations, inner products, and norms. Theorem
-1.37 follows. Keep the separate Dedekind-cut construction in the Chapter 1
-appendix in the inventory; the Mathlib witness used for 1.19 does not stand
-in for that construction.
+Continue at the **Chapter 1 appendix, Step 1**, printed page 17 / PDF 26,
+OCR line 27 (appendix introduction at line 24): construct the real numbers
+from rational Dedekind cuts. The Mathlib real-field witness used for 1.19
+does not stand in for this explicit construction. Source review and a faithful
+representation of the appendix's cuts and operations are still required.
 Exercise subparts and substantive unnumbered claims throughout the remainder
 of all eleven chapters still need image review and formalization.
 

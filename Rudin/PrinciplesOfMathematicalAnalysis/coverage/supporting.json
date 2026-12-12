@@ -145,5 +145,31 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_schwarz_summand",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SchwarzSummandExpansion",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Schwarz.lean"
+  },
+  {
+    "id": "support.helper_euclidean_inner",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Identify the source coordinate sum with the standard real inner product.",
+    "dependencies": [
+      "P025L009.definition_1_36",
+      "P025L027.euclidean_inner"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_euclidean_inner",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanScalarProductIsInner",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
+  },
+  {
+    "id": "support.helper_euclidean_norm",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Identify the source square-root definition with the Euclidean norm, avoiding the ordinary function-space sup norm.",
+    "dependencies": [
+      "P025L009.definition_1_36",
+      "P025L031.euclidean_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_euclidean_norm",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanLengthIsNorm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/EuclideanSpaces.lean"
   }
 ]

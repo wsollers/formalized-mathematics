@@ -9,7 +9,7 @@ Definitions are counted separately from propositions; the verified item count
 is not a theorem count. Source axioms describing a field are properties of
 Mathlib structures, not new Lean axioms. No proof placeholders are admitted.
 
-The implementation follows source order through Theorem 1.35,
+The implementation follows source order through Remarks 1.38,
 retaining two disputed passages as inventoried rather than verified.
 The entire body has a paragraph-candidate register, but its full mathematical
 inventory is unfinished. Only image-reviewed items are eligible for proofs or
@@ -125,8 +125,25 @@ verification. Unreviewed paragraphs are never promoted by successful compilation
   Local A, B, C abbreviations are explicit `let` bindings in that identity.
   The existing norm/absolute-value bridge applies to all these formulas.
 
-Euclidean spaces, topology and integration still require subsequent source
-review and representation decisions.
+- **1.36–1.38:** Use `EuclideanSpace ℝ (Fin k)`, Mathlib's `PiLp 2`
+  model of real tuples. The ordinary function space carries a sup norm and
+  would not represent Rudin's norm. Coordinate addition, scalar multiplication,
+  and the origin are checked directly, and the module instance and vector laws
+  record the real vector-space structure. `Fin k` index j corresponds to source
+  index j+1. The definitions and theorems also extend to k=0; source cases k>0
+  are included without changing their meaning.
+  Define the source scalar product as a sum of coordinate products and the
+  source norm as the square root of the sum of coordinate squares. Two helpers
+  identify these with Mathlib's inner product and Euclidean norm. The proof of
+  1.37(d) applies the formalized complex Schwarz inequality to real coordinates;
+  (e) uses the squared-norm expansion and (f) uses subtraction, as in the source.
+  The metric instance uses norm distance, checked explicitly. The real-line
+  and complex-plane identifications are actual equivalences with the stated
+  coordinate maps, with separate norm-preservation proofs.
+
+The Chapter 1 Dedekind-cut appendix, topology, and integration still require
+subsequent source review and representation decisions. The existing real-field
+witness does not replace the appendix's explicit construction.
 
 ## Compiler checks and foundational assumptions
 

@@ -1871,5 +1871,158 @@
     "covered_by": [
       "P025L003.schwarz_residual_nonnegative"
     ]
+  },
+  "P025L007": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or section heading without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P025L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L009.definition_1_36"
+    ]
+  },
+  "P025L013": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L013.euclidean_coordinates"
+    ]
+  },
+  "P025L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L017.euclidean_add_coordinates",
+      "P025L018.euclidean_smul_coordinates"
+    ]
+  },
+  "P025L020": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L020.euclidean_vector_space",
+      "P025L020.euclidean_vector_laws",
+      "P025L024.euclidean_origin"
+    ]
+  },
+  "P025L027": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L027.euclidean_inner"
+    ]
+  },
+  "P025L029": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L027.euclidean_inner"
+    ]
+  },
+  "P025L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L031.euclidean_norm",
+      "P025L031.euclidean_norm_inner"
+    ]
+  },
+  "P025L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L031.euclidean_norm",
+      "P025L031.euclidean_norm_inner"
+    ]
+  },
+  "P025L035": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L031.euclidean_norm",
+      "P025L031.euclidean_norm_inner"
+    ]
+  },
+  "P025L037": {
+    "source_review": "image-reviewed",
+    "reason": "Terminology naming the Euclidean structure already registered under 1.36.",
+    "covered_by": [
+      "P025L009.definition_1_36",
+      "P025L027.euclidean_inner",
+      "P025L031.euclidean_norm"
+    ]
+  },
+  "P025L040": {
+    "source_review": "image-reviewed",
+    "reason": "Theorem 1.37 heading; each of its six parts is separately registered.",
+    "covered_by": [
+      "P025L042.theorem_1_37a"
+    ]
+  },
+  "P025L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L042.theorem_1_37a",
+      "P025L043.theorem_1_37b",
+      "P025L044.theorem_1_37c"
+    ]
+  },
+  "P025L046": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P025L046.theorem_1_37d",
+      "P025L047.theorem_1_37e",
+      "P025L048.theorem_1_37f"
+    ]
+  },
+  "P026L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page header or section heading without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P026L003": {
+    "source_review": "image-reviewed",
+    "reason": "Proof introduction: source reduction to Schwarz is formalized in 1.37(d); the other referenced parts have their own proofs.",
+    "covered_by": [
+      "P025L046.theorem_1_37d"
+    ]
+  },
+  "P026L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P026L006.euclidean_norm_add_squared"
+    ]
+  },
+  "P026L011": {
+    "source_review": "image-reviewed",
+    "reason": "Final proof deductions are implemented in the proofs of 1.37(e) and (f).",
+    "covered_by": [
+      "P025L047.theorem_1_37e",
+      "P025L048.theorem_1_37f"
+    ]
+  },
+  "P026L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P026L014.remark_1_38_metric",
+      "P026L014.euclidean_distance"
+    ]
+  },
+  "P026L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed mathematical content is split into the linked curated source entries; OCR is used only for locators.",
+    "covered_by": [
+      "P026L017.remark_1_38_line",
+      "P026L017.remark_1_38_line_norm",
+      "P026L018.remark_1_38_plane",
+      "P026L018.remark_1_38_plane_norm"
+    ]
   }
 }
