@@ -1,7 +1,7 @@
 # Stephen Abbott: Understanding Analysis
 
 Active request: complete through the end of Chapter 2. This request remains
-in progress. Chapter 2 formalization has started with the opening series examples.
+in progress. Sections 2.1–2.2 and all their exercises are verified. Section 2.3 is underway.
 
 Chapter 1 contains 360 verified source items and 61 supporting declarations.
 All Chapter 1 exercises are verified. All 37 source pages (PDF 14-50) have
@@ -17,7 +17,7 @@ Neither report is assumed as an axiom or counted as verified. See coverage/issue
 | Chapter | Verified items | Inventoried/unproved | Pending text blocks | Complete page audits |
 |---|---:|---:|---:|---:|
 | 1 | 360 | 2 | 0 | 37 |
-| 2 | 0 | 0 | 679 | 0 |
+| 2 | 74 | 0 | 499 | 10 |
 | 3 | 0 | 0 | 250 | 0 |
 | 4 | 0 | 0 | 276 | 0 |
 | 5 | 0 | 0 | 277 | 0 |
@@ -25,9 +25,9 @@ Neither report is assumed as an axiom or counted as verified. See coverage/issue
 | 7 | 0 | 0 | 521 | 0 |
 | 8 | 0 | 0 | 691 | 0 |
 
-The scoped build and declaration/alias axiom audit pass for 421 declarations.
-The full repository build and all 19 checker regression tests passed at the
-section 1.5 checkpoint; the next full build will include the new epilogue module.
+The scoped build and declaration/alias axiom audit pass for 539 declarations.
+The full repository build passed (3611 jobs), and all 19 checker regression
+tests passed at the sections 2.1–2.2 checkpoint.
 Remaining text blocks are review units, not mathematical item counts.
 
 The latest proofs include the source decimal diagonal rule (digits 2 and 3),
@@ -36,6 +36,6 @@ examples, an explicit uncountable antichain, cardinal hierarchy, and the halting
 problem theorem using Mathlib's existing computation model. The continuum
 hypothesis is defined but not assumed.
 
-Next: finish section 2.1 in book order, then sections 2.2-2.8 and their exercises.
+Next: complete sections 2.3–2.8 and their exercises in book order.
 Images for all of Chapter 2 (PDF 51-96) are in the external source cache; pages
-51-54 have been inspected so far.
+51–68 have been inspected so far; completed audits cover 51–60.

@@ -32,4 +32,12 @@ import Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonal
 import Abbott.UnderstandingAnalysis.Chapter01.CantorPowerSet
 import Abbott.UnderstandingAnalysis.Chapter01.Epilogue
 
-/-! Stephen Abbott, Understanding Analysis: source-reviewed formalization in book order. -/
+import Abbott.UnderstandingAnalysis.Chapter02.OpeningSeries
+import Abbott.UnderstandingAnalysis.Chapter02.Rearrangement
+import Abbott.UnderstandingAnalysis.Chapter02.DoubleSeries
+import Abbott.UnderstandingAnalysis.Chapter02.SequenceLimits
+import Abbott.UnderstandingAnalysis.Chapter02.SequenceExamples
+import Abbott.UnderstandingAnalysis.Chapter02.Exercises22A
+import Abbott.UnderstandingAnalysis.Chapter02.Exercises22B
+import Abbott.UnderstandingAnalysis.Chapter02.SparseZeros
+import Abbott.UnderstandingAnalysis.Chapter02.Frequency

@@ -627,5 +627,481 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.DoubleSeriesGridZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DoubleSeriesGridZero",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Double Series Grid Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DoubleGridRowHasSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DoubleGridRowHasSum",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Double Grid Row Has Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.theorem.P052L008",
+      "bridge.DoubleSeriesGridZero"
+    ]
+  },
+  {
+    "id": "bridge.DoubleGridShift",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DoubleGridShift",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Double Grid Shift.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.DoubleSeriesGridZero"
+    ]
+  },
+  {
+    "id": "bridge.DoubleGridColumnFiniteSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DoubleGridColumnFiniteSum",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Double Grid Column Finite Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.DoubleGridShift",
+      "bridge.DoubleSeriesGridZero"
+    ]
+  },
+  {
+    "id": "bridge.DoubleGridColumnHasSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DoubleGridColumnHasSum",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Double Grid Column Has Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.DoubleGridColumnFiniteSum",
+      "bridge.DoubleSeriesGridZero"
+    ]
+  },
+  {
+    "id": "bridge.Verconges",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.Verconges",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Verconges.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.VercongesIffBounded",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.VercongesIffBounded",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Verconges Iff Bounded.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Verconges"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingSigns",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSigns",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Alternating Signs.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AlternatingSignsEven",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSignsEven",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Alternating Signs Even.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSigns"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingSignsOdd",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSignsOdd",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Alternating Signs Odd.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSigns"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingSignsDivergent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSignsDivergent",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Alternating Signs Divergent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.9",
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingSignsEven",
+      "bridge.AlternatingSignsOdd",
+      "bridge.LimitOfFrequentConstant"
+    ]
+  },
+  {
+    "id": "bridge.FloorReciprocalEventuallyZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FloorReciprocalEventuallyZero",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Floor Reciprocal Eventually Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22B.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FloorRationalEventuallyOne",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FloorRationalEventuallyOne",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Floor Rational Eventually One.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22B.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AlternatingTermIndexBridge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingTermIndexBridge",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Alternating Term Index Bridge.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P051L009"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalSuccAntitone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSuccAntitone",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Reciprocal Succ Antitone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ReciprocalSuccTendstoZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSuccTendstoZero",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Reciprocal Succ Tendsto Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AlternatingEvenStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingEvenStep",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Alternating Even Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P051L024"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingOddStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingOddStep",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Alternating Odd Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P051L024"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingLimitBrackets",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingLimitBrackets",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Alternating Limit Brackets.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P051L024",
+      "bridge.ReciprocalSuccAntitone"
+    ]
+  },
+  {
+    "id": "bridge.TwoPositiveOneNegativeIndex",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TwoPositiveOneNegativeIndex",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Two Positive One Negative Index.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.UndoTwoPositiveOneNegativeIndex",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.UndoTwoPositiveOneNegativeIndex",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Undo Two Positive One Negative Index.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TwoPositiveOneNegativePermutation",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TwoPositiveOneNegativePermutation",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Two Positive One Negative Permutation.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.TwoPositiveOneNegativeIndex",
+      "bridge.UndoTwoPositiveOneNegativeIndex"
+    ]
+  },
+  {
+    "id": "bridge.RearrangedPartialSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RearrangedPartialSum",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Rearranged Partial Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P052L075"
+    ]
+  },
+  {
+    "id": "bridge.RearrangedThreeTerms",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RearrangedThreeTerms",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Rearranged Three Terms.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P052L075"
+    ]
+  },
+  {
+    "id": "bridge.RearrangedThreeStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RearrangedThreeStep",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Rearranged Three Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.RearrangedPartialSum",
+      "bridge.RearrangedThreeTerms"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingFourStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingFourStep",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Alternating Four Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P051L024"
+    ]
+  },
+  {
+    "id": "bridge.RearrangedBlockIdentity",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RearrangedBlockIdentity",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Rearranged Block Identity.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P051L024",
+      "bridge.AlternatingEvenStep",
+      "bridge.AlternatingFourStep",
+      "bridge.RearrangedPartialSum",
+      "bridge.RearrangedThreeStep"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalAffineZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalAffineZero",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Reciprocal Affine Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TendstoFromResidueClasses",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TendstoFromResidueClasses",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Tendsto From Residue Classes.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.HalfAffineIterate",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HalfAffineIterate",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Half Affine Iterate.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveInfiniteIffFrequent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveInfiniteIffFrequent",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Positive Infinite Iff Frequent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.LimitOfFrequentConstant",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.LimitOfFrequentConstant",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Limit Of Frequent Constant.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3"
+    ]
+  },
+  {
+    "id": "bridge.DampedOscillationAbs",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DampedOscillationAbs",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Damped Oscillation Abs.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.example.2.2.8"
+    ]
+  },
+  {
+    "id": "bridge.DampedOscillationEven",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DampedOscillationEven",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Damped Oscillation Even.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.example.2.2.8"
+    ]
+  },
+  {
+    "id": "bridge.DampedOscillationOdd",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DampedOscillationOdd",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Damped Oscillation Odd.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.example.2.2.8"
+    ]
+  },
+  {
+    "id": "bridge.PositiveReciprocalTendstoZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveReciprocalTendstoZero",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Positive Reciprocal Tendsto Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "bridge.PositiveReciprocalSmall"
+    ]
+  },
+  {
+    "id": "bridge.SparseZeroSequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseZeroSequence",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Sparse Zero Sequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SparseZeroAtSquare",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseZeroAtSquare",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Sparse Zero At Square.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseZeroSequence"
+    ]
+  },
+  {
+    "id": "bridge.SparseOneBetweenSquares",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseOneBetweenSquares",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Sparse One Between Squares.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseZeroSequence"
+    ]
+  },
+  {
+    "id": "bridge.SparseZerosFrequent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseZerosFrequent",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Sparse Zeros Frequent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseZeroAtSquare",
+      "bridge.SparseZeroSequence"
+    ]
+  },
+  {
+    "id": "bridge.SparseOnesFrequent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseOnesFrequent",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Sparse Ones Frequent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseOneBetweenSquares",
+      "bridge.SparseZeroSequence"
+    ]
+  },
+  {
+    "id": "bridge.SparseZeroDivergent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseZeroDivergent",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Sparse Zero Divergent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.9",
+      "bridge.LimitOfFrequentConstant",
+      "bridge.SparseOnesFrequent",
+      "bridge.SparseZeroSequence",
+      "bridge.SparseZerosFrequent"
+    ]
+  },
+  {
+    "id": "bridge.SparseLongRun",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseLongRun",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Sparse Long Run.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseOneBetweenSquares",
+      "bridge.SparseZeroSequence"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingZeroOne",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingZeroOne",
+    "readable_alias": null,
+    "purpose": "Sections 2.1-2.2 supporting construction or proof: Alternating Zero One.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

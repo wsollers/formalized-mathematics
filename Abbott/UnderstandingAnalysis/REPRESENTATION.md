@@ -110,3 +110,14 @@ Cardinals use Mathlib Cardinal. The continuum hypothesis is only defined.
 The informal CH-independence and incompleteness reports are recorded unproved
 with missing metatheoretic hypotheses; they are not replaced by axioms. The
 halting assertion uses Mathlib Nat.Partrec.Code and ComputablePred.
+
+Sections 2.1–2.2: conditionally convergent series use limits of ordered partial
+sums. The actual two-positive/one-negative permutation is proved, with
+R(3n)=A(4n)+A(2n)/2 and convergence of every residue class. Geometric sums
+use HasSum. Decimal approximations mean explicit rounding-error bounds.
+The double array has row sums zero and column sums summing to minus two.
+Sequences use positive-natural indices and Mathlib Tendsto, Metric.ball and
+Filter eventual/frequent predicates. Epsilon-N definitions are equivalent
+to these. Exercises requesting definition-based proofs use explicit thresholds.
+The sparse square-indexed zeros give arbitrarily long runs of ones and
+unbounded gaps between zeros. Verconvergence is equivalent to boundedness.

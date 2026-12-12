@@ -8390,5 +8390,1798 @@
     "representation_note": "Unproved metatheoretic source report, not counted as a verified ordinary Lean assertion.",
     "statement_validity": "ambiguous",
     "issue_id": "epilogue-incompleteness-hypotheses"
+  },
+  {
+    "id": "C02.definition.P051L009",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 51,
+      "printed_page": "39",
+      "line_start": 9,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Alternating Harmonic Term.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P051L009",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingHarmonicTerm",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.P051L024",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 51,
+      "printed_page": "39",
+      "line_start": 24,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Alternating Partial Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P051L024",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingPartialSum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P051L026",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 51,
+      "printed_page": "39",
+      "line_start": 24,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "First Alternating Harmonic Partial Sums.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P051L026",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.FirstAlternatingHarmonicPartialSums",
+    "dependencies": [
+      "C02.definition.P051L024"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P051L027",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 51,
+      "printed_page": "39",
+      "line_start": 27,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Even Partial Sums Increase And Odd Partial Sums Decrease.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P051L027",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EvenPartialSumsIncreaseAndOddPartialSumsDecrease",
+    "dependencies": [
+      "C02.definition.P051L024",
+      "bridge.AlternatingEvenStep",
+      "bridge.AlternatingOddStep"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P051L052",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 51,
+      "printed_page": "39",
+      "line_start": 52,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Alternating Harmonic Partial Sums Converge.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P051L052",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingHarmonicPartialSumsConverge",
+    "dependencies": [
+      "C02.definition.P051L024",
+      "bridge.ReciprocalSuccAntitone",
+      "bridge.ReciprocalSuccTendstoZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P051L053",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 51,
+      "printed_page": "39",
+      "line_start": 53,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Alternating Harmonic Limit Between Initial Bounds.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P051L053",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingHarmonicLimitBetweenInitialBounds",
+    "dependencies": [
+      "C02.definition.P051L024",
+      "bridge.AlternatingLimitBrackets"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P051L054",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 51,
+      "printed_page": "39",
+      "line_start": 54,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Alternating Harmonic Limit Rounds To Point Six Nine.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P051L054",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingHarmonicLimitRoundsToPointSixNine",
+    "dependencies": [
+      "C02.definition.P051L024",
+      "bridge.AlternatingLimitBrackets"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P052L008",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 52,
+      "printed_page": "40",
+      "line_start": 8,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Positive Geometric Series Sums To Two.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P052L008",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.PositiveGeometricSeriesSumsToTwo",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P052L084",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 52,
+      "printed_page": "40",
+      "line_start": 84,
+      "line_end": 115
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Alternating Geometric Series Sums To Two Thirds.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P052L084",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingGeometricSeriesSumsToTwoThirds",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.P052L075",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 52,
+      "printed_page": "40",
+      "line_start": 73,
+      "line_end": 79
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Rearranged Harmonic Term.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P052L075",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RearrangedHarmonicTerm",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P052L073",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 52,
+      "printed_page": "40",
+      "line_start": 73,
+      "line_end": 79
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Two Positive One Negative Series Is Actual Permutation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P052L073",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.TwoPositiveOneNegativeSeriesIsActualPermutation",
+    "dependencies": [
+      "C02.definition.P052L075",
+      "bridge.TwoPositiveOneNegativeIndex",
+      "bridge.TwoPositiveOneNegativePermutation"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "mathlib_reference": "Nat.cast_add; Nat.cast_mul",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P052L080",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 52,
+      "printed_page": "40",
+      "line_start": 79,
+      "line_end": 83
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Rearrangement Changes Harmonic Limit By Factor Three Halves.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P052L080",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RearrangementChangesHarmonicLimitByFactorThreeHalves",
+    "dependencies": [
+      "C02.definition.P051L024",
+      "bridge.RearrangedBlockIdentity",
+      "bridge.RearrangedPartialSum",
+      "bridge.RearrangedThreeTerms",
+      "bridge.ReciprocalAffineZero",
+      "bridge.TendstoFromResidueClasses"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P052L079",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 52,
+      "printed_page": "40",
+      "line_start": 79,
+      "line_end": 83
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Harmonic Rearrangement Really Changes The Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P052L079",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicRearrangementReallyChangesTheLimit",
+    "dependencies": [
+      "C02.definition.P051L024",
+      "C02.theorem.P051L053"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P052L116",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 52,
+      "printed_page": "40",
+      "line_start": 116,
+      "line_end": 132
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Geometric Rearrangement Preserves Its Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P052L116",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.GeometricRearrangementPreservesItsSum",
+    "dependencies": [
+      "C02.theorem.P052L084",
+      "bridge.TwoPositiveOneNegativePermutation"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P053L005",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 53,
+      "printed_page": "41",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Thirty Rearranged Geometric Terms Round To Displayed Value.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P053L005",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ThirtyRearrangedGeometricTermsRoundToDisplayedValue",
+    "dependencies": [
+      "bridge.TwoPositiveOneNegativeIndex",
+      "bridge.TwoPositiveOneNegativePermutation"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Rearrangement.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.P053L009",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 53,
+      "printed_page": "41",
+      "line_start": 9,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Double Series Grid.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P053L009",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DoubleSeriesGrid",
+    "dependencies": [
+      "bridge.DoubleSeriesGridZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P053L127",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 53,
+      "printed_page": "41",
+      "line_start": 127,
+      "line_end": 128
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Each Double Series Row Sums To Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P053L127",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EachDoubleSeriesRowSumsToZero",
+    "dependencies": [
+      "C02.definition.P053L009",
+      "bridge.DoubleGridRowHasSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "mathlib_reference": "Equiv.pnatEquivNat",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P053L129",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 53,
+      "printed_page": "41",
+      "line_start": 129,
+      "line_end": 150
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Sum Of Row Sums Is Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P053L129",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SumOfRowSumsIsZero",
+    "dependencies": [
+      "C02.definition.P053L009",
+      "C02.theorem.P053L127"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P053L152",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 53,
+      "printed_page": "41",
+      "line_start": 152,
+      "line_end": 173
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Each Double Series Column Has Geometric Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P053L152",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EachDoubleSeriesColumnHasGeometricSum",
+    "dependencies": [
+      "C02.definition.P053L009",
+      "bridge.DoubleGridColumnHasSum",
+      "bridge.DoubleSeriesGridZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "mathlib_reference": "Equiv.pnatEquivNat",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P053L174",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 53,
+      "printed_page": "41",
+      "line_start": 174,
+      "line_end": 181
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Sum Of Column Sums Is Minus Two.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P053L174",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SumOfColumnSumsIsMinusTwo",
+    "dependencies": [
+      "C02.definition.P053L009",
+      "C02.theorem.P052L008",
+      "C02.theorem.P053L152"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "mathlib_reference": "Equiv.pnatEquivNat",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P053L183",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 53,
+      "printed_page": "41",
+      "line_start": 183,
+      "line_end": 191
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Iterated Summation Order Changes Value.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P053L183",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.IteratedSummationOrderChangesValue",
+    "dependencies": [
+      "C02.definition.P053L009",
+      "C02.theorem.P053L129",
+      "C02.theorem.P053L174"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P054L015",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 54,
+      "printed_page": "42",
+      "line_start": 11,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Pairing Grandi Series Gives Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P054L015",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.PairingGrandiSeriesGivesZero",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P054L017",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 54,
+      "printed_page": "42",
+      "line_start": 16,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Shifted Pairing Grandi Series Gives Minus One.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P054L017",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ShiftedPairingGrandiSeriesGivesMinusOne",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.2.2.1",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 54,
+      "printed_page": "42",
+      "line_start": 30,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 2.2.1",
+    "summary": "Real Sequence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_2_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RealSequence",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.example.2.2.2.i",
+    "kind": "example",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 54,
+      "printed_page": "42",
+      "line_start": 34,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 2.2.2",
+    "summary": "Reciprocal Sequence Example.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_2_2_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSequenceExample",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.example.2.2.2.ii",
+    "kind": "example",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 54,
+      "printed_page": "42",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 2.2.2",
+    "summary": "Successor Ratio Sequence Example.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_2_2_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SuccessorRatioSequenceExample",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.example.2.2.2.iii",
+    "kind": "example",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 54,
+      "printed_page": "42",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 2.2.2",
+    "summary": "Powers Of Two Sequence Example.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_2_2_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.PowersOfTwoSequenceExample",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.example.2.2.2.iv",
+    "kind": "example",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 54,
+      "printed_page": "42",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 2.2.2",
+    "summary": "Recursive Half Affine Sequence Example.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_2_2_iv",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RecursiveHalfAffineSequenceExample",
+    "dependencies": [
+      "bridge.HalfAffineIterate"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P054L042",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 54,
+      "printed_page": "42",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Recursive Sequence Has Prescribed Initial Term And Recursion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P054L042",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RecursiveSequenceHasPrescribedInitialTermAndRecursion",
+    "dependencies": [
+      "C02.example.2.2.2.iv",
+      "bridge.HalfAffineIterate"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P054L035",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 54,
+      "printed_page": "42",
+      "line_start": 34,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Displayed Initial Terms Of Sequence Examples.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P054L035",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DisplayedInitialTermsOfSequenceExamples",
+    "dependencies": [
+      "C02.example.2.2.2.i",
+      "C02.example.2.2.2.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.2.2.3",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 55,
+      "printed_page": "43",
+      "line_start": 8,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 2.2.3",
+    "summary": "Sequence Convergence Epsilon Definition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_2_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SequenceConvergenceEpsilonDefinition",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": "Real.dist_eq",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.2.2.4",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 55,
+      "printed_page": "43",
+      "line_start": 17,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 2.2.4",
+    "summary": "Epsilon Neighborhood Is Metric Ball.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_2_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EpsilonNeighborhoodIsMetricBall",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": "Real.dist_eq",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P055L021",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 55,
+      "printed_page": "43",
+      "line_start": 21,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Real Epsilon Neighborhood Is Open Interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P055L021",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RealEpsilonNeighborhoodIsOpenInterval",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": "Real.dist_eq; Set.Ioo; Set.mem_Ioo",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.2.2.3B",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 55,
+      "printed_page": "43",
+      "line_start": 39,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 2.2.3B",
+    "summary": "Convergence Means Finitely Many Terms Outside Each Neighborhood.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_2_3B",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ConvergenceMeansFinitelyManyTermsOutsideEachNeighborhood",
+    "dependencies": [
+      "C02.definition.2.2.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": "Real.dist_eq; Set.finite_Iio",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.example.2.2.5",
+    "kind": "example",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 56,
+      "printed_page": "44",
+      "line_start": 5,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 2.2.5",
+    "summary": "Reciprocal Square Roots Converge To Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_2_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareRootsConvergeToZero",
+    "dependencies": [
+      "C01.theorem.1.4.2.i",
+      "C02.definition.2.2.3",
+      "C02.theorem.P056L052"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": "Real.sqrt",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P056L022",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 56,
+      "printed_page": "44",
+      "line_start": 15,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Reciprocal Square Root One Tenth Threshold.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P056L022",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareRootOneTenthThreshold",
+    "dependencies": [
+      "C02.theorem.P056L052"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": "Real.sqrt; Real.sqrt_sq_eq_abs",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P056L031",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 56,
+      "printed_page": "44",
+      "line_start": 31,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Reciprocal Square Root One Fiftieth Threshold.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P056L031",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareRootOneFiftiethThreshold",
+    "dependencies": [
+      "C02.theorem.P056L052"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": "Real.sqrt",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P056L052",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 56,
+      "printed_page": "44",
+      "line_start": 50,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Reciprocal Square Root Error Threshold.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P056L052",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareRootErrorThreshold",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": "Real.sq_sqrt; Real.sqrt; Real.sqrt_pos",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.example.2.2.6",
+    "kind": "example",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 57,
+      "printed_page": "45",
+      "line_start": 42,
+      "line_end": 65
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 2.2.6",
+    "summary": "Successor Ratios Converge To One.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_2_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SuccessorRatiosConvergeToOne",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "C02.theorem.P058L006",
+      "bridge.PositiveReciprocalTendstoZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P058L006",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 58,
+      "printed_page": "46",
+      "line_start": 5,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Successor Ratio Error Is Reciprocal.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P058L006",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SuccessorRatioErrorIsReciprocal",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.2.2.7",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 58,
+      "printed_page": "46",
+      "line_start": 33,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.2.7",
+    "summary": "Sequence Limit Unique.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_2_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SequenceLimitUnique",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.example.2.2.8",
+    "kind": "example",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 58,
+      "printed_page": "46",
+      "line_start": 40,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 2.2.8",
+    "summary": "Eventually Constant Amplitude Oscillation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_2_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EventuallyConstantAmplitudeOscillation",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P058L048",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 58,
+      "printed_page": "46",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Coarse Neighborhood Challenges And Minimal Quarter Threshold.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P058L048",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CoarseNeighborhoodChallengesAndMinimalQuarterThreshold",
+    "dependencies": [
+      "C02.example.2.2.8",
+      "bridge.DampedOscillationAbs"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P058L051",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 58,
+      "printed_page": "46",
+      "line_start": 51,
+      "line_end": 57
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Oscillation Fails The One Tenth Challenge At Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P058L051",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.OscillationFailsTheOneTenthChallengeAtZero",
+    "dependencies": [
+      "C02.example.2.2.8",
+      "C02.theorem.P058L054",
+      "bridge.DampedOscillationAbs"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P058L054",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 58,
+      "printed_page": "46",
+      "line_start": 54,
+      "line_end": 57
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Negation Of Sequence Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P058L054",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NegationOfSequenceConvergence",
+    "dependencies": [
+      "C02.definition.2.2.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P059L005",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 5,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Oscillation Fails The One Tenth Challenge At One Fifth.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P059L005",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.OscillationFailsTheOneTenthChallengeAtOneFifth",
+    "dependencies": [
+      "C02.example.2.2.8",
+      "C02.theorem.P058L054",
+      "bridge.DampedOscillationEven"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.theorem.P059L010",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 10,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Oscillating Example Diverges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P059L010",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.OscillatingExampleDiverges",
+    "dependencies": [
+      "C02.definition.2.2.9",
+      "C02.example.2.2.8",
+      "bridge.DampedOscillationEven",
+      "bridge.DampedOscillationOdd",
+      "bridge.LimitOfFrequentConstant"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.2.2.9",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 10,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 2.2.9",
+    "summary": "Divergent.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_2_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.Divergent",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.1.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 17,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.1",
+    "summary": "Vercongent Sequence Need Not Converge.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.VercongentSequenceNeedNotConverge",
+    "dependencies": [
+      "C02.definition.2.2.9",
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingSignsDivergent",
+      "bridge.Verconges",
+      "bridge.VercongesIffBounded"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.1.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 17,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.1",
+    "summary": "Vercongent Limits Need Not Be Unique.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.VercongentLimitsNeedNotBeUnique",
+    "dependencies": [
+      "C02.exercise.2.2.1.a",
+      "bridge.AlternatingSigns",
+      "bridge.Verconges"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.1.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 17,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.1",
+    "summary": "Verconvergence Is Precisely Boundedness.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_1_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.VerconvergenceIsPreciselyBoundedness",
+    "dependencies": [
+      "bridge.Verconges",
+      "bridge.VercongesIffBounded"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.2.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 23,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.2",
+    "summary": "Linear Rational Sequence Limit From Definition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.LinearRationalSequenceLimitFromDefinition",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "bridge.PositiveReciprocalSmall"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.2.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 28,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.2",
+    "summary": "Polynomial Rational Sequence Limit From Definition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.PolynomialRationalSequenceLimitFromDefinition",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "bridge.PositiveReciprocalSmall"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.2.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 32,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.2",
+    "summary": "Sine Over Cube Root Converges From Definition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SineOverCubeRootConvergesFromDefinition",
+    "dependencies": [
+      "C01.theorem.1.4.2.i",
+      "C02.definition.2.2.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22B.lean",
+    "mathlib_reference": "Real.abs_sin_le_one; Real.rpow_inv_natCast_pow; Real.rpow_pos_of_pos; Real.sin",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.3.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 41,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.3",
+    "summary": "Negation Of Tall Student At Every College.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NegationOfTallStudentAtEveryCollege",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.3.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 44,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.3",
+    "summary": "Negation Of Generous Professor At Every College.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NegationOfGenerousProfessorAtEveryCollege",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.3.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 46,
+      "line_end": 47
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.3",
+    "summary": "Negation Of College With Only Tall Students.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_3_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NegationOfCollegeWithOnlyTallStudents",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.4.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 59,
+      "printed_page": "47",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.4",
+    "summary": "Infinitely Many Ones Do Not Force Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.InfinitelyManyOnesDoNotForceConvergence",
+    "dependencies": [
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingSignsDivergent",
+      "bridge.AlternatingSignsEven",
+      "bridge.PositiveInfiniteIffFrequent"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.4.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.4",
+    "summary": "Convergent Sequence With Infinitely Many Ones Has Limit One.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSequenceWithInfinitelyManyOnesHasLimitOne",
+    "dependencies": [
+      "bridge.LimitOfFrequentConstant",
+      "bridge.PositiveInfiniteIffFrequent"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.4.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 7,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.4",
+    "summary": "Divergent Sequence With Arbitrarily Long Runs Of Ones.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_4_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DivergentSequenceWithArbitrarilyLongRunsOfOnes",
+    "dependencies": [
+      "C02.definition.2.2.9",
+      "bridge.SparseLongRun",
+      "bridge.SparseZeroDivergent",
+      "bridge.SparseZeroSequence"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.5.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 9,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.5",
+    "summary": "Floor Reciprocal Limit With Fixed Threshold.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.FloorReciprocalLimitWithFixedThreshold",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "bridge.FloorReciprocalEventuallyZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22B.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.5.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.5",
+    "summary": "Floor Rational Limit With Fixed Threshold.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.FloorRationalLimitWithFixedThreshold",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "bridge.FloorRationalEventuallyOne"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22B.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.6",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 17,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.6",
+    "summary": "Reprove Uniqueness Of Sequence Limits.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReproveUniquenessOfSequenceLimits",
+    "dependencies": [
+      "C02.theorem.2.2.7"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.P060L022",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 22,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Eventually In ASet Definition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P060L022",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EventuallyInASetDefinition",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Frequency.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.P060L024",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 24,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Frequently In ASet Definition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P060L024",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.FrequentlyInASetDefinition",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Frequency.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.7.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 26,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.7",
+    "summary": "Alternating Signs Are Frequently But Not Eventually One.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSignsAreFrequentlyButNotEventuallyOne",
+    "dependencies": [
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingSignsEven",
+      "bridge.AlternatingSignsOdd"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Frequency.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.7.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.7",
+    "summary": "Eventually Implies Frequently.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EventuallyImpliesFrequently",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Frequency.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.7.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 29,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.7",
+    "summary": "Convergence Means Eventually In Every Neighborhood.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_7_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ConvergenceMeansEventuallyInEveryNeighborhood",
+    "dependencies": [
+      "C02.definition.2.2.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Frequency.lean",
+    "mathlib_reference": "Real.dist_eq",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.7.d",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 30,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.7",
+    "summary": "Infinitely Many Twos Force Frequent But Not Eventual Neighborhood Visits.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_7_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.InfinitelyManyTwosForceFrequentButNotEventualNeighborhoodVisits",
+    "dependencies": [
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingSignsEven",
+      "bridge.AlternatingSignsOdd",
+      "bridge.PositiveInfiniteIffFrequent"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Frequency.lean",
+    "mathlib_reference": "Set.Ioo",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.definition.P060L035",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 33,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Zero Heavy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P060L035",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ZeroHeavy",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.8.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 37,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.8",
+    "summary": "Alternating Zeros And Ones Are Zero Heavy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingZerosAndOnesAreZeroHeavy",
+    "dependencies": [
+      "C02.definition.P060L035",
+      "bridge.AlternatingZeroOne"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "mathlib_reference": "Nat.odd_iff",
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.8.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.8",
+    "summary": "Zero Heavy Sequences Have Infinitely Many Zeros.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ZeroHeavySequencesHaveInfinitelyManyZeros",
+    "dependencies": [
+      "C02.definition.P060L035",
+      "bridge.PositiveInfiniteIffFrequent"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.8.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 41,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.8",
+    "summary": "Infinitely Many Zeros Need Not Have Bounded Gaps.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_8_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.InfinitelyManyZerosNeedNotHaveBoundedGaps",
+    "dependencies": [
+      "C02.definition.P060L035",
+      "bridge.PositiveInfiniteIffFrequent",
+      "bridge.SparseOneBetweenSquares",
+      "bridge.SparseZeroSequence",
+      "bridge.SparseZerosFrequent"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+  },
+  {
+    "id": "C02.exercise.2.2.8.d",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 60,
+      "printed_page": "48",
+      "line_start": 42,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.2.8",
+    "summary": "Negation Of Zero Heavy Definition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_2_8_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NegationOfZeroHeavyDefinition",
+    "dependencies": [
+      "C02.definition.P060L035"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
   }
 ]
