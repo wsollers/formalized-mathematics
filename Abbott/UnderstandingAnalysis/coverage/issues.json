@@ -52,5 +52,11 @@
     "status": "resolved",
     "issue": "Exercises 1.2.3 and 1.2.10 ask readers to assess proposed assertions, some of which are false.",
     "resolution": "Formalize true counterexample statements for 1.2.3(a,c) and 1.2.10(a,b); do not assert the false proposals. Infinite tails have empty intersection; equal reals refute strict-order conclusions."
+  },
+  {
+    "id": "section12-final-subpart-continuation",
+    "status": "resolved",
+    "issue": "The preceding checkpoint said section 1.2 was complete but had not separately inventoried Exercise 1.2.13(c), which continues on PDF 27.",
+    "resolution": "Image-reviewed the continuation and added its own source item and direct Lean theorem. The identity had already been included in the answer to (b); the source accounting is now corrected."
   }
 ]

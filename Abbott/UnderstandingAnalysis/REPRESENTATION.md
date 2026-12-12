@@ -59,3 +59,10 @@ quantifiers and inequalities. The recursive sequence starts at one. Finite
 unions/intersections are indexed by positive naturals bounded by n; infinite
 De Morgan is proved separately, and positive-natural tails demonstrate that
 nonempty finite intersections do not imply a nonempty infinite intersection.
+
+Section 1.3: the source axiom of completeness is proved for Mathlib reals using
+isLUB_csSup; no additional axiom is declared. Rational inclusion is an injective
+cast preserving arithmetic and order. Upper/lower bounds and least/greatest
+bounds are upperBounds, lowerBounds, IsLUB and IsGLB. Supremum notation
+uses sSup only with nonempty and bounded-above hypotheses when identifying
+it with the source least-upper-bound predicate.

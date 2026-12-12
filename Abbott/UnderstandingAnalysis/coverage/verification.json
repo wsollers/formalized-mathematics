@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 144,
-  "checked_constants_including_aliases": 281,
+  "checked_declarations": 160,
+  "checked_constants_including_aliases": 313,
   "axiom_dependencies": {
     "Abbott.UnderstandingAnalysis.Chapter01.theorem_P014L021": [
       "propext",
@@ -1120,6 +1120,166 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_13_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.InfiniteDeMorganLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P027L042": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.RationalEmbeddingInReals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P027L043": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.RealArithmeticExtendsRationalArithmetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P027L044": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.RealAdditiveAndMultiplicativeInverses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P027L045": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.RealNumbersFormAField": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P027L048": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.RealOrderExtendsRationalOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P027L049": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.MultiplyStrictInequalityByPositiveReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P028L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.RealLeastUpperBoundCompleteness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_1_3_1_above": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.BoundedAboveDefinition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_1_3_1_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.UpperBoundDefinition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_1_3_1_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.BoundedBelowDefinition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_1_3_1_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.LowerBoundDefinition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_1_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.LeastUpperBoundDefinition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P028L037": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.SupremumNotation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P028L040": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.GreatestLowerBoundDefinition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P028L042": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.LeastUpperBoundUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Abbott.UnderstandingAnalysis.Chapter01.EvenNaturalsSubset": [
       "propext",
       "Quot.sound"
@@ -1192,6 +1352,7 @@
     "Abbott.UnderstandingAnalysis.Chapter01.PreimagePreservesIntersectionAndUnion": []
   },
   "lean_source_sha256": {
+    "Abbott/UnderstandingAnalysis/Chapter01/Completeness.lean": "18f748183103cb47b84fb21952647e3ecc486cf35ac99db4f18b319869e5ebaa",
     "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean": "272473bfc3b6e0f666d965113e0e000fe8796f3289dd7c0cb471be6b9f27b64c",
     "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean": "ae7924ee24d9fadb78dc4a391788afb5f730a93f278a6b5a0144dca5f84e0562",
     "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean": "645022c138c7782e1756407036fa6f3f63b58a014e372af3ef542bc597d81690",
@@ -1199,9 +1360,9 @@
     "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean": "88ee022f5bd5cf5d9daf92be216b5f622803853222eabdcb32a67b2fa0a78599",
     "Abbott/UnderstandingAnalysis/Chapter01/Opening.lean": "9104baee7599c0475e3bc2630bd9eb138a9b650a91438e4e758550dbda5cf588",
     "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean": "9d21be9b0c403ccdd267e5b5af3ccba4c9d6565ba39e6a6e6584cded41bbd343",
-    "Abbott/UnderstandingAnalysis.lean": "41f7ef4dbcf8b1772e788b0e466984ec3a5e755f86cf97cea284cec7320af08b",
+    "Abbott/UnderstandingAnalysis.lean": "85c0f6e17a4712ef3eca35d3e41fead6d24b5a39fd02826f3ff7069dc7686da1",
     "Abbott.lean": "87635522c8b1cd5ddd213cbaccdb9065e640b3ba7fd604aaa2667fedf36987ff"
   },
-  "scope": "Sections 1.1 and 1.2 including exercises 1.2.1-1.2.13: 137 verified source items and seven supporting declarations. Section 1.3 and later material remain incomplete.",
-  "manifest_sha256": "16820cf73aa04b579ce1970135f276b55cdcb23d79da4311b08b231120eccfab"
+  "scope": "Sections 1.1 and 1.2, including the continuation 1.2.13(c), and section 1.3 through least-upper-bound uniqueness: 153 verified source items and seven supporting declarations. Example 1.3.3 and later material remain incomplete.",
+  "manifest_sha256": "89ad1f602692ed9d690b436e7a40eeee7c8da0b72796768f15784076b7522ccd"
 }

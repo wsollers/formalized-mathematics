@@ -6,12 +6,14 @@ candidates; these are review units, not a count of mathematical statements.
 
 Section 1.1 is complete: 39 verified source items on printed pages 1-4.
 Section 1.2 exposition through Example 1.2.7 adds 58 verified source items
-and one supporting lemma. Exercises 1.2.1-1.2.13 add 40 source items
+and one supporting lemma. Exercises 1.2.1-1.2.13 add 41 source items
 and six supporting definitions or lemmas; section 1.2 is complete.
+The opening of section 1.3 adds 15 source items through least-upper-bound
+uniqueness on printed page 15.
 
 | Chapter | Verified items | Pending text blocks | Complete page audits |
 |---|---:|---:|---:|
-| 1 | 137 | 315 | 13 |
+| 1 | 153 | 302 | 15 |
 | 2 | 0 | 679 | 0 |
 | 3 | 0 | 250 | 0 |
 | 4 | 0 | 276 | 0 |
@@ -26,18 +28,23 @@ function, absolute-value inequalities, equality by positive tolerances
 (Theorem 1.2.6), and positive-index induction and recursion (Example 1.2.7).
 
 The full repository build passes. The declaration/alias axiom audit checks
-144 declarations: 137 source items and
+160 declarations: 153 source items and
 seven supporting declarations. All 19 checker regression tests pass. Full-book
-acceptance must still reject the unreviewed material. There are 3,588 pending
+acceptance must still reject the unreviewed material. There are 3,575 pending
 text blocks; these do not yet give a mathematical-item count for the whole book.
 
-PDF pages 14-26 (printed 1-13) have complete image-review audits, including
+PDF pages 14-28 (printed 1-15) have complete image-review audits, including
 every exercise subpart. False proposed statements have explicit counterexamples.
 The exercise checkpoint covers irrational powers, finite and infinite nested
 sets, a partition of the positive naturals, absolute-value inequalities,
 images and preimages, injectivity and surjectivity, quantified negations,
 recursive sequences, and finite versus infinite intersections.
 
-Next: section 1.3, The Axiom of Completeness, beginning on printed page 14
-(PDF 27). Continue in book order and review the images before inventorying
-definitions, theorems, examples, prose assertions and exercise subparts.
+The section 1.3 checkpoint covers the rational embedding, real field and order,
+least-upper-bound completeness, upper and lower bounds, supremum and infimum
+definitions, and uniqueness of the least upper bound. Exercise 1.2.13(c),
+which continues onto PDF 27, now has its own source record; the earlier
+section-completion claim overlooked that separate subpart.
+
+Next: Example 1.3.3 on printed page 16 (PDF 29), then the remaining section
+1.3 examples, lemma and exercises. Section 1.3 is not yet complete.
