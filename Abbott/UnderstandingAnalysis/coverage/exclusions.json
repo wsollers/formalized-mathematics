@@ -33,5 +33,199 @@
     "reason": "Page title/heading, historical or motivational discussion, proof introduction, or publication footer; the substantive mathematical assertions are separately registered with precise source spans.",
     "source_review": "image-reviewed",
     "covered_by": []
+  },
+  "P015L001": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P015L003": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P015L005": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P015L014"
+    ]
+  },
+  "P015L019": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P015L019"
+    ]
+  },
+  "P015L021": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P015L021",
+      "C01.definition.P015L021",
+      "C01.theorem.P015L022",
+      "C01.theorem.P015L025",
+      "C01.theorem.P015L028",
+      "C01.theorem.P015L037",
+      "C01.notation.P015L048"
+    ]
+  },
+  "P016L001": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P016L003": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P016L006": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P016L008": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P016L010": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P016L012": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P016L015": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P016L019": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P016L021": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P016L023": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P016L025": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P016L025"
+    ]
+  },
+  "P016L027": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P016L032",
+      "C01.notation.P016L034",
+      "C01.theorem.P016L035",
+      "C01.theorem.P016L037"
+    ]
+  },
+  "P016L042": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.notation.P016L044",
+      "C01.definition.P016L047",
+      "C01.theorem.P016L046",
+      "C01.theorem.P016L053a",
+      "C01.theorem.P016L053b",
+      "C01.example.P016L053",
+      "C01.example.P016L054",
+      "C01.theorem.P016L057"
+    ]
+  },
+  "P016L060": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P016L057"
+    ]
+  },
+  "P016L062": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P016L057"
+    ]
+  },
+  "P016L064": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P016L057"
+    ]
+  },
+  "P017L001": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P017L003": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P017L005": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P017L007": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P017L013": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P017L015": {
+    "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P017L017": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P017L018"
+    ]
+  },
+  "P017L020": {
+    "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion. Closing questions motivate later topics and are not exercises or asserted answers; no universal assertion is inferred from the phrase most often.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P017L020",
+      "C01.theorem.P017L022",
+      "C01.theorem.P017L024",
+      "C01.example.P017L033",
+      "C01.theorem.P017L034",
+      "C01.theorem.P017L035",
+      "C01.theorem.P017L039",
+      "C01.theorem.P017L042",
+      "C01.notation.P017L042",
+      "C01.definition.P017L046",
+      "C01.theorem.P017L047",
+      "C01.example.P017L056"
+    ]
   }
 }

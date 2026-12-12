@@ -2,7 +2,7 @@
   "14": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed PDF 14 (printed 1), including numbered Theorem 1.1.1, the prime and irrationality assertions in the introductory prose, and the integer-fraction description. Historical narrative, proof-method exposition and headers/footers excluded. The proof continues on PDF 15, which remains pending for separate inventory review.",
+    "scope_note": "Reviewed PDF 14 (printed 1), including numbered Theorem 1.1.1, the prime and irrationality assertions in the introductory prose, and the integer-fraction description. Historical narrative, proof-method exposition and headers/footers excluded. The proof continues on PDF 15, now separately image-reviewed and inventoried in its own page audit.",
     "source_text_sha256": "a90d2f57db01867a16633c8194cda166e86d3572210d812d6e5115137a7c66e0",
     "item_ids": [
       "C01.theorem.P014L021",
@@ -17,6 +17,100 @@
       "P014L008",
       "P014L011",
       "P014L042"
+    ]
+  },
+  "15": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the entire rendered page, including equations, figures, proof claims, definitions, examples and unnumbered assertions. Classified all blocks; historical false assumptions and rhetorical questions are distinguished from mathematical assertions.",
+    "source_text_sha256": "2b52c7f242a0c5f50fada1523ed902a9ef9460de8a20ffda4fa1a044fe8e53b5",
+    "item_ids": [
+      "C01.theorem.P015L014",
+      "C01.theorem.P015L019",
+      "C01.theorem.P015L021",
+      "C01.definition.P015L021",
+      "C01.theorem.P015L022",
+      "C01.theorem.P015L025",
+      "C01.theorem.P015L028",
+      "C01.theorem.P015L037",
+      "C01.notation.P015L048"
+    ],
+    "excluded_ids": [
+      "P015L001",
+      "P015L003",
+      "P015L005",
+      "P015L019",
+      "P015L021"
+    ]
+  },
+  "16": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the entire rendered page, including equations, figures, proof claims, definitions, examples and unnumbered assertions. Classified all blocks; historical false assumptions and rhetorical questions are distinguished from mathematical assertions.",
+    "source_text_sha256": "53450b68f4631bd9f4bf9670d7bd120be7402b4b3eca88bf714f635ebcf1da8f",
+    "item_ids": [
+      "C01.theorem.P016L025",
+      "C01.theorem.P016L032",
+      "C01.notation.P016L034",
+      "C01.theorem.P016L035",
+      "C01.theorem.P016L037",
+      "C01.notation.P016L044",
+      "C01.definition.P016L047",
+      "C01.theorem.P016L046",
+      "C01.theorem.P016L053a",
+      "C01.theorem.P016L053b",
+      "C01.example.P016L053",
+      "C01.example.P016L054",
+      "C01.theorem.P016L057"
+    ],
+    "excluded_ids": [
+      "P016L001",
+      "P016L003",
+      "P016L006",
+      "P016L008",
+      "P016L010",
+      "P016L012",
+      "P016L015",
+      "P016L019",
+      "P016L021",
+      "P016L023",
+      "P016L025",
+      "P016L027",
+      "P016L042",
+      "P016L060",
+      "P016L062",
+      "P016L064"
+    ]
+  },
+  "17": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the entire rendered page, including equations, figures, proof claims, definitions, examples and unnumbered assertions. Classified all blocks; historical false assumptions and rhetorical questions are distinguished from mathematical assertions.",
+    "source_text_sha256": "4098c3a6c7f7fb7a6a7d64c59004610ae7ec1a10465c0a8510d9ba95a9badd53",
+    "item_ids": [
+      "C01.theorem.P017L020",
+      "C01.theorem.P017L022",
+      "C01.theorem.P017L024",
+      "C01.example.P017L033",
+      "C01.theorem.P017L018",
+      "C01.theorem.P017L034",
+      "C01.theorem.P017L035",
+      "C01.theorem.P017L039",
+      "C01.theorem.P017L042",
+      "C01.notation.P017L042",
+      "C01.definition.P017L046",
+      "C01.theorem.P017L047",
+      "C01.example.P017L056"
+    ],
+    "excluded_ids": [
+      "P017L001",
+      "P017L003",
+      "P017L005",
+      "P017L007",
+      "P017L013",
+      "P017L015",
+      "P017L017",
+      "P017L020"
     ]
   }
 }

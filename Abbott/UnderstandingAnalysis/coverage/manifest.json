@@ -161,21 +161,21 @@
       "printed_page": "2",
       "source_text_sha256": "2b52c7f242a0c5f50fada1523ed902a9ef9460de8a20ffda4fa1a044fe8e53b5",
       "line_count": 49,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 16,
       "printed_page": "3",
       "source_text_sha256": "53450b68f4631bd9f4bf9670d7bd120be7402b4b3eca88bf714f635ebcf1da8f",
       "line_count": 65,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 17,
       "printed_page": "4",
       "source_text_sha256": "4098c3a6c7f7fb7a6a7d64c59004610ae7ec1a10465c0a8510d9ba95a9badd53",
       "line_count": 59,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 18,
@@ -72541,65 +72541,32 @@
       "representation_note": "Ordinary Lean theorem using Mathlib objects; source rational-number definition is an equivalence bridge via the integer-fraction representation, with nonzero denominator explicit."
     },
     {
-      "id": "P015L001",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P015L014",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 15,
         "printed_page": "2",
-        "line_start": 1,
-        "line_end": 1
+        "line_start": 14,
+        "line_end": 15
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Every rational has an integer numerator and positive natural denominator with coprime absolute numerator and denominator.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P015L014",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalInLowestTerms",
+      "dependencies": [
+        "C01.definition.P014L031"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Rat.num_div_den; Rat.reduced; Rat.den_ne_zero",
+      "representation_note": "Use Mathlib canonical numerator and denominator, with coprimality on natural absolute values."
     },
     {
-      "id": "P015L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 15,
-        "printed_page": "2",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P015L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 15,
-        "printed_page": "2",
-        "line_start": 5,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P015L019",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P015L019",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
@@ -72608,226 +72575,176 @@
         "line_start": 19,
         "line_end": 19
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "A rational square equation (p/q)^2 = 2 with nonzero integer denominator implies p^2 = 2*q^2.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P015L019",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ClearSquareDenominator",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "div_pow; div_eq_iff",
+      "representation_note": "Explicitly require a nonzero denominator; this is implicit in the source fraction representation."
     },
     {
-      "id": "P015L021",
-      "kind": "source-candidate",
+      "id": "C01.definition.P015L021",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 15,
         "printed_page": "2",
-        "line_start": 21,
-        "line_end": 48
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P016L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 16,
-        "printed_page": "3",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P016L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 16,
-        "printed_page": "3",
-        "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P016L006",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 16,
-        "printed_page": "3",
-        "line_start": 6,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P016L008",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 16,
-        "printed_page": "3",
-        "line_start": 8,
-        "line_end": 8
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P016L010",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 16,
-        "printed_page": "3",
-        "line_start": 10,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P016L012",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 16,
-        "printed_page": "3",
-        "line_start": 12,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P016L015",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 16,
-        "printed_page": "3",
-        "line_start": 15,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P016L019",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 16,
-        "printed_page": "3",
-        "line_start": 19,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P016L021",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 16,
-        "printed_page": "3",
         "line_start": 21,
         "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "An integer is even exactly when it is divisible by two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P015L021",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EvenMeansDivisibleByTwo",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "even_iff_two_dvd",
+      "representation_note": "Equivalence bridge to Mathlib Even."
     },
     {
-      "id": "P016L023",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P015L021",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 16,
-        "printed_page": "3",
-        "line_start": 23,
-        "line_end": 23
+        "pdf_page": 15,
+        "printed_page": "2",
+        "line_start": 21,
+        "line_end": 22
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "An integer square is even if and only if the integer is even.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P015L021",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareEvenIffEven",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Int.even_pow'",
+      "representation_note": "Use Mathlib Even on integers."
     },
     {
-      "id": "P016L025",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P015L022",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 15,
+        "printed_page": "2",
+        "line_start": 22,
+        "line_end": 22
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The square of an odd integer is odd.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P015L022",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.OddSquareIsOdd",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Odd.pow",
+      "representation_note": "Use Mathlib Odd on integers."
+    },
+    {
+      "id": "C01.theorem.P015L025",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 15,
+        "printed_page": "2",
+        "line_start": 25,
+        "line_end": 25
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Substituting p = 2*r into p^2 = 2*q^2 yields 2*r^2 = q^2.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P015L025",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EvenNumeratorSubstitution",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": null,
+      "representation_note": "Conditional algebraic implication; the contradictory square assumption is not asserted to have a solution."
+    },
+    {
+      "id": "C01.theorem.P015L028",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 15,
+        "printed_page": "2",
+        "line_start": 28,
+        "line_end": 30
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Two coprime integers cannot both be even.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P015L028",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ReducedFractionNotBothEven",
+      "dependencies": [
+        "C01.definition.P015L021"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Nat.dvd_gcd; even_iff_two_dvd",
+      "representation_note": "Common factors are measured by coprimality of natural absolute values."
+    },
+    {
+      "id": "C01.theorem.P015L037",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 15,
+        "printed_page": "2",
+        "line_start": 37,
+        "line_end": 39
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Two positive lengths share a positive unit of which both are natural multiples if and only if one is a rational multiple of the other.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P015L037",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CommensurableLengthsIffRationalMultiple",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Rat.num_pos; Rat.cast_def",
+      "representation_note": "Lengths are positive reals. Natural multipliers are automatically positive because both lengths and the common unit are positive. The historical claim that every pair of lengths is commensurable is not asserted."
+    },
+    {
+      "id": "C01.notation.P015L048",
+      "kind": "notation",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 15,
+        "printed_page": "2",
+        "line_start": 48,
+        "line_end": 48
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The source natural numbers start at one.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.notation_P015L048",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalNumbers",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "PNat",
+      "representation_note": "Direct alias of positive naturals, not Lean natural numbers including zero."
+    },
+    {
+      "id": "C01.theorem.P016L025",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
@@ -72836,260 +72753,572 @@
         "line_start": 25,
         "line_end": 25
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "A unit-square diagonal has positive irrational length whose square is the sum of the squares of its two unit sides.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L025",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IrrationalUnitSquareDiagonal",
+      "dependencies": [
+        "C01.theorem.P014L024"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Real.sqrt_pos; Real.sq_sqrt; irrational_sqrt_two",
+      "representation_note": "Use the Pythagorean length characterization in the source figure, without introducing a separate geometric theory."
     },
     {
-      "id": "P016L027",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P016L032",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 16,
         "printed_page": "3",
-        "line_start": 27,
-        "line_end": 39
+        "line_start": 32,
+        "line_end": 33
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "The sum of two positive natural numbers is positive.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L032",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsClosedUnderAddition",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Nat.add_pos_left",
+      "representation_note": "Source closure of addition uses positive naturals."
     },
     {
-      "id": "P016L042",
-      "kind": "source-candidate",
+      "id": "C01.notation.P016L034",
+      "kind": "notation",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 16,
         "printed_page": "3",
-        "line_start": 42,
-        "line_end": 58
+        "line_start": 34,
+        "line_end": 34
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "The integer number system includes zero and both signs of the positive naturals.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.notation_P016L034",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntegerNumbers",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Int",
+      "representation_note": "Direct alias of Mathlib integers."
     },
     {
-      "id": "P016L060",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P016L035",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 16,
         "printed_page": "3",
-        "line_start": 60,
-        "line_end": 60
+        "line_start": 35,
+        "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Integers have zero as additive identity and negation supplies additive inverses.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L035",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntegerAdditiveIdentityAndInverse",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "zero_add; neg_add_cancel",
+      "representation_note": "Use the ordinary integer operations."
     },
     {
-      "id": "P016L062",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P016L037",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 16,
         "printed_page": "3",
-        "line_start": 62,
-        "line_end": 62
+        "line_start": 37,
+        "line_end": 38
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "One is a multiplicative identity for integers.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L037",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntegerMultiplicativeIdentity",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "one_mul; mul_one",
+      "representation_note": "Use the ordinary integer multiplication."
     },
     {
-      "id": "P016L064",
-      "kind": "source-candidate",
+      "id": "C01.notation.P016L044",
+      "kind": "notation",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 16,
         "printed_page": "3",
-        "line_start": 64,
+        "line_start": 44,
+        "line_end": 45
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Rational numbers are integer fractions with nonzero denominator.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.notation_P016L044",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalNumbers",
+      "dependencies": [
+        "C01.definition.P014L031"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Rat",
+      "representation_note": "Direct alias of Mathlib rationals; C01.definition.P014L031 proves the fraction representation. Image review restores the missing not-equal sign in the extracted denominator condition."
+    },
+    {
+      "id": "C01.theorem.P016L046",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 16,
+        "printed_page": "3",
+        "line_start": 46,
+        "line_end": 47
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The ordinary rational operations give a field.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L046",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalField",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Field.toIsField",
+      "representation_note": "IsField refers to the existing semiring operations on the rationals."
+    },
+    {
+      "id": "C01.definition.P016L047",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 16,
+        "printed_page": "3",
+        "line_start": 47,
+        "line_end": 52
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "A field has commutative associative addition and multiplication, distribution, identities, additive inverses, and inverses for nonzero elements.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P016L047",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FieldStructure",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Field",
+      "representation_note": "Direct alias of the existing Field structure, including its standard nontriviality and totalized inverse conventions."
+    },
+    {
+      "id": "C01.example.P016L053",
+      "kind": "example",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 16,
+        "printed_page": "3",
+        "line_start": 53,
+        "line_end": 55
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The residues modulo five form a field under modular addition and multiplication.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P016L053",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntegersModuloFiveField",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Field.toIsField; ZMod.instField",
+      "representation_note": "Use Mathlib ZMod 5, with primality proved by decide."
+    },
+    {
+      "id": "C01.theorem.P016L053a",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 16,
+        "printed_page": "3",
+        "line_start": 53,
+        "line_end": 53
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The integers with their ordinary operations are not a field.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L053a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntegersAreNotAField",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "IsField.mul_inv_cancel",
+      "representation_note": "Two has no integer multiplicative inverse."
+    },
+    {
+      "id": "C01.theorem.P016L053b",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 16,
+        "printed_page": "3",
+        "line_start": 53,
+        "line_end": 53
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The positive naturals with ordinary addition do not have an additive identity, so they cannot form a field with these operations.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L053b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsLackAdditiveIdentity",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": null,
+      "representation_note": "Do not claim there is no unrelated field structure on the underlying type; the obstruction concerns the source arithmetic."
+    },
+    {
+      "id": "C01.example.P016L054",
+      "kind": "example",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 16,
+        "printed_page": "3",
+        "line_start": 54,
+        "line_end": 54
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The field of residues modulo five has five elements.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P016L054",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntegersModuloFiveCardinality",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "ZMod.card",
+      "representation_note": "The five residue classes correspond to the source list 0 through 4."
+    },
+    {
+      "id": "C01.theorem.P016L057",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 16,
+        "printed_page": "3",
+        "line_start": 57,
         "line_end": 64
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "For two rational numbers, exactly one of less than, equality, and greater than holds.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L057",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalOrderTrichotomy",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "lt_trichotomy; lt_asymm",
+      "representation_note": "Explicitly include pairwise incompatibility as well as exhaustive alternatives."
     },
     {
-      "id": "P017L001",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P017L018",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 17,
         "printed_page": "4",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P017L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 17,
-        "printed_page": "4",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P017L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 17,
-        "printed_page": "4",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P017L007",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 17,
-        "printed_page": "4",
-        "line_start": 7,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P017L013",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 17,
-        "printed_page": "4",
-        "line_start": 13,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P017L015",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 17,
-        "printed_page": "4",
-        "line_start": 15,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P017L017",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 17,
-        "printed_page": "4",
-        "line_start": 17,
+        "line_start": 18,
         "line_end": 18
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "The rational numbers 1.414 and 1.5 bound the real square root of two strictly.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P017L018",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareRootTwoRationalBounds",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt_nonneg",
+      "representation_note": "Quantify the two bounds shown in Figure 1.2."
     },
     {
-      "id": "P017L020",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P017L020",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 17,
         "printed_page": "4",
         "line_start": 20,
-        "line_end": 58
+        "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Strict order on the rationals is transitive.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P017L020",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalOrderTransitive",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "lt_trans",
+      "representation_note": "Use the ordinary rational order."
+    },
+    {
+      "id": "C01.theorem.P017L022",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 22,
+        "line_end": 23
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "There is no integer strictly between zero and one.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P017L022",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntegerGapBetweenZeroAndOne",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": null,
+      "representation_note": "Concrete integer gap contrasted with rational density in the source."
+    },
+    {
+      "id": "C01.theorem.P017L024",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 24,
+        "line_end": 25
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The arithmetic mean of two distinct ordered rationals lies strictly between them.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P017L024",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalMidpointBetween",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": null,
+      "representation_note": "Explicit midpoint witness for density of the rational order."
+    },
+    {
+      "id": "C01.example.P017L033",
+      "kind": "example",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 33,
+        "line_end": 33
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The square of the rational decimal 1.414 equals 1.999396.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P017L033",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DecimalSquareApproximation",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": null,
+      "representation_note": "Exact rational arithmetic; image review restores the exponent lost in text extraction."
+    },
+    {
+      "id": "C01.theorem.P017L034",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 34,
+        "line_end": 35
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Rational numbers can approximate the square root of two to any positive error tolerance.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P017L034",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ArbitrarilyCloseRationalApproximations",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "exists_rat_btwn",
+      "representation_note": "An epsilon statement makes the source approximation claim precise."
+    },
+    {
+      "id": "C01.theorem.P017L035",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 35,
+        "line_end": 35
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Truncation of the square root of two to n decimal places has nonnegative error smaller than 10 to the power negative n.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P017L035",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DecimalTruncationError",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Int.floor_le; Int.lt_floor_add_one; div_mul_cancel\u2080",
+      "representation_note": "The explicit floor formula chooses the lower decimal truncation; it states an error bound rather than strictly decreasing errors at every additional digit."
+    },
+    {
+      "id": "C01.theorem.P017L039",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 39,
+        "line_end": 39
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The square roots of three and five are irrational.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P017L039",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareRootsThreeAndFiveIrrational",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "norm_num (Mathlib.Tactic.NormNum.Irrational)",
+      "representation_note": "Use Mathlib real square roots."
+    },
+    {
+      "id": "C01.notation.P017L042",
+      "kind": "notation",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 42,
+        "line_end": 42
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The real numbers extend the preceding number systems.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.notation_P017L042",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RealNumbers",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Real",
+      "representation_note": "Direct alias of Mathlib reals; no new construction of the reals is introduced."
+    },
+    {
+      "id": "C01.theorem.P017L042",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 42,
+        "line_end": 42
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The positive naturals embed into the integers, which embed into the rationals, inside the real numbers.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P017L042",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NumberSystemInclusions",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": null,
+      "representation_note": "Typed inclusions are inclusions of the standard cast ranges in the reals."
+    },
+    {
+      "id": "C01.definition.P017L046",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 46,
+        "line_end": 48
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Irrational real numbers are the real numbers outside the rational cast range.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P017L046",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IrrationalRealNumbers",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Irrational",
+      "representation_note": "Reuse Mathlib Irrational; the source informal gap language is not a competing construction."
+    },
+    {
+      "id": "C01.theorem.P017L047",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 47,
+        "line_end": 48
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Every real number is rational or irrational.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P017L047",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RealsAreRationalOrIrrational",
+      "dependencies": [
+        "C01.definition.P017L046"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "Classical.em; Irrational",
+      "representation_note": "Set union of rational cast range and the irrational predicate is the real universe."
+    },
+    {
+      "id": "C01.example.P017L056",
+      "kind": "example",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 17,
+        "printed_page": "4",
+        "line_start": 56,
+        "line_end": 56
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The cube root of two and the fifth root of three are irrational.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P017L056",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CubeRootTwoAndFifthRootThreeIrrational",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
+      "mathlib_reference": "norm_num (Mathlib.Tactic.NormNum.Irrational)",
+      "representation_note": "Use positive-base real rational powers. The vague phrase most often is not converted to a claim about all roots."
     },
     {
       "id": "P018L001",
@@ -142610,13 +142839,207 @@
       "reason": "Page title/heading, historical or motivational discussion, proof introduction, or publication footer; the substantive mathematical assertions are separately registered with precise source spans.",
       "source_review": "image-reviewed",
       "covered_by": []
+    },
+    "P015L001": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P015L003": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P015L005": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P015L014"
+      ]
+    },
+    "P015L019": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P015L019"
+      ]
+    },
+    "P015L021": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P015L021",
+        "C01.definition.P015L021",
+        "C01.theorem.P015L022",
+        "C01.theorem.P015L025",
+        "C01.theorem.P015L028",
+        "C01.theorem.P015L037",
+        "C01.notation.P015L048"
+      ]
+    },
+    "P016L001": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P016L003": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P016L006": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P016L008": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P016L010": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P016L012": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P016L015": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P016L019": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P016L021": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P016L023": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P016L025": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P016L025"
+      ]
+    },
+    "P016L027": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P016L032",
+        "C01.notation.P016L034",
+        "C01.theorem.P016L035",
+        "C01.theorem.P016L037"
+      ]
+    },
+    "P016L042": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.notation.P016L044",
+        "C01.definition.P016L047",
+        "C01.theorem.P016L046",
+        "C01.theorem.P016L053a",
+        "C01.theorem.P016L053b",
+        "C01.example.P016L053",
+        "C01.example.P016L054",
+        "C01.theorem.P016L057"
+      ]
+    },
+    "P016L060": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P016L057"
+      ]
+    },
+    "P016L062": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P016L057"
+      ]
+    },
+    "P016L064": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P016L057"
+      ]
+    },
+    "P017L001": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P017L003": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P017L005": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P017L007": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P017L013": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P017L015": {
+      "reason": "Running header, figure labels, repeated proof setup, or historical/motivational discussion; no independent mathematical claim beyond the registered page items.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P017L017": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P017L018"
+      ]
+    },
+    "P017L020": {
+      "reason": "Source block decomposed into the listed image-reviewed mathematical items; remaining historical narrative or proof exposition is not an independent assertion. Closing questions motivate later topics and are not exercises or asserted answers; no universal assertion is inferred from the phrase most often.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P017L020",
+        "C01.theorem.P017L022",
+        "C01.theorem.P017L024",
+        "C01.example.P017L033",
+        "C01.theorem.P017L034",
+        "C01.theorem.P017L035",
+        "C01.theorem.P017L039",
+        "C01.theorem.P017L042",
+        "C01.notation.P017L042",
+        "C01.definition.P017L046",
+        "C01.theorem.P017L047",
+        "C01.example.P017L056"
+      ]
     }
   },
   "page_audits": {
     "14": {
       "status": "complete",
       "method": "image-reviewed",
-      "scope_note": "Reviewed PDF 14 (printed 1), including numbered Theorem 1.1.1, the prime and irrationality assertions in the introductory prose, and the integer-fraction description. Historical narrative, proof-method exposition and headers/footers excluded. The proof continues on PDF 15, which remains pending for separate inventory review.",
+      "scope_note": "Reviewed PDF 14 (printed 1), including numbered Theorem 1.1.1, the prime and irrationality assertions in the introductory prose, and the integer-fraction description. Historical narrative, proof-method exposition and headers/footers excluded. The proof continues on PDF 15, now separately image-reviewed and inventoried in its own page audit.",
       "source_text_sha256": "a90d2f57db01867a16633c8194cda166e86d3572210d812d6e5115137a7c66e0",
       "item_ids": [
         "C01.theorem.P014L021",
@@ -142632,6 +143055,100 @@
         "P014L011",
         "P014L042"
       ]
+    },
+    "15": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed the entire rendered page, including equations, figures, proof claims, definitions, examples and unnumbered assertions. Classified all blocks; historical false assumptions and rhetorical questions are distinguished from mathematical assertions.",
+      "source_text_sha256": "2b52c7f242a0c5f50fada1523ed902a9ef9460de8a20ffda4fa1a044fe8e53b5",
+      "item_ids": [
+        "C01.theorem.P015L014",
+        "C01.theorem.P015L019",
+        "C01.theorem.P015L021",
+        "C01.definition.P015L021",
+        "C01.theorem.P015L022",
+        "C01.theorem.P015L025",
+        "C01.theorem.P015L028",
+        "C01.theorem.P015L037",
+        "C01.notation.P015L048"
+      ],
+      "excluded_ids": [
+        "P015L001",
+        "P015L003",
+        "P015L005",
+        "P015L019",
+        "P015L021"
+      ]
+    },
+    "16": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed the entire rendered page, including equations, figures, proof claims, definitions, examples and unnumbered assertions. Classified all blocks; historical false assumptions and rhetorical questions are distinguished from mathematical assertions.",
+      "source_text_sha256": "53450b68f4631bd9f4bf9670d7bd120be7402b4b3eca88bf714f635ebcf1da8f",
+      "item_ids": [
+        "C01.theorem.P016L025",
+        "C01.theorem.P016L032",
+        "C01.notation.P016L034",
+        "C01.theorem.P016L035",
+        "C01.theorem.P016L037",
+        "C01.notation.P016L044",
+        "C01.definition.P016L047",
+        "C01.theorem.P016L046",
+        "C01.theorem.P016L053a",
+        "C01.theorem.P016L053b",
+        "C01.example.P016L053",
+        "C01.example.P016L054",
+        "C01.theorem.P016L057"
+      ],
+      "excluded_ids": [
+        "P016L001",
+        "P016L003",
+        "P016L006",
+        "P016L008",
+        "P016L010",
+        "P016L012",
+        "P016L015",
+        "P016L019",
+        "P016L021",
+        "P016L023",
+        "P016L025",
+        "P016L027",
+        "P016L042",
+        "P016L060",
+        "P016L062",
+        "P016L064"
+      ]
+    },
+    "17": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed the entire rendered page, including equations, figures, proof claims, definitions, examples and unnumbered assertions. Classified all blocks; historical false assumptions and rhetorical questions are distinguished from mathematical assertions.",
+      "source_text_sha256": "4098c3a6c7f7fb7a6a7d64c59004610ae7ec1a10465c0a8510d9ba95a9badd53",
+      "item_ids": [
+        "C01.theorem.P017L020",
+        "C01.theorem.P017L022",
+        "C01.theorem.P017L024",
+        "C01.example.P017L033",
+        "C01.theorem.P017L018",
+        "C01.theorem.P017L034",
+        "C01.theorem.P017L035",
+        "C01.theorem.P017L039",
+        "C01.theorem.P017L042",
+        "C01.notation.P017L042",
+        "C01.definition.P017L046",
+        "C01.theorem.P017L047",
+        "C01.example.P017L056"
+      ],
+      "excluded_ids": [
+        "P017L001",
+        "P017L003",
+        "P017L005",
+        "P017L007",
+        "P017L013",
+        "P017L015",
+        "P017L017",
+        "P017L020"
+      ]
     }
   },
   "supporting_declarations": [],
@@ -142641,6 +143158,24 @@
       "status": "resolved",
       "issue": "The PDF omits blank printed pages 38, 110, 168, 214 and 304; a constant offset would give incorrect locators. The Librarian label for PDF 313 is 304 although the printed bibliography begins at 305.",
       "resolution": "Use the piecewise printed_page mapping in inventory_abbott.py, based on PDF text and chapter/contents locations. Full image review of later pages remains pending."
+    },
+    {
+      "id": "section11-extraction-glyphs",
+      "status": "resolved",
+      "issue": "Text extraction loses the not-equal glyph in the rational denominator condition (PDF 16 line 43) and square exponent in the decimal example (PDF 17 line 33).",
+      "resolution": "Compared rendered pages 16 and 17. The source says q is nonzero and 1.414 squared equals 1.999396; those are the formal statements."
+    },
+    {
+      "id": "section11-commensurability-domain",
+      "status": "resolved",
+      "issue": "The historical length discussion assumes nondegenerate line segments, and its former universal commensurability belief is refuted by the surrounding argument.",
+      "resolution": "Prove the common-unit/rational-multiple equivalence for positive real lengths, and the positive irrational diagonal example; do not assert universal commensurability."
+    },
+    {
+      "id": "section11-field-operations",
+      "status": "resolved",
+      "issue": "The statement that the integers and naturals are not fields concerns their ordinary arithmetic, not arbitrary operations on those underlying sets.",
+      "resolution": "Use IsField with the standard integer operations and show that ordinary addition on positive naturals has no additive identity."
     }
   ]
 }

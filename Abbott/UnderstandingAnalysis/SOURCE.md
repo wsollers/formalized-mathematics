@@ -32,6 +32,7 @@ page/line IDs for unnumbered assertions. Do not count historical discussion or
 proof-method exposition as independent results. Review substantive mathematical
 claims in prose and exercises, including subparts, rather than only headings.
 
-The first reviewed page is PDF 14 (printed 1); its proof continuation on PDF 15
-was also inspected. The remaining page audits are pending. No full inventory
-or completion claim is supported at this checkpoint.
+Section 1.1 is image-reviewed throughout: PDF 14-17 (printed 1-4). All four
+page audits are complete, including the proof continuation, figures, examples
+and unnumbered assertions. The remaining page audits are pending. No full-book
+inventory or completion claim is supported at this checkpoint.

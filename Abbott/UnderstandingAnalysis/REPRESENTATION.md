@@ -29,3 +29,12 @@ Work in book order. Maintain chapter entry points and cascading build scripts.
 Scope implementation and checker changes to Abbott; preserve other authors,
 the pinned Lean/Mathlib versions, and the empty root README. Source materials
 remain outside Git. Keep coverage claims distinct from successful compilation.
+
+Section 1.1: commensurability uses positive real lengths; the historical claim
+that every pair of lengths is commensurable is not adopted. Field assertions
+refer to the ordinary operations, using IsField for the rationals, integers and
+ZMod 5. Positive naturals lack an additive identity with their ordinary addition.
+The source inclusion chain is expressed by cast ranges inside the reals. Decimal
+approximation uses an explicit floor-truncation error bound; the higher-root
+examples use real powers of positive bases. Rhetorical questions announcing later
+topics are not counted as already asserted or proved results.

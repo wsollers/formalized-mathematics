@@ -4,5 +4,23 @@
     "status": "resolved",
     "issue": "The PDF omits blank printed pages 38, 110, 168, 214 and 304; a constant offset would give incorrect locators. The Librarian label for PDF 313 is 304 although the printed bibliography begins at 305.",
     "resolution": "Use the piecewise printed_page mapping in inventory_abbott.py, based on PDF text and chapter/contents locations. Full image review of later pages remains pending."
+  },
+  {
+    "id": "section11-extraction-glyphs",
+    "status": "resolved",
+    "issue": "Text extraction loses the not-equal glyph in the rational denominator condition (PDF 16 line 43) and square exponent in the decimal example (PDF 17 line 33).",
+    "resolution": "Compared rendered pages 16 and 17. The source says q is nonzero and 1.414 squared equals 1.999396; those are the formal statements."
+  },
+  {
+    "id": "section11-commensurability-domain",
+    "status": "resolved",
+    "issue": "The historical length discussion assumes nondegenerate line segments, and its former universal commensurability belief is refuted by the surrounding argument.",
+    "resolution": "Prove the common-unit/rational-multiple equivalence for positive real lengths, and the positive irrational diagonal example; do not assert universal commensurability."
+  },
+  {
+    "id": "section11-field-operations",
+    "status": "resolved",
+    "issue": "The statement that the integers and naturals are not fields concerns their ordinary arithmetic, not arbitrary operations on those underlying sets.",
+    "resolution": "Use IsField with the standard integer operations and show that ordinary addition on positive naturals has no additive identity."
   }
 ]
