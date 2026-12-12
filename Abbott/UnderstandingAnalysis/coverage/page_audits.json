@@ -112,5 +112,179 @@
       "P017L017",
       "P017L020"
     ]
+  },
+  "18": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page in full, including displayed equations and examples. Classified definitions and substantive claims; rhetorical and historical prose and repeated proof steps are excluded with reasons. Lean logic is used directly.",
+    "source_text_sha256": "f47e3a8bbe824a584d41ecd3c2adbe47bbe25d70e356a9d698c6d8da83e8d2bd",
+    "item_ids": [
+      "C01.definition.P018L015",
+      "C01.notation.P018L019",
+      "C01.notation.P018L020",
+      "C01.definition.P018L023",
+      "C01.definition.P018L025",
+      "C01.example.1.2.1.i",
+      "C01.example.1.2.1.ii",
+      "C01.example.1.2.1.iii",
+      "C01.example.P018L035",
+      "C01.example.P018L040",
+      "C01.example.P018L042",
+      "C01.example.P018L044a",
+      "C01.example.P018L044b",
+      "C01.definition.P018L046",
+      "C01.definition.P018L047"
+    ],
+    "excluded_ids": [
+      "P018L001",
+      "P018L003",
+      "P018L005",
+      "P018L007",
+      "P018L009",
+      "P018L014",
+      "P018L042",
+      "P018L044",
+      "P018L046"
+    ]
+  },
+  "19": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page in full, including displayed equations and examples. Classified definitions and substantive claims; rhetorical and historical prose and repeated proof steps are excluded with reasons. Lean logic is used directly.",
+    "source_text_sha256": "766752158c2e557d72879e7f3162d707dbf13f7f9321eed31b78f199e9ac9a57",
+    "item_ids": [
+      "C01.definition.P019L006",
+      "C01.definition.P019L008",
+      "C01.theorem.P019L009",
+      "C01.example.1.2.2",
+      "C01.example.P019L017",
+      "C01.example.P019L024",
+      "C01.definition.P019L041",
+      "C01.example.P019L047",
+      "C01.definition.P019L063",
+      "C01.example.P019L064",
+      "C01.example.P019L058",
+      "C01.definition.P019L068"
+    ],
+    "excluded_ids": [
+      "P019L001",
+      "P019L003",
+      "P019L005",
+      "P019L017",
+      "P019L021",
+      "P019L029",
+      "P019L031",
+      "P019L035",
+      "P019L037",
+      "P019L039",
+      "P019L041",
+      "P019L047",
+      "P019L049",
+      "P019L051",
+      "P019L056",
+      "P019L058",
+      "P019L060"
+    ]
+  },
+  "20": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page in full, including displayed equations and examples. Classified definitions and substantive claims; rhetorical and historical prose and repeated proof steps are excluded with reasons. Lean logic is used directly.",
+    "source_text_sha256": "0cdaa09838717d3f98cf6ecd8f4ff53304025a90b94ac96bc1b9a3797423ae8d",
+    "item_ids": [
+      "C01.theorem.P020L007a",
+      "C01.theorem.P020L007b",
+      "C01.definition.1.2.3",
+      "C01.theorem.P020L023",
+      "C01.definition.P020L026",
+      "C01.theorem.P020L025",
+      "C01.example.P020L038a",
+      "C01.example.P020L038b",
+      "C01.example.1.2.4",
+      "C01.example.P020L042",
+      "C01.example.P020L044",
+      "C01.example.P020L046"
+    ],
+    "excluded_ids": [
+      "P020L001",
+      "P020L003",
+      "P020L005",
+      "P020L020",
+      "P020L042"
+    ]
+  },
+  "21": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page in full, including displayed equations and examples. Classified definitions and substantive claims; rhetorical and historical prose and repeated proof steps are excluded with reasons. Lean logic is used directly.",
+    "source_text_sha256": "38a0f9ba98299b9b4bf5975bf481522d49a533f311c3906242b13e3d1cc175b2",
+    "item_ids": [
+      "C01.definition.1.2.5",
+      "C01.example.1.2.5.i",
+      "C01.example.1.2.5.ii",
+      "C01.theorem.P021L026",
+      "C01.theorem.P021L032",
+      "C01.theorem.P021L034",
+      "C01.definition.P021L034"
+    ],
+    "excluded_ids": [
+      "P021L001",
+      "P021L003",
+      "P021L005",
+      "P021L013",
+      "P021L032",
+      "P021L034",
+      "P021L039"
+    ]
+  },
+  "22": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page in full, including displayed equations and examples. Classified definitions and substantive claims; rhetorical and historical prose and repeated proof steps are excluded with reasons. Lean logic is used directly.",
+    "source_text_sha256": "3a6883aee4573d5ae1faf628677e6ae63bf64a9c538b4344bec66b702e05e703",
+    "item_ids": [
+      "C01.theorem.P022L010",
+      "C01.theorem.P022L019",
+      "C01.theorem.1.2.6",
+      "C01.definition.P022L027",
+      "C01.theorem.P022L044"
+    ],
+    "excluded_ids": [
+      "P022L001",
+      "P022L003",
+      "P022L005",
+      "P022L031",
+      "P022L033"
+    ]
+  },
+  "23": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page in full, including displayed equations and examples. Classified definitions and substantive claims; rhetorical and historical prose and repeated proof steps are excluded with reasons. Lean logic is used directly.",
+    "source_text_sha256": "0d0565c22c3867b0dffe703850bf18a33e4cc3cb4e3aca3d76d87ce9ef39fa4e",
+    "item_ids": [
+      "C01.theorem.P023L024",
+      "C01.example.1.2.7",
+      "C01.example.P023L026",
+      "C01.example.P023L027",
+      "C01.example.P023L028",
+      "C01.example.P023L040",
+      "C01.example.P023L035"
+    ],
+    "excluded_ids": [
+      "P023L001",
+      "P023L003",
+      "P023L005",
+      "P023L012",
+      "P023L017",
+      "P023L035",
+      "P023L037"
+    ]
+  },
+  "24": {
+    "status": "in-progress",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the continuation of Example 1.2.7 and pre-exercise discussion. Exercises starting at line 20 remain to be inventoried and formalized; this page is not complete.",
+    "source_text_sha256": "65aeda6a2d725b4a756713e6b18b13eeb0b505309b71fb1a56e5a86412ed9c28"
   }
 }

@@ -227,5 +227,382 @@
       "C01.theorem.P017L047",
       "C01.example.P017L056"
     ]
+  },
+  "P018L001": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P018L003": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P018L005": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P018L007": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P018L009": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P018L014": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P018L015",
+      "C01.notation.P018L019",
+      "C01.notation.P018L020",
+      "C01.definition.P018L023",
+      "C01.definition.P018L025",
+      "C01.example.1.2.1.i",
+      "C01.example.1.2.1.ii",
+      "C01.example.1.2.1.iii",
+      "C01.example.P018L035",
+      "C01.example.P018L040"
+    ]
+  },
+  "P018L042": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.P018L042"
+    ]
+  },
+  "P018L044": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.P018L044a",
+      "C01.example.P018L044b"
+    ]
+  },
+  "P018L046": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P018L046",
+      "C01.definition.P018L047"
+    ]
+  },
+  "P019L001": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P019L003": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P019L005": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P019L006",
+      "C01.definition.P019L008",
+      "C01.theorem.P019L009",
+      "C01.example.1.2.2"
+    ]
+  },
+  "P019L017": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.1.2.2",
+      "C01.example.P019L017"
+    ]
+  },
+  "P019L021": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.1.2.2",
+      "C01.example.P019L024",
+      "C01.definition.P019L041"
+    ]
+  },
+  "P019L029": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P019L041"
+    ]
+  },
+  "P019L031": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P019L041"
+    ]
+  },
+  "P019L035": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P019L041"
+    ]
+  },
+  "P019L037": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P019L041"
+    ]
+  },
+  "P019L039": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P019L041"
+    ]
+  },
+  "P019L041": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P019L041",
+      "C01.example.P019L047"
+    ]
+  },
+  "P019L047": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.P019L047"
+    ]
+  },
+  "P019L049": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.P019L047"
+    ]
+  },
+  "P019L051": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.P019L058"
+    ]
+  },
+  "P019L056": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.P019L058"
+    ]
+  },
+  "P019L058": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.P019L058"
+    ]
+  },
+  "P019L060": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P019L063",
+      "C01.example.P019L064",
+      "C01.example.P019L058",
+      "C01.definition.P019L068"
+    ]
+  },
+  "P020L001": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P020L003": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P020L005": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P020L007a",
+      "C01.theorem.P020L007b"
+    ]
+  },
+  "P020L020": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.1.2.3",
+      "C01.theorem.P020L023",
+      "C01.definition.P020L026",
+      "C01.theorem.P020L025",
+      "C01.example.P020L038a",
+      "C01.example.P020L038b",
+      "C01.example.1.2.4"
+    ]
+  },
+  "P020L042": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items. The informal comment about a usual formula for Dirichlet's function is not a defined mathematical impossibility assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.1.2.4",
+      "C01.example.P020L042",
+      "C01.example.P020L044",
+      "C01.example.P020L046"
+    ]
+  },
+  "P021L001": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P021L003": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P021L005": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.1.2.5"
+    ]
+  },
+  "P021L013": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.1.2.5",
+      "C01.example.1.2.5.i",
+      "C01.example.1.2.5.ii",
+      "C01.theorem.P021L026",
+      "C01.theorem.P021L032"
+    ]
+  },
+  "P021L032": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P021L032"
+    ]
+  },
+  "P021L034": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P021L034",
+      "C01.definition.P021L034"
+    ]
+  },
+  "P021L039": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P022L001": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P022L003": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P022L005": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P022L010",
+      "C01.theorem.P022L019",
+      "C01.theorem.1.2.6",
+      "C01.definition.P022L027"
+    ]
+  },
+  "P022L031": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P022L027"
+    ]
+  },
+  "P022L033": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P022L027",
+      "C01.theorem.P022L044"
+    ]
+  },
+  "P023L001": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P023L003": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P023L005": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P023L012": {
+    "reason": "Running header, layout fragment, historical narrative, or guidance on exposition/proof writing; no additional independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P023L017": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P023L024",
+      "C01.example.1.2.7",
+      "C01.example.P023L026",
+      "C01.example.P023L027",
+      "C01.example.P023L028",
+      "C01.example.P023L035"
+    ]
+  },
+  "P023L035": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.P023L035"
+    ]
+  },
+  "P023L037": {
+    "reason": "Source block decomposed into image-reviewed mathematical items; surrounding explanations and repeated proof steps are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.P023L040",
+      "C01.example.P023L035"
+    ]
+  },
+  "P024L001": {
+    "reason": "Continuation of the induction proof already covered by Example 1.2.7, running header, or historical/foundational motivation before the exercises.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P024L003": {
+    "reason": "Continuation of the induction proof already covered by Example 1.2.7, running header, or historical/foundational motivation before the exercises.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P024L005": {
+    "reason": "Continuation of the induction proof already covered by Example 1.2.7, running header, or historical/foundational motivation before the exercises.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.example.P023L035"
+    ]
   }
 }

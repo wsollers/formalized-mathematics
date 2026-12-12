@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "bridge.EvenNaturalsSubset",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.EvenNaturalsSubset",
+    "readable_alias": null,
+    "purpose": "The positive even naturals are a subset of the positive naturals in the common rational ambient type.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "status": "verified",
+    "dependencies": [
+      "C01.example.1.2.1.i",
+      "C01.example.1.2.1.ii"
+    ]
+  }
+]

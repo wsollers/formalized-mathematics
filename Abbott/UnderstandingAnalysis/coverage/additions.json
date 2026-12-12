@@ -868,5 +868,1332 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean",
     "mathlib_reference": "norm_num (Mathlib.Tactic.NormNum.Irrational)",
     "representation_note": "Use positive-base real rational powers. The vague phrase most often is not converted to a claim about all roots."
+  },
+  {
+    "id": "C01.definition.P018L015",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 15,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Sets of objects are represented by typed sets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P018L015",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.Sets",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.notation.P018L019",
+    "kind": "notation",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 19,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Membership means that an object satisfies the set predicate.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.notation_P018L019",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SetMembership",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.Mem",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.notation.P018L020",
+    "kind": "notation",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 20,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Nonmembership is the negation of membership.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.notation_P018L020",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SetNonmembership",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.definition.P018L023",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 22,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "An element belongs to a union exactly when it belongs to at least one of the two sets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P018L023",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.UnionMembership",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.mem_union",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.definition.P018L025",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 24,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "An element belongs to an intersection exactly when it belongs to both sets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P018L025",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntersectionMembership",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.mem_inter_iff",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.1.2.1.i",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 26,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.2.1 (i)",
+    "summary": "The positive natural numbers form a set within the rational numbers.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_2_1_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsInRationals",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.range; PNat",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.1.2.1.ii",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 29,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.2.1 (ii)",
+    "summary": "E is the set of positive even natural numbers, viewed inside the rationals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_2_1_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EvenPositiveNaturalsInRationals",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Even",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.1.2.1.iii",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 31,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.2.1 (iii)",
+    "summary": "S is the set of rational numbers whose squares are less than two.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_2_1_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalSquaresBelowTwo",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.P018L035",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 35,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The rationals 1 and 4/3 belong to S, whereas 3/2 does not.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P018L035",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalSquareSetExamples",
+    "dependencies": [
+      "C01.example.1.2.1.iii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.P018L040",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 40,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The union of the positive naturals and their even members equals the positive naturals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P018L040",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NaturalsUnionEvenNaturals",
+    "dependencies": [
+      "C01.example.1.2.1.i",
+      "C01.example.1.2.1.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.union_eq_self_of_subset_right",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.P018L042",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 42,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The intersection of the positive naturals and their even members is the set of positive even naturals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P018L042",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NaturalsIntersectEvenNaturals",
+    "dependencies": [
+      "C01.example.1.2.1.i",
+      "C01.example.1.2.1.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.inter_eq_right",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.P018L044a",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 44,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The only positive natural number whose square is less than two is one.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P018L044a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NaturalSquareSetIntersection",
+    "dependencies": [
+      "C01.example.1.2.1.i",
+      "C01.example.1.2.1.iii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.P018L044b",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 44,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "No positive even natural number has square less than two.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P018L044b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EvenNaturalSquareSetIntersection",
+    "dependencies": [
+      "C01.example.P018L044a",
+      "C01.example.1.2.1.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.definition.P018L046",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 46,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A set is empty exactly when it has no elements.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P018L046",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EmptySetCharacterization",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.eq_empty_iff_forall_notMem",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.definition.P018L047",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 18,
+      "printed_page": "5",
+      "line_start": 46,
+      "line_end": 47
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Two sets are disjoint exactly when their intersection is empty.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P018L047",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DisjointSetsCharacterization",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.disjoint_iff_inter_eq_empty",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.definition.P019L006",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 6,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A is a subset of B exactly when each member of A is a member of B.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P019L006",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SubsetCharacterization",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.Subset",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.definition.P019L008",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 8,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Two sets are equal exactly when each is a subset of the other.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P019L008",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SetEqualityByInclusion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.Subset.antisymm",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.theorem.P019L009",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 9,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Two sets are equal exactly when they have the same elements.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P019L009",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SetEqualityByMembership",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.ext_iff",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.1.2.2",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 12,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.2.2",
+    "summary": "For a positive natural n, A_n consists of the positive naturals greater than or equal to n.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_2_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NaturalTails",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.Ici",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.P019L017",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 17,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A_1 is the whole set of positive natural numbers.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P019L017",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FirstNaturalTail",
+    "dependencies": [
+      "C01.example.1.2.2"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.P019L024",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 23,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The sets A_n are nested decreasingly: n <= m implies A_m is a subset of A_n.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P019L024",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NaturalTailsAreNested",
+    "dependencies": [
+      "C01.example.1.2.2"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.Ici_subset_Ici",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.definition.P019L041",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 26,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Membership in an indexed union means membership in at least one member of the family.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P019L041",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IndexedUnionMembership",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.mem_iUnion",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.P019L047",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 43,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The union of all the positive-natural tails is the first tail.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P019L047",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.UnionOfNaturalTails",
+    "dependencies": [
+      "C01.example.P019L017",
+      "C01.definition.P019L041"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.definition.P019L063",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 60,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Membership in an indexed intersection means membership in every set of the family.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P019L063",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IndexedIntersectionMembership",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.mem_iInter",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.P019L064",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 64,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A positive natural m is not a member of A_(m+1).",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P019L064",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NaturalMissingFromNextTail",
+    "dependencies": [
+      "C01.example.1.2.2"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.example.P019L058",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 51,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The intersection of all positive-natural tails is empty.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P019L058",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntersectionOfNaturalTails",
+    "dependencies": [
+      "C01.example.P019L064",
+      "C01.definition.P019L063"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.mem_iInter",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.definition.P019L068",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 19,
+      "printed_page": "6",
+      "line_start": 65,
+      "line_end": 69
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The complement of a set of reals consists of the real numbers outside that set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P019L068",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RealSetComplement",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.compl",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.theorem.P020L007a",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 5,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The complement of an intersection equals the union of the complements.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P020L007a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DeMorganIntersection",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.compl_inter",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.theorem.P020L007b",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 5,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The complement of a union equals the intersection of the complements.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P020L007b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DeMorganUnion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean",
+    "mathlib_reference": "Set.compl_union",
+    "representation_note": "Typed Mathlib sets; Example 1.2.1 uses rational casts of positive naturals for a common ambient type. Example 1.2.2 is indexed by positive naturals and uses upper intervals."
+  },
+  {
+    "id": "C01.definition.1.2.3",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 21,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 1.2.3",
+    "summary": "A function from A to B assigns one element of B to every element of A.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_1_2_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FunctionBetweenSets",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": null,
+    "representation_note": "Functions between sets are Lean functions between their subtype types, making domain and codomain membership explicit."
+  },
+  {
+    "id": "C01.theorem.P020L023",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 22,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A function has exactly one value at each element of its domain.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P020L023",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FunctionValueUnique",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.definition.P020L026",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 25,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The range consists exactly of codomain elements equal to some function value.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P020L026",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FunctionRangeMembership",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "Set.range",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.theorem.P020L025",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 25,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A function range need not be the whole codomain; the constant zero real function is an example.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P020L025",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RangeNeedNotEqualCodomain",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "Set.range",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.example.P020L038a",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 34,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The formula x squared plus one defines a real function.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P020L038a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PolynomialFunctionExample",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.example.P020L038b",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 34,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The square root of x to the fourth power plus four defines a real function.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P020L038b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareRootFunctionExample",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "Real.sqrt",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.example.1.2.4",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 40,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.2.4",
+    "summary": "Dirichlet's function equals one on rational reals and zero on irrational reals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_2_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DirichletFunction",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "Set.indicator",
+    "representation_note": "Reuse Mathlib Set.indicator of the rational cast range; this is a problem-specific function, not a replacement notion of function."
+  },
+  {
+    "id": "C01.example.P020L042",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 42,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Dirichlet's function takes the value one at every rational input.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P020L042",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DirichletAtRationals",
+    "dependencies": [
+      "C01.example.1.2.4"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "Set.indicator_of_mem",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.example.P020L044",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 44,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Dirichlet's function takes the value zero at every irrational input.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P020L044",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DirichletAtIrrationals",
+    "dependencies": [
+      "C01.example.1.2.4"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "Set.indicator_of_notMem; Irrational",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.example.P020L046",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 20,
+      "printed_page": "7",
+      "line_start": 46,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The range of Dirichlet's function is exactly the set containing zero and one.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P020L046",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DirichletRange",
+    "dependencies": [
+      "C01.example.P020L042",
+      "C01.example.P020L044",
+      "C01.theorem.P014L024"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "irrational_sqrt_two",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.definition.1.2.5",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 21,
+      "printed_page": "8",
+      "line_start": 9,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.2.5",
+    "summary": "Absolute value equals x for nonnegative x and negative x for negative x.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_1_2_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.AbsoluteValuePiecewise",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "abs_of_nonneg; abs_of_neg",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.example.1.2.5.i",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 21,
+      "printed_page": "8",
+      "line_start": 17,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.2.5 (i)",
+    "summary": "Absolute value of a product is the product of the absolute values.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_2_5_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.AbsoluteValueMultiplicative",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "abs_mul",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.example.1.2.5.ii",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 21,
+      "printed_page": "8",
+      "line_start": 19,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.2.5 (ii)",
+    "summary": "Absolute value of a sum is at most the sum of the absolute values.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_2_5_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.TriangleInequality",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "abs_add_le",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.theorem.P021L026",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 21,
+      "printed_page": "8",
+      "line_start": 24,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The difference a-b equals the sum of a-c and c-b, so their absolute values agree.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P021L026",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DifferenceThroughIntermediatePoint",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.theorem.P021L032",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 21,
+      "printed_page": "8",
+      "line_start": 27,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The absolute difference between a and b is at most the sum of the absolute differences through c.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P021L032",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.TriangleInequalityThroughPoint",
+    "dependencies": [
+      "C01.theorem.P021L026",
+      "C01.example.1.2.5.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "abs_add_le",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.theorem.P021L034",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 21,
+      "printed_page": "8",
+      "line_start": 34,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The absolute difference is symmetric in its arguments.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P021L034",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.AbsoluteDifferenceSymmetric",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "abs_sub_comm",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.definition.P021L034",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 21,
+      "printed_page": "8",
+      "line_start": 34,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The usual real distance is the absolute difference.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P021L034",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RealDistanceIsAbsoluteDifference",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "Real.dist_eq",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.theorem.P022L010",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 22,
+      "printed_page": "9",
+      "line_start": 9,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A contradiction derived from the negation of a proposition establishes the proposition in classical logic.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P022L010",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ProofByContradiction",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "Classical.byContradiction",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.theorem.P022L019",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 22,
+      "printed_page": "9",
+      "line_start": 18,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "An implication is equivalent to its contrapositive in classical logic.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P022L019",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ContrapositiveEquivalence",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.theorem.1.2.6",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 22,
+      "printed_page": "9",
+      "line_start": 22,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 1.2.6",
+    "summary": "Two reals are equal exactly when their absolute difference is smaller than every positive real tolerance.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_2_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EqualityByEveryPositiveTolerance",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "abs_pos; sub_ne_zero",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.definition.P022L027",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 22,
+      "printed_page": "9",
+      "line_start": 26,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "An if-and-only-if assertion consists of the two implications.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P022L027",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IffMeansBothImplications",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "Iff",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.theorem.P022L044",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 22,
+      "printed_page": "9",
+      "line_start": 37,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The absolute difference of two distinct real numbers is positive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P022L044",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DistinctRealsHavePositiveSeparation",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "abs_pos; sub_ne_zero",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.theorem.P023L024",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 23,
+      "printed_page": "10",
+      "line_start": 18,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A subset of the positive naturals containing one and closed under successor contains every positive natural.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P023L024",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalInduction",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "PNat.recOn",
+    "representation_note": "Ordinary Lean theorem or direct Mathlib definition; no logical syntax or derivation objects are introduced."
+  },
+  {
+    "id": "C01.example.1.2.7",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 23,
+      "printed_page": "10",
+      "line_start": 26,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 1.2.7",
+    "summary": "The real sequence begins with x_1=1 and satisfies x_(n+1)=x_n/2+1.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_2_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RecursiveSequenceExample",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "PNat.recOn",
+    "representation_note": "Use PNat.recOn with x_1=1; no index shift to zero. Real division and the sequence are noncomputable definitions, with kernel-checked recurrence and induction proofs."
+  },
+  {
+    "id": "C01.example.P023L026",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 23,
+      "printed_page": "10",
+      "line_start": 26,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The recursively defined sequence has first term one.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P023L026",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RecursiveSequenceFirstTerm",
+    "dependencies": [
+      "C01.example.1.2.7"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "PNat.recOn_one",
+    "representation_note": "Use PNat.recOn with x_1=1; no index shift to zero. Real division and the sequence are noncomputable definitions, with kernel-checked recurrence and induction proofs."
+  },
+  {
+    "id": "C01.example.P023L027",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 23,
+      "printed_page": "10",
+      "line_start": 26,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The recursively defined sequence satisfies the source recurrence at every positive index.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P023L027",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RecursiveSequenceRecurrence",
+    "dependencies": [
+      "C01.example.1.2.7"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "PNat.recOn_succ",
+    "representation_note": "Use PNat.recOn with x_1=1; no index shift to zero. Real division and the sequence are noncomputable definitions, with kernel-checked recurrence and induction proofs."
+  },
+  {
+    "id": "C01.example.P023L028",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 23,
+      "printed_page": "10",
+      "line_start": 28,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The second and third terms are 3/2 and 7/4.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P023L028",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RecursiveSequenceNextTerms",
+    "dependencies": [
+      "C01.example.P023L026",
+      "C01.example.P023L027"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": null,
+    "representation_note": "Use PNat.recOn with x_1=1; no index shift to zero. Real division and the sequence are noncomputable definitions, with kernel-checked recurrence and induction proofs."
+  },
+  {
+    "id": "C01.example.P023L040",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 23,
+      "printed_page": "10",
+      "line_start": 38,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The inequality between consecutive terms implies the next consecutive-term inequality.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P023L040",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RecursiveSequenceMonotoneStep",
+    "dependencies": [
+      "C01.example.P023L027"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": null,
+    "representation_note": "Use PNat.recOn with x_1=1; no index shift to zero. Real division and the sequence are noncomputable definitions, with kernel-checked recurrence and induction proofs."
+  },
+  {
+    "id": "C01.example.P023L035",
+    "kind": "example",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 23,
+      "printed_page": "10",
+      "line_start": 30,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The recursively defined sequence is nondecreasing at every positive index.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P023L035",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RecursiveSequenceIncreasing",
+    "dependencies": [
+      "C01.example.P023L026",
+      "C01.example.P023L027",
+      "C01.example.P023L040",
+      "C01.theorem.P023L024"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean",
+    "mathlib_reference": "PNat.recOn",
+    "representation_note": "Use PNat.recOn with x_1=1; no index shift to zero. Real division and the sequence are noncomputable definitions, with kernel-checked recurrence and induction proofs."
   }
 ]

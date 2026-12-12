@@ -38,3 +38,12 @@ The source inclusion chain is expressed by cast ranges inside the reals. Decimal
 approximation uses an explicit floor-truncation error bound; the higher-root
 examples use real powers of positive bases. Rhetorical questions announcing later
 topics are not counted as already asserted or proved results.
+
+Section 1.2: Example 1.2.1 uses subsets of the rationals so the casts of positive
+naturals and the rational square-condition set can be intersected. Example 1.2.2
+uses upper intervals in the positive naturals. Functions between source sets
+are Lean functions between subtype types, with Mathlib ranges and indicators.
+Dirichlet's function is the indicator of the rational cast range. Absolute value
+and real distance reuse Mathlib. The discussion of contradiction, contrapositive
+proofs and equivalence is expressed directly in Prop, without syntax or proof
+objects. Example 1.2.7 uses PNat.recOn, preserving the initial index 1.

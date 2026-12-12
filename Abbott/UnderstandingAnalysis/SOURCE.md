@@ -34,5 +34,11 @@ claims in prose and exercises, including subparts, rather than only headings.
 
 Section 1.1 is image-reviewed throughout: PDF 14-17 (printed 1-4). All four
 page audits are complete, including the proof continuation, figures, examples
-and unnumbered assertions. The remaining page audits are pending. No full-book
+and unnumbered assertions. Further review is tracked below. No full-book
 inventory or completion claim is supported at this checkpoint.
+
+The section 1.2 exposition on PDF 18-23 (printed 5-10) is now image-reviewed
+in full. The pre-exercise continuation on PDF 24 (printed 11) is reviewed,
+but that page remains in progress because the exercises have not been classified.
+Text extraction loses not-equal and nonmembership glyphs in several places;
+the formal statements follow the rendered source pages.
