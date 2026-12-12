@@ -1,35 +1,41 @@
 # Stephen Abbott: Understanding Analysis
 
-Source: second edition (2015), corrected second printing (2016), SRC-000367.
-Active request: complete the formalization through the end of Chapter 2.
-That request is still in progress; Chapter 2 has not yet been formalized.
+Active request: complete through the end of Chapter 2. This request remains
+in progress. Chapter 2 formalization has started with the opening series examples.
 
-Sections 1.1-1.5 are complete, including every exercise subpart: 322 verified
-source items and 51 supporting declarations. Source audits are complete for
-PDF pages 14-44 (printed pages 1-31); PDF 45 is reviewed through Exercise 1.5.11.
+Chapter 1 contains 360 verified source items and 61 supporting declarations.
+All Chapter 1 exercises are verified. All 37 source pages (PDF 14-50) have
+complete image reviews. Two epilogue reports remain inventoried but unproved:
 
-| Chapter | Verified items | Pending text blocks | Complete page audits |
-|---|---:|---:|---:|
-| 1 | 322 | 101 | 0 |
-| 2 | 0 | 679 | 0 |
-| 3 | 0 | 250 | 0 |
-| 4 | 0 | 276 | 0 |
-| 5 | 0 | 277 | 0 |
-| 6 | 0 | 579 | 0 |
-| 7 | 0 | 521 | 0 |
-| 8 | 0 | 691 | 0 |
+- Continuum-hypothesis independence: a formal object theory and relative
+  consistency assumptions must be specified and the metatheorem proved.
+- Arithmetic incompleteness: effective axiomatizability and sufficient strength
+  are missing from the informal wording; a precise metatheorem remains unproved.
 
-The full repository build passes, the declaration/alias axiom audit verifies
-373 declarations, and all 19 checker regression tests pass. Full-book acceptance
-still rejects pending material. The 3,374 remaining text blocks are review units,
-not a count of mathematical statements.
+Neither report is assumed as an axiom or counted as verified. See coverage/issues.json.
 
-This checkpoint proves the explicit interval rational-function bijection,
-reduced-rational enumeration blocks, cardinality and countable-union results,
-all section 1.5 exercises, a decimal injection with separator zeros, algebraic
-number countability, uncountable-tail assertions and the full Bernstein layer
-construction. AbbottCountable is explicitly countably infinite; its Mathlib
-bridge and the matching Uncountable convention are proved.
+| Chapter | Verified items | Inventoried/unproved | Pending text blocks | Complete page audits |
+|---|---:|---:|---:|---:|
+| 1 | 360 | 2 | 0 | 37 |
+| 2 | 0 | 0 | 679 | 0 |
+| 3 | 0 | 0 | 250 | 0 |
+| 4 | 0 | 0 | 276 | 0 |
+| 5 | 0 | 0 | 277 | 0 |
+| 6 | 0 | 0 | 579 | 0 |
+| 7 | 0 | 0 | 521 | 0 |
+| 8 | 0 | 0 | 691 | 0 |
 
-Next: section 1.6, Cantor's Theorem, beginning on printed page 32 (PDF 45),
-then section 1.7 and all of Chapter 2. Images through PDF 50 have been inspected.
+The scoped build and declaration/alias axiom audit pass for 421 declarations.
+The full repository build and all 19 checker regression tests passed at the
+section 1.5 checkpoint; the next full build will include the new epilogue module.
+Remaining text blocks are review units, not mathematical item counts.
+
+The latest proofs include the source decimal diagonal rule (digits 2 and 3),
+uniqueness of its expansion, Cantor's power-set theorem, finite power-set
+examples, an explicit uncountable antichain, cardinal hierarchy, and the halting
+problem theorem using Mathlib's existing computation model. The continuum
+hypothesis is defined but not assumed.
+
+Next: finish section 2.1 in book order, then sections 2.2-2.8 and their exercises.
+Images for all of Chapter 2 (PDF 51-96) are in the external source cache; pages
+51-54 have been inspected so far.

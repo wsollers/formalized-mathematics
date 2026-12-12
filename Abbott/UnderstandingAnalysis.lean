@@ -28,4 +28,8 @@ import Abbott.UnderstandingAnalysis.Chapter01.AlgebraicNumbers
 import Abbott.UnderstandingAnalysis.Chapter01.UncountableTails
 import Abbott.UnderstandingAnalysis.Chapter01.SchroederBernstein
 
+import Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonal
+import Abbott.UnderstandingAnalysis.Chapter01.CantorPowerSet
+import Abbott.UnderstandingAnalysis.Chapter01.Epilogue
+
 /-! Stephen Abbott, Understanding Analysis: source-reviewed formalization in book order. -/

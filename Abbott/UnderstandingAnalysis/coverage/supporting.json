@@ -523,5 +523,109 @@
     "dependencies": [
       "bridge.BernsteinLayer"
     ]
+  },
+  {
+    "id": "bridge.DecimalRecurrence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.DecimalRecurrence",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Decimal Recurrence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TwoThreeDecimalBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.TwoThreeDecimalBounds",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Two Three Decimal Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.DecimalRecurrence"
+    ]
+  },
+  {
+    "id": "bridge.TwoThreeDecimalUnique",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.TwoThreeDecimalUnique",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Two Three Decimal Unique.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.DecimalRecurrence",
+      "bridge.TwoThreeDecimalBounds"
+    ]
+  },
+  {
+    "id": "bridge.CantorDiagonalReal",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalReal",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Cantor Diagonal Real.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "status": "verified",
+    "dependencies": [
+      "C01.definition.P046L169"
+    ]
+  },
+  {
+    "id": "bridge.CantorDiagonalDigitBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalDigitBounds",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Cantor Diagonal Digit Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "status": "verified",
+    "dependencies": [
+      "C01.definition.P046L169"
+    ]
+  },
+  {
+    "id": "bridge.BinarySequenceNoEnumeration",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BinarySequenceNoEnumeration",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Binary Sequence No Enumeration.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.BinaryGraphIndex",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BinaryGraphIndex",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Binary Graph Index.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.BinaryGraphSet",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BinaryGraphSet",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Binary Graph Set.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.BinaryGraphIndex"
+    ]
+  },
+  {
+    "id": "bridge.BinaryGraphSubsetImpliesEqual",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BinaryGraphSubsetImpliesEqual",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Binary Graph Subset Implies Equal.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.BinaryGraphIndex",
+      "bridge.BinaryGraphSet"
+    ]
+  },
+  {
+    "id": "bridge.IteratedRealPowerSet",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.IteratedRealPowerSet",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Iterated Real Power Set.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

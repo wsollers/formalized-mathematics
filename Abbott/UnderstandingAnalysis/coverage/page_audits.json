@@ -935,9 +935,9 @@
     ]
   },
   "45": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all cardinality definitions, examples, proofs, diagrams and exercise subparts. Decimal and rational representations are explicit. PDF45 reviewed through the end of Exercise 1.5.11; section 1.6 remains pending.",
+    "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
     "source_text_sha256": "510bca431b3818021e56f89f1daa1579ddbc2a08b4ce32a55af52095e3cc0fa6",
     "item_ids": [
       "C01.exercise.1.5.11.a",
@@ -945,7 +945,9 @@
       "C01.exercise.1.5.11.b",
       "C01.exercise.1.5.11.c",
       "C01.exercise.1.5.11.d",
-      "C01.theorem.P045L005"
+      "C01.theorem.P045L005",
+      "C01.theorem.1.6.1",
+      "C01.exercise.1.6.1"
     ],
     "excluded_ids": [
       "P045L001",
@@ -956,7 +958,196 @@
       "P045L015",
       "P045L025",
       "P045L028",
-      "P045L031"
+      "P045L031",
+      "P045L033",
+      "P045L035",
+      "P045L037",
+      "P045L042"
+    ]
+  },
+  "46": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
+    "source_text_sha256": "bde51356af070de65bbaa896cccefb62996802ab7bd57f7262c95b41b6b0eae9",
+    "item_ids": [
+      "C01.definition.P046L169",
+      "C01.theorem.P046L170",
+      "C01.exercise.1.6.2.a",
+      "C01.exercise.1.6.2.b",
+      "C01.exercise.1.6.2.c",
+      "C01.exercise.1.6.3.a",
+      "C01.exercise.1.6.3.b"
+    ],
+    "excluded_ids": [
+      "P046L001",
+      "P046L003",
+      "P046L005",
+      "P046L012",
+      "P046L014",
+      "P046L017",
+      "P046L019",
+      "P046L021",
+      "P046L023",
+      "P046L025",
+      "P046L027",
+      "P046L029",
+      "P046L031",
+      "P046L033",
+      "P046L035",
+      "P046L037",
+      "P046L039",
+      "P046L041",
+      "P046L043",
+      "P046L045",
+      "P046L047",
+      "P046L049",
+      "P046L051",
+      "P046L053",
+      "P046L055",
+      "P046L057",
+      "P046L059",
+      "P046L061",
+      "P046L063",
+      "P046L065",
+      "P046L067",
+      "P046L069",
+      "P046L071",
+      "P046L073",
+      "P046L075",
+      "P046L077",
+      "P046L079",
+      "P046L081",
+      "P046L083",
+      "P046L085",
+      "P046L087",
+      "P046L089",
+      "P046L091",
+      "P046L093",
+      "P046L095",
+      "P046L097",
+      "P046L099",
+      "P046L101",
+      "P046L103",
+      "P046L105",
+      "P046L107",
+      "P046L109",
+      "P046L111",
+      "P046L113",
+      "P046L115",
+      "P046L117",
+      "P046L119",
+      "P046L121",
+      "P046L123",
+      "P046L125",
+      "P046L127",
+      "P046L129",
+      "P046L131",
+      "P046L133",
+      "P046L135",
+      "P046L137",
+      "P046L140",
+      "P046L143",
+      "P046L146",
+      "P046L149",
+      "P046L152",
+      "P046L155",
+      "P046L157",
+      "P046L160",
+      "P046L163",
+      "P046L165",
+      "P046L167",
+      "P046L172",
+      "P046L181",
+      "P046L183"
+    ]
+  },
+  "47": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
+    "source_text_sha256": "4bba9e9239dc253f9391805e079f43f5eabfb73e2216e818342b36e4339e8f32",
+    "item_ids": [
+      "C01.exercise.1.6.4",
+      "C01.definition.P047L021",
+      "C01.exercise.1.6.5.a",
+      "C01.exercise.1.6.5.b",
+      "C01.exercise.1.6.6.a",
+      "C01.exercise.1.6.6.b",
+      "C01.exercise.1.6.6.c",
+      "C01.theorem.1.6.2"
+    ],
+    "excluded_ids": [
+      "P047L001",
+      "P047L003",
+      "P047L005",
+      "P047L020"
+    ]
+  },
+  "48": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
+    "source_text_sha256": "b7bd7d76beac2d102de7dc25d80024c752d133f824bd33ea4c9674d9b526d74a",
+    "item_ids": [
+      "C01.definition.P048L008",
+      "C01.exercise.1.6.7",
+      "C01.exercise.1.6.8.a",
+      "C01.exercise.1.6.8.b",
+      "C01.theorem.P048L027",
+      "C01.exercise.1.6.9",
+      "C01.exercise.1.6.10.a",
+      "C01.exercise.1.6.10.b",
+      "C01.exercise.1.6.10.c"
+    ],
+    "excluded_ids": [
+      "P048L001",
+      "P048L003",
+      "P048L005",
+      "P048L022",
+      "P048L024"
+    ]
+  },
+  "49": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
+    "source_text_sha256": "fb136b33f6147c0f0542009e994eb08bd28f9eebcd758b8ee700ee8419c66ca3",
+    "item_ids": [
+      "C01.definition.P049L019",
+      "C01.definition.P049L028",
+      "C01.definition.P049L029",
+      "C01.theorem.P049L031",
+      "C01.theorem.P049L014",
+      "C01.theorem.P049L033",
+      "C01.theorem.P049L041"
+    ],
+    "excluded_ids": [
+      "P049L001",
+      "P049L003",
+      "P049L005",
+      "P049L007",
+      "P049L009"
+    ]
+  },
+  "50": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
+    "source_text_sha256": "dbe0ab4e7dc3876d90e94c364740855c301af2e30924337611d7708d5d420d5e",
+    "item_ids": [
+      "C01.theorem.P050L006",
+      "C01.theorem.P050L009",
+      "C01.theorem.P050L010",
+      "C01.definition.P050L013",
+      "C01.theorem.P050L029",
+      "C01.theorem.P050L015",
+      "C01.theorem.P050L024"
+    ],
+    "excluded_ids": [
+      "P050L001",
+      "P050L003",
+      "P050L005"
     ]
   }
 }

@@ -100,3 +100,13 @@ and fixes the complement. Bernstein layers use zero internally for source A1,
 with an explicit positive-index union bridge. Algebraic means IsAlgebraic over
 integers. The rational NIP counterexample uses rational slices of closed real
 intervals around sqrt(2); real and rational intersections are distinguished.
+
+Sections 1.6-1.7: Real.ofDigits and Real.digits implement the actual decimal
+diagonal argument. Digits two and three have no alternative expansion; prove
+this using strict bounds on every tail. Fin 3 and Fin 4 represent the finite
+power-set examples; Bool represents the two-element set. Binary graph subsets
+transport through a countable equivalence to give an uncountable antichain.
+Cardinals use Mathlib Cardinal. The continuum hypothesis is only defined.
+The informal CH-independence and incompleteness reports are recorded unproved
+with missing metatheoretic hypotheses; they are not replaced by axioms. The
+halting assertion uses Mathlib Nat.Partrec.Code and ComputablePred.

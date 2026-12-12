@@ -2193,5 +2193,566 @@
       "C01.exercise.1.5.11.d",
       "C01.theorem.P045L005"
     ]
+  },
+  "P045L033": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P045L035": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P045L037": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P045L042": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.1.6.1",
+      "C01.exercise.1.6.1"
+    ]
+  },
+  "P046L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L005": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L012": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L014": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L017": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L019": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L021": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L023": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L025": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L027": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L029": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L031": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L033": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L035": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L037": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L039": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L041": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L043": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L045": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L047": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L049": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L051": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L053": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L055": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L057": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L059": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L061": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L063": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L065": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L067": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L069": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L071": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L073": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L075": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L077": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L079": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L081": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L083": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L085": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L087": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L089": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L091": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L093": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L095": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L097": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L099": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L101": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L103": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L105": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L107": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L109": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L111": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L113": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L115": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L117": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L119": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L121": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L123": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L125": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L127": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L129": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L131": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L133": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L135": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L137": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L140": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L143": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L146": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L149": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L152": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L155": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L157": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L160": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L163": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L165": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P046L167": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P046L169",
+      "C01.theorem.P046L170"
+    ]
+  },
+  "P046L172": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P046L169",
+      "C01.theorem.P046L170",
+      "C01.exercise.1.6.2.a"
+    ]
+  },
+  "P046L181": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.6.2.a"
+    ]
+  },
+  "P046L183": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.6.2.b",
+      "C01.exercise.1.6.2.c",
+      "C01.exercise.1.6.3.a",
+      "C01.exercise.1.6.3.b"
+    ]
+  },
+  "P047L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P047L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P047L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.6.4"
+    ]
+  },
+  "P047L020": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P047L021",
+      "C01.exercise.1.6.5.a",
+      "C01.exercise.1.6.5.b",
+      "C01.exercise.1.6.6.a",
+      "C01.exercise.1.6.6.b",
+      "C01.exercise.1.6.6.c",
+      "C01.theorem.1.6.2"
+    ]
+  },
+  "P048L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P048L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P048L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P048L008",
+      "C01.exercise.1.6.7",
+      "C01.exercise.1.6.8.a"
+    ]
+  },
+  "P048L022": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.6.8.a"
+    ]
+  },
+  "P048L024": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.6.8.b",
+      "C01.theorem.P048L027",
+      "C01.exercise.1.6.9",
+      "C01.exercise.1.6.10.a",
+      "C01.exercise.1.6.10.b",
+      "C01.exercise.1.6.10.c"
+    ]
+  },
+  "P049L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P049L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P049L005": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P049L007": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P049L009": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.definition.P049L019",
+      "C01.definition.P049L028",
+      "C01.definition.P049L029",
+      "C01.theorem.P049L031",
+      "C01.theorem.P049L014",
+      "C01.theorem.P049L033",
+      "C01.theorem.P049L041"
+    ]
+  },
+  "P050L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P050L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P050L005": {
+    "reason": "Reviewed source report inventoried with unresolved metatheoretic assumptions; not claimed as proved.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P050L006",
+      "C01.theorem.P050L009",
+      "C01.theorem.P050L010",
+      "C01.definition.P050L013",
+      "C01.theorem.P050L029",
+      "C01.theorem.P050L015",
+      "C01.theorem.P050L024"
+    ]
   }
 }

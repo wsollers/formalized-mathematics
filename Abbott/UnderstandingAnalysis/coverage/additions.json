@@ -7448,5 +7448,947 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/SchroederBernstein.lean",
     "mathlib_reference": null,
     "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.1.6.1",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 45,
+      "printed_page": "32",
+      "line_start": 49,
+      "line_end": 50
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 1.6.1",
+    "summary": "The open unit interval is uncountable, proved by the source decimal diagonal construction.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_6_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.OpenUnitIntervalUncountableByDiagonalization",
+    "dependencies": [
+      "C01.exercise.1.6.2.c",
+      "bridge.AbbottCountableBridge"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "mathlib_reference": "Set.Ioo; Set.Ioo_infinite",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.1",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 45,
+      "printed_page": "32",
+      "line_start": 51,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.1",
+    "summary": "Uncountability of the open unit interval is equivalent to uncountability of the reals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntervalUncountabilityEquivalentToRealUncountability",
+    "dependencies": [
+      "C01.theorem.P039L092"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "mathlib_reference": "Set.Ioo",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.definition.P046L169",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 46,
+      "printed_page": "33",
+      "line_start": 169,
+      "line_end": 177
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Choose diagonal digit three when the listed diagonal digit is two, and two otherwise.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P046L169",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalDigits",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "mathlib_reference": "Real.digits; Set.Ioo",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P046L170",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 46,
+      "printed_page": "33",
+      "line_start": 169,
+      "line_end": 177
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The real represented by the diagonal digits belongs to the open unit interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P046L170",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalRealLiesInOpenUnitInterval",
+    "dependencies": [
+      "C01.definition.P046L169",
+      "bridge.CantorDiagonalDigitBounds",
+      "bridge.CantorDiagonalReal",
+      "bridge.TwoThreeDecimalBounds"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "mathlib_reference": "Real.ofDigits; Set.Ioo",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.2.a",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 46,
+      "printed_page": "33",
+      "line_start": 178,
+      "line_end": 182
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.2",
+    "summary": "The diagonal real differs from the first listed real.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalRealDiffersFromFirstListedReal",
+    "dependencies": [
+      "C01.exercise.1.6.2.b",
+      "bridge.CantorDiagonalReal"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "mathlib_reference": "Set.Ioo",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.2.b",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 46,
+      "printed_page": "33",
+      "line_start": 183,
+      "line_end": 183
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.2",
+    "summary": "The diagonal real differs from every listed real at its diagonal digit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalRealDiffersFromEveryListedReal",
+    "dependencies": [
+      "C01.definition.P046L169",
+      "bridge.CantorDiagonalDigitBounds",
+      "bridge.CantorDiagonalReal",
+      "bridge.TwoThreeDecimalUnique"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "mathlib_reference": "Real.digits; Real.ofDigits_digits; Set.Ioo",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.2.c",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 46,
+      "printed_page": "33",
+      "line_start": 184,
+      "line_end": 184
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.2",
+    "summary": "The omitted diagonal real contradicts surjectivity of the proposed enumeration.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalConstructionRefutesSurjectiveList",
+    "dependencies": [
+      "C01.exercise.1.6.2.b",
+      "C01.theorem.P046L170",
+      "bridge.CantorDiagonalReal"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "mathlib_reference": "Set.Ioo",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.3.a",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 46,
+      "printed_page": "33",
+      "line_start": 185,
+      "line_end": 190
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.3",
+    "summary": "Diagonalization against a list covering the rational unit interval produces an irrational real, not a missing rational.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalAgainstRationalsProducesIrrational",
+    "dependencies": [
+      "C01.exercise.1.6.2.b",
+      "C01.theorem.P046L170",
+      "bridge.CantorDiagonalReal"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "mathlib_reference": "Set.Ioo",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.3.b",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 46,
+      "printed_page": "33",
+      "line_start": 191,
+      "line_end": 194
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.3",
+    "summary": "A decimal with digits only two and three has no alternative decimal representation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.TwoThreeDecimalHasNoAlternativeExpansion",
+    "dependencies": [
+      "bridge.TwoThreeDecimalUnique"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+    "mathlib_reference": "Real.ofDigits",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.4",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 47,
+      "printed_page": "34",
+      "line_start": 5,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.4",
+    "summary": "Positive-natural-indexed binary sequences are uncountable, by diagonal bit flipping.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.BinarySequencesAreUncountable",
+    "dependencies": [
+      "bridge.AbbottCountableBridge",
+      "bridge.BinarySequenceNoEnumeration"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.definition.P047L021",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 47,
+      "printed_page": "34",
+      "line_start": 21,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The power set is the set of all subsets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P047L021",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PowerSet",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": "Set.powerset",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.5.a",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 47,
+      "printed_page": "34",
+      "line_start": 24,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.5",
+    "summary": "List the eight subsets of a three-element set, represented by Fin 3.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EightSubsetsOfThreeElementSet",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.5.b",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 47,
+      "printed_page": "34",
+      "line_start": 26,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.5",
+    "summary": "A finite n-element set has a power set of cardinality two to the n.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FinitePowerSetCardinality",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.6.a",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 47,
+      "printed_page": "34",
+      "line_start": 27,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.6",
+    "summary": "Singleton and complement-of-singleton maps give distinct injections from a three-element set into its power set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SingletonAndComplementInjections",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": "Set.singleton_injective",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.6.b",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 47,
+      "printed_page": "34",
+      "line_start": 28,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.6",
+    "summary": "The singleton map injects a four-element set into its power set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FourElementPowerSetInjection",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": "Set.singleton_injective",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.6.c",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 47,
+      "printed_page": "34",
+      "line_start": 29,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.6",
+    "summary": "No maps from either finite example onto its power set exist.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FinitePowerSetMapsCannotBeOnto",
+    "dependencies": [
+      "C01.theorem.1.6.2"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.1.6.2",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 47,
+      "printed_page": "34",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 1.6.2",
+    "summary": "There is no surjection from any type onto its power set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_6_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CantorPowerSetTheorem",
+    "dependencies": [
+      "C01.definition.P048L008",
+      "C01.exercise.1.6.8.a",
+      "C01.exercise.1.6.8.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.definition.P048L008",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 48,
+      "printed_page": "35",
+      "line_start": 8,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The diagonal subset contains exactly those a not belonging to f(a).",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P048L008",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalSet",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.7",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 48,
+      "printed_page": "35",
+      "line_start": 14,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.7",
+    "summary": "Compute the diagonal subsets for the singleton and complement examples and prove they are omitted.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalSetsForFinitePowerSetExamples",
+    "dependencies": [
+      "C01.definition.P048L008"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": "Set.range; Set.univ",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.8.a",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 48,
+      "printed_page": "35",
+      "line_start": 20,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.8",
+    "summary": "Membership of the hypothetical preimage in the diagonal subset is contradictory.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalSetMemberContradictsSurjectivity",
+    "dependencies": [
+      "C01.definition.P048L008"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.8.b",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 48,
+      "printed_page": "35",
+      "line_start": 24,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.8",
+    "summary": "Nonmembership of the hypothetical preimage in the diagonal subset is also contradictory.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalSetNonmemberContradictsSurjectivity",
+    "dependencies": [
+      "C01.definition.P048L008"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P048L027",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 48,
+      "printed_page": "35",
+      "line_start": 27,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The power set of the positive naturals is uncountable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P048L027",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PowerSetNaturalsUncountable",
+    "dependencies": [
+      "C01.exercise.1.6.9",
+      "C01.theorem.1.5.6.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.9",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 48,
+      "printed_page": "35",
+      "line_start": 32,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.9",
+    "summary": "The power set of the positive naturals is equinumerous with the reals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PowerSetNaturalsEquinumerousWithReals",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": "Cardinal.eq; Cardinal.mk_pnat; Cardinal.mk_real; Cardinal.mk_set; Cardinal.two_power_aleph0",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.10.a",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 48,
+      "printed_page": "35",
+      "line_start": 34,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.10",
+    "summary": "Functions from a two-element type to the positive naturals are countably infinite.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_10_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FunctionsFromTwoPointsToNaturalsCountablyInfinite",
+    "dependencies": [
+      "C01.definition.1.5.5",
+      "bridge.AbbottCountableBridge"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.10.b",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 48,
+      "printed_page": "35",
+      "line_start": 36,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.10",
+    "summary": "Functions from the positive naturals to a two-element type are uncountable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_10_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FunctionsFromNaturalsToTwoPointsUncountable",
+    "dependencies": [
+      "C01.exercise.1.6.4"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.exercise.1.6.10.c",
+    "kind": "exercise",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 48,
+      "printed_page": "35",
+      "line_start": 37,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 1.6.10",
+    "summary": "Graphs of binary sequences, transported to the naturals, form an uncountable antichain of subsets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_10_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.UncountableAntichainInPowerSetNaturals",
+    "dependencies": [
+      "C01.exercise.1.6.4",
+      "bridge.BinaryGraphSet",
+      "bridge.BinaryGraphSubsetImpliesEqual"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+    "mathlib_reference": "Equiv.ofInjective; Set.range",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.definition.P049L019",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 49,
+      "printed_page": "36",
+      "line_start": 18,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Equality of cardinal numbers is equivalent to existence of a bijection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P049L019",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CardinalEqualityMeansEquinumerosity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Cardinal.eq; Cardinal.mk",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.definition.P049L028",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 49,
+      "printed_page": "36",
+      "line_start": 26,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The cardinal order is equivalent to existence of an embedding.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P049L028",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CardinalOrderMeansEmbedding",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Cardinal.le_def; Cardinal.mk",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.definition.P049L029",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 49,
+      "printed_page": "36",
+      "line_start": 29,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Strict cardinal inequality means an embedding exists but no equivalence exists.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P049L029",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.StrictCardinalOrderMeansEmbeddingWithoutEquivalence",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Cardinal.eq; Cardinal.le_def; Cardinal.mk",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P049L031",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 49,
+      "printed_page": "36",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Every set has strictly smaller cardinality than its power set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L031",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EverySetSmallerThanItsPowerSet",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Cardinal.cantor; Cardinal.mk; Cardinal.mk_set",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P049L014",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 49,
+      "printed_page": "36",
+      "line_start": 14,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Repeated power sets of the reals give a strictly increasing cardinal hierarchy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L014",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IteratedPowerSetsGiveStrictCardinalHierarchy",
+    "dependencies": [
+      "C01.theorem.P049L031",
+      "bridge.IteratedRealPowerSet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Cardinal.mk",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P049L033",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 49,
+      "printed_page": "36",
+      "line_start": 33,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "There is no largest cardinal.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L033",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NoLargestCardinal",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Cardinal.cantor",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P049L041",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 49,
+      "printed_page": "36",
+      "line_start": 39,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The cardinal order is antisymmetric.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L041",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CardinalOrderAntisymmetric",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Cardinal.mk",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P050L006",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 50,
+      "printed_page": "37",
+      "line_start": 5,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Positive naturals have cardinality aleph zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L006",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsHaveAlephZeroCardinality",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Cardinal.mk; Cardinal.mk_pnat",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P050L009",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 50,
+      "printed_page": "37",
+      "line_start": 8,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cardinality below aleph zero is equivalent to finiteness.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L009",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SmallerThanAlephZeroMeansFinite",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Cardinal.lt_aleph0_iff_finite; Cardinal.mk",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P050L010",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 50,
+      "printed_page": "37",
+      "line_start": 9,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The reals and open unit interval have continuum cardinality, strictly above aleph zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L010",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ContinuumCardinalityAndStrictCountableBound",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Cardinal.aleph0_lt_continuum; Cardinal.mk; Cardinal.mk_Ioo_real; Cardinal.mk_real; Set.Ioo",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.definition.P050L013",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 50,
+      "printed_page": "37",
+      "line_start": 11,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "State the continuum hypothesis as absence of an intermediate cardinal; do not assume it.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P050L013",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ContinuumHypothesis",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P050L029",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 50,
+      "printed_page": "37",
+      "line_start": 29,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "No general computable decision procedure solves the halting problem.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L029",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.HaltingProblemHasNoGeneralDecisionAlgorithm",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+    "mathlib_reference": "Nat.Partrec",
+    "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+  },
+  {
+    "id": "C01.theorem.P050L015",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 50,
+      "printed_page": "37",
+      "line_start": 15,
+      "line_end": 23
+    },
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Reported relative independence of the continuum hypothesis; explicit object theory and consistency assumptions are missing.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L015",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ContinuumIndependenceReport",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/EpilogueMetatheory.lean",
+    "mathlib_reference": null,
+    "representation_note": "Unproved metatheoretic source report, not counted as a verified ordinary Lean assertion.",
+    "statement_validity": "ambiguous",
+    "issue_id": "epilogue-continuum-independence"
+  },
+  {
+    "id": "C01.theorem.P050L024",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 50,
+      "printed_page": "37",
+      "line_start": 24,
+      "line_end": 28
+    },
+    "status": "inventoried",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Reported incompleteness of arithmetic theories; effectiveness and strength hypotheses are missing.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L024",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ArithmeticIncompletenessReport",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/EpilogueMetatheory.lean",
+    "mathlib_reference": null,
+    "representation_note": "Unproved metatheoretic source report, not counted as a verified ordinary Lean assertion.",
+    "statement_validity": "ambiguous",
+    "issue_id": "epilogue-incompleteness-hypotheses"
   }
 ]

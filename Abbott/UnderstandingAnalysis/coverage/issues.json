@@ -106,5 +106,17 @@
     "status": "resolved",
     "issue": "Decimal encodings must handle the two expansions of terminating decimals.",
     "resolution": "Use canonical Mathlib digits and separator zeros; prove tail bounds and injectivity, rather than assume all decimal strings are unique."
+  },
+  {
+    "id": "epilogue-continuum-independence",
+    "status": "open",
+    "issue": "The source reports independence of CH from agreed-upon set-theory axioms and says either choice causes no contradiction, without specifying a formal theory or consistency hypothesis.",
+    "resolution": "Not asserted as a Lean theorem. A formal independence/relative-consistency proof with an explicit object theory is still required; the continuum hypothesis itself is only defined."
+  },
+  {
+    "id": "epilogue-incompleteness-hypotheses",
+    "status": "open",
+    "issue": "The source says any consistent arithmetic axiom system is incomplete, omitting effective axiomatizability and sufficient expressive strength.",
+    "resolution": "Not asserted as a Lean theorem. A precise metatheoretic statement and proof remain required; no substitute axioms or weakened theorem is counted as verification."
   }
 ]

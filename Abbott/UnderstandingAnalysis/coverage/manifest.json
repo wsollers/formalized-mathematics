@@ -371,42 +371,42 @@
       "printed_page": "32",
       "source_text_sha256": "510bca431b3818021e56f89f1daa1579ddbc2a08b4ce32a55af52095e3cc0fa6",
       "line_count": 58,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 46,
       "printed_page": "33",
       "source_text_sha256": "bde51356af070de65bbaa896cccefb62996802ab7bd57f7262c95b41b6b0eae9",
       "line_count": 195,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 47,
       "printed_page": "34",
       "source_text_sha256": "4bba9e9239dc253f9391805e079f43f5eabfb73e2216e818342b36e4339e8f32",
       "line_count": 39,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 48,
       "printed_page": "35",
       "source_text_sha256": "b7bd7d76beac2d102de7dc25d80024c752d133f824bd33ea4c9674d9b526d74a",
       "line_count": 40,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 49,
       "printed_page": "36",
       "source_text_sha256": "fb136b33f6147c0f0542009e994eb08bd28f9eebcd758b8ee700ee8419c66ca3",
       "line_count": 47,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 50,
       "printed_page": "37",
       "source_text_sha256": "dbe0ab4e7dc3876d90e94c364740855c301af2e30924337611d7708d5d420d5e",
       "line_count": 36,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 51,
@@ -79901,1923 +79901,946 @@
       "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P045L033",
-      "kind": "source-candidate",
+      "id": "C01.theorem.1.6.1",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 45,
         "printed_page": "32",
-        "line_start": 33,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P045L035",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 45,
-        "printed_page": "32",
-        "line_start": 35,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P045L037",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 45,
-        "printed_page": "32",
-        "line_start": 37,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P045L042",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 45,
-        "printed_page": "32",
-        "line_start": 42,
-        "line_end": 57
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 5,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L012",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 12,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L014",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 14,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L017",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 17,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L019",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 19,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L021",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 21,
-        "line_end": 21
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L023",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 23,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L025",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 25,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L027",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 27,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L029",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 29,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L031",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 31,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L033",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 33,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L035",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 35,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L037",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 37,
-        "line_end": 37
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L039",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 39,
-        "line_end": 39
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L041",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 41,
-        "line_end": 41
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L043",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 43,
-        "line_end": 43
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L045",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 45,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L047",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 47,
-        "line_end": 47
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L049",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
         "line_start": 49,
-        "line_end": 49
+        "line_end": 50
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Theorem 1.6.1",
+      "summary": "The open unit interval is uncountable, proved by the source decimal diagonal construction.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_6_1",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.OpenUnitIntervalUncountableByDiagonalization",
+      "dependencies": [
+        "C01.exercise.1.6.2.c",
+        "bridge.AbbottCountableBridge"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "mathlib_reference": "Set.Ioo; Set.Ioo_infinite",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P046L051",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.6.1",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
+        "pdf_page": 45,
+        "printed_page": "32",
         "line_start": 51,
-        "line_end": 51
+        "line_end": 52
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.1",
+      "summary": "Uncountability of the open unit interval is equivalent to uncountability of the reals.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_1",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntervalUncountabilityEquivalentToRealUncountability",
+      "dependencies": [
+        "C01.theorem.P039L092"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "mathlib_reference": "Set.Ioo",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P046L053",
-      "kind": "source-candidate",
+      "id": "C01.definition.P046L169",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 46,
         "printed_page": "33",
-        "line_start": 53,
-        "line_end": 53
+        "line_start": 169,
+        "line_end": 177
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Choose diagonal digit three when the listed diagonal digit is two, and two otherwise.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P046L169",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalDigits",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "mathlib_reference": "Real.digits; Set.Ioo",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P046L055",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P046L170",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 46,
         "printed_page": "33",
-        "line_start": 55,
-        "line_end": 55
+        "line_start": 169,
+        "line_end": 177
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "The real represented by the diagonal digits belongs to the open unit interval.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P046L170",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalRealLiesInOpenUnitInterval",
+      "dependencies": [
+        "C01.definition.P046L169",
+        "bridge.CantorDiagonalDigitBounds",
+        "bridge.CantorDiagonalReal",
+        "bridge.TwoThreeDecimalBounds"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "mathlib_reference": "Real.ofDigits; Set.Ioo",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P046L057",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.6.2.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 46,
         "printed_page": "33",
-        "line_start": 57,
-        "line_end": 57
+        "line_start": 178,
+        "line_end": 182
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.2",
+      "summary": "The diagonal real differs from the first listed real.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_2_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalRealDiffersFromFirstListedReal",
+      "dependencies": [
+        "C01.exercise.1.6.2.b",
+        "bridge.CantorDiagonalReal"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "mathlib_reference": "Set.Ioo",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P046L059",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 59,
-        "line_end": 59
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L061",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 61,
-        "line_end": 61
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L063",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 63,
-        "line_end": 63
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L065",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 65,
-        "line_end": 65
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L067",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 67,
-        "line_end": 67
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L069",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 69,
-        "line_end": 69
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L071",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 71,
-        "line_end": 71
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L073",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 73,
-        "line_end": 73
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L075",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 75,
-        "line_end": 75
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L077",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 77,
-        "line_end": 77
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L079",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 79,
-        "line_end": 79
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L081",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 81,
-        "line_end": 81
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L083",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 83,
-        "line_end": 83
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L085",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 85,
-        "line_end": 85
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L087",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 87,
-        "line_end": 87
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L089",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 89,
-        "line_end": 89
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L091",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 91,
-        "line_end": 91
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L093",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 93,
-        "line_end": 93
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L095",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 95,
-        "line_end": 95
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L097",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 97,
-        "line_end": 97
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L099",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 99,
-        "line_end": 99
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L101",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 101,
-        "line_end": 101
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L103",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 103,
-        "line_end": 103
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L105",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 105,
-        "line_end": 105
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L107",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 107,
-        "line_end": 107
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L109",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 109,
-        "line_end": 109
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L111",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 111,
-        "line_end": 111
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L113",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 113,
-        "line_end": 113
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L115",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 115,
-        "line_end": 115
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L117",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 117,
-        "line_end": 117
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L119",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 119,
-        "line_end": 119
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L121",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 121,
-        "line_end": 121
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L123",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 123,
-        "line_end": 123
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L125",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 125,
-        "line_end": 125
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L127",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 127,
-        "line_end": 127
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L129",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 129,
-        "line_end": 129
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L131",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 131,
-        "line_end": 131
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L133",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 133,
-        "line_end": 133
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L135",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 135,
-        "line_end": 135
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L137",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 137,
-        "line_end": 138
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L140",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 140,
-        "line_end": 141
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L143",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 143,
-        "line_end": 144
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L146",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 146,
-        "line_end": 147
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L149",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 149,
-        "line_end": 150
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L152",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 152,
-        "line_end": 153
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L155",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 155,
-        "line_end": 155
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L157",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 157,
-        "line_end": 158
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L160",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 160,
-        "line_end": 161
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L163",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 163,
-        "line_end": 163
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L165",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 165,
-        "line_end": 165
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L167",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 167,
-        "line_end": 170
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L172",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 172,
-        "line_end": 179
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L181",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 46,
-        "printed_page": "33",
-        "line_start": 181,
-        "line_end": 181
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P046L183",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.6.2.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 46,
         "printed_page": "33",
         "line_start": 183,
+        "line_end": 183
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.2",
+      "summary": "The diagonal real differs from every listed real at its diagonal digit.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_2_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalRealDiffersFromEveryListedReal",
+      "dependencies": [
+        "C01.definition.P046L169",
+        "bridge.CantorDiagonalDigitBounds",
+        "bridge.CantorDiagonalReal",
+        "bridge.TwoThreeDecimalUnique"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "mathlib_reference": "Real.digits; Real.ofDigits_digits; Set.Ioo",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.2.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 46,
+        "printed_page": "33",
+        "line_start": 184,
+        "line_end": 184
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.2",
+      "summary": "The omitted diagonal real contradicts surjectivity of the proposed enumeration.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_2_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalConstructionRefutesSurjectiveList",
+      "dependencies": [
+        "C01.exercise.1.6.2.b",
+        "C01.theorem.P046L170",
+        "bridge.CantorDiagonalReal"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "mathlib_reference": "Set.Ioo",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.3.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 46,
+        "printed_page": "33",
+        "line_start": 185,
+        "line_end": 190
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.3",
+      "summary": "Diagonalization against a list covering the rational unit interval produces an irrational real, not a missing rational.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_3_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalAgainstRationalsProducesIrrational",
+      "dependencies": [
+        "C01.exercise.1.6.2.b",
+        "C01.theorem.P046L170",
+        "bridge.CantorDiagonalReal"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "mathlib_reference": "Set.Ioo",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.3.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 46,
+        "printed_page": "33",
+        "line_start": 191,
         "line_end": 194
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.3",
+      "summary": "A decimal with digits only two and three has no alternative decimal representation.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_3_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.TwoThreeDecimalHasNoAlternativeExpansion",
+      "dependencies": [
+        "bridge.TwoThreeDecimalUnique"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "mathlib_reference": "Real.ofDigits",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P047L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 47,
-        "printed_page": "34",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P047L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 47,
-        "printed_page": "34",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P047L005",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.6.4",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 47,
         "printed_page": "34",
         "line_start": 5,
-        "line_end": 18
+        "line_end": 10
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.4",
+      "summary": "Positive-natural-indexed binary sequences are uncountable, by diagonal bit flipping.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_4",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.BinarySequencesAreUncountable",
+      "dependencies": [
+        "bridge.AbbottCountableBridge",
+        "bridge.BinarySequenceNoEnumeration"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P047L020",
-      "kind": "source-candidate",
+      "id": "C01.definition.P047L021",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 47,
         "printed_page": "34",
+        "line_start": 21,
+        "line_end": 23
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The power set is the set of all subsets.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P047L021",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PowerSet",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": "Set.powerset",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.5.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 47,
+        "printed_page": "34",
+        "line_start": 24,
+        "line_end": 25
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.5",
+      "summary": "List the eight subsets of a three-element set, represented by Fin 3.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_5_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EightSubsetsOfThreeElementSet",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.5.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 47,
+        "printed_page": "34",
+        "line_start": 26,
+        "line_end": 26
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.5",
+      "summary": "A finite n-element set has a power set of cardinality two to the n.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_5_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FinitePowerSetCardinality",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.6.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 47,
+        "printed_page": "34",
+        "line_start": 27,
+        "line_end": 27
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.6",
+      "summary": "Singleton and complement-of-singleton maps give distinct injections from a three-element set into its power set.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_6_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SingletonAndComplementInjections",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": "Set.singleton_injective",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.6.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 47,
+        "printed_page": "34",
+        "line_start": 28,
+        "line_end": 28
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.6",
+      "summary": "The singleton map injects a four-element set into its power set.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_6_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FourElementPowerSetInjection",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": "Set.singleton_injective",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.6.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 47,
+        "printed_page": "34",
+        "line_start": 29,
+        "line_end": 30
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.6",
+      "summary": "No maps from either finite example onto its power set exist.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_6_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FinitePowerSetMapsCannotBeOnto",
+      "dependencies": [
+        "C01.theorem.1.6.2"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.theorem.1.6.2",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 47,
+        "printed_page": "34",
+        "line_start": 33,
+        "line_end": 34
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Theorem 1.6.2",
+      "summary": "There is no surjection from any type onto its power set.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_6_2",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CantorPowerSetTheorem",
+      "dependencies": [
+        "C01.definition.P048L008",
+        "C01.exercise.1.6.8.a",
+        "C01.exercise.1.6.8.b"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.definition.P048L008",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 48,
+        "printed_page": "35",
+        "line_start": 8,
+        "line_end": 13
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The diagonal subset contains exactly those a not belonging to f(a).",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P048L008",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalSet",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.7",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 48,
+        "printed_page": "35",
+        "line_start": 14,
+        "line_end": 16
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.7",
+      "summary": "Compute the diagonal subsets for the singleton and complement examples and prove they are omitted.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_7",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalSetsForFinitePowerSetExamples",
+      "dependencies": [
+        "C01.definition.P048L008"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": "Set.range; Set.univ",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.8.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 48,
+        "printed_page": "35",
         "line_start": 20,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P048L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 48,
-        "printed_page": "35",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P048L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 48,
-        "printed_page": "35",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P048L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 48,
-        "printed_page": "35",
-        "line_start": 5,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P048L022",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 48,
-        "printed_page": "35",
-        "line_start": 22,
         "line_end": 22
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.8",
+      "summary": "Membership of the hypothetical preimage in the diagonal subset is contradictory.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_8_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalSetMemberContradictsSurjectivity",
+      "dependencies": [
+        "C01.definition.P048L008"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P048L024",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.6.8.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 48,
         "printed_page": "35",
         "line_start": 24,
-        "line_end": 39
+        "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.8",
+      "summary": "Nonmembership of the hypothetical preimage in the diagonal subset is also contradictory.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_8_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalSetNonmemberContradictsSurjectivity",
+      "dependencies": [
+        "C01.definition.P048L008"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P049L001",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P048L027",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 49,
-        "printed_page": "36",
-        "line_start": 1,
-        "line_end": 1
+        "pdf_page": 48,
+        "printed_page": "35",
+        "line_start": 27,
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "The power set of the positive naturals is uncountable.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P048L027",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PowerSetNaturalsUncountable",
+      "dependencies": [
+        "C01.exercise.1.6.9",
+        "C01.theorem.1.5.6.ii"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P049L003",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.6.9",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 49,
-        "printed_page": "36",
-        "line_start": 3,
-        "line_end": 3
+        "pdf_page": 48,
+        "printed_page": "35",
+        "line_start": 32,
+        "line_end": 33
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.9",
+      "summary": "The power set of the positive naturals is equinumerous with the reals.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_9",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PowerSetNaturalsEquinumerousWithReals",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": "Cardinal.eq; Cardinal.mk_pnat; Cardinal.mk_real; Cardinal.mk_set; Cardinal.two_power_aleph0",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
-      "id": "P049L005",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.6.10.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 49,
-        "printed_page": "36",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P049L007",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 49,
-        "printed_page": "36",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P049L009",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 49,
-        "printed_page": "36",
-        "line_start": 9,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P050L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 50,
-        "printed_page": "37",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P050L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 50,
-        "printed_page": "37",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P050L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 50,
-        "printed_page": "37",
-        "line_start": 5,
+        "pdf_page": 48,
+        "printed_page": "35",
+        "line_start": 34,
         "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.10",
+      "summary": "Functions from a two-element type to the positive naturals are countably infinite.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_10_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FunctionsFromTwoPointsToNaturalsCountablyInfinite",
+      "dependencies": [
+        "C01.definition.1.5.5",
+        "bridge.AbbottCountableBridge"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.10.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 48,
+        "printed_page": "35",
+        "line_start": 36,
+        "line_end": 36
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.10",
+      "summary": "Functions from the positive naturals to a two-element type are uncountable.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_10_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FunctionsFromNaturalsToTwoPointsUncountable",
+      "dependencies": [
+        "C01.exercise.1.6.4"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.exercise.1.6.10.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 48,
+        "printed_page": "35",
+        "line_start": 37,
+        "line_end": 39
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.6.10",
+      "summary": "Graphs of binary sequences, transported to the naturals, form an uncountable antichain of subsets.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_10_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.UncountableAntichainInPowerSetNaturals",
+      "dependencies": [
+        "C01.exercise.1.6.4",
+        "bridge.BinaryGraphSet",
+        "bridge.BinaryGraphSubsetImpliesEqual"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "mathlib_reference": "Equiv.ofInjective; Set.range",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.theorem.P049L014",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 49,
+        "printed_page": "36",
+        "line_start": 14,
+        "line_end": 17
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Repeated power sets of the reals give a strictly increasing cardinal hierarchy.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L014",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IteratedPowerSetsGiveStrictCardinalHierarchy",
+      "dependencies": [
+        "C01.theorem.P049L031",
+        "bridge.IteratedRealPowerSet"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Cardinal.mk",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.definition.P049L019",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 49,
+        "printed_page": "36",
+        "line_start": 18,
+        "line_end": 25
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Equality of cardinal numbers is equivalent to existence of a bijection.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P049L019",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CardinalEqualityMeansEquinumerosity",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Cardinal.eq; Cardinal.mk",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.definition.P049L028",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 49,
+        "printed_page": "36",
+        "line_start": 26,
+        "line_end": 29
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The cardinal order is equivalent to existence of an embedding.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P049L028",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CardinalOrderMeansEmbedding",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Cardinal.le_def; Cardinal.mk",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.definition.P049L029",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 49,
+        "printed_page": "36",
+        "line_start": 29,
+        "line_end": 31
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Strict cardinal inequality means an embedding exists but no equivalence exists.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P049L029",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.StrictCardinalOrderMeansEmbeddingWithoutEquivalence",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Cardinal.eq; Cardinal.le_def; Cardinal.mk",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.theorem.P049L031",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 49,
+        "printed_page": "36",
+        "line_start": 31,
+        "line_end": 32
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Every set has strictly smaller cardinality than its power set.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L031",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EverySetSmallerThanItsPowerSet",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Cardinal.cantor; Cardinal.mk; Cardinal.mk_set",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.theorem.P049L033",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 49,
+        "printed_page": "36",
+        "line_start": 33,
+        "line_end": 38
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "There is no largest cardinal.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L033",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NoLargestCardinal",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Cardinal.cantor",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.theorem.P049L041",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 49,
+        "printed_page": "36",
+        "line_start": 39,
+        "line_end": 46
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The cardinal order is antisymmetric.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L041",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CardinalOrderAntisymmetric",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Cardinal.mk",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.theorem.P050L006",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 50,
+        "printed_page": "37",
+        "line_start": 5,
+        "line_end": 8
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Positive naturals have cardinality aleph zero.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L006",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsHaveAlephZeroCardinality",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Cardinal.mk; Cardinal.mk_pnat",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.theorem.P050L009",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 50,
+        "printed_page": "37",
+        "line_start": 8,
+        "line_end": 9
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Cardinality below aleph zero is equivalent to finiteness.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L009",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SmallerThanAlephZeroMeansFinite",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Cardinal.lt_aleph0_iff_finite; Cardinal.mk",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.theorem.P050L010",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 50,
+        "printed_page": "37",
+        "line_start": 9,
+        "line_end": 10
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The reals and open unit interval have continuum cardinality, strictly above aleph zero.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L010",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ContinuumCardinalityAndStrictCountableBound",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Cardinal.aleph0_lt_continuum; Cardinal.mk; Cardinal.mk_Ioo_real; Cardinal.mk_real; Set.Ioo",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.definition.P050L013",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 50,
+        "printed_page": "37",
+        "line_start": 11,
+        "line_end": 15
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "State the continuum hypothesis as absence of an intermediate cardinal; do not assume it.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P050L013",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ContinuumHypothesis",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
+    },
+    {
+      "id": "C01.theorem.P050L015",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 50,
+        "printed_page": "37",
+        "line_start": 15,
+        "line_end": 23
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Reported relative independence of the continuum hypothesis; explicit object theory and consistency assumptions are missing.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L015",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ContinuumIndependenceReport",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/EpilogueMetatheory.lean",
+      "mathlib_reference": null,
+      "representation_note": "Unproved metatheoretic source report, not counted as a verified ordinary Lean assertion.",
+      "statement_validity": "ambiguous",
+      "issue_id": "epilogue-continuum-independence"
+    },
+    {
+      "id": "C01.theorem.P050L024",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 50,
+        "printed_page": "37",
+        "line_start": 24,
+        "line_end": 28
+      },
+      "status": "inventoried",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Reported incompleteness of arithmetic theories; effectiveness and strength hypotheses are missing.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L024",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ArithmeticIncompletenessReport",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/EpilogueMetatheory.lean",
+      "mathlib_reference": null,
+      "representation_note": "Unproved metatheoretic source report, not counted as a verified ordinary Lean assertion.",
+      "statement_validity": "ambiguous",
+      "issue_id": "epilogue-incompleteness-hypotheses"
+    },
+    {
+      "id": "C01.theorem.P050L029",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 50,
+        "printed_page": "37",
+        "line_start": 29,
+        "line_end": 35
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "No general computable decision procedure solves the halting problem.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L029",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.HaltingProblemHasNoGeneralDecisionAlgorithm",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "mathlib_reference": "Nat.Partrec",
+      "representation_note": "Ordinary Mathlib sets, equivalences, cardinalities, real numbers and integer polynomials. Abbott countable means countably infinite, with an explicit bridge. Positive source indices are preserved or bridged to internal zero indices."
     },
     {
       "id": "P051L001",
@@ -146202,6 +145225,567 @@
         "C01.exercise.1.5.11.d",
         "C01.theorem.P045L005"
       ]
+    },
+    "P045L033": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P045L035": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P045L037": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P045L042": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.1.6.1",
+        "C01.exercise.1.6.1"
+      ]
+    },
+    "P046L001": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L003": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L005": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L012": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L014": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L017": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L019": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L021": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L023": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L025": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L027": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L029": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L031": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L033": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L035": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L037": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L039": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L041": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L043": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L045": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L047": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L049": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L051": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L053": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L055": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L057": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L059": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L061": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L063": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L065": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L067": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L069": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L071": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L073": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L075": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L077": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L079": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L081": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L083": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L085": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L087": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L089": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L091": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L093": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L095": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L097": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L099": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L101": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L103": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L105": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L107": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L109": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L111": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L113": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L115": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L117": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L119": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L121": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L123": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L125": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L127": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L129": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L131": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L133": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L135": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L137": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L140": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L143": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L146": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L149": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L152": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L155": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L157": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L160": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L163": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L165": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P046L167": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.definition.P046L169",
+        "C01.theorem.P046L170"
+      ]
+    },
+    "P046L172": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.definition.P046L169",
+        "C01.theorem.P046L170",
+        "C01.exercise.1.6.2.a"
+      ]
+    },
+    "P046L181": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.6.2.a"
+      ]
+    },
+    "P046L183": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.6.2.b",
+        "C01.exercise.1.6.2.c",
+        "C01.exercise.1.6.3.a",
+        "C01.exercise.1.6.3.b"
+      ]
+    },
+    "P047L001": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P047L003": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P047L005": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.6.4"
+      ]
+    },
+    "P047L020": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.definition.P047L021",
+        "C01.exercise.1.6.5.a",
+        "C01.exercise.1.6.5.b",
+        "C01.exercise.1.6.6.a",
+        "C01.exercise.1.6.6.b",
+        "C01.exercise.1.6.6.c",
+        "C01.theorem.1.6.2"
+      ]
+    },
+    "P048L001": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P048L003": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P048L005": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.definition.P048L008",
+        "C01.exercise.1.6.7",
+        "C01.exercise.1.6.8.a"
+      ]
+    },
+    "P048L022": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.6.8.a"
+      ]
+    },
+    "P048L024": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.6.8.b",
+        "C01.theorem.P048L027",
+        "C01.exercise.1.6.9",
+        "C01.exercise.1.6.10.a",
+        "C01.exercise.1.6.10.b",
+        "C01.exercise.1.6.10.c"
+      ]
+    },
+    "P049L001": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P049L003": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P049L005": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P049L007": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P049L009": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.definition.P049L019",
+        "C01.definition.P049L028",
+        "C01.definition.P049L029",
+        "C01.theorem.P049L031",
+        "C01.theorem.P049L014",
+        "C01.theorem.P049L033",
+        "C01.theorem.P049L041"
+      ]
+    },
+    "P050L001": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P050L003": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P050L005": {
+      "reason": "Reviewed source report inventoried with unresolved metatheoretic assumptions; not claimed as proved.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P050L006",
+        "C01.theorem.P050L009",
+        "C01.theorem.P050L010",
+        "C01.definition.P050L013",
+        "C01.theorem.P050L029",
+        "C01.theorem.P050L015",
+        "C01.theorem.P050L024"
+      ]
     }
   },
   "page_audits": {
@@ -147141,9 +146725,9 @@
       ]
     },
     "45": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
-      "scope_note": "Reviewed all cardinality definitions, examples, proofs, diagrams and exercise subparts. Decimal and rational representations are explicit. PDF45 reviewed through the end of Exercise 1.5.11; section 1.6 remains pending.",
+      "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
       "source_text_sha256": "510bca431b3818021e56f89f1daa1579ddbc2a08b4ce32a55af52095e3cc0fa6",
       "item_ids": [
         "C01.exercise.1.5.11.a",
@@ -147151,7 +146735,9 @@
         "C01.exercise.1.5.11.b",
         "C01.exercise.1.5.11.c",
         "C01.exercise.1.5.11.d",
-        "C01.theorem.P045L005"
+        "C01.theorem.P045L005",
+        "C01.theorem.1.6.1",
+        "C01.exercise.1.6.1"
       ],
       "excluded_ids": [
         "P045L001",
@@ -147162,7 +146748,196 @@
         "P045L015",
         "P045L025",
         "P045L028",
-        "P045L031"
+        "P045L031",
+        "P045L033",
+        "P045L035",
+        "P045L037",
+        "P045L042"
+      ]
+    },
+    "46": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
+      "source_text_sha256": "bde51356af070de65bbaa896cccefb62996802ab7bd57f7262c95b41b6b0eae9",
+      "item_ids": [
+        "C01.definition.P046L169",
+        "C01.theorem.P046L170",
+        "C01.exercise.1.6.2.a",
+        "C01.exercise.1.6.2.b",
+        "C01.exercise.1.6.2.c",
+        "C01.exercise.1.6.3.a",
+        "C01.exercise.1.6.3.b"
+      ],
+      "excluded_ids": [
+        "P046L001",
+        "P046L003",
+        "P046L005",
+        "P046L012",
+        "P046L014",
+        "P046L017",
+        "P046L019",
+        "P046L021",
+        "P046L023",
+        "P046L025",
+        "P046L027",
+        "P046L029",
+        "P046L031",
+        "P046L033",
+        "P046L035",
+        "P046L037",
+        "P046L039",
+        "P046L041",
+        "P046L043",
+        "P046L045",
+        "P046L047",
+        "P046L049",
+        "P046L051",
+        "P046L053",
+        "P046L055",
+        "P046L057",
+        "P046L059",
+        "P046L061",
+        "P046L063",
+        "P046L065",
+        "P046L067",
+        "P046L069",
+        "P046L071",
+        "P046L073",
+        "P046L075",
+        "P046L077",
+        "P046L079",
+        "P046L081",
+        "P046L083",
+        "P046L085",
+        "P046L087",
+        "P046L089",
+        "P046L091",
+        "P046L093",
+        "P046L095",
+        "P046L097",
+        "P046L099",
+        "P046L101",
+        "P046L103",
+        "P046L105",
+        "P046L107",
+        "P046L109",
+        "P046L111",
+        "P046L113",
+        "P046L115",
+        "P046L117",
+        "P046L119",
+        "P046L121",
+        "P046L123",
+        "P046L125",
+        "P046L127",
+        "P046L129",
+        "P046L131",
+        "P046L133",
+        "P046L135",
+        "P046L137",
+        "P046L140",
+        "P046L143",
+        "P046L146",
+        "P046L149",
+        "P046L152",
+        "P046L155",
+        "P046L157",
+        "P046L160",
+        "P046L163",
+        "P046L165",
+        "P046L167",
+        "P046L172",
+        "P046L181",
+        "P046L183"
+      ]
+    },
+    "47": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
+      "source_text_sha256": "4bba9e9239dc253f9391805e079f43f5eabfb73e2216e818342b36e4339e8f32",
+      "item_ids": [
+        "C01.exercise.1.6.4",
+        "C01.definition.P047L021",
+        "C01.exercise.1.6.5.a",
+        "C01.exercise.1.6.5.b",
+        "C01.exercise.1.6.6.a",
+        "C01.exercise.1.6.6.b",
+        "C01.exercise.1.6.6.c",
+        "C01.theorem.1.6.2"
+      ],
+      "excluded_ids": [
+        "P047L001",
+        "P047L003",
+        "P047L005",
+        "P047L020"
+      ]
+    },
+    "48": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
+      "source_text_sha256": "b7bd7d76beac2d102de7dc25d80024c752d133f824bd33ea4c9674d9b526d74a",
+      "item_ids": [
+        "C01.definition.P048L008",
+        "C01.exercise.1.6.7",
+        "C01.exercise.1.6.8.a",
+        "C01.exercise.1.6.8.b",
+        "C01.theorem.P048L027",
+        "C01.exercise.1.6.9",
+        "C01.exercise.1.6.10.a",
+        "C01.exercise.1.6.10.b",
+        "C01.exercise.1.6.10.c"
+      ],
+      "excluded_ids": [
+        "P048L001",
+        "P048L003",
+        "P048L005",
+        "P048L022",
+        "P048L024"
+      ]
+    },
+    "49": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
+      "source_text_sha256": "fb136b33f6147c0f0542009e994eb08bd28f9eebcd758b8ee700ee8419c66ca3",
+      "item_ids": [
+        "C01.definition.P049L019",
+        "C01.definition.P049L028",
+        "C01.definition.P049L029",
+        "C01.theorem.P049L031",
+        "C01.theorem.P049L014",
+        "C01.theorem.P049L033",
+        "C01.theorem.P049L041"
+      ],
+      "excluded_ids": [
+        "P049L001",
+        "P049L003",
+        "P049L005",
+        "P049L007",
+        "P049L009"
+      ]
+    },
+    "50": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed all rendered mathematical statements and exercise subparts. Diagonal decimal and power-set arguments are explicit. Historical independence and incompleteness reports on PDF50 are inventoried separately as unproved, underspecified metatheory, not assumed or counted as verified.",
+      "source_text_sha256": "dbe0ab4e7dc3876d90e94c364740855c301af2e30924337611d7708d5d420d5e",
+      "item_ids": [
+        "C01.theorem.P050L006",
+        "C01.theorem.P050L009",
+        "C01.theorem.P050L010",
+        "C01.definition.P050L013",
+        "C01.theorem.P050L029",
+        "C01.theorem.P050L015",
+        "C01.theorem.P050L024"
+      ],
+      "excluded_ids": [
+        "P050L001",
+        "P050L003",
+        "P050L005"
       ]
     }
   },
@@ -147691,6 +147466,110 @@
       "dependencies": [
         "bridge.BernsteinLayer"
       ]
+    },
+    {
+      "id": "bridge.DecimalRecurrence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.DecimalRecurrence",
+      "readable_alias": null,
+      "purpose": "Section 1.5 supporting construction or proof: Decimal Recurrence.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TwoThreeDecimalBounds",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.TwoThreeDecimalBounds",
+      "readable_alias": null,
+      "purpose": "Section 1.5 supporting construction or proof: Two Three Decimal Bounds.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.DecimalRecurrence"
+      ]
+    },
+    {
+      "id": "bridge.TwoThreeDecimalUnique",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.TwoThreeDecimalUnique",
+      "readable_alias": null,
+      "purpose": "Section 1.5 supporting construction or proof: Two Three Decimal Unique.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.DecimalRecurrence",
+        "bridge.TwoThreeDecimalBounds"
+      ]
+    },
+    {
+      "id": "bridge.CantorDiagonalReal",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalReal",
+      "readable_alias": null,
+      "purpose": "Section 1.5 supporting construction or proof: Cantor Diagonal Real.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "status": "verified",
+      "dependencies": [
+        "C01.definition.P046L169"
+      ]
+    },
+    {
+      "id": "bridge.CantorDiagonalDigitBounds",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalDigitBounds",
+      "readable_alias": null,
+      "purpose": "Section 1.5 supporting construction or proof: Cantor Diagonal Digit Bounds.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean",
+      "status": "verified",
+      "dependencies": [
+        "C01.definition.P046L169"
+      ]
+    },
+    {
+      "id": "bridge.BinarySequenceNoEnumeration",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BinarySequenceNoEnumeration",
+      "readable_alias": null,
+      "purpose": "Section 1.5 supporting construction or proof: Binary Sequence No Enumeration.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.BinaryGraphIndex",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BinaryGraphIndex",
+      "readable_alias": null,
+      "purpose": "Section 1.5 supporting construction or proof: Binary Graph Index.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.BinaryGraphSet",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BinaryGraphSet",
+      "readable_alias": null,
+      "purpose": "Section 1.5 supporting construction or proof: Binary Graph Set.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.BinaryGraphIndex"
+      ]
+    },
+    {
+      "id": "bridge.BinaryGraphSubsetImpliesEqual",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BinaryGraphSubsetImpliesEqual",
+      "readable_alias": null,
+      "purpose": "Section 1.5 supporting construction or proof: Binary Graph Subset Implies Equal.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.BinaryGraphIndex",
+        "bridge.BinaryGraphSet"
+      ]
+    },
+    {
+      "id": "bridge.IteratedRealPowerSet",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.IteratedRealPowerSet",
+      "readable_alias": null,
+      "purpose": "Section 1.5 supporting construction or proof: Iterated Real Power Set.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean",
+      "status": "verified",
+      "dependencies": []
     }
   ],
   "source_issues": [
@@ -147801,6 +147680,18 @@
       "status": "resolved",
       "issue": "Decimal encodings must handle the two expansions of terminating decimals.",
       "resolution": "Use canonical Mathlib digits and separator zeros; prove tail bounds and injectivity, rather than assume all decimal strings are unique."
+    },
+    {
+      "id": "epilogue-continuum-independence",
+      "status": "open",
+      "issue": "The source reports independence of CH from agreed-upon set-theory axioms and says either choice causes no contradiction, without specifying a formal theory or consistency hypothesis.",
+      "resolution": "Not asserted as a Lean theorem. A formal independence/relative-consistency proof with an explicit object theory is still required; the continuum hypothesis itself is only defined."
+    },
+    {
+      "id": "epilogue-incompleteness-hypotheses",
+      "status": "open",
+      "issue": "The source says any consistent arithmetic axiom system is incomplete, omitting effective axiomatizability and sufficient expressive strength.",
+      "resolution": "Not asserted as a Lean theorem. A precise metatheoretic statement and proof remain required; no substitute axioms or weakened theorem is counted as verification."
     }
   ]
 }

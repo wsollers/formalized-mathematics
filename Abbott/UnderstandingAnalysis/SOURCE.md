@@ -68,3 +68,7 @@ Section 1.5 is fully inventoried, including every exercise subpart. Pages 38-44
 now have complete image audits; page 45 is covered through line 31. The rendered
 source confirms the 2/3 diagonal digit rule on page 46, reviewed for the next
 section. Images through page 50 are available in the external source cache.
+
+Pages 45-50 have complete image reviews. Every Chapter 1 exercise is inventoried
+and verified. The two metatheoretic reports on PDF50 remain inventoried/unproved
+with explicit source issues. Rendered Chapter 2 pages 51-96 are cached externally.

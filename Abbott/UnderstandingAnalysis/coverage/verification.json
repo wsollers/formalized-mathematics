@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 373,
-  "checked_constants_including_aliases": 695,
+  "checked_declarations": 421,
+  "checked_constants_including_aliases": 781,
   "axiom_dependencies": {
     "Abbott.UnderstandingAnalysis.Chapter01.theorem_P014L021": [
       "propext",
@@ -2900,6 +2900,338 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.OpenUnitIntervalUncountableByDiagonalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.IntervalUncountabilityEquivalentToRealUncountability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P046L169": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalDigits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P046L170": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.DiagonalRealLiesInOpenUnitInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.DiagonalRealDiffersFromFirstListedReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.DiagonalRealDiffersFromEveryListedReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.DiagonalConstructionRefutesSurjectiveList": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.DiagonalAgainstRationalsProducesIrrational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.TwoThreeDecimalHasNoAlternativeExpansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.BinarySequencesAreUncountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.EightSubsetsOfThreeElementSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.FinitePowerSetCardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.SingletonAndComplementInjections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_6_b": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.FourElementPowerSetInjection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_6_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.FinitePowerSetMapsCannotBeOnto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_6_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.CantorPowerSetTheorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.DiagonalSetsForFinitePowerSetExamples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P048L027": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.PowerSetNaturalsUncountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.PowerSetNaturalsEquinumerousWithReals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_10_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.FunctionsFromTwoPointsToNaturalsCountablyInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_10_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.FunctionsFromNaturalsToTwoPointsUncountable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_10_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.UncountableAntichainInPowerSetNaturals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.IteratedPowerSetsGiveStrictCardinalHierarchy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P049L019": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.CardinalEqualityMeansEquinumerosity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P049L028": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.CardinalOrderMeansEmbedding": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P049L029": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.StrictCardinalOrderMeansEmbeddingWithoutEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L031": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.EverySetSmallerThanItsPowerSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L033": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.NoLargestCardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P049L041": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.CardinalOrderAntisymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L006": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsHaveAlephZeroCardinality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.SmallerThanAlephZeroMeansFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L010": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.ContinuumCardinalityAndStrictCountableBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P050L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.ContinuumHypothesis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P050L029": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.HaltingProblemHasNoGeneralDecisionAlgorithm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Abbott.UnderstandingAnalysis.Chapter01.EvenNaturalsSubset": [
       "propext",
       "Quot.sound"
@@ -3127,6 +3459,54 @@
       "propext",
       "Quot.sound"
     ],
+    "Abbott.UnderstandingAnalysis.Chapter01.DecimalRecurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.TwoThreeDecimalBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.TwoThreeDecimalUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalDigitBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.BinarySequenceNoEnumeration": [
+      "propext"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.BinaryGraphIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.BinaryGraphSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.BinaryGraphSubsetImpliesEqual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.IteratedRealPowerSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Abbott.UnderstandingAnalysis.Chapter01.notation_P015L048": [],
     "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalNumbers": [],
     "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L032": [],
@@ -3175,6 +3555,14 @@
     "Abbott.UnderstandingAnalysis.Chapter01.EquinumerosityReflexive": [],
     "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_5_5_b": [],
     "Abbott.UnderstandingAnalysis.Chapter01.EquinumerositySymmetric": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P047L021": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.PowerSet": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P048L008": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.CantorDiagonalSet": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_8_a": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.DiagonalSetMemberContradictsSurjectivity": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_6_8_b": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.DiagonalSetNonmemberContradictsSurjectivity": [],
     "Abbott.UnderstandingAnalysis.Chapter01.TriangleIndex": [],
     "Abbott.UnderstandingAnalysis.Chapter01.DiagonalPair": [],
     "Abbott.UnderstandingAnalysis.Chapter01.SeparatedDecimalDigits": [],
@@ -3182,12 +3570,14 @@
   },
   "lean_source_sha256": {
     "Abbott/UnderstandingAnalysis/Chapter01/AlgebraicNumbers.lean": "81385e7283b1dbc1682db1d62148540ee4e1106fa654ce5f65bac6a5a41ea528",
-    "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean": "14d0145abd386320d6ff442eeca8b8bdaea327e97ddb3173c5c4b3e03f1b3b30",
+    "Abbott/UnderstandingAnalysis/Chapter01/CantorDiagonal.lean": "0fa9c869c302936df5d4782c6a8f3024d57765d291052a63e483dad20fbe7f19",
+    "Abbott/UnderstandingAnalysis/Chapter01/CantorPowerSet.lean": "cd52327235ddbd2a7cf344253552f60a11b490645c0ff2f7c9ac91c0218c0cce",
     "Abbott/UnderstandingAnalysis/Chapter01/Cardinality.lean": "b473ab20095844d7c643afa19d3d089acd7c67baa06c0549003c3a623f51fec0",
     "Abbott/UnderstandingAnalysis/Chapter01/Completeness.lean": "18f748183103cb47b84fb21952647e3ecc486cf35ac99db4f18b319869e5ebaa",
     "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean": "134a486279330ad9f460bd4c2c498c18f231ee33ef165c1cedb75997feaa514d",
     "Abbott/UnderstandingAnalysis/Chapter01/DecimalEncoding.lean": "a5bdf587e050dd5ea10f8fd8c76f3939f031c06b8d15f3caa381327615456d47",
     "Abbott/UnderstandingAnalysis/Chapter01/DiagonalPairing.lean": "d67119049c6dd7ec81b38c26f048777a0789b60c116266c2923c6d60277c2982",
+    "Abbott/UnderstandingAnalysis/Chapter01/Epilogue.lean": "79bd541bb98cce252146b2dac514f56141052c6fa4431a5e43d968398e22ce6e",
     "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean": "272473bfc3b6e0f666d965113e0e000fe8796f3289dd7c0cb471be6b9f27b64c",
     "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean": "ae7924ee24d9fadb78dc4a391788afb5f730a93f278a6b5a0144dca5f84e0562",
     "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean": "645022c138c7782e1756407036fa6f3f63b58a014e372af3ef542bc597d81690",
@@ -3210,9 +3600,9 @@
     "Abbott/UnderstandingAnalysis/Chapter01/SchroederBernstein.lean": "2782d69b2c233c25473c39d0a36ad063e7f3119aa4942a5c373a93833274404c",
     "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean": "9d21be9b0c403ccdd267e5b5af3ccba4c9d6565ba39e6a6e6584cded41bbd343",
     "Abbott/UnderstandingAnalysis/Chapter01/UncountableTails.lean": "eac623c376a20a3c0693e84c3476831f97279fe8a756560aa305bcaa67df2f26",
-    "Abbott/UnderstandingAnalysis.lean": "e1fa9950f7d816cae4ea13a3f09de812ce3796c6192a035f672897c8956fcf43",
+    "Abbott/UnderstandingAnalysis.lean": "ba2a03e131e346e28e2efd7afca55a95f52d762d9b72398e2dbda738c5574993",
     "Abbott.lean": "87635522c8b1cd5ddd213cbaccdb9065e640b3ba7fd604aaa2667fedf36987ff"
   },
-  "scope": "Abbott sections 1.1-1.5, all source items and exercise subparts; Chapter 2 request remains in progress.",
-  "manifest_sha256": "df4b3184342e946cd4023ccf93c98cf75cb575ba0f0c1f44942220b1d10fa241"
+  "scope": "Abbott Chapter 1 analysis/cardinality results and all exercises. Two underspecified metatheoretic reports remain unproved; Chapter 2 work is in progress.",
+  "manifest_sha256": "68fa3d5350c94ac9e36ca39bc1def6c44e7c6e79de4a2d70132e2d67608d3cb7"
 }
