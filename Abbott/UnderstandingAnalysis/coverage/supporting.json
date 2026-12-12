@@ -180,5 +180,348 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveEvenNaturals",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositiveEvenNaturals",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Positive Even Naturals.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Cardinality.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AbbottCountableBridge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.AbbottCountableBridge",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Abbott Countable Bridge.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Cardinality.lean",
+    "status": "verified",
+    "dependencies": [
+      "C01.definition.1.5.5"
+    ]
+  },
+  {
+    "id": "bridge.CountableInfiniteUnion",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.CountableInfiniteUnion",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Countable Infinite Union.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Cardinality.lean",
+    "status": "verified",
+    "dependencies": [
+      "C01.definition.1.5.5",
+      "bridge.AbbottCountableBridge"
+    ]
+  },
+  {
+    "id": "bridge.IntervalRealMap",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.IntervalRealMap",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Interval Real Map.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Cardinality.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.IntervalRealMapInjective",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.IntervalRealMapInjective",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Interval Real Map Injective.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Cardinality.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.IntervalRealMap"
+    ]
+  },
+  {
+    "id": "bridge.IntervalRealMapSurjective",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.IntervalRealMapSurjective",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Interval Real Map Surjective.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Cardinality.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.IntervalRealMap"
+    ]
+  },
+  {
+    "id": "bridge.TriangleIndex",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.TriangleIndex",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Triangle Index.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DiagonalPairing.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DiagonalPair",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalPair",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Diagonal Pair.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DiagonalPairing.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.TriangleIndex"
+    ]
+  },
+  {
+    "id": "bridge.TriangleIndexStrictMono",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.TriangleIndexStrictMono",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Triangle Index Strict Mono.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DiagonalPairing.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.TriangleIndex"
+    ]
+  },
+  {
+    "id": "bridge.DiagonalPairBijective",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.DiagonalPairBijective",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Diagonal Pair Bijective.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DiagonalPairing.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.DiagonalPair",
+      "bridge.TriangleIndex",
+      "bridge.TriangleIndexStrictMono"
+    ]
+  },
+  {
+    "id": "bridge.PositiveDiagonalPairEquivalence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositiveDiagonalPairEquivalence",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Positive Diagonal Pair Equivalence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DiagonalPairing.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.DiagonalPair",
+      "bridge.DiagonalPairBijective"
+    ]
+  },
+  {
+    "id": "bridge.RationalIntervalsAroundRootTwo",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.RationalIntervalsAroundRootTwo",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Rational Intervals Around Root Two.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises15B.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.UnitReciprocal",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.UnitReciprocal",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Unit Reciprocal.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/IntervalBijection.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.UnitReciprocalBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.UnitReciprocalBounds",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Unit Reciprocal Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/IntervalBijection.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.UnitReciprocal"
+    ]
+  },
+  {
+    "id": "bridge.UnitReciprocalInjective",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.UnitReciprocalInjective",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Unit Reciprocal Injective.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/IntervalBijection.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.UnitReciprocal"
+    ]
+  },
+  {
+    "id": "bridge.HalfOpenToOpenUnitInterval",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.HalfOpenToOpenUnitInterval",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Half Open To Open Unit Interval.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/IntervalBijection.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.UnitReciprocal",
+      "bridge.UnitReciprocalBounds",
+      "bridge.UnitReciprocalInjective"
+    ]
+  },
+  {
+    "id": "bridge.SeparatedDecimalDigits",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SeparatedDecimalDigits",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Separated Decimal Digits.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DecimalEncoding.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SeparatedDecimalValue",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SeparatedDecimalValue",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Separated Decimal Value.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DecimalEncoding.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SeparatedDecimalDigits"
+    ]
+  },
+  {
+    "id": "bridge.SeparatedDecimalRecurrence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SeparatedDecimalRecurrence",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Separated Decimal Recurrence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DecimalEncoding.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SeparatedDecimalDigits",
+      "bridge.SeparatedDecimalValue"
+    ]
+  },
+  {
+    "id": "bridge.SeparatedDecimalValueBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SeparatedDecimalValueBounds",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Separated Decimal Value Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DecimalEncoding.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SeparatedDecimalRecurrence",
+      "bridge.SeparatedDecimalValue"
+    ]
+  },
+  {
+    "id": "bridge.SeparatedDecimalValueInjective",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SeparatedDecimalValueInjective",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Separated Decimal Value Injective.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DecimalEncoding.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SeparatedDecimalDigits",
+      "bridge.SeparatedDecimalRecurrence",
+      "bridge.SeparatedDecimalValue",
+      "bridge.SeparatedDecimalValueBounds"
+    ]
+  },
+  {
+    "id": "bridge.SquareDecimalDigits",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SquareDecimalDigits",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Square Decimal Digits.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DecimalEncoding.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SquareDecimalDigitsInjective",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SquareDecimalDigitsInjective",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Square Decimal Digits Injective.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DecimalEncoding.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SquareDecimalDigits"
+    ]
+  },
+  {
+    "id": "bridge.SquareToIntervalDecimal",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SquareToIntervalDecimal",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Square To Interval Decimal.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/DecimalEncoding.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SeparatedDecimalValue",
+      "bridge.SeparatedDecimalValueBounds",
+      "bridge.SquareDecimalDigits"
+    ]
+  },
+  {
+    "id": "bridge.IntegralSquareRoot",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.IntegralSquareRoot",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Integral Square Root.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/AlgebraicNumbers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RootsOfIntegerDegree",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.RootsOfIntegerDegree",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Roots Of Integer Degree.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/AlgebraicNumbers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CountableTailFromCountableApproximations",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.CountableTailFromCountableApproximations",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Countable Tail From Countable Approximations.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/UncountableTails.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveReciprocalSmall"
+    ]
+  },
+  {
+    "id": "bridge.UncountableTailThresholds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.UncountableTailThresholds",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Uncountable Tail Thresholds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/UncountableTails.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.BernsteinLayer",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BernsteinLayer",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Bernstein Layer.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/SchroederBernstein.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.BernsteinLayersDisjoint",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BernsteinLayersDisjoint",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Bernstein Layers Disjoint.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/SchroederBernstein.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.BernsteinLayer"
+    ]
+  },
+  {
+    "id": "bridge.BernsteinUnionEquation",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BernsteinUnionEquation",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Bernstein Union Equation.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/SchroederBernstein.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.BernsteinLayer"
+    ]
+  },
+  {
+    "id": "bridge.BernsteinPositiveUnion",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.BernsteinPositiveUnion",
+    "readable_alias": null,
+    "purpose": "Section 1.5 supporting construction or proof: Bernstein Positive Union.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/SchroederBernstein.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.BernsteinLayer"
+    ]
   }
 ]

@@ -87,3 +87,16 @@ for a real supremum; negative scaling needs boundedness below. Nonempty closed
 intervals are explicit in the nested-interval theorem, including a bridge from
 successive inclusions. Hyperreal.omega witnesses the prose assertion about an
 ordered field with an infinite element. Root existence uses Mathlib real powers.
+
+Section 1.5: AbbottCountable means Nonempty (PNat equivalence alpha); its
+bridge is Countable alpha and Infinite alpha. The rational blocks use Mathlib's
+canonical reduced numerator/denominator, including zero in block one. The
+integer odd/even formula and the triangular diagonal array are proved explicitly.
+The interval map is the source x/(x^2-1), with an algebraic inverse proof.
+Exercise 1.5.7 uses canonical base-ten digits interleaved with separator zeros,
+which prevents ambiguous trailing-nine expansions; the resulting map is proved
+injective and not surjective. The half-open/open interval map shifts reciprocals
+and fixes the complement. Bernstein layers use zero internally for source A1,
+with an explicit positive-index union bridge. Algebraic means IsAlgebraic over
+integers. The rational NIP counterexample uses rational slices of closed real
+intervals around sqrt(2); real and rational intersections are distinguished.

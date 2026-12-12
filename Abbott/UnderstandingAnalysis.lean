@@ -17,4 +17,15 @@ import Abbott.UnderstandingAnalysis.Chapter01.Consequences
 import Abbott.UnderstandingAnalysis.Chapter01.Exercises14A
 import Abbott.UnderstandingAnalysis.Chapter01.Exercises14B
 
+import Abbott.UnderstandingAnalysis.Chapter01.Cardinality
+import Abbott.UnderstandingAnalysis.Chapter01.RationalEnumeration
+import Abbott.UnderstandingAnalysis.Chapter01.DiagonalPairing
+import Abbott.UnderstandingAnalysis.Chapter01.Exercises15A
+import Abbott.UnderstandingAnalysis.Chapter01.Exercises15B
+import Abbott.UnderstandingAnalysis.Chapter01.IntervalBijection
+import Abbott.UnderstandingAnalysis.Chapter01.DecimalEncoding
+import Abbott.UnderstandingAnalysis.Chapter01.AlgebraicNumbers
+import Abbott.UnderstandingAnalysis.Chapter01.UncountableTails
+import Abbott.UnderstandingAnalysis.Chapter01.SchroederBernstein
+
 /-! Stephen Abbott, Understanding Analysis: source-reviewed formalization in book order. -/

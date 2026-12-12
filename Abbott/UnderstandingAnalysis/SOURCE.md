@@ -63,3 +63,8 @@ Sections 1.3 and 1.4 are now fully inventoried, including exercises, through
 PDF 37 (printed 24). Page audits 14-37 are complete. Earlier partial-review
 notes above describe prior checkpoints; the coverage register is authoritative.
 The section 1.4 images restore nonzero and nonempty-intersection glyphs.
+
+Section 1.5 is fully inventoried, including every exercise subpart. Pages 38-44
+now have complete image audits; page 45 is covered through line 31. The rendered
+source confirms the 2/3 diagonal digit rule on page 46, reviewed for the next
+section. Images through page 50 are available in the external source cache.

@@ -88,5 +88,23 @@
     "status": "resolved",
     "issue": "Extraction drops the nonzero condition in Exercise 1.4.1(b) and nonempty finite intersections in Exercise 1.4.8(d).",
     "resolution": "Read PDF 37 image: a is nonzero; every finite initial intersection is nonempty. Prove the infinite-intersection counterexample request impossible for closed bounded intervals."
+  },
+  {
+    "id": "abbott-countable-convention",
+    "status": "resolved",
+    "issue": "Abbott uses countable for countably infinite; Mathlib Countable also includes finite types.",
+    "resolution": "AbbottCountable is Nonempty (PNat equivalence alpha); prove equivalence with Countable alpha and Infinite alpha, and bridge Uncountable."
+  },
+  {
+    "id": "section15-extraction-glyphs",
+    "status": "resolved",
+    "issue": "Extraction loses distinctness in Definition 1.5.1 and nonempty intersections in the uncountability proof.",
+    "resolution": "Rendered pages confirm the inequalities and nonempty intersection. State ordinary injectivity and the correct NIP contradiction."
+  },
+  {
+    "id": "section15-decimal-ambiguity",
+    "status": "resolved",
+    "issue": "Decimal encodings must handle the two expansions of terminating decimals.",
+    "resolution": "Use canonical Mathlib digits and separator zeros; prove tail bounds and injectivity, rather than assume all decimal strings are unique."
   }
 ]
