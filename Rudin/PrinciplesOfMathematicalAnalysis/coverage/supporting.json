@@ -2639,5 +2639,225 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ExactNewtonSquareRootError",
     "purpose": "Exact Newton Square Root Error. Formal statement: theorem helper_newton_error (a x : ℝ) (ha : 0 ≤ a) (hx : x ≠ 0) : (x+a/x)/2-Real.sqrt a = (x-Real.sqrt a)^2/(2*x)"
+  },
+  {
+    "id": "support.ch03.helper_fractional_error",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_fractional_error",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalSquareRootErrorIdentity",
+    "purpose": "Fractional Square Root Error Identity. Formal statement: theorem helper_fractional_error (a y : ℝ) (ha : 0 ≤ a) (hy : 0 < y) : (a+y)/(1+y)-Real.sqrt a = (1-Real.sqrt a)*(y-Real.sqrt a)/(1+y)"
+  },
+  {
+    "id": "support.ch03.helper_fractional_two_step",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_fractional_two_step",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.TwoStepFractionalSquareRootDifference",
+    "purpose": "Two Step Fractional Square Root Difference. Formal statement: theorem helper_fractional_two_step (a y : ℝ) (ha : 0 < a) (hy : 0 < y) : (a+(a+y)/(1+y))/(1+(a+y)/(1+y))-y = 2*(a-y^2)/(1+a+2*y)"
+  },
+  {
+    "id": "support.ch03.helper_fractional_error_ne_zero",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P090L034.exercise_3_17_iterate",
+      "P090L034.exercise_3_17_positive",
+      "support.ch03.helper_fractional_error"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_fractional_error_ne_zero",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalIteratesNeverReachTheRootExactly",
+    "purpose": "Fractional Iterates Never Reach The Root Exactly. Formal statement: theorem helper_fractional_error_ne_zero (a x : ℝ) (ha : 1 < a) (hx : Real.sqrt a < x) : ∀ n, exercise_3_17_iterate a x n-Real.sqrt a ≠ 0"
+  },
+  {
+    "id": "support.ch03.helper_integer_root_step_lower",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P090L048.exercise_3_18_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_integer_root_step_lower",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonIntegerRootStepLiesAboveTheRoot",
+    "purpose": "Newton Integer Root Step Lies Above The Root. Formal statement: theorem helper_integer_root_step_lower (p : ℕ) (hp : 0 < p) (r y : ℝ) (hr : 0 < r) (hy : 0 < y) : r ≤ exercise_3_18_step p (r^p) y"
+  },
+  {
+    "id": "support.ch03.helper_integer_root_step_decrease",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P090L048.exercise_3_18_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_integer_root_step_decrease",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonIntegerRootStepDecreasesAboveTheRoot",
+    "purpose": "Newton Integer Root Step Decreases Above The Root. Formal statement: theorem helper_integer_root_step_decrease (p : ℕ) (hp : 0 < p) (r y : ℝ) (hr : 0 < r) (hy : r ≤ y) : exercise_3_18_step p (r^p) y ≤ y"
+  },
+  {
+    "id": "support.ch03.helper_ternary_digits",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ternary_digits",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTernary.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ZeroTwoRealDigitsHaveFiniteTernaryEncoding",
+    "purpose": "Zero Two Real Digits Have Finite Ternary Encoding. Formal statement: theorem helper_ternary_digits (a : ℕ → ℝ) (ha : ∀ n,a n=0 ∨ a n=2) : ∃ d : ℕ → Fin 3, (∀ n,d n ≠ 1) ∧ (∀ n,(d n:ℝ)=a n)"
+  },
+  {
+    "id": "support.ch03.helper_completion_sequence_converges",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P091L033.exercise_3_24_sequences",
+      "support.ch03.helper_cauchy_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_sequence_converges",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequenceHasLimitInMathlibCompletion",
+    "purpose": "Cauchy Sequence Has Limit In Mathlib Completion. Formal statement: theorem helper_completion_sequence_converges {X : Type*} [MetricSpace X] (u : exercise_3_24_sequences X) : ∃ p : Completion X,Tendsto (fun n => (u.val n : Completion X)) atTop (𝓝 p)"
+  },
+  {
+    "id": "support.ch03.helper_completion_sequence_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P091L033.exercise_3_24_sequences",
+      "support.ch03.helper_completion_sequence_converges"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_sequence_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LimitOfEmbeddedMetricCauchySequence",
+    "purpose": "Limit Of Embedded Metric Cauchy Sequence. Formal statement: def helper_completion_sequence_limit {X : Type*} [MetricSpace X] (u : exercise_3_24_sequences X) : Completion X"
+  },
+  {
+    "id": "support.ch03.helper_completion_sequence_tendsto",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P091L033.exercise_3_24_sequences",
+      "support.ch03.helper_completion_sequence_converges",
+      "support.ch03.helper_completion_sequence_limit"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_sequence_tendsto",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EmbeddedCauchySequenceTendsToChosenLimit",
+    "purpose": "Embedded Cauchy Sequence Tends To Chosen Limit. Formal statement: theorem helper_completion_sequence_tendsto {X : Type*} [MetricSpace X] (u : exercise_3_24_sequences X) : Tendsto (fun n => (u.val n : Completion X)) atTop (𝓝 (helper_completion_sequence_limit u))"
+  },
+  {
+    "id": "support.ch03.helper_completion_distance_tendsto",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P091L033.exercise_3_24_sequences",
+      "support.ch03.helper_completion_sequence_limit",
+      "support.ch03.helper_completion_sequence_tendsto"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_distance_tendsto",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LimitOfPairedDistancesEqualsDistanceOfCompletionLimits",
+    "purpose": "Limit Of Paired Distances Equals Distance Of Completion Limits. Formal statement: theorem helper_completion_distance_tendsto {X : Type*} [MetricSpace X] (u v : exercise_3_24_sequences X) : Tendsto (fun n => dist (u.val n) (v.val n)) atTop (𝓝 (dist (helper_completion_sequence_limit u) (helper_completion_sequence_limit v)))"
+  },
+  {
+    "id": "support.ch03.helper_completion_equivalent_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P091L033.exercise_3_24_sequences",
+      "P091L033.exercise_3_24_equivalent",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_completion_sequence_limit",
+      "support.ch03.helper_completion_distance_tendsto"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_equivalent_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.VanishingDistanceExactlyWhenCompletionLimitsAgree",
+    "purpose": "Vanishing Distance Exactly When Completion Limits Agree. Formal statement: theorem helper_completion_equivalent_iff {X : Type*} [MetricSpace X] (u v : exercise_3_24_sequences X) : exercise_3_24_equivalent u v ↔ helper_completion_sequence_limit u=helper_completion_sequence_limit v"
+  },
+  {
+    "id": "support.ch03.helper_completion_quotient_map",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P091L033.exercise_3_24_space",
+      "support.ch03.helper_completion_sequence_limit",
+      "support.ch03.helper_completion_equivalent_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_quotient_map",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequenceQuotientMapsToMathlibCompletion",
+    "purpose": "Cauchy Sequence Quotient Maps To Mathlib Completion. Formal statement: def helper_completion_quotient_map {X : Type*} [MetricSpace X] : exercise_3_24_space X → Completion X"
+  },
+  {
+    "id": "support.ch03.helper_completion_quotient_injective",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_completion_equivalent_iff",
+      "support.ch03.helper_completion_quotient_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_quotient_injective",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.QuotientMapToMathlibCompletionIsInjective",
+    "purpose": "Quotient Map To Mathlib Completion Is Injective. Formal statement: theorem helper_completion_quotient_injective {X : Type*} [MetricSpace X] : Function.Injective (@helper_completion_quotient_map X _)"
+  },
+  {
+    "id": "support.ch03.helper_completion_quotient_surjective",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P061L037.definition_3_8",
+      "P091L033.exercise_3_24_setoid",
+      "support.ch03.helper_completion_sequence_tendsto",
+      "support.ch03.helper_completion_quotient_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_quotient_surjective",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.QuotientMapToMathlibCompletionIsSurjective",
+    "purpose": "Quotient Map To Mathlib Completion Is Surjective. Formal statement: theorem helper_completion_quotient_surjective {X : Type*} [MetricSpace X] : Function.Surjective (@helper_completion_quotient_map X _)"
+  },
+  {
+    "id": "support.ch03.helper_completion_quotient_isometry",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P091L033.exercise_3_24_space",
+      "support.ch03.helper_completion_quotient_map",
+      "support.ch03.helper_completion_quotient_injective",
+      "support.ch03.helper_completion_quotient_surjective"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_quotient_isometry",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequenceQuotientIsIsometricToMathlibCompletion",
+    "purpose": "Cauchy Sequence Quotient Is Isometric To Mathlib Completion. Formal statement: def helper_completion_quotient_isometry (X : Type*) [MetricSpace X] : exercise_3_24_space X ≃ᵢ Completion X where toEquiv := Equiv.ofBijective helper_completion_quotient_map ⟨helper_completion_quotient_injective,helper_completion_quotient_surjective⟩ isometry_toFun"
+  },
+  {
+    "id": "support.ch03.helper_completion_map_constant",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P091L033.exercise_3_24_constant",
+      "P091L033.exercise_3_24_embedding",
+      "support.ch03.helper_completion_sequence_tendsto",
+      "support.ch03.helper_completion_quotient_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_map_constant",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConstantSequenceClassMapsToTheCanonicalCompletionPoint",
+    "purpose": "Constant Sequence Class Maps To The Canonical Completion Point. Formal statement: theorem helper_completion_map_constant {X : Type*} [MetricSpace X] (p : X) : helper_completion_quotient_map (exercise_3_24_embedding p)=(p:Completion X)"
+  },
+  {
+    "id": "support.ch03.helper_rational_cast_isometry",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_rational_cast_isometry",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalCastIntoTheRealsIsAnIsometry",
+    "purpose": "Rational Cast Into The Reals Is An Isometry. Formal statement: theorem helper_rational_cast_isometry : Isometry (fun q : ℚ => (q:ℝ))"
   }
 ]

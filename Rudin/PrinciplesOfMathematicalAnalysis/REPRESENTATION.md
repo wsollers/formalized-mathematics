@@ -474,3 +474,20 @@ isometry into the first coordinate for all boundary counterexamples (k>0).
 Newton iteration is recursive, with index zero representing source x_1.
 Every division is justified by positivity; the limit, exact error recurrence,
 and numerical estimates are proved independently of floating-point evaluation.
+
+
+The fractional root iteration retains both parity subsequences; its absolute
+successive-error ratio tends to a strictly positive constant below one, while
+Newton's ratio tends to zero. Integer-root iteration is treated for every p>0
+and every positive initial value, including the p=1 immediate solution.
+The Cantor-series characterization uses real 0/2 digits and proves their finite
+ternary encoding, summability and equality with the Chapter 2 Cantor set.
+
+The completion in Exercise 24 is an actual Quotient of the subtype of Cauchy
+sequences, with the source's vanishing-distance relation. A proved bijection
+with UniformSpace.Completion induces the metric; its distance is proved to be
+the limit of paired representative distances, independently of representatives.
+The isometry then transfers completeness. Constant sequences give the source
+embedding, proved isometric, dense, and surjective for complete spaces.
+Exercise 25 extends the rational cast and proves a surjective isometry to ℝ;
+its composition with the quotient isometry preserves every rational value.

@@ -132291,11 +132291,234 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For alpha>1,x1>sqrt(alpha), x(n+1)=(alpha+xn)/(1+xn): odd subsequence decreases, even increases, both tend to sqrt(alpha). Compare linear convergence with Newton quadratic convergence.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P090L018.exercise_3_16_iterate",
+        "P090L034.exercise_3_17_iterate",
+        "P090L034.exercise_3_17_monotone",
+        "P090L034.exercise_3_17_limit",
+        "P090L034.exercise_3_17_linear_rate",
+        "P090L034.exercise_3_17_newton_rate"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_17",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingRationalSquareRootIteration",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalSquareRootIterationAndComparisonWithNewton",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "formal_statement": "theorem exercise_3_17 (a x : \u211d) (ha : 1 < a) (hx : Real.sqrt a < x) : (StrictAnti (fun n => exercise_3_17_iterate a x (2*n)) \u2227 StrictMono (fun n => exercise_3_17_iterate a x (2*n+1))) \u2227 definition_3_1 (exercise_3_17_iterate a x) (Real.sqrt a) \u2227 definition_3_1 (fun n => |(exercise_3_17_iterate a x (n+1)-Real.sqrt a)/ (exercise_3_17_iterate a x n-Real.sqrt a)|) ((Real.sqrt a-1)/(Real.sqrt a+1)) \u2227 definition_3_1 (fun n => (exercise_3_16_iterate a x (n+1)-Real.sqrt a)/ (exercise_3_16_iterate a x n-Real.sqrt a)) 0"
+    },
+    {
+      "id": "P090L034.exercise_3_17_alternating",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 34,
+        "line_end": 47
+      },
+      "original_identifier": "exercise 3 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For alpha>1,x1>sqrt(alpha), x(n+1)=(alpha+xn)/(1+xn): odd subsequence decreases, even increases, both tend to sqrt(alpha). Compare linear convergence with Newton quadratic convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P090L034.exercise_3_17_iterate",
+        "P090L034.exercise_3_17_positive",
+        "support.ch03.helper_fractional_error"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_17_alternating",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalSquareRootIteratesAlternateAroundTheRoot",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "formal_statement": "theorem exercise_3_17_alternating (a x : \u211d) (ha : 1 < a) (hx : Real.sqrt a < x) : \u2200 n, Real.sqrt a < exercise_3_17_iterate a x (2*n) \u2227 exercise_3_17_iterate a x (2*n+1) < Real.sqrt a"
+    },
+    {
+      "id": "P090L034.exercise_3_17_iterate",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 34,
+        "line_end": 47
+      },
+      "original_identifier": "exercise 3 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For alpha>1,x1>sqrt(alpha), x(n+1)=(alpha+xn)/(1+xn): odd subsequence decreases, even increases, both tend to sqrt(alpha). Compare linear convergence with Newton quadratic convergence.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_17_iterate",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalSquareRootIteration",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "formal_statement": "def exercise_3_17_iterate (a x : \u211d) : \u2115 \u2192 \u211d | 0 => x | n+1 => (a+exercise_3_17_iterate a x n)/(1+exercise_3_17_iterate a x n)"
+    },
+    {
+      "id": "P090L034.exercise_3_17_limit",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 34,
+        "line_end": 47
+      },
+      "original_identifier": "exercise 3 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For alpha>1,x1>sqrt(alpha), x(n+1)=(alpha+xn)/(1+xn): odd subsequence decreases, even increases, both tend to sqrt(alpha). Compare linear convergence with Newton quadratic convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P090L034.exercise_3_17_iterate",
+        "P090L034.exercise_3_17_positive",
+        "P090L034.exercise_3_17_alternating",
+        "P090L034.exercise_3_17_monotone",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_tendsto_even_odd",
+        "support.ch03.helper_fractional_two_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_17_limit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalSquareRootIterationConverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "formal_statement": "theorem exercise_3_17_limit (a x : \u211d) (ha : 1 < a) (hx : Real.sqrt a < x) : definition_3_1 (exercise_3_17_iterate a x) (Real.sqrt a)"
+    },
+    {
+      "id": "P090L034.exercise_3_17_linear_rate",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 34,
+        "line_end": 47
+      },
+      "original_identifier": "exercise 3 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For alpha>1,x1>sqrt(alpha), x(n+1)=(alpha+xn)/(1+xn): odd subsequence decreases, even increases, both tend to sqrt(alpha). Compare linear convergence with Newton quadratic convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P090L034.exercise_3_17_iterate",
+        "P090L034.exercise_3_17_positive",
+        "P090L034.exercise_3_17_limit",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_fractional_error",
+        "support.ch03.helper_fractional_error_ne_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_17_linear_rate",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalIterationHasStrictlyPositiveLinearErrorRatio",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "formal_statement": "theorem exercise_3_17_linear_rate (a x : \u211d) (ha : 1 < a) (hx : Real.sqrt a < x) : definition_3_1 (fun n => |(exercise_3_17_iterate a x (n+1)-Real.sqrt a)/ (exercise_3_17_iterate a x n-Real.sqrt a)|) ((Real.sqrt a-1)/(Real.sqrt a+1)) \u2227 0 < (Real.sqrt a-1)/(Real.sqrt a+1) \u2227 (Real.sqrt a-1)/(Real.sqrt a+1) < 1"
+    },
+    {
+      "id": "P090L034.exercise_3_17_monotone",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 34,
+        "line_end": 47
+      },
+      "original_identifier": "exercise 3 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For alpha>1,x1>sqrt(alpha), x(n+1)=(alpha+xn)/(1+xn): odd subsequence decreases, even increases, both tend to sqrt(alpha). Compare linear convergence with Newton quadratic convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P090L034.exercise_3_17_iterate",
+        "P090L034.exercise_3_17_positive",
+        "P090L034.exercise_3_17_alternating",
+        "support.ch03.helper_fractional_two_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_17_monotone",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OddFractionalIteratesDecreaseAndEvenIteratesIncrease",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "formal_statement": "theorem exercise_3_17_monotone (a x : \u211d) (ha : 1 < a) (hx : Real.sqrt a < x) : StrictAnti (fun n => exercise_3_17_iterate a x (2*n)) \u2227 StrictMono (fun n => exercise_3_17_iterate a x (2*n+1))"
+    },
+    {
+      "id": "P090L034.exercise_3_17_newton_rate",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 34,
+        "line_end": 47
+      },
+      "original_identifier": "exercise 3 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For alpha>1,x1>sqrt(alpha), x(n+1)=(alpha+xn)/(1+xn): odd subsequence decreases, even increases, both tend to sqrt(alpha). Compare linear convergence with Newton quadratic convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P090L018.exercise_3_16_iterate",
+        "P090L018.exercise_3_16_above",
+        "P090L018.exercise_3_16_limit",
+        "P090L018.exercise_3_16_error",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_17_newton_rate",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonIterationHasVanishingSuccessiveErrorRatio",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "formal_statement": "theorem exercise_3_17_newton_rate (a x : \u211d) (ha : 1 < a) (hx : Real.sqrt a < x) : definition_3_1 (fun n => (exercise_3_16_iterate a x (n+1)-Real.sqrt a)/ (exercise_3_16_iterate a x n-Real.sqrt a)) 0"
+    },
+    {
+      "id": "P090L034.exercise_3_17_positive",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 34,
+        "line_end": 47
+      },
+      "original_identifier": "exercise 3 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For alpha>1,x1>sqrt(alpha), x(n+1)=(alpha+xn)/(1+xn): odd subsequence decreases, even increases, both tend to sqrt(alpha). Compare linear convergence with Newton quadratic convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P090L034.exercise_3_17_iterate"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_17_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalSquareRootIteratesArePositive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "formal_statement": "theorem exercise_3_17_positive (a x : \u211d) (ha : 1 < a) (hx : Real.sqrt a < x) : \u2200 n, 0 < exercise_3_17_iterate a x n"
+    },
+    {
+      "id": "P090L034.exercise_3_17_recursion_identity",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 34,
+        "line_end": 47
+      },
+      "original_identifier": "exercise 3 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For alpha>1,x1>sqrt(alpha), x(n+1)=(alpha+xn)/(1+xn): odd subsequence decreases, even increases, both tend to sqrt(alpha). Compare linear convergence with Newton quadratic convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P090L034.exercise_3_17_iterate",
+        "P090L034.exercise_3_17_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_17_recursion_identity",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalSquareRootRecursionDifferenceForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "formal_statement": "theorem exercise_3_17_recursion_identity (a x : \u211d) (ha : 1 < a) (hx : Real.sqrt a < x) (n : \u2115) : exercise_3_17_iterate a x (n+1) = exercise_3_17_iterate a x n + (a-exercise_3_17_iterate a x n^2)/(1+exercise_3_17_iterate a x n)"
     },
     {
       "id": "P090L048.exercise_3_18",
@@ -132312,11 +132535,194 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Generalize Newton update to ((p-1)/p)xn+(alpha/p)xn^(1-p), for positive integer p and positive initial value as inherited; describe monotonicity after the first step and convergence to the positive pth root, including p=1.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P090L048.exercise_3_18_iterate",
+        "P090L048.exercise_3_18_positive_and_above",
+        "P090L048.exercise_3_18_decreasing_tail",
+        "P090L048.exercise_3_18_limit"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_18",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonPositiveIntegerRootIteration",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BehaviorOfNewtonIterationForPositiveIntegerRoots",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+      "formal_statement": "theorem exercise_3_18 (p : \u2115) (hp : 0 < p) (a x : \u211d) (ha : 0 < a) (hx : 0 < x) : (\u2200 n, 0 < exercise_3_18_iterate p a x n) \u2227 (\u2200 n, a^((p:\u211d)\u207b\u00b9) \u2264 exercise_3_18_iterate p a x (n+1)) \u2227 Antitone (fun n => exercise_3_18_iterate p a x (n+1)) \u2227 definition_3_1 (exercise_3_18_iterate p a x) (a^((p:\u211d)\u207b\u00b9))"
+    },
+    {
+      "id": "P090L048.exercise_3_18_decreasing_tail",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 48,
+        "line_end": 55
+      },
+      "original_identifier": "exercise 3 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Generalize Newton update to ((p-1)/p)xn+(alpha/p)xn^(1-p), for positive integer p and positive initial value as inherited; describe monotonicity after the first step and convergence to the positive pth root, including p=1.",
+      "status": "verified",
+      "dependencies": [
+        "P090L048.exercise_3_18_iterate",
+        "P090L048.exercise_3_18_positive_and_above",
+        "support.ch03.helper_integer_root_step_decrease"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_18_decreasing_tail",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IntegerRootNewtonTailIsNonincreasing",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+      "formal_statement": "theorem exercise_3_18_decreasing_tail (p : \u2115) (hp : 0 < p) (a x : \u211d) (ha : 0 < a) (hx : 0 < x) : Antitone (fun n => exercise_3_18_iterate p a x (n+1))"
+    },
+    {
+      "id": "P090L048.exercise_3_18_iterate",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 48,
+        "line_end": 55
+      },
+      "original_identifier": "exercise 3 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Generalize Newton update to ((p-1)/p)xn+(alpha/p)xn^(1-p), for positive integer p and positive initial value as inherited; describe monotonicity after the first step and convergence to the positive pth root, including p=1.",
+      "status": "verified",
+      "dependencies": [
+        "P090L048.exercise_3_18_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_18_iterate",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonPositiveIntegerRootSequence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+      "formal_statement": "def exercise_3_18_iterate (p : \u2115) (a x : \u211d) : \u2115 \u2192 \u211d | 0 => x | n+1 => exercise_3_18_step p a (exercise_3_18_iterate p a x n)"
+    },
+    {
+      "id": "P090L048.exercise_3_18_limit",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 48,
+        "line_end": 55
+      },
+      "original_identifier": "exercise 3 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Generalize Newton update to ((p-1)/p)xn+(alpha/p)xn^(1-p), for positive integer p and positive initial value as inherited; describe monotonicity after the first step and convergence to the positive pth root, including p=1.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P090L048.exercise_3_18_step",
+        "P090L048.exercise_3_18_iterate",
+        "P090L048.exercise_3_18_positive_and_above",
+        "P090L048.exercise_3_18_decreasing_tail",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_18_limit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IntegerRootNewtonIterationConverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+      "formal_statement": "theorem exercise_3_18_limit (p : \u2115) (hp : 0 < p) (a x : \u211d) (ha : 0 < a) (hx : 0 < x) : definition_3_1 (exercise_3_18_iterate p a x) (a^((p:\u211d)\u207b\u00b9))"
+    },
+    {
+      "id": "P090L048.exercise_3_18_one",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 48,
+        "line_end": 55
+      },
+      "original_identifier": "exercise 3 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Generalize Newton update to ((p-1)/p)xn+(alpha/p)xn^(1-p), for positive integer p and positive initial value as inherited; describe monotonicity after the first step and convergence to the positive pth root, including p=1.",
+      "status": "verified",
+      "dependencies": [
+        "P090L048.exercise_3_18_step",
+        "P090L048.exercise_3_18_iterate"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_18_one",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FirstRootNewtonIterationReachesTheAnswerImmediately",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+      "formal_statement": "theorem exercise_3_18_one (a x : \u211d) (n : \u2115) : exercise_3_18_iterate 1 a x (n+1)=a"
+    },
+    {
+      "id": "P090L048.exercise_3_18_positive_and_above",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 48,
+        "line_end": 55
+      },
+      "original_identifier": "exercise 3 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Generalize Newton update to ((p-1)/p)xn+(alpha/p)xn^(1-p), for positive integer p and positive initial value as inherited; describe monotonicity after the first step and convergence to the positive pth root, including p=1.",
+      "status": "verified",
+      "dependencies": [
+        "P090L048.exercise_3_18_iterate",
+        "support.ch03.helper_integer_root_step_lower"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_18_positive_and_above",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IntegerRootNewtonIteratesArePositiveAndAboveAfterOneStep",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+      "formal_statement": "theorem exercise_3_18_positive_and_above (p : \u2115) (hp : 0 < p) (a x : \u211d) (ha : 0 < a) (hx : 0 < x) : (\u2200 n, 0 < exercise_3_18_iterate p a x n) \u2227 (\u2200 n, a^((p:\u211d)\u207b\u00b9) \u2264 exercise_3_18_iterate p a x (n+1))"
+    },
+    {
+      "id": "P090L048.exercise_3_18_source_recursion",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 48,
+        "line_end": 55
+      },
+      "original_identifier": "exercise 3 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Generalize Newton update to ((p-1)/p)xn+(alpha/p)xn^(1-p), for positive integer p and positive initial value as inherited; describe monotonicity after the first step and convergence to the positive pth root, including p=1.",
+      "status": "verified",
+      "dependencies": [
+        "P090L048.exercise_3_18_step",
+        "P090L048.exercise_3_18_iterate"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_18_source_recursion",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IntegerRootIterationMatchesThePrintedRecursion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+      "formal_statement": "theorem exercise_3_18_source_recursion (p : \u2115) (hp : 0 < p) (a x : \u211d) (n : \u2115) : exercise_3_18_iterate p a x (n+1) = (((p:\u211d)-1)/p)*exercise_3_18_iterate p a x n + (a/p)*exercise_3_18_iterate p a x n^(-(p:\u2124)+1)"
+    },
+    {
+      "id": "P090L048.exercise_3_18_step",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 48,
+        "line_end": 55
+      },
+      "original_identifier": "exercise 3 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Generalize Newton update to ((p-1)/p)xn+(alpha/p)xn^(1-p), for positive integer p and positive initial value as inherited; describe monotonicity after the first step and convergence to the positive pth root, including p=1.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_18_step",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonPositiveIntegerRootStep",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+      "formal_statement": "def exercise_3_18_step (p : \u2115) (a y : \u211d) : \u211d"
     },
     {
       "id": "P090L056.exercise_3_19",
@@ -132333,11 +132739,66 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The image of all sequences of ternary digits zero or two under sum an/3^n is exactly the previously defined Cantor set.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P050L045.definition_2_44",
+        "P090L056.exercise_3_19_value",
+        "support.ch02.helper_cantor_eq",
+        "support.ch03.helper_ternary_digits"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_19",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CantorSetAsZeroTwoTernarySeries",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CantorSetIsExactlyTheSetOfZeroTwoTernarySeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTernary.lean",
+      "formal_statement": "theorem exercise_3_19 : {x : \u211d | \u2203 a : \u2115 \u2192 \u211d,(\u2200 n,a n=0 \u2228 a n=2) \u2227 exercise_3_19_value a=x} = Chapter02.definition_2_44"
+    },
+    {
+      "id": "P090L056.exercise_3_19_summable",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 56,
+        "line_end": 58
+      },
+      "original_identifier": "exercise 3 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The image of all sequences of ternary digits zero or two under sum an/3^n is exactly the previously defined Cantor set.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P090L056.exercise_3_19_value",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_ternary_digits"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_19_summable",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ZeroTwoTernarySeriesConvergesToItsValue",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTernary.lean",
+      "formal_statement": "theorem exercise_3_19_summable (a : \u2115 \u2192 \u211d) (ha : \u2200 n,a n=0 \u2228 a n=2) : Summable (fun n => a n/(3:\u211d)^(n+1)) \u2227 definition_3_21 (fun n => a n/(3:\u211d)^(n+1)) (exercise_3_19_value a)"
+    },
+    {
+      "id": "P090L056.exercise_3_19_value",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 90,
+        "printed_page": "81",
+        "line_start": 56,
+        "line_end": 58
+      },
+      "original_identifier": "exercise 3 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The image of all sequences of ternary digits zero or two under sum an/3^n is exactly the previously defined Cantor set.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_19_value",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ValueOfZeroTwoTernarySeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTernary.lean",
+      "formal_statement": "def exercise_3_19_value (a : \u2115 \u2192 \u211d) : \u211d := \u2211' n,a n/(3:\u211d)^(n+1)"
     },
     {
       "id": "P091L009.exercise_3_20",
@@ -132354,11 +132815,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A Cauchy sequence with a subsequence converging to p itself converges to p.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P061L037.definition_3_8",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_cauchy_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_20",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequenceWithConvergentSubsequenceConverges",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompleteSpaces.lean",
+      "formal_statement": "theorem exercise_3_20 {X : Type*} [MetricSpace X] (u : \u2115 \u2192 X) (p : X) (hu : definition_3_8 u) (\u03c6 : \u2115 \u2192 \u2115) (h\u03c6 : StrictMono \u03c6) (hsub : definition_3_1 (u \u2218 \u03c6) p) : definition_3_1 u p"
     },
     {
       "id": "P091L011.exercise_3_21",
@@ -132375,11 +132842,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Nested nonempty closed bounded subsets of a complete metric space with diameters tending to zero have singleton intersection.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P061L045.definition_3_9",
+        "support.ch03.helper_diameter_eq"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_21",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NestedClosedShrinkingSetsInCompleteMetricSpace",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NestedClosedSetsWithVanishingDiametersHaveSingletonIntersection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompleteSpaces.lean",
+      "formal_statement": "theorem exercise_3_21 {X : Type*} [MetricSpace X] [CompleteSpace X] (E : \u2115 \u2192 Set X) (hclosed : \u2200 n,IsClosed (E n)) (hne : \u2200 n,(E n).Nonempty) (hn : Antitone E) (hd : Tendsto (fun n => definition_3_9 (E n)) atTop (\ud835\udcdd 0)) : \u2203 p,(\u22c2 n,E n)={p}"
     },
     {
       "id": "P091L020.exercise_3_22",
@@ -132396,11 +132867,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "In a nonempty complete metric space, a countable intersection of dense open sets is nonempty and dense; the hint uses nested shrinking neighborhoods and Exercise21.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P041L024.definition_2_18f",
+        "P041L037.definition_2_18j",
+        "support.ch02.helper_open_iff",
+        "support.ch02.helper_dense_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_22",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompleteMetricBaireCategoryTheorem",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BaireTheoremForNonemptyCompleteMetricSpaces",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompleteSpaces.lean",
+      "formal_statement": "theorem exercise_3_22 {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X] (G : \u2115 \u2192 Set X) (ho : \u2200 n,Chapter02.definition_2_18f (G n)) (hd : \u2200 n,Chapter02.definition_2_18j (G n)) : Chapter02.definition_2_18j (\u22c2 n,G n) \u2227 (\u22c2 n,G n).Nonempty"
     },
     {
       "id": "P091L025.exercise_3_23",
@@ -132417,11 +132894,63 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For Cauchy pn,qn, the real sequence d(pn,qn) converges; include the three-term triangle and reverse distance-difference estimates.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P061L037.definition_3_8",
+        "P056L012.converges",
+        "P091L025.exercise_3_23_difference",
+        "support.ch03.helper_limit_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_23",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DistancesBetweenCauchySequencesConverge",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompleteSpaces.lean",
+      "formal_statement": "theorem exercise_3_23 {X : Type*} [MetricSpace X] (u v : \u2115 \u2192 X) (hu : definition_3_8 u) (hv : definition_3_8 v) : converges (fun n => dist (u n) (v n))"
+    },
+    {
+      "id": "P091L025.exercise_3_23_difference",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 25,
+        "line_end": 32
+      },
+      "original_identifier": "exercise 3 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For Cauchy pn,qn, the real sequence d(pn,qn) converges; include the three-term triangle and reverse distance-difference estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P091L025.exercise_3_23_triangle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_23_difference",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DifferenceOfPairedDistancesIsControlledByCauchyDifferences",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompleteSpaces.lean",
+      "formal_statement": "theorem exercise_3_23_difference {X : Type*} [MetricSpace X] (u v : \u2115 \u2192 X) (m n : \u2115) : |dist (u n) (v n)-dist (u m) (v m)| \u2264 dist (u n) (u m)+dist (v n) (v m)"
+    },
+    {
+      "id": "P091L025.exercise_3_23_triangle",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 25,
+        "line_end": 32
+      },
+      "original_identifier": "exercise 3 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For Cauchy pn,qn, the real sequence d(pn,qn) converges; include the three-term triangle and reverse distance-difference estimates.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_23_triangle",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ThreeTermBoundForDistancesBetweenTwoSequences",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompleteSpaces.lean",
+      "formal_statement": "theorem exercise_3_23_triangle {X : Type*} [MetricSpace X] (u v : \u2115 \u2192 X) (m n : \u2115) : dist (u n) (v n) \u2264 dist (u n) (u m)+dist (u m) (v m)+dist (v m) (v n)"
     },
     {
       "id": "P091L033.exercise_3_24",
@@ -132438,11 +132967,382 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_equivalent",
+        "P091L033.exercise_3_24a",
+        "P091L033.exercise_3_24_space",
+        "P091L033.exercise_3_24c",
+        "P091L033.exercise_3_24_embedding",
+        "P091L033.exercise_3_24d",
+        "P091L033.exercise_3_24e_dense",
+        "P091L033.exercise_3_24e_surjective"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MetricCompletionByCauchySequenceClasses",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompletionByEquivalenceClassesOfCauchySequences",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "theorem exercise_3_24 (X : Type*) [MetricSpace X] : Equivalence (@exercise_3_24_equivalent X _) \u2227 CompleteSpace (exercise_3_24_space X) \u2227 Isometry (@exercise_3_24_embedding X _) \u2227 DenseRange (@exercise_3_24_embedding X _) \u2227 (CompleteSpace X \u2192 Function.Surjective (@exercise_3_24_embedding X _))"
+    },
+    {
+      "id": "P091L033.exercise_3_24_constant",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_sequences"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24_constant",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConstantCauchySequenceAtAPoint",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "def exercise_3_24_constant {X : Type*} [MetricSpace X] (p : X) : exercise_3_24_sequences X"
+    },
+    {
+      "id": "P091L033.exercise_3_24_embedding",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_setoid",
+        "P091L033.exercise_3_24_space",
+        "P091L033.exercise_3_24_constant"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24_embedding",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CanonicalEmbeddingIntoTheCauchySequenceCompletion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "def exercise_3_24_embedding {X : Type*} [MetricSpace X] (p : X) : exercise_3_24_space X"
+    },
+    {
+      "id": "P091L033.exercise_3_24_equivalent",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P091L033.exercise_3_24_sequences"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24_equivalent",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequencesEquivalentWhenDistancesVanish",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "def exercise_3_24_equivalent {X : Type*} [MetricSpace X] (u v : exercise_3_24_sequences X) : Prop"
+    },
+    {
+      "id": "P091L033.exercise_3_24_metric",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_space",
+        "support.ch03.helper_completion_quotient_map",
+        "support.ch03.helper_completion_quotient_injective"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24_metric",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MetricOnTheCauchySequenceQuotient",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "def exercise_3_24_metric (X : Type*) [MetricSpace X] : MetricSpace (exercise_3_24_space X)"
+    },
+    {
+      "id": "P091L033.exercise_3_24_sequences",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P061L037.definition_3_8"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24_sequences",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SpaceOfMetricCauchySequences",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "def exercise_3_24_sequences (X : Type*) [MetricSpace X] := {u : \u2115 \u2192 X // definition_3_8 u}"
+    },
+    {
+      "id": "P091L033.exercise_3_24_setoid",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_sequences",
+        "P091L033.exercise_3_24_equivalent",
+        "P091L033.exercise_3_24a"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24_setoid",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SetoidOfEquivalentMetricCauchySequences",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "def exercise_3_24_setoid (X : Type*) [MetricSpace X] : Setoid (exercise_3_24_sequences X) where r := exercise_3_24_equivalent iseqv := exercise_3_24a"
+    },
+    {
+      "id": "P091L033.exercise_3_24_space",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_setoid"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24_space",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompletionAsQuotientOfMetricCauchySequences",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "def exercise_3_24_space (X : Type*) [MetricSpace X] := Quotient (exercise_3_24_setoid X)"
+    },
+    {
+      "id": "P091L033.exercise_3_24a",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_equivalent",
+        "support.ch03.helper_completion_equivalent_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.VanishingCauchyDistanceIsAnEquivalenceRelation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "theorem exercise_3_24a {X : Type*} [MetricSpace X] : Equivalence (@exercise_3_24_equivalent X _)"
+    },
+    {
+      "id": "P091L033.exercise_3_24b",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P091L033.exercise_3_24_sequences",
+        "P091L033.exercise_3_24_setoid",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_completion_distance_tendsto"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.QuotientMetricEqualsLimitOfRepresentativeDistances",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "theorem exercise_3_24b {X : Type*} [MetricSpace X] (u v : exercise_3_24_sequences X) : definition_3_1 (fun n => dist (u.val n) (v.val n)) (dist (Quotient.mk (exercise_3_24_setoid X) u) (Quotient.mk (exercise_3_24_setoid X) v))"
+    },
+    {
+      "id": "P091L033.exercise_3_24b_independent",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_sequences",
+        "P091L033.exercise_3_24_equivalent",
+        "P091L033.exercise_3_24_setoid"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24b_independent",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompletionDistanceIsIndependentOfCauchyRepresentatives",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "theorem exercise_3_24b_independent {X : Type*} [MetricSpace X] (u v u' v' : exercise_3_24_sequences X) (hu : exercise_3_24_equivalent u u') (hv : exercise_3_24_equivalent v v') : dist (Quotient.mk (exercise_3_24_setoid X) u) (Quotient.mk (exercise_3_24_setoid X) v) = dist (Quotient.mk (exercise_3_24_setoid X) u') (Quotient.mk (exercise_3_24_setoid X) v')"
+    },
+    {
+      "id": "P091L033.exercise_3_24c",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_space",
+        "support.ch03.helper_completion_quotient_isometry"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequenceQuotientIsComplete",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "theorem exercise_3_24c (X : Type*) [MetricSpace X] : CompleteSpace (exercise_3_24_space X)"
+    },
+    {
+      "id": "P091L033.exercise_3_24d",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_embedding",
+        "support.ch03.helper_completion_quotient_map",
+        "support.ch03.helper_completion_map_constant"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CanonicalCompletionEmbeddingIsAnIsometry",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "theorem exercise_3_24d {X : Type*} [MetricSpace X] : Isometry (@exercise_3_24_embedding X _)"
+    },
+    {
+      "id": "P091L033.exercise_3_24e_dense",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_embedding",
+        "support.ch03.helper_completion_sequence_limit",
+        "support.ch03.helper_completion_sequence_tendsto",
+        "support.ch03.helper_completion_quotient_map",
+        "support.ch03.helper_completion_quotient_isometry",
+        "support.ch03.helper_completion_map_constant"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24e_dense",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CanonicalCompletionEmbeddingHasDenseRange",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "theorem exercise_3_24e_dense {X : Type*} [MetricSpace X] : DenseRange (@exercise_3_24_embedding X _)"
+    },
+    {
+      "id": "P091L033.exercise_3_24e_surjective",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 33,
+        "line_end": 64
+      },
+      "original_identifier": "exercise 3 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define equivalence by distance tending to zero; prove equivalence relation, well-defined limiting distance on quotient and all metric axioms, completeness, isometric constant-sequence embedding, density, and surjectivity when the original space is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_constant",
+        "P091L033.exercise_3_24_embedding",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_cauchy_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_24e_surjective",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CompletionEmbeddingIsOntoForCompleteSpaces",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "formal_statement": "theorem exercise_3_24e_surjective {X : Type*} [MetricSpace X] [CompleteSpace X] : Function.Surjective (@exercise_3_24_embedding X _)"
     },
     {
       "id": "P091L066.exercise_3_25",
@@ -132459,11 +133359,145 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Identify the metric completion of the rational numbers with the real line by a surjective isometry preserving rational embeddings.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P091L033.exercise_3_24_space",
+        "P091L066.exercise_3_25_extension",
+        "P091L066.exercise_3_25_isometry",
+        "P091L066.exercise_3_25_surjective",
+        "support.ch03.helper_completion_quotient_isometry"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_25",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalMetricCompletionIsReal",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.TheCompletionOfTheRationalsIsTheRealLine",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
+      "formal_statement": "def exercise_3_25 : exercise_3_24_space \u211a \u2243\u1d62 \u211d"
+    },
+    {
+      "id": "P091L066.exercise_3_25_cast",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 66,
+        "line_end": 67
+      },
+      "original_identifier": "exercise 3 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Identify the metric completion of the rational numbers with the real line by a surjective isometry preserving rational embeddings.",
+      "status": "verified",
+      "dependencies": [
+        "P091L066.exercise_3_25_extension",
+        "support.ch03.helper_rational_cast_isometry"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_25_cast",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalCompletionMapPreservesRationalValues",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
+      "formal_statement": "theorem exercise_3_25_cast (q : \u211a) : exercise_3_25_extension (q:Completion \u211a)=(q:\u211d)"
+    },
+    {
+      "id": "P091L066.exercise_3_25_extension",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 66,
+        "line_end": 67
+      },
+      "original_identifier": "exercise 3 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Identify the metric completion of the rational numbers with the real line by a surjective isometry preserving rational embeddings.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_25_extension",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ExtensionOfRationalCastToTheCompletion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
+      "formal_statement": "def exercise_3_25_extension : Completion \u211a \u2192 \u211d := Completion.extension (fun q : \u211a => (q:\u211d))"
+    },
+    {
+      "id": "P091L066.exercise_3_25_isometry",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 66,
+        "line_end": 67
+      },
+      "original_identifier": "exercise 3 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Identify the metric completion of the rational numbers with the real line by a surjective isometry preserving rational embeddings.",
+      "status": "verified",
+      "dependencies": [
+        "P091L066.exercise_3_25_extension",
+        "support.ch03.helper_rational_cast_isometry"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_25_isometry",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalCompletionEmbedsIsometricallyIntoTheReals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
+      "formal_statement": "theorem exercise_3_25_isometry : Isometry exercise_3_25_extension := helper_rational_cast_isometry.completion_extension"
+    },
+    {
+      "id": "P091L066.exercise_3_25_preserves_embedding",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 66,
+        "line_end": 67
+      },
+      "original_identifier": "exercise 3 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Identify the metric completion of the rational numbers with the real line by a surjective isometry preserving rational embeddings.",
+      "status": "verified",
+      "dependencies": [
+        "P091L066.exercise_3_25",
+        "P091L033.exercise_3_24_embedding",
+        "P091L066.exercise_3_25_extension",
+        "P091L066.exercise_3_25_cast",
+        "support.ch03.helper_completion_quotient_map",
+        "support.ch03.helper_completion_map_constant"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_25_preserves_embedding",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalCauchyClassCorrespondsToItsRealValue",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
+      "formal_statement": "theorem exercise_3_25_preserves_embedding (q : \u211a) : exercise_3_25 (exercise_3_24_embedding q)=(q:\u211d)"
+    },
+    {
+      "id": "P091L066.exercise_3_25_surjective",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 91,
+        "printed_page": "82",
+        "line_start": 66,
+        "line_end": 67
+      },
+      "original_identifier": "exercise 3 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Identify the metric completion of the rational numbers with the real line by a surjective isometry preserving rational embeddings.",
+      "status": "verified",
+      "dependencies": [
+        "P091L066.exercise_3_25_extension",
+        "P091L066.exercise_3_25_isometry",
+        "P091L066.exercise_3_25_cast"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_25_surjective",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryRealNumberComesFromTheRationalCompletion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
+      "formal_statement": "theorem exercise_3_25_surjective : Function.Surjective exercise_3_25_extension"
     },
     {
       "id": "P092L001",
@@ -225877,7 +226911,24 @@
         "P090L018.exercise_3_16_limit",
         "P090L018.exercise_3_16_error",
         "P090L018.exercise_3_16_double_exponential",
-        "P090L018.exercise_3_16_numeric"
+        "P090L018.exercise_3_16_numeric",
+        "P090L034.exercise_3_17_iterate",
+        "P090L034.exercise_3_17_positive",
+        "P090L034.exercise_3_17_alternating",
+        "P090L034.exercise_3_17_monotone",
+        "P090L034.exercise_3_17_limit",
+        "P090L034.exercise_3_17_linear_rate",
+        "P090L034.exercise_3_17_newton_rate",
+        "P090L034.exercise_3_17_recursion_identity",
+        "P090L048.exercise_3_18_step",
+        "P090L048.exercise_3_18_iterate",
+        "P090L048.exercise_3_18_positive_and_above",
+        "P090L048.exercise_3_18_decreasing_tail",
+        "P090L048.exercise_3_18_limit",
+        "P090L048.exercise_3_18_one",
+        "P090L048.exercise_3_18_source_recursion",
+        "P090L056.exercise_3_19_value",
+        "P090L056.exercise_3_19_summable"
       ],
       "excluded_ids": [
         "P090L001",
@@ -225915,7 +226966,28 @@
         "P091L020.exercise_3_22",
         "P091L025.exercise_3_23",
         "P091L033.exercise_3_24",
-        "P091L066.exercise_3_25"
+        "P091L066.exercise_3_25",
+        "P091L025.exercise_3_23_triangle",
+        "P091L025.exercise_3_23_difference",
+        "P091L033.exercise_3_24_sequences",
+        "P091L033.exercise_3_24_equivalent",
+        "P091L033.exercise_3_24a",
+        "P091L033.exercise_3_24_setoid",
+        "P091L033.exercise_3_24_space",
+        "P091L033.exercise_3_24_metric",
+        "P091L033.exercise_3_24b",
+        "P091L033.exercise_3_24b_independent",
+        "P091L033.exercise_3_24c",
+        "P091L033.exercise_3_24_constant",
+        "P091L033.exercise_3_24_embedding",
+        "P091L033.exercise_3_24d",
+        "P091L033.exercise_3_24e_dense",
+        "P091L033.exercise_3_24e_surjective",
+        "P091L066.exercise_3_25_extension",
+        "P091L066.exercise_3_25_isometry",
+        "P091L066.exercise_3_25_cast",
+        "P091L066.exercise_3_25_surjective",
+        "P091L066.exercise_3_25_preserves_embedding"
       ],
       "excluded_ids": [
         "P091L001",
@@ -228586,6 +229658,226 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesNewton.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ExactNewtonSquareRootError",
       "purpose": "Exact Newton Square Root Error. Formal statement: theorem helper_newton_error (a x : \u211d) (ha : 0 \u2264 a) (hx : x \u2260 0) : (x+a/x)/2-Real.sqrt a = (x-Real.sqrt a)^2/(2*x)"
+    },
+    {
+      "id": "support.ch03.helper_fractional_error",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_fractional_error",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalSquareRootErrorIdentity",
+      "purpose": "Fractional Square Root Error Identity. Formal statement: theorem helper_fractional_error (a y : \u211d) (ha : 0 \u2264 a) (hy : 0 < y) : (a+y)/(1+y)-Real.sqrt a = (1-Real.sqrt a)*(y-Real.sqrt a)/(1+y)"
+    },
+    {
+      "id": "support.ch03.helper_fractional_two_step",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_fractional_two_step",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.TwoStepFractionalSquareRootDifference",
+      "purpose": "Two Step Fractional Square Root Difference. Formal statement: theorem helper_fractional_two_step (a y : \u211d) (ha : 0 < a) (hy : 0 < y) : (a+(a+y)/(1+y))/(1+(a+y)/(1+y))-y = 2*(a-y^2)/(1+a+2*y)"
+    },
+    {
+      "id": "support.ch03.helper_fractional_error_ne_zero",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P090L034.exercise_3_17_iterate",
+        "P090L034.exercise_3_17_positive",
+        "support.ch03.helper_fractional_error"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_fractional_error_ne_zero",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesFractional.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FractionalIteratesNeverReachTheRootExactly",
+      "purpose": "Fractional Iterates Never Reach The Root Exactly. Formal statement: theorem helper_fractional_error_ne_zero (a x : \u211d) (ha : 1 < a) (hx : Real.sqrt a < x) : \u2200 n, exercise_3_17_iterate a x n-Real.sqrt a \u2260 0"
+    },
+    {
+      "id": "support.ch03.helper_integer_root_step_lower",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P090L048.exercise_3_18_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_integer_root_step_lower",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonIntegerRootStepLiesAboveTheRoot",
+      "purpose": "Newton Integer Root Step Lies Above The Root. Formal statement: theorem helper_integer_root_step_lower (p : \u2115) (hp : 0 < p) (r y : \u211d) (hr : 0 < r) (hy : 0 < y) : r \u2264 exercise_3_18_step p (r^p) y"
+    },
+    {
+      "id": "support.ch03.helper_integer_root_step_decrease",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P090L048.exercise_3_18_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_integer_root_step_decrease",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesIntegerRoots.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NewtonIntegerRootStepDecreasesAboveTheRoot",
+      "purpose": "Newton Integer Root Step Decreases Above The Root. Formal statement: theorem helper_integer_root_step_decrease (p : \u2115) (hp : 0 < p) (r y : \u211d) (hr : 0 < r) (hy : r \u2264 y) : exercise_3_18_step p (r^p) y \u2264 y"
+    },
+    {
+      "id": "support.ch03.helper_ternary_digits",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ternary_digits",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTernary.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ZeroTwoRealDigitsHaveFiniteTernaryEncoding",
+      "purpose": "Zero Two Real Digits Have Finite Ternary Encoding. Formal statement: theorem helper_ternary_digits (a : \u2115 \u2192 \u211d) (ha : \u2200 n,a n=0 \u2228 a n=2) : \u2203 d : \u2115 \u2192 Fin 3, (\u2200 n,d n \u2260 1) \u2227 (\u2200 n,(d n:\u211d)=a n)"
+    },
+    {
+      "id": "support.ch03.helper_completion_sequence_converges",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P091L033.exercise_3_24_sequences",
+        "support.ch03.helper_cauchy_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_sequence_converges",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequenceHasLimitInMathlibCompletion",
+      "purpose": "Cauchy Sequence Has Limit In Mathlib Completion. Formal statement: theorem helper_completion_sequence_converges {X : Type*} [MetricSpace X] (u : exercise_3_24_sequences X) : \u2203 p : Completion X,Tendsto (fun n => (u.val n : Completion X)) atTop (\ud835\udcdd p)"
+    },
+    {
+      "id": "support.ch03.helper_completion_sequence_limit",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P091L033.exercise_3_24_sequences",
+        "support.ch03.helper_completion_sequence_converges"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_sequence_limit",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LimitOfEmbeddedMetricCauchySequence",
+      "purpose": "Limit Of Embedded Metric Cauchy Sequence. Formal statement: def helper_completion_sequence_limit {X : Type*} [MetricSpace X] (u : exercise_3_24_sequences X) : Completion X"
+    },
+    {
+      "id": "support.ch03.helper_completion_sequence_tendsto",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P091L033.exercise_3_24_sequences",
+        "support.ch03.helper_completion_sequence_converges",
+        "support.ch03.helper_completion_sequence_limit"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_sequence_tendsto",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EmbeddedCauchySequenceTendsToChosenLimit",
+      "purpose": "Embedded Cauchy Sequence Tends To Chosen Limit. Formal statement: theorem helper_completion_sequence_tendsto {X : Type*} [MetricSpace X] (u : exercise_3_24_sequences X) : Tendsto (fun n => (u.val n : Completion X)) atTop (\ud835\udcdd (helper_completion_sequence_limit u))"
+    },
+    {
+      "id": "support.ch03.helper_completion_distance_tendsto",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P091L033.exercise_3_24_sequences",
+        "support.ch03.helper_completion_sequence_limit",
+        "support.ch03.helper_completion_sequence_tendsto"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_distance_tendsto",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LimitOfPairedDistancesEqualsDistanceOfCompletionLimits",
+      "purpose": "Limit Of Paired Distances Equals Distance Of Completion Limits. Formal statement: theorem helper_completion_distance_tendsto {X : Type*} [MetricSpace X] (u v : exercise_3_24_sequences X) : Tendsto (fun n => dist (u.val n) (v.val n)) atTop (\ud835\udcdd (dist (helper_completion_sequence_limit u) (helper_completion_sequence_limit v)))"
+    },
+    {
+      "id": "support.ch03.helper_completion_equivalent_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P091L033.exercise_3_24_sequences",
+        "P091L033.exercise_3_24_equivalent",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_completion_sequence_limit",
+        "support.ch03.helper_completion_distance_tendsto"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_equivalent_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.VanishingDistanceExactlyWhenCompletionLimitsAgree",
+      "purpose": "Vanishing Distance Exactly When Completion Limits Agree. Formal statement: theorem helper_completion_equivalent_iff {X : Type*} [MetricSpace X] (u v : exercise_3_24_sequences X) : exercise_3_24_equivalent u v \u2194 helper_completion_sequence_limit u=helper_completion_sequence_limit v"
+    },
+    {
+      "id": "support.ch03.helper_completion_quotient_map",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P091L033.exercise_3_24_space",
+        "support.ch03.helper_completion_sequence_limit",
+        "support.ch03.helper_completion_equivalent_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_quotient_map",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequenceQuotientMapsToMathlibCompletion",
+      "purpose": "Cauchy Sequence Quotient Maps To Mathlib Completion. Formal statement: def helper_completion_quotient_map {X : Type*} [MetricSpace X] : exercise_3_24_space X \u2192 Completion X"
+    },
+    {
+      "id": "support.ch03.helper_completion_quotient_injective",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_completion_equivalent_iff",
+        "support.ch03.helper_completion_quotient_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_quotient_injective",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.QuotientMapToMathlibCompletionIsInjective",
+      "purpose": "Quotient Map To Mathlib Completion Is Injective. Formal statement: theorem helper_completion_quotient_injective {X : Type*} [MetricSpace X] : Function.Injective (@helper_completion_quotient_map X _)"
+    },
+    {
+      "id": "support.ch03.helper_completion_quotient_surjective",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P061L037.definition_3_8",
+        "P091L033.exercise_3_24_setoid",
+        "support.ch03.helper_completion_sequence_tendsto",
+        "support.ch03.helper_completion_quotient_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_quotient_surjective",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.QuotientMapToMathlibCompletionIsSurjective",
+      "purpose": "Quotient Map To Mathlib Completion Is Surjective. Formal statement: theorem helper_completion_quotient_surjective {X : Type*} [MetricSpace X] : Function.Surjective (@helper_completion_quotient_map X _)"
+    },
+    {
+      "id": "support.ch03.helper_completion_quotient_isometry",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P091L033.exercise_3_24_space",
+        "support.ch03.helper_completion_quotient_map",
+        "support.ch03.helper_completion_quotient_injective",
+        "support.ch03.helper_completion_quotient_surjective"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_quotient_isometry",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchySequenceQuotientIsIsometricToMathlibCompletion",
+      "purpose": "Cauchy Sequence Quotient Is Isometric To Mathlib Completion. Formal statement: def helper_completion_quotient_isometry (X : Type*) [MetricSpace X] : exercise_3_24_space X \u2243\u1d62 Completion X where toEquiv := Equiv.ofBijective helper_completion_quotient_map \u27e8helper_completion_quotient_injective,helper_completion_quotient_surjective\u27e9 isometry_toFun"
+    },
+    {
+      "id": "support.ch03.helper_completion_map_constant",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P091L033.exercise_3_24_constant",
+        "P091L033.exercise_3_24_embedding",
+        "support.ch03.helper_completion_sequence_tendsto",
+        "support.ch03.helper_completion_quotient_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_completion_map_constant",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConstantSequenceClassMapsToTheCanonicalCompletionPoint",
+      "purpose": "Constant Sequence Class Maps To The Canonical Completion Point. Formal statement: theorem helper_completion_map_constant {X : Type*} [MetricSpace X] (p : X) : helper_completion_quotient_map (exercise_3_24_embedding p)=(p:Completion X)"
+    },
+    {
+      "id": "support.ch03.helper_rational_cast_isometry",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_rational_cast_isometry",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalCastIntoTheRealsIsAnIsometry",
+      "purpose": "Rational Cast Into The Reals Is An Isometry. Formal statement: theorem helper_rational_cast_isometry : Isometry (fun q : \u211a => (q:\u211d))"
     }
   ],
   "source_issues": [
