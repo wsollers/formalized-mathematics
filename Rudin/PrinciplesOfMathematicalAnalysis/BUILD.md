@@ -67,3 +67,8 @@ Cauchy square counterexample. It also builds RiemannShuffle, RiemannBlocks,
 RiemannThresholds, RiemannEndpointLimits, RiemannBlockLimits, RiemannRearrangement,
 and AbsoluteConvergenceRemarks. Chapter 3 has no unfinished non-disputed source
 entries. Its five disputed printed originals remain excluded from verified counts.
+
+Chapter 4 uses `Chapter04/build.ps1` and `Chapter04/build.sh`. The book imports
+the chapter aggregate. The modules through InfiniteLimits cover the body
+of the chapter. Exercise modules follow in the same cascade. The two disputed
+implications of the printed 4.33 are tracked under EXTENDED-LIMIT-ISOLATED-POINT.

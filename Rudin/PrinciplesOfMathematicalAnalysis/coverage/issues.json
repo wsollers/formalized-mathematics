@@ -88,5 +88,12 @@
     "reason": "PDF89 printed80 line49 asserts a strict M*epsilon block bound, but the allowed M=0 and constant zero sequence give 0<0. The main Tauberian theorem remains valid.",
     "resolution_required": "Keep the literal strict original unverified; prove the general nonnegative-bound theorem, the corrected strict estimate with M>0, and the zero-bound counterexample separately.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_tauber_zero_bound_counterexample"
+  },
+  {
+    "id": "EXTENDED-LIMIT-ISOLATED-POINT",
+    "status": "open",
+    "reason": "PDF 107 printed 98 lines 7–15 and 20–25. Definition 4.33 tests nonemptiness before excluding the approach point. At an isolated member a singleton domain admits every limit, violating finite agreement with 4.1 and uniqueness in 4.34(a).",
+    "resolution_required": "Keep the printed consequences disputed. Check the literal predicate separately and require a nontrivial punctured approach for finite agreement and arithmetic.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_isolated_counterexample"
   }
 ]

@@ -3290,5 +3290,186 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BlockEndpointLimitsDetermineAllPartialSumLowerAndUpperLimits",
     "purpose": "Block Endpoint Limits Determine All Partial Sum Lower And Upper Limits. Formal statement: theorem helper_block_extrema (S : ℕ → ℝ) (T M : ℕ → ℕ) (hT : StrictMono T) (hM : StrictMono M) (h0 : T 0=0) (a b : EReal) (hlo : Tendsto (fun k => (S (T k):EReal)) atTop (𝓝 a)) (hhi : Tendsto (fun k => (S (M k):EReal)) atTop (𝓝 b)) (hbounds : ∀ k n,T k ≤ n → n < T (k+1) → min (S (T k)) (S (T (k+1))) ≤ S n ∧ S n ≤ S (M k)) : definition_3_16_lower S=a ∧ definition_3_16_upper S=b"
+  },
+  {
+    "id": "support.ch04.helper_punctured_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P041L013.definition_2_18b",
+      "P092L020.definition_4_1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_punctured_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Limits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.PuncturedLimitFilterCriterion",
+    "purpose": "Punctured Limit Filter Criterion. Formal statement: theorem helper_punctured_iff : definition_4_1 E f p q ↔ definition_2_18b E p ∧ Tendsto f (𝓝[E \\ {p}] p) (𝓝 q)"
+  },
+  {
+    "id": "support.ch04.helper_continuity_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P094L045.definition_4_5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_continuity_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Limits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.WithinContinuityAtMember",
+    "purpose": "Within Continuity At Member. Formal statement: theorem helper_continuity_iff : definition_4_5 E f p ↔ p ∈ E ∧ ContinuousWithinAt f E p"
+  },
+  {
+    "id": "support.ch04.helper_uniform_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P099L029.definition_4_18"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_uniform_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Continuity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.UniformMetricCriterion",
+    "purpose": "Uniform Metric Criterion. Formal statement: theorem helper_uniform_iff (f : X → Y) : definition_4_18 f ↔ UniformContinuous f := Metric.uniformContinuous_iff.symm"
+  },
+  {
+    "id": "support.ch04.helper_uniform_bounded",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P098L009.definition_4_13"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_uniform_bounded",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Noncompact.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.UniformMapOnBoundedRealSetIsBounded",
+    "purpose": "Uniform Map On Bounded Real Set Is Bounded. Formal statement: theorem helper_uniform_bounded (hE : Bornology.IsBounded E) {f : E → ℝ} (hf : UniformContinuous f) : definition_4_13 f"
+  },
+  {
+    "id": "support.ch04.helper_sine_right",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P103L039.example_4_27d"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_sine_right",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Oscillation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.EverySineValueArbitrarilyCloseOnRight",
+    "purpose": "Every Sine Value Arbitrarily Close On Right. Formal statement: theorem helper_sine_right {b : ℝ} (hb : 0 < b) : Icc (-1 : ℝ) 1 ⊆ example_4_27d '' Ioo 0 b"
+  },
+  {
+    "id": "support.ch04.helper_sine_left",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P103L039.example_4_27d",
+      "support.ch04.helper_sine_right"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_sine_left",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Oscillation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.EverySineValueArbitrarilyCloseOnLeft",
+    "purpose": "Every Sine Value Arbitrarily Close On Left. Formal statement: theorem helper_sine_left {a : ℝ} (ha : a < 0) : Icc (-1 : ℝ) 1 ⊆ example_4_27d '' Ioo a 0"
+  },
+  {
+    "id": "support.ch04.helper_no_sine_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P103L039.example_4_27d"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_no_sine_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Oscillation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.FullOscillationRulesOutLimit",
+    "purpose": "Full Oscillation Rules Out Limit. Formal statement: theorem helper_no_sine_limit (s : Set ℝ) (h : ∀ δ > 0, Icc (-1 : ℝ) 1 ⊆ example_4_27d '' (s ∩ Metric.ball 0 δ)) : ¬∃ q, Tendsto example_4_27d (𝓝[s] 0) (𝓝 q)"
+  },
+  {
+    "id": "support.ch04.helper_side_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P103L012.definition_4_25",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_side_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/SideLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.SequentialSideLimitFilterCriterion",
+    "purpose": "Sequential Side Limit Filter Criterion. Formal statement: theorem helper_side_iff {E : Set ℝ} : definition_4_25 E f x q ↔ Tendsto f (𝓝[E] x) (𝓝 q)"
+  },
+  {
+    "id": "support.ch04.helper_no_side",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P103L039.example_4_27"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_no_side",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Discontinuities.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.DenseBranchesForceDistinctLimits",
+    "purpose": "Dense Branches Force Distinct Limits. Formal statement: theorem helper_no_side {x : ℝ} {g : ℝ → ℝ} (hg : ContinuousAt g x) (hn : g x ≠ 0) {l : Filter ℝ} (hl : l ≤ 𝓝 x) (hi : ∃ᶠ y in l, Irrational y) (hr : ∃ᶠ y in l, ¬Irrational y) : ¬∃ q, Tendsto (example_4_27 g) l (𝓝 q)"
+  },
+  {
+    "id": "support.ch04.helper_no_sides",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P103L039.example_4_27",
+      "support.ch04.helper_no_side"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_no_sides",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Discontinuities.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.NeitherSideLimitForDistinctDenseBranches",
+    "purpose": "Neither Side Limit For Distinct Dense Branches. Formal statement: theorem helper_no_sides {x : ℝ} {g : ℝ → ℝ} (hg : ContinuousAt g x) (hn : g x ≠ 0) : (¬∃ q, Tendsto (example_4_27 g) (𝓝[<] x) (𝓝 q)) ∧ (¬∃ q, Tendsto (example_4_27 g) (𝓝[>] x) (𝓝 q))"
+  },
+  {
+    "id": "support.ch04.helper_second",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P103L029.definition_4_26_second"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_second",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Discontinuities.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.MissingLeftLimitImpliesSecondKind",
+    "purpose": "Missing Left Limit Implies Second Kind. Formal statement: theorem helper_second {x : ℝ} {f : ℝ → ℝ} (h : ¬∃ q, Tendsto f (𝓝[<] x) (𝓝 q)) : definition_4_26_second f x"
+  },
+  {
+    "id": "support.ch04.helper_selected_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_selected_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Jumps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.SelectedJumpWeightsSummable",
+    "purpose": "Selected Jump Weights Summable. Formal statement: theorem helper_selected_sum (hp : ∀ i, 0 < c i) (hs : Summable c) (P : E → Prop) : Summable (fun i => if P i then c i else 0)"
+  },
+  {
+    "id": "support.ch04.helper_jump_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P106L010.remark_4_31"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_jump_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/Jumps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.DominatedLimitOfSelectedWeights",
+    "purpose": "Dominated Limit Of Selected Weights. Formal statement: theorem helper_jump_limit (hp : ∀ i, 0 < c i) (hs : Summable c) (R S : ℝ → ℝ → Prop) (x : ℝ) (l : Filter ℝ) (h : ∀ i : E, ∀ᶠ y in l, R i y ↔ S i x) : Tendsto (remark_4_31 c R) l (𝓝 (remark_4_31 c S x))"
+  },
+  {
+    "id": "support.ch04.helper_isolated_counterexample",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P092L020.definition_4_1",
+      "P107L007.definition_4_33"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_isolated_counterexample",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/InfiniteLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.IsolatedPointAdmitsEveryPrintedLimit",
+    "purpose": "Isolated Point Admits Every Printed Limit. Formal statement: theorem helper_isolated_counterexample : (∀ A, definition_4_33 {0} (fun _ => 0) 0 A) ∧ ¬definition_4_1 {0} (fun _ : ℝ => (0 : ℝ)) 0 0"
+  },
+  {
+    "id": "support.ch04.helper_extended_inverse",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_extended_inverse",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter04/InfiniteLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.ReciprocalLimitAtNonzeroExtendedValue",
+    "purpose": "Reciprocal Limit At Nonzero Extended Value. Formal statement: theorem helper_extended_inverse {l : Filter ℝ} (h : Tendsto (fun t => (g t : EReal)) l (𝓝 B)) (hb : B ≠ 0) : Tendsto (fun t => ((g t)⁻¹ : ℝ)) l (𝓝 (B⁻¹).toReal)"
   }
 ]

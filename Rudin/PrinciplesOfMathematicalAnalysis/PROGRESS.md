@@ -1,16 +1,11 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Verified source work covers **Chapter 3 through Exercise 25**, including the
-full Riemann rearrangement theorem and Remark 3.46's forward references.
-There are **951 verified source declarations**, **261 verified supporting
-declarations**, and **1,212 verified direct aliases**. Chapter 3 contributes
-352 source and 142 supporting declarations. All Chapter 3 pages have been
-image reviewed and its numbered items, exercise subparts and substantive claims
-inventoried at parent/claim level; finer formal splits retain those source IDs.
-All non-disputed inventoried Chapter 3 entries are verified. Five Chapter 3
-printed originals remain explicitly disputed, with separately verified corrected
-claims and counterexamples; twelve originals are disputed across Chapters 1–3.
-No full-book or literal acceptance of the disputed originals is claimed.
+Updated 2026-12-12. Verified through the body of Chapter 4, Theorem 4.34,
+with two disputed implications of the literal extended-limit definition.
+All 20 Chapter 4 pages and all 26 exercise statements have been image reviewed.
+The exercises are inventoried and pending. Chapter 4 contributes 92 verified
+source declarations and 15 supporting declarations. Twelve earlier disputed
+originals remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -23,23 +18,23 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 91 (PDF 1–91) |
+| Fully image-audited pages | 111 (PDF 1–111) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 951 |
-| Inventoried disputed source statements | 12 |
-| Total inventoried unverified source entries | 12 (all disputed) |
-| Direct aliases checked | 1,212 |
-| Verified supporting declarations counted separately | 261 |
+| Verified source declarations | 1,043 |
+| Inventoried disputed source statements | 14 |
+| Total inventoried unverified source entries | 40 (14 disputed, 26 exercises) |
+| Direct aliases checked | 1,319 |
+| Verified supporting declarations counted separately | 276 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 4,214 |
-| Reviewed candidate dispositions | 1,438 |
+| Remaining unreviewed OCR paragraph candidates | 3,881 |
+| Reviewed candidate dispositions | 1,771 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-951 verified entries include definitions, examples, identities, claims,
+1,043 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -310,14 +305,27 @@ its metric, completeness, dense constant-sequence embedding and surjectivity
 for complete spaces. Exercise 25 identifies the rational quotient completion
 isometrically with the real line, preserving rational values.
 
+## Chapter 4
+
+- 4.1–4.12 cover punctured limits, the sequence criterion, continuity, function
+  arithmetic, Euclidean components, polynomial examples and restrictions.
+- 4.13–4.21 cover compact images, extrema, continuous inverses, uniform
+  continuity, noncompact counterexamples and the half-open circle example.
+- 4.22–4.27 cover connected images, intermediate values and their failed
+  converse, one-sided limits, and all four discontinuity examples.
+- 4.28–4.31 cover monotone side limits and countability, rational jump tags,
+  and the construction of strict and inclusive weighted sums for prescribed jumps.
+- 4.32–4.34 cover infinite neighborhoods and extended limits. A singleton
+  refutes literal finite agreement and uniqueness. The corrected results use
+  nontrivial punctured approach. See REPRESENTATION.md for the precise convention.
+
 ## Validation
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-1,212 declarations, 2,424 constants including aliases. All 17 acceptance regression
-tests passed. Strict `--require-complete` returned exit code 1, correctly
-rejecting later unreviewed chapters, incomplete full-book inventory, and unresolved
-printed-source disputes. This is not a Chapter 3 proof failure.
+1,319 declarations, 2,638 constants including aliases. All 17 acceptance regression
+tests passed. Full-book acceptance remains blocked by unreviewed later chapters,
+pending exercises, and disputed originals.
 
 Compiler dependencies are confined to `propext`, `Classical.choice`, and
 `Quot.sound`; per-constant results and Lean source hashes are in
@@ -327,12 +335,5 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Chapter 3's numbered items, substantive claims and all 25 exercises have verified
-implementations, apart from the five explicitly disputed printed originals.
-No implemented-but-unverified entries or non-disputed inventoried Chapter 3
-entries remain. The next source position is Chapter 4, printed page 83 / PDF 92;
-that chapter is outside this request and has not been reviewed or formalized.
-
-No source-access blocker exists. Chapter 4 onward remains unreviewed. Source
-PDFs and OCR stay outside Git. Unrelated authors, dependency pins, and the
-empty root README remain unchanged.
+Exercise 4.1 on printed page 98 / PDF 107 begins the 26 pending exercises.
+Chapter 5 onward remains unreviewed. The PDF and OCR are outside Git.

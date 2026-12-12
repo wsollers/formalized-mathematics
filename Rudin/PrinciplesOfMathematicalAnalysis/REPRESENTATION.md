@@ -500,3 +500,30 @@ The isometry then transfers completeness. Constant sequences give the source
 embedding, proved isometric, dense, and surjective for complete spaces.
 Exercise 25 extends the rational cast and proves a surjective isometry to ℝ;
 its composition with the quotient isometry preserves every rational value.
+
+## Chapter 4 • Continuity
+
+A function on E is represented either on the subtype E or by an ambient
+function with every assertion restricted to E. The latter allows the approach
+point to be outside E. Definition 4.1 requires the Chapter 2 accumulation
+predicate. Its epsilon-delta clause agrees with convergence on the punctured
+relative neighborhood filter. Theorem 4.2 uses the Chapter 3 sequence predicate
+and discards an initial segment to pass from eventual to universal membership.
+Continuity includes the domain point, and isolated points are treated separately.
+A quotient is used only where its denominator is nonzero. For limits, eventual
+nonvanishing is proved. Compact extrema require a nonempty domain.
+
+The circle is the unit complex circle, with both real coordinates proved to
+be the stated trigonometric functions. Connectedness uses IsPreconnected,
+which also permits the empty set. One-sided filters agree with the sequential
+definitions on the appropriate half intervals. Order duality handles decreasing
+functions. For prescribed jumps the index type is the set itself, avoiding
+repeated weights and covering finite and empty sets. A summable majorant
+justifies passing through the infinite sum. The strict and inclusive variants
+have the same two side limits and differ at each selected point by its weight.
+
+The extended line is EReal. Definition 4.33 as printed is recorded separately
+from its version requiring nontrivial punctured approach. On a singleton the
+literal predicate holds for every proposed value. This contradicts unrestricted
+finite agreement and uniqueness. On proper approaches the definitions agree,
+and the arithmetic lemmas exclude the indeterminate forms explicitly.
