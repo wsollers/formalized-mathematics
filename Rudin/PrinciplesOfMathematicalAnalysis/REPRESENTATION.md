@@ -386,8 +386,30 @@ hypotheses. Completeness is proved equivalent to Mathlib CompleteSpace, and
 rational incompleteness is proved from the dense rational embedding and the
 irrationality of sqrt(2).
 
-For the later series sections, ordered partial sums must be retained:
-Mathlib unconditional Summable alone is too strong for conditional convergence.
-The pinned library provides SummationFilter.conditional; any use will be
-connected to the source partial-sum predicate by a proof. Absolute convergence
-can then be related to unconditional summability in complete normed spaces.
+Series are limits of ordered partial sums over Finset.range, with proved
+bridges to SummationFilter.conditional and the Cauchy criterion. Nonnegative
+and eventually nonnegative real series are proved equivalent to unconditional
+summability; general conditional series are never silently replaced by it.
+Geometric, p-series, logarithmic and iterated-log tests retain their actual
+index origins (zero, one, two or three) through explicit shifts.
+
+Euler's number is defined by the reciprocal-factorial sum and identified with
+Real.exp 1 by a proved HasSum statement. Its finite binomial-product expansion,
+truncation estimates and limits, strict remainder bound, decimal error bound,
+and irrationality are proved. The printed strict geometric majorant has explicit
+small-index counterexamples and separately registered corrected bounds.
+
+The unnumbered transcendence assertion is formalized over the rational field.
+The proof uses the pinned LindemannWeierstrass.exp_polynomial_approx theorem,
+an auxiliary integer polynomial with roots 1 through d, factorial error decay,
+and a new prime-divisibility argument excluding integer exponential relations.
+Clearing rational polynomial denominators and removing zero constant terms
+connect this to Transcendental ℚ. This is a compiled proof, not an axiom or citation.
+
+Root tests use the extended-real upper limit of positive-index roots of term
+norms. Ratio tests require eventual nonzero denominators explicitly; Lean's
+value for division by zero is never treated as the printed ratio. The convergence
+parts prove absolute summability as well as ordered convergence; the divergence
+parts contradict the necessary vanishing of terms. Boundary examples retain
+both convergence possibilities. Corrected geometric bounds distinguish n=N
+from n>N and preserve the unverified printed original separately.

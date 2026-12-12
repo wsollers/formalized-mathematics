@@ -2283,7 +2283,12 @@
       "P066L003.examples_3_18c",
       "P066L003.examples_3_18a",
       "P066L003.examples_3_18_sequence",
-      "P066L003.examples_3_18b"
+      "P066L003.examples_3_18b",
+      "P066L041.theorem_3_20a",
+      "P066L041.theorem_3_20b",
+      "P066L041.theorem_3_20c",
+      "P066L041.theorem_3_20d",
+      "P066L041.theorem_3_20e"
     ],
     "excluded_ids": [
       "P066L001",
@@ -2321,7 +2326,11 @@
     "source_text_sha256": "2a203b209d8ebac2a27d05eb91afbd2488bc904096d69672663a126056c5d73b",
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
-      "P067L003.special_sequence_estimates"
+      "P067L003.special_sequence_estimates",
+      "P067L003.special_sequence_estimates_constant",
+      "P067L003.special_sequence_estimates_self",
+      "P067L003.special_sequence_estimates_geometric",
+      "P067L003.special_sequence_estimates_ratio"
     ],
     "excluded_ids": [
       "P067L001",
@@ -2352,7 +2361,10 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P068L003.definition_3_21",
-      "P068L046.theorem_3_22"
+      "P068L046.theorem_3_22",
+      "P068L003.definition_3_21_converges",
+      "P068L003.definition_3_21_diverges",
+      "P068L003.definition_3_21_recover"
     ],
     "excluded_ids": [
       "P068L001",
@@ -2386,7 +2398,11 @@
     "item_ids": [
       "P069L007.theorem_3_23",
       "P069L018.theorem_3_24",
-      "P069L023.theorem_3_25"
+      "P069L023.theorem_3_25",
+      "P069L007.theorem_3_23_terms",
+      "P069L007.theorem_3_23_harmonic",
+      "P069L023.theorem_3_25a",
+      "P069L023.theorem_3_25b"
     ],
     "excluded_ids": [
       "P069L001",
@@ -2414,7 +2430,12 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P070L011.theorem_3_26",
-      "P070L030.theorem_3_27"
+      "P070L030.theorem_3_27",
+      "P070L011.theorem_3_26_sum",
+      "P070L011.theorem_3_26_diverges",
+      "P070L011.theorem_3_26_finite",
+      "P070L030.theorem_3_27_upper",
+      "P070L030.theorem_3_27_lower"
     ],
     "excluded_ids": [
       "P070L001",
@@ -2440,7 +2461,10 @@
     "item_ids": [
       "P070L030.theorem_3_27",
       "P071L020.theorem_3_28",
-      "P071L029.theorem_3_29"
+      "P071L029.theorem_3_29",
+      "P070L030.theorem_3_27_upper",
+      "P070L030.theorem_3_27_lower",
+      "P071L029.theorem_3_29_condensation"
     ],
     "excluded_ids": [
       "P071L001",
@@ -2464,7 +2488,9 @@
     "item_ids": [
       "P071L029.theorem_3_29",
       "P072L015.iterated_log_series",
-      "P072L045.definition_3_30"
+      "P072L045.definition_3_30",
+      "P071L029.theorem_3_29_condensation",
+      "P072L045.definition_3_30_eq_exp"
     ],
     "excluded_ids": [
       "P072L001",
@@ -2491,7 +2517,14 @@
     "item_ids": [
       "P073L003.factorial_series_bound",
       "P073L017.theorem_3_31",
-      "P073L003.factorial_majorant_strict_original"
+      "P073L003.factorial_majorant_strict_original",
+      "P073L003.factorial_series_bound_majorant",
+      "P073L003.factorial_series_bound_majorant_strict",
+      "P073L017.theorem_3_31_binomial",
+      "P073L017.theorem_3_31_partial_upper",
+      "P073L017.theorem_3_31_truncation",
+      "P073L017.theorem_3_31_truncation_limit",
+      "P073L017.theorem_3_31_upper_lower_limits"
     ],
     "excluded_ids": [
       "P073L001",
@@ -2526,7 +2559,12 @@
       "P074L003.factorial_series_remainder",
       "P074L023.theorem_3_32",
       "P074L039.e_transcendental",
-      "P074L045.theorem_3_33"
+      "P074L045.theorem_3_33",
+      "P074L003.factorial_series_remainder_decimal",
+      "P074L045.theorem_3_33_roots",
+      "P074L045.theorem_3_33_converges",
+      "P074L045.theorem_3_33_diverges",
+      "P074L045.theorem_3_33_boundary"
     ],
     "excluded_ids": [
       "P074L001",
@@ -2553,7 +2591,15 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P074L045.theorem_3_33",
-      "P075L030.theorem_3_34"
+      "P075L030.theorem_3_34",
+      "P074L045.theorem_3_33_roots",
+      "P074L045.theorem_3_33_converges",
+      "P074L045.theorem_3_33_diverges",
+      "P074L045.theorem_3_33_boundary",
+      "P075L030.theorem_3_34_converges",
+      "P075L030.theorem_3_34_diverges",
+      "P075L030.theorem_3_34_boundary",
+      "P075L030.theorem_3_34_majorant"
     ],
     "excluded_ids": [
       "P075L001",
@@ -2590,7 +2636,11 @@
     "item_ids": [
       "P075L030.theorem_3_34",
       "P076L014.examples_3_35",
-      "P076L003.ratio_majorant_strict_original"
+      "P076L003.ratio_majorant_strict_original",
+      "P075L030.theorem_3_34_converges",
+      "P075L030.theorem_3_34_diverges",
+      "P075L030.theorem_3_34_boundary",
+      "P075L030.theorem_3_34_majorant"
     ],
     "excluded_ids": [
       "P076L001",

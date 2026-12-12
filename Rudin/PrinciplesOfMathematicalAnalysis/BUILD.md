@@ -61,5 +61,6 @@ of every printed assertion, nor full-book acceptance.
 
 Chapter 3 uses the same cascading scripts at `Chapter03/build.ps1` and
 `Chapter03/build.sh`. Its aggregate is imported by the book entry point.
-The current checkpoint compiles Convergence, SequenceExamples, CauchySequences,
-LimitEstimates, and UpperLowerLimits. Later source entries remain pending.
+The current checkpoint compiles the sequence modules and source-ordered series
+modules through RootRatioTests, including EulerTranscendence. Examples 3.35
+and later source entries remain pending.

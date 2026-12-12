@@ -1667,5 +1667,328 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SourceLowerLimitAgreesWithFilterLiminf",
     "purpose": "Source Lower Limit Agrees With Filter Liminf. Formal statement: theorem helper_lower_eq_liminf (u : ℕ → ℝ) : definition_3_16_lower u = liminf (fun n => (u n : EReal)) atTop"
+  },
+  {
+    "id": "support.ch03.helper_root_power",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_root_power",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveRootPowerIdentity",
+    "purpose": "Positive Root Power Identity. Formal statement: theorem helper_root_power (p : ℝ) (hp : 0 ≤ p) (n : ℕ) (hn : 0 < n) : (p ^ (1/(n:ℝ))) ^ n = p"
+  },
+  {
+    "id": "support.ch03.helper_binomial_quadratic",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_binomial_quadratic",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BinomialQuadraticLowerBound",
+    "purpose": "Binomial Quadratic Lower Bound. Formal statement: theorem helper_binomial_quadratic (x : ℝ) (hx : 0 ≤ x) (n : ℕ) : 1 + (n:ℝ)*x + (n:ℝ)*((n:ℝ)-1)/2*x^2 ≤ (1+x)^n"
+  },
+  {
+    "id": "support.ch03.helper_choose_lower_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_choose_lower_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BinomialCoefficientPolynomialLowerBound",
+    "purpose": "Binomial Coefficient Polynomial Lower Bound. Formal statement: theorem helper_choose_lower_bound (n k : ℕ) (hk : 0 < k) (hn : 2*k < n) : (n:ℝ)^k / 2^k < (k.factorial:ℝ) * (n.choose k:ℝ)"
+  },
+  {
+    "id": "support.ch03.helper_series_limit_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P068L003.definition_3_21",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_series_limit_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSeriesLimitBridge",
+    "purpose": "Ordered Series Limit Bridge. Formal statement: theorem helper_series_limit_iff (a : ℕ → E) (s : E) : definition_3_21 a s ↔ Tendsto (fun n => ∑ i ∈ Finset.range n, a i) atTop (𝓝 s)"
+  },
+  {
+    "id": "support.ch03.helper_series_conditional_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P068L003.definition_3_21",
+      "support.ch03.helper_series_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_series_conditional_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSeriesConditionalSummationBridge",
+    "purpose": "Ordered Series Conditional Summation Bridge. Formal statement: theorem helper_series_conditional_iff (a : ℕ → E) (s : E) : definition_3_21 a s ↔ HasSum a s (SummationFilter.conditional ℕ)"
+  },
+  {
+    "id": "support.ch03.helper_series_cauchy_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P068L003.definition_3_21_converges",
+      "support.ch03.helper_series_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_series_cauchy_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSeriesCauchyBridge",
+    "purpose": "Ordered Series Cauchy Bridge. Formal statement: theorem helper_series_cauchy_iff [CompleteSpace E] (a : ℕ → E) : definition_3_21_converges a ↔ CauchySeq (fun n => ∑ i ∈ Finset.range n, a i)"
+  },
+  {
+    "id": "support.ch03.helper_nonnegative_series_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P068L003.definition_3_21_converges",
+      "support.ch03.helper_series_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_nonnegative_series_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeOrderedAndUnconditionalSeriesAgree",
+    "purpose": "Nonnegative Ordered And Unconditional Series Agree. Formal statement: theorem helper_nonnegative_series_iff (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n) : definition_3_21_converges a ↔ Summable a"
+  },
+  {
+    "id": "support.ch03.helper_nat_log_nonnegative",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_nat_log_nonnegative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NaturalLogarithmsOfNaturalNumbersAreNonnegative",
+    "purpose": "Natural Logarithms Of Natural Numbers Are Nonnegative. Formal statement: theorem helper_nat_log_nonnegative (n : ℕ) : 0 ≤ Real.log (n:ℝ)"
+  },
+  {
+    "id": "support.ch03.helper_log_series_term_nonnegative",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_nat_log_nonnegative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_log_series_term_nonnegative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LogarithmicSeriesTermsAreNonnegative",
+    "purpose": "Logarithmic Series Terms Are Nonnegative. Formal statement: theorem helper_log_series_term_nonnegative (p : ℝ) (n : ℕ) : 0 ≤ 1/((n:ℝ)*(Real.log (n:ℝ))^p)"
+  },
+  {
+    "id": "support.ch03.helper_log_series_nonnegative_exponent",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P071L029.theorem_3_29_condensation",
+      "support.ch03.helper_log_series_term_nonnegative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_log_series_nonnegative_exponent",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LogarithmicSeriesCriterionForNonnegativeExponents",
+    "purpose": "Logarithmic Series Criterion For Nonnegative Exponents. Formal statement: theorem helper_log_series_nonnegative_exponent (p : ℝ) (hp : 0 ≤ p) : (Summable (fun n : ℕ => 1/((n:ℝ)*(Real.log (n:ℝ))^p))) ↔ 1 < p"
+  },
+  {
+    "id": "support.ch03.helper_log_series_negative_exponent",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_log_series_negative_exponent",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NegativeLogarithmicExponentsGiveDivergence",
+    "purpose": "Negative Logarithmic Exponents Give Divergence. Formal statement: theorem helper_log_series_negative_exponent (p : ℝ) (hp : p < 0) : ¬ Summable (fun n : ℕ => 1/((n:ℝ)*(Real.log (n:ℝ))^p))"
+  },
+  {
+    "id": "support.ch03.helper_eventually_nonnegative_series_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P068L003.definition_3_21_converges",
+      "P069L023.theorem_3_25a",
+      "support.ch03.helper_series_limit_iff",
+      "support.ch03.helper_nonnegative_series_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_eventually_nonnegative_series_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventuallyNonnegativeOrderedSeriesBridge",
+    "purpose": "Eventually Nonnegative Ordered Series Bridge. Formal statement: theorem helper_eventually_nonnegative_series_iff (a : ℕ → ℝ) (ha : ∀ᶠ n in atTop, 0 ≤ a n) : definition_3_21_converges a ↔ Summable a"
+  },
+  {
+    "id": "support.ch03.helper_scaled_log_equivalent",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_nat_log_nonnegative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_scaled_log_equivalent",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MultiplicativeLogArgumentHasSameAsymptotics",
+    "purpose": "Multiplicative Log Argument Has Same Asymptotics. Formal statement: theorem helper_scaled_log_equivalent (c : ℝ) (hc : 0 < c) : (fun n : ℕ => Real.log ((n:ℝ)*c)) ~[atTop] (fun n : ℕ => Real.log (n:ℝ))"
+  },
+  {
+    "id": "support.ch03.helper_scaled_log_series",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_log_series_nonnegative_exponent",
+      "support.ch03.helper_scaled_log_equivalent"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_scaled_log_series",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ScaledLogarithmicSeriesCriterion",
+    "purpose": "Scaled Logarithmic Series Criterion. Formal statement: theorem helper_scaled_log_series (c : ℝ) (hc : 0 < c) (q : ℕ) : (Summable (fun n : ℕ => 1/((n:ℝ)*(Real.log ((n:ℝ)*c))^q))) ↔ 1 < q"
+  },
+  {
+    "id": "support.ch03.helper_iterated_log_eventually_nonnegative",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_nat_log_nonnegative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_iterated_log_eventually_nonnegative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IteratedLogSeriesTermsEventuallyNonnegative",
+    "purpose": "Iterated Log Series Terms Eventually Nonnegative. Formal statement: theorem helper_iterated_log_eventually_nonnegative (q : ℕ) : ∀ᶠ n : ℕ in atTop, 0 ≤ 1/((n:ℝ)*Real.log (n:ℝ)*(Real.log (Real.log (n:ℝ)))^q)"
+  },
+  {
+    "id": "support.ch03.helper_iterated_log_summable",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_scaled_log_series",
+      "support.ch03.helper_iterated_log_eventually_nonnegative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_iterated_log_summable",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IteratedLogarithmicSeriesCriterion",
+    "purpose": "Iterated Logarithmic Series Criterion. Formal statement: theorem helper_iterated_log_summable (q : ℕ) : (Summable (fun n : ℕ => 1/((n:ℝ)*Real.log (n:ℝ)*(Real.log (Real.log (n:ℝ)))^q))) ↔ 1 < q"
+  },
+  {
+    "id": "support.ch03.helper_factorial_hasSum",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_hasSum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialSeriesEqualsExponentialAtOne",
+    "purpose": "Factorial Series Equals Exponential At One. Formal statement: theorem helper_factorial_hasSum : HasSum (fun n : ℕ => 1/(n.factorial:ℝ)) (Real.exp 1)"
+  },
+  {
+    "id": "support.ch03.helper_factorial_majorant_small_indices",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_majorant_small_indices",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialStrictMajorantSmallIndexCounterexamples",
+    "purpose": "Factorial Strict Majorant Small Index Counterexamples. Formal statement: theorem helper_factorial_majorant_small_indices : (∑ k ∈ Finset.range 2, 1/(k.factorial:ℝ)) = 1 + ∑ k ∈ Finset.range 1, (1/2:ℝ)^k ∧ (∑ k ∈ Finset.range 3, 1/(k.factorial:ℝ)) = 1 + ∑ k ∈ Finset.range 2, (1/2:ℝ)^k"
+  },
+  {
+    "id": "support.ch03.helper_factorial_ge_power_two",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_ge_power_two",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialDominatesShiftedPowersOfTwo",
+    "purpose": "Factorial Dominates Shifted Powers Of Two. Formal statement: theorem helper_factorial_ge_power_two (n : ℕ) : 2^n ≤ (n+1).factorial"
+  },
+  {
+    "id": "support.ch03.helper_euler_binomial_term",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_euler_binomial_term",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerBinomialCoefficientProductIdentity",
+    "purpose": "Euler Binomial Coefficient Product Identity. Formal statement: theorem helper_euler_binomial_term (n k : ℕ) (hn : 0 < n) (hk : k ≤ n) : (n.choose k:ℝ)/(n:ℝ)^k = (1/(k.factorial:ℝ)) * ∏ i ∈ Finset.range k, (1-(i:ℝ)/(n:ℝ))"
+  },
+  {
+    "id": "support.ch03.helper_factorial_scaled_sum_integer",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_scaled_sum_integer",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialScaledPartialSumsAreIntegers",
+    "purpose": "Factorial Scaled Partial Sums Are Integers. Formal statement: theorem helper_factorial_scaled_sum_integer (n : ℕ) : ∃ z : ℤ, (z:ℝ) = (n.factorial:ℝ)*(∑ k ∈ Finset.range (n+1), 1/(k.factorial:ℝ))"
+  },
+  {
+    "id": "support.ch03.helper_factorial_scaled_rational_integer",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_scaled_rational_integer",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DenominatorFactorialClearsRationalDenominators",
+    "purpose": "Denominator Factorial Clears Rational Denominators. Formal statement: theorem helper_factorial_scaled_rational_integer (q : ℚ) : ∃ z : ℤ, (z:ℝ) = (q.den.factorial:ℝ)*(q:ℝ)"
+  },
+  {
+    "id": "support.ch03.helper_integer_root_polynomial",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_integer_root_polynomial",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerTranscendence.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AuxiliaryPolynomialHasPositiveIntegerRoots",
+    "purpose": "Auxiliary Polynomial Has Positive Integer Roots. Formal statement: theorem helper_integer_root_polynomial (d : ℕ) : let f : ℤ[X] := ∏ i ∈ Finset.range d, (X-C ((i+1:ℕ):ℤ)) f.eval 0 ≠ 0 ∧ ∀ i ∈ Finset.range d, ((i+1:ℕ):ℂ) ∈ f.aroots ℂ"
+  },
+  {
+    "id": "support.ch03.helper_factorial_approximation_decay",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_approximation_decay",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerTranscendence.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialApproximationErrorsVanish",
+    "purpose": "Factorial Approximation Errors Vanish. Formal statement: theorem helper_factorial_approximation_decay (c A : ℝ) : Tendsto (fun p : ℕ => A*c^p/((p-1).factorial:ℝ)) atTop (𝓝 0)"
+  },
+  {
+    "id": "support.ch03.helper_exponential_integer_relation",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_integer_root_polynomial",
+      "support.ch03.helper_factorial_approximation_decay"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_exponential_integer_relation",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerTranscendence.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IntegerExponentialLinearRelationsAreNonzero",
+    "purpose": "Integer Exponential Linear Relations Are Nonzero. Formal statement: theorem helper_exponential_integer_relation (a : ℕ → ℤ) (d : ℕ) (ha : a 0 ≠ 0) : (a 0:ℂ) + ∑ i ∈ Finset.range d, (a (i+1):ℂ)*Complex.exp ((i+1:ℕ):ℂ) ≠ 0"
+  },
+  {
+    "id": "support.ch03.helper_p_series_roots",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "P066L041.theorem_3_20c",
+      "P074L045.theorem_3_33_roots",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_p_series_roots",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesTermRootsConvergeToOne",
+    "purpose": "Power Series Term Roots Converge To One. Formal statement: theorem helper_p_series_roots (p : ℝ) : definition_3_1 (theorem_3_33_roots (fun n : ℕ => 1/((n:ℝ)+1)^p)) 1"
+  },
+  {
+    "id": "support.ch03.helper_p_series_ratios",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P056L012.definition_3_1",
+      "support.ch03.helper_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_p_series_ratios",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesTermRatiosConvergeToOne",
+    "purpose": "Power Series Term Ratios Converge To One. Formal statement: theorem helper_p_series_ratios (p : ℝ) : definition_3_1 (fun n : ℕ => ‖1/((n:ℝ)+2)^p‖/‖1/((n:ℝ)+1)^p‖) 1"
+  },
+  {
+    "id": "support.ch03.helper_ratio_majorant_initial_equality",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ratio_majorant_initial_equality",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioGeometricMajorantIsEqualityAtInitialIndex",
+    "purpose": "Ratio Geometric Majorant Is Equality At Initial Index. Formal statement: theorem helper_ratio_majorant_initial_equality (a : ℕ → E) (β : ℝ) (hβ : 0 < β) (N : ℕ) : ‖a N‖/β^N*β^N = ‖a N‖ ∧ ¬ ‖a N‖ < ‖a N‖/β^N*β^N"
   }
 ]

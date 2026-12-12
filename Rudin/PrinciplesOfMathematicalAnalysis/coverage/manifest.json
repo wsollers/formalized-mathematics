@@ -125860,11 +125860,145 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For p>0, n^(-p) tends to zero and p^(1/n) tends to one; n^(1/n) tends to one; n^alpha/(1+p)^n tends to zero for real alpha and p>0; x^n tends to zero if abs x<1.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P066L041.theorem_3_20a",
+        "P066L041.theorem_3_20b",
+        "P066L041.theorem_3_20c",
+        "P066L041.theorem_3_20d",
+        "P066L041.theorem_3_20e"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_20",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FiveSpecialSequenceLimits",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem theorem_3_20 : (\u2200 p : \u211d, 0 < p \u2192 definition_3_1 (fun n : \u2115 => ((n:\u211d)+1)^(-p)) 0) \u2227 (\u2200 p : \u211d, 0 < p \u2192 definition_3_1 (fun n : \u2115 => p^(1/((n:\u211d)+1))) 1) \u2227 definition_3_1 (fun n : \u2115 => ((n:\u211d)+1)^(1/((n:\u211d)+1))) 1 \u2227 (\u2200 p \u03b1 : \u211d, 0 < p \u2192 definition_3_1 (fun n : \u2115 => ((n:\u211d)+1)^\u03b1/(1+p)^(n+1)) 0) \u2227 (\u2200 x : \u211d, |x| < 1 \u2192 definition_3_1 (fun n : \u2115 => x^n) 0)"
+    },
+    {
+      "id": "P066L041.theorem_3_20a",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 66,
+        "printed_page": "57",
+        "line_start": 41,
+        "line_end": 62
+      },
+      "original_identifier": "theorem 3 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For p>0, n^(-p) tends to zero and p^(1/n) tends to one; n^(1/n) tends to one; n^alpha/(1+p)^n tends to zero for real alpha and p>0; x^n tends to zero if abs x<1.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_20a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NegativePowersTendToZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem theorem_3_20a (p : \u211d) (hp : 0 < p) : definition_3_1 (fun n : \u2115 => ((n : \u211d) + 1) ^ (-p)) 0"
+    },
+    {
+      "id": "P066L041.theorem_3_20b",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 66,
+        "printed_page": "57",
+        "line_start": 41,
+        "line_end": 62
+      },
+      "original_identifier": "theorem 3 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For p>0, n^(-p) tends to zero and p^(1/n) tends to one; n^(1/n) tends to one; n^alpha/(1+p)^n tends to zero for real alpha and p>0; x^n tends to zero if abs x<1.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_20b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootsOfPositiveConstantsTendToOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem theorem_3_20b (p : \u211d) (hp : 0 < p) : definition_3_1 (fun n : \u2115 => p ^ (1 / ((n : \u211d) + 1))) 1"
+    },
+    {
+      "id": "P066L041.theorem_3_20c",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 66,
+        "printed_page": "57",
+        "line_start": 41,
+        "line_end": 62
+      },
+      "original_identifier": "theorem 3 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For p>0, n^(-p) tends to zero and p^(1/n) tends to one; n^(1/n) tends to one; n^alpha/(1+p)^n tends to zero for real alpha and p>0; x^n tends to zero if abs x<1.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_20c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NthRootsOfNConvergeToOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem theorem_3_20c : definition_3_1 (fun n : \u2115 => ((n : \u211d) + 1) ^ (1 / ((n : \u211d) + 1))) 1"
+    },
+    {
+      "id": "P066L041.theorem_3_20d",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 66,
+        "printed_page": "57",
+        "line_start": 41,
+        "line_end": 62
+      },
+      "original_identifier": "theorem 3 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For p>0, n^(-p) tends to zero and p^(1/n) tends to one; n^(1/n) tends to one; n^alpha/(1+p)^n tends to zero for real alpha and p>0; x^n tends to zero if abs x<1.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P066L038.squeeze_zero",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_20d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ExponentialsDominateRealPowers",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem theorem_3_20d (p \u03b1 : \u211d) (hp : 0 < p) : definition_3_1 (fun n : \u2115 => ((n : \u211d) + 1) ^ \u03b1 / (1+p) ^ (n+1)) 0"
+    },
+    {
+      "id": "P066L041.theorem_3_20e",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 66,
+        "printed_page": "57",
+        "line_start": 41,
+        "line_end": 62
+      },
+      "original_identifier": "theorem 3 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For p>0, n^(-p) tends to zero and p^(1/n) tends to one; n^(1/n) tends to one; n^alpha/(1+p)^n tends to zero for real alpha and p>0; x^n tends to zero if abs x<1.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_20e",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowersInsideUnitIntervalTendToZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem theorem_3_20e (x : \u211d) (hx : |x| < 1) : definition_3_1 (fun n : \u2115 => x ^ n) 0"
     },
     {
       "id": "P067L003.special_sequence_estimates",
@@ -125881,11 +126015,114 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The printed binomial estimates: for p>1, 0<p^(1/n)-1<=(p-1)/n; 0<=n^(1/n)-1<=sqrt(2/(n-1)) for n>=2; for positive integer k>alpha and n>2k, (1+p)^n>p^k*n^k/(2^k*k!) and the resulting polynomial/geometric ratio bound.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P067L003.special_sequence_estimates_constant",
+        "P067L003.special_sequence_estimates_self",
+        "P067L003.special_sequence_estimates_geometric",
+        "P067L003.special_sequence_estimates_ratio"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.special_sequence_estimates",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BinomialBoundsForSpecialLimits",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem special_sequence_estimates : (\u2200 p : \u211d, 1 < p \u2192 \u2200 n : \u2115, 0 < n \u2192 0 < p^(1/(n:\u211d))-1 \u2227 p^(1/(n:\u211d))-1 \u2264 (p-1)/(n:\u211d)) \u2227 (\u2200 n : \u2115, 2 \u2264 n \u2192 0 \u2264 (n:\u211d)^(1/(n:\u211d))-1 \u2227 (n:\u211d)^(1/(n:\u211d))-1 \u2264 Real.sqrt (2/((n:\u211d)-1))) \u2227 (\u2200 p : \u211d, 0 < p \u2192 \u2200 n k : \u2115, 0 < k \u2192 2*k < n \u2192 p^k*(n:\u211d)^k/(2^k*(k.factorial:\u211d)) < (1+p)^n) \u2227 (\u2200 p \u03b1 : \u211d, 0 < p \u2192 \u2200 n k : \u2115, 0 < k \u2192 2*k < n \u2192 \u03b1 < k \u2192 (n:\u211d)^\u03b1/(1+p)^n < (2/p)^k*(k.factorial:\u211d)*(n:\u211d)^(\u03b1-(k:\u211d)))"
+    },
+    {
+      "id": "P067L003.special_sequence_estimates_constant",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 67,
+        "printed_page": "58",
+        "line_start": 3,
+        "line_end": 40
+      },
+      "original_identifier": "special sequence estimates",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The printed binomial estimates: for p>1, 0<p^(1/n)-1<=(p-1)/n; 0<=n^(1/n)-1<=sqrt(2/(n-1)) for n>=2; for positive integer k>alpha and n>2k, (1+p)^n>p^k*n^k/(2^k*k!) and the resulting polynomial/geometric ratio bound.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch03.helper_root_power"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.special_sequence_estimates_constant",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConstantRootBinomialBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem special_sequence_estimates_constant (p : \u211d) (hp : 1 < p) (n : \u2115) (hn : 0 < n) : 0 < p^(1/(n:\u211d))-1 \u2227 p^(1/(n:\u211d))-1 \u2264 (p-1)/(n:\u211d)"
+    },
+    {
+      "id": "P067L003.special_sequence_estimates_geometric",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 67,
+        "printed_page": "58",
+        "line_start": 3,
+        "line_end": 40
+      },
+      "original_identifier": "special sequence estimates",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The printed binomial estimates: for p>1, 0<p^(1/n)-1<=(p-1)/n; 0<=n^(1/n)-1<=sqrt(2/(n-1)) for n>=2; for positive integer k>alpha and n>2k, (1+p)^n>p^k*n^k/(2^k*k!) and the resulting polynomial/geometric ratio bound.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch03.helper_choose_lower_bound"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.special_sequence_estimates_geometric",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.GeometricBinomialPolynomialLowerBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem special_sequence_estimates_geometric (p : \u211d) (hp : 0 < p) (n k : \u2115) (hk : 0 < k) (hn : 2*k < n) : p^k*(n:\u211d)^k/(2^k*(k.factorial:\u211d)) < (1+p)^n"
+    },
+    {
+      "id": "P067L003.special_sequence_estimates_ratio",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 67,
+        "printed_page": "58",
+        "line_start": 3,
+        "line_end": 40
+      },
+      "original_identifier": "special sequence estimates",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The printed binomial estimates: for p>1, 0<p^(1/n)-1<=(p-1)/n; 0<=n^(1/n)-1<=sqrt(2/(n-1)) for n>=2; for positive integer k>alpha and n>2k, (1+p)^n>p^k*n^k/(2^k*k!) and the resulting polynomial/geometric ratio bound.",
+      "status": "verified",
+      "dependencies": [
+        "P067L003.special_sequence_estimates_geometric"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.special_sequence_estimates_ratio",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PolynomialGeometricRatioEstimate",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem special_sequence_estimates_ratio (p \u03b1 : \u211d) (hp : 0 < p) (n k : \u2115) (hk : 0 < k) (hn : 2*k < n) (_h\u03b1 : \u03b1 < k) : (n:\u211d)^\u03b1/(1+p)^n < (2/p)^k*(k.factorial:\u211d)*(n:\u211d)^(\u03b1-(k:\u211d))"
+    },
+    {
+      "id": "P067L003.special_sequence_estimates_self",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 67,
+        "printed_page": "58",
+        "line_start": 3,
+        "line_end": 40
+      },
+      "original_identifier": "special sequence estimates",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The printed binomial estimates: for p>1, 0<p^(1/n)-1<=(p-1)/n; 0<=n^(1/n)-1<=sqrt(2/(n-1)) for n>=2; for positive integer k>alpha and n>2k, (1+p)^n>p^k*n^k/(2^k*k!) and the resulting polynomial/geometric ratio bound.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch03.helper_root_power",
+        "support.ch03.helper_binomial_quadratic"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.special_sequence_estimates_self",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SelfRootBinomialBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "formal_statement": "theorem special_sequence_estimates_self (n : \u2115) (hn : 2 \u2264 n) : 0 \u2264 (n:\u211d)^(1/(n:\u211d))-1 \u2227 (n:\u211d)^(1/(n:\u211d))-1 \u2264 Real.sqrt (2/((n:\u211d)-1))"
     },
     {
       "id": "P068L003.definition_3_21",
@@ -125902,11 +126139,84 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Finite sums, partial sums, ordered series convergence and value, divergence, and zero-based variants. Every sequence is recovered as partial sums of its first term and successive differences.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_21",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SeriesAsLimitsOfOrderedPartialSums",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "def definition_3_21 (a : \u2115 \u2192 E) (s : E) : Prop"
+    },
+    {
+      "id": "P068L003.definition_3_21_converges",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 68,
+        "printed_page": "59",
+        "line_start": 3,
+        "line_end": 41
+      },
+      "original_identifier": "definition 3 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Finite sums, partial sums, ordered series convergence and value, divergence, and zero-based variants. Every sequence is recovered as partial sums of its first term and successive differences.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_21_converges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSeriesConverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "def definition_3_21_converges (a : \u2115 \u2192 E) : Prop := \u2203 s, definition_3_21 a s"
+    },
+    {
+      "id": "P068L003.definition_3_21_diverges",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 68,
+        "printed_page": "59",
+        "line_start": 3,
+        "line_end": 41
+      },
+      "original_identifier": "definition 3 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Finite sums, partial sums, ordered series convergence and value, divergence, and zero-based variants. Every sequence is recovered as partial sums of its first term and successive differences.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_21_diverges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSeriesDiverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "def definition_3_21_diverges (a : \u2115 \u2192 E) : Prop := \u00ac definition_3_21_converges a"
+    },
+    {
+      "id": "P068L003.definition_3_21_recover",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 68,
+        "printed_page": "59",
+        "line_start": 3,
+        "line_end": 41
+      },
+      "original_identifier": "definition 3 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Finite sums, partial sums, ordered series convergence and value, divergence, and zero-based variants. Every sequence is recovered as partial sums of its first term and successive differences.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_21_recover",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EverySequenceIsItsDifferenceSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem definition_3_21_recover (s : \u2115 \u2192 E) (n : \u2115) : s 0 + \u2211 i \u2208 Finset.range n, (s (i+1)-s i) = s n"
     },
     {
       "id": "P068L046.theorem_3_22",
@@ -125923,11 +126233,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Series convergence iff every sufficiently late finite consecutive sum has norm at most epsilon, for every positive epsilon.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_series_cauchy_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_22",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyCriterionForComplexSeries",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_22 [CompleteSpace E] (a : \u2115 \u2192 E) : definition_3_21_converges a \u2194 \u2200 \u03b5 > (0:\u211d), \u2203 N, \u2200 n m : \u2115, N \u2264 n \u2192 n \u2264 m \u2192 \u2016\u2211 i \u2208 Finset.Ico n m, a i\u2016 \u2264 \u03b5"
     },
     {
       "id": "P069L007.theorem_3_23",
@@ -125944,11 +126258,72 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Convergent series have terms tending to zero; converse fails for the harmonic series.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "P069L007.theorem_3_23_harmonic"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_23",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentSeriesTermsTendToZero",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_23 : (\u2200 a : \u2115 \u2192 \u2102, definition_3_21_converges a \u2192 definition_3_1 a 0) \u2227 (definition_3_1 (fun n : \u2115 => (1:\u211d)/(n+1)) 0 \u2227 definition_3_21_diverges (fun n : \u2115 => (1:\u211d)/(n+1)))"
+    },
+    {
+      "id": "P069L007.theorem_3_23_harmonic",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 69,
+        "printed_page": "60",
+        "line_start": 7,
+        "line_end": 13
+      },
+      "original_identifier": "theorem 3 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Convergent series have terms tending to zero; converse fails for the harmonic series.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P068L003.definition_3_21_diverges",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_23_harmonic",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.HarmonicSeriesRefutesVanishingTermsConverse",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_23_harmonic : definition_3_1 (fun n : \u2115 => (1:\u211d)/(n+1)) 0 \u2227 definition_3_21_diverges (fun n : \u2115 => (1:\u211d)/(n+1))"
+    },
+    {
+      "id": "P069L007.theorem_3_23_terms",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 69,
+        "printed_page": "60",
+        "line_start": 7,
+        "line_end": 13
+      },
+      "original_identifier": "theorem 3 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Convergent series have terms tending to zero; converse fails for the harmonic series.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_23_terms",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentSeriesTermsVanish",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_23_terms (a : \u2115 \u2192 E) (ha : definition_3_21_converges a) : definition_3_1 a 0"
     },
     {
       "id": "P069L018.theorem_3_24",
@@ -125965,11 +126340,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For nonnegative terms, convergence is equivalent to bounded partial sums.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P057L009.sequence_bounded",
+        "P064L016.theorem_3_14",
+        "P068L003.definition_3_21_converges"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_24",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeSeriesConvergeExactlyWhenPartialSumsBounded",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_24 (a : \u2115 \u2192 \u211d) (ha : \u2200 n, 0 \u2264 a n) : definition_3_21_converges a \u2194 sequence_bounded (fun n => \u2211 i \u2208 Finset.range n, a i)"
     },
     {
       "id": "P069L023.theorem_3_25",
@@ -125986,11 +126366,67 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Eventually norm(an)<=cn and convergence of sum cn imply convergence of sum an. Eventually an>=dn>=0 and divergence of sum dn imply divergence of sum an.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P069L023.theorem_3_25a",
+        "P069L023.theorem_3_25b"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_25",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ComparisonTestsForSeries",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_25 : (\u2200 (a : \u2115 \u2192 \u2102) (c : \u2115 \u2192 \u211d), definition_3_21_converges c \u2192 (\u2200\u1da0 n in atTop, \u2016a n\u2016 \u2264 c n) \u2192 definition_3_21_converges a) \u2227 (\u2200 a d : \u2115 \u2192 \u211d, definition_3_21_diverges d \u2192 (\u2200\u1da0 n in atTop, 0 \u2264 d n \u2227 d n \u2264 a n) \u2192 definition_3_21_diverges a)"
+    },
+    {
+      "id": "P069L023.theorem_3_25a",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 69,
+        "printed_page": "60",
+        "line_start": 23,
+        "line_end": 31
+      },
+      "original_identifier": "theorem 3 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Eventually norm(an)<=cn and convergence of sum cn imply convergence of sum an. Eventually an>=dn>=0 and divergence of sum dn imply divergence of sum an.",
+      "status": "verified",
+      "dependencies": [
+        "P068L046.theorem_3_22",
+        "P068L003.definition_3_21_converges"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_25a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventualSeriesComparison",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_25a [CompleteSpace E] (a : \u2115 \u2192 E) (c : \u2115 \u2192 \u211d) (hc : definition_3_21_converges c) (h : \u2200\u1da0 n in atTop, \u2016a n\u2016 \u2264 c n) : definition_3_21_converges a"
+    },
+    {
+      "id": "P069L023.theorem_3_25b",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 69,
+        "printed_page": "60",
+        "line_start": 23,
+        "line_end": 31
+      },
+      "original_identifier": "theorem 3 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Eventually norm(an)<=cn and convergence of sum cn imply convergence of sum an. Eventually an>=dn>=0 and divergence of sum dn imply divergence of sum an.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "P069L023.theorem_3_25a"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_25b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DivergentMinorantForcesSeriesDivergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_25b (a d : \u2115 \u2192 \u211d) (hd : definition_3_21_diverges d) (h : \u2200\u1da0 n in atTop, 0 \u2264 d n \u2227 d n \u2264 a n) : definition_3_21_diverges a"
     },
     {
       "id": "P070L011.theorem_3_26",
@@ -126007,11 +126443,91 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For 0<=x<1 the zero-based geometric series sums to 1/(1-x); for x>=1 it diverges. Include the finite geometric-sum identity for x!=1.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P068L003.definition_3_21_diverges",
+        "P070L011.theorem_3_26_sum",
+        "P070L011.theorem_3_26_diverges",
+        "P070L011.theorem_3_26_finite"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_26",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.GeometricSeriesSumAndDivergence",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_26 : (\u2200 x : \u211d, 0 \u2264 x \u2192 x < 1 \u2192 definition_3_21 (fun n => x^n) (1/(1-x))) \u2227 (\u2200 x : \u211d, 1 \u2264 x \u2192 definition_3_21_diverges (fun n => x^n)) \u2227 (\u2200 x : \u211d, x \u2260 1 \u2192 \u2200 n : \u2115, \u2211 i \u2208 Finset.range n, x^i = (1-x^n)/(1-x))"
+    },
+    {
+      "id": "P070L011.theorem_3_26_diverges",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 70,
+        "printed_page": "61",
+        "line_start": 11,
+        "line_end": 25
+      },
+      "original_identifier": "theorem 3 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For 0<=x<1 the zero-based geometric series sums to 1/(1-x); for x>=1 it diverges. Include the finite geometric-sum identity for x!=1.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_26_diverges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.GeometricSeriesDivergesAtAndAboveOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_26_diverges (x : \u211d) (hx : 1 \u2264 x) : definition_3_21_diverges (fun n => x^n)"
+    },
+    {
+      "id": "P070L011.theorem_3_26_finite",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 70,
+        "printed_page": "61",
+        "line_start": 11,
+        "line_end": 25
+      },
+      "original_identifier": "theorem 3 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For 0<=x<1 the zero-based geometric series sums to 1/(1-x); for x>=1 it diverges. Include the finite geometric-sum identity for x!=1.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_26_finite",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FiniteGeometricSumIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_26_finite (x : \u211d) (hx : x \u2260 1) (n : \u2115) : \u2211 i \u2208 Finset.range n, x^i = (1-x^n)/(1-x)"
+    },
+    {
+      "id": "P070L011.theorem_3_26_sum",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 70,
+        "printed_page": "61",
+        "line_start": 11,
+        "line_end": 25
+      },
+      "original_identifier": "theorem 3 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For 0<=x<1 the zero-based geometric series sums to 1/(1-x); for x>=1 it diverges. Include the finite geometric-sum identity for x!=1.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_26_sum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.GeometricSeriesValue",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "formal_statement": "theorem theorem_3_26_sum (x : \u211d) (hx : 0 \u2264 x) (hx1 : x < 1) : definition_3_21 (fun n => x^n) (1/(1-x))"
     },
     {
       "id": "P070L030.theorem_3_27",
@@ -126029,11 +126545,61 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For nonnegative decreasing positive-index terms, sum an converges iff sum 2^k*a(2^k) converges. Partial-sum comparisons sn<=tk for n<2^k and tk<=2sn for n>2^k are recorded.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_27",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyCondensationTest",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+      "formal_statement": "theorem theorem_3_27 (a : \u2115 \u2192 \u211d) (ha : \u2200 n, 0 \u2264 a n) (hm : \u2200 \u2983m n\u2984, 0 < m \u2192 m \u2264 n \u2192 a n \u2264 a m) : definition_3_21_converges a \u2194 definition_3_21_converges (fun k => (2:\u211d)^k*a (2^k))"
+    },
+    {
+      "id": "P070L030.theorem_3_27_lower",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 70,
+        "printed_page": "61",
+        "line_start": 30,
+        "line_end": 18,
+        "pdf_page_end": 71
+      },
+      "original_identifier": "theorem 3 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For nonnegative decreasing positive-index terms, sum an converges iff sum 2^k*a(2^k) converges. Partial-sum comparisons sn<=tk for n<2^k and tk<=2sn for n>2^k are recorded.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_27_lower",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CondensationBoundsCondensedPartialSums",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+      "formal_statement": "theorem theorem_3_27_lower (a : \u2115 \u2192 \u211d) (ha : \u2200 n, 0 \u2264 a n) (hm : \u2200 \u2983m n\u2984, 0 < m \u2192 m \u2264 n \u2192 a n \u2264 a m) (n k : \u2115) (hn : 2^k < n) : \u2211 i \u2208 Finset.range (k+1), (2:\u211d)^i*a (2^i) \u2264 2*\u2211 i \u2208 Finset.Ico 1 (n+1), a i"
+    },
+    {
+      "id": "P070L030.theorem_3_27_upper",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 70,
+        "printed_page": "61",
+        "line_start": 30,
+        "line_end": 18,
+        "pdf_page_end": 71
+      },
+      "original_identifier": "theorem 3 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For nonnegative decreasing positive-index terms, sum an converges iff sum 2^k*a(2^k) converges. Partial-sum comparisons sn<=tk for n<2^k and tk<=2sn for n>2^k are recorded.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_27_upper",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CondensationBoundsOriginalPartialSums",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+      "formal_statement": "theorem theorem_3_27_upper (a : \u2115 \u2192 \u211d) (ha : \u2200 n, 0 \u2264 a n) (hm : \u2200 \u2983m n\u2984, 0 < m \u2192 m \u2264 n \u2192 a n \u2264 a m) (n k : \u2115) (hn : n < 2^k) : \u2211 i \u2208 Finset.Ico 1 (n+1), a i \u2264 \u2211 i \u2208 Finset.range (k+1), (2:\u211d)^i*a (2^i)"
     },
     {
       "id": "P071L020.theorem_3_28",
@@ -126050,11 +126616,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Sum 1/n^p converges exactly when p>1, including nonpositive p divergence.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_28",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PSeriesConvergenceCriterion",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+      "formal_statement": "theorem theorem_3_28 (p : \u211d) : definition_3_21_converges (fun n : \u2115 => 1/((n:\u211d)+1)^p) \u2194 1 < p"
     },
     {
       "id": "P071L029.theorem_3_29",
@@ -126072,11 +126642,41 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The sum from n=2 of 1/(n*(log n)^p) converges exactly when p>1. The condensation identity reduces it to a constant times sum 1/k^p.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_nonnegative_series_iff",
+        "support.ch03.helper_log_series_term_nonnegative",
+        "support.ch03.helper_log_series_nonnegative_exponent",
+        "support.ch03.helper_log_series_negative_exponent"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_29",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LogarithmicPSeriesCriterion",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+      "formal_statement": "theorem theorem_3_29 (p : \u211d) : definition_3_21_converges (fun n : \u2115 => 1/(((n+2:\u2115):\u211d)*(Real.log ((n+2:\u2115):\u211d))^p)) \u2194 1 < p"
+    },
+    {
+      "id": "P071L029.theorem_3_29_condensation",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 71,
+        "printed_page": "62",
+        "line_start": 29,
+        "line_end": 14,
+        "pdf_page_end": 72
+      },
+      "original_identifier": "theorem 3 29",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The sum from n=2 of 1/(n*(log n)^p) converges exactly when p>1. The condensation identity reduces it to a constant times sum 1/k^p.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_29_condensation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LogarithmicSeriesCondensationIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+      "formal_statement": "theorem theorem_3_29_condensation (p : \u211d) (k : \u2115) (hk : 0 < k) : (2:\u211d)^k * (1 / (((2^k:\u2115):\u211d)*(Real.log ((2^k:\u2115):\u211d))^p)) = (1/(Real.log 2)^p) * (1/(k:\u211d)^p)"
     },
     {
       "id": "P072L015.iterated_log_series",
@@ -126093,11 +126693,18 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The series from n=3 of 1/(n log n log log n) diverges, whereas 1/(n log n*(log log n)^2) converges.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "support.ch03.helper_eventually_nonnegative_series_iff",
+        "support.ch03.helper_iterated_log_eventually_nonnegative",
+        "support.ch03.helper_iterated_log_summable"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.iterated_log_series",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IteratedLogarithmConvergenceBoundaryExamples",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+      "formal_statement": "theorem iterated_log_series : definition_3_21_diverges (fun n : \u2115 => 1/(((n+3:\u2115):\u211d)*Real.log ((n+3:\u2115):\u211d)*Real.log (Real.log ((n+3:\u2115):\u211d)))) \u2227 definition_3_21_converges (fun n : \u2115 => 1/(((n+3:\u2115):\u211d)*Real.log ((n+3:\u2115):\u211d)*(Real.log (Real.log ((n+3:\u2115):\u211d)))^2))"
     },
     {
       "id": "P072L045.definition_3_30",
@@ -126114,11 +126721,37 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Define e as the zero-based sum of reciprocal factorials, with 0!=1.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_30",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerNumberAsFactorialSeries",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "def definition_3_30 : \u211d := \u2211' n : \u2115, 1/(n.factorial:\u211d)"
+    },
+    {
+      "id": "P072L045.definition_3_30_eq_exp",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 72,
+        "printed_page": "63",
+        "line_start": 45,
+        "line_end": 49
+      },
+      "original_identifier": "definition 3 30",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define e as the zero-based sum of reciprocal factorials, with 0!=1.",
+      "status": "verified",
+      "dependencies": [
+        "P072L045.definition_3_30",
+        "support.ch03.helper_factorial_hasSum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_30_eq_exp",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerNumberEqualsExponentialAtOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem definition_3_30_eq_exp : definition_3_30 = Real.exp 1 := helper_factorial_hasSum.tsum_eq"
     },
     {
       "id": "P073L003.factorial_majorant_strict_original",
@@ -126158,11 +126791,66 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Factorial-series partial sums are below three and hence converge. The printed strict geometric majorant requires n>=3; its exceptional small indices are recorded separately.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P072L045.definition_3_30",
+        "P072L045.definition_3_30_eq_exp",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_factorial_hasSum"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.factorial_series_bound",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialSeriesConvergesAndIsLessThanThree",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem factorial_series_bound : definition_3_21 (fun n : \u2115 => 1/(n.factorial:\u211d)) definition_3_30 \u2227 definition_3_30 < 3 \u2227 (\u2200 n : \u2115, \u2211 k \u2208 Finset.range (n+1), 1/(k.factorial:\u211d) < 3)"
+    },
+    {
+      "id": "P073L003.factorial_series_bound_majorant",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 73,
+        "printed_page": "64",
+        "line_start": 3,
+        "line_end": 13
+      },
+      "original_identifier": "factorial series bound",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Factorial-series partial sums are below three and hence converge. The printed strict geometric majorant requires n>=3; its exceptional small indices are recorded separately.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch03.helper_factorial_ge_power_two"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.factorial_series_bound_majorant",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CorrectedNonStrictFactorialGeometricMajorant",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem factorial_series_bound_majorant (n : \u2115) : (\u2211 k \u2208 Finset.range (n+1), 1/(k.factorial:\u211d)) \u2264 1 + \u2211 k \u2208 Finset.range n, (1/2:\u211d)^k"
+    },
+    {
+      "id": "P073L003.factorial_series_bound_majorant_strict",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 73,
+        "printed_page": "64",
+        "line_start": 3,
+        "line_end": 13
+      },
+      "original_identifier": "factorial series bound",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Factorial-series partial sums are below three and hence converge. The printed strict geometric majorant requires n>=3; its exceptional small indices are recorded separately.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch03.helper_factorial_ge_power_two"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.factorial_series_bound_majorant_strict",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.StrictFactorialGeometricMajorantFromThirdIndex",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem factorial_series_bound_majorant_strict (n : \u2115) (hn : 3 \u2264 n) : (\u2211 k \u2208 Finset.range (n+1), 1/(k.factorial:\u211d)) < 1 + \u2211 k \u2208 Finset.range n, (1/2:\u211d)^k"
     },
     {
       "id": "P073L017.theorem_3_31",
@@ -126179,11 +126867,141 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The sequence (1+1/n)^n tends to the factorial-series value e. Binomial expansion gives tn<=sn, finite truncation lower bounds, limsup tn<=e and e<=liminf tn.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P072L045.definition_3_30",
+        "P072L045.definition_3_30_eq_exp",
+        "support.ch03.helper_limit_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_31",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerLimitOfOnePlusReciprocalPowers",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem theorem_3_31 : definition_3_1 (fun n : \u2115 => (1+1/((n:\u211d)+1))^(n+1)) definition_3_30"
+    },
+    {
+      "id": "P073L017.theorem_3_31_binomial",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 73,
+        "printed_page": "64",
+        "line_start": 17,
+        "line_end": 56
+      },
+      "original_identifier": "theorem 3 31",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The sequence (1+1/n)^n tends to the factorial-series value e. Binomial expansion gives tn<=sn, finite truncation lower bounds, limsup tn<=e and e<=liminf tn.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch03.helper_euler_binomial_term"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_31_binomial",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerFiniteBinomialProductExpansion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem theorem_3_31_binomial (n : \u2115) (hn : 0 < n) : (1+1/(n:\u211d))^n = \u2211 k \u2208 Finset.range (n+1), (1/(k.factorial:\u211d)) * \u220f i \u2208 Finset.range k, (1-(i:\u211d)/(n:\u211d))"
+    },
+    {
+      "id": "P073L017.theorem_3_31_partial_upper",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 73,
+        "printed_page": "64",
+        "line_start": 17,
+        "line_end": 56
+      },
+      "original_identifier": "theorem 3 31",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The sequence (1+1/n)^n tends to the factorial-series value e. Binomial expansion gives tn<=sn, finite truncation lower bounds, limsup tn<=e and e<=liminf tn.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_31_partial_upper",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerPowersBoundedByFactorialPartialSums",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem theorem_3_31_partial_upper (n : \u2115) (hn : 0 < n) : (1+1/(n:\u211d))^n \u2264 \u2211 k \u2208 Finset.range (n+1), 1/(k.factorial:\u211d)"
+    },
+    {
+      "id": "P073L017.theorem_3_31_truncation",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 73,
+        "printed_page": "64",
+        "line_start": 17,
+        "line_end": 56
+      },
+      "original_identifier": "theorem 3 31",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The sequence (1+1/n)^n tends to the factorial-series value e. Binomial expansion gives tn<=sn, finite truncation lower bounds, limsup tn<=e and e<=liminf tn.",
+      "status": "verified",
+      "dependencies": [
+        "P073L017.theorem_3_31_binomial",
+        "support.ch03.helper_euler_binomial_term"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_31_truncation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerPowersDominateFiniteBinomialTruncations",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem theorem_3_31_truncation (n m : \u2115) (hn : 0 < n) (hm : m \u2264 n) : \u2211 k \u2208 Finset.range (m+1), (1/(k.factorial:\u211d)) * \u220f i \u2208 Finset.range k, (1-(i:\u211d)/(n:\u211d)) \u2264 (1+1/(n:\u211d))^n"
+    },
+    {
+      "id": "P073L017.theorem_3_31_truncation_limit",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 73,
+        "printed_page": "64",
+        "line_start": 17,
+        "line_end": 56
+      },
+      "original_identifier": "theorem 3 31",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The sequence (1+1/n)^n tends to the factorial-series value e. Binomial expansion gives tn<=sn, finite truncation lower bounds, limsup tn<=e and e<=liminf tn.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_31_truncation_limit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FixedBinomialTruncationsTendToFactorialPartialSums",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem theorem_3_31_truncation_limit (m : \u2115) : definition_3_1 (fun n : \u2115 => \u2211 k \u2208 Finset.range (m+1), (1/(k.factorial:\u211d)) * \u220f i \u2208 Finset.range k, (1-(i:\u211d)/((n:\u211d)+1))) (\u2211 k \u2208 Finset.range (m+1), 1/(k.factorial:\u211d))"
+    },
+    {
+      "id": "P073L017.theorem_3_31_upper_lower_limits",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 73,
+        "printed_page": "64",
+        "line_start": 17,
+        "line_end": 56
+      },
+      "original_identifier": "theorem 3 31",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The sequence (1+1/n)^n tends to the factorial-series value e. Binomial expansion gives tn<=sn, finite truncation lower bounds, limsup tn<=e and e<=liminf tn.",
+      "status": "verified",
+      "dependencies": [
+        "P072L045.definition_3_30",
+        "P073L017.theorem_3_31",
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P066L003.examples_3_18c"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_31_upper_lower_limits",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerUpperAndLowerLimitsMeetAtFactorialSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem theorem_3_31_upper_lower_limits : definition_3_16_upper (fun n : \u2115 => (1+1/((n:\u211d)+1))^(n+1)) \u2264 (definition_3_30:EReal) \u2227 (definition_3_30:EReal) \u2264 definition_3_16_lower (fun n : \u2115 => (1+1/((n:\u211d)+1))^(n+1))"
     },
     {
       "id": "P074L003.factorial_series_remainder",
@@ -126200,11 +127018,40 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For positive n, 0<e-sn<1/(n!*n), and the n=10 truncation has error below 10^(-7).",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P072L045.definition_3_30",
+        "P072L045.definition_3_30_eq_exp"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.factorial_series_remainder",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerFactorialRemainderBounds",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem factorial_series_remainder (n : \u2115) (hn : 0 < n) : 0 < definition_3_30 - \u2211 k \u2208 Finset.range (n+1), 1/(k.factorial:\u211d) \u2227 definition_3_30 - \u2211 k \u2208 Finset.range (n+1), 1/(k.factorial:\u211d) < 1/((n.factorial:\u211d)*(n:\u211d))"
+    },
+    {
+      "id": "P074L003.factorial_series_remainder_decimal",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 74,
+        "printed_page": "65",
+        "line_start": 3,
+        "line_end": 21
+      },
+      "original_identifier": "factorial series remainder",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive n, 0<e-sn<1/(n!*n), and the n=10 truncation has error below 10^(-7).",
+      "status": "verified",
+      "dependencies": [
+        "P072L045.definition_3_30",
+        "P074L003.factorial_series_remainder"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.factorial_series_remainder_decimal",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.TenthFactorialTruncationErrorBelowTenMillionth",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem factorial_series_remainder_decimal : 0 < definition_3_30 - \u2211 k \u2208 Finset.range 11, 1/(k.factorial:\u211d) \u2227 definition_3_30 - \u2211 k \u2208 Finset.range 11, 1/(k.factorial:\u211d) < (1:\u211d)/10^7"
     },
     {
       "id": "P074L023.theorem_3_32",
@@ -126221,11 +127068,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The factorial-series value e is irrational; factorial multiples of its finite partial sums are integers.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P072L045.definition_3_30",
+        "P074L003.factorial_series_remainder",
+        "support.ch03.helper_factorial_scaled_sum_integer",
+        "support.ch03.helper_factorial_scaled_rational_integer"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_32",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerNumberIsIrrational",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "formal_statement": "theorem theorem_3_32 : Irrational definition_3_30"
     },
     {
       "id": "P074L039.e_transcendental",
@@ -126242,11 +127095,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The unnumbered remark asserts that e is not algebraic; this requires a full transcendence proof, not merely irrationality or a citation.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P072L045.definition_3_30",
+        "P072L045.definition_3_30_eq_exp",
+        "support.ch03.helper_exponential_integer_relation"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.e_transcendental",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerNumberIsTranscendental",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerTranscendence.lean",
+      "formal_statement": "theorem e_transcendental : Transcendental \u211a definition_3_30"
     },
     {
       "id": "P074L045.theorem_3_33",
@@ -126264,11 +127122,135 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Upper limit alpha of nth roots of term norms: convergence if alpha<1, divergence if alpha>1, and both possibilities at alpha=1 (harmonic and reciprocal squares).",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P074L045.theorem_3_33_roots",
+        "P074L045.theorem_3_33_converges",
+        "P074L045.theorem_3_33_diverges",
+        "P074L045.theorem_3_33_boundary"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_33",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootTestForComplexSeries",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "formal_statement": "theorem theorem_3_33 (a : \u2115 \u2192 \u2102) : (definition_3_16_upper (theorem_3_33_roots a) < 1 \u2192 definition_3_21_converges a) \u2227 (1 < definition_3_16_upper (theorem_3_33_roots a) \u2192 definition_3_21_diverges a) \u2227 (\u2203 u v : \u2115 \u2192 \u211d, definition_3_16_upper (theorem_3_33_roots u) = 1 \u2227 definition_3_16_upper (theorem_3_33_roots v) = 1 \u2227 definition_3_21_converges u \u2227 definition_3_21_diverges v)"
+    },
+    {
+      "id": "P074L045.theorem_3_33_boundary",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 74,
+        "printed_page": "65",
+        "line_start": 45,
+        "line_end": 28,
+        "pdf_page_end": 75
+      },
+      "original_identifier": "theorem 3 33",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Upper limit alpha of nth roots of term norms: convergence if alpha<1, divergence if alpha>1, and both possibilities at alpha=1 (harmonic and reciprocal squares).",
+      "status": "verified",
+      "dependencies": [
+        "P071L020.theorem_3_28",
+        "P065L008.definition_3_16_upper",
+        "P066L003.examples_3_18c",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_harmonic",
+        "P074L045.theorem_3_33_roots",
+        "support.ch03.helper_p_series_roots"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_33_boundary",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootTestAtOneIsInconclusive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "formal_statement": "theorem theorem_3_33_boundary : (definition_3_16_upper (theorem_3_33_roots (fun n : \u2115 => (1:\u211d)/(n+1))) = 1 \u2227 definition_3_21_diverges (fun n : \u2115 => (1:\u211d)/(n+1))) \u2227 (definition_3_16_upper (theorem_3_33_roots (fun n : \u2115 => 1/((n:\u211d)+1)^(2:\u211d))) = 1 \u2227 definition_3_21_converges (fun n : \u2115 => 1/((n:\u211d)+1)^(2:\u211d)))"
+    },
+    {
+      "id": "P074L045.theorem_3_33_converges",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 74,
+        "printed_page": "65",
+        "line_start": 45,
+        "line_end": 28,
+        "pdf_page_end": 75
+      },
+      "original_identifier": "theorem 3 33",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Upper limit alpha of nth roots of term norms: convergence if alpha<1, divergence if alpha>1, and both possibilities at alpha=1 (harmonic and reciprocal squares).",
+      "status": "verified",
+      "dependencies": [
+        "P065L023.theorem_3_17",
+        "P065L008.definition_3_16_upper",
+        "P068L003.definition_3_21_converges",
+        "P074L045.theorem_3_33_roots",
+        "support.ch03.helper_root_power",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_33_converges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootTestBelowOneGivesAbsoluteConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "formal_statement": "theorem theorem_3_33_converges [CompleteSpace E] (a : \u2115 \u2192 E) (ha : definition_3_16_upper (theorem_3_33_roots a) < 1) : definition_3_21_converges a \u2227 Summable (fun n => \u2016a n\u2016)"
+    },
+    {
+      "id": "P074L045.theorem_3_33_diverges",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 74,
+        "printed_page": "65",
+        "line_start": 45,
+        "line_end": 28,
+        "pdf_page_end": 75
+      },
+      "original_identifier": "theorem 3 33",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Upper limit alpha of nth roots of term norms: convergence if alpha<1, divergence if alpha>1, and both possibilities at alpha=1 (harmonic and reciprocal squares).",
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "P074L045.theorem_3_33_roots",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_upper_eq_limsup"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_33_diverges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootTestAboveOneGivesDivergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "formal_statement": "theorem theorem_3_33_diverges (a : \u2115 \u2192 E) (ha : 1 < definition_3_16_upper (theorem_3_33_roots a)) : definition_3_21_diverges a"
+    },
+    {
+      "id": "P074L045.theorem_3_33_roots",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 74,
+        "printed_page": "65",
+        "line_start": 45,
+        "line_end": 28,
+        "pdf_page_end": 75
+      },
+      "original_identifier": "theorem 3 33",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Upper limit alpha of nth roots of term norms: convergence if alpha<1, divergence if alpha>1, and both possibilities at alpha=1 (harmonic and reciprocal squares).",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_33_roots",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SequenceOfPositiveIndexTermRoots",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "formal_statement": "def theorem_3_33_roots (a : \u2115 \u2192 E) (n : \u2115) : \u211d := \u2016a n\u2016^(1/((n:\u211d)+1))"
     },
     {
       "id": "P075L030.theorem_3_34",
@@ -126286,11 +127268,130 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Eventual nonzero denominators are required for the printed ratios. Upper ratio limit below one implies convergence; eventual ratio at least one implies divergence. Ratio tending to one is inconclusive.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P065L008.definition_3_16_upper",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P075L030.theorem_3_34_converges",
+        "P075L030.theorem_3_34_diverges",
+        "P075L030.theorem_3_34_boundary"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_34",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioTestForComplexSeries",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "formal_statement": "theorem theorem_3_34 (a : \u2115 \u2192 \u2102) (hne : \u2200\u1da0 n in atTop, a n \u2260 0) : (definition_3_16_upper (fun n => \u2016a (n+1)\u2016/\u2016a n\u2016) < 1 \u2192 definition_3_21_converges a) \u2227 ((\u2200\u1da0 n in atTop, 1 \u2264 \u2016a (n+1)\u2016/\u2016a n\u2016) \u2192 definition_3_21_diverges a) \u2227 (\u2203 u v : \u2115 \u2192 \u211d, (\u2200 n, u n \u2260 0 \u2227 v n \u2260 0) \u2227 definition_3_1 (fun n => \u2016u (n+1)\u2016/\u2016u n\u2016) 1 \u2227 definition_3_1 (fun n => \u2016v (n+1)\u2016/\u2016v n\u2016) 1 \u2227 definition_3_21_converges u \u2227 definition_3_21_diverges v)"
+    },
+    {
+      "id": "P075L030.theorem_3_34_boundary",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 75,
+        "printed_page": "66",
+        "line_start": 30,
+        "line_end": 12,
+        "pdf_page_end": 76
+      },
+      "original_identifier": "theorem 3 34",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Eventual nonzero denominators are required for the printed ratios. Upper ratio limit below one implies convergence; eventual ratio at least one implies divergence. Ratio tending to one is inconclusive.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P071L020.theorem_3_28",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_harmonic",
+        "support.ch03.helper_p_series_ratios"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_34_boundary",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioTestAtOneIsInconclusive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "formal_statement": "theorem theorem_3_34_boundary : \u2203 u v : \u2115 \u2192 \u211d, (\u2200 n, u n \u2260 0 \u2227 v n \u2260 0) \u2227 definition_3_1 (fun n => \u2016u (n+1)\u2016/\u2016u n\u2016) 1 \u2227 definition_3_1 (fun n => \u2016v (n+1)\u2016/\u2016v n\u2016) 1 \u2227 definition_3_21_converges u \u2227 definition_3_21_diverges v"
+    },
+    {
+      "id": "P075L030.theorem_3_34_converges",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 75,
+        "printed_page": "66",
+        "line_start": 30,
+        "line_end": 12,
+        "pdf_page_end": 76
+      },
+      "original_identifier": "theorem 3 34",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Eventual nonzero denominators are required for the printed ratios. Upper ratio limit below one implies convergence; eventual ratio at least one implies divergence. Ratio tending to one is inconclusive.",
+      "status": "verified",
+      "dependencies": [
+        "P065L023.theorem_3_17",
+        "P065L008.definition_3_16_upper",
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_34_converges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioUpperLimitBelowOneGivesAbsoluteConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "formal_statement": "theorem theorem_3_34_converges [CompleteSpace E] (a : \u2115 \u2192 E) (hne : \u2200\u1da0 n in atTop, a n \u2260 0) (ha : definition_3_16_upper (fun n => \u2016a (n+1)\u2016/\u2016a n\u2016) < 1) : definition_3_21_converges a \u2227 Summable (fun n => \u2016a n\u2016)"
+    },
+    {
+      "id": "P075L030.theorem_3_34_diverges",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 75,
+        "printed_page": "66",
+        "line_start": 30,
+        "line_end": 12,
+        "pdf_page_end": 76
+      },
+      "original_identifier": "theorem 3 34",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Eventual nonzero denominators are required for the printed ratios. Upper ratio limit below one implies convergence; eventual ratio at least one implies divergence. Ratio tending to one is inconclusive.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_34_diverges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventuallyNondecreasingNonzeroTermsForceDivergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "formal_statement": "theorem theorem_3_34_diverges (a : \u2115 \u2192 E) (hne : \u2200\u1da0 n in atTop, a n \u2260 0) (ha : \u2200\u1da0 n in atTop, 1 \u2264 \u2016a (n+1)\u2016/\u2016a n\u2016) : definition_3_21_diverges a"
+    },
+    {
+      "id": "P075L030.theorem_3_34_majorant",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 75,
+        "printed_page": "66",
+        "line_start": 30,
+        "line_end": 12,
+        "pdf_page_end": 76
+      },
+      "original_identifier": "theorem 3 34",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Eventual nonzero denominators are required for the printed ratios. Upper ratio limit below one implies convergence; eventual ratio at least one implies divergence. Ratio tending to one is inconclusive.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch03.helper_ratio_majorant_initial_equality"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_34_majorant",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CorrectedRatioGeometricMajorant",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "formal_statement": "theorem theorem_3_34_majorant (a : \u2115 \u2192 E) (\u03b2 : \u211d) (h\u03b2 : 0 < \u03b2) (N : \u2115) (hstep : \u2200 n \u2265 N, \u2016a (n+1)\u2016 < \u03b2*\u2016a n\u2016) : (\u2200 n \u2265 N, \u2016a n\u2016 \u2264 \u2016a N\u2016/\u03b2^N*\u03b2^n) \u2227 (\u2200 n > N, \u2016a n\u2016 < \u2016a N\u2016/\u03b2^N*\u03b2^n)"
     },
     {
       "id": "P076L003.ratio_majorant_strict_original",
@@ -219750,7 +220851,12 @@
         "P066L003.examples_3_18c",
         "P066L003.examples_3_18a",
         "P066L003.examples_3_18_sequence",
-        "P066L003.examples_3_18b"
+        "P066L003.examples_3_18b",
+        "P066L041.theorem_3_20a",
+        "P066L041.theorem_3_20b",
+        "P066L041.theorem_3_20c",
+        "P066L041.theorem_3_20d",
+        "P066L041.theorem_3_20e"
       ],
       "excluded_ids": [
         "P066L001",
@@ -219788,7 +220894,11 @@
       "source_text_sha256": "2a203b209d8ebac2a27d05eb91afbd2488bc904096d69672663a126056c5d73b",
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
-        "P067L003.special_sequence_estimates"
+        "P067L003.special_sequence_estimates",
+        "P067L003.special_sequence_estimates_constant",
+        "P067L003.special_sequence_estimates_self",
+        "P067L003.special_sequence_estimates_geometric",
+        "P067L003.special_sequence_estimates_ratio"
       ],
       "excluded_ids": [
         "P067L001",
@@ -219819,7 +220929,10 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P068L003.definition_3_21",
-        "P068L046.theorem_3_22"
+        "P068L046.theorem_3_22",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P068L003.definition_3_21_recover"
       ],
       "excluded_ids": [
         "P068L001",
@@ -219853,7 +220966,11 @@
       "item_ids": [
         "P069L007.theorem_3_23",
         "P069L018.theorem_3_24",
-        "P069L023.theorem_3_25"
+        "P069L023.theorem_3_25",
+        "P069L007.theorem_3_23_terms",
+        "P069L007.theorem_3_23_harmonic",
+        "P069L023.theorem_3_25a",
+        "P069L023.theorem_3_25b"
       ],
       "excluded_ids": [
         "P069L001",
@@ -219881,7 +220998,12 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P070L011.theorem_3_26",
-        "P070L030.theorem_3_27"
+        "P070L030.theorem_3_27",
+        "P070L011.theorem_3_26_sum",
+        "P070L011.theorem_3_26_diverges",
+        "P070L011.theorem_3_26_finite",
+        "P070L030.theorem_3_27_upper",
+        "P070L030.theorem_3_27_lower"
       ],
       "excluded_ids": [
         "P070L001",
@@ -219907,7 +221029,10 @@
       "item_ids": [
         "P070L030.theorem_3_27",
         "P071L020.theorem_3_28",
-        "P071L029.theorem_3_29"
+        "P071L029.theorem_3_29",
+        "P070L030.theorem_3_27_upper",
+        "P070L030.theorem_3_27_lower",
+        "P071L029.theorem_3_29_condensation"
       ],
       "excluded_ids": [
         "P071L001",
@@ -219931,7 +221056,9 @@
       "item_ids": [
         "P071L029.theorem_3_29",
         "P072L015.iterated_log_series",
-        "P072L045.definition_3_30"
+        "P072L045.definition_3_30",
+        "P071L029.theorem_3_29_condensation",
+        "P072L045.definition_3_30_eq_exp"
       ],
       "excluded_ids": [
         "P072L001",
@@ -219958,7 +221085,14 @@
       "item_ids": [
         "P073L003.factorial_series_bound",
         "P073L017.theorem_3_31",
-        "P073L003.factorial_majorant_strict_original"
+        "P073L003.factorial_majorant_strict_original",
+        "P073L003.factorial_series_bound_majorant",
+        "P073L003.factorial_series_bound_majorant_strict",
+        "P073L017.theorem_3_31_binomial",
+        "P073L017.theorem_3_31_partial_upper",
+        "P073L017.theorem_3_31_truncation",
+        "P073L017.theorem_3_31_truncation_limit",
+        "P073L017.theorem_3_31_upper_lower_limits"
       ],
       "excluded_ids": [
         "P073L001",
@@ -219993,7 +221127,12 @@
         "P074L003.factorial_series_remainder",
         "P074L023.theorem_3_32",
         "P074L039.e_transcendental",
-        "P074L045.theorem_3_33"
+        "P074L045.theorem_3_33",
+        "P074L003.factorial_series_remainder_decimal",
+        "P074L045.theorem_3_33_roots",
+        "P074L045.theorem_3_33_converges",
+        "P074L045.theorem_3_33_diverges",
+        "P074L045.theorem_3_33_boundary"
       ],
       "excluded_ids": [
         "P074L001",
@@ -220020,7 +221159,15 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P074L045.theorem_3_33",
-        "P075L030.theorem_3_34"
+        "P075L030.theorem_3_34",
+        "P074L045.theorem_3_33_roots",
+        "P074L045.theorem_3_33_converges",
+        "P074L045.theorem_3_33_diverges",
+        "P074L045.theorem_3_33_boundary",
+        "P075L030.theorem_3_34_converges",
+        "P075L030.theorem_3_34_diverges",
+        "P075L030.theorem_3_34_boundary",
+        "P075L030.theorem_3_34_majorant"
       ],
       "excluded_ids": [
         "P075L001",
@@ -220057,7 +221204,11 @@
       "item_ids": [
         "P075L030.theorem_3_34",
         "P076L014.examples_3_35",
-        "P076L003.ratio_majorant_strict_original"
+        "P076L003.ratio_majorant_strict_original",
+        "P075L030.theorem_3_34_converges",
+        "P075L030.theorem_3_34_diverges",
+        "P075L030.theorem_3_34_boundary",
+        "P075L030.theorem_3_34_majorant"
       ],
       "excluded_ids": [
         "P076L001",
@@ -222224,6 +223375,329 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/UpperLowerLimits.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SourceLowerLimitAgreesWithFilterLiminf",
       "purpose": "Source Lower Limit Agrees With Filter Liminf. Formal statement: theorem helper_lower_eq_liminf (u : \u2115 \u2192 \u211d) : definition_3_16_lower u = liminf (fun n => (u n : EReal)) atTop"
+    },
+    {
+      "id": "support.ch03.helper_root_power",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_root_power",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveRootPowerIdentity",
+      "purpose": "Positive Root Power Identity. Formal statement: theorem helper_root_power (p : \u211d) (hp : 0 \u2264 p) (n : \u2115) (hn : 0 < n) : (p ^ (1/(n:\u211d))) ^ n = p"
+    },
+    {
+      "id": "support.ch03.helper_binomial_quadratic",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_binomial_quadratic",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BinomialQuadraticLowerBound",
+      "purpose": "Binomial Quadratic Lower Bound. Formal statement: theorem helper_binomial_quadratic (x : \u211d) (hx : 0 \u2264 x) (n : \u2115) : 1 + (n:\u211d)*x + (n:\u211d)*((n:\u211d)-1)/2*x^2 \u2264 (1+x)^n"
+    },
+    {
+      "id": "support.ch03.helper_choose_lower_bound",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_choose_lower_bound",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SpecialSequences.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BinomialCoefficientPolynomialLowerBound",
+      "purpose": "Binomial Coefficient Polynomial Lower Bound. Formal statement: theorem helper_choose_lower_bound (n k : \u2115) (hk : 0 < k) (hn : 2*k < n) : (n:\u211d)^k / 2^k < (k.factorial:\u211d) * (n.choose k:\u211d)"
+    },
+    {
+      "id": "support.ch03.helper_series_limit_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_series_limit_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSeriesLimitBridge",
+      "purpose": "Ordered Series Limit Bridge. Formal statement: theorem helper_series_limit_iff (a : \u2115 \u2192 E) (s : E) : definition_3_21 a s \u2194 Tendsto (fun n => \u2211 i \u2208 Finset.range n, a i) atTop (\ud835\udcdd s)"
+    },
+    {
+      "id": "support.ch03.helper_series_conditional_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_series_conditional_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSeriesConditionalSummationBridge",
+      "purpose": "Ordered Series Conditional Summation Bridge. Formal statement: theorem helper_series_conditional_iff (a : \u2115 \u2192 E) (s : E) : definition_3_21 a s \u2194 HasSum a s (SummationFilter.conditional \u2115)"
+    },
+    {
+      "id": "support.ch03.helper_series_cauchy_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_series_cauchy_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSeriesCauchyBridge",
+      "purpose": "Ordered Series Cauchy Bridge. Formal statement: theorem helper_series_cauchy_iff [CompleteSpace E] (a : \u2115 \u2192 E) : definition_3_21_converges a \u2194 CauchySeq (fun n => \u2211 i \u2208 Finset.range n, a i)"
+    },
+    {
+      "id": "support.ch03.helper_nonnegative_series_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_nonnegative_series_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesConvergence.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeOrderedAndUnconditionalSeriesAgree",
+      "purpose": "Nonnegative Ordered And Unconditional Series Agree. Formal statement: theorem helper_nonnegative_series_iff (a : \u2115 \u2192 \u211d) (ha : \u2200 n, 0 \u2264 a n) : definition_3_21_converges a \u2194 Summable a"
+    },
+    {
+      "id": "support.ch03.helper_nat_log_nonnegative",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_nat_log_nonnegative",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NaturalLogarithmsOfNaturalNumbersAreNonnegative",
+      "purpose": "Natural Logarithms Of Natural Numbers Are Nonnegative. Formal statement: theorem helper_nat_log_nonnegative (n : \u2115) : 0 \u2264 Real.log (n:\u211d)"
+    },
+    {
+      "id": "support.ch03.helper_log_series_term_nonnegative",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_nat_log_nonnegative"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_log_series_term_nonnegative",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LogarithmicSeriesTermsAreNonnegative",
+      "purpose": "Logarithmic Series Terms Are Nonnegative. Formal statement: theorem helper_log_series_term_nonnegative (p : \u211d) (n : \u2115) : 0 \u2264 1/((n:\u211d)*(Real.log (n:\u211d))^p)"
+    },
+    {
+      "id": "support.ch03.helper_log_series_nonnegative_exponent",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P071L029.theorem_3_29_condensation",
+        "support.ch03.helper_log_series_term_nonnegative"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_log_series_nonnegative_exponent",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LogarithmicSeriesCriterionForNonnegativeExponents",
+      "purpose": "Logarithmic Series Criterion For Nonnegative Exponents. Formal statement: theorem helper_log_series_nonnegative_exponent (p : \u211d) (hp : 0 \u2264 p) : (Summable (fun n : \u2115 => 1/((n:\u211d)*(Real.log (n:\u211d))^p))) \u2194 1 < p"
+    },
+    {
+      "id": "support.ch03.helper_log_series_negative_exponent",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_log_series_negative_exponent",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Condensation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NegativeLogarithmicExponentsGiveDivergence",
+      "purpose": "Negative Logarithmic Exponents Give Divergence. Formal statement: theorem helper_log_series_negative_exponent (p : \u211d) (hp : p < 0) : \u00ac Summable (fun n : \u2115 => 1/((n:\u211d)*(Real.log (n:\u211d))^p))"
+    },
+    {
+      "id": "support.ch03.helper_eventually_nonnegative_series_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P069L023.theorem_3_25a",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_eventually_nonnegative_series_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EventuallyNonnegativeOrderedSeriesBridge",
+      "purpose": "Eventually Nonnegative Ordered Series Bridge. Formal statement: theorem helper_eventually_nonnegative_series_iff (a : \u2115 \u2192 \u211d) (ha : \u2200\u1da0 n in atTop, 0 \u2264 a n) : definition_3_21_converges a \u2194 Summable a"
+    },
+    {
+      "id": "support.ch03.helper_scaled_log_equivalent",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_nat_log_nonnegative"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_scaled_log_equivalent",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.MultiplicativeLogArgumentHasSameAsymptotics",
+      "purpose": "Multiplicative Log Argument Has Same Asymptotics. Formal statement: theorem helper_scaled_log_equivalent (c : \u211d) (hc : 0 < c) : (fun n : \u2115 => Real.log ((n:\u211d)*c)) ~[atTop] (fun n : \u2115 => Real.log (n:\u211d))"
+    },
+    {
+      "id": "support.ch03.helper_scaled_log_series",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_log_series_nonnegative_exponent",
+        "support.ch03.helper_scaled_log_equivalent"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_scaled_log_series",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ScaledLogarithmicSeriesCriterion",
+      "purpose": "Scaled Logarithmic Series Criterion. Formal statement: theorem helper_scaled_log_series (c : \u211d) (hc : 0 < c) (q : \u2115) : (Summable (fun n : \u2115 => 1/((n:\u211d)*(Real.log ((n:\u211d)*c))^q))) \u2194 1 < q"
+    },
+    {
+      "id": "support.ch03.helper_iterated_log_eventually_nonnegative",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_nat_log_nonnegative"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_iterated_log_eventually_nonnegative",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IteratedLogSeriesTermsEventuallyNonnegative",
+      "purpose": "Iterated Log Series Terms Eventually Nonnegative. Formal statement: theorem helper_iterated_log_eventually_nonnegative (q : \u2115) : \u2200\u1da0 n : \u2115 in atTop, 0 \u2264 1/((n:\u211d)*Real.log (n:\u211d)*(Real.log (Real.log (n:\u211d)))^q)"
+    },
+    {
+      "id": "support.ch03.helper_iterated_log_summable",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_scaled_log_series",
+        "support.ch03.helper_iterated_log_eventually_nonnegative"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_iterated_log_summable",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/IteratedLogarithms.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IteratedLogarithmicSeriesCriterion",
+      "purpose": "Iterated Logarithmic Series Criterion. Formal statement: theorem helper_iterated_log_summable (q : \u2115) : (Summable (fun n : \u2115 => 1/((n:\u211d)*Real.log (n:\u211d)*(Real.log (Real.log (n:\u211d)))^q))) \u2194 1 < q"
+    },
+    {
+      "id": "support.ch03.helper_factorial_hasSum",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_hasSum",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialSeriesEqualsExponentialAtOne",
+      "purpose": "Factorial Series Equals Exponential At One. Formal statement: theorem helper_factorial_hasSum : HasSum (fun n : \u2115 => 1/(n.factorial:\u211d)) (Real.exp 1)"
+    },
+    {
+      "id": "support.ch03.helper_factorial_majorant_small_indices",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_majorant_small_indices",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialStrictMajorantSmallIndexCounterexamples",
+      "purpose": "Factorial Strict Majorant Small Index Counterexamples. Formal statement: theorem helper_factorial_majorant_small_indices : (\u2211 k \u2208 Finset.range 2, 1/(k.factorial:\u211d)) = 1 + \u2211 k \u2208 Finset.range 1, (1/2:\u211d)^k \u2227 (\u2211 k \u2208 Finset.range 3, 1/(k.factorial:\u211d)) = 1 + \u2211 k \u2208 Finset.range 2, (1/2:\u211d)^k"
+    },
+    {
+      "id": "support.ch03.helper_factorial_ge_power_two",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_ge_power_two",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialDominatesShiftedPowersOfTwo",
+      "purpose": "Factorial Dominates Shifted Powers Of Two. Formal statement: theorem helper_factorial_ge_power_two (n : \u2115) : 2^n \u2264 (n+1).factorial"
+    },
+    {
+      "id": "support.ch03.helper_euler_binomial_term",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_euler_binomial_term",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EulerBinomialCoefficientProductIdentity",
+      "purpose": "Euler Binomial Coefficient Product Identity. Formal statement: theorem helper_euler_binomial_term (n k : \u2115) (hn : 0 < n) (hk : k \u2264 n) : (n.choose k:\u211d)/(n:\u211d)^k = (1/(k.factorial:\u211d)) * \u220f i \u2208 Finset.range k, (1-(i:\u211d)/(n:\u211d))"
+    },
+    {
+      "id": "support.ch03.helper_factorial_scaled_sum_integer",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_scaled_sum_integer",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialScaledPartialSumsAreIntegers",
+      "purpose": "Factorial Scaled Partial Sums Are Integers. Formal statement: theorem helper_factorial_scaled_sum_integer (n : \u2115) : \u2203 z : \u2124, (z:\u211d) = (n.factorial:\u211d)*(\u2211 k \u2208 Finset.range (n+1), 1/(k.factorial:\u211d))"
+    },
+    {
+      "id": "support.ch03.helper_factorial_scaled_rational_integer",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_scaled_rational_integer",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerNumber.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DenominatorFactorialClearsRationalDenominators",
+      "purpose": "Denominator Factorial Clears Rational Denominators. Formal statement: theorem helper_factorial_scaled_rational_integer (q : \u211a) : \u2203 z : \u2124, (z:\u211d) = (q.den.factorial:\u211d)*(q:\u211d)"
+    },
+    {
+      "id": "support.ch03.helper_integer_root_polynomial",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_integer_root_polynomial",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerTranscendence.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AuxiliaryPolynomialHasPositiveIntegerRoots",
+      "purpose": "Auxiliary Polynomial Has Positive Integer Roots. Formal statement: theorem helper_integer_root_polynomial (d : \u2115) : let f : \u2124[X] := \u220f i \u2208 Finset.range d, (X-C ((i+1:\u2115):\u2124)) f.eval 0 \u2260 0 \u2227 \u2200 i \u2208 Finset.range d, ((i+1:\u2115):\u2102) \u2208 f.aroots \u2102"
+    },
+    {
+      "id": "support.ch03.helper_factorial_approximation_decay",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_approximation_decay",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerTranscendence.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FactorialApproximationErrorsVanish",
+      "purpose": "Factorial Approximation Errors Vanish. Formal statement: theorem helper_factorial_approximation_decay (c A : \u211d) : Tendsto (fun p : \u2115 => A*c^p/((p-1).factorial:\u211d)) atTop (\ud835\udcdd 0)"
+    },
+    {
+      "id": "support.ch03.helper_exponential_integer_relation",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_integer_root_polynomial",
+        "support.ch03.helper_factorial_approximation_decay"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_exponential_integer_relation",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/EulerTranscendence.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IntegerExponentialLinearRelationsAreNonzero",
+      "purpose": "Integer Exponential Linear Relations Are Nonzero. Formal statement: theorem helper_exponential_integer_relation (a : \u2115 \u2192 \u2124) (d : \u2115) (ha : a 0 \u2260 0) : (a 0:\u2102) + \u2211 i \u2208 Finset.range d, (a (i+1):\u2102)*Complex.exp ((i+1:\u2115):\u2102) \u2260 0"
+    },
+    {
+      "id": "support.ch03.helper_p_series_roots",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P066L041.theorem_3_20c",
+        "P074L045.theorem_3_33_roots",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_p_series_roots",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesTermRootsConvergeToOne",
+      "purpose": "Power Series Term Roots Converge To One. Formal statement: theorem helper_p_series_roots (p : \u211d) : definition_3_1 (theorem_3_33_roots (fun n : \u2115 => 1/((n:\u211d)+1)^p)) 1"
+    },
+    {
+      "id": "support.ch03.helper_p_series_ratios",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_p_series_ratios",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerSeriesTermRatiosConvergeToOne",
+      "purpose": "Power Series Term Ratios Converge To One. Formal statement: theorem helper_p_series_ratios (p : \u211d) : definition_3_1 (fun n : \u2115 => \u20161/((n:\u211d)+2)^p\u2016/\u20161/((n:\u211d)+1)^p\u2016) 1"
+    },
+    {
+      "id": "support.ch03.helper_ratio_majorant_initial_equality",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ratio_majorant_initial_equality",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RootRatioTests.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioGeometricMajorantIsEqualityAtInitialIndex",
+      "purpose": "Ratio Geometric Majorant Is Equality At Initial Index. Formal statement: theorem helper_ratio_majorant_initial_equality (a : \u2115 \u2192 E) (\u03b2 : \u211d) (h\u03b2 : 0 < \u03b2) (N : \u2115) : \u2016a N\u2016/\u03b2^N*\u03b2^N = \u2016a N\u2016 \u2227 \u00ac \u2016a N\u2016 < \u2016a N\u2016/\u03b2^N*\u03b2^N"
     }
   ],
   "source_issues": [
@@ -222293,13 +223767,15 @@
       "id": "FACTORIAL-MAJORANT-SMALL-INDICES",
       "status": "open",
       "reason": "The strict comparison between the factorial and geometric partial sums is equality for n=1 and n=2. The convergence conclusion and bound below three remain valid.",
-      "resolution_required": "Preserve the printed original as unverified; prove corrected estimates and explicit counterexamples separately."
+      "resolution_required": "The original remains unverified. Separate compiled declarations prove the non-strict majorant for all indices, the strict majorant from n=3, and equality at n=1 and n=2.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_majorant_small_indices"
     },
     {
       "id": "RATIO-MAJORANT-INITIAL-EQUALITY",
       "status": "open",
       "reason": "The proof asserts norm(an)<norm(aN)*beta^(-N)*beta^n for n>=N. At n=N and positive beta it is equality, not strict inequality. A non-strict version or n>N restriction preserves the proof.",
-      "resolution_required": "Preserve the printed original as unverified; prove corrected estimates and explicit counterexamples separately."
+      "resolution_required": "Keep the printed original unverified. Separate declarations establish equality at the initial index, the non-strict bound for n>=N, and the strict bound for n>N.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ratio_majorant_initial_equality"
     }
   ]
 }
