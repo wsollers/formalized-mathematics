@@ -62,6 +62,6 @@ of every printed assertion, nor full-book acceptance.
 Chapter 3 uses the same cascading scripts at `Chapter03/build.ps1` and
 `Chapter03/build.sh`. Its aggregate is imported by the book entry point.
 The current checkpoint compiles the sequence modules and source-ordered series
-modules through RiemannEnumeration, including EulerTranscendence and the conditional
-Cauchy square counterexample. The full Riemann theorem, absolute rearrangements, exercises, and the forward-reference
+modules through ExercisesTails, including EulerTranscendence and the conditional
+Cauchy square counterexample. The full Riemann theorem, Exercises 14–25, and the forward-reference
 parent Remark 3.46 remain pending.

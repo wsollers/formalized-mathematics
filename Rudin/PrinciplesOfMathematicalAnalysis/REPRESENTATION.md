@@ -448,3 +448,18 @@ and divergence of both enumerated magnitude sums are proved. Zero terms remain
 in the nonnegative enumeration. The first-threshold-crossing lemma uses a least
 natural index and proves its overshoot bound. These are only preliminary steps: 
 the full permutation and the prescribed extended-real liminf/limsup are pending.
+
+
+Exercises with positive source indices use zero-based sequences with explicit
+n+1 denominators and recurrence checks. Exercise 6(d) includes a separate
+well-definedness predicate and an exact negative-unity-root characterization
+of undefined denominators; its convergence classification applies only where
+the printed expressions are defined. The radius calculations retain EReal
+zero/infinity conventions and coerce real fractions explicitly.
+
+Exercise 11 uses exclusive prefix sums, so its source denominator s_n is
+represented by prefix(n+1). The linear-index normalization has both a constant
+divergent example and a strictly positive sparse example supported principally
+on powers of two; the latter normalization converges. Exercise 12 uses actual
+tsums of inclusive tails. Positivity, recurrence, monotonicity and convergence
+to zero precede every division and the strict telescoping inequalities.

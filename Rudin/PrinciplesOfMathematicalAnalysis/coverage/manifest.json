@@ -129801,11 +129801,18 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Every permutation of an absolutely convergent complex series converges to the same sum.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P080L048.absolute_convergence",
+        "P084L040.definition_3_52",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_55",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsoluteSeriesRearrangementsPreserveSum",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsolutelyConvergentRearrangementsHaveSameSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteRearrangements.lean",
+      "formal_statement": "theorem theorem_3_55 {E : Type*} [NormedAddCommGroup E] [CompleteSpace E] (a : \u2115 \u2192 E) (s : E) (ha : absolute_convergence a) (hs : definition_3_21 a s) (e : Equiv.Perm \u2115) : absolute_convergence (definition_3_52 a e) \u2227 definition_3_21 (definition_3_52 a e) s"
     },
     {
       "id": "P087L018.exercise_3_1",
@@ -129822,11 +129829,42 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Convergence of a complex sequence implies convergence of its norms; provide a counterexample to the converse.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "support.ch03.helper_limit_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_1",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NormLimitsAndFailureOfConverse",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentSequenceHasConvergentNorms",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "theorem exercise_3_1 {E : Type*} [NormedAddCommGroup E] (u : \u2115 \u2192 E) (s : E) (hs : definition_3_1 u s) : definition_3_1 (fun n => \u2016u n\u2016) \u2016s\u2016"
+    },
+    {
+      "id": "P087L018.exercise_3_1_counterexample",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 18,
+        "line_end": 18
+      },
+      "original_identifier": "exercise 3 1",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Convergence of a complex sequence implies convergence of its norms; provide a counterexample to the converse.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P056L012.diverges",
+        "P057L013.example_3_1d",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_1_counterexample",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentNormsDoNotImplyConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "theorem exercise_3_1_counterexample : definition_3_1 (fun n : \u2115 => \u2016Complex.I^n\u2016) 1 \u2227 diverges (fun n : \u2115 => Complex.I^n)"
     },
     {
       "id": "P087L019.exercise_3_2",
@@ -129843,11 +129881,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Compute the limit of sqrt(n^2+n)-n, namely one half.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_sqrt_difference_identity"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_2",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootDifferenceLimit",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootQuadraticDifferenceLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "theorem exercise_3_2 : definition_3_1 (fun n : \u2115 => Real.sqrt ((n:\u211d)^2+n)-n) (1/2)"
     },
     {
       "id": "P087L023.exercise_3_3",
@@ -129864,11 +129907,89 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "s1=sqrt(2), s(n+1)=sqrt(2+sqrt(sn)); prove all terms below two and convergence. Do not replace the inner square root by sn.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P064L016.theorem_3_14",
+        "P056L012.converges",
+        "P087L023.exercise_3_3_sequence",
+        "P087L023.exercise_3_3_bound",
+        "P087L023.exercise_3_3_monotone",
+        "support.ch02.helper_bounded_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_3",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NestedSquareRootsConvergeAndStayBelowTwo",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "theorem exercise_3_3 : converges exercise_3_3_sequence \u2227 \u2200 n, exercise_3_3_sequence n<2"
+    },
+    {
+      "id": "P087L023.exercise_3_3_bound",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 23,
+        "line_end": 27
+      },
+      "original_identifier": "exercise 3 3",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "s1=sqrt(2), s(n+1)=sqrt(2+sqrt(sn)); prove all terms below two and convergence. Do not replace the inner square root by sn.",
+      "status": "verified",
+      "dependencies": [
+        "P087L023.exercise_3_3_sequence"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_3_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NestedSquareRootTermsAreBelowTwo",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "theorem exercise_3_3_bound (n : \u2115) : 0 \u2264 exercise_3_3_sequence n \u2227 exercise_3_3_sequence n<2"
+    },
+    {
+      "id": "P087L023.exercise_3_3_monotone",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 23,
+        "line_end": 27
+      },
+      "original_identifier": "exercise 3 3",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "s1=sqrt(2), s(n+1)=sqrt(2+sqrt(sn)); prove all terms below two and convergence. Do not replace the inner square root by sn.",
+      "status": "verified",
+      "dependencies": [
+        "P087L023.exercise_3_3_sequence"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_3_monotone",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NestedSquareRootSequenceIncreases",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "theorem exercise_3_3_monotone : Monotone exercise_3_3_sequence"
+    },
+    {
+      "id": "P087L023.exercise_3_3_sequence",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 23,
+        "line_end": 27
+      },
+      "original_identifier": "exercise 3 3",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "s1=sqrt(2), s(n+1)=sqrt(2+sqrt(sn)); prove all terms below two and convergence. Do not replace the inner square root by sn.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_3_sequence",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NestedSquareRootSequence",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "def exercise_3_3_sequence : \u2115 \u2192 \u211d | 0 => Real.sqrt 2 | n+1 => Real.sqrt (2+Real.sqrt (exercise_3_3_sequence n))"
     },
     {
       "id": "P087L028.exercise_3_4",
@@ -129885,11 +130006,63 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "s1=0, s(2m)=s(2m-1)/2, s(2m+1)=1/2+s(2m); compute upper/lower limits.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P087L028.exercise_3_4_sequence",
+        "support.ch03.helper_parity_upper_lower"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_4",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingAffineRecursionUpperLowerLimits",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingAffineLowerAndUpperLimits",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "theorem exercise_3_4 : definition_3_16_lower exercise_3_4_sequence = ((1/2:\u211d):EReal) \u2227 definition_3_16_upper exercise_3_4_sequence = 1"
+    },
+    {
+      "id": "P087L028.exercise_3_4_recurrences",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 28,
+        "line_end": 31
+      },
+      "original_identifier": "exercise 3 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "s1=0, s(2m)=s(2m-1)/2, s(2m+1)=1/2+s(2m); compute upper/lower limits.",
+      "status": "verified",
+      "dependencies": [
+        "P087L028.exercise_3_4_sequence"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_4_recurrences",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingAffineSourceRecurrences",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "theorem exercise_3_4_recurrences : exercise_3_4_sequence 0=0 \u2227 (\u2200 m, exercise_3_4_sequence (2*m+1)=exercise_3_4_sequence (2*m)/2) \u2227 (\u2200 m, exercise_3_4_sequence (2*m+2)=1/2+exercise_3_4_sequence (2*m+1))"
+    },
+    {
+      "id": "P087L028.exercise_3_4_sequence",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 28,
+        "line_end": 31
+      },
+      "original_identifier": "exercise 3 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "s1=0, s(2m)=s(2m-1)/2, s(2m+1)=1/2+s(2m); compute upper/lower limits.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_4_sequence",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingAffineRecursiveSequence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "def exercise_3_4_sequence (n : \u2115) : \u211d"
     },
     {
       "id": "P087L033.exercise_3_5",
@@ -129906,11 +130079,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "limsup(an+bn)<=limsup an+limsup bn when the right-hand sum is not infinity minus infinity.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "support.ch03.helper_upper_eq_limsup"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_5",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UpperLimitOfSumInequality",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UpperLimitOfSumBoundOutsideIndeterminateInfinity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "formal_statement": "theorem exercise_3_5 (a b : \u2115 \u2192 \u211d) (h : definition_3_16_upper a \u2260 \u22a5 \u2228 definition_3_16_upper b \u2260 \u22a4) (h' : definition_3_16_upper a \u2260 \u22a4 \u2228 definition_3_16_upper b \u2260 \u22a5) : definition_3_16_upper (fun n => a n+b n) \u2264 definition_3_16_upper a+definition_3_16_upper b"
     },
     {
       "id": "P087L040.exercise_3_6",
@@ -129927,11 +130104,230 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Classify sqrt(n+1)-sqrt(n), that difference divided by n, (nth-root(n)-1)^n, and 1/(1+z^n) for complex z. Undefined denominators must be distinguished from convergence.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P087L040.exercise_3_6a",
+        "P087L040.exercise_3_6b",
+        "P087L040.exercise_3_6c",
+        "P087L040.exercise_3_6d_valid",
+        "P087L040.exercise_3_6d",
+        "P087L040.exercise_3_6d_undefined"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_6",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FourSeriesConvergenceInvestigations",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FourSeriesConvergenceClassifications",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "theorem exercise_3_6 : definition_3_21_diverges (fun n : \u2115 => Real.sqrt ((n:\u211d)+2)-Real.sqrt ((n:\u211d)+1)) \u2227 definition_3_21_converges (fun n : \u2115 => (Real.sqrt ((n:\u211d)+2)-Real.sqrt ((n:\u211d)+1))/((n:\u211d)+1)) \u2227 definition_3_21_converges (fun n : \u2115 => (((n:\u211d)+1)^(1/((n:\u211d)+1))-1)^(n+1)) \u2227 (\u2200 z : \u2102, exercise_3_6d_valid z \u2192 (definition_3_21_converges (fun n : \u2115 => 1/(1+z^(n+1))) \u2194 1<\u2016z\u2016)) \u2227 (\u2200 z : \u2102, \u00acexercise_3_6d_valid z \u2194 \u2203 n : \u2115, z^(n+1)=(-1:\u2102))"
+    },
+    {
+      "id": "P087L040.exercise_3_6a",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 40,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 3 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Classify sqrt(n+1)-sqrt(n), that difference divided by n, (nth-root(n)-1)^n, and 1/(1+z^n) for complex z. Undefined denominators must be distinguished from convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_6a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootDifferenceSeriesDiverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "theorem exercise_3_6a : definition_3_21_diverges (fun n : \u2115 => Real.sqrt ((n:\u211d)+2)-Real.sqrt ((n:\u211d)+1))"
+    },
+    {
+      "id": "P087L040.exercise_3_6b",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 40,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 3 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Classify sqrt(n+1)-sqrt(n), that difference divided by n, (nth-root(n)-1)^n, and 1/(1+z^n) for complex z. Undefined denominators must be distinguished from convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P071L020.theorem_3_28",
+        "P068L003.definition_3_21_converges",
+        "P069L023.theorem_3_25a",
+        "support.ch03.helper_sqrt_increment_bound"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_6b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootDifferenceDividedByIndexConverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "theorem exercise_3_6b : definition_3_21_converges (fun n : \u2115 => (Real.sqrt ((n:\u211d)+2)-Real.sqrt ((n:\u211d)+1))/((n:\u211d)+1))"
+    },
+    {
+      "id": "P087L040.exercise_3_6c",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 40,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 3 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Classify sqrt(n+1)-sqrt(n), that difference divided by n, (nth-root(n)-1)^n, and 1/(1+z^n) for complex z. Undefined denominators must be distinguished from convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P066L003.examples_3_18c",
+        "P066L041.theorem_3_20c",
+        "P068L003.definition_3_21_converges",
+        "P074L045.theorem_3_33_roots",
+        "P074L045.theorem_3_33_converges",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_6c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PoweredRootDeviationSeriesConverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "theorem exercise_3_6c : definition_3_21_converges (fun n : \u2115 => (((n:\u211d)+1)^(1/((n:\u211d)+1))-1)^(n+1))"
+    },
+    {
+      "id": "P087L040.exercise_3_6d",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 40,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 3 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Classify sqrt(n+1)-sqrt(n), that difference divided by n, (nth-root(n)-1)^n, and 1/(1+z^n) for complex z. Undefined denominators must be distinguished from convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P087L040.exercise_3_6d_valid",
+        "P087L040.exercise_3_6d_converges",
+        "P087L040.exercise_3_6d_diverges"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_6d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalPowerSeriesConvergenceClassification",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "theorem exercise_3_6d (z : \u2102) (hv : exercise_3_6d_valid z) : definition_3_21_converges (fun n : \u2115 => 1/(1+z^(n+1))) \u2194 1<\u2016z\u2016"
+    },
+    {
+      "id": "P087L040.exercise_3_6d_converges",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 40,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 3 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Classify sqrt(n+1)-sqrt(n), that difference divided by n, (nth-root(n)-1)^n, and 1/(1+z^n) for complex z. Undefined denominators must be distinguished from convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P069L023.theorem_3_25a",
+        "P087L040.exercise_3_6d_valid",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_6d_converges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalPowerSeriesConvergesOutsideUnitDisk",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "theorem exercise_3_6d_converges (z : \u2102) (hz : 1<\u2016z\u2016) : exercise_3_6d_valid z \u2227 definition_3_21_converges (fun n : \u2115 => 1/(1+z^(n+1)))"
+    },
+    {
+      "id": "P087L040.exercise_3_6d_diverges",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 40,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 3 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Classify sqrt(n+1)-sqrt(n), that difference divided by n, (nth-root(n)-1)^n, and 1/(1+z^n) for complex z. Undefined denominators must be distinguished from convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "P087L040.exercise_3_6d_valid",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_6d_diverges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DefinedReciprocalPowerSeriesDivergesOnClosedUnitDisk",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "theorem exercise_3_6d_diverges (z : \u2102) (hz : \u2016z\u2016\u22641) (hv : exercise_3_6d_valid z) : definition_3_21_diverges (fun n : \u2115 => 1/(1+z^(n+1)))"
+    },
+    {
+      "id": "P087L040.exercise_3_6d_undefined",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 40,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 3 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Classify sqrt(n+1)-sqrt(n), that difference divided by n, (nth-root(n)-1)^n, and 1/(1+z^n) for complex z. Undefined denominators must be distinguished from convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P087L040.exercise_3_6d_valid"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_6d_undefined",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalPowerSeriesUndefinedExactlyAtNegativeUnityRoots",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "theorem exercise_3_6d_undefined (z : \u2102) : \u00acexercise_3_6d_valid z \u2194 \u2203 n : \u2115, z^(n+1)=(-1:\u2102)"
+    },
+    {
+      "id": "P087L040.exercise_3_6d_valid",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 87,
+        "printed_page": "78",
+        "line_start": 40,
+        "line_end": 48
+      },
+      "original_identifier": "exercise 3 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Classify sqrt(n+1)-sqrt(n), that difference divided by n, (nth-root(n)-1)^n, and 1/(1+z^n) for complex z. Undefined denominators must be distinguished from convergence.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_6d_valid",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalPowerSeriesDenominatorsDefined",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "def exercise_3_6d_valid (z : \u2102) : Prop := \u2200 n : \u2115, 1+z^(n+1) \u2260 0"
     },
     {
       "id": "P087L049.exercise_3_7",
@@ -129948,11 +130344,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For nonnegative an with convergent sum, sum sqrt(an)/n converges.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P071L020.theorem_3_28",
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_7",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootWeightedSeriesConverges",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SummableNonnegativeTermsGiveWeightedSquareRootSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "theorem exercise_3_7 (a : \u2115 \u2192 \u211d) (ha : \u2200 n, 0 \u2264 a n) (hs : definition_3_21_converges a) : definition_3_21_converges (fun n : \u2115 => Real.sqrt (a n)/((n:\u211d)+1))"
     },
     {
       "id": "P088L003.exercise_3_8",
@@ -129969,11 +130371,21 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A convergent series multiplied termwise by a bounded monotone real sequence converges.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P057L009.sequence_bounded",
+        "P064L008.definition_3_13",
+        "P064L016.theorem_3_14",
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_abel_antitone"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_8",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbelTestForMonotoneBoundedFactors",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbelTestForBoundedMonotoneWeights",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "formal_statement": "theorem exercise_3_8 (a : \u2115 \u2192 \u2102) (b : \u2115 \u2192 \u211d) (ha : definition_3_21_converges a) (hb : definition_3_13 b) (hbounded : sequence_bounded b) : definition_3_21_converges (fun n => a n*(b n:\u2102))"
     },
     {
       "id": "P088L008.exercise_3_9",
@@ -129990,11 +130402,138 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Find radii for coefficients n^3, 2^n/n!, 2^n/n^2, n^3/3^n: respectively 1,infinity,1/2,3.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P078L028.theorem_3_39_radius",
+        "P088L008.exercise_3_9a",
+        "P088L008.exercise_3_9b",
+        "P088L008.exercise_3_9c",
+        "P088L008.exercise_3_9d"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_9",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FourExplicitPowerSeriesRadii",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FourPowerSeriesRadii",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRadii.lean",
+      "formal_statement": "theorem exercise_3_9 : theorem_3_39_radius (fun n : \u2115 => (n:\u2102)^3)=1 \u2227 theorem_3_39_radius (fun n : \u2115 => (2:\u2102)^n/(n.factorial:\u2102))=\u22a4 \u2227 theorem_3_39_radius (fun n : \u2115 => (2:\u2102)^n/(n:\u2102)^2)=((1/2:\u211d):EReal) \u2227 theorem_3_39_radius (fun n : \u2115 => (n:\u2102)^3/(3:\u2102)^n)=3"
+    },
+    {
+      "id": "P088L008.exercise_3_9a",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 8,
+        "line_end": 12
+      },
+      "original_identifier": "exercise 3 9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Find radii for coefficients n^3, 2^n/n!, 2^n/n^2, n^3/3^n: respectively 1,infinity,1/2,3.",
+      "status": "verified",
+      "dependencies": [
+        "P078L028.theorem_3_39_radius",
+        "support.ch03.helper_radius_one_iff_alpha_one",
+        "support.ch03.helper_polynomial_coefficient_alpha"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_9a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CubicCoefficientPowerSeriesRadius",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRadii.lean",
+      "formal_statement": "theorem exercise_3_9a : theorem_3_39_radius (fun n : \u2115 => (n:\u2102)^3)=1"
+    },
+    {
+      "id": "P088L008.exercise_3_9b",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 8,
+        "line_end": 12
+      },
+      "original_identifier": "exercise 3 9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Find radii for coefficients n^3, 2^n/n!, 2^n/n^2, n^3/3^n: respectively 1,infinity,1/2,3.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P065L008.definition_3_16_upper",
+        "P074L045.theorem_3_33_roots",
+        "P078L028.theorem_3_39_radius",
+        "P078L048.examples_3_40b_coefficients",
+        "P078L048.examples_3_40b_radius",
+        "support.ch03.helper_power_series_upper_root",
+        "support.ch03.helper_radius_infinite_iff_alpha_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_9b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ExponentialCoefficientPowerSeriesRadius",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRadii.lean",
+      "formal_statement": "theorem exercise_3_9b : theorem_3_39_radius (fun n : \u2115 => (2:\u2102)^n/(n.factorial:\u2102))=\u22a4"
+    },
+    {
+      "id": "P088L008.exercise_3_9c",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 8,
+        "line_end": 12
+      },
+      "original_identifier": "exercise 3 9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Find radii for coefficients n^3, 2^n/n!, 2^n/n^2, n^3/3^n: respectively 1,infinity,1/2,3.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P065L008.definition_3_16_upper",
+        "P074L045.theorem_3_33_roots",
+        "P078L028.theorem_3_39_radius",
+        "P078L028.theorem_3_39_radius_conventions",
+        "P078L048.examples_3_40e_coefficients",
+        "P078L048.examples_3_40e_radius",
+        "support.ch03.helper_power_series_upper_root",
+        "support.ch03.helper_radius_one_iff_alpha_one"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_9c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ScaledReciprocalSquarePowerSeriesRadius",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRadii.lean",
+      "formal_statement": "theorem exercise_3_9c : theorem_3_39_radius (fun n : \u2115 => (2:\u2102)^n/(n:\u2102)^2)=((1/2:\u211d):EReal)"
+    },
+    {
+      "id": "P088L008.exercise_3_9d",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 8,
+        "line_end": 12
+      },
+      "original_identifier": "exercise 3 9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Find radii for coefficients n^3, 2^n/n!, 2^n/n^2, n^3/3^n: respectively 1,infinity,1/2,3.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P065L008.definition_3_16_upper",
+        "P074L045.theorem_3_33_roots",
+        "P078L028.theorem_3_39_alpha",
+        "P078L028.theorem_3_39_radius",
+        "P078L028.theorem_3_39_radius_conventions",
+        "support.ch03.helper_power_series_upper_root",
+        "support.ch03.helper_polynomial_coefficient_alpha"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_9d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CubicOverGeometricCoefficientPowerSeriesRadius",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRadii.lean",
+      "formal_statement": "theorem exercise_3_9d : theorem_3_39_radius (fun n : \u2115 => (n:\u2102)^3/(3:\u2102)^n)=3"
     },
     {
       "id": "P088L014.exercise_3_10",
@@ -130011,11 +130550,18 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Infinitely many nonzero integer coefficients force radius at most one.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P069L007.theorem_3_23_terms",
+        "P078L028.theorem_3_39_radius",
+        "P078L028.theorem_3_39_inside",
+        "support.ch03.helper_limit_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_10",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.IntegerCoefficientsBoundRadiusByOne",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InfinitelyManyNonzeroIntegerCoefficientsForceRadiusAtMostOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRadii.lean",
+      "formal_statement": "theorem exercise_3_10 (c : \u2115 \u2192 \u2124) (hc : \u2200 N : \u2115, \u2203 n \u2265 N, c n \u2260 0) : theorem_3_39_radius (fun n => (c n:\u2102)) \u2264 1"
     },
     {
       "id": "P088L021.exercise_3_11",
@@ -130032,11 +130578,368 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P088L021.exercise_3_11a",
+        "P088L021.exercise_3_11_prefix",
+        "P088L021.exercise_3_11b",
+        "P088L021.exercise_3_11c",
+        "P088L021.exercise_3_11d_quadratic"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DivergentPositiveSeriesTransformations",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveDivergentSeriesTransformations",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11 (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (hd : definition_3_21_diverges a) : definition_3_21_diverges (fun n => a n/(1+a n)) \u2227 definition_3_21_diverges (fun n => a n/exercise_3_11_prefix a (n+1)) \u2227 definition_3_21_converges (fun n => a n/(exercise_3_11_prefix a (n+1))^2) \u2227 definition_3_21_converges (fun n => a n/(1+((n:\u211d)+1)^2*a n))"
+    },
+    {
+      "id": "P088L021.exercise_3_11_prefix",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11_prefix",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveSeriesExclusivePrefixSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "def exercise_3_11_prefix (a : \u2115 \u2192 \u211d) (N : \u2115) : \u211d := \u2211 i \u2208 Finset.range N,a i"
+    },
+    {
+      "id": "P088L021.exercise_3_11a",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "P069L023.theorem_3_25a",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DivergentPositiveSeriesRemainsDivergentAfterBoundedTransform",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11a (a : \u2115 \u2192 \u211d) (ha : \u2200 n, 0<a n) (hd : definition_3_21_diverges a) : definition_3_21_diverges (fun n => a n/(1+a n))"
+    },
+    {
+      "id": "P088L021.exercise_3_11b",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P068L046.theorem_3_22",
+        "P068L003.definition_3_21_diverges",
+        "P088L021.exercise_3_11_prefix",
+        "P088L021.exercise_3_11b_bound",
+        "support.ch03.helper_positive_prefix_properties",
+        "support.ch03.helper_positive_divergence_atTop"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NormalizingByPartialSumsPreservesDivergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11b (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (hd : definition_3_21_diverges a) : definition_3_21_diverges (fun n => a n/exercise_3_11_prefix a (n+1))"
+    },
+    {
+      "id": "P088L021.exercise_3_11b_bound",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P088L021.exercise_3_11_prefix",
+        "support.ch03.helper_positive_prefix_properties"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11b_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NormalizedPositiveBlockLowerBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11b_bound (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (N M : \u2115) (hNM : N<M) : 1-exercise_3_11_prefix a N/exercise_3_11_prefix a M \u2264 \u2211 i \u2208 Finset.Ico N M,a i/exercise_3_11_prefix a (i+1)"
+    },
+    {
+      "id": "P088L021.exercise_3_11c",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P069L023.theorem_3_25a",
+        "P088L021.exercise_3_11_prefix",
+        "P088L021.exercise_3_11c_bound",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_ordered_series_shift_iff",
+        "support.ch03.helper_positive_divergence_atTop"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquaredPartialSumNormalizationConverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11c (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (hd : definition_3_21_diverges a) : definition_3_21_converges (fun n => a n/(exercise_3_11_prefix a (n+1))^2)"
+    },
+    {
+      "id": "P088L021.exercise_3_11c_bound",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P088L021.exercise_3_11_prefix",
+        "support.ch03.helper_positive_prefix_properties"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11c_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquaredPartialSumDenominatorTelescopingBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11c_bound (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (n : \u2115) : a (n+1)/(exercise_3_11_prefix a (n+2))^2 \u2264 1/exercise_3_11_prefix a (n+1)-1/exercise_3_11_prefix a (n+2)"
+    },
+    {
+      "id": "P088L021.exercise_3_11d",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P088L021.exercise_3_11d_sparse",
+        "P088L021.exercise_3_11d_sparse_positive",
+        "P088L021.exercise_3_11d_sparse_diverges",
+        "P088L021.exercise_3_11d_sparse_converges",
+        "P088L021.exercise_3_11d_quadratic",
+        "P088L021.exercise_3_11d_constant_diverges"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LinearNormalizationHasBothOutcomesQuadraticAlwaysConverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11d : (\u2203 a : \u2115 \u2192 \u211d, (\u2200 n,0<a n) \u2227 definition_3_21_diverges a \u2227 definition_3_21_converges (fun n => a n/(1+((n:\u211d)+1)*a n))) \u2227 (\u2203 a : \u2115 \u2192 \u211d, (\u2200 n,0<a n) \u2227 definition_3_21_diverges a \u2227 definition_3_21_diverges (fun n => a n/(1+((n:\u211d)+1)*a n))) \u2227 (\u2200 a : \u2115 \u2192 \u211d, (\u2200 n,0<a n) \u2192 definition_3_21_converges (fun n => a n/(1+((n:\u211d)+1)^2*a n)))"
+    },
+    {
+      "id": "P088L021.exercise_3_11d_constant_diverges",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "P069L007.theorem_3_23_harmonic",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_ordered_series_shift_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11d_constant_diverges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LinearIndexNormalizationCanDiverge",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11d_constant_diverges : definition_3_21_diverges (fun _ : \u2115 => (1:\u211d)) \u2227 definition_3_21_diverges (fun n : \u2115 => (1:\u211d)/(1+((n:\u211d)+1)))"
+    },
+    {
+      "id": "P088L021.exercise_3_11d_quadratic",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_reciprocal_squares_summable"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11d_quadratic",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.QuadraticIndexNormalizationAlwaysConverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11d_quadratic (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) : definition_3_21_converges (fun n : \u2115 => a n/(1+((n:\u211d)+1)^2*a n))"
+    },
+    {
+      "id": "P088L021.exercise_3_11d_sparse",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11d_sparse",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SparsePositiveDivergentSequence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "def exercise_3_11d_sparse (n : \u2115) : \u211d"
+    },
+    {
+      "id": "P088L021.exercise_3_11d_sparse_converges",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P088L021.exercise_3_11d_sparse",
+        "P088L021.exercise_3_11d_sparse_positive",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_reciprocal_squares_summable",
+        "support.ch03.helper_sparse_reciprocal_summable"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11d_sparse_converges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.LinearIndexNormalizationCanConverge",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11d_sparse_converges : definition_3_21_converges (fun n : \u2115 => exercise_3_11d_sparse n/(1+((n:\u211d)+1)*exercise_3_11d_sparse n))"
+    },
+    {
+      "id": "P088L021.exercise_3_11d_sparse_diverges",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "P069L007.theorem_3_23_terms",
+        "P088L021.exercise_3_11d_sparse",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11d_sparse_diverges",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SparsePositiveSeriesDiverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11d_sparse_diverges : definition_3_21_diverges exercise_3_11d_sparse"
+    },
+    {
+      "id": "P088L021.exercise_3_11d_sparse_positive",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 21,
+        "line_end": 42
+      },
+      "original_identifier": "exercise 3 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive an with divergent sum and partial sums sn: (a) sum an/(1+an) diverges; (b) block lower bound and divergence of sum an/sn; (c) an/sn^2<=1/s(n-1)-1/sn for n>=2 and summability; (d) classify an/(1+n an) and an/(1+n^2 an), with examples if needed.",
+      "status": "verified",
+      "dependencies": [
+        "P088L021.exercise_3_11d_sparse"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_11d_sparse_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SparseCounterexampleHasStrictlyPositiveTerms",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "formal_statement": "theorem exercise_3_11d_sparse_positive (n : \u2115) : 0<exercise_3_11d_sparse n"
     },
     {
       "id": "P088L044.exercise_3_12",
@@ -130054,11 +130957,184 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For positive summable an and tails rn: (a) sum m..n ak/rk>1-rn/rm for m<n, and divergence of sum an/rn; (b) an/sqrt(rn)<2(sqrt(rn)-sqrt(r(n+1))) and convergence of sum an/sqrt(rn).",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P088L044.exercise_3_12_tail",
+        "P088L044.exercise_3_12a",
+        "P088L044.exercise_3_12b"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_12",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConvergentPositiveSeriesTailTransformations",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveConvergentSeriesTailTransformations",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTails.lean",
+      "formal_statement": "theorem exercise_3_12 (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (hs : definition_3_21_converges a) : definition_3_21_diverges (fun n => a n/exercise_3_12_tail a n) \u2227 definition_3_21_converges (fun n => a n/Real.sqrt (exercise_3_12_tail a n))"
+    },
+    {
+      "id": "P088L044.exercise_3_12_tail",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 44,
+        "line_end": 7,
+        "pdf_page_end": 89
+      },
+      "original_identifier": "exercise 3 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive summable an and tails rn: (a) sum m..n ak/rk>1-rn/rm for m<n, and divergence of sum an/rn; (b) an/sqrt(rn)<2(sqrt(rn)-sqrt(r(n+1))) and convergence of sum an/sqrt(rn).",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_12_tail",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveSeriesInclusiveTailSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTails.lean",
+      "formal_statement": "def exercise_3_12_tail (a : \u2115 \u2192 \u211d) (n : \u2115) : \u211d := \u2211' k,a (k+n)"
+    },
+    {
+      "id": "P088L044.exercise_3_12_tail_properties",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 44,
+        "line_end": 7,
+        "pdf_page_end": 89
+      },
+      "original_identifier": "exercise 3 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive summable an and tails rn: (a) sum m..n ak/rk>1-rn/rm for m<n, and divergence of sum an/rn; (b) an/sqrt(rn)<2(sqrt(rn)-sqrt(r(n+1))) and convergence of sum an/sqrt(rn).",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P088L044.exercise_3_12_tail",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_12_tail_properties",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveTailSumsArePositiveDecreaseAndVanish",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTails.lean",
+      "formal_statement": "theorem exercise_3_12_tail_properties (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (hs : definition_3_21_converges a) : (\u2200 n,0<exercise_3_12_tail a n) \u2227 (\u2200 n,exercise_3_12_tail a n=a n+exercise_3_12_tail a (n+1)) \u2227 Antitone (exercise_3_12_tail a) \u2227 Tendsto (exercise_3_12_tail a) atTop (\ud835\udcdd 0)"
+    },
+    {
+      "id": "P088L044.exercise_3_12a",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 44,
+        "line_end": 7,
+        "pdf_page_end": 89
+      },
+      "original_identifier": "exercise 3 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive summable an and tails rn: (a) sum m..n ak/rk>1-rn/rm for m<n, and divergence of sum an/rn; (b) an/sqrt(rn)<2(sqrt(rn)-sqrt(r(n+1))) and convergence of sum an/sqrt(rn).",
+      "status": "verified",
+      "dependencies": [
+        "P068L046.theorem_3_22",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P088L044.exercise_3_12_tail",
+        "P088L044.exercise_3_12_tail_properties",
+        "P088L044.exercise_3_12a_bound"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_12a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NormalizingPositiveTermsByTheirTailsDiverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTails.lean",
+      "formal_statement": "theorem exercise_3_12a (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (hs : definition_3_21_converges a) : definition_3_21_diverges (fun n => a n/exercise_3_12_tail a n)"
+    },
+    {
+      "id": "P088L044.exercise_3_12a_bound",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 44,
+        "line_end": 7,
+        "pdf_page_end": 89
+      },
+      "original_identifier": "exercise 3 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive summable an and tails rn: (a) sum m..n ak/rk>1-rn/rm for m<n, and divergence of sum an/rn; (b) an/sqrt(rn)<2(sqrt(rn)-sqrt(r(n+1))) and convergence of sum an/sqrt(rn).",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P088L021.exercise_3_11_prefix",
+        "P088L044.exercise_3_12_tail",
+        "P088L044.exercise_3_12_tail_properties",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_12a_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NormalizedTailBlockStrictLowerBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTails.lean",
+      "formal_statement": "theorem exercise_3_12a_bound (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (hs : definition_3_21_converges a) (m n : \u2115) (hmn : m<n) : 1-exercise_3_12_tail a n/exercise_3_12_tail a m < \u2211 k \u2208 Finset.Ico m (n+1),a k/exercise_3_12_tail a k"
+    },
+    {
+      "id": "P088L044.exercise_3_12b",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 44,
+        "line_end": 7,
+        "pdf_page_end": 89
+      },
+      "original_identifier": "exercise 3 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive summable an and tails rn: (a) sum m..n ak/rk>1-rn/rm for m<n, and divergence of sum an/rn; (b) an/sqrt(rn)<2(sqrt(rn)-sqrt(r(n+1))) and convergence of sum an/sqrt(rn).",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P069L023.theorem_3_25a",
+        "P088L044.exercise_3_12_tail",
+        "P088L044.exercise_3_12_tail_properties",
+        "P088L044.exercise_3_12b_bound",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_12b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootTailNormalizationConverges",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTails.lean",
+      "formal_statement": "theorem exercise_3_12b (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (hs : definition_3_21_converges a) : definition_3_21_converges (fun n => a n/Real.sqrt (exercise_3_12_tail a n))"
+    },
+    {
+      "id": "P088L044.exercise_3_12b_bound",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 88,
+        "printed_page": "79",
+        "line_start": 44,
+        "line_end": 7,
+        "pdf_page_end": 89
+      },
+      "original_identifier": "exercise 3 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For positive summable an and tails rn: (a) sum m..n ak/rk>1-rn/rm for m<n, and divergence of sum an/rn; (b) an/sqrt(rn)<2(sqrt(rn)-sqrt(r(n+1))) and convergence of sum an/sqrt(rn).",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_converges",
+        "P088L044.exercise_3_12_tail",
+        "P088L044.exercise_3_12_tail_properties"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_12b_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootTailNormalizationStrictTelescopingBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTails.lean",
+      "formal_statement": "theorem exercise_3_12b_bound (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (hs : definition_3_21_converges a) (n : \u2115) : a n/Real.sqrt (exercise_3_12_tail a n) < 2*(Real.sqrt (exercise_3_12_tail a n)-Real.sqrt (exercise_3_12_tail a (n+1)))"
     },
     {
       "id": "P089L009.exercise_3_13",
@@ -130075,11 +131151,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The Cauchy product of two absolutely convergent series converges absolutely.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P080L048.absolute_convergence",
+        "P082L009.definition_3_48",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.exercise_3_13",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CauchyProductPreservesAbsoluteConvergence",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbsoluteCauchyProductsConvergeAbsolutely",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesTails.lean",
+      "formal_statement": "theorem exercise_3_13 (a b : \u2115 \u2192 \u2102) (ha : absolute_convergence a) (hb : absolute_convergence b) : absolute_convergence (definition_3_48 a b)"
     },
     {
       "id": "P089L012.exercise_3_14",
@@ -223563,7 +224644,21 @@
         "P087L028.exercise_3_4",
         "P087L033.exercise_3_5",
         "P087L040.exercise_3_6",
-        "P087L049.exercise_3_7"
+        "P087L049.exercise_3_7",
+        "P087L018.exercise_3_1_counterexample",
+        "P087L023.exercise_3_3_sequence",
+        "P087L023.exercise_3_3_bound",
+        "P087L023.exercise_3_3_monotone",
+        "P087L028.exercise_3_4_sequence",
+        "P087L028.exercise_3_4_recurrences",
+        "P087L040.exercise_3_6a",
+        "P087L040.exercise_3_6b",
+        "P087L040.exercise_3_6c",
+        "P087L040.exercise_3_6d_valid",
+        "P087L040.exercise_3_6d_converges",
+        "P087L040.exercise_3_6d_diverges",
+        "P087L040.exercise_3_6d",
+        "P087L040.exercise_3_6d_undefined"
       ],
       "excluded_ids": [
         "P087L001",
@@ -223598,7 +224693,30 @@
         "P088L008.exercise_3_9",
         "P088L014.exercise_3_10",
         "P088L021.exercise_3_11",
-        "P088L044.exercise_3_12"
+        "P088L044.exercise_3_12",
+        "P088L008.exercise_3_9a",
+        "P088L008.exercise_3_9b",
+        "P088L008.exercise_3_9c",
+        "P088L008.exercise_3_9d",
+        "P088L021.exercise_3_11a",
+        "P088L021.exercise_3_11_prefix",
+        "P088L021.exercise_3_11b_bound",
+        "P088L021.exercise_3_11b",
+        "P088L021.exercise_3_11c_bound",
+        "P088L021.exercise_3_11c",
+        "P088L021.exercise_3_11d_sparse",
+        "P088L021.exercise_3_11d_sparse_positive",
+        "P088L021.exercise_3_11d_sparse_diverges",
+        "P088L021.exercise_3_11d_sparse_converges",
+        "P088L021.exercise_3_11d_quadratic",
+        "P088L021.exercise_3_11d_constant_diverges",
+        "P088L021.exercise_3_11d",
+        "P088L044.exercise_3_12_tail",
+        "P088L044.exercise_3_12_tail_properties",
+        "P088L044.exercise_3_12a_bound",
+        "P088L044.exercise_3_12a",
+        "P088L044.exercise_3_12b_bound",
+        "P088L044.exercise_3_12b"
       ],
       "excluded_ids": [
         "P088L001",
@@ -223629,7 +224747,13 @@
       "item_ids": [
         "P088L044.exercise_3_12",
         "P089L009.exercise_3_13",
-        "P089L012.exercise_3_14"
+        "P089L012.exercise_3_14",
+        "P088L044.exercise_3_12_tail",
+        "P088L044.exercise_3_12_tail_properties",
+        "P088L044.exercise_3_12a_bound",
+        "P088L044.exercise_3_12a",
+        "P088L044.exercise_3_12b_bound",
+        "P088L044.exercise_3_12b"
       ],
       "excluded_ids": [
         "P089L001",
@@ -226125,6 +227249,137 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannParts.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FirstThresholdCrossingOvershootBound",
       "purpose": "First Threshold Crossing Overshoot Bound. Formal statement: theorem helper_first_crossing (p : \u2115 \u2192 \u211d) (hp : Tendsto (fun n => \u2211 i \u2208 Finset.range n,p i) atTop atTop) (c \u03b2 : \u211d) (hc : c \u2264 \u03b2) : \u2203 m : \u2115, 0<m \u2227 \u03b2 < c+(\u2211 i \u2208 Finset.range m,p i) \u2227 |c+(\u2211 i \u2208 Finset.range m,p i)-\u03b2| \u2264 p (m-1)"
+    },
+    {
+      "id": "support.ch03.helper_sqrt_difference_identity",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sqrt_difference_identity",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Exercises01.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalizedSquareRootDifference",
+      "purpose": "Rationalized Square Root Difference. Formal statement: theorem helper_sqrt_difference_identity (r : \u211d) (hr : 0<r) : Real.sqrt (r^2+r)-r=1/(Real.sqrt (1+1/r)+1)"
+    },
+    {
+      "id": "support.ch03.helper_sqrt_increment_bound",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sqrt_increment_bound",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SquareRootIncrementReciprocalBound",
+      "purpose": "Square Root Increment Reciprocal Bound. Formal statement: theorem helper_sqrt_increment_bound (r : \u211d) (hr : 0<r) : 0 \u2264 Real.sqrt (r+1)-Real.sqrt r \u2227 Real.sqrt (r+1)-Real.sqrt r \u2264 1/Real.sqrt r"
+    },
+    {
+      "id": "support.ch03.helper_abel_antitone",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P079L040.theorem_3_42",
+        "P057L041.theorem_3_2c",
+        "P068L003.definition_3_21_converges",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_abel_antitone",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbelTestForBoundedAntitoneWeights",
+      "purpose": "Abel Test For Bounded Antitone Weights. Formal statement: theorem helper_abel_antitone (a : \u2115 \u2192 \u2102) (b : \u2115 \u2192 \u211d) (B : \u211d) (ha : definition_3_21_converges a) (hb : Antitone b) (hB : definition_3_1 b B) : definition_3_21_converges (fun n => a n*(b n:\u2102))"
+    },
+    {
+      "id": "support.ch03.helper_radius_infinite_iff_alpha_zero",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P078L028.theorem_3_39_alpha",
+        "P078L028.theorem_3_39_radius",
+        "support.ch03.helper_source_reciprocal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_radius_infinite_iff_alpha_zero",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRadii.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InfiniteRadiusExactlyZeroUpperRootLimit",
+      "purpose": "Infinite Radius Exactly Zero Upper Root Limit. Formal statement: theorem helper_radius_infinite_iff_alpha_zero (c : \u2115 \u2192 \u2102) : theorem_3_39_radius c=\u22a4 \u2194 theorem_3_39_alpha c=0"
+    },
+    {
+      "id": "support.ch03.helper_radius_one_iff_alpha_one",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P078L028.theorem_3_39_alpha",
+        "P078L028.theorem_3_39_radius",
+        "support.ch03.helper_source_reciprocal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_radius_one_iff_alpha_one",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRadii.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.UnitRadiusExactlyUnitUpperRootLimit",
+      "purpose": "Unit Radius Exactly Unit Upper Root Limit. Formal statement: theorem helper_radius_one_iff_alpha_one (c : \u2115 \u2192 \u2102) : theorem_3_39_radius c=1 \u2194 theorem_3_39_alpha c=1"
+    },
+    {
+      "id": "support.ch03.helper_polynomial_coefficient_alpha",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P066L003.examples_3_18c",
+        "P066L041.theorem_3_20c",
+        "P074L045.theorem_3_33_roots",
+        "P078L028.theorem_3_39_alpha",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_polynomial_coefficient_alpha",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRadii.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PolynomialCoefficientUpperRootLimitIsOne",
+      "purpose": "Polynomial Coefficient Upper Root Limit Is One. Formal statement: theorem helper_polynomial_coefficient_alpha (k : \u2115) : theorem_3_39_alpha (fun n : \u2115 => (n:\u2102)^k)=1"
+    },
+    {
+      "id": "support.ch03.helper_positive_prefix_properties",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P088L021.exercise_3_11_prefix"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_positive_prefix_properties",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositivePrefixSumsIncreaseAndAreNonzero",
+      "purpose": "Positive Prefix Sums Increase And Are Nonzero. Formal statement: theorem helper_positive_prefix_properties (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) : Monotone (exercise_3_11_prefix a) \u2227 \u2200 N, 0<exercise_3_11_prefix a (N+1)"
+    },
+    {
+      "id": "support.ch03.helper_positive_divergence_atTop",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "P088L021.exercise_3_11_prefix",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_positive_divergence_atTop",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DivergentPositivePrefixSumsTendToInfinity",
+      "purpose": "Divergent Positive Prefix Sums Tend To Infinity. Formal statement: theorem helper_positive_divergence_atTop (a : \u2115 \u2192 \u211d) (ha : \u2200 n,0<a n) (hd : definition_3_21_diverges a) : Tendsto (exercise_3_11_prefix a) atTop atTop"
+    },
+    {
+      "id": "support.ch03.helper_reciprocal_squares_summable",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P071L020.theorem_3_28",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_reciprocal_squares_summable",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveIndexReciprocalSquaresAreSummable",
+      "purpose": "Positive Index Reciprocal Squares Are Summable. Formal statement: theorem helper_reciprocal_squares_summable : Summable (fun n : \u2115 => (1:\u211d)/((n:\u211d)+1)^2)"
+    },
+    {
+      "id": "support.ch03.helper_sparse_reciprocal_summable",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sparse_reciprocal_summable",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesPositiveSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ReciprocalPowersOfTwoSupportIsSummable",
+      "purpose": "Reciprocal Powers Of Two Support Is Summable. Formal statement: theorem helper_sparse_reciprocal_summable : Summable (fun n : \u2115 => if n \u2208 Set.range (fun k : \u2115 => 2^k) then (1:\u211d)/(n+1) else 0)"
     }
   ],
   "source_issues": [
