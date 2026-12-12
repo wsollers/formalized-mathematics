@@ -128792,11 +128792,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P078L011.definition_3_38",
+        "P080L048.absolute_convergence",
+        "P082L009.definition_3_48",
+        "P082L027.example_3_49",
+        "P083L025.theorem_3_50",
+        "P084L040.definition_3_52",
+        "P087L003.theorem_3_55",
+        "P089L009.exercise_3_13",
+        "P065L008.definition_3_16_upper",
+        "P068L003.definition_3_21_converges",
+        "P068L003.definition_3_21_diverges",
+        "P074L045.theorem_3_33_roots",
+        "P078L028.theorem_3_39_radius",
+        "P081L012.remarks_3_46_conditional",
+        "P081L012.remarks_3_46_positive",
+        "P081L012.remarks_3_46_alternating_harmonic",
+        "P082L027.example_3_49_terms",
+        "P081L012.remarks_3_46_rearrangements_fail",
+        "P081L012.remarks_3_46_comparison",
+        "P081L012.remarks_3_46_root",
+        "P081L012.remarks_3_46_ratio",
+        "P081L012.remarks_3_46_power"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConditionalConvergenceAndAbsoluteTests",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+      "formal_statement": "theorem remarks_3_46 (a b : \u2115 \u2192 \u2102) (c : \u2115 \u2192 \u211d) (z A B : \u2102) : (\u2200 u : \u2115 \u2192 \u211d,(\u2200 n,0 \u2264 u n) \u2192 (absolute_convergence u \u2194 definition_3_21_converges u)) \u2227 remarks_3_46_conditional (fun n : \u2115 => (-1:\u211d)^n/(n+1)) \u2227 (definition_3_21_converges c \u2192 (\u2200\u1da0 n in atTop,\u2016a n\u2016 \u2264 c n) \u2192 absolute_convergence a) \u2227 (definition_3_16_upper (theorem_3_33_roots a) < 1 \u2192 absolute_convergence a) \u2227 ((\u2200\u1da0 n in atTop,a n \u2260 0) \u2192 definition_3_16_upper (fun n => \u2016a (n+1)\u2016/\u2016a n\u2016) < 1 \u2192 absolute_convergence a) \u2227 ((\u2016z\u2016:EReal) < theorem_3_39_radius a \u2192 absolute_convergence (definition_3_38 a z)) \u2227 (absolute_convergence a \u2192 absolute_convergence b \u2192 definition_3_21 a A \u2192 definition_3_21 b B \u2192 absolute_convergence (definition_3_48 a b) \u2227 definition_3_21 (definition_3_48 a b) (A*B)) \u2227 (absolute_convergence a \u2192 definition_3_21 a A \u2192 \u2200 e : Equiv.Perm \u2115, absolute_convergence (definition_3_52 a e) \u2227 definition_3_21 (definition_3_52 a e) A) \u2227 (\u2203 u : \u2115 \u2192 \u211d,remarks_3_46_conditional u \u2227 definition_3_21_diverges (fun n => \u2211 k \u2208 Finset.range (n+1),u k*u (n-k))) \u2227 (\u2200 u : \u2115 \u2192 \u211d,remarks_3_46_conditional u \u2192 \u2203 e : Equiv.Perm \u2115,definition_3_21_diverges (fun n => u (e n)))"
     },
     {
       "id": "P081L012.remarks_3_46_alternating_harmonic",
@@ -128825,6 +128850,32 @@
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingHarmonicIsConditionallyConvergent",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesOperations.lean",
       "formal_statement": "theorem remarks_3_46_alternating_harmonic : remarks_3_46_conditional (fun n : \u2115 => (-1:\u211d)^n/(n+1))"
+    },
+    {
+      "id": "P081L012.remarks_3_46_comparison",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 81,
+        "printed_page": "72",
+        "line_start": 12,
+        "line_end": 34
+      },
+      "original_identifier": "remarks 3 46",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+      "status": "verified",
+      "dependencies": [
+        "P080L048.absolute_convergence",
+        "P068L003.definition_3_21_converges",
+        "P069L023.theorem_3_25a"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_comparison",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ComparisonConvergenceCriterionActuallyGivesAbsoluteConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+      "formal_statement": "theorem remarks_3_46_comparison (a : \u2115 \u2192 \u2102) (c : \u2115 \u2192 \u211d) (hc : definition_3_21_converges c) (h : \u2200\u1da0 n in atTop,\u2016a n\u2016 \u2264 c n) : absolute_convergence a"
     },
     {
       "id": "P081L012.remarks_3_46_conditional",
@@ -128875,6 +128926,116 @@
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeSeriesConvergenceIsAbsolute",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/SeriesOperations.lean",
       "formal_statement": "theorem remarks_3_46_positive (a : \u2115 \u2192 \u211d) (ha : \u2200 n, 0 \u2264 a n) : absolute_convergence a \u2194 definition_3_21_converges a"
+    },
+    {
+      "id": "P081L012.remarks_3_46_power",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 81,
+        "printed_page": "72",
+        "line_start": 12,
+        "line_end": 34
+      },
+      "original_identifier": "remarks 3 46",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+      "status": "verified",
+      "dependencies": [
+        "P078L011.definition_3_38",
+        "P080L048.absolute_convergence",
+        "P078L028.theorem_3_39_radius",
+        "P078L028.theorem_3_39_inside",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_power",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InteriorPowerSeriesConvergenceIsAbsolute",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+      "formal_statement": "theorem remarks_3_46_power (a : \u2115 \u2192 \u2102) (z : \u2102) (h : (\u2016z\u2016:EReal) < theorem_3_39_radius a) : absolute_convergence (definition_3_38 a z)"
+    },
+    {
+      "id": "P081L012.remarks_3_46_ratio",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 81,
+        "printed_page": "72",
+        "line_start": 12,
+        "line_end": 34
+      },
+      "original_identifier": "remarks 3 46",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+      "status": "verified",
+      "dependencies": [
+        "P080L048.absolute_convergence",
+        "P065L008.definition_3_16_upper",
+        "P075L030.theorem_3_34_converges",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_ratio",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioConvergenceCriterionActuallyGivesAbsoluteConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+      "formal_statement": "theorem remarks_3_46_ratio (a : \u2115 \u2192 \u2102) (hne : \u2200\u1da0 n in atTop,a n \u2260 0) (h : definition_3_16_upper (fun n => \u2016a (n+1)\u2016/\u2016a n\u2016) < 1) : absolute_convergence a"
+    },
+    {
+      "id": "P081L012.remarks_3_46_rearrangements_fail",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 81,
+        "printed_page": "72",
+        "line_start": 12,
+        "line_end": 34
+      },
+      "original_identifier": "remarks 3 46",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+      "status": "verified",
+      "dependencies": [
+        "P085L036.theorem_3_54",
+        "P066L003.examples_3_18c",
+        "P068L003.definition_3_21_diverges",
+        "P081L012.remarks_3_46_conditional"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_rearrangements_fail",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryConditionalRealSeriesHasADivergentRearrangement",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+      "formal_statement": "theorem remarks_3_46_rearrangements_fail (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) : \u2203 e : Equiv.Perm \u2115,definition_3_21_diverges (fun n => a (e n))"
+    },
+    {
+      "id": "P081L012.remarks_3_46_root",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 81,
+        "printed_page": "72",
+        "line_start": 12,
+        "line_end": 34
+      },
+      "original_identifier": "remarks 3 46",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+      "status": "verified",
+      "dependencies": [
+        "P080L048.absolute_convergence",
+        "P065L008.definition_3_16_upper",
+        "P074L045.theorem_3_33_roots",
+        "P074L045.theorem_3_33_converges",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_root",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootConvergenceCriterionActuallyGivesAbsoluteConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+      "formal_statement": "theorem remarks_3_46_root (a : \u2115 \u2192 \u2102) (h : definition_3_16_upper (theorem_3_33_roots a) < 1) : absolute_convergence a := (helper_nonnegative_series_iff _ (fun _ => norm_nonneg _)).mpr (theorem_3_33_converges a h).2"
     },
     {
       "id": "P081L038.theorem_3_47",
@@ -129481,11 +129642,38 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "P069L007.theorem_3_23_terms",
+        "P081L012.remarks_3_46_conditional",
+        "P085L036.theorem_3_54_positive_index",
+        "P085L036.theorem_3_54_negative_index",
+        "P085L036.theorem_3_54_index_properties",
+        "P085L036.theorem_3_54_enumerated_unbounded",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_sign_shuffle",
+        "support.ch03.helper_sign_permutation",
+        "support.ch03.helper_sign_shuffle_sum",
+        "support.ch03.helper_block_schedule",
+        "support.ch03.helper_block_counts_start",
+        "support.ch03.helper_block_counts_middle",
+        "support.ch03.helper_block_schedule_infinite",
+        "support.ch03.helper_prefix",
+        "support.ch03.helper_riemann_transition",
+        "support.ch03.helper_riemann_states",
+        "support.ch03.helper_riemann_states_step",
+        "support.ch03.helper_riemann_states_strict",
+        "support.ch03.helper_extended_real_targets",
+        "support.ch03.helper_riemann_endpoint_limits",
+        "support.ch03.helper_shuffle_block_bounds",
+        "support.ch03.helper_block_extrema"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RiemannRearrangementWithPrescribedUpperAndLowerLimits",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RiemannRearrangementWithPrescribedExtendedLowerAndUpperLimits",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannRearrangement.lean",
+      "formal_statement": "theorem theorem_3_54 (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) (\u03b1 \u03b2 : EReal) (h\u03b1\u03b2 : \u03b1 \u2264 \u03b2) : \u2203 e : Equiv.Perm \u2115, definition_3_16_lower (fun n => \u2211 i \u2208 Finset.range n,a (e i))=\u03b1 \u2227 definition_3_16_upper (fun n => \u2211 i \u2208 Finset.range n,a (e i))=\u03b2"
     },
     {
       "id": "P085L036.theorem_3_54_enumerated_unbounded",
@@ -129755,6 +129943,34 @@
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeTermIndicesInSourceOrder",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEnumeration.lean",
       "formal_statement": "def theorem_3_54_positive_index (a : \u2115 \u2192 \u211d) : \u2115 \u2192 \u2115 := Nat.nth (fun n => 0 \u2264 a n)"
+    },
+    {
+      "id": "P085L036.theorem_3_54_prescribed_sum",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P085L036.theorem_3_54",
+        "P066L003.examples_3_18c",
+        "P081L012.remarks_3_46_conditional"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_prescribed_sum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConditionalRealSeriesCanBeRearrangedToAnyRealSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+      "formal_statement": "theorem theorem_3_54_prescribed_sum (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) (s : \u211d) : \u2203 e : Equiv.Perm \u2115,definition_3_21 (fun n => a (e n)) s"
     },
     {
       "id": "P085L036.theorem_3_54_sign_sets_infinite",
@@ -226511,7 +226727,12 @@
         "P081L038.theorem_3_47",
         "P081L012.remarks_3_46_conditional",
         "P081L012.remarks_3_46_positive",
-        "P081L012.remarks_3_46_alternating_harmonic"
+        "P081L012.remarks_3_46_alternating_harmonic",
+        "P081L012.remarks_3_46_rearrangements_fail",
+        "P081L012.remarks_3_46_comparison",
+        "P081L012.remarks_3_46_root",
+        "P081L012.remarks_3_46_ratio",
+        "P081L012.remarks_3_46_power"
       ],
       "excluded_ids": [
         "P081L001",
@@ -226653,7 +226874,8 @@
         "P085L036.theorem_3_54_positive_index",
         "P085L036.theorem_3_54_negative_index",
         "P085L036.theorem_3_54_index_properties",
-        "P085L036.theorem_3_54_enumerated_unbounded"
+        "P085L036.theorem_3_54_enumerated_unbounded",
+        "P085L036.theorem_3_54_prescribed_sum"
       ],
       "excluded_ids": [
         "P085L001",
@@ -226693,7 +226915,8 @@
         "P085L036.theorem_3_54_positive_index",
         "P085L036.theorem_3_54_negative_index",
         "P085L036.theorem_3_54_index_properties",
-        "P085L036.theorem_3_54_enumerated_unbounded"
+        "P085L036.theorem_3_54_enumerated_unbounded",
+        "P085L036.theorem_3_54_prescribed_sum"
       ],
       "excluded_ids": [
         "P086L001",
@@ -229878,6 +230101,437 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalCastIntoTheRealsIsAnIsometry",
       "purpose": "Rational Cast Into The Reals Is An Isometry. Formal statement: theorem helper_rational_cast_isometry : Isometry (fun q : \u211a => (q:\u211d))"
+    },
+    {
+      "id": "support.ch03.helper_sign_shuffle",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P085L036.theorem_3_54_positive_index",
+        "P085L036.theorem_3_54_negative_index"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sign_shuffle",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavingOfOrderedPositiveAndNegativeTerms",
+      "purpose": "Interleaving Of Ordered Positive And Negative Terms. Formal statement: def helper_sign_shuffle (a : \u2115 \u2192 \u211d) (\u03c3 : \u2115 \u2192 Prop) (n : \u2115) : \u2115"
+    },
+    {
+      "id": "support.ch03.helper_sign_shuffle_injective",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P081L012.remarks_3_46_conditional",
+        "P085L036.theorem_3_54_sign_sets_infinite",
+        "P085L036.theorem_3_54_positive_index",
+        "P085L036.theorem_3_54_negative_index",
+        "P085L036.theorem_3_54_index_properties",
+        "support.ch03.helper_sign_shuffle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sign_shuffle_injective",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSignInterleavingNeverRepeatsAnIndex",
+      "purpose": "Ordered Sign Interleaving Never Repeats An Index. Formal statement: theorem helper_sign_shuffle_injective (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) (\u03c3 : \u2115 \u2192 Prop) : Function.Injective (helper_sign_shuffle a \u03c3)"
+    },
+    {
+      "id": "support.ch03.helper_sign_shuffle_surjective",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P081L012.remarks_3_46_conditional",
+        "P085L036.theorem_3_54_positive_index",
+        "P085L036.theorem_3_54_negative_index",
+        "P085L036.theorem_3_54_index_properties",
+        "support.ch03.helper_sign_shuffle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sign_shuffle_surjective",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InfiniteUseOfBothSignsMakesTheInterleavingSurjective",
+      "purpose": "Infinite Use Of Both Signs Makes The Interleaving Surjective. Formal statement: theorem helper_sign_shuffle_surjective (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) (\u03c3 : \u2115 \u2192 Prop) (hp : {n | \u03c3 n}.Infinite) (hn : {n | \u00ac\u03c3 n}.Infinite) : Function.Surjective (helper_sign_shuffle a \u03c3)"
+    },
+    {
+      "id": "support.ch03.helper_sign_permutation",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P081L012.remarks_3_46_conditional",
+        "support.ch03.helper_sign_shuffle",
+        "support.ch03.helper_sign_shuffle_injective",
+        "support.ch03.helper_sign_shuffle_surjective"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sign_permutation",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PermutationFromAnInfiniteInterleavingOfBothSigns",
+      "purpose": "Permutation From An Infinite Interleaving Of Both Signs. Formal statement: def helper_sign_permutation (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) (\u03c3 : \u2115 \u2192 Prop) (hp : {n | \u03c3 n}.Infinite) (hn : {n | \u00ac\u03c3 n}.Infinite) : Equiv.Perm \u2115"
+    },
+    {
+      "id": "support.ch03.helper_sign_shuffle_sum",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P085L036.theorem_3_54_positive_index",
+        "P085L036.theorem_3_54_negative_index",
+        "support.ch03.helper_sign_shuffle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sign_shuffle_sum",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedPartialSumEqualsTheTwoConsumedSignPrefixes",
+      "purpose": "Interleaved Partial Sum Equals The Two Consumed Sign Prefixes. Formal statement: theorem helper_sign_shuffle_sum (a : \u2115 \u2192 \u211d) (\u03c3 : \u2115 \u2192 Prop) (n : \u2115) : (\u2211 k \u2208 Finset.range n,a (helper_sign_shuffle a \u03c3 k)) = (\u2211 k \u2208 Finset.range (Nat.count \u03c3 n),a (theorem_3_54_positive_index a k)) + (\u2211 k \u2208 Finset.range (Nat.count (fun j => \u00ac\u03c3 j) n),a (theorem_3_54_negative_index a k))"
+    },
+    {
+      "id": "support.ch03.helper_infinite_count_tendsto",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_infinite_count_tendsto",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CountOfAnInfiniteSignScheduleTendsToInfinity",
+      "purpose": "Count Of An Infinite Sign Schedule Tends To Infinity. Formal statement: theorem helper_infinite_count_tendsto (\u03c3 : \u2115 \u2192 Prop) (h\u03c3 : {n | \u03c3 n}.Infinite) : Tendsto (Nat.count \u03c3) atTop atTop"
+    },
+    {
+      "id": "support.ch03.helper_block_schedule",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_schedule",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingPositiveNegativeBlockSchedule",
+      "purpose": "Alternating Positive Negative Block Schedule. Formal statement: def helper_block_schedule (P Q : \u2115 \u2192 \u2115) (n : \u2115) : Prop"
+    },
+    {
+      "id": "support.ch03.helper_block_schedule_true",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_block_schedule"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_schedule_true",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositionsInAPositiveBlockSelectPositiveTerms",
+      "purpose": "Positions In APositive Block Select Positive Terms. Formal statement: theorem helper_block_schedule_true (P Q : \u2115 \u2192 \u2115) (k n : \u2115) (hlo : P k+Q k \u2264 n) (hhi : n < P (k+1)+Q k) : helper_block_schedule P Q n := \u27e8k,hlo,hhi\u27e9"
+    },
+    {
+      "id": "support.ch03.helper_block_schedule_false",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_block_schedule"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_schedule_false",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositionsInANegativeBlockSelectNegativeTerms",
+      "purpose": "Positions In ANegative Block Select Negative Terms. Formal statement: theorem helper_block_schedule_false (P Q : \u2115 \u2192 \u2115) (hP : Monotone P) (hQ : Monotone Q) (k n : \u2115) (hlo : P (k+1)+Q k \u2264 n) (hhi : n < P (k+1)+Q (k+1)) : \u00achelper_block_schedule P Q n"
+    },
+    {
+      "id": "support.ch03.helper_count_true_interval",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_count_true_interval",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CountAdvancesAcrossAnEntirePositiveInterval",
+      "purpose": "Count Advances Across An Entire Positive Interval. Formal statement: theorem helper_count_true_interval (\u03c3 : \u2115 \u2192 Prop) [DecidablePred \u03c3] (m n : \u2115) (hmn : m \u2264 n) (h : \u2200 i,m \u2264 i \u2192 i < n \u2192 \u03c3 i) : Nat.count \u03c3 n=Nat.count \u03c3 m+(n-m)"
+    },
+    {
+      "id": "support.ch03.helper_count_false_interval",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_count_false_interval",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CountStaysConstantAcrossAnEntireNegativeInterval",
+      "purpose": "Count Stays Constant Across An Entire Negative Interval. Formal statement: theorem helper_count_false_interval (\u03c3 : \u2115 \u2192 Prop) [DecidablePred \u03c3] (m n : \u2115) (hmn : m \u2264 n) (h : \u2200 i,m \u2264 i \u2192 i < n \u2192 \u00ac\u03c3 i) : Nat.count \u03c3 n=Nat.count \u03c3 m"
+    },
+    {
+      "id": "support.ch03.helper_block_counts_start",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_block_schedule",
+        "support.ch03.helper_block_schedule_true",
+        "support.ch03.helper_block_schedule_false",
+        "support.ch03.helper_count_true_interval",
+        "support.ch03.helper_count_false_interval"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_counts_start",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SignCountsAtTheStartOfEachAlternatingBlockPair",
+      "purpose": "Sign Counts At The Start Of Each Alternating Block Pair. Formal statement: theorem helper_block_counts_start (P Q : \u2115 \u2192 \u2115) (hP : StrictMono P) (hQ : StrictMono Q) (hP0 : P 0=0) (hQ0 : Q 0=0) (k : \u2115) : Nat.count (helper_block_schedule P Q) (P k+Q k)=P k \u2227 Nat.count (fun n => \u00achelper_block_schedule P Q n) (P k+Q k)=Q k"
+    },
+    {
+      "id": "support.ch03.helper_block_counts_middle",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_block_schedule",
+        "support.ch03.helper_block_schedule_true",
+        "support.ch03.helper_count_true_interval",
+        "support.ch03.helper_count_false_interval",
+        "support.ch03.helper_block_counts_start"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_counts_middle",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SignCountsAtThePositiveToNegativeBlockTransition",
+      "purpose": "Sign Counts At The Positive To Negative Block Transition. Formal statement: theorem helper_block_counts_middle (P Q : \u2115 \u2192 \u2115) (hP : StrictMono P) (hQ : StrictMono Q) (hP0 : P 0=0) (hQ0 : Q 0=0) (k : \u2115) : Nat.count (helper_block_schedule P Q) (P (k+1)+Q k)=P (k+1) \u2227 Nat.count (fun n => \u00achelper_block_schedule P Q n) (P (k+1)+Q k)=Q k"
+    },
+    {
+      "id": "support.ch03.helper_block_schedule_infinite",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_block_schedule",
+        "support.ch03.helper_block_schedule_true",
+        "support.ch03.helper_block_schedule_false"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_schedule_infinite",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryStrictAlternatingBlockScheduleUsesBothSignsInfinitely",
+      "purpose": "Every Strict Alternating Block Schedule Uses Both Signs Infinitely. Formal statement: theorem helper_block_schedule_infinite (P Q : \u2115 \u2192 \u2115) (hP : StrictMono P) (hQ : StrictMono Q) : {n | helper_block_schedule P Q n}.Infinite \u2227 {n | \u00achelper_block_schedule P Q n}.Infinite"
+    },
+    {
+      "id": "support.ch03.helper_block_locate",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_locate",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryPositionBelongsToOneFiniteBlock",
+      "purpose": "Every Position Belongs To One Finite Block. Formal statement: theorem helper_block_locate (T : \u2115 \u2192 \u2115) (hT : StrictMono T) (h0 : T 0=0) (n : \u2115) : \u2203 k,T k \u2264 n \u2227 n < T (k+1)"
+    },
+    {
+      "id": "support.ch03.helper_prefix",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_prefix",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RealSequenceExclusivePrefixSum",
+      "purpose": "Real Sequence Exclusive Prefix Sum. Formal statement: def helper_prefix (p : \u2115 \u2192 \u211d) (n : \u2115) : \u211d := \u2211 i \u2208 Finset.range n,p i"
+    },
+    {
+      "id": "support.ch03.helper_prefix_shift",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_prefix"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_prefix_shift",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrefixSumSplitsIntoInitialAndShiftedBlocks",
+      "purpose": "Prefix Sum Splits Into Initial And Shifted Blocks. Formal statement: theorem helper_prefix_shift (p : \u2115 \u2192 \u211d) (k n : \u2115) : helper_prefix p (k+n)=helper_prefix p k+helper_prefix (fun i => p (k+i)) n := Finset.sum_range_add p k n"
+    },
+    {
+      "id": "support.ch03.helper_unbounded_shift",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_prefix",
+        "support.ch03.helper_prefix_shift"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_unbounded_shift",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RemovingAFinitePrefixPreservesDivergenceToInfinity",
+      "purpose": "Removing AFinite Prefix Preserves Divergence To Infinity. Formal statement: theorem helper_unbounded_shift (p : \u2115 \u2192 \u211d) (hp : Tendsto (helper_prefix p) atTop atTop) (k : \u2115) : Tendsto (helper_prefix (fun i => p (k+i))) atTop atTop"
+    },
+    {
+      "id": "support.ch03.helper_riemann_transition",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_prefix"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_transition",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.QuantitativeBoundsForOneAlternatingRiemannBlockPair",
+      "purpose": "Quantitative Bounds For One Alternating Riemann Block Pair. Formal statement: def helper_riemann_transition (p q : \u2115 \u2192 \u211d) (A B : \u211d) (s t : \u2115 \u00d7 \u2115) : Prop"
+    },
+    {
+      "id": "support.ch03.helper_riemann_transition_exists",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_first_crossing",
+        "support.ch03.helper_prefix",
+        "support.ch03.helper_prefix_shift",
+        "support.ch03.helper_unbounded_shift",
+        "support.ch03.helper_riemann_transition"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_transition_exists",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FinitePositiveAndNegativeBlocksReachAnyTwoRealThresholds",
+      "purpose": "Finite Positive And Negative Blocks Reach Any Two Real Thresholds. Formal statement: theorem helper_riemann_transition_exists (p q : \u2115 \u2192 \u211d) (hp : Tendsto (helper_prefix p) atTop atTop) (hq : Tendsto (helper_prefix q) atTop atTop) (A B : \u211d) (s : \u2115 \u00d7 \u2115) : \u2203 t,helper_riemann_transition p q A B s t"
+    },
+    {
+      "id": "support.ch03.helper_riemann_states",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_prefix",
+        "support.ch03.helper_riemann_transition_exists"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_states",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RecursiveEndpointsOfThresholdCrossingBlocks",
+      "purpose": "Recursive Endpoints Of Threshold Crossing Blocks. Formal statement: def helper_riemann_states (p q A B : \u2115 \u2192 \u211d) (hp : Tendsto (helper_prefix p) atTop atTop) (hq : Tendsto (helper_prefix q) atTop atTop) : \u2115 \u2192 \u2115 \u00d7 \u2115 | 0 => (0,0) | n+1 => Classical.choose (helper_riemann_transition_exists p q hp hq (A n) (B n) (helper_riemann_states p q A B hp hq n))"
+    },
+    {
+      "id": "support.ch03.helper_riemann_states_step",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_prefix",
+        "support.ch03.helper_riemann_transition",
+        "support.ch03.helper_riemann_transition_exists",
+        "support.ch03.helper_riemann_states"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_states_step",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RecursiveBlockEndpointsSatisfyTheCrossingBounds",
+      "purpose": "Recursive Block Endpoints Satisfy The Crossing Bounds. Formal statement: theorem helper_riemann_states_step (p q A B : \u2115 \u2192 \u211d) (hp : Tendsto (helper_prefix p) atTop atTop) (hq : Tendsto (helper_prefix q) atTop atTop) (n : \u2115) : helper_riemann_transition p q (A n) (B n) (helper_riemann_states p q A B hp hq n) (helper_riemann_states p q A B hp hq (n+1))"
+    },
+    {
+      "id": "support.ch03.helper_riemann_states_strict",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_prefix",
+        "support.ch03.helper_riemann_states",
+        "support.ch03.helper_riemann_states_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_states_strict",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ThresholdCrossingBlocksConsumeEveryPositiveAndNegativeIndex",
+      "purpose": "Threshold Crossing Blocks Consume Every Positive And Negative Index. Formal statement: theorem helper_riemann_states_strict (p q A B : \u2115 \u2192 \u211d) (hp : Tendsto (helper_prefix p) atTop atTop) (hq : Tendsto (helper_prefix q) atTop atTop) : StrictMono (fun n => (helper_riemann_states p q A B hp hq n).1) \u2227 StrictMono (fun n => (helper_riemann_states p q A B hp hq n).2)"
+    },
+    {
+      "id": "support.ch03.helper_ereal_coe_max",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ereal_coe_max",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEndpointLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RealMaximumAgreesWithExtendedRealMaximum",
+      "purpose": "Real Maximum Agrees With Extended Real Maximum. Formal statement: theorem helper_ereal_coe_max (x y : \u211d) : ((max x y : \u211d):EReal)=max (x:EReal) (y:EReal)"
+    },
+    {
+      "id": "support.ch03.helper_ereal_coe_min",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ereal_coe_min",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEndpointLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RealMinimumAgreesWithExtendedRealMinimum",
+      "purpose": "Real Minimum Agrees With Extended Real Minimum. Formal statement: theorem helper_ereal_coe_min (x y : \u211d) : ((min x y : \u211d):EReal)=min (x:EReal) (y:EReal)"
+    },
+    {
+      "id": "support.ch03.helper_extended_add_vanishing",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_extended_add_vanishing",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEndpointLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AddingAVanishingRealErrorPreservesAnyExtendedLimit",
+      "purpose": "Adding AVanishing Real Error Preserves Any Extended Limit. Formal statement: theorem helper_extended_add_vanishing (u e : \u2115 \u2192 \u211d) (b : EReal) (hu : Tendsto (fun n => (u n:EReal)) atTop (\ud835\udcdd b)) (he : Tendsto e atTop (\ud835\udcdd 0)) : Tendsto (fun n => ((u n+e n:\u211d):EReal)) atTop (\ud835\udcdd b)"
+    },
+    {
+      "id": "support.ch03.helper_extended_real_targets",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_extended_real_targets",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEndpointLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FiniteRealThresholdsCanApproachEitherInfiniteEndpoint",
+      "purpose": "Finite Real Thresholds Can Approach Either Infinite Endpoint. Formal statement: theorem helper_extended_real_targets (a : EReal) : \u2203 A : \u2115 \u2192 \u211d,Tendsto (fun n => (A n:EReal)) atTop (\ud835\udcdd a)"
+    },
+    {
+      "id": "support.ch03.helper_riemann_endpoint_limits",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_prefix",
+        "support.ch03.helper_riemann_transition",
+        "support.ch03.helper_ereal_coe_max",
+        "support.ch03.helper_ereal_coe_min",
+        "support.ch03.helper_extended_add_vanishing"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_endpoint_limits",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEndpointLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingBlockEndpointsHaveThePrescribedExtendedLimits",
+      "purpose": "Alternating Block Endpoints Have The Prescribed Extended Limits. Formal statement: theorem helper_riemann_endpoint_limits (p q A B : \u2115 \u2192 \u211d) (P Q : \u2115 \u2192 \u2115) (a b : EReal) (hab : a \u2264 b) (hP : StrictMono P) (hQ : StrictMono Q) (hp : Tendsto p atTop (\ud835\udcdd 0)) (hq : Tendsto q atTop (\ud835\udcdd 0)) (hA : Tendsto (fun n => (A n:EReal)) atTop (\ud835\udcdd a)) (hB : Tendsto (fun n => (B n:EReal)) atTop (\ud835\udcdd b)) (hstep : \u2200 n,helper_riemann_transition p q (A n) (B n) (P n,Q n) (P (n+1),Q (n+1))) : Tendsto (fun n => ((helper_prefix p (P (n+1))-helper_prefix q (Q n):\u211d):EReal)) atTop (\ud835\udcdd b) \u2227 Tendsto (fun n => ((helper_prefix p (P (n+1))-helper_prefix q (Q (n+1)):\u211d):EReal)) atTop (\ud835\udcdd a)"
+    },
+    {
+      "id": "support.ch03.helper_prefix_increases_on",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_prefix"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_prefix_increases_on",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PartialSumsIncreaseAcrossNonnegativeTerms",
+      "purpose": "Partial Sums Increase Across Nonnegative Terms. Formal statement: theorem helper_prefix_increases_on (u : \u2115 \u2192 \u211d) (m n : \u2115) (hmn : m \u2264 n) (h : \u2200 i,m \u2264 i \u2192 i < n \u2192 0 \u2264 u i) : helper_prefix u m \u2264 helper_prefix u n"
+    },
+    {
+      "id": "support.ch03.helper_prefix_decreases_on",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_prefix",
+        "support.ch03.helper_prefix_increases_on"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_prefix_decreases_on",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PartialSumsDecreaseAcrossNonpositiveTerms",
+      "purpose": "Partial Sums Decrease Across Nonpositive Terms. Formal statement: theorem helper_prefix_decreases_on (u : \u2115 \u2192 \u211d) (m n : \u2115) (hmn : m \u2264 n) (h : \u2200 i,m \u2264 i \u2192 i < n \u2192 u i \u2264 0) : helper_prefix u n \u2264 helper_prefix u m"
+    },
+    {
+      "id": "support.ch03.helper_shuffle_term_sign",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P081L012.remarks_3_46_conditional",
+        "P085L036.theorem_3_54_sign_sets_infinite",
+        "support.ch03.helper_sign_shuffle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_shuffle_term_sign",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedTermSignMatchesTheSchedule",
+      "purpose": "Interleaved Term Sign Matches The Schedule. Formal statement: theorem helper_shuffle_term_sign (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) (\u03c3 : \u2115 \u2192 Prop) (n : \u2115) : (\u03c3 n \u2192 0 \u2264 a (helper_sign_shuffle a \u03c3 n)) \u2227 (\u00ac\u03c3 n \u2192 a (helper_sign_shuffle a \u03c3 n) \u2264 0)"
+    },
+    {
+      "id": "support.ch03.helper_shuffle_block_bounds",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P081L012.remarks_3_46_conditional",
+        "support.ch03.helper_sign_shuffle",
+        "support.ch03.helper_block_schedule",
+        "support.ch03.helper_block_schedule_true",
+        "support.ch03.helper_block_schedule_false",
+        "support.ch03.helper_prefix",
+        "support.ch03.helper_prefix_increases_on",
+        "support.ch03.helper_prefix_decreases_on",
+        "support.ch03.helper_shuffle_term_sign"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_shuffle_block_bounds",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryIntermediatePartialSumLiesBetweenItsBlockEndpoints",
+      "purpose": "Every Intermediate Partial Sum Lies Between Its Block Endpoints. Formal statement: theorem helper_shuffle_block_bounds (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) (P Q : \u2115 \u2192 \u2115) (hP : StrictMono P) (hQ : StrictMono Q) (k n : \u2115) (hlo : P k+Q k \u2264 n) (hhi : n \u2264 P (k+1)+Q (k+1)) : min (helper_prefix (fun i => a (helper_sign_shuffle a (helper_block_schedule P Q) i)) (P k+Q k)) (helper_prefix (fun i => a (helper_sign_shuffle a (helper_block_schedule P Q) i)) (P (k+1)+Q (k+1))) \u2264 helper_prefix (fun i => a (helper_sign_shuffle a (helper_block_schedule P Q) i)) n \u2227 helper_prefix (fun i => a (helper_sign_shuffle a (helper_block_schedule P Q) i)) n \u2264 helper_prefix (fun i => a (helper_sign_shuffle a (helper_block_schedule P Q) i)) (P (k+1)+Q k)"
+    },
+    {
+      "id": "support.ch03.helper_block_extrema",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P065L008.definition_3_16",
+        "P065L008.definition_3_16_upper",
+        "P065L008.definition_3_16_lower",
+        "support.ch03.helper_block_locate",
+        "support.ch03.helper_ereal_coe_min"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_extrema",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BlockEndpointLimitsDetermineAllPartialSumLowerAndUpperLimits",
+      "purpose": "Block Endpoint Limits Determine All Partial Sum Lower And Upper Limits. Formal statement: theorem helper_block_extrema (S : \u2115 \u2192 \u211d) (T M : \u2115 \u2192 \u2115) (hT : StrictMono T) (hM : StrictMono M) (h0 : T 0=0) (a b : EReal) (hlo : Tendsto (fun k => (S (T k):EReal)) atTop (\ud835\udcdd a)) (hhi : Tendsto (fun k => (S (M k):EReal)) atTop (\ud835\udcdd b)) (hbounds : \u2200 k n,T k \u2264 n \u2192 n < T (k+1) \u2192 min (S (T k)) (S (T (k+1))) \u2264 S n \u2227 S n \u2264 S (M k)) : definition_3_16_lower S=a \u2227 definition_3_16_upper S=b"
     }
   ],
   "source_issues": [

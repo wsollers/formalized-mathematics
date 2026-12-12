@@ -2859,5 +2859,436 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalCastIntoTheRealsIsAnIsometry",
     "purpose": "Rational Cast Into The Reals Is An Isometry. Formal statement: theorem helper_rational_cast_isometry : Isometry (fun q : ℚ => (q:ℝ))"
+  },
+  {
+    "id": "support.ch03.helper_sign_shuffle",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P085L036.theorem_3_54_positive_index",
+      "P085L036.theorem_3_54_negative_index"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sign_shuffle",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavingOfOrderedPositiveAndNegativeTerms",
+    "purpose": "Interleaving Of Ordered Positive And Negative Terms. Formal statement: def helper_sign_shuffle (a : ℕ → ℝ) (σ : ℕ → Prop) (n : ℕ) : ℕ"
+  },
+  {
+    "id": "support.ch03.helper_sign_shuffle_injective",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P081L012.remarks_3_46_conditional",
+      "P085L036.theorem_3_54_sign_sets_infinite",
+      "P085L036.theorem_3_54_positive_index",
+      "P085L036.theorem_3_54_negative_index",
+      "P085L036.theorem_3_54_index_properties",
+      "support.ch03.helper_sign_shuffle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sign_shuffle_injective",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OrderedSignInterleavingNeverRepeatsAnIndex",
+    "purpose": "Ordered Sign Interleaving Never Repeats An Index. Formal statement: theorem helper_sign_shuffle_injective (a : ℕ → ℝ) (ha : remarks_3_46_conditional a) (σ : ℕ → Prop) : Function.Injective (helper_sign_shuffle a σ)"
+  },
+  {
+    "id": "support.ch03.helper_sign_shuffle_surjective",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P081L012.remarks_3_46_conditional",
+      "P085L036.theorem_3_54_positive_index",
+      "P085L036.theorem_3_54_negative_index",
+      "P085L036.theorem_3_54_index_properties",
+      "support.ch03.helper_sign_shuffle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sign_shuffle_surjective",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InfiniteUseOfBothSignsMakesTheInterleavingSurjective",
+    "purpose": "Infinite Use Of Both Signs Makes The Interleaving Surjective. Formal statement: theorem helper_sign_shuffle_surjective (a : ℕ → ℝ) (ha : remarks_3_46_conditional a) (σ : ℕ → Prop) (hp : {n | σ n}.Infinite) (hn : {n | ¬σ n}.Infinite) : Function.Surjective (helper_sign_shuffle a σ)"
+  },
+  {
+    "id": "support.ch03.helper_sign_permutation",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P081L012.remarks_3_46_conditional",
+      "support.ch03.helper_sign_shuffle",
+      "support.ch03.helper_sign_shuffle_injective",
+      "support.ch03.helper_sign_shuffle_surjective"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sign_permutation",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PermutationFromAnInfiniteInterleavingOfBothSigns",
+    "purpose": "Permutation From An Infinite Interleaving Of Both Signs. Formal statement: def helper_sign_permutation (a : ℕ → ℝ) (ha : remarks_3_46_conditional a) (σ : ℕ → Prop) (hp : {n | σ n}.Infinite) (hn : {n | ¬σ n}.Infinite) : Equiv.Perm ℕ"
+  },
+  {
+    "id": "support.ch03.helper_sign_shuffle_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P085L036.theorem_3_54_positive_index",
+      "P085L036.theorem_3_54_negative_index",
+      "support.ch03.helper_sign_shuffle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_sign_shuffle_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedPartialSumEqualsTheTwoConsumedSignPrefixes",
+    "purpose": "Interleaved Partial Sum Equals The Two Consumed Sign Prefixes. Formal statement: theorem helper_sign_shuffle_sum (a : ℕ → ℝ) (σ : ℕ → Prop) (n : ℕ) : (∑ k ∈ Finset.range n,a (helper_sign_shuffle a σ k)) = (∑ k ∈ Finset.range (Nat.count σ n),a (theorem_3_54_positive_index a k)) + (∑ k ∈ Finset.range (Nat.count (fun j => ¬σ j) n),a (theorem_3_54_negative_index a k))"
+  },
+  {
+    "id": "support.ch03.helper_infinite_count_tendsto",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_infinite_count_tendsto",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannShuffle.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CountOfAnInfiniteSignScheduleTendsToInfinity",
+    "purpose": "Count Of An Infinite Sign Schedule Tends To Infinity. Formal statement: theorem helper_infinite_count_tendsto (σ : ℕ → Prop) (hσ : {n | σ n}.Infinite) : Tendsto (Nat.count σ) atTop atTop"
+  },
+  {
+    "id": "support.ch03.helper_block_schedule",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_schedule",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingPositiveNegativeBlockSchedule",
+    "purpose": "Alternating Positive Negative Block Schedule. Formal statement: def helper_block_schedule (P Q : ℕ → ℕ) (n : ℕ) : Prop"
+  },
+  {
+    "id": "support.ch03.helper_block_schedule_true",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_block_schedule"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_schedule_true",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositionsInAPositiveBlockSelectPositiveTerms",
+    "purpose": "Positions In APositive Block Select Positive Terms. Formal statement: theorem helper_block_schedule_true (P Q : ℕ → ℕ) (k n : ℕ) (hlo : P k+Q k ≤ n) (hhi : n < P (k+1)+Q k) : helper_block_schedule P Q n := ⟨k,hlo,hhi⟩"
+  },
+  {
+    "id": "support.ch03.helper_block_schedule_false",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_block_schedule"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_schedule_false",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositionsInANegativeBlockSelectNegativeTerms",
+    "purpose": "Positions In ANegative Block Select Negative Terms. Formal statement: theorem helper_block_schedule_false (P Q : ℕ → ℕ) (hP : Monotone P) (hQ : Monotone Q) (k n : ℕ) (hlo : P (k+1)+Q k ≤ n) (hhi : n < P (k+1)+Q (k+1)) : ¬helper_block_schedule P Q n"
+  },
+  {
+    "id": "support.ch03.helper_count_true_interval",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_count_true_interval",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CountAdvancesAcrossAnEntirePositiveInterval",
+    "purpose": "Count Advances Across An Entire Positive Interval. Formal statement: theorem helper_count_true_interval (σ : ℕ → Prop) [DecidablePred σ] (m n : ℕ) (hmn : m ≤ n) (h : ∀ i,m ≤ i → i < n → σ i) : Nat.count σ n=Nat.count σ m+(n-m)"
+  },
+  {
+    "id": "support.ch03.helper_count_false_interval",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_count_false_interval",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.CountStaysConstantAcrossAnEntireNegativeInterval",
+    "purpose": "Count Stays Constant Across An Entire Negative Interval. Formal statement: theorem helper_count_false_interval (σ : ℕ → Prop) [DecidablePred σ] (m n : ℕ) (hmn : m ≤ n) (h : ∀ i,m ≤ i → i < n → ¬σ i) : Nat.count σ n=Nat.count σ m"
+  },
+  {
+    "id": "support.ch03.helper_block_counts_start",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_block_schedule",
+      "support.ch03.helper_block_schedule_true",
+      "support.ch03.helper_block_schedule_false",
+      "support.ch03.helper_count_true_interval",
+      "support.ch03.helper_count_false_interval"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_counts_start",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SignCountsAtTheStartOfEachAlternatingBlockPair",
+    "purpose": "Sign Counts At The Start Of Each Alternating Block Pair. Formal statement: theorem helper_block_counts_start (P Q : ℕ → ℕ) (hP : StrictMono P) (hQ : StrictMono Q) (hP0 : P 0=0) (hQ0 : Q 0=0) (k : ℕ) : Nat.count (helper_block_schedule P Q) (P k+Q k)=P k ∧ Nat.count (fun n => ¬helper_block_schedule P Q n) (P k+Q k)=Q k"
+  },
+  {
+    "id": "support.ch03.helper_block_counts_middle",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_block_schedule",
+      "support.ch03.helper_block_schedule_true",
+      "support.ch03.helper_count_true_interval",
+      "support.ch03.helper_count_false_interval",
+      "support.ch03.helper_block_counts_start"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_counts_middle",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SignCountsAtThePositiveToNegativeBlockTransition",
+    "purpose": "Sign Counts At The Positive To Negative Block Transition. Formal statement: theorem helper_block_counts_middle (P Q : ℕ → ℕ) (hP : StrictMono P) (hQ : StrictMono Q) (hP0 : P 0=0) (hQ0 : Q 0=0) (k : ℕ) : Nat.count (helper_block_schedule P Q) (P (k+1)+Q k)=P (k+1) ∧ Nat.count (fun n => ¬helper_block_schedule P Q n) (P (k+1)+Q k)=Q k"
+  },
+  {
+    "id": "support.ch03.helper_block_schedule_infinite",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_block_schedule",
+      "support.ch03.helper_block_schedule_true",
+      "support.ch03.helper_block_schedule_false"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_schedule_infinite",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryStrictAlternatingBlockScheduleUsesBothSignsInfinitely",
+    "purpose": "Every Strict Alternating Block Schedule Uses Both Signs Infinitely. Formal statement: theorem helper_block_schedule_infinite (P Q : ℕ → ℕ) (hP : StrictMono P) (hQ : StrictMono Q) : {n | helper_block_schedule P Q n}.Infinite ∧ {n | ¬helper_block_schedule P Q n}.Infinite"
+  },
+  {
+    "id": "support.ch03.helper_block_locate",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_locate",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlocks.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryPositionBelongsToOneFiniteBlock",
+    "purpose": "Every Position Belongs To One Finite Block. Formal statement: theorem helper_block_locate (T : ℕ → ℕ) (hT : StrictMono T) (h0 : T 0=0) (n : ℕ) : ∃ k,T k ≤ n ∧ n < T (k+1)"
+  },
+  {
+    "id": "support.ch03.helper_prefix",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_prefix",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RealSequenceExclusivePrefixSum",
+    "purpose": "Real Sequence Exclusive Prefix Sum. Formal statement: def helper_prefix (p : ℕ → ℝ) (n : ℕ) : ℝ := ∑ i ∈ Finset.range n,p i"
+  },
+  {
+    "id": "support.ch03.helper_prefix_shift",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_prefix"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_prefix_shift",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrefixSumSplitsIntoInitialAndShiftedBlocks",
+    "purpose": "Prefix Sum Splits Into Initial And Shifted Blocks. Formal statement: theorem helper_prefix_shift (p : ℕ → ℝ) (k n : ℕ) : helper_prefix p (k+n)=helper_prefix p k+helper_prefix (fun i => p (k+i)) n := Finset.sum_range_add p k n"
+  },
+  {
+    "id": "support.ch03.helper_unbounded_shift",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_prefix",
+      "support.ch03.helper_prefix_shift"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_unbounded_shift",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RemovingAFinitePrefixPreservesDivergenceToInfinity",
+    "purpose": "Removing AFinite Prefix Preserves Divergence To Infinity. Formal statement: theorem helper_unbounded_shift (p : ℕ → ℝ) (hp : Tendsto (helper_prefix p) atTop atTop) (k : ℕ) : Tendsto (helper_prefix (fun i => p (k+i))) atTop atTop"
+  },
+  {
+    "id": "support.ch03.helper_riemann_transition",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_prefix"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_transition",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.QuantitativeBoundsForOneAlternatingRiemannBlockPair",
+    "purpose": "Quantitative Bounds For One Alternating Riemann Block Pair. Formal statement: def helper_riemann_transition (p q : ℕ → ℝ) (A B : ℝ) (s t : ℕ × ℕ) : Prop"
+  },
+  {
+    "id": "support.ch03.helper_riemann_transition_exists",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_first_crossing",
+      "support.ch03.helper_prefix",
+      "support.ch03.helper_prefix_shift",
+      "support.ch03.helper_unbounded_shift",
+      "support.ch03.helper_riemann_transition"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_transition_exists",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FinitePositiveAndNegativeBlocksReachAnyTwoRealThresholds",
+    "purpose": "Finite Positive And Negative Blocks Reach Any Two Real Thresholds. Formal statement: theorem helper_riemann_transition_exists (p q : ℕ → ℝ) (hp : Tendsto (helper_prefix p) atTop atTop) (hq : Tendsto (helper_prefix q) atTop atTop) (A B : ℝ) (s : ℕ × ℕ) : ∃ t,helper_riemann_transition p q A B s t"
+  },
+  {
+    "id": "support.ch03.helper_riemann_states",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_prefix",
+      "support.ch03.helper_riemann_transition_exists"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_states",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RecursiveEndpointsOfThresholdCrossingBlocks",
+    "purpose": "Recursive Endpoints Of Threshold Crossing Blocks. Formal statement: def helper_riemann_states (p q A B : ℕ → ℝ) (hp : Tendsto (helper_prefix p) atTop atTop) (hq : Tendsto (helper_prefix q) atTop atTop) : ℕ → ℕ × ℕ | 0 => (0,0) | n+1 => Classical.choose (helper_riemann_transition_exists p q hp hq (A n) (B n) (helper_riemann_states p q A B hp hq n))"
+  },
+  {
+    "id": "support.ch03.helper_riemann_states_step",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_prefix",
+      "support.ch03.helper_riemann_transition",
+      "support.ch03.helper_riemann_transition_exists",
+      "support.ch03.helper_riemann_states"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_states_step",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RecursiveBlockEndpointsSatisfyTheCrossingBounds",
+    "purpose": "Recursive Block Endpoints Satisfy The Crossing Bounds. Formal statement: theorem helper_riemann_states_step (p q A B : ℕ → ℝ) (hp : Tendsto (helper_prefix p) atTop atTop) (hq : Tendsto (helper_prefix q) atTop atTop) (n : ℕ) : helper_riemann_transition p q (A n) (B n) (helper_riemann_states p q A B hp hq n) (helper_riemann_states p q A B hp hq (n+1))"
+  },
+  {
+    "id": "support.ch03.helper_riemann_states_strict",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_prefix",
+      "support.ch03.helper_riemann_states",
+      "support.ch03.helper_riemann_states_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_states_strict",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannThresholds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ThresholdCrossingBlocksConsumeEveryPositiveAndNegativeIndex",
+    "purpose": "Threshold Crossing Blocks Consume Every Positive And Negative Index. Formal statement: theorem helper_riemann_states_strict (p q A B : ℕ → ℝ) (hp : Tendsto (helper_prefix p) atTop atTop) (hq : Tendsto (helper_prefix q) atTop atTop) : StrictMono (fun n => (helper_riemann_states p q A B hp hq n).1) ∧ StrictMono (fun n => (helper_riemann_states p q A B hp hq n).2)"
+  },
+  {
+    "id": "support.ch03.helper_ereal_coe_max",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ereal_coe_max",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEndpointLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RealMaximumAgreesWithExtendedRealMaximum",
+    "purpose": "Real Maximum Agrees With Extended Real Maximum. Formal statement: theorem helper_ereal_coe_max (x y : ℝ) : ((max x y : ℝ):EReal)=max (x:EReal) (y:EReal)"
+  },
+  {
+    "id": "support.ch03.helper_ereal_coe_min",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ereal_coe_min",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEndpointLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RealMinimumAgreesWithExtendedRealMinimum",
+    "purpose": "Real Minimum Agrees With Extended Real Minimum. Formal statement: theorem helper_ereal_coe_min (x y : ℝ) : ((min x y : ℝ):EReal)=min (x:EReal) (y:EReal)"
+  },
+  {
+    "id": "support.ch03.helper_extended_add_vanishing",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_extended_add_vanishing",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEndpointLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AddingAVanishingRealErrorPreservesAnyExtendedLimit",
+    "purpose": "Adding AVanishing Real Error Preserves Any Extended Limit. Formal statement: theorem helper_extended_add_vanishing (u e : ℕ → ℝ) (b : EReal) (hu : Tendsto (fun n => (u n:EReal)) atTop (𝓝 b)) (he : Tendsto e atTop (𝓝 0)) : Tendsto (fun n => ((u n+e n:ℝ):EReal)) atTop (𝓝 b)"
+  },
+  {
+    "id": "support.ch03.helper_extended_real_targets",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_extended_real_targets",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEndpointLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FiniteRealThresholdsCanApproachEitherInfiniteEndpoint",
+    "purpose": "Finite Real Thresholds Can Approach Either Infinite Endpoint. Formal statement: theorem helper_extended_real_targets (a : EReal) : ∃ A : ℕ → ℝ,Tendsto (fun n => (A n:EReal)) atTop (𝓝 a)"
+  },
+  {
+    "id": "support.ch03.helper_riemann_endpoint_limits",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_prefix",
+      "support.ch03.helper_riemann_transition",
+      "support.ch03.helper_ereal_coe_max",
+      "support.ch03.helper_ereal_coe_min",
+      "support.ch03.helper_extended_add_vanishing"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_riemann_endpoint_limits",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEndpointLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingBlockEndpointsHaveThePrescribedExtendedLimits",
+    "purpose": "Alternating Block Endpoints Have The Prescribed Extended Limits. Formal statement: theorem helper_riemann_endpoint_limits (p q A B : ℕ → ℝ) (P Q : ℕ → ℕ) (a b : EReal) (hab : a ≤ b) (hP : StrictMono P) (hQ : StrictMono Q) (hp : Tendsto p atTop (𝓝 0)) (hq : Tendsto q atTop (𝓝 0)) (hA : Tendsto (fun n => (A n:EReal)) atTop (𝓝 a)) (hB : Tendsto (fun n => (B n:EReal)) atTop (𝓝 b)) (hstep : ∀ n,helper_riemann_transition p q (A n) (B n) (P n,Q n) (P (n+1),Q (n+1))) : Tendsto (fun n => ((helper_prefix p (P (n+1))-helper_prefix q (Q n):ℝ):EReal)) atTop (𝓝 b) ∧ Tendsto (fun n => ((helper_prefix p (P (n+1))-helper_prefix q (Q (n+1)):ℝ):EReal)) atTop (𝓝 a)"
+  },
+  {
+    "id": "support.ch03.helper_prefix_increases_on",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_prefix"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_prefix_increases_on",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PartialSumsIncreaseAcrossNonnegativeTerms",
+    "purpose": "Partial Sums Increase Across Nonnegative Terms. Formal statement: theorem helper_prefix_increases_on (u : ℕ → ℝ) (m n : ℕ) (hmn : m ≤ n) (h : ∀ i,m ≤ i → i < n → 0 ≤ u i) : helper_prefix u m ≤ helper_prefix u n"
+  },
+  {
+    "id": "support.ch03.helper_prefix_decreases_on",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_prefix",
+      "support.ch03.helper_prefix_increases_on"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_prefix_decreases_on",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PartialSumsDecreaseAcrossNonpositiveTerms",
+    "purpose": "Partial Sums Decrease Across Nonpositive Terms. Formal statement: theorem helper_prefix_decreases_on (u : ℕ → ℝ) (m n : ℕ) (hmn : m ≤ n) (h : ∀ i,m ≤ i → i < n → u i ≤ 0) : helper_prefix u n ≤ helper_prefix u m"
+  },
+  {
+    "id": "support.ch03.helper_shuffle_term_sign",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P081L012.remarks_3_46_conditional",
+      "P085L036.theorem_3_54_sign_sets_infinite",
+      "support.ch03.helper_sign_shuffle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_shuffle_term_sign",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InterleavedTermSignMatchesTheSchedule",
+    "purpose": "Interleaved Term Sign Matches The Schedule. Formal statement: theorem helper_shuffle_term_sign (a : ℕ → ℝ) (ha : remarks_3_46_conditional a) (σ : ℕ → Prop) (n : ℕ) : (σ n → 0 ≤ a (helper_sign_shuffle a σ n)) ∧ (¬σ n → a (helper_sign_shuffle a σ n) ≤ 0)"
+  },
+  {
+    "id": "support.ch03.helper_shuffle_block_bounds",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P081L012.remarks_3_46_conditional",
+      "support.ch03.helper_sign_shuffle",
+      "support.ch03.helper_block_schedule",
+      "support.ch03.helper_block_schedule_true",
+      "support.ch03.helper_block_schedule_false",
+      "support.ch03.helper_prefix",
+      "support.ch03.helper_prefix_increases_on",
+      "support.ch03.helper_prefix_decreases_on",
+      "support.ch03.helper_shuffle_term_sign"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_shuffle_block_bounds",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryIntermediatePartialSumLiesBetweenItsBlockEndpoints",
+    "purpose": "Every Intermediate Partial Sum Lies Between Its Block Endpoints. Formal statement: theorem helper_shuffle_block_bounds (a : ℕ → ℝ) (ha : remarks_3_46_conditional a) (P Q : ℕ → ℕ) (hP : StrictMono P) (hQ : StrictMono Q) (k n : ℕ) (hlo : P k+Q k ≤ n) (hhi : n ≤ P (k+1)+Q (k+1)) : min (helper_prefix (fun i => a (helper_sign_shuffle a (helper_block_schedule P Q) i)) (P k+Q k)) (helper_prefix (fun i => a (helper_sign_shuffle a (helper_block_schedule P Q) i)) (P (k+1)+Q (k+1))) ≤ helper_prefix (fun i => a (helper_sign_shuffle a (helper_block_schedule P Q) i)) n ∧ helper_prefix (fun i => a (helper_sign_shuffle a (helper_block_schedule P Q) i)) n ≤ helper_prefix (fun i => a (helper_sign_shuffle a (helper_block_schedule P Q) i)) (P (k+1)+Q k)"
+  },
+  {
+    "id": "support.ch03.helper_block_extrema",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P065L008.definition_3_16",
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower",
+      "support.ch03.helper_block_locate",
+      "support.ch03.helper_ereal_coe_min"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_block_extrema",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannBlockLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.BlockEndpointLimitsDetermineAllPartialSumLowerAndUpperLimits",
+    "purpose": "Block Endpoint Limits Determine All Partial Sum Lower And Upper Limits. Formal statement: theorem helper_block_extrema (S : ℕ → ℝ) (T M : ℕ → ℕ) (hT : StrictMono T) (hM : StrictMono M) (h0 : T 0=0) (a b : EReal) (hlo : Tendsto (fun k => (S (T k):EReal)) atTop (𝓝 a)) (hhi : Tendsto (fun k => (S (M k):EReal)) atTop (𝓝 b)) (hbounds : ∀ k n,T k ≤ n → n < T (k+1) → min (S (T k)) (S (T (k+1))) ≤ S n ∧ S n ≤ S (M k)) : definition_3_16_lower S=a ∧ definition_3_16_upper S=b"
   }
 ]

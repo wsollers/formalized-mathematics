@@ -2854,7 +2854,12 @@
       "P081L038.theorem_3_47",
       "P081L012.remarks_3_46_conditional",
       "P081L012.remarks_3_46_positive",
-      "P081L012.remarks_3_46_alternating_harmonic"
+      "P081L012.remarks_3_46_alternating_harmonic",
+      "P081L012.remarks_3_46_rearrangements_fail",
+      "P081L012.remarks_3_46_comparison",
+      "P081L012.remarks_3_46_root",
+      "P081L012.remarks_3_46_ratio",
+      "P081L012.remarks_3_46_power"
     ],
     "excluded_ids": [
       "P081L001",
@@ -2996,7 +3001,8 @@
       "P085L036.theorem_3_54_positive_index",
       "P085L036.theorem_3_54_negative_index",
       "P085L036.theorem_3_54_index_properties",
-      "P085L036.theorem_3_54_enumerated_unbounded"
+      "P085L036.theorem_3_54_enumerated_unbounded",
+      "P085L036.theorem_3_54_prescribed_sum"
     ],
     "excluded_ids": [
       "P085L001",
@@ -3036,7 +3042,8 @@
       "P085L036.theorem_3_54_positive_index",
       "P085L036.theorem_3_54_negative_index",
       "P085L036.theorem_3_54_index_properties",
-      "P085L036.theorem_3_54_enumerated_unbounded"
+      "P085L036.theorem_3_54_enumerated_unbounded",
+      "P085L036.theorem_3_54_prescribed_sum"
     ],
     "excluded_ids": [
       "P086L001",

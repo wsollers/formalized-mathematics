@@ -201,12 +201,10 @@ verification. Unreviewed paragraphs are never promoted by successful compilation
   is proved by rational witness manipulations, enlarging witnesses within cuts
   when necessary. No real-number interpretation or completeness is used.
 
-The remainder of the cut appendix, beginning with signed multiplication in
-Step 7, still requires source review and formalization. Multiplication on all
-cuts, the full field structure, and identification with Mathlib's reals are
-not yet claimed.
-The existing real-field witness for 1.19 does not replace those steps.
-Topology and integration likewise remain pending.
+The subsequent cut modules complete Steps 7–9, including signed multiplication,
+the ordered-field structure and its real-field identification. The real-field
+witness for 1.19 does not substitute for that explicit cut construction.
+Chapter 2 topology is also formalized; integration remains outside this checkpoint.
 
 ## Compiler checks and foundational assumptions
 
@@ -433,7 +431,8 @@ the triangular partial-sum identity and applies Mathlib Tannery to the finite
 convolutions, with a summable majorant from bounded partial sums of the other
 factor. Abel's product theorem uses the pinned complex Abel limit theorem and
 absolute products inside the unit disk, then uniqueness of the boundary limit.
-Remark 3.46 remains pending for its forward references to rearrangements.
+Remark 3.46's forward references are now discharged by the product and
+rearrangement theorems and their conditional counterexamples.
 
 
 Rearrangements are compositions with actual natural-number permutations.
@@ -446,8 +445,18 @@ For Riemann's theorem, nonnegative and negative terms are enumerated by Nat.nth
 in their original order. Infinite sign sets, strict monotonicity, exhaustiveness,
 and divergence of both enumerated magnitude sums are proved. Zero terms remain
 in the nonnegative enumeration. The first-threshold-crossing lemma uses a least
-natural index and proves its overshoot bound. These are only preliminary steps: 
-the full permutation and the prescribed extended-real liminf/limsup are pending.
+natural index and proves its overshoot bound. The full construction now uses
+finite alternating blocks, with both prefix counts strictly increasing. The
+sign schedule determines an injective index map; infinite use of both signs
+proves surjectivity and hence an actual permutation of the source terms.
+
+Thresholds are real sequences tending to arbitrary EReal endpoints. Block-end
+estimates use max/min bounds and a final-term error tending to zero, avoiding
+undefined arithmetic on opposite infinities. Exact count identities identify
+block endpoints with rearranged partial sums. Bounds for every intermediate
+partial sum show that all subsequential limits lie between the prescribed
+endpoints; strict endpoint subsequences attain both. Thus the theorem proves
+Rudin's actual extended-real lower/upper limits, including all infinite cases.
 
 
 Exercises with positive source indices use zero-based sequences with explicit

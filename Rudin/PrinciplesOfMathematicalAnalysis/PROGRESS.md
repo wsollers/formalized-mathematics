@@ -1,14 +1,16 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Verified source work includes **Theorem 3.55 and Exercises 1–25**.
-The full Theorem 3.54 and its forward reference in Remark 3.46 remain open.
-There are **943 verified source declarations**, **228 verified supporting
-declarations**, and **1,171 verified direct aliases**. Chapter 3 contributes
-344 source and 109 supporting declarations so far. All Chapter 3 pages have been
+Updated 2026-12-12. Verified source work covers **Chapter 3 through Exercise 25**, including the
+full Riemann rearrangement theorem and Remark 3.46's forward references.
+There are **951 verified source declarations**, **261 verified supporting
+declarations**, and **1,212 verified direct aliases**. Chapter 3 contributes
+352 source and 142 supporting declarations. All Chapter 3 pages have been
 image reviewed and its numbered items, exercise subparts and substantive claims
 inventoried at parent/claim level; finer formal splits retain those source IDs.
-The request through Chapter 3's end is still in progress. Twelve printed originals
-across Chapters 1-3 remain disputed. No full-book completion claim is made.
+All non-disputed inventoried Chapter 3 entries are verified. Five Chapter 3
+printed originals remain explicitly disputed, with separately verified corrected
+claims and counterexamples; twelve originals are disputed across Chapters 1–3.
+No full-book or literal acceptance of the disputed originals is claimed.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -23,11 +25,13 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 91 (PDF 1–91) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 943 |
+| Verified source declarations | 951 |
 | Inventoried disputed source statements | 12 |
-| Total inventoried unverified source entries | 14 |
-| Direct aliases checked | 1,171 |
-| Verified supporting declarations counted separately | 228 |
+| Total inventoried unverified source entries | 12 (all disputed) |
+| Direct aliases checked | 1,212 |
+| Verified supporting declarations counted separately | 261 |
+| Chapter 3 verified source / supporting declarations | 352 / 142 |
+| Chapter 3 disputed printed originals | 5 |
 | Remaining unreviewed OCR paragraph candidates | 4,214 |
 | Reviewed candidate dispositions | 1,438 |
 | Full source inventory complete | No |
@@ -35,7 +39,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-943 verified entries include definitions, examples, identities, claims,
+951 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -237,6 +241,11 @@ Chapter 3, including Theorem 3.55 and Exercises 1–25:
   applies. The valid convergence-test dominance and a counterexample are verified;
   the stronger printed inconclusiveness assertion remains inventoried.
 
+- **Strict Tauberian estimate with zero bound**, Exercise 14(e), PDF 89 /
+  printed 80, line 49: the hypotheses permit M=0 but the displayed strict bound
+  then fails for the zero sequence. The main theorem, non-strict bound,
+  positive-M strict estimate and zero-sequence counterexample are verified.
+
 See `coverage/issues.json` and `REPRESENTATION.md` for exact scope and the
 separation between original statements, corrected helpers, and counterexamples.
 The checker now rejects promotion of these disputed entries to verified status.
@@ -256,16 +265,20 @@ in 3.37, the extended-real radius and its endpoint conventions, all five power
 series examples with boundary behavior, summation by parts, Dirichlet and
 alternating tests, absolute convergence, series algebra, the divergent conditional
 Cauchy square, Mertens with one absolute factor, and Abel for convergent products.
-Remark 3.46 has verified definition/example splits but its parent remains pending
-until its forward rearrangement assertions are accounted for.
+Remark 3.46 now includes the absolute comparison/root/ratio/power conclusions,
+absolute products and rearrangements, and the conditional counterexamples.
 
 Example 3.53 now has an explicit permutation with a proved inverse, increasing
 every-third partial sums, a finite partial-sum identity, convergence to three
 halves the original sum, and strict separation across 5/6. For Theorem 3.54,
 positive/negative decomposition, divergence and vanishing of part terms,
 first-crossing overshoot bounds, increasing exhaustive sign enumerations, and
-divergence after deleting zero terms are verified. The full rearrangement
-construction and its extended-real lower/upper limits are not yet proved.
+divergence after deleting zero terms are verified. The full theorem constructs
+a genuine permutation by alternating finite sign blocks, proves its exact prefix
+sums, controls every intermediate partial sum, and establishes the prescribed
+extended-real liminf and limsup, including infinite endpoints. It also yields
+rearrangement to any real sum and a divergent rearrangement of every conditional
+real series. No unfinished Riemann proof obligation remains.
 
 Theorem 3.55 proves preservation of absolute convergence and the sum under
 actual permutations, for complete normed groups. Exercises 1–25 include the
@@ -301,9 +314,10 @@ isometrically with the real line, preserving rational values.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-1,171 declarations, 2,342 constants including aliases. All 17 acceptance regression
+1,212 declarations, 2,424 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
-rejecting unfinished page review, inventory and proofs.
+rejecting later unreviewed chapters, incomplete full-book inventory, and unresolved
+printed-source disputes. This is not a Chapter 3 proof failure.
 
 Compiler dependencies are confined to `propext`, `Classical.choice`, and
 `Quot.sound`; per-constant results and Lean source hashes are in
@@ -313,13 +327,11 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-All Exercises 1–25 have verified implementations. Finish the pending
-Riemann construction in Theorem 3.54, printed pages 76–77 / PDF 85–86. The later entries retain image-reviewed source
-locators and explicit pending statuses. They are not verified by inventory alone.
-The full Theorem 3.54 and Remark 3.46's remaining forward reference
-remain unfinished. There is no source-access
-blocker: these are outstanding proof tasks. The user request through the
-chapter's end is not yet complete.
+Chapter 3's numbered items, substantive claims and all 25 exercises have verified
+implementations, apart from the five explicitly disputed printed originals.
+No implemented-but-unverified entries or non-disputed inventoried Chapter 3
+entries remain. The next source position is Chapter 4, printed page 83 / PDF 92;
+that chapter is outside this request and has not been reviewed or formalized.
 
 No source-access blocker exists. Chapter 4 onward remains unreviewed. Source
 PDFs and OCR stay outside Git. Unrelated authors, dependency pins, and the

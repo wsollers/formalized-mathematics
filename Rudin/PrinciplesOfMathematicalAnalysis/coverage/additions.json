@@ -16009,11 +16009,36 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P068L003.definition_3_21",
+      "P078L011.definition_3_38",
+      "P080L048.absolute_convergence",
+      "P082L009.definition_3_48",
+      "P082L027.example_3_49",
+      "P083L025.theorem_3_50",
+      "P084L040.definition_3_52",
+      "P087L003.theorem_3_55",
+      "P089L009.exercise_3_13",
+      "P065L008.definition_3_16_upper",
+      "P068L003.definition_3_21_converges",
+      "P068L003.definition_3_21_diverges",
+      "P074L045.theorem_3_33_roots",
+      "P078L028.theorem_3_39_radius",
+      "P081L012.remarks_3_46_conditional",
+      "P081L012.remarks_3_46_positive",
+      "P081L012.remarks_3_46_alternating_harmonic",
+      "P082L027.example_3_49_terms",
+      "P081L012.remarks_3_46_rearrangements_fail",
+      "P081L012.remarks_3_46_comparison",
+      "P081L012.remarks_3_46_root",
+      "P081L012.remarks_3_46_ratio",
+      "P081L012.remarks_3_46_power"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConditionalConvergenceAndAbsoluteTests",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+    "formal_statement": "theorem remarks_3_46 (a b : ℕ → ℂ) (c : ℕ → ℝ) (z A B : ℂ) : (∀ u : ℕ → ℝ,(∀ n,0 ≤ u n) → (absolute_convergence u ↔ definition_3_21_converges u)) ∧ remarks_3_46_conditional (fun n : ℕ => (-1:ℝ)^n/(n+1)) ∧ (definition_3_21_converges c → (∀ᶠ n in atTop,‖a n‖ ≤ c n) → absolute_convergence a) ∧ (definition_3_16_upper (theorem_3_33_roots a) < 1 → absolute_convergence a) ∧ ((∀ᶠ n in atTop,a n ≠ 0) → definition_3_16_upper (fun n => ‖a (n+1)‖/‖a n‖) < 1 → absolute_convergence a) ∧ ((‖z‖:EReal) < theorem_3_39_radius a → absolute_convergence (definition_3_38 a z)) ∧ (absolute_convergence a → absolute_convergence b → definition_3_21 a A → definition_3_21 b B → absolute_convergence (definition_3_48 a b) ∧ definition_3_21 (definition_3_48 a b) (A*B)) ∧ (absolute_convergence a → definition_3_21 a A → ∀ e : Equiv.Perm ℕ, absolute_convergence (definition_3_52 a e) ∧ definition_3_21 (definition_3_52 a e) A) ∧ (∃ u : ℕ → ℝ,remarks_3_46_conditional u ∧ definition_3_21_diverges (fun n => ∑ k ∈ Finset.range (n+1),u k*u (n-k))) ∧ (∀ u : ℕ → ℝ,remarks_3_46_conditional u → ∃ e : Equiv.Perm ℕ,definition_3_21_diverges (fun n => u (e n)))"
   },
   {
     "id": "P081L038.theorem_3_47",
@@ -16218,11 +16243,38 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P065L008.definition_3_16_upper",
+      "P065L008.definition_3_16_lower",
+      "P069L007.theorem_3_23_terms",
+      "P081L012.remarks_3_46_conditional",
+      "P085L036.theorem_3_54_positive_index",
+      "P085L036.theorem_3_54_negative_index",
+      "P085L036.theorem_3_54_index_properties",
+      "P085L036.theorem_3_54_enumerated_unbounded",
+      "support.ch03.helper_limit_iff",
+      "support.ch03.helper_sign_shuffle",
+      "support.ch03.helper_sign_permutation",
+      "support.ch03.helper_sign_shuffle_sum",
+      "support.ch03.helper_block_schedule",
+      "support.ch03.helper_block_counts_start",
+      "support.ch03.helper_block_counts_middle",
+      "support.ch03.helper_block_schedule_infinite",
+      "support.ch03.helper_prefix",
+      "support.ch03.helper_riemann_transition",
+      "support.ch03.helper_riemann_states",
+      "support.ch03.helper_riemann_states_step",
+      "support.ch03.helper_riemann_states_strict",
+      "support.ch03.helper_extended_real_targets",
+      "support.ch03.helper_riemann_endpoint_limits",
+      "support.ch03.helper_shuffle_block_bounds",
+      "support.ch03.helper_block_extrema"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RiemannRearrangementWithPrescribedUpperAndLowerLimits",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RiemannRearrangementWithPrescribedExtendedLowerAndUpperLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannRearrangement.lean",
+    "formal_statement": "theorem theorem_3_54 (a : ℕ → ℝ) (ha : remarks_3_46_conditional a) (α β : EReal) (hαβ : α ≤ β) : ∃ e : Equiv.Perm ℕ, definition_3_16_lower (fun n => ∑ i ∈ Finset.range n,a (e i))=α ∧ definition_3_16_upper (fun n => ∑ i ∈ Finset.range n,a (e i))=β"
   },
   {
     "id": "P087L003.theorem_3_55",
@@ -23561,5 +23613,169 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RationalCauchyClassCorrespondsToItsRealValue",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/ExercisesRationalCompletion.lean",
     "formal_statement": "theorem exercise_3_25_preserves_embedding (q : ℚ) : exercise_3_25 (exercise_3_24_embedding q)=(q:ℝ)"
+  },
+  {
+    "id": "P085L036.theorem_3_54_prescribed_sum",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 85,
+      "printed_page": "76",
+      "line_start": 36,
+      "line_end": 54,
+      "pdf_page_end": 86
+    },
+    "original_identifier": "theorem 3 54",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P068L003.definition_3_21",
+      "P085L036.theorem_3_54",
+      "P066L003.examples_3_18c",
+      "P081L012.remarks_3_46_conditional"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_prescribed_sum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConditionalRealSeriesCanBeRearrangedToAnyRealSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+    "formal_statement": "theorem theorem_3_54_prescribed_sum (a : ℕ → ℝ) (ha : remarks_3_46_conditional a) (s : ℝ) : ∃ e : Equiv.Perm ℕ,definition_3_21 (fun n => a (e n)) s"
+  },
+  {
+    "id": "P081L012.remarks_3_46_rearrangements_fail",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 81,
+      "printed_page": "72",
+      "line_start": 12,
+      "line_end": 34
+    },
+    "original_identifier": "remarks 3 46",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+    "status": "verified",
+    "dependencies": [
+      "P085L036.theorem_3_54",
+      "P066L003.examples_3_18c",
+      "P068L003.definition_3_21_diverges",
+      "P081L012.remarks_3_46_conditional"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_rearrangements_fail",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryConditionalRealSeriesHasADivergentRearrangement",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+    "formal_statement": "theorem remarks_3_46_rearrangements_fail (a : ℕ → ℝ) (ha : remarks_3_46_conditional a) : ∃ e : Equiv.Perm ℕ,definition_3_21_diverges (fun n => a (e n))"
+  },
+  {
+    "id": "P081L012.remarks_3_46_comparison",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 81,
+      "printed_page": "72",
+      "line_start": 12,
+      "line_end": 34
+    },
+    "original_identifier": "remarks 3 46",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+    "status": "verified",
+    "dependencies": [
+      "P080L048.absolute_convergence",
+      "P068L003.definition_3_21_converges",
+      "P069L023.theorem_3_25a"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_comparison",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ComparisonConvergenceCriterionActuallyGivesAbsoluteConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+    "formal_statement": "theorem remarks_3_46_comparison (a : ℕ → ℂ) (c : ℕ → ℝ) (hc : definition_3_21_converges c) (h : ∀ᶠ n in atTop,‖a n‖ ≤ c n) : absolute_convergence a"
+  },
+  {
+    "id": "P081L012.remarks_3_46_root",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 81,
+      "printed_page": "72",
+      "line_start": 12,
+      "line_end": 34
+    },
+    "original_identifier": "remarks 3 46",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+    "status": "verified",
+    "dependencies": [
+      "P080L048.absolute_convergence",
+      "P065L008.definition_3_16_upper",
+      "P074L045.theorem_3_33_roots",
+      "P074L045.theorem_3_33_converges",
+      "support.ch03.helper_nonnegative_series_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_root",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RootConvergenceCriterionActuallyGivesAbsoluteConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+    "formal_statement": "theorem remarks_3_46_root (a : ℕ → ℂ) (h : definition_3_16_upper (theorem_3_33_roots a) < 1) : absolute_convergence a := (helper_nonnegative_series_iff _ (fun _ => norm_nonneg _)).mpr (theorem_3_33_converges a h).2"
+  },
+  {
+    "id": "P081L012.remarks_3_46_ratio",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 81,
+      "printed_page": "72",
+      "line_start": 12,
+      "line_end": 34
+    },
+    "original_identifier": "remarks 3 46",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+    "status": "verified",
+    "dependencies": [
+      "P080L048.absolute_convergence",
+      "P065L008.definition_3_16_upper",
+      "P075L030.theorem_3_34_converges",
+      "support.ch03.helper_nonnegative_series_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_ratio",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RatioConvergenceCriterionActuallyGivesAbsoluteConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+    "formal_statement": "theorem remarks_3_46_ratio (a : ℕ → ℂ) (hne : ∀ᶠ n in atTop,a n ≠ 0) (h : definition_3_16_upper (fun n => ‖a (n+1)‖/‖a n‖) < 1) : absolute_convergence a"
+  },
+  {
+    "id": "P081L012.remarks_3_46_power",
+    "kind": "claim",
+    "chapter": 3,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 81,
+      "printed_page": "72",
+      "line_start": 12,
+      "line_end": 34
+    },
+    "original_identifier": "remarks 3 46",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive-term convergence equals absolute convergence; define nonabsolute convergence and show alternating harmonic example. Comparison/root/ratio convergence tests imply absolute convergence; power series converge absolutely inside the radius. Product and rearrangement assertions refer forward to 3.50/3.54/3.55.",
+    "status": "verified",
+    "dependencies": [
+      "P078L011.definition_3_38",
+      "P080L048.absolute_convergence",
+      "P078L028.theorem_3_39_radius",
+      "P078L028.theorem_3_39_inside",
+      "support.ch03.helper_nonnegative_series_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.remarks_3_46_power",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InteriorPowerSeriesConvergenceIsAbsolute",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbsoluteConvergenceRemarks.lean",
+    "formal_statement": "theorem remarks_3_46_power (a : ℕ → ℂ) (z : ℂ) (h : (‖z‖:EReal) < theorem_3_39_radius a) : absolute_convergence (definition_3_38 a z)"
   }
 ]

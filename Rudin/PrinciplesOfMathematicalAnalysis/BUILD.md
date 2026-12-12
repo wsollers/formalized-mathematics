@@ -63,5 +63,7 @@ Chapter 3 uses the same cascading scripts at `Chapter03/build.ps1` and
 `Chapter03/build.sh`. Its aggregate is imported by the book entry point.
 The current checkpoint compiles the sequence modules and source-ordered series
 modules through ExercisesRationalCompletion, including EulerTranscendence and the conditional
-Cauchy square counterexample. The full Riemann theorem and the forward-reference
-parent Remark 3.46 remain pending.
+Cauchy square counterexample. It also builds RiemannShuffle, RiemannBlocks,
+RiemannThresholds, RiemannEndpointLimits, RiemannBlockLimits, RiemannRearrangement,
+and AbsoluteConvergenceRemarks. Chapter 3 has no unfinished non-disputed source
+entries. Its five disputed printed originals remain excluded from verified counts.
