@@ -79,3 +79,12 @@ the images restore the closure bars in Exercises 3.2.4, 3.2.8, 3.2.11, 3.2.14,
 3.3.4, and 3.5.8, the puncture in 3.2.3(c), and the nonempty intersection
 in 3.3.5(d). The next chapter begins on PDF 122. The source register counts
 mathematical statements and exercise parts independently of extraction blocks.
+
+Chapter 4, Functional Limits and Continuity, occupies printed pages 111–144
+(PDF 122–155). All 34 rendered pages were checked against the numbered text.
+The images disambiguate the punctures in functional limits, the cube root
+in Exercise 4.2.8(d), the scope of the radical in Exercise 4.4.2(b), and
+the distinct one-sided limits in the definition of a jump. In Exercise
+4.6.9 the larger threshold gives the smaller exceptional set. PDF 142 and
+148 continue preceding examples and proofs. Their figures are linked to
+the corresponding results. Chapter 5 begins on PDF 156.

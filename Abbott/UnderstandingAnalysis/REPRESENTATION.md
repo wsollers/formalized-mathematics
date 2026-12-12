@@ -228,3 +228,39 @@ endpoints have one-sided derivatives. Differentiability implies a local slope
 bound with integer constant n and radius 1/(n+1) for some n. Each such class
 is closed by compact projection and has empty interior by a small sine
 perturbation. Thus the nowhere differentiable paths form a dense residual set.
+
+## Chapter 4
+
+Functions on a subset of the real line use total real functions restricted
+by sets. A functional limit at c uses `𝓝[A \ {c}] c` and continuity uses
+`𝓝[A] c`. The book discusses punctured limits at accumulation points.
+The filter equivalences also hold for empty punctured neighborhoods.
+Sequential criteria can use eventual membership. Theorem P129L018 proves
+the version with every term in the set by dropping a finite prefix.
+Composition lemmas carry the domain condition through `MapsTo`.
+
+Thomae's function uses the positive reduced denominator of a rational,
+including denominator 1 at zero. For each finite denominator bound the
+corresponding integer grids are avoided in a punctured neighborhood.
+The real cube root is the inverse order isomorphism of cubing. The sharp
+radius problems use `IsGreatest`. Lean's division is total, and the bounds
+for the reciprocal floor are witnessed away from zero denominators.
+Contractions and Lipschitz functions use nonnegative real constants.
+
+The connected image theorem uses `IsPreconnected`, including empty sets.
+The two completeness proofs use the supremum of the nonpositive sublevel
+set and recursively bisected nested compact intervals. Reciprocal chords
+require positive n. For distance 2/5 the counterexample is
+`x + cos (5πx) / 2`.
+
+Increasing and decreasing mean non-strict monotonicity. Jumps use the
+two one-sided limits on the real line. The exceptional set for a fixed
+oscillation threshold is closed. Thresholds 1/(n+1) recover the full
+discontinuity set as a countable union of closed sets.
+
+For Young's converse select a countable dense subset of each closed
+piece and sum the indicators with weights 2^(-(n+1)). The complement
+of their union is dense, and each piece has a positive lower bound on
+its selected subset. For monotone functions the same summable weights
+multiply indicators of open right rays. Repeated points permit finite
+nonempty jump sets, and the identity handles the empty set.

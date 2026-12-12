@@ -21047,5 +21047,5081 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter03/ExplicitCovers.lean",
     "mathlib_reference": null,
     "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P122L018",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 122,
+      "printed_page": "111",
+      "line_start": 18,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Familiar Continuous Functions.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P122L018",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.FamiliarContinuousFunctions",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P123L013",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 123,
+      "printed_page": "112",
+      "line_start": 11,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Continuity Through Limits.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P123L013",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ContinuityThroughLimits",
+    "dependencies": [
+      "C04.theorem.4.3.2.iv"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P123L021",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 123,
+      "printed_page": "112",
+      "line_start": 20,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Dirichlet Sequences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P123L021",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DirichletSequences",
+    "dependencies": [
+      "bridge.Chapter04.dirichlet",
+      "bridge.Chapter04.mixLimits"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P124L009",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 124,
+      "printed_page": "113",
+      "line_start": 6,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Dirichlet Has No Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P124L009",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DirichletHasNoLimit",
+    "dependencies": [
+      "C04.corollary.4.2.5",
+      "C04.theorem.P123L021",
+      "bridge.Chapter04.dirichlet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P124L025",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 124,
+      "printed_page": "113",
+      "line_start": 16,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Dirichlet Nowhere Continuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P124L025",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DirichletNowhereContinuous",
+    "dependencies": [
+      "C04.theorem.P124L009",
+      "bridge.Chapter04.dirichlet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P124L040",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 124,
+      "printed_page": "113",
+      "line_start": 27,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Modified Sequences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P124L040",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ModifiedSequences",
+    "dependencies": [
+      "bridge.Chapter04.mix",
+      "bridge.Chapter04.mixLimits"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P125L022",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 125,
+      "printed_page": "114",
+      "line_start": 22,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Modified At Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P125L022",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ModifiedAtZero",
+    "dependencies": [
+      "bridge.Chapter04.mix",
+      "bridge.Chapter04.mixContinuous"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P125L048",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 125,
+      "printed_page": "114",
+      "line_start": 43,
+      "line_end": 53
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Reduced Denominator.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P125L048",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ReducedDenominator",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P125L054",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 125,
+      "printed_page": "114",
+      "line_start": 54,
+      "line_end": 57
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Thomae Rational Discontinuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P125L054",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ThomaeRationalDiscontinuity",
+    "dependencies": [
+      "C04.theorem.P125L048",
+      "C04.theorem.P126L036",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P126L019",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 126,
+      "printed_page": "115",
+      "line_start": 7,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Decimal Denominators.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P126L019",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DecimalDenominators",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P126L036",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 126,
+      "printed_page": "115",
+      "line_start": 34,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Thomae Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P126L036",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ThomaeContinuity",
+    "dependencies": [
+      "C04.exercise.4.2.3.c",
+      "C04.theorem.P125L048",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P126L055",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 126,
+      "printed_page": "115",
+      "line_start": 55,
+      "line_end": 59
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Accumulation Sequences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P126L055",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.AccumulationSequences",
+    "dependencies": [
+      "C03.theorem.3.2.5"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.4.2.1",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 127,
+      "printed_page": "116",
+      "line_start": 21,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 4.2.1",
+    "summary": "Functional Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_4_2_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.FunctionalLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": "Metric.tendsto_nhdsWithin_nhds",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.4.2.1.B",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 127,
+      "printed_page": "116",
+      "line_start": 35,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 4.2.1B",
+    "summary": "Ball Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_4_2_1_B",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.BallLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": "Metric.tendsto_nhdsWithin_nhds",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.example.4.2.2.i",
+    "kind": "example",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 128,
+      "printed_page": "117",
+      "line_start": 13,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 4.2.2",
+    "summary": "Linear Delta.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.example_4_2_2_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.LinearDelta",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P128L013",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 128,
+      "printed_page": "117",
+      "line_start": 13,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Linear Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P128L013",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.LinearLimit",
+    "dependencies": [
+      "C04.example.4.2.2.i"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.example.4.2.2.ii",
+    "kind": "example",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 128,
+      "printed_page": "117",
+      "line_start": 24,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 4.2.2",
+    "summary": "Square Delta.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.example_4_2_2_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SquareDelta",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P128L024",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 128,
+      "printed_page": "117",
+      "line_start": 24,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Square Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P128L024",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SquareLimit",
+    "dependencies": [
+      "C04.example.4.2.2.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.2.3",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 129,
+      "printed_page": "118",
+      "line_start": 12,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.2.3",
+    "summary": "Sequential Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_2_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SequentialCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": "Filter.tendsto_iff_seq_tendsto",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P129L018",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 129,
+      "printed_page": "118",
+      "line_start": 12,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Sequential Within.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P129L018",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SequentialWithin",
+    "dependencies": [
+      "C04.theorem.4.2.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.corollary.4.2.4.i",
+    "kind": "corollary",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 130,
+      "printed_page": "119",
+      "line_start": 9,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Corollary 4.2.4",
+    "summary": "Scalar Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.corollary_4_2_4_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ScalarLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.corollary.4.2.4.ii",
+    "kind": "corollary",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 130,
+      "printed_page": "119",
+      "line_start": 15,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Corollary 4.2.4",
+    "summary": "Sum Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.corollary_4_2_4_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SumLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.corollary.4.2.4.iii",
+    "kind": "corollary",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 130,
+      "printed_page": "119",
+      "line_start": 18,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Corollary 4.2.4",
+    "summary": "Product Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.corollary_4_2_4_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ProductLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.corollary.4.2.4.iv",
+    "kind": "corollary",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 130,
+      "printed_page": "119",
+      "line_start": 21,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Corollary 4.2.4",
+    "summary": "Quotient Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.corollary_4_2_4_iv",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.QuotientLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.corollary.4.2.5",
+    "kind": "corollary",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 130,
+      "printed_page": "119",
+      "line_start": 26,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Corollary 4.2.5",
+    "summary": "Divergence Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.corollary_4_2_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DivergenceCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": "tendsto_nhds_unique",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.example.4.2.6",
+    "kind": "example",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 130,
+      "printed_page": "119",
+      "line_start": 36,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 4.2.6",
+    "summary": "Sine Oscillation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.example_4_2_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SineOscillation",
+    "dependencies": [
+      "C04.corollary.4.2.5",
+      "bridge.Chapter04.phaseLimit",
+      "bridge.Chapter04.phaseSine"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.1.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 6,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.1",
+    "summary": "Sequential Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SequentialSum",
+    "dependencies": [
+      "C04.theorem.4.2.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.1.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 9,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.1",
+    "summary": "Epsilon Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.EpsilonSum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.1.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 10,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.1",
+    "summary": "Both Product Criteria.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_1_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.BothProductCriteria",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P131L010",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 10,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Direct Product Estimate.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P131L010",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DirectProductEstimate",
+    "dependencies": [
+      "C04.exercise.4.2.10.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Witnesses.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.2.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 11,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.2",
+    "summary": "Sharp Linear Radius.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SharpLinearRadius",
+    "dependencies": [
+      "bridge.Chapter04.responses"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.2.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 14,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.2",
+    "summary": "Sharp Root Radius.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SharpRootRadius",
+    "dependencies": [
+      "bridge.Chapter04.responses"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.2.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 16,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.2",
+    "summary": "Sharp Floor Unit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SharpFloorUnit",
+    "dependencies": [
+      "bridge.Chapter04.floorReal",
+      "bridge.Chapter04.responses",
+      "bridge.Chapter04.sharpFloor"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.2.d",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 18,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.2",
+    "summary": "Sharp Floor Hundredth.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_2_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SharpFloorHundredth",
+    "dependencies": [
+      "bridge.Chapter04.floorReal",
+      "bridge.Chapter04.responses",
+      "bridge.Chapter04.sharpFloor"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.3.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 19,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.3",
+    "summary": "Three Approaches.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ThreeApproaches",
+    "dependencies": [
+      "bridge.Chapter04.approach",
+      "bridge.Chapter04.approachLimit"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.3.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 23,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.3",
+    "summary": "Three Zero Limits.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ThreeZeroLimits",
+    "dependencies": [
+      "C04.exercise.4.2.3.c",
+      "bridge.Chapter04.approach",
+      "bridge.Chapter04.approachLimit",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.3.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 24,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.3",
+    "summary": "Thomae Limit Everywhere.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_3_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ThomaeLimitEverywhere",
+    "dependencies": [
+      "bridge.Chapter04.largeDenominators",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P131L025",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 24,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Isolated Thomae Peaks.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P131L025",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.IsolatedThomaePeaks",
+    "dependencies": [
+      "C04.exercise.4.2.3.c",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.4.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 27,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.4",
+    "summary": "Half Challenge.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.HalfChallenge",
+    "dependencies": [
+      "bridge.Chapter04.reciprocalFloor",
+      "bridge.Chapter04.responses",
+      "bridge.Chapter04.sharpReciprocal"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.4.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 34,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.4",
+    "summary": "Fiftieth Challenge.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.FiftiethChallenge",
+    "dependencies": [
+      "bridge.Chapter04.reciprocalFloor",
+      "bridge.Chapter04.responses",
+      "bridge.Chapter04.sharpReciprocal"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.4.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 131,
+      "printed_page": "120",
+      "line_start": 35,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.4",
+    "summary": "Largest Impossible Challenge.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_4_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.LargestImpossibleChallenge",
+    "dependencies": [
+      "bridge.Chapter04.floorBoundary",
+      "bridge.Chapter04.floorReal",
+      "bridge.Chapter04.reciprocalFloor",
+      "bridge.Chapter04.responses"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.5.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.5",
+    "summary": "Linear Challenge.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.LinearChallenge",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.5.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 8,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.5",
+    "summary": "Cube Challenge.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CubeChallenge",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.5.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 9,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.5",
+    "summary": "Quadratic Challenge.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_5_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.QuadraticChallenge",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.5.d",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 10,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.5",
+    "summary": "Reciprocal Challenge.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_5_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ReciprocalChallenge",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.6.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 11,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.6",
+    "summary": "Smaller Delta.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SmallerDelta",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.6.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 15,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.6",
+    "summary": "Value Independent.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ValueIndependent",
+    "dependencies": [
+      "bridge.Chapter04.spike"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.6.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 16,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.6",
+    "summary": "Shifted Square.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ShiftedSquare",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.6.d",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 17,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.6",
+    "summary": "Unbounded Factor.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_6_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UnboundedFactor",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.7",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 19,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.7",
+    "summary": "Bounded Factor.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.BoundedFactor",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": "squeeze_zero_norm'",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.8.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 22,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.8",
+    "summary": "Sign Jump.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SignJump",
+    "dependencies": [
+      "bridge.Chapter04.signRatio"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.8.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 26,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.8",
+    "summary": "Sign Below.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SignBelow",
+    "dependencies": [
+      "bridge.Chapter04.signRatio"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.8.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 28,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.8",
+    "summary": "Alternating Floor.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_8_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.AlternatingFloor",
+    "dependencies": [
+      "C04.corollary.4.2.5",
+      "bridge.Chapter04.alternate",
+      "bridge.Chapter04.phaseLimit",
+      "bridge.Chapter04.phaseParity"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.8.d",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 30,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.8",
+    "summary": "Damped Alternation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_8_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DampedAlternation",
+    "dependencies": [
+      "C04.exercise.4.2.7",
+      "C04.exercise.4.3.1.a",
+      "bridge.Chapter04.alternate",
+      "bridge.Chapter04.cubeRoot"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.9.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 31,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.9",
+    "summary": "Inverse Square Infinite.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.InverseSquareInfinite",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": "tendsto_inv_nhdsGT_zero",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.P132L036",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 31,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Infinite Limit Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_P132L036",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.InfiniteLimitCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.9.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.9",
+    "summary": "Reciprocal Infinity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ReciprocalInfinity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": "tendsto_inv_atTop_zero",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.P132L039",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 132,
+      "printed_page": "121",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Limit At Infinity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_P132L039",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.LimitAtInfinity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.9.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 133,
+      "printed_page": "122",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.9",
+    "summary": "Infinite At Infinity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_9_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.InfiniteAtInfinity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.10.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 133,
+      "printed_page": "122",
+      "line_start": 7,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.10",
+    "summary": "One Sided Limits.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_10_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.OneSidedLimits",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.10.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 133,
+      "printed_page": "122",
+      "line_start": 22,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.10",
+    "summary": "Two Sides.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_10_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.TwoSides",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": "nhdsLT_sup_nhdsGT",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.2.11",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 133,
+      "printed_page": "122",
+      "line_start": 24,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.2.11",
+    "summary": "Function Squeeze.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_2_11",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.FunctionSqueeze",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.4.3.1",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 133,
+      "printed_page": "122",
+      "line_start": 36,
+      "line_end": 55
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 4.3.1",
+    "summary": "Continuity Definition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_4_3_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ContinuityDefinition",
+    "dependencies": [
+      "C04.exercise.4.2.10.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.P133L039",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 133,
+      "printed_page": "122",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Continuous On Domain.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_P133L039",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ContinuousOnDomain",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.3.2.i",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 134,
+      "printed_page": "123",
+      "line_start": 5,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.3.2",
+    "summary": "Metric Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_3_2_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.MetricContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.3.2.ii",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 134,
+      "printed_page": "123",
+      "line_start": 10,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.3.2",
+    "summary": "Ball Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_3_2_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.BallContinuity",
+    "dependencies": [
+      "C04.theorem.4.3.2.i"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.3.2.iii",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 134,
+      "printed_page": "123",
+      "line_start": 12,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.3.2",
+    "summary": "Sequence Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_3_2_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SequenceContinuity",
+    "dependencies": [
+      "C04.theorem.4.2.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.3.2.iv",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 134,
+      "printed_page": "123",
+      "line_start": 14,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.3.2",
+    "summary": "Punctured Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_3_2_iv",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.PuncturedContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": "continuousWithinAt_sdiff_self",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.corollary.4.3.3",
+    "kind": "corollary",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 134,
+      "printed_page": "123",
+      "line_start": 29,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Corollary 4.3.3",
+    "summary": "Bad Sequence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.corollary_4_3_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.BadSequence",
+    "dependencies": [
+      "C04.theorem.4.3.2.iii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.3.4.i",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 134,
+      "printed_page": "123",
+      "line_start": 38,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.3.4",
+    "summary": "Scalar Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_3_4_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ScalarContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.3.4.ii",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 134,
+      "printed_page": "123",
+      "line_start": 41,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.3.4",
+    "summary": "Sum Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_3_4_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SumContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.3.4.iii",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 134,
+      "printed_page": "123",
+      "line_start": 42,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.3.4",
+    "summary": "Product Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_3_4_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ProductContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.3.4.iv",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 134,
+      "printed_page": "123",
+      "line_start": 43,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.3.4",
+    "summary": "Quotient Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_3_4_iv",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.QuotientContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.example.4.3.5",
+    "kind": "example",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 135,
+      "printed_page": "124",
+      "line_start": 13,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 4.3.5",
+    "summary": "Polynomial And Rational.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.example_4_3_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.PolynomialAndRational",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": "Polynomial.continuous",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P135L014",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 135,
+      "printed_page": "124",
+      "line_start": 14,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Identity And Constants.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P135L014",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.IdentityAndConstants",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.example.4.3.6",
+    "kind": "example",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 135,
+      "printed_page": "124",
+      "line_start": 24,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 4.3.6",
+    "summary": "Damped Sine.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.example_4_3_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DampedSine",
+    "dependencies": [
+      "C04.exercise.4.2.7"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.example.4.3.7",
+    "kind": "example",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 136,
+      "printed_page": "125",
+      "line_start": 7,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 4.3.7",
+    "summary": "Floor Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.example_4_3_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.FloorContinuity",
+    "dependencies": [
+      "bridge.Chapter04.floorReal"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.example.4.3.8",
+    "kind": "example",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 136,
+      "printed_page": "125",
+      "line_start": 30,
+      "line_end": 67
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 4.3.8",
+    "summary": "Square Root Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.example_4_3_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SquareRootContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": "Real.continuous_sqrt",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P137L008",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 137,
+      "printed_page": "126",
+      "line_start": 5,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Composed Root.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P137L008",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ComposedRoot",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.3.9",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 137,
+      "printed_page": "126",
+      "line_start": 11,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.3.9",
+    "summary": "Composition Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_3_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CompositionContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": "ContinuousWithinAt.comp",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.1.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 137,
+      "printed_page": "126",
+      "line_start": 20,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.1",
+    "summary": "Cube Root Origin.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CubeRootOrigin",
+    "dependencies": [
+      "bridge.Chapter04.cubeInverse",
+      "bridge.Chapter04.cubeIso",
+      "bridge.Chapter04.cubeRoot"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.1.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 137,
+      "printed_page": "126",
+      "line_start": 22,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.1",
+    "summary": "Cube Root Continuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CubeRootContinuous",
+    "dependencies": [
+      "bridge.Chapter04.cubeIso",
+      "bridge.Chapter04.cubeRoot"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.2.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 137,
+      "printed_page": "126",
+      "line_start": 24,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.2",
+    "summary": "Constant One Radius.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ConstantOneRadius",
+    "dependencies": [
+      "bridge.Chapter04.OneAt"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.2.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 137,
+      "printed_page": "126",
+      "line_start": 30,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.2",
+    "summary": "Identity Equal Radius.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.IdentityEqualRadius",
+    "dependencies": [
+      "bridge.Chapter04.EqualAt",
+      "bridge.Chapter04.OneAt"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.2.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 137,
+      "printed_page": "126",
+      "line_start": 34,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.2",
+    "summary": "Double Smaller Radius.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DoubleSmallerRadius",
+    "dependencies": [
+      "C04.exercise.4.3.2.d",
+      "bridge.Chapter04.EqualAt",
+      "bridge.Chapter04.LessAt"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.2.d",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 137,
+      "printed_page": "126",
+      "line_start": 38,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.2",
+    "summary": "Smaller Radius Equivalent.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_2_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SmallerRadiusEquivalent",
+    "dependencies": [
+      "bridge.Chapter04.LessAt"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.3.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 137,
+      "printed_page": "126",
+      "line_start": 40,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.3",
+    "summary": "Epsilon Composition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.EpsilonComposition",
+    "dependencies": [
+      "C04.theorem.4.3.2.i"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.3.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 137,
+      "printed_page": "126",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.3",
+    "summary": "Sequential Composition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SequentialComposition",
+    "dependencies": [
+      "C04.theorem.4.3.2.iii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Continuity.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.4.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 5,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.4",
+    "summary": "Composition Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CompositionFailure",
+    "dependencies": [
+      "C04.exercise.4.2.6.b",
+      "bridge.Chapter04.spike"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.4.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 16,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.4",
+    "summary": "Continuous Composition Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ContinuousCompositionLimit",
+    "dependencies": [
+      "C04.exercise.4.3.4.c"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.4.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 17,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.4",
+    "summary": "Outer Continuity Suffices.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_4_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.OuterContinuitySuffices",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.5",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 19,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.5",
+    "summary": "Isolated Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.IsolatedContinuity",
+    "dependencies": [
+      "C04.theorem.4.3.2.i"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.6.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 21,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.6",
+    "summary": "Cancelling Discontinuities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CancellingDiscontinuities",
+    "dependencies": [
+      "bridge.Chapter04.mix",
+      "bridge.Chapter04.mixContinuous"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.6.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 25,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.6",
+    "summary": "Sum Forces Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SumForcesContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.6.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.6",
+    "summary": "Zero Product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ZeroProduct",
+    "dependencies": [
+      "C04.theorem.P124L025",
+      "bridge.Chapter04.dirichlet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.6.d",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 29,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.6",
+    "summary": "Reciprocal Cancellation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_6_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ReciprocalCancellation",
+    "dependencies": [
+      "bridge.Chapter04.mix",
+      "bridge.Chapter04.mixContinuous"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.6.e",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 34,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.6",
+    "summary": "Continuous Cube Reflects.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_6_e",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ContinuousCubeReflects",
+    "dependencies": [
+      "C04.exercise.4.3.1.b",
+      "bridge.Chapter04.cubeInverse"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.7.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 35,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.7",
+    "summary": "Dirichlet Discontinuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DirichletDiscontinuous",
+    "dependencies": [
+      "C04.theorem.P124L025",
+      "bridge.Chapter04.dirichlet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.7.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.7",
+    "summary": "Thomae At Rationals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ThomaeAtRationals",
+    "dependencies": [
+      "C04.theorem.P125L054",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.7.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 39,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.7",
+    "summary": "Thomae Sequential.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_7_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ThomaeSequential",
+    "dependencies": [
+      "C04.theorem.P126L036",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.8.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 42,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.8",
+    "summary": "Nonnegative Endpoint.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.NonnegativeEndpoint",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.8.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 138,
+      "printed_page": "127",
+      "line_start": 46,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.8",
+    "summary": "Rational Determination.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.RationalDetermination",
+    "dependencies": [
+      "C03.theorem.3.2.10"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.8.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.8",
+    "summary": "Positive Uncountably Often.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_8_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.PositiveUncountablyOften",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.9",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 7,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.9",
+    "summary": "Closed Zero Set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ClosedZeroSet",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P139L010",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 9,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Maximum Formula.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P139L010",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.MaximumFormula",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.10.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 16,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.10",
+    "summary": "Finite Maximum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_10_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.FiniteMaximum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": "Continuous.finset_sup'_apply",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.10.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 19,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.10",
+    "summary": "Infinite Maximum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_10_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.InfiniteMaximum",
+    "dependencies": [
+      "C04.exercise.4.2.6.b",
+      "bridge.Chapter04.ramp",
+      "bridge.Chapter04.spike"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.11.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 27,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.11",
+    "summary": "Contraction Continuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_11_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ContractionContinuous",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P139L028",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 27,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Contracting Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P139L028",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ContractingCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.11.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 32,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.11",
+    "summary": "Cauchy Iterates.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_11_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CauchyIterates",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": "ContractingWith.tendsto_iterate_fixedPoint",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.11.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 36,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.11",
+    "summary": "Unique Fixed Point.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_11_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniqueFixedPoint",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": "ContractingWith.fixedPoint_unique",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.11.d",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 38,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.11",
+    "summary": "Global Attraction.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_11_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.GlobalAttraction",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.12",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 40,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.12",
+    "summary": "Distance To Closed.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_12",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DistanceToClosed",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": "Metric.continuous_infDist_pt",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P139L045",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 139,
+      "printed_page": "128",
+      "line_start": 44,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Additive Representation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P139L045",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.AdditiveRepresentation",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.13.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 140,
+      "printed_page": "129",
+      "line_start": 5,
+      "line_end": 5
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.13",
+    "summary": "Additive Negation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_13_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.AdditiveNegation",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.13.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 140,
+      "printed_page": "129",
+      "line_start": 6,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.13",
+    "summary": "Additive Rationals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_13_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.AdditiveRationals",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": "map_ratCast_smul",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.13.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 140,
+      "printed_page": "129",
+      "line_start": 9,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.13",
+    "summary": "Continuous Additive Linear.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_13_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ContinuousAdditiveLinear",
+    "dependencies": [
+      "C03.theorem.3.2.10",
+      "C04.exercise.4.3.13.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": "continuous_of_continuousAt_zero",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.14.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 140,
+      "printed_page": "129",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.14",
+    "summary": "Closed Discontinuities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_14_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ClosedDiscontinuities",
+    "dependencies": [
+      "C04.theorem.P155L024",
+      "bridge.Chapter04.discontinuities"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.3.14.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 140,
+      "printed_page": "129",
+      "line_start": 17,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.3.14",
+    "summary": "Open Discontinuities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_3_14_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.OpenDiscontinuities",
+    "dependencies": [
+      "C04.theorem.P124L025",
+      "bridge.Chapter04.dirichlet",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter04.mix",
+      "bridge.Chapter04.mixContinuous"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P140L033",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 140,
+      "printed_page": "129",
+      "line_start": 25,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Square Image.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P140L033",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SquareImage",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P140L040",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 140,
+      "printed_page": "129",
+      "line_start": 35,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Closed Ray Image.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P140L040",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ClosedRayImage",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.4.1",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 140,
+      "printed_page": "129",
+      "line_start": 46,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.4.1",
+    "summary": "Compact Image.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_4_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CompactImage",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": "IsCompact.image_of_continuousOn",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.4.2",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 141,
+      "printed_page": "130",
+      "line_start": 20,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.4.2",
+    "summary": "Extreme Values.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_4_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ExtremeValues",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": "IsCompact.exists_isMaxOn",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.example.4.4.3.i",
+    "kind": "example",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 141,
+      "printed_page": "130",
+      "line_start": 32,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 4.4.3",
+    "summary": "Uniform Affine.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.example_4_4_3_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformAffine",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.example.4.4.3.ii",
+    "kind": "example",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 141,
+      "printed_page": "130",
+      "line_start": 45,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 4.4.3",
+    "summary": "Square Local Radius.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.example_4_4_3_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SquareLocalRadius",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.4.4.4",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 143,
+      "printed_page": "132",
+      "line_start": 5,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 4.4.4",
+    "summary": "Uniform Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_4_4_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": "Metric.uniformContinuousOn_iff",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.4.5",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 143,
+      "printed_page": "132",
+      "line_start": 18,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.4.5",
+    "summary": "Uniform Failure Sequences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_4_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformFailureSequences",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.example.4.4.6",
+    "kind": "example",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 143,
+      "printed_page": "132",
+      "line_start": 33,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 4.4.6",
+    "summary": "Sine Not Uniform.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.example_4_4_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SineNotUniform",
+    "dependencies": [
+      "C04.theorem.4.4.5",
+      "bridge.Chapter04.phase",
+      "bridge.Chapter04.phaseInside",
+      "bridge.Chapter04.phaseLimit",
+      "bridge.Chapter04.phaseSine"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P144L005",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 144,
+      "printed_page": "133",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Square Not Uniform.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P144L005",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SquareNotUniform",
+    "dependencies": [
+      "bridge.Chapter04.growthObstruction"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P144L006",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 144,
+      "printed_page": "133",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Square Witnesses.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P144L006",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SquareWitnesses",
+    "dependencies": [
+      "bridge.Chapter04.separatedGrowth"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Witnesses.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P144L018",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 144,
+      "printed_page": "133",
+      "line_start": 7,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Bounded Square.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P144L018",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.BoundedSquare",
+    "dependencies": [
+      "bridge.Chapter04.uniformBoundedDomain"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P144L010",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 144,
+      "printed_page": "133",
+      "line_start": 7,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Square On Ten.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P144L010",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SquareOnTen",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.4.7",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 144,
+      "printed_page": "133",
+      "line_start": 23,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.4.7",
+    "summary": "Compact Uniformity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_4_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CompactUniformity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": "IsCompact.uniformContinuousOn_of_continuous",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.1.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 6,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.1",
+    "summary": "Cube Continuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CubeContinuous",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.1.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 10,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.1",
+    "summary": "Cube Not Uniform.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CubeNotUniform",
+    "dependencies": [
+      "bridge.Chapter04.growthObstruction"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P145L010",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 10,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cube Sequential Proof.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P145L010",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CubeSequentialProof",
+    "dependencies": [
+      "C04.theorem.4.4.5",
+      "bridge.Chapter04.separatedGrowth"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Witnesses.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.1.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 11,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.1",
+    "summary": "Cube Bounded Domain.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_1_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CubeBoundedDomain",
+    "dependencies": [
+      "C04.exercise.4.4.1.a",
+      "bridge.Chapter04.uniformBoundedDomain"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.2.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 12,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.2",
+    "summary": "Reciprocal Not Uniform.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ReciprocalNotUniform",
+    "dependencies": [
+      "C04.exercise.4.4.6.a",
+      "C04.exercise.4.4.6.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.2.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 13,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.2",
+    "summary": "Uniform Root Quadratic.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformRootQuadratic",
+    "dependencies": [
+      "bridge.Chapter04.uniformBoundedDomain"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.2.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 15,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.2",
+    "summary": "Uniform Damped Sine.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformDampedSine",
+    "dependencies": [
+      "C04.example.4.3.6",
+      "bridge.Chapter04.uniformBoundedDomain"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.3",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 16,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.3",
+    "summary": "Inverse Square Domains.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.InverseSquareDomains",
+    "dependencies": [
+      "C04.definition.4.4.4",
+      "C04.exercise.4.4.2.a",
+      "C04.exercise.4.4.7",
+      "C04.theorem.P144L018"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.4.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 18,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.4",
+    "summary": "Positive Reciprocal Bounded.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.PositiveReciprocalBounded",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.4.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 22,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.4",
+    "summary": "Uniform Bounded Image.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformBoundedImage",
+    "dependencies": [
+      "bridge.Chapter04.extendClosure"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.4.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.4",
+    "summary": "Compact Images Insufficient.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_4_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CompactImagesInsufficient",
+    "dependencies": [
+      "C04.theorem.P124L025",
+      "bridge.Chapter04.dirichlet",
+      "bridge.Chapter04.mix"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.5",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 25,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.5",
+    "summary": "Pasting Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.PastingIntervals",
+    "dependencies": [
+      "C04.definition.4.4.4"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.6.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 28,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.6",
+    "summary": "Cauchy Counterexample.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CauchyCounterexample",
+    "dependencies": [
+      "bridge.Chapter04.phase",
+      "bridge.Chapter04.phaseLimit"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.6.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.6",
+    "summary": "Cauchy Uniform Interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CauchyUniformInterval",
+    "dependencies": [
+      "C04.exercise.4.4.13.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.6.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 35,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.6",
+    "summary": "Cauchy Closed Ray.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CauchyClosedRay",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.7",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.7",
+    "summary": "Uniform Root.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformRoot",
+    "dependencies": [
+      "C04.definition.4.4.4"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.8.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 39,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.8",
+    "summary": "No Open Range.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.NoOpenRange",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.8.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 145,
+      "printed_page": "134",
+      "line_start": 42,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.8",
+    "summary": "Closed Range.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ClosedRange",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.8.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 4,
+      "line_end": 5
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.8",
+    "summary": "Open Range.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_8_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.OpenRange",
+    "dependencies": [
+      "bridge.Chapter04.attenuated",
+      "bridge.Chapter04.phaseInside",
+      "bridge.Chapter04.phaseLimit",
+      "bridge.Chapter04.phaseSine"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.9.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 6,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.9",
+    "summary": "Lipschitz Uniform.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.LipschitzUniform",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": "LipschitzOnWith.uniformContinuousOn",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.P146L006",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 6,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Lipschitz Slopes.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_P146L006",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.LipschitzSlopes",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.9.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 20,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.9",
+    "summary": "Root Not Lipschitz.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.RootNotLipschitz",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.10.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 22,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.10",
+    "summary": "Uniform Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_10_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformSum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.10.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 27,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.10",
+    "summary": "Uniform Product Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_10_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformProductFailure",
+    "dependencies": [
+      "C04.theorem.P144L005"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.10.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 29,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.10",
+    "summary": "Uniform Quotient Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_10_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformQuotientFailure",
+    "dependencies": [
+      "C04.exercise.4.4.2.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.10.d",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 33,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.10",
+    "summary": "Uniform Composition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_10_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformComposition",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.11",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 37,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.11",
+    "summary": "Open Preimages.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_11",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.OpenPreimages",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": "continuous_def",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.12.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 42,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.12",
+    "summary": "Infinite Fiber.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_12_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.InfiniteFiber",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.12.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 45,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.12",
+    "summary": "Noncompact Fiber.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_12_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.NoncompactFiber",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.12.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 46,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.12",
+    "summary": "Unbounded Fiber.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_12_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UnboundedFiber",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.12.d",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 47,
+      "line_end": 47
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.12",
+    "summary": "Closed Preimages.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_12_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ClosedPreimages",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.13.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 146,
+      "printed_page": "135",
+      "line_start": 48,
+      "line_end": 51
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.13",
+    "summary": "Uniform Preserves Cauchy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_13_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UniformPreservesCauchy",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.13.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 147,
+      "printed_page": "136",
+      "line_start": 5,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.13",
+    "summary": "Endpoint Extension.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_13_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.EndpointExtension",
+    "dependencies": [
+      "C04.theorem.4.4.7",
+      "bridge.Chapter04.extendClosure"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": "continuousOn_extendFrom",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.4.14",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 147,
+      "printed_page": "136",
+      "line_start": 10,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.4.14",
+    "summary": "Cover Proof.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_4_14",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CoverProof",
+    "dependencies": [
+      "C04.theorem.4.3.2.i"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "mathlib_reference": "lebesgue_number_lemma_of_metric",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.5.1",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 147,
+      "printed_page": "136",
+      "line_start": 22,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.5.1",
+    "summary": "Intermediate Value.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_5_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.IntermediateValue",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": "intermediate_value_Ioo",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.5.2",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 147,
+      "printed_page": "136",
+      "line_start": 44,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.5.2",
+    "summary": "Connected Image.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_5_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ConnectedImage",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": "IsPreconnected.image",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P149L005",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 149,
+      "printed_page": "138",
+      "line_start": 5,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Square Root Two.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P149L005",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SquareRootTwo",
+    "dependencies": [
+      "C04.theorem.4.5.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.4.5.3",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 150,
+      "printed_page": "139",
+      "line_start": 26,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 4.5.3",
+    "summary": "Intermediate Property.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_4_5_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.IntermediateProperty",
+    "dependencies": [
+      "C04.theorem.4.5.1",
+      "bridge.Chapter04.IVP"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Intermediate.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P150L034",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 150,
+      "printed_page": "139",
+      "line_start": 30,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Sine Intermediate Discontinuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P150L034",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SineIntermediateDiscontinuous",
+    "dependencies": [
+      "C04.theorem.4.5.1",
+      "bridge.Chapter04.IVP",
+      "bridge.Chapter04.phase",
+      "bridge.Chapter04.phaseInside",
+      "bridge.Chapter04.phaseLimit",
+      "bridge.Chapter04.phaseSine"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Intermediate.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.1",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 150,
+      "printed_page": "139",
+      "line_start": 44,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.1",
+    "summary": "Connectedness Proof.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ConnectednessProof",
+    "dependencies": [
+      "C04.theorem.4.5.2"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.2.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.2",
+    "summary": "Open Interval Closed Image.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.OpenIntervalClosedImage",
+    "dependencies": [
+      "C04.exercise.4.4.8.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.2.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 7,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.2",
+    "summary": "Closed Interval Open Image.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ClosedIntervalOpenImage",
+    "dependencies": [
+      "C04.exercise.4.4.8.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.2.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 9,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.2",
+    "summary": "Unbounded Closed Image.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.UnboundedClosedImage",
+    "dependencies": [
+      "C04.exercise.4.4.6.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.2.d",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 11,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.2",
+    "summary": "No Rational Range.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_2_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.NoRationalRange",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.3",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 12,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.3",
+    "summary": "Monotone Intermediate Continuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.MonotoneIntermediateContinuous",
+    "dependencies": [
+      "bridge.Chapter04.IVP"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Intermediate.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.4",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 15,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.4",
+    "summary": "Repeated Or Uncountable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.RepeatedOrUncountable",
+    "dependencies": [
+      "bridge.Chapter04.repeatedInterval",
+      "bridge.Chapter04.repeats"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Intermediate.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.5.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 19,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.5",
+    "summary": "Supremum Proof.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SupremumProof",
+    "dependencies": [
+      "C04.theorem.4.3.2.i"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Completeness.lean",
+    "mathlib_reference": "IsCompact.sSup_mem",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.5.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 21,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.5",
+    "summary": "Nested Proof.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.NestedProof",
+    "dependencies": [
+      "C03.theorem.3.3.5",
+      "bridge.Chapter04.halve",
+      "bridge.Chapter04.halveStep"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Completeness.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.6.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 23,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.6",
+    "summary": "Half Chord.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.HalfChord",
+    "dependencies": [
+      "C04.exercise.4.5.6.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Chords.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.6.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 26,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.6",
+    "summary": "Reciprocal Chords.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ReciprocalChords",
+    "dependencies": [
+      "bridge.Chapter04.gridDecrease"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Chords.lean",
+    "mathlib_reference": "IsPreconnected.intermediate_value₂",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.6.c",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 28,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.6",
+    "summary": "Missing Chord.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.MissingChord",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Chords.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.7",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 31,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.7",
+    "summary": "Interval Fixed Point.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.IntervalFixedPoint",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Intermediate.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.5.8",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 34,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.5.8",
+    "summary": "Continuous Inverse.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_5_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ContinuousInverse",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Intermediate.lean",
+    "mathlib_reference": "continuousOn_iff_isClosed",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P151L037",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 151,
+      "printed_page": "140",
+      "line_start": 34,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Inverse On Range.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P151L037",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.InverseOnRange",
+    "dependencies": [
+      "C04.exercise.4.5.8"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Criteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P152L009",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 152,
+      "printed_page": "141",
+      "line_start": 9,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Three Discontinuity Sets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P152L009",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ThreeDiscontinuitySets",
+    "dependencies": [
+      "C04.theorem.P124L025",
+      "C04.theorem.P125L022",
+      "C04.theorem.P126L036",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter04.dirichlet",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter04.mix",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.1.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 152,
+      "printed_page": "141",
+      "line_start": 14,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.1",
+    "summary": "Noninteger Discontinuities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.NonintegerDiscontinuities",
+    "dependencies": [
+      "C04.exercise.4.3.14.b",
+      "bridge.Chapter04.discontinuities"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.1.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 152,
+      "printed_page": "141",
+      "line_start": 17,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.1",
+    "summary": "Half Open Discontinuities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.HalfOpenDiscontinuities",
+    "dependencies": [
+      "C03.exercise.3.2.15.b",
+      "C04.theorem.P155L024",
+      "bridge.Chapter04.discontinuities"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.2",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 152,
+      "printed_page": "141",
+      "line_start": 18,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.2",
+    "summary": "Countable Spikes.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CountableSpikes",
+    "dependencies": [
+      "bridge.Chapter04.discontinuities"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.4.6.1",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 152,
+      "printed_page": "141",
+      "line_start": 32,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 4.6.1",
+    "summary": "Monotonicity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_4_6_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.Monotonicity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.4.6.2",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 152,
+      "printed_page": "141",
+      "line_start": 35,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 4.6.2",
+    "summary": "Right Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_4_6_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.RightLimit",
+    "dependencies": [
+      "C04.exercise.4.2.10.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.3",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 153,
+      "printed_page": "142",
+      "line_start": 5,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.3",
+    "summary": "Left Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.LeftLimit",
+    "dependencies": [
+      "C04.exercise.4.2.10.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.6.3",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 153,
+      "printed_page": "142",
+      "line_start": 10,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.6.3",
+    "summary": "One Sided Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_6_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.OneSidedCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.4",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 153,
+      "printed_page": "142",
+      "line_start": 18,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.4",
+    "summary": "One Sided Proof.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.OneSidedProof",
+    "dependencies": [
+      "C04.theorem.4.6.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P153L019",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 153,
+      "printed_page": "142",
+      "line_start": 19,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Discontinuity Types.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P153L019",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DiscontinuityTypes",
+    "dependencies": [
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter04.essential",
+      "bridge.Chapter04.jump",
+      "bridge.Chapter04.removable"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.5",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 153,
+      "printed_page": "142",
+      "line_start": 25,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.5",
+    "summary": "Monotone Jumps.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.MonotoneJumps",
+    "dependencies": [
+      "C04.theorem.P153L019",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter04.jump"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": "Monotone.continuousAt_iff_leftLim_eq_rightLim",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.6",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 153,
+      "printed_page": "142",
+      "line_start": 29,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.6",
+    "summary": "Rational Bijection.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.RationalBijection",
+    "dependencies": [
+      "bridge.Chapter04.discontinuities"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": "Monotone.countable_not_continuousAt",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.4.6.4",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 153,
+      "printed_page": "142",
+      "line_start": 34,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 4.6.4",
+    "summary": "Countable Closed Union.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_4_6_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CountableClosedUnion",
+    "dependencies": [
+      "C03.definition.3.5.1",
+      "bridge.Chapter03.FSigma"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.7.a",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 153,
+      "printed_page": "142",
+      "line_start": 41,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.7",
+    "summary": "Three FSigma Sets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ThreeFSigmaSets",
+    "dependencies": [
+      "C04.theorem.4.6.6",
+      "C04.theorem.P152L009",
+      "bridge.Chapter03.FSigma",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.7.b",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 153,
+      "printed_page": "142",
+      "line_start": 46,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.7",
+    "summary": "Two More FSigma Sets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.TwoMoreFSigmaSets",
+    "dependencies": [
+      "C04.exercise.4.6.1.a",
+      "C04.exercise.4.6.1.b",
+      "C04.theorem.4.6.6",
+      "bridge.Chapter03.FSigma"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.definition.4.6.5",
+    "kind": "definition",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 154,
+      "printed_page": "143",
+      "line_start": 6,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 4.6.5",
+    "summary": "Local Oscillation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.definition_4_6_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.LocalOscillation",
+    "dependencies": [
+      "bridge.Chapter04.alphaContinuous"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.8",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 154,
+      "printed_page": "143",
+      "line_start": 19,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.8",
+    "summary": "Closed Oscillation Set.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ClosedOscillationSet",
+    "dependencies": [
+      "bridge.Chapter04.alphaContinuous",
+      "bridge.Chapter04.bad"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.4.6.6",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 154,
+      "printed_page": "143",
+      "line_start": 20,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 4.6.6",
+    "summary": "Discontinuities Are FSigma.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_4_6_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.DiscontinuitiesAreFSigma",
+    "dependencies": [
+      "C04.definition.4.6.4",
+      "C04.exercise.4.6.11",
+      "C04.exercise.4.6.8",
+      "bridge.Chapter03.FSigma",
+      "bridge.Chapter04.discontinuities"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.9",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 154,
+      "printed_page": "143",
+      "line_start": 28,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.9",
+    "summary": "Oscillation Inclusion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.OscillationInclusion",
+    "dependencies": [
+      "bridge.Chapter04.bad"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.10",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 154,
+      "printed_page": "143",
+      "line_start": 29,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.10",
+    "summary": "Continuous Small Oscillation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.ContinuousSmallOscillation",
+    "dependencies": [
+      "bridge.Chapter04.bad",
+      "bridge.Chapter04.discontinuities"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.exercise.4.6.11",
+    "kind": "exercise",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 154,
+      "printed_page": "143",
+      "line_start": 31,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 4.6.11",
+    "summary": "Oscillation Union.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.exercise_4_6_11",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.OscillationUnion",
+    "dependencies": [
+      "C04.exercise.4.6.10",
+      "bridge.Chapter04.alphaContinuous",
+      "bridge.Chapter04.bad",
+      "bridge.Chapter04.discontinuities"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P155L019",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 155,
+      "printed_page": "144",
+      "line_start": 9,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "No Reverse Thomae.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P155L019",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.NoReverseThomae",
+    "dependencies": [
+      "C03.exercise.3.5.6",
+      "C04.theorem.4.6.6",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter04.discontinuities"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P155L024",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 155,
+      "printed_page": "144",
+      "line_start": 23,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Young Converse.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P155L024",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.YoungConverse",
+    "dependencies": [
+      "C04.definition.4.6.4",
+      "bridge.Chapter03.FSigma",
+      "bridge.Chapter04.densePart",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter04.pulse",
+      "bridge.Chapter04.pulseBounds",
+      "bridge.Chapter04.pulseSummable",
+      "bridge.Chapter04.series",
+      "bridge.Chapter04.seriesContinuous",
+      "bridge.Chapter04.weight",
+      "bridge.Chapter04.weightPositive"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "mathlib_reference": "Set.Countable.dense_compl",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P155L035",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 155,
+      "printed_page": "144",
+      "line_start": 30,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Single Jump.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P155L035",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.SingleJump",
+    "dependencies": [
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter04.pulse",
+      "bridge.Chapter04.pulseBounds",
+      "bridge.Chapter04.steps",
+      "bridge.Chapter04.weight",
+      "bridge.Chapter04.weightPositive"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Jumps.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P155L043",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 155,
+      "printed_page": "144",
+      "line_start": 43,
+      "line_end": 55
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Step Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P155L043",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.StepSeries",
+    "dependencies": [
+      "C04.theorem.P155L035",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter04.pulse",
+      "bridge.Chapter04.pulseSummable",
+      "bridge.Chapter04.series",
+      "bridge.Chapter04.seriesContinuous",
+      "bridge.Chapter04.steps",
+      "bridge.Chapter04.weight",
+      "bridge.Chapter04.weightPositive"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Jumps.lean",
+    "mathlib_reference": "Summable.tsum_sub",
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C04.theorem.P155L056",
+    "kind": "theorem",
+    "chapter": 4,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 155,
+      "printed_page": "144",
+      "line_start": 55,
+      "line_end": 58
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Countable Jump Converse.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.theorem_P155L056",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter04.CountableJumpConverse",
+    "dependencies": [
+      "C04.exercise.4.6.5",
+      "C04.theorem.P155L043",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter04.jump"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Jumps.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
   }
 ]

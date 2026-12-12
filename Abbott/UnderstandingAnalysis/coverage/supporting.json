@@ -5113,5 +5113,585 @@
       "bridge.Chapter03.OpenCoverOf",
       "bridge.Chapter03.PunctureCover"
     ]
+  },
+  {
+    "id": "bridge.Chapter04.spike",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.spike",
+    "readable_alias": null,
+    "purpose": "Supporting result for Limits: spike.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Limits.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.mix",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.mix",
+    "readable_alias": null,
+    "purpose": "Supporting result for Dirichlet: mix.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.dirichlet",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.dirichlet",
+    "readable_alias": null,
+    "purpose": "Supporting result for Dirichlet: dirichlet.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.mix"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.mixLimits",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.mixLimits",
+    "readable_alias": null,
+    "purpose": "Supporting result for Dirichlet: mix Limits.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "status": "verified",
+    "dependencies": [
+      "C03.theorem.3.2.10",
+      "C03.theorem.P103L034",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter04.mix"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.mixContinuous",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.mixContinuous",
+    "readable_alias": null,
+    "purpose": "Supporting result for Dirichlet: mix Continuous.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.mix",
+      "bridge.Chapter04.mixLimits"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.thomae",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.thomae",
+    "readable_alias": null,
+    "purpose": "Supporting result for Dirichlet: thomae.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.largeDenominators",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.largeDenominators",
+    "readable_alias": null,
+    "purpose": "Supporting result for Dirichlet: large Denominators.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.approach",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.approach",
+    "readable_alias": null,
+    "purpose": "Supporting result for Dirichlet: approach.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.approachLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.approachLimit",
+    "readable_alias": null,
+    "purpose": "Supporting result for Dirichlet: approach Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Dirichlet.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.approach"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.responses",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.responses",
+    "readable_alias": null,
+    "purpose": "Supporting result for Challenges: responses.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.floorReal",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.floorReal",
+    "readable_alias": null,
+    "purpose": "Supporting result for Challenges: floor Real.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.floorBoundary",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.floorBoundary",
+    "readable_alias": null,
+    "purpose": "Supporting result for Challenges: floor Boundary.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.bad",
+      "bridge.Chapter04.floorReal",
+      "bridge.Chapter04.responses"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.sharpFloor",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.sharpFloor",
+    "readable_alias": null,
+    "purpose": "Supporting result for Challenges: sharp Floor.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.floorBoundary",
+      "bridge.Chapter04.floorReal",
+      "bridge.Chapter04.responses"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.reciprocalFloor",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.reciprocalFloor",
+    "readable_alias": null,
+    "purpose": "Supporting result for Challenges: reciprocal Floor.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.floorReal"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.sharpReciprocal",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.sharpReciprocal",
+    "readable_alias": null,
+    "purpose": "Supporting result for Challenges: sharp Reciprocal.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Challenges.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.floorBoundary",
+      "bridge.Chapter04.reciprocalFloor",
+      "bridge.Chapter04.responses"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.phase",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.phase",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: phase.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.phaseLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.phaseLimit",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: phase Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.phase"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.phaseSine",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.phaseSine",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: phase Sine.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.phase"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.signRatio",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.signRatio",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: sign Ratio.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.alternate",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.alternate",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: alternate.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.phaseParity",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.phaseParity",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: phase Parity.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.alternate",
+      "bridge.Chapter04.phase"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.cubeIso",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.cubeIso",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: cube Iso.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.cubeRoot",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.cubeRoot",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: cube Root.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.cubeIso"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.cubeInverse",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.cubeInverse",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: cube Inverse.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Oscillation.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.cubeIso",
+      "bridge.Chapter04.cubeRoot"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.OneAt",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.OneAt",
+    "readable_alias": null,
+    "purpose": "Supporting result for Counterexamples: One At.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.EqualAt",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.EqualAt",
+    "readable_alias": null,
+    "purpose": "Supporting result for Counterexamples: Equal At.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.LessAt",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.LessAt",
+    "readable_alias": null,
+    "purpose": "Supporting result for Counterexamples: Less At.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Counterexamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.ramp",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.ramp",
+    "readable_alias": null,
+    "purpose": "Supporting result for Applications: ramp.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.discontinuities",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.discontinuities",
+    "readable_alias": null,
+    "purpose": "Supporting result for Applications: discontinuities.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Applications.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.phaseInside",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.phaseInside",
+    "readable_alias": null,
+    "purpose": "Supporting result for Uniform: phase Inside.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.phase"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.uniformBoundedDomain",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.uniformBoundedDomain",
+    "readable_alias": null,
+    "purpose": "Supporting result for Uniform: uniform Bounded Domain.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "status": "verified",
+    "dependencies": [
+      "C04.theorem.4.4.7"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.growthObstruction",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.growthObstruction",
+    "readable_alias": null,
+    "purpose": "Supporting result for Uniform: growth Obstruction.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.extendClosure",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.extendClosure",
+    "readable_alias": null,
+    "purpose": "Supporting result for Uniform: extend Closure.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.attenuated",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.attenuated",
+    "readable_alias": null,
+    "purpose": "Supporting result for Images: attenuated.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Images.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.IVP",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.IVP",
+    "readable_alias": null,
+    "purpose": "Supporting result for Intermediate: IVP.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Intermediate.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.repeats",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.repeats",
+    "readable_alias": null,
+    "purpose": "Supporting result for Intermediate: repeats.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Intermediate.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.repeatedInterval",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.repeatedInterval",
+    "readable_alias": null,
+    "purpose": "Supporting result for Intermediate: repeated Interval.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Intermediate.lean",
+    "status": "verified",
+    "dependencies": [
+      "C04.theorem.4.5.1",
+      "bridge.Chapter04.repeats"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.halve",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.halve",
+    "readable_alias": null,
+    "purpose": "Supporting result for Completeness: halve.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Completeness.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.halveStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.halveStep",
+    "readable_alias": null,
+    "purpose": "Supporting result for Completeness: halve Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Completeness.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.halve"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.gridDecrease",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.gridDecrease",
+    "readable_alias": null,
+    "purpose": "Supporting result for Chords: grid Decrease.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Chords.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.jump",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.jump",
+    "readable_alias": null,
+    "purpose": "Supporting result for Discontinuities: jump.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.removable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.removable",
+    "readable_alias": null,
+    "purpose": "Supporting result for Discontinuities: removable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.essential",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.essential",
+    "readable_alias": null,
+    "purpose": "Supporting result for Discontinuities: essential.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.jump"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.alphaContinuous",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.alphaContinuous",
+    "readable_alias": null,
+    "purpose": "Supporting result for Discontinuities: alpha Continuous.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.bad",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.bad",
+    "readable_alias": null,
+    "purpose": "Supporting result for Discontinuities: bad.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Discontinuities.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.alphaContinuous"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.weight",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.weight",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: weight.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.pulse",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.pulse",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: pulse.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.weight"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.series",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.series",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.pulse"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.weightPositive",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.weightPositive",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: weight Positive.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.weight"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.weightSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.weightSummable",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: weight Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.weight"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.pulseBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.pulseBounds",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: pulse Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.pulse",
+      "bridge.Chapter04.weight",
+      "bridge.Chapter04.weightPositive"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.pulseSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.pulseSummable",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: pulse Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.pulse",
+      "bridge.Chapter04.pulseBounds",
+      "bridge.Chapter04.weightSummable"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.seriesContinuous",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.seriesContinuous",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: series Continuous.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.pulse",
+      "bridge.Chapter04.pulseBounds",
+      "bridge.Chapter04.series",
+      "bridge.Chapter04.weightSummable"
+    ]
+  },
+  {
+    "id": "bridge.Chapter04.densePart",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.densePart",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: dense Part.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Series.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.steps",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.steps",
+    "readable_alias": null,
+    "purpose": "Supporting result for Jumps: steps.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Jumps.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter04.separatedGrowth",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter04.separatedGrowth",
+    "readable_alias": null,
+    "purpose": "Supporting result for Witnesses: separated Growth.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Witnesses.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]
