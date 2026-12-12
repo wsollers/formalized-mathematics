@@ -1705,9 +1705,9 @@
     ]
   },
   "68": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
     "source_text_sha256": "695d7cbdcfbfed507f56bd8c156715141edf287d755dcfceabae3e854f0241e4",
     "item_ids": [
       "C02.exercise.2.3.12.b",
@@ -1718,7 +1718,12 @@
       "C02.exercise.2.3.13.b.ii",
       "C02.exercise.2.3.13.c",
       "C02.exercise.2.3.13.d",
-      "C02.exercise.2.3.13.e"
+      "C02.exercise.2.3.13.e",
+      "C02.definition.2.4.1.i",
+      "C02.definition.2.4.1.ii",
+      "C02.definition.2.4.1.iii",
+      "C02.theorem.2.4.2",
+      "C02.theorem.P068L058"
     ],
     "excluded_ids": [
       "P068L001",
@@ -1728,7 +1733,195 @@
       "P068L022",
       "P068L024",
       "P068L026",
-      "P068L028"
+      "P068L028",
+      "P068L039",
+      "P068L041",
+      "P068L044"
+    ]
+  },
+  "69": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "source_text_sha256": "f48b004d3459b6abc91c5875bd7e98d7642abb044d1a255c8306170ae1eb96c9",
+    "item_ids": [
+      "C02.definition.2.4.3",
+      "C02.example.2.4.4"
+    ],
+    "excluded_ids": [
+      "P069L001",
+      "P069L003",
+      "P069L005",
+      "P069L007",
+      "P069L011",
+      "P069L013",
+      "P069L015",
+      "P069L017",
+      "P069L019",
+      "P069L021",
+      "P069L036",
+      "P069L038",
+      "P069L040",
+      "P069L043",
+      "P069L049",
+      "P069L051",
+      "P069L053",
+      "P069L055",
+      "P069L057",
+      "P069L059",
+      "P069L061"
+    ]
+  },
+  "70": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "source_text_sha256": "21e4ec8a65695c9d151415db8cd11343071544e6b155f2b8847f37eb368f0b6b",
+    "item_ids": [
+      "C02.theorem.P070L063",
+      "C02.example.2.4.5",
+      "C02.theorem.P070L097",
+      "C02.theorem.P070L178",
+      "C02.theorem.P070L182"
+    ],
+    "excluded_ids": [
+      "P070L001",
+      "P070L003",
+      "P070L005",
+      "P070L009",
+      "P070L015",
+      "P070L040",
+      "P070L061",
+      "P070L063",
+      "P070L074",
+      "P070L080",
+      "P070L091",
+      "P070L106",
+      "P070L112",
+      "P070L139",
+      "P070L161"
+    ]
+  },
+  "71": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "source_text_sha256": "dea3eb3daafbc40b3c5c8999bcc9de18a1c15bf560e34fc9602c9ccfa08c2e46",
+    "item_ids": [
+      "C02.theorem.2.4.6",
+      "C02.theorem.P071L045",
+      "C02.corollary.2.4.7",
+      "C02.exercise.2.4.1.a"
+    ],
+    "excluded_ids": [
+      "P071L001",
+      "P071L003",
+      "P071L005",
+      "P071L015",
+      "P071L017",
+      "P071L019",
+      "P071L021",
+      "P071L024",
+      "P071L026",
+      "P071L028",
+      "P071L030",
+      "P071L032",
+      "P071L043",
+      "P071L047",
+      "P071L065",
+      "P071L068",
+      "P071L071",
+      "P071L073"
+    ]
+  },
+  "72": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "source_text_sha256": "9c761f25a5e0571b8d747e8fec58357e6679fb943207e4c7aa793ece4d0670e4",
+    "item_ids": [
+      "C02.exercise.2.4.1.b",
+      "C02.exercise.2.4.1.c",
+      "C02.exercise.2.4.2.a",
+      "C02.exercise.2.4.2.b",
+      "C02.exercise.2.4.3.a",
+      "C02.exercise.2.4.3.b",
+      "C02.exercise.2.4.4.a",
+      "C02.exercise.2.4.4.b",
+      "C02.exercise.2.4.5.a"
+    ],
+    "excluded_ids": [
+      "P072L001",
+      "P072L003",
+      "P072L005",
+      "P072L011",
+      "P072L014",
+      "P072L022",
+      "P072L026",
+      "P072L033",
+      "P072L038",
+      "P072L044",
+      "P072L046",
+      "P072L057"
+    ]
+  },
+  "73": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "source_text_sha256": "9100fa2880dd8f8a9aa1230472e848f6da5820805e743fc8a15d82de6482537e",
+    "item_ids": [
+      "C02.exercise.2.4.5.b",
+      "C02.exercise.2.4.6.a",
+      "C02.exercise.2.4.6.b",
+      "C02.exercise.2.4.7.a",
+      "C02.exercise.2.4.7.b",
+      "C02.exercise.2.4.7.c.i",
+      "C02.exercise.2.4.7.c.ii",
+      "C02.exercise.2.4.7.d",
+      "C02.exercise.2.4.8.a",
+      "C02.exercise.2.4.8.b",
+      "C02.exercise.2.4.8.c",
+      "C02.exercise.2.4.9",
+      "C02.definition.P073L075"
+    ],
+    "excluded_ids": [
+      "P073L001",
+      "P073L004",
+      "P073L006",
+      "P073L009",
+      "P073L016",
+      "P073L019",
+      "P073L021",
+      "P073L023",
+      "P073L027",
+      "P073L042",
+      "P073L048",
+      "P073L075",
+      "P073L078",
+      "P073L081",
+      "P073L083"
+    ]
+  },
+  "74": {
+    "status": "in-progress",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "source_text_sha256": "830f92bdf7d04b397ed5b2d5581ee9d8848d5f686c54172a68666273905767a3",
+    "item_ids": [
+      "C02.exercise.2.4.10.a.i",
+      "C02.exercise.2.4.10.a.ii",
+      "C02.exercise.2.4.10.b",
+      "C02.theorem.P074L027"
+    ],
+    "excluded_ids": [
+      "P074L001",
+      "P074L003",
+      "P074L005",
+      "P074L009",
+      "P074L011",
+      "P074L013",
+      "P074L015"
     ]
   }
 }

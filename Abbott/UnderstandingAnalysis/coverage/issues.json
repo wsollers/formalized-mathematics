@@ -118,5 +118,11 @@
     "status": "open",
     "issue": "The source says any consistent arithmetic axiom system is incomplete, omitting effective axiomatizability and sufficient expressive strength.",
     "resolution": "Not asserted as a Lean theorem. A precise metatheoretic statement and proof remain required; no substitute axioms or weakened theorem is counted as verification."
+  },
+  {
+    "id": "harmonic-strict-power-bound",
+    "status": "resolved",
+    "issue": "The displayed strict estimate s_(2^k)>1+k/2 fails at k=0 and k=1, where equality holds.",
+    "resolution": "Prove the weak estimate for every natural k and the strict estimate for k>=2; this restriction matches the nontrivial grouped blocks in the displayed argument. Harmonic divergence and unboundedness are separately proved."
   }
 ]

@@ -1430,5 +1430,647 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/IteratedLimits.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.BoundedSequenceOrderBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.BoundedSequenceOrderBounds",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Bounded Sequence Order Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "bridge.BoundedSequence"
+    ]
+  },
+  {
+    "id": "bridge.PositivePartialSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositivePartialSum",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Positive Partial Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveCountTendstoIffNat",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveCountTendstoIffNat",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Positive Count Tendsto Iff Nat.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "bridge.PositiveValTendsto"
+    ]
+  },
+  {
+    "id": "bridge.NonnegativeSeriesHasSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NonnegativeSeriesHasSum",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Nonnegative Series Has Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "bridge.PositiveCountTendstoIffNat"
+    ]
+  },
+  {
+    "id": "bridge.NonnegativeSeriesSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NonnegativeSeriesSummable",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Nonnegative Series Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "bridge.NonnegativeSeriesHasSum"
+    ]
+  },
+  {
+    "id": "bridge.PositivePartialSumMonotone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositivePartialSumMonotone",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Positive Partial Sum Monotone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.1.i",
+      "bridge.PositivePartialSum"
+    ]
+  },
+  {
+    "id": "bridge.ZeroExtendedPositiveSequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ZeroExtendedPositiveSequence",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Zero Extended Positive Sequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ZeroExtensionAtPositive",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ZeroExtensionAtPositive",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Zero Extension At Positive.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ZeroExtendedPositiveSequence"
+    ]
+  },
+  {
+    "id": "bridge.ZeroExtensionSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ZeroExtensionSummable",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Zero Extension Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ZeroExtendedPositiveSequence"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalSquareSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareSum",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Reciprocal Square Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.HarmonicSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicSum",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Harmonic Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ReciprocalSquareSumStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareSumStep",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Reciprocal Square Sum Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ReciprocalSquareSum"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalSquareImprovedBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareImprovedBound",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Reciprocal Square Improved Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ReciprocalSquareSum",
+      "bridge.ReciprocalSquareSumStep"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalSquareUniformBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareUniformBound",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Reciprocal Square Uniform Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ReciprocalSquareImprovedBound",
+      "bridge.ReciprocalSquareSum"
+    ]
+  },
+  {
+    "id": "bridge.HarmonicDoublingBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicDoublingBound",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Harmonic Doubling Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.HarmonicSum"
+    ]
+  },
+  {
+    "id": "bridge.HarmonicPowerBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPowerBound",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Harmonic Power Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.HarmonicDoublingBound",
+      "bridge.HarmonicSum"
+    ]
+  },
+  {
+    "id": "bridge.PositiveIterate",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveIterate",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Positive Iterate.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveIterateInitial",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveIterateInitial",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Positive Iterate Initial.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveIterate"
+    ]
+  },
+  {
+    "id": "bridge.PositiveIterateRecurrence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveIterateRecurrence",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Positive Iterate Recurrence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveIterate"
+    ]
+  },
+  {
+    "id": "bridge.PositiveIterateLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveIterateLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Positive Iterate Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveIterate"
+    ]
+  },
+  {
+    "id": "bridge.IterateInInterval",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.IterateInInterval",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Iterate In Interval.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.IterateConverges",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.IterateConverges",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Iterate Converges.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.IterateInInterval",
+      "bridge.PositiveIterate",
+      "bridge.PositiveIterateLimit"
+    ]
+  },
+  {
+    "id": "bridge.IterateLimitFixedPoint",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.IterateLimitFixedPoint",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Iterate Limit Fixed Point.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveIterate",
+      "bridge.PositiveIterateLimit"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalFourSequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalFourSequence",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Reciprocal Four Sequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveIterate"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalFourConverges",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalFourConverges",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Reciprocal Four Converges.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.IterateConverges",
+      "bridge.ReciprocalFourSequence"
+    ]
+  },
+  {
+    "id": "bridge.ReflectionSequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReflectionSequence",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Reflection Sequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSigns"
+    ]
+  },
+  {
+    "id": "bridge.ReflectionInitialAndStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReflectionInitialAndStep",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Reflection Initial And Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSigns",
+      "bridge.ReflectionSequence"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalThreeSequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalThreeSequence",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Reciprocal Three Sequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveIterate"
+    ]
+  },
+  {
+    "id": "bridge.NestedAdditiveRadicals",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NestedAdditiveRadicals",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Nested Additive Radicals.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveIterate"
+    ]
+  },
+  {
+    "id": "bridge.NestedMultiplicativeRadicals",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NestedMultiplicativeRadicals",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Nested Multiplicative Radicals.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveIterate"
+    ]
+  },
+  {
+    "id": "bridge.MonotoneConvergencePrinciple",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.MonotoneConvergencePrinciple",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Monotone Convergence Principle.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneConsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.1.iii",
+      "bridge.BoundedSequence"
+    ]
+  },
+  {
+    "id": "bridge.NewtonSquareRoot",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonSquareRoot",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Newton Square Root.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveIterate"
+    ]
+  },
+  {
+    "id": "bridge.NewtonStepBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonStepBounds",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Newton Step Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NewtonIterationBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonIterationBounds",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Newton Iteration Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.IterateInInterval",
+      "bridge.NewtonStepBounds"
+    ]
+  },
+  {
+    "id": "bridge.NewtonIterationAntitone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonIterationAntitone",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Newton Iteration Antitone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.NewtonIterationBounds",
+      "bridge.NewtonStepBounds"
+    ]
+  },
+  {
+    "id": "bridge.NewtonIterationConverges",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonIterationConverges",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Newton Iteration Converges.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.IterateLimitFixedPoint",
+      "bridge.NewtonIterationAntitone",
+      "bridge.NewtonIterationBounds",
+      "bridge.NewtonSquareRoot",
+      "bridge.PositiveIterate",
+      "bridge.PositiveIterateLimit"
+    ]
+  },
+  {
+    "id": "bridge.NewtonPositiveParameter",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonPositiveParameter",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Newton Positive Parameter.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.NewtonIterationConverges",
+      "bridge.NewtonSquareRoot"
+    ]
+  },
+  {
+    "id": "bridge.GeometricArithmeticBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GeometricArithmeticBounds",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Geometric Arithmetic Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AgmIterate",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmIterate",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Agm Iterate.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AgmIterateBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmIterateBounds",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Agm Iterate Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AgmIterate",
+      "bridge.GeometricArithmeticBounds"
+    ]
+  },
+  {
+    "id": "bridge.AgmFirstMonotone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmFirstMonotone",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Agm First Monotone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AgmIterate",
+      "bridge.AgmIterateBounds",
+      "bridge.GeometricArithmeticBounds"
+    ]
+  },
+  {
+    "id": "bridge.AgmSecondAntitone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmSecondAntitone",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Agm Second Antitone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AgmIterate",
+      "bridge.AgmIterateBounds",
+      "bridge.GeometricArithmeticBounds"
+    ]
+  },
+  {
+    "id": "bridge.AgmLowerSequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmLowerSequence",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Agm Lower Sequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AgmIterate"
+    ]
+  },
+  {
+    "id": "bridge.AgmUpperSequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmUpperSequence",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Agm Upper Sequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AgmIterate"
+    ]
+  },
+  {
+    "id": "bridge.AgmInitialAndRecurrence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmInitialAndRecurrence",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Agm Initial And Recurrence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AgmIterate",
+      "bridge.AgmLowerSequence",
+      "bridge.AgmUpperSequence"
+    ]
+  },
+  {
+    "id": "bridge.TailSupremum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TailSupremum",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Tail Supremum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TailInfimum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TailInfimum",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Tail Infimum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TailRangeNonempty",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TailRangeNonempty",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Tail Range Nonempty.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TailRangeBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TailRangeBounds",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Tail Range Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.BoundedSequence",
+      "bridge.BoundedSequenceOrderBounds"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingSignsBounded",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSignsBounded",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Alternating Signs Bounded.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "bridge.AlternatingSigns",
+      "bridge.BoundedSequence"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingTailExtrema",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingTailExtrema",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Alternating Tail Extrema.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingSignsBounded",
+      "bridge.AlternatingSignsEven",
+      "bridge.AlternatingSignsOdd",
+      "bridge.TailInfimum",
+      "bridge.TailRangeBounds",
+      "bridge.TailRangeNonempty",
+      "bridge.TailSupremum"
+    ]
+  },
+  {
+    "id": "bridge.GeometricHalfPartialSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GeometricHalfPartialSum",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Geometric Half Partial Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ExplicitSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.TelescopingReciprocalPartialSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TelescopingReciprocalPartialSum",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Telescoping Reciprocal Partial Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ExplicitSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.LogarithmicPartialSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.LogarithmicPartialSum",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Logarithmic Partial Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ExplicitSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ProductPlusOneLowerBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ProductPlusOneLowerBound",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Product Plus One Lower Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ProductPlusOneExponentialBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ProductPlusOneExponentialBound",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Product Plus One Exponential Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ProductPlusOneMonotone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ProductPlusOneMonotone",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Product Plus One Monotone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.1.i",
+      "C02.definition.P073L075"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalProductFormula",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalProductFormula",
+    "readable_alias": null,
+    "purpose": "Section 2.4 supporting construction or proof: Reciprocal Product Formula.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

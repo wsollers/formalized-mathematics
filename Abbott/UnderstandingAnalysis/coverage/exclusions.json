@@ -4586,5 +4586,619 @@
       "C02.exercise.2.3.13.d",
       "C02.exercise.2.3.13.e"
     ]
+  },
+  "P068L039": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P068L041": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P068L044": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.2.4.1.i",
+      "C02.definition.2.4.1.ii",
+      "C02.definition.2.4.1.iii",
+      "C02.theorem.2.4.2",
+      "C02.theorem.P068L058"
+    ]
+  },
+  "P069L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P069L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P069L005": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P069L007": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P069L011": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P069L013": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P069L015": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P069L017": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P069L019": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P069L021": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.2.4.3"
+    ]
+  },
+  "P069L036": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.2.4.3"
+    ]
+  },
+  "P069L038": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.2.4.3"
+    ]
+  },
+  "P069L040": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.2.4.3"
+    ]
+  },
+  "P069L043": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.2.4.3"
+    ]
+  },
+  "P069L049": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.4.4"
+    ]
+  },
+  "P069L051": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.4.4"
+    ]
+  },
+  "P069L053": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.4.4"
+    ]
+  },
+  "P069L055": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.4.4"
+    ]
+  },
+  "P069L057": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.4.4"
+    ]
+  },
+  "P069L059": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.4.4"
+    ]
+  },
+  "P069L061": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.4.4"
+    ]
+  },
+  "P070L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P070L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P070L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L063"
+    ]
+  },
+  "P070L009": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L063"
+    ]
+  },
+  "P070L015": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L063"
+    ]
+  },
+  "P070L040": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L063"
+    ]
+  },
+  "P070L061": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L063"
+    ]
+  },
+  "P070L063": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L063",
+      "C02.example.2.4.5"
+    ]
+  },
+  "P070L074": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.4.5"
+    ]
+  },
+  "P070L080": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.4.5",
+      "C02.theorem.P070L097"
+    ]
+  },
+  "P070L091": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L097"
+    ]
+  },
+  "P070L106": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L097",
+      "C02.theorem.P070L178"
+    ]
+  },
+  "P070L112": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L178"
+    ]
+  },
+  "P070L139": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L178"
+    ]
+  },
+  "P070L161": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P070L178",
+      "C02.theorem.P070L182"
+    ]
+  },
+  "P071L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P071L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P071L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.4.6"
+    ]
+  },
+  "P071L015": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.4.6"
+    ]
+  },
+  "P071L017": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.4.6"
+    ]
+  },
+  "P071L019": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.4.6"
+    ]
+  },
+  "P071L021": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P071L024": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P071L026": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P071L028": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P071L030": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P071L032": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P071L045"
+    ]
+  },
+  "P071L043": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P071L045"
+    ]
+  },
+  "P071L047": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.corollary.2.4.7"
+    ]
+  },
+  "P071L065": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.1.a"
+    ]
+  },
+  "P071L068": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.1.a"
+    ]
+  },
+  "P071L071": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.1.a"
+    ]
+  },
+  "P071L073": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.1.a"
+    ]
+  },
+  "P072L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P072L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P072L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.1.b",
+      "C02.exercise.2.4.1.c",
+      "C02.exercise.2.4.2.a"
+    ]
+  },
+  "P072L011": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.2.a"
+    ]
+  },
+  "P072L014": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.2.a",
+      "C02.exercise.2.4.2.b",
+      "C02.exercise.2.4.3.a"
+    ]
+  },
+  "P072L022": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.3.a"
+    ]
+  },
+  "P072L026": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.3.a"
+    ]
+  },
+  "P072L033": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.3.a",
+      "C02.exercise.2.4.3.b"
+    ]
+  },
+  "P072L038": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.3.b"
+    ]
+  },
+  "P072L044": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.3.b"
+    ]
+  },
+  "P072L046": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.4.a",
+      "C02.exercise.2.4.4.b",
+      "C02.exercise.2.4.5.a"
+    ]
+  },
+  "P072L057": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.5.a"
+    ]
+  },
+  "P073L001": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.5.b"
+    ]
+  },
+  "P073L004": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.5.b"
+    ]
+  },
+  "P073L006": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.5.b"
+    ]
+  },
+  "P073L009": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.6.a",
+      "C02.exercise.2.4.6.b"
+    ]
+  },
+  "P073L016": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.6.b"
+    ]
+  },
+  "P073L019": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.6.b"
+    ]
+  },
+  "P073L021": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.6.b"
+    ]
+  },
+  "P073L023": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.6.b"
+    ]
+  },
+  "P073L027": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.6.b",
+      "C02.exercise.2.4.7.a",
+      "C02.exercise.2.4.7.b",
+      "C02.exercise.2.4.7.c.i",
+      "C02.exercise.2.4.7.c.ii",
+      "C02.exercise.2.4.7.d",
+      "C02.exercise.2.4.8.a",
+      "C02.exercise.2.4.8.b",
+      "C02.exercise.2.4.8.c"
+    ]
+  },
+  "P073L042": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.8.a",
+      "C02.exercise.2.4.8.b",
+      "C02.exercise.2.4.8.c"
+    ]
+  },
+  "P073L048": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.8.a",
+      "C02.exercise.2.4.8.b",
+      "C02.exercise.2.4.8.c",
+      "C02.exercise.2.4.9",
+      "C02.definition.P073L075"
+    ]
+  },
+  "P073L075": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P073L075"
+    ]
+  },
+  "P073L078": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P073L075"
+    ]
+  },
+  "P073L081": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P073L075"
+    ]
+  },
+  "P073L083": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P073L075"
+    ]
+  },
+  "P074L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P074L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P074L005": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P074L009": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P074L011": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P074L013": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P074L015": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.4.10.a.i",
+      "C02.exercise.2.4.10.a.ii",
+      "C02.exercise.2.4.10.b",
+      "C02.theorem.P074L027"
+    ]
   }
 }

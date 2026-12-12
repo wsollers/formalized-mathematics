@@ -130,3 +130,15 @@ proved equivalent to the book’s common-threshold definition. Joint and iterate
 limits are distinguished, including the oscillatory counterexample with no
 inner limits. Rational approximants are explicit chosen rational points in
 shrinking intervals; their convergence supplies the irrational-limit example.
+
+Section 2.4: monotonicity is Mathlib Monotone/Antitone with successor bridges.
+The ordered-series definition is Tendsto of positive partial sums; equivalence
+with HasSum/Summable is proved under nonnegativity. Condensation retains its
+zero-based condensed index and positive original index. Recursive examples use
+function iteration with initial-term and successor identities. Exercise 2.4.4
+takes MCT explicitly as a premise and proves Archimedean/NIP consequences.
+Newton iteration covers every nonnegative radicand, including zero separately.
+AGM sequences preserve the source paired recurrence. Tail extrema converge to
+Mathlib limsup/liminf. Infinite products use finite partial products; exponential
+bounds prove equivalence to nonnegative series convergence. The strict harmonic
+power bound is restricted to k>=2, with a global weak bound and divergence proof.

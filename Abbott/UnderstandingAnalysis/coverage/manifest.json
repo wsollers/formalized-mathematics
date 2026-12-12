@@ -532,49 +532,49 @@
       "printed_page": "56",
       "source_text_sha256": "695d7cbdcfbfed507f56bd8c156715141edf287d755dcfceabae3e854f0241e4",
       "line_count": 59,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 69,
       "printed_page": "57",
       "source_text_sha256": "f48b004d3459b6abc91c5875bd7e98d7642abb044d1a255c8306170ae1eb96c9",
       "line_count": 68,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 70,
       "printed_page": "58",
       "source_text_sha256": "21e4ec8a65695c9d151415db8cd11343071544e6b155f2b8847f37eb368f0b6b",
       "line_count": 185,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 71,
       "printed_page": "59",
       "source_text_sha256": "dea3eb3daafbc40b3c5c8999bcc9de18a1c15bf560e34fc9602c9ccfa08c2e46",
       "line_count": 75,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 72,
       "printed_page": "60",
       "source_text_sha256": "9c761f25a5e0571b8d747e8fec58357e6679fb943207e4c7aa793ece4d0670e4",
       "line_count": 66,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 73,
       "printed_page": "61",
       "source_text_sha256": "9100fa2880dd8f8a9aa1230472e848f6da5820805e743fc8a15d82de6482537e",
       "line_count": 84,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 74,
       "printed_page": "62",
       "source_text_sha256": "830f92bdf7d04b397ed5b2d5581ee9d8848d5f686c54172a68666273905767a3",
       "line_count": 105,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 75,
@@ -83851,1733 +83851,1103 @@
       "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P068L039",
-      "kind": "source-candidate",
+      "id": "C02.definition.2.4.1.i",
+      "kind": "definition",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 68,
         "printed_page": "56",
-        "line_start": 39,
-        "line_end": 39
+        "line_start": 48,
+        "line_end": 50
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Definition 2.4.1",
+      "summary": "Increasing Sequence Successor Definition.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_4_1_i",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.IncreasingSequenceSuccessorDefinition",
+      "dependencies": [
+        "bridge.PositiveAntitoneOfSucc"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P068L041",
-      "kind": "source-candidate",
+      "id": "C02.definition.2.4.1.ii",
+      "kind": "definition",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 68,
         "printed_page": "56",
-        "line_start": 41,
-        "line_end": 42
+        "line_start": 48,
+        "line_end": 50
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Definition 2.4.1",
+      "summary": "Decreasing Sequence Successor Definition.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_4_1_ii",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DecreasingSequenceSuccessorDefinition",
+      "dependencies": [
+        "bridge.PositiveAntitoneOfSucc"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P068L044",
-      "kind": "source-candidate",
+      "id": "C02.definition.2.4.1.iii",
+      "kind": "definition",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 68,
         "printed_page": "56",
-        "line_start": 44,
+        "line_start": 48,
+        "line_end": 50
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Definition 2.4.1",
+      "summary": "Monotone Sequence.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_4_1_iii",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.MonotoneSequence",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+    },
+    {
+      "id": "C02.theorem.2.4.2",
+      "kind": "theorem",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 68,
+        "printed_page": "56",
+        "line_start": 51,
+        "line_end": 51
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Theorem 2.4.2",
+      "summary": "Monotone Convergence Theorem.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_4_2",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.MonotoneConvergenceTheorem",
+      "dependencies": [
+        "C02.definition.2.4.1.iii",
+        "bridge.BoundedSequence",
+        "bridge.BoundedSequenceOrderBounds"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+    },
+    {
+      "id": "C02.theorem.P068L058",
+      "kind": "theorem",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 68,
+        "printed_page": "56",
+        "line_start": 52,
         "line_end": 58
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Increasing Bounded Sequence Converges To Supremum.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P068L058",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.IncreasingBoundedSequenceConvergesToSupremum",
+      "dependencies": [
+        "bridge.BoundedSequence",
+        "bridge.BoundedSequenceOrderBounds"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "mathlib_reference": "Set.range",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P069L001",
-      "kind": "source-candidate",
+      "id": "C02.definition.2.4.3",
+      "kind": "definition",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 69,
         "printed_page": "57",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L003",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L005",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L007",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 7,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L011",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 11,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L013",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 13,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L015",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 15,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L017",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 17,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L019",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 19,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L021",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 21,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L036",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 36,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L038",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 38,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L040",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 40,
-        "line_end": 41
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L043",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 43,
+        "line_start": 31,
         "line_end": 47
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Definition 2.4.3",
+      "summary": "Ordered Series Sum.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_4_3",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.OrderedSeriesSum",
+      "dependencies": [
+        "bridge.PositivePartialSum"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P069L049",
-      "kind": "source-candidate",
+      "id": "C02.example.2.4.4",
+      "kind": "example",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 69,
         "printed_page": "57",
         "line_start": 49,
-        "line_end": 49
+        "line_end": 68
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Example 2.4.4",
+      "summary": "Reciprocal Square Series Converges Below Two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_4_4",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareSeriesConvergesBelowTwo",
+      "dependencies": [
+        "C02.corollary.2.4.7",
+        "C02.definition.2.4.3",
+        "bridge.NonnegativeSeriesHasSum",
+        "bridge.NonnegativeSeriesSummable",
+        "bridge.PositivePartialSum",
+        "bridge.ReciprocalSquareSum",
+        "bridge.ReciprocalSquareUniformBound"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "mathlib_reference": "Nat.succPNat_coe; Real.rpow_two",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P069L051",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 51,
-        "line_end": 51
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L053",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 53,
-        "line_end": 53
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L055",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 55,
-        "line_end": 55
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L057",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 57,
-        "line_end": 57
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L059",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 59,
-        "line_end": 59
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P069L061",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 69,
-        "printed_page": "57",
-        "line_start": 61,
-        "line_end": 67
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L001",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 70,
-        "printed_page": "58",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L003",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 70,
-        "printed_page": "58",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L005",
-      "kind": "source-candidate",
+      "id": "C02.theorem.P070L063",
+      "kind": "theorem",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 70,
         "printed_page": "58",
         "line_start": 5,
-        "line_end": 7
+        "line_end": 70
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Reciprocal Square Partial Sums Are Below Two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P070L063",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquarePartialSumsAreBelowTwo",
+      "dependencies": [
+        "bridge.PositivePartialSum",
+        "bridge.ReciprocalSquareSum",
+        "bridge.ReciprocalSquareUniformBound"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "mathlib_reference": "Nat.succPNat_coe",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P070L009",
-      "kind": "source-candidate",
+      "id": "C02.example.2.4.5",
+      "kind": "example",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 70,
         "printed_page": "58",
-        "line_start": 9,
-        "line_end": 13
+        "line_start": 71,
+        "line_end": 84
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Example 2.4.5",
+      "summary": "Harmonic Series Diverges.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_4_5",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicSeriesDiverges",
+      "dependencies": [
+        "C02.corollary.2.4.7",
+        "C02.definition.2.4.3"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "mathlib_reference": "Real.rpow_one",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P070L015",
-      "kind": "source-candidate",
+      "id": "C02.theorem.P070L097",
+      "kind": "theorem",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 70,
         "printed_page": "58",
-        "line_start": 15,
-        "line_end": 33
+        "line_start": 85,
+        "line_end": 106
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "First Harmonic Partial Sums Exceed Proposed Bounds.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P070L097",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.FirstHarmonicPartialSumsExceedProposedBounds",
+      "dependencies": [
+        "bridge.HarmonicSum"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P070L040",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 70,
-        "printed_page": "58",
-        "line_start": 40,
-        "line_end": 59
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L061",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 70,
-        "printed_page": "58",
-        "line_start": 61,
-        "line_end": 61
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L063",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 70,
-        "printed_page": "58",
-        "line_start": 63,
-        "line_end": 72
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L074",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 70,
-        "printed_page": "58",
-        "line_start": 74,
-        "line_end": 78
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L080",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 70,
-        "printed_page": "58",
-        "line_start": 80,
-        "line_end": 86
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L091",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 70,
-        "printed_page": "58",
-        "line_start": 91,
-        "line_end": 104
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L106",
-      "kind": "source-candidate",
+      "id": "C02.theorem.P070L178",
+      "kind": "theorem",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 70,
         "printed_page": "58",
         "line_start": 106,
-        "line_end": 106
+        "line_end": 181
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Harmonic Power Of Two Subsequence Lower Bound.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P070L178",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPowerOfTwoSubsequenceLowerBound",
+      "dependencies": [
+        "bridge.HarmonicDoublingBound",
+        "bridge.HarmonicSum"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "mathlib_reference": "Nat.exists_eq_add_of_le",
+      "representation_note": "Strict inequality requires k>=2; all k satisfy the supporting weak estimate. Do not assert the false strict inequality at zero or one.",
+      "issue_id": "harmonic-strict-power-bound"
     },
     {
-      "id": "P070L112",
-      "kind": "source-candidate",
+      "id": "C02.theorem.P070L182",
+      "kind": "theorem",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 70,
         "printed_page": "58",
-        "line_start": 112,
-        "line_end": 133
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L139",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 70,
-        "printed_page": "58",
-        "line_start": 139,
-        "line_end": 157
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P070L161",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 70,
-        "printed_page": "58",
-        "line_start": 161,
+        "line_start": 181,
         "line_end": 184
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Harmonic Partial Sums Eventually Exceed Every Real Bound.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P070L182",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPartialSumsEventuallyExceedEveryRealBound",
+      "dependencies": [
+        "C02.example.2.4.5",
+        "bridge.NonnegativeSeriesSummable",
+        "bridge.PositivePartialSum",
+        "bridge.PositiveValTendsto"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "mathlib_reference": "Equiv.pnatEquivNat; Equiv.summable_iff",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P071L001",
-      "kind": "source-candidate",
+      "id": "C02.theorem.2.4.6",
+      "kind": "theorem",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 71,
         "printed_page": "59",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L003",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L005",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 5,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L015",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 15,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L017",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 17,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L019",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 19,
+        "line_start": 7,
         "line_end": 19
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Theorem 2.4.6",
+      "summary": "Cauchy Condensation Test.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_4_6",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CauchyCondensationTest",
+      "dependencies": [
+        "C02.definition.2.4.3",
+        "bridge.NonnegativeSeriesSummable",
+        "bridge.ZeroExtendedPositiveSequence",
+        "bridge.ZeroExtensionAtPositive",
+        "bridge.ZeroExtensionSummable"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P071L021",
-      "kind": "source-candidate",
+      "id": "C02.theorem.P071L045",
+      "kind": "theorem",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 71,
         "printed_page": "59",
-        "line_start": 21,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L024",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 24,
-        "line_end": 24
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L026",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 26,
-        "line_end": 26
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L028",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 28,
-        "line_end": 28
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L030",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 30,
-        "line_end": 30
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L032",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 32,
-        "line_end": 41
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L043",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 43,
+        "line_start": 39,
         "line_end": 45
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Condensation Blocks Bound Original Partial Sums.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P071L045",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CondensationBlocksBoundOriginalPartialSums",
+      "dependencies": [
+        "bridge.ZeroExtendedPositiveSequence",
+        "bridge.ZeroExtensionAtPositive"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P071L047",
-      "kind": "source-candidate",
+      "id": "C02.corollary.2.4.7",
+      "kind": "corollary",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 71,
         "printed_page": "59",
-        "line_start": 47,
+        "line_start": 61,
         "line_end": 63
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Corollary 2.4.7",
+      "summary": "Real Power Series Converges Exactly Above One.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.corollary_2_4_7",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RealPowerSeriesConvergesExactlyAboveOne",
+      "dependencies": [
+        "C02.definition.2.4.3",
+        "bridge.NonnegativeSeriesSummable"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "mathlib_reference": "Equiv.pnatEquivNat; Equiv.summable_iff; Nat.cast_add; Nat.cast_one; Real.summable_one_div_nat_add_rpow",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P071L065",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.1.a",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 71,
         "printed_page": "59",
-        "line_start": 65,
-        "line_end": 66
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L068",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 68,
-        "line_end": 69
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L071",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 71,
-        "line_end": 71
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P071L073",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 71,
-        "printed_page": "59",
-        "line_start": 73,
+        "line_start": 66,
         "line_end": 74
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.1",
+      "summary": "Reciprocal Four Recursion Converges.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_1_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalFourRecursionConverges",
+      "dependencies": [
+        "bridge.ReciprocalFourConverges",
+        "bridge.ReciprocalFourSequence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P072L001",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 72,
-        "printed_page": "60",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P072L003",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 72,
-        "printed_page": "60",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P072L005",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.1.b",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 72,
         "printed_page": "60",
         "line_start": 5,
-        "line_end": 9
+        "line_end": 6
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.1",
+      "summary": "Shifted Reciprocal Four Sequence Has Same Limit.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_1_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ShiftedReciprocalFourSequenceHasSameLimit",
+      "dependencies": [
+        "bridge.PositiveIndexTendsto",
+        "bridge.ReciprocalFourSequence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P072L011",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.1.c",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 72,
         "printed_page": "60",
-        "line_start": 11,
-        "line_end": 12
+        "line_start": 7,
+        "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.1",
+      "summary": "Reciprocal Four Recursion Limit.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_1_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalFourRecursionLimit",
+      "dependencies": [
+        "bridge.IterateLimitFixedPoint",
+        "bridge.ReciprocalFourConverges",
+        "bridge.ReciprocalFourSequence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt; Real.sqrt_nonneg",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P072L014",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.2.a",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 72,
         "printed_page": "60",
-        "line_start": 14,
-        "line_end": 20
+        "line_start": 9,
+        "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.2",
+      "summary": "Reflection Recursion Has No Limit To Substitute.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_2_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReflectionRecursionHasNoLimitToSubstitute",
+      "dependencies": [
+        "C02.definition.2.2.9",
+        "bridge.AlternatingSignsEven",
+        "bridge.AlternatingSignsOdd",
+        "bridge.LimitOfFrequentConstant",
+        "bridge.ReflectionSequence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P072L022",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.2.b",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 72,
         "printed_page": "60",
-        "line_start": 22,
-        "line_end": 24
+        "line_start": 18,
+        "line_end": 19
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.2",
+      "summary": "Reciprocal Three Recursion Converges To Larger Root.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_2_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalThreeRecursionConvergesToLargerRoot",
+      "dependencies": [
+        "bridge.IterateConverges",
+        "bridge.IterateLimitFixedPoint",
+        "bridge.ReciprocalThreeSequence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt; Real.sqrt_nonneg; Set.Icc; Set.MapsTo",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P072L026",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.3.a",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 72,
         "printed_page": "60",
-        "line_start": 26,
-        "line_end": 31
+        "line_start": 20,
+        "line_end": 33
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.3",
+      "summary": "Nested Additive Square Roots Converge To Two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_3_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NestedAdditiveSquareRootsConvergeToTwo",
+      "dependencies": [
+        "bridge.IterateConverges",
+        "bridge.IterateLimitFixedPoint",
+        "bridge.NestedAdditiveRadicals"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+      "mathlib_reference": "Real.continuous_sqrt; Real.sq_sqrt; Real.sqrt; Real.sqrt_le_sqrt; Real.sqrt_nonneg; Set.Icc; Set.MapsTo",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P072L033",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.3.b",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 72,
         "printed_page": "60",
-        "line_start": 33,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P072L038",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 72,
-        "printed_page": "60",
-        "line_start": 38,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P072L044",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 72,
-        "printed_page": "60",
-        "line_start": 44,
+        "line_start": 34,
         "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.3",
+      "summary": "Nested Multiplicative Square Roots Converge To Two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_3_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NestedMultiplicativeSquareRootsConvergeToTwo",
+      "dependencies": [
+        "bridge.IterateConverges",
+        "bridge.IterateLimitFixedPoint",
+        "bridge.NestedMultiplicativeRadicals"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+      "mathlib_reference": "Real.continuous_sqrt; Real.sq_sqrt; Real.sqrt; Real.sqrt_le_sqrt; Real.sqrt_nonneg; Set.Icc; Set.MapsTo",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P072L046",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.4.a",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 72,
         "printed_page": "60",
         "line_start": 46,
-        "line_end": 54
+        "line_end": 49
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.4",
+      "summary": "Monotone Convergence Implies Archimedean Property.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_4_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.MonotoneConvergenceImpliesArchimedeanProperty",
+      "dependencies": [
+        "C02.definition.2.2.3",
+        "C02.definition.2.3.1",
+        "bridge.BoundedSequence",
+        "bridge.MonotoneConvergencePrinciple"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneConsequences.lean",
+      "mathlib_reference": "Nat.cast_add; Nat.cast_one",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P072L057",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.4.b",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 72,
         "printed_page": "60",
-        "line_start": 57,
+        "line_start": 50,
+        "line_end": 53
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.4",
+      "summary": "Monotone Convergence Implies Nested Interval Property.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_4_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.MonotoneConvergenceImpliesNestedIntervalProperty",
+      "dependencies": [
+        "C02.definition.2.3.1",
+        "bridge.BoundedSequence",
+        "bridge.MonotoneConvergencePrinciple"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneConsequences.lean",
+      "mathlib_reference": "Set.Icc; Set.mem_iInter",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+    },
+    {
+      "id": "C02.exercise.2.4.5.a",
+      "kind": "exercise",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 72,
+        "printed_page": "60",
+        "line_start": 54,
         "line_end": 65
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.5",
+      "summary": "Newton Iteration For Square Root Two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_5_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NewtonIterationForSquareRootTwo",
+      "dependencies": [
+        "bridge.NewtonIterationBounds",
+        "bridge.NewtonIterationConverges",
+        "bridge.NewtonSquareRoot",
+        "bridge.NewtonStepBounds",
+        "bridge.PositiveIterate",
+        "bridge.PositiveIterateRecurrence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt; Real.sqrt_nonneg",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L001",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.5.b",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 1,
-        "line_end": 2
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P073L004",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 73,
-        "printed_page": "61",
-        "line_start": 4,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P073L006",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 73,
-        "printed_page": "61",
-        "line_start": 6,
+        "line_start": 2,
         "line_end": 7
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.5",
+      "summary": "Newton Iteration For Any Nonnegative Square Root.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_5_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NewtonIterationForAnyNonnegativeSquareRoot",
+      "dependencies": [
+        "bridge.NewtonPositiveParameter",
+        "bridge.NewtonSquareRoot",
+        "bridge.PositiveIterate"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+      "mathlib_reference": "Real.sqrt; Real.sqrt_zero",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L009",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.6.a",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
         "line_start": 9,
-        "line_end": 14
+        "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.6",
+      "summary": "Geometric Mean Does Not Exceed Arithmetic Mean.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_6_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.GeometricMeanDoesNotExceedArithmeticMean",
+      "dependencies": [
+        "bridge.GeometricArithmeticBounds"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+      "mathlib_reference": "Real.sqrt",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L016",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.6.b",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 16,
-        "line_end": 17
+        "line_start": 13,
+        "line_end": 27
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.6",
+      "summary": "Arithmetic Geometric Mean Sequences Converge Together.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_6_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ArithmeticGeometricMeanSequencesConvergeTogether",
+      "dependencies": [
+        "bridge.AgmFirstMonotone",
+        "bridge.AgmIterate",
+        "bridge.AgmIterateBounds",
+        "bridge.AgmLowerSequence",
+        "bridge.AgmSecondAntitone",
+        "bridge.AgmUpperSequence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L019",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.7.a",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 19,
-        "line_end": 19
+        "line_start": 28,
+        "line_end": 29
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.7",
+      "summary": "Tail Suprema Converge To Mathlib Limsup.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_7_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.TailSupremaConvergeToMathlibLimsup",
+      "dependencies": [
+        "C02.definition.2.2.3",
+        "bridge.BoundedSequence",
+        "bridge.BoundedSequenceOrderBounds",
+        "bridge.TailRangeBounds",
+        "bridge.TailRangeNonempty",
+        "bridge.TailSupremum"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L021",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.7.b",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 21,
-        "line_end": 21
+        "line_start": 30,
+        "line_end": 33
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.7",
+      "summary": "Tail Infima Converge To Mathlib Liminf.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_7_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.TailInfimaConvergeToMathlibLiminf",
+      "dependencies": [
+        "C02.definition.2.2.3",
+        "bridge.BoundedSequence",
+        "bridge.BoundedSequenceOrderBounds",
+        "bridge.TailInfimum",
+        "bridge.TailRangeBounds",
+        "bridge.TailRangeNonempty"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L023",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.7.c.i",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 23,
-        "line_end": 25
+        "line_start": 34,
+        "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.7",
+      "summary": "Liminf Does Not Exceed Limsup.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_7_c_i",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.LiminfDoesNotExceedLimsup",
+      "dependencies": [
+        "bridge.BoundedSequence",
+        "bridge.BoundedSequenceOrderBounds"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L027",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.7.c.ii",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 27,
-        "line_end": 39
+        "line_start": 34,
+        "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.7",
+      "summary": "Alternating Signs Have Strictly Separated Inferior And Superior Limits.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_7_c_ii",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSignsHaveStrictlySeparatedInferiorAndSuperiorLimits",
+      "dependencies": [
+        "C02.exercise.2.4.7.a",
+        "C02.exercise.2.4.7.b",
+        "bridge.AlternatingSigns",
+        "bridge.AlternatingSignsBounded",
+        "bridge.AlternatingTailExtrema",
+        "bridge.TailInfimum",
+        "bridge.TailSupremum"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L042",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.7.d",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 42,
-        "line_end": 44
+        "line_start": 36,
+        "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.7",
+      "summary": "Equal Inferior And Superior Limits Characterize Convergence.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_7_d",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EqualInferiorAndSuperiorLimitsCharacterizeConvergence",
+      "dependencies": [
+        "bridge.BoundedSequence",
+        "bridge.BoundedSequenceOrderBounds"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L048",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.8.a",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 48,
-        "line_end": 73
+        "line_start": 38,
+        "line_end": 61
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.8",
+      "summary": "Geometric Half Series Partial Sums And Limit.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_8_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.GeometricHalfSeriesPartialSumsAndLimit",
+      "dependencies": [
+        "C02.definition.2.4.3",
+        "bridge.GeometricHalfPartialSum",
+        "bridge.PositivePartialSum",
+        "bridge.PositiveValTendsto"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ExplicitSeries.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L075",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.8.b",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 75,
-        "line_end": 76
+        "line_start": 38,
+        "line_end": 61
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.8",
+      "summary": "Telescoping Reciprocal Series Partial Sums And Limit.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_8_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.TelescopingReciprocalSeriesPartialSumsAndLimit",
+      "dependencies": [
+        "C02.definition.2.4.3",
+        "bridge.PositivePartialSum",
+        "bridge.PositiveValTendsto",
+        "bridge.ReciprocalSuccTendstoZero",
+        "bridge.TelescopingReciprocalPartialSum"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ExplicitSeries.lean",
+      "mathlib_reference": "Nat.cast_add; Nat.cast_one; Nat.cast_succ; Nat.succPNat_coe",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L078",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.8.c",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 78,
-        "line_end": 79
+        "line_start": 38,
+        "line_end": 61
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.8",
+      "summary": "Logarithmic Series Telescopes And Diverges.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_8_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.LogarithmicSeriesTelescopesAndDiverges",
+      "dependencies": [
+        "C02.definition.2.4.3",
+        "bridge.LogarithmicPartialSum",
+        "bridge.PositivePartialSum",
+        "bridge.PositiveValTendsto"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ExplicitSeries.lean",
+      "mathlib_reference": "Nat.cast_add; Nat.cast_one; Nat.cast_succ; Nat.succPNat_coe; Real.log; Real.tendsto_log_atTop",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L081",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.9",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 81,
-        "line_end": 81
+        "line_start": 62,
+        "line_end": 67
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.9",
+      "summary": "Divergent Condensation Forces Divergent Original Series.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_9",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DivergentCondensationForcesDivergentOriginalSeries",
+      "dependencies": [
+        "C02.definition.2.4.3",
+        "C02.theorem.2.4.6"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P073L083",
-      "kind": "source-candidate",
+      "id": "C02.definition.P073L075",
+      "kind": "definition",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 73,
         "printed_page": "61",
-        "line_start": 83,
+        "line_start": 68,
         "line_end": 83
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Positive Partial Product.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P073L075",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.PositivePartialProduct",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
-      "id": "P074L001",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 74,
-        "printed_page": "62",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P074L003",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 74,
-        "printed_page": "62",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P074L005",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 74,
-        "printed_page": "62",
-        "line_start": 5,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P074L009",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 74,
-        "printed_page": "62",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P074L011",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 74,
-        "printed_page": "62",
-        "line_start": 11,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P074L013",
-      "kind": "source-candidate",
-      "chapter": 2,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 74,
-        "printed_page": "62",
-        "line_start": 13,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P074L015",
-      "kind": "source-candidate",
+      "id": "C02.exercise.2.4.10.a.i",
+      "kind": "exercise",
       "chapter": 2,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 74,
         "printed_page": "62",
         "line_start": 15,
+        "line_end": 18
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.10",
+      "summary": "Reciprocal Infinite Product Has Linear Partial Products And Diverges.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_10_a_i",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalInfiniteProductHasLinearPartialProductsAndDiverges",
+      "dependencies": [
+        "C02.definition.2.2.9",
+        "C02.definition.P073L075",
+        "bridge.PositiveNaturalsDivergent",
+        "bridge.ReciprocalProductFormula"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+      "mathlib_reference": "Nat.cast_add; Nat.cast_one; Nat.cast_succ; Nat.succPNat_coe",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+    },
+    {
+      "id": "C02.exercise.2.4.10.a.ii",
+      "kind": "exercise",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 74,
+        "printed_page": "62",
+        "line_start": 15,
+        "line_end": 18
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.10",
+      "summary": "Reciprocal Square Infinite Product Converges.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_10_a_ii",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareInfiniteProductConverges",
+      "dependencies": [
+        "C02.definition.P073L075",
+        "C02.example.2.4.4",
+        "C02.exercise.2.4.10.b"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+    },
+    {
+      "id": "C02.exercise.2.4.10.b",
+      "kind": "exercise",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 74,
+        "printed_page": "62",
+        "line_start": 19,
         "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 2.4.10",
+      "summary": "Nonnegative Infinite Product Converges Exactly With Its Series.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_4_10_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NonnegativeInfiniteProductConvergesExactlyWithItsSeries",
+      "dependencies": [
+        "C02.definition.2.3.1",
+        "C02.definition.2.4.3",
+        "C02.definition.P073L075",
+        "C02.theorem.2.3.2",
+        "C02.theorem.2.4.2",
+        "bridge.PositivePartialSum",
+        "bridge.PositivePartialSumMonotone",
+        "bridge.ProductPlusOneExponentialBound",
+        "bridge.ProductPlusOneLowerBound",
+        "bridge.ProductPlusOneMonotone"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+      "mathlib_reference": "Real.exp; Real.exp_le_exp; Real.exp_pos",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
+    },
+    {
+      "id": "C02.theorem.P074L027",
+      "kind": "theorem",
+      "chapter": 2,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 74,
+        "printed_page": "62",
+        "line_start": 27,
+        "line_end": 37
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Exponential Bound For Nonnegative Product Factors.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P074L027",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ExponentialBoundForNonnegativeProductFactors",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+      "mathlib_reference": "Real.add_one_le_exp; Real.exp; Real.exp_le_exp; Real.exp_one_lt_three; Real.log; Real.lt_log_iff_exp_lt; Real.rpow_def_of_pos",
+      "representation_note": "Ordinary real sequences indexed by positive naturals, with explicit index bridges for zero-based finite sums. Conditional series use limits of ordered partial sums. Numerical approximations have rigorous rounding-error bounds. Exercises requesting the definition of convergence have explicit epsilon-N proofs."
     },
     {
       "id": "P074L039",
@@ -145363,6 +144733,620 @@
         "C02.exercise.2.3.13.d",
         "C02.exercise.2.3.13.e"
       ]
+    },
+    "P068L039": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P068L041": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P068L044": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.definition.2.4.1.i",
+        "C02.definition.2.4.1.ii",
+        "C02.definition.2.4.1.iii",
+        "C02.theorem.2.4.2",
+        "C02.theorem.P068L058"
+      ]
+    },
+    "P069L001": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P069L003": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P069L005": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P069L007": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P069L011": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P069L013": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P069L015": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P069L017": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P069L019": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P069L021": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.definition.2.4.3"
+      ]
+    },
+    "P069L036": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.definition.2.4.3"
+      ]
+    },
+    "P069L038": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.definition.2.4.3"
+      ]
+    },
+    "P069L040": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.definition.2.4.3"
+      ]
+    },
+    "P069L043": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.definition.2.4.3"
+      ]
+    },
+    "P069L049": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.example.2.4.4"
+      ]
+    },
+    "P069L051": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.example.2.4.4"
+      ]
+    },
+    "P069L053": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.example.2.4.4"
+      ]
+    },
+    "P069L055": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.example.2.4.4"
+      ]
+    },
+    "P069L057": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.example.2.4.4"
+      ]
+    },
+    "P069L059": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.example.2.4.4"
+      ]
+    },
+    "P069L061": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.example.2.4.4"
+      ]
+    },
+    "P070L001": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P070L003": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P070L005": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L063"
+      ]
+    },
+    "P070L009": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L063"
+      ]
+    },
+    "P070L015": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L063"
+      ]
+    },
+    "P070L040": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L063"
+      ]
+    },
+    "P070L061": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L063"
+      ]
+    },
+    "P070L063": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L063",
+        "C02.example.2.4.5"
+      ]
+    },
+    "P070L074": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.example.2.4.5"
+      ]
+    },
+    "P070L080": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.example.2.4.5",
+        "C02.theorem.P070L097"
+      ]
+    },
+    "P070L091": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L097"
+      ]
+    },
+    "P070L106": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L097",
+        "C02.theorem.P070L178"
+      ]
+    },
+    "P070L112": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L178"
+      ]
+    },
+    "P070L139": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L178"
+      ]
+    },
+    "P070L161": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P070L178",
+        "C02.theorem.P070L182"
+      ]
+    },
+    "P071L001": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P071L003": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P071L005": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.2.4.6"
+      ]
+    },
+    "P071L015": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.2.4.6"
+      ]
+    },
+    "P071L017": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.2.4.6"
+      ]
+    },
+    "P071L019": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.2.4.6"
+      ]
+    },
+    "P071L021": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P071L024": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P071L026": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P071L028": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P071L030": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P071L032": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P071L045"
+      ]
+    },
+    "P071L043": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.theorem.P071L045"
+      ]
+    },
+    "P071L047": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.corollary.2.4.7"
+      ]
+    },
+    "P071L065": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.1.a"
+      ]
+    },
+    "P071L068": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.1.a"
+      ]
+    },
+    "P071L071": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.1.a"
+      ]
+    },
+    "P071L073": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.1.a"
+      ]
+    },
+    "P072L001": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P072L003": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P072L005": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.1.b",
+        "C02.exercise.2.4.1.c",
+        "C02.exercise.2.4.2.a"
+      ]
+    },
+    "P072L011": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.2.a"
+      ]
+    },
+    "P072L014": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.2.a",
+        "C02.exercise.2.4.2.b",
+        "C02.exercise.2.4.3.a"
+      ]
+    },
+    "P072L022": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.3.a"
+      ]
+    },
+    "P072L026": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.3.a"
+      ]
+    },
+    "P072L033": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.3.a",
+        "C02.exercise.2.4.3.b"
+      ]
+    },
+    "P072L038": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.3.b"
+      ]
+    },
+    "P072L044": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.3.b"
+      ]
+    },
+    "P072L046": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.4.a",
+        "C02.exercise.2.4.4.b",
+        "C02.exercise.2.4.5.a"
+      ]
+    },
+    "P072L057": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.5.a"
+      ]
+    },
+    "P073L001": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.5.b"
+      ]
+    },
+    "P073L004": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.5.b"
+      ]
+    },
+    "P073L006": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.5.b"
+      ]
+    },
+    "P073L009": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.6.a",
+        "C02.exercise.2.4.6.b"
+      ]
+    },
+    "P073L016": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.6.b"
+      ]
+    },
+    "P073L019": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.6.b"
+      ]
+    },
+    "P073L021": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.6.b"
+      ]
+    },
+    "P073L023": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.6.b"
+      ]
+    },
+    "P073L027": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.6.b",
+        "C02.exercise.2.4.7.a",
+        "C02.exercise.2.4.7.b",
+        "C02.exercise.2.4.7.c.i",
+        "C02.exercise.2.4.7.c.ii",
+        "C02.exercise.2.4.7.d",
+        "C02.exercise.2.4.8.a",
+        "C02.exercise.2.4.8.b",
+        "C02.exercise.2.4.8.c"
+      ]
+    },
+    "P073L042": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.8.a",
+        "C02.exercise.2.4.8.b",
+        "C02.exercise.2.4.8.c"
+      ]
+    },
+    "P073L048": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.8.a",
+        "C02.exercise.2.4.8.b",
+        "C02.exercise.2.4.8.c",
+        "C02.exercise.2.4.9",
+        "C02.definition.P073L075"
+      ]
+    },
+    "P073L075": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.definition.P073L075"
+      ]
+    },
+    "P073L078": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.definition.P073L075"
+      ]
+    },
+    "P073L081": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.definition.P073L075"
+      ]
+    },
+    "P073L083": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.definition.P073L075"
+      ]
+    },
+    "P074L001": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P074L003": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P074L005": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P074L009": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P074L011": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P074L013": {
+      "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P074L015": {
+      "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C02.exercise.2.4.10.a.i",
+        "C02.exercise.2.4.10.a.ii",
+        "C02.exercise.2.4.10.b",
+        "C02.theorem.P074L027"
+      ]
     }
   },
   "page_audits": {
@@ -147072,9 +147056,9 @@
       ]
     },
     "68": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
-      "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+      "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
       "source_text_sha256": "695d7cbdcfbfed507f56bd8c156715141edf287d755dcfceabae3e854f0241e4",
       "item_ids": [
         "C02.exercise.2.3.12.b",
@@ -147085,7 +147069,12 @@
         "C02.exercise.2.3.13.b.ii",
         "C02.exercise.2.3.13.c",
         "C02.exercise.2.3.13.d",
-        "C02.exercise.2.3.13.e"
+        "C02.exercise.2.3.13.e",
+        "C02.definition.2.4.1.i",
+        "C02.definition.2.4.1.ii",
+        "C02.definition.2.4.1.iii",
+        "C02.theorem.2.4.2",
+        "C02.theorem.P068L058"
       ],
       "excluded_ids": [
         "P068L001",
@@ -147095,7 +147084,195 @@
         "P068L022",
         "P068L024",
         "P068L026",
-        "P068L028"
+        "P068L028",
+        "P068L039",
+        "P068L041",
+        "P068L044"
+      ]
+    },
+    "69": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+      "source_text_sha256": "f48b004d3459b6abc91c5875bd7e98d7642abb044d1a255c8306170ae1eb96c9",
+      "item_ids": [
+        "C02.definition.2.4.3",
+        "C02.example.2.4.4"
+      ],
+      "excluded_ids": [
+        "P069L001",
+        "P069L003",
+        "P069L005",
+        "P069L007",
+        "P069L011",
+        "P069L013",
+        "P069L015",
+        "P069L017",
+        "P069L019",
+        "P069L021",
+        "P069L036",
+        "P069L038",
+        "P069L040",
+        "P069L043",
+        "P069L049",
+        "P069L051",
+        "P069L053",
+        "P069L055",
+        "P069L057",
+        "P069L059",
+        "P069L061"
+      ]
+    },
+    "70": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+      "source_text_sha256": "21e4ec8a65695c9d151415db8cd11343071544e6b155f2b8847f37eb368f0b6b",
+      "item_ids": [
+        "C02.theorem.P070L063",
+        "C02.example.2.4.5",
+        "C02.theorem.P070L097",
+        "C02.theorem.P070L178",
+        "C02.theorem.P070L182"
+      ],
+      "excluded_ids": [
+        "P070L001",
+        "P070L003",
+        "P070L005",
+        "P070L009",
+        "P070L015",
+        "P070L040",
+        "P070L061",
+        "P070L063",
+        "P070L074",
+        "P070L080",
+        "P070L091",
+        "P070L106",
+        "P070L112",
+        "P070L139",
+        "P070L161"
+      ]
+    },
+    "71": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+      "source_text_sha256": "dea3eb3daafbc40b3c5c8999bcc9de18a1c15bf560e34fc9602c9ccfa08c2e46",
+      "item_ids": [
+        "C02.theorem.2.4.6",
+        "C02.theorem.P071L045",
+        "C02.corollary.2.4.7",
+        "C02.exercise.2.4.1.a"
+      ],
+      "excluded_ids": [
+        "P071L001",
+        "P071L003",
+        "P071L005",
+        "P071L015",
+        "P071L017",
+        "P071L019",
+        "P071L021",
+        "P071L024",
+        "P071L026",
+        "P071L028",
+        "P071L030",
+        "P071L032",
+        "P071L043",
+        "P071L047",
+        "P071L065",
+        "P071L068",
+        "P071L071",
+        "P071L073"
+      ]
+    },
+    "72": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+      "source_text_sha256": "9c761f25a5e0571b8d747e8fec58357e6679fb943207e4c7aa793ece4d0670e4",
+      "item_ids": [
+        "C02.exercise.2.4.1.b",
+        "C02.exercise.2.4.1.c",
+        "C02.exercise.2.4.2.a",
+        "C02.exercise.2.4.2.b",
+        "C02.exercise.2.4.3.a",
+        "C02.exercise.2.4.3.b",
+        "C02.exercise.2.4.4.a",
+        "C02.exercise.2.4.4.b",
+        "C02.exercise.2.4.5.a"
+      ],
+      "excluded_ids": [
+        "P072L001",
+        "P072L003",
+        "P072L005",
+        "P072L011",
+        "P072L014",
+        "P072L022",
+        "P072L026",
+        "P072L033",
+        "P072L038",
+        "P072L044",
+        "P072L046",
+        "P072L057"
+      ]
+    },
+    "73": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+      "source_text_sha256": "9100fa2880dd8f8a9aa1230472e848f6da5820805e743fc8a15d82de6482537e",
+      "item_ids": [
+        "C02.exercise.2.4.5.b",
+        "C02.exercise.2.4.6.a",
+        "C02.exercise.2.4.6.b",
+        "C02.exercise.2.4.7.a",
+        "C02.exercise.2.4.7.b",
+        "C02.exercise.2.4.7.c.i",
+        "C02.exercise.2.4.7.c.ii",
+        "C02.exercise.2.4.7.d",
+        "C02.exercise.2.4.8.a",
+        "C02.exercise.2.4.8.b",
+        "C02.exercise.2.4.8.c",
+        "C02.exercise.2.4.9",
+        "C02.definition.P073L075"
+      ],
+      "excluded_ids": [
+        "P073L001",
+        "P073L004",
+        "P073L006",
+        "P073L009",
+        "P073L016",
+        "P073L019",
+        "P073L021",
+        "P073L023",
+        "P073L027",
+        "P073L042",
+        "P073L048",
+        "P073L075",
+        "P073L078",
+        "P073L081",
+        "P073L083"
+      ]
+    },
+    "74": {
+      "status": "in-progress",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+      "source_text_sha256": "830f92bdf7d04b397ed5b2d5581ee9d8848d5f686c54172a68666273905767a3",
+      "item_ids": [
+        "C02.exercise.2.4.10.a.i",
+        "C02.exercise.2.4.10.a.ii",
+        "C02.exercise.2.4.10.b",
+        "C02.theorem.P074L027"
+      ],
+      "excluded_ids": [
+        "P074L001",
+        "P074L003",
+        "P074L005",
+        "P074L009",
+        "P074L011",
+        "P074L013",
+        "P074L015"
       ]
     }
   },
@@ -148531,6 +148708,648 @@
       "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/IteratedLimits.lean",
       "status": "verified",
       "dependencies": []
+    },
+    {
+      "id": "bridge.BoundedSequenceOrderBounds",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.BoundedSequenceOrderBounds",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Bounded Sequence Order Bounds.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "C02.definition.2.3.1",
+        "bridge.BoundedSequence"
+      ]
+    },
+    {
+      "id": "bridge.PositivePartialSum",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositivePartialSum",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Positive Partial Sum.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PositiveCountTendstoIffNat",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveCountTendstoIffNat",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Positive Count Tendsto Iff Nat.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "C02.definition.2.2.3",
+        "bridge.PositiveValTendsto"
+      ]
+    },
+    {
+      "id": "bridge.NonnegativeSeriesHasSum",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NonnegativeSeriesHasSum",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Nonnegative Series Has Sum.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "C02.definition.2.4.3",
+        "bridge.PositiveCountTendstoIffNat"
+      ]
+    },
+    {
+      "id": "bridge.NonnegativeSeriesSummable",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NonnegativeSeriesSummable",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Nonnegative Series Summable.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "C02.definition.2.4.3",
+        "bridge.NonnegativeSeriesHasSum"
+      ]
+    },
+    {
+      "id": "bridge.PositivePartialSumMonotone",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositivePartialSumMonotone",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Positive Partial Sum Monotone.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "C02.definition.2.4.1.i",
+        "bridge.PositivePartialSum"
+      ]
+    },
+    {
+      "id": "bridge.ZeroExtendedPositiveSequence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ZeroExtendedPositiveSequence",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Zero Extended Positive Sequence.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ZeroExtensionAtPositive",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ZeroExtensionAtPositive",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Zero Extension At Positive.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.ZeroExtendedPositiveSequence"
+      ]
+    },
+    {
+      "id": "bridge.ZeroExtensionSummable",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ZeroExtensionSummable",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Zero Extension Summable.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.ZeroExtendedPositiveSequence"
+      ]
+    },
+    {
+      "id": "bridge.ReciprocalSquareSum",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareSum",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Reciprocal Square Sum.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.HarmonicSum",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicSum",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Harmonic Sum.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ReciprocalSquareSumStep",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareSumStep",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Reciprocal Square Sum Step.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.ReciprocalSquareSum"
+      ]
+    },
+    {
+      "id": "bridge.ReciprocalSquareImprovedBound",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareImprovedBound",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Reciprocal Square Improved Bound.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.ReciprocalSquareSum",
+        "bridge.ReciprocalSquareSumStep"
+      ]
+    },
+    {
+      "id": "bridge.ReciprocalSquareUniformBound",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSquareUniformBound",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Reciprocal Square Uniform Bound.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.ReciprocalSquareImprovedBound",
+        "bridge.ReciprocalSquareSum"
+      ]
+    },
+    {
+      "id": "bridge.HarmonicDoublingBound",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicDoublingBound",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Harmonic Doubling Bound.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.HarmonicSum"
+      ]
+    },
+    {
+      "id": "bridge.HarmonicPowerBound",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPowerBound",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Harmonic Power Bound.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.HarmonicDoublingBound",
+        "bridge.HarmonicSum"
+      ]
+    },
+    {
+      "id": "bridge.PositiveIterate",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveIterate",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Positive Iterate.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PositiveIterateInitial",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveIterateInitial",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Positive Iterate Initial.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.PositiveIterate"
+      ]
+    },
+    {
+      "id": "bridge.PositiveIterateRecurrence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveIterateRecurrence",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Positive Iterate Recurrence.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.PositiveIterate"
+      ]
+    },
+    {
+      "id": "bridge.PositiveIterateLimit",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveIterateLimit",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Positive Iterate Limit.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.PositiveIterate"
+      ]
+    },
+    {
+      "id": "bridge.IterateInInterval",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.IterateInInterval",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Iterate In Interval.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.IterateConverges",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.IterateConverges",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Iterate Converges.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.IterateInInterval",
+        "bridge.PositiveIterate",
+        "bridge.PositiveIterateLimit"
+      ]
+    },
+    {
+      "id": "bridge.IterateLimitFixedPoint",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.IterateLimitFixedPoint",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Iterate Limit Fixed Point.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.PositiveIterate",
+        "bridge.PositiveIterateLimit"
+      ]
+    },
+    {
+      "id": "bridge.ReciprocalFourSequence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalFourSequence",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Reciprocal Four Sequence.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.PositiveIterate"
+      ]
+    },
+    {
+      "id": "bridge.ReciprocalFourConverges",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalFourConverges",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Reciprocal Four Converges.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.IterateConverges",
+        "bridge.ReciprocalFourSequence"
+      ]
+    },
+    {
+      "id": "bridge.ReflectionSequence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReflectionSequence",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Reflection Sequence.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.AlternatingSigns"
+      ]
+    },
+    {
+      "id": "bridge.ReflectionInitialAndStep",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReflectionInitialAndStep",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Reflection Initial And Step.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.AlternatingSigns",
+        "bridge.ReflectionSequence"
+      ]
+    },
+    {
+      "id": "bridge.ReciprocalThreeSequence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalThreeSequence",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Reciprocal Three Sequence.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.PositiveIterate"
+      ]
+    },
+    {
+      "id": "bridge.NestedAdditiveRadicals",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NestedAdditiveRadicals",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Nested Additive Radicals.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.PositiveIterate"
+      ]
+    },
+    {
+      "id": "bridge.NestedMultiplicativeRadicals",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NestedMultiplicativeRadicals",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Nested Multiplicative Radicals.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.PositiveIterate"
+      ]
+    },
+    {
+      "id": "bridge.MonotoneConvergencePrinciple",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.MonotoneConvergencePrinciple",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Monotone Convergence Principle.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MonotoneConsequences.lean",
+      "status": "verified",
+      "dependencies": [
+        "C02.definition.2.4.1.iii",
+        "bridge.BoundedSequence"
+      ]
+    },
+    {
+      "id": "bridge.NewtonSquareRoot",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonSquareRoot",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Newton Square Root.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.PositiveIterate"
+      ]
+    },
+    {
+      "id": "bridge.NewtonStepBounds",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonStepBounds",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Newton Step Bounds.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.NewtonIterationBounds",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonIterationBounds",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Newton Iteration Bounds.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.IterateInInterval",
+        "bridge.NewtonStepBounds"
+      ]
+    },
+    {
+      "id": "bridge.NewtonIterationAntitone",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonIterationAntitone",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Newton Iteration Antitone.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.NewtonIterationBounds",
+        "bridge.NewtonStepBounds"
+      ]
+    },
+    {
+      "id": "bridge.NewtonIterationConverges",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonIterationConverges",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Newton Iteration Converges.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.IterateLimitFixedPoint",
+        "bridge.NewtonIterationAntitone",
+        "bridge.NewtonIterationBounds",
+        "bridge.NewtonSquareRoot",
+        "bridge.PositiveIterate",
+        "bridge.PositiveIterateLimit"
+      ]
+    },
+    {
+      "id": "bridge.NewtonPositiveParameter",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NewtonPositiveParameter",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Newton Positive Parameter.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.NewtonIterationConverges",
+        "bridge.NewtonSquareRoot"
+      ]
+    },
+    {
+      "id": "bridge.GeometricArithmeticBounds",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GeometricArithmeticBounds",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Geometric Arithmetic Bounds.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.AgmIterate",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmIterate",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Agm Iterate.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.AgmIterateBounds",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmIterateBounds",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Agm Iterate Bounds.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.AgmIterate",
+        "bridge.GeometricArithmeticBounds"
+      ]
+    },
+    {
+      "id": "bridge.AgmFirstMonotone",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmFirstMonotone",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Agm First Monotone.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.AgmIterate",
+        "bridge.AgmIterateBounds",
+        "bridge.GeometricArithmeticBounds"
+      ]
+    },
+    {
+      "id": "bridge.AgmSecondAntitone",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmSecondAntitone",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Agm Second Antitone.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.AgmIterate",
+        "bridge.AgmIterateBounds",
+        "bridge.GeometricArithmeticBounds"
+      ]
+    },
+    {
+      "id": "bridge.AgmLowerSequence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmLowerSequence",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Agm Lower Sequence.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.AgmIterate"
+      ]
+    },
+    {
+      "id": "bridge.AgmUpperSequence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmUpperSequence",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Agm Upper Sequence.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.AgmIterate"
+      ]
+    },
+    {
+      "id": "bridge.AgmInitialAndRecurrence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AgmInitialAndRecurrence",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Agm Initial And Recurrence.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.AgmIterate",
+        "bridge.AgmLowerSequence",
+        "bridge.AgmUpperSequence"
+      ]
+    },
+    {
+      "id": "bridge.TailSupremum",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TailSupremum",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Tail Supremum.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TailInfimum",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TailInfimum",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Tail Infimum.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TailRangeNonempty",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TailRangeNonempty",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Tail Range Nonempty.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TailRangeBounds",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TailRangeBounds",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Tail Range Bounds.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.BoundedSequence",
+        "bridge.BoundedSequenceOrderBounds"
+      ]
+    },
+    {
+      "id": "bridge.AlternatingSignsBounded",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSignsBounded",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Alternating Signs Bounded.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "status": "verified",
+      "dependencies": [
+        "C02.definition.2.3.1",
+        "bridge.AlternatingSigns",
+        "bridge.BoundedSequence"
+      ]
+    },
+    {
+      "id": "bridge.AlternatingTailExtrema",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingTailExtrema",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Alternating Tail Extrema.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean",
+      "status": "verified",
+      "dependencies": [
+        "bridge.AlternatingSigns",
+        "bridge.AlternatingSignsBounded",
+        "bridge.AlternatingSignsEven",
+        "bridge.AlternatingSignsOdd",
+        "bridge.TailInfimum",
+        "bridge.TailRangeBounds",
+        "bridge.TailRangeNonempty",
+        "bridge.TailSupremum"
+      ]
+    },
+    {
+      "id": "bridge.GeometricHalfPartialSum",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GeometricHalfPartialSum",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Geometric Half Partial Sum.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ExplicitSeries.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.TelescopingReciprocalPartialSum",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TelescopingReciprocalPartialSum",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Telescoping Reciprocal Partial Sum.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ExplicitSeries.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.LogarithmicPartialSum",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.LogarithmicPartialSum",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Logarithmic Partial Sum.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ExplicitSeries.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ProductPlusOneLowerBound",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ProductPlusOneLowerBound",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Product Plus One Lower Bound.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ProductPlusOneExponentialBound",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ProductPlusOneExponentialBound",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Product Plus One Exponential Bound.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ProductPlusOneMonotone",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ProductPlusOneMonotone",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Product Plus One Monotone.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+      "status": "verified",
+      "dependencies": [
+        "C02.definition.2.4.1.i",
+        "C02.definition.P073L075"
+      ]
+    },
+    {
+      "id": "bridge.ReciprocalProductFormula",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalProductFormula",
+      "readable_alias": null,
+      "purpose": "Section 2.4 supporting construction or proof: Reciprocal Product Formula.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
+      "status": "verified",
+      "dependencies": []
     }
   ],
   "source_issues": [
@@ -148653,6 +149472,12 @@
       "status": "open",
       "issue": "The source says any consistent arithmetic axiom system is incomplete, omitting effective axiomatizability and sufficient expressive strength.",
       "resolution": "Not asserted as a Lean theorem. A precise metatheoretic statement and proof remain required; no substitute axioms or weakened theorem is counted as verification."
+    },
+    {
+      "id": "harmonic-strict-power-bound",
+      "status": "resolved",
+      "issue": "The displayed strict estimate s_(2^k)>1+k/2 fails at k=0 and k=1, where equality holds.",
+      "resolution": "Prove the weak estimate for every natural k and the strict estimate for k>=2; this restriction matches the nontrivial grouped blocks in the displayed argument. Harmonic divergence and unboundedness are separately proved."
     }
   ]
 }
