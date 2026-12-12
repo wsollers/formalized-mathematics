@@ -443,10 +443,10 @@
       "S01.primitive.P010L010",
       "S01.notation.P010L026"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
-    "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+    "representation_note": "Explicit subsequent owner authorization permits these four syntax definitions only. Finite inductive expressions use named variables; formation respects operator arity and free occurrences respect lexical quantifier scope. No interpretation or proof calculus is introduced."
   },
   "S02.definition.P013L019": {
     "kind": "definition",
@@ -455,10 +455,10 @@
     "dependencies": [
       "S02.prose-candidate.P013L010"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
-    "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+    "representation_note": "Explicit subsequent owner authorization permits these four syntax definitions only. Finite inductive expressions use named variables; formation respects operator arity and free occurrences respect lexical quantifier scope. No interpretation or proof calculus is introduced."
   },
   "S02.prose-candidate.P013L028": {
     "kind": "definition",
@@ -468,10 +468,10 @@
       "S02.prose-candidate.P013L010",
       "S02.definition.P013L019"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
-    "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+    "representation_note": "Explicit subsequent owner authorization permits these four syntax definitions only. Finite inductive expressions use named variables; formation respects operator arity and free occurrences respect lexical quantifier scope. No interpretation or proof calculus is introduced."
   },
   "S02.prose-candidate.P013L039": {
     "kind": "theorem",
@@ -507,10 +507,10 @@
     "dependencies": [
       "S02.prose-candidate.P013L028"
     ],
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
-    "lean_file": null,
-    "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+    "representation_note": "Explicit subsequent owner authorization permits these four syntax definitions only. Finite inductive expressions use named variables; formation respects operator arity and free occurrences respect lexical quantifier scope. No interpretation or proof calculus is introduced."
   },
   "S02.definition.P015L012": {
     "kind": "definition",

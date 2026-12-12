@@ -255,11 +255,11 @@
         "S01.primitive.P010L010",
         "S01.notation.P010L026"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
       "summary": "Sentences are finite expressions generated from atomic membership and equality by the listed connectives and quantifiers; the book allows free variables in what it calls sentences.",
-      "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
+      "representation_note": "Explicit subsequent owner authorization permits these four syntax definitions only. Finite inductive expressions use named variables; formation respects operator arity and free occurrences respect lexical quantifier scope. No interpretation or proof calculus is introduced."
     },
     {
       "id": "S02.prose-candidate.P013L028",
@@ -280,11 +280,11 @@
         "S02.prose-candidate.P013L010",
         "S02.definition.P013L019"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
       "summary": "Formation rules apply the five connectives and bind a variable with either quantifier; parentheses disambiguate the expression.",
-      "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
+      "representation_note": "Explicit subsequent owner authorization permits these four syntax definitions only. Finite inductive expressions use named variables; formation respects operator arity and free occurrences respect lexical quantifier scope. No interpretation or proof calculus is introduced."
     },
     {
       "id": "S02.prose-candidate.P013L039",
@@ -383,11 +383,11 @@
       "dependencies": [
         "S02.prose-candidate.P013L028"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
       "summary": "A free occurrence is one not bound by a quantifier on that variable; a condition is a sentence with the indicated variable free.",
-      "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
+      "representation_note": "Explicit subsequent owner authorization permits these four syntax definitions only. Finite inductive expressions use named variables; formation respects operator arity and free occurrences respect lexical quantifier scope. No interpretation or proof calculus is introduced."
     },
     {
       "id": "S02.prose-candidate.P014L030",
@@ -7148,11 +7148,11 @@
       "dependencies": [
         "S02.prose-candidate.P013L010"
       ],
-      "status": "inventoried",
+      "status": "verified",
       "source_review": "image-reviewed",
-      "lean_file": null,
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
       "summary": "The seven logical operators are conjunction, inclusive disjunction, negation, implication, equivalence, existential quantification and universal quantification.",
-      "representation_note": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9."
+      "representation_note": "Explicit subsequent owner authorization permits these four syntax definitions only. Finite inductive expressions use named variables; formation respects operator arity and free occurrences respect lexical quantifier scope. No interpretation or proof calculus is introduced."
     },
     {
       "id": "S02.definition.P015L012",
@@ -25711,6 +25711,42 @@
       "readable_alias": null,
       "purpose": "Section 25 representation, cardinality or enumeration bridge: CardinalOrderOrdinalBridge.",
       "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.OperatorArguments",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section02.OperatorArguments",
+      "readable_alias": null,
+      "purpose": "Specify the arity of each of the seven source operators.",
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.Condition",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section02.Condition",
+      "readable_alias": null,
+      "purpose": "A sentence with the indicated variable free, as in the source.",
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.BoundNameNotFree",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section02.BoundNameNotFree",
+      "readable_alias": null,
+      "purpose": "Check that nested binders of the same name leave no free occurrence.",
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.QuantifierScopeIsLocal",
+      "lean_declaration": "Halmos.NaiveSetTheory.Section02.QuantifierScopeIsLocal",
+      "readable_alias": null,
+      "purpose": "Check that binding in one branch does not capture occurrences in another branch.",
+      "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
       "status": "verified",
       "dependencies": []
     }

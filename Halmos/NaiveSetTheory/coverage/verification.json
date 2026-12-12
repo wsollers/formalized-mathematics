@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 1078,
-  "checked_constants_including_aliases": 1929,
+  "checked_declarations": 1086,
+  "checked_constants_including_aliases": 1941,
   "axiom_dependencies": {
     "Halmos.NaiveSetTheory.Section01.axiom_P010L035": [
       "propext",
@@ -6366,10 +6366,16 @@
     "Halmos.NaiveSetTheory.Section01.Subset": [],
     "Halmos.NaiveSetTheory.Section01.prose_candidate_P011L022": [],
     "Halmos.NaiveSetTheory.Section01.SubsetIsReflexive": [],
+    "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L010": [],
+    "Halmos.NaiveSetTheory.Section02.Sentence": [],
+    "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L028": [],
+    "Halmos.NaiveSetTheory.Section02.SentenceConstruction": [],
     "Halmos.NaiveSetTheory.Section02.prose_candidate_P013L039": [],
     "Halmos.NaiveSetTheory.Section02.UnusedExistentialVariable": [],
     "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L008": [],
     "Halmos.NaiveSetTheory.Section02.BoundVariableRenaming": [],
+    "Halmos.NaiveSetTheory.Section02.prose_candidate_P014L017": [],
+    "Halmos.NaiveSetTheory.Section02.FreeVariable": [],
     "Halmos.NaiveSetTheory.Section03.prose_candidate_P016L018": [],
     "Halmos.NaiveSetTheory.Section03.EmptySet": [],
     "Halmos.NaiveSetTheory.Section03.prose_candidate_P017L032": [],
@@ -6526,6 +6532,8 @@
     "Halmos.NaiveSetTheory.Section03.Singleton": [],
     "Halmos.NaiveSetTheory.Section03.theorem_P018L018": [],
     "Halmos.NaiveSetTheory.Section03.MembershipIffSingletonSubset": [],
+    "Halmos.NaiveSetTheory.Section02.definition_P013L019": [],
+    "Halmos.NaiveSetTheory.Section02.LogicalOperators": [],
     "Halmos.NaiveSetTheory.Section03.theorem_P018L044": [],
     "Halmos.NaiveSetTheory.Section03.MembershipComprehension": [],
     "Halmos.NaiveSetTheory.Section03.theorem_P019L009": [],
@@ -6896,11 +6904,16 @@
     "Halmos.NaiveSetTheory.Section24.PartialBijectionGraphs": [],
     "Halmos.NaiveSetTheory.Section24.DoublingDomain": [],
     "Halmos.NaiveSetTheory.Section24.SquaringDomain": [],
-    "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsets": []
+    "Halmos.NaiveSetTheory.Section25.CountablyInfiniteSubsets": [],
+    "Halmos.NaiveSetTheory.Section02.OperatorArguments": [],
+    "Halmos.NaiveSetTheory.Section02.Condition": [],
+    "Halmos.NaiveSetTheory.Section02.BoundNameNotFree": [],
+    "Halmos.NaiveSetTheory.Section02.QuantifierScopeIsLocal": []
   },
   "lean_source_sha256": {
     "Halmos/NaiveSetTheory/Section01/Basic.lean": "ea91581160caf435ccb2b6dc9f44a37d5c54d8cdb1414987850c520150ffa192",
     "Halmos/NaiveSetTheory/Section02/Specification.lean": "d78dd7e487d59bdd7a48cc14a1c43732be0ce82e03c82a2e5bc0664159e45b37",
+    "Halmos/NaiveSetTheory/Section02/Syntax.lean": "dd4099b68a87501150fc58fcc0f3c8048e5a1f7ff9247febfb4edf2c8002d730",
     "Halmos/NaiveSetTheory/Section03/Pairs.lean": "9041db3d7195f5e8965cac6c398389d81605e7760ba2ac2bf08b68156ff3de27",
     "Halmos/NaiveSetTheory/Section04/Unions.lean": "e1de7b54b23f541c7fb3da6a83896d7e24c694dd7f76939c5ba760ceda24d357",
     "Halmos/NaiveSetTheory/Section05/Complements.lean": "082263a5ffd666bce8ebb0d5a9e7c1b548c228d249306eab76f995215728d0af",
@@ -6965,9 +6978,9 @@
     "Halmos/NaiveSetTheory/Section25/CountableOrdinals.lean": "d4b8a62a89f930cf361dd01dde592021a7ec4569480ade3cb6ed6412a66e3cda",
     "Halmos/NaiveSetTheory/Section25/CountingFamilies.lean": "66348f381849a05ad12f22ee3d1b2b4196993a12212e76a614df0ac2d81555f2",
     "Halmos/NaiveSetTheory/Section25/Representatives.lean": "25f1f77f76e2b3886fc7d9a8ffe8820a9917e5d93cb21c4794129e98ea743ae6",
-    "Halmos/NaiveSetTheory.lean": "77432127d1703dec493b8d9953ef5a947e1ab2e284b52bde089f46439973e466",
+    "Halmos/NaiveSetTheory.lean": "cd70e5615042a1df0e8eb14cd33eb9bff697bcbd79eca3b86914711e9c70ab2f",
     "Halmos.lean": "aff2cf12739b74bfb8c277dc6ff68d990370dd02b95df9e0cfa0978b147c153a"
   },
-  "scope": "Audit of all implemented Halmos declarations; not full-book acceptance because four syntax-only items remain inventoried under PROMPT.md section 9.",
-  "manifest_sha256": "4fcd0cef23fbd0341c8311bf236e3d3aa1ec251417b48bccea1424529e208126"
+  "scope": "Complete-book acceptance: all 858 inventoried items accounted for, with 855 verified and 3 documented metatheorems; all implemented declarations audited.",
+  "manifest_sha256": "86e0500aa53db622bf644d24513626b7fe6edf973f8c9ac9450e8cc016810e68"
 }

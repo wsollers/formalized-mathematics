@@ -2,13 +2,13 @@
 
 Mathlib formalization under Halmos/PROMPT.md. Purged the withdrawn encoding
 on 2026-12-10 (7c1c748). Mathlib v4.32.1 binaries are installed.
-Sections 1 through 25 have been processed in book order. Four syntax-only
-section 2 entries remain inventoried under section 9 of the owner prompt.
+Sections 1 through 25 are complete. The owner subsequently authorized the four
+section 2 syntax definitions; these are implemented independently of the proofs.
 
 | Section | Items | Verified | Cited from Mathlib | Proved here | Documented | Open |
 |---|---:|---:|---:|---:|---:|---:|
 | 01 | 14 | 14 | 13 | 1 | 0 | 0 |
-| 02 | 13 | 9 | 6 | 3 | 0 | 4 |
+| 02 | 13 | 13 | 6 | 7 | 0 | 0 |
 | 03 | 23 | 23 | 15 | 8 | 0 | 0 |
 | 04 | 33 | 33 | 29 | 4 | 0 | 0 |
 | 05 | 49 | 48 | 30 | 18 | 1 | 0 |
@@ -34,10 +34,8 @@ section 2 entries remain inventoried under section 9 of the owner prompt.
 | 25 | 46 | 45 | 36 | 9 | 1 | 0 |
 
 Validation: full lake build and lake build Halmos pass; the Halmos coverage/axiom
-audit checks 1,078 declarations using only the permitted axioms; all 25 checker
+audit checks 1,086 declarations using only the permitted axioms; all 25 checker
 tests pass. Inventory IDs and protected review fields are unchanged from the purge.
-Current total: 851 verified, 3 documented, 4 open. All 25 sections have been processed.
-Full-book acceptance remains incomplete solely because four section 2 syntax items
-cannot be represented without the formulas-as-data approach prohibited by PROMPT.md.
-They remain inventoried with recorded issues under section 9; no substitute encoding
-or unsupported completion claim is introduced.
+Current total: 855 verified, 3 documented, 0 open. All 858 inventoried items are
+accounted for. The strict Halmos complete-book checker passes. The three documented
+items remain metatheorems, as required by the owner prompt.

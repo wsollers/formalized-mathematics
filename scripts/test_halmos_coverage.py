@@ -55,6 +55,7 @@ class HalmosCoverageTests(unittest.TestCase):
 
     def test_false_completion_flag(self):
         self.manifest["full_source_inventory_complete"] = True
+        self.manifest["items"][0]["status"] = "inventoried"
         self.assertTrue(coverage.completion_errors(self.manifest))
 
     def test_index_is_not_body(self):
@@ -91,7 +92,7 @@ class HalmosCoverageTests(unittest.TestCase):
             self.assertFalse(any("foreign" in e for e in errors))
 
     def test_nonexistent_implementation(self):
-        row = copy.deepcopy(next(i for i in self.manifest["items"] if i["status"] == "inventoried"))
+        row = copy.deepcopy(next(i for i in self.manifest["items"] if i["status"] != "documented"))
         row.update(status="verified", lean_file="Halmos/Absent.lean")
         with tempfile.TemporaryDirectory() as directory:
             self.assertTrue(any("implementation file missing" in e

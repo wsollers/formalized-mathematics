@@ -2041,5 +2041,41 @@
     "lean_file": "Halmos/NaiveSetTheory/Section25/Representatives.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.OperatorArguments",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section02.OperatorArguments",
+    "readable_alias": null,
+    "purpose": "Specify the arity of each of the seven source operators.",
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Condition",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section02.Condition",
+    "readable_alias": null,
+    "purpose": "A sentence with the indicated variable free, as in the source.",
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.BoundNameNotFree",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section02.BoundNameNotFree",
+    "readable_alias": null,
+    "purpose": "Check that nested binders of the same name leave no free occurrence.",
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.QuantifierScopeIsLocal",
+    "lean_declaration": "Halmos.NaiveSetTheory.Section02.QuantifierScopeIsLocal",
+    "readable_alias": null,
+    "purpose": "Check that binding in one branch does not capture occurrences in another branch.",
+    "lean_file": "Halmos/NaiveSetTheory/Section02/Syntax.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

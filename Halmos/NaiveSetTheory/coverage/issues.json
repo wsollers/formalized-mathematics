@@ -751,7 +751,7 @@
   },
   {
     "id": "representation-S02.prose-candidate.P013L010",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "source_id": "SRC-000486",
       "pdf_page": 13,
@@ -759,11 +759,11 @@
       "line_start": 10
     },
     "issue": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9.",
-    "next_action": "Requires an owner decision on retaining syntax-only inventory items under the mandated representation."
+    "next_action": "Resolved by the subsequent explicit owner authorization: implement only these inductive syntax definitions, formation, and free occurrences, without recreating a first-order proof system."
   },
   {
     "id": "representation-S02.prose-candidate.P013L028",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "source_id": "SRC-000486",
       "pdf_page": 13,
@@ -771,11 +771,11 @@
       "line_start": 28
     },
     "issue": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9.",
-    "next_action": "Requires an owner decision on retaining syntax-only inventory items under the mandated representation."
+    "next_action": "Resolved by the subsequent explicit owner authorization: implement only these inductive syntax definitions, formation, and free occurrences, without recreating a first-order proof system."
   },
   {
     "id": "representation-S02.prose-candidate.P014L017",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "source_id": "SRC-000486",
       "pdf_page": 14,
@@ -783,11 +783,11 @@
       "line_start": 17
     },
     "issue": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9.",
-    "next_action": "Requires an owner decision on retaining syntax-only inventory items under the mandated representation."
+    "next_action": "Resolved by the subsequent explicit owner authorization: implement only these inductive syntax definitions, formation, and free occurrences, without recreating a first-order proof system."
   },
   {
     "id": "representation-S02.definition.P013L019",
-    "status": "open",
+    "status": "resolved",
     "source": {
       "source_id": "SRC-000486",
       "pdf_page": 13,
@@ -795,6 +795,6 @@
       "line_start": 19
     },
     "issue": "This item describes first-order sentence syntax, binding, or the syntactic operator vocabulary. PROMPT.md forbids formulas as data; no replacement syntax is introduced. Left inventoried under section 9.",
-    "next_action": "Requires an owner decision on retaining syntax-only inventory items under the mandated representation."
+    "next_action": "Resolved by the subsequent explicit owner authorization: implement only these inductive syntax definitions, formation, and free occurrences, without recreating a first-order proof system."
   }
 ]

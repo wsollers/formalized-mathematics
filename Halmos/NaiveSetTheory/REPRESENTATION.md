@@ -26,3 +26,10 @@ Retain source-based declaration names and direct PascalCase aliases. Record
 Mathlib references and verify every declaration's compiler axiom dependencies.
 No proof-data encoding, custom Lean axioms, placeholders, native_decide, unsafe
 code, implementation overrides, or saved proof-search tactics are allowed.
+
+The owner subsequently authorized the four section 2 syntax entries explicitly:
+"create the inductive definitions do not recreate FOL." For these four entries
+only, Section02/Syntax.lean provides finite named-variable expressions, the seven
+operators, arity-correct formation, and free occurrences. A condition is a sentence
+with the indicated variable free. This narrow exception adds no interpretation,
+proof calculus, or dependency from the mathematical proofs onto this syntax.
